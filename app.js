@@ -3577,7 +3577,7 @@ function editPlayerName(id,currentName,currentClub='',currentPhone=''){
   q('playerEditDialog')?.remove();
   const dialog=document.createElement('dialog');
   dialog.id='playerEditDialog';
-  dialog.innerHTML='<form><h3>Edytuj zawodnika</h3><label for="editPlayerFullName">Imię i nazwisko</label><input id="editPlayerFullName" name="fullName" required maxlength="80" value="'+esc(currentName||'')+'"><label for="editPlayerClub">Koło PZW</label><input id="editPlayerClub" name="pzwClub" maxlength="100" value="'+esc(currentClub||'')+'"><label for="editPlayerPhone">Telefon zawodnika</label><input id="editPlayerPhone" name="phone" type="tel" inputmode="tel" autocomplete="off" placeholder="np. 500600700" value="'+esc(phoneTelHref(currentPhone)?currentPhone:'')+'"><p class="playerPhoneHint">'+(phoneTelHref(currentPhone)?'Możesz poprawić telefon kontaktowy. To nie zmienia numeru używanego do logowania.':'Dopisz telefon kontaktowy, aby pojawił się zielony przycisk połączenia.')+'</p><div class="playerEditActions"><button type="submit">Zapisz</button><button type="button" class="secondary" data-cancel>Anuluj</button></div></form>';
+  dialog.innerHTML='<form><h3>Edytuj zawodnika</h3><label for="editPlayerFullName">Imię i nazwisko</label><input id="editPlayerFullName" name="fullName" required maxlength="80" value="'+esc(currentName||'')+'"><label for="editPlayerClub">Koło PZW</label><input id="editPlayerClub" name="pzwClub" maxlength="100" value="'+esc(currentClub||'')+'"><label for="editPlayerPhone">Telefon zawodnika</label><input id="editPlayerPhone" name="phone" type="tel" inputmode="tel" autocomplete="off" placeholder="np. 500600700" value="'+esc(phoneTelHref(currentPhone)?currentPhone:'')+'"><p class="playerPhoneHint">'+(phoneTelHref(currentPhone)?'Możesz poprawić telefon kontaktowy. To nie zmienia numeru używanego do logowania.':'Dopisz telefon kontaktowy, aby pojawił się zielony przycisk połączenia.')+'</p><label for="editPlayerPassword">Nowe hasło tymczasowe</label><input id="editPlayerPassword" name="newPassword" type="password" autocomplete="new-password" minlength="8" maxlength="72" aria-describedby="editPlayerPasswordHint"><small id="editPlayerPasswordHint">Zostaw puste, aby zachować hasło. Nowe hasło działa przez 24 godziny i wymaga zmiany po zalogowaniu.</small><div class="playerEditActions"><button type="submit">Zapisz</button><button type="button" class="secondary" data-cancel>Anuluj</button></div></form>';
   document.body.appendChild(dialog);
   dialog.addEventListener('close',()=>dialog.remove());
   dialog.querySelector('[data-cancel]').onclick=()=>dialog.close();
@@ -3588,6 +3588,8 @@ function editPlayerName(id,currentName,currentClub='',currentPhone=''){
     const phone=dialog.querySelector('[name="phone"]').value.replace(/[\s()\-]/g,'').trim();
     if(!fullName){msg('Imię i nazwisko nie może być puste','bad');return}
     const changes={};
+    const newPassword=ev.currentTarget.elements.newPassword.value;
+    if(newPassword)changes.newPassword=newPassword;
     if(fullName!==String(currentName||'').replace(/\s+/g,' ').trim())changes.fullName=fullName;
     if(pzwClub!==String(currentClub||'').replace(/\s+/g,' ').trim())changes.pzwClub=pzwClub;
     const originalPhone=phoneTelHref(currentPhone)?String(currentPhone).replace(/[\s()\-]/g,''):'';
@@ -3596,7 +3598,7 @@ function editPlayerName(id,currentName,currentClub='',currentPhone=''){
     const save=dialog.querySelector('[type="submit"]');save.disabled=true;
     try{
       await api('/api/admin/players/'+Number(id),{method:'PATCH',body:JSON.stringify(changes)});
-      dialog.close();msg('Zapisano dane zawodnika');
+      dialog.close();msg(newPassword?'Ustawiono hasło tymczasowe zawodnika':'Zapisano dane zawodnika');
       await loadPlayers();
       if(CURRENT_DETAIL?.competition?.id)await refreshCompetitionKeepScroll(CURRENT_DETAIL.competition.id);
     }catch(e){msg(e.message,'bad');save.disabled=false}

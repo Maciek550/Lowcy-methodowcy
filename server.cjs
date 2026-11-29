@@ -3284,7 +3284,11 @@ self.addEventListener('notificationclick', event => {
     const playerId = Number(m[1]);
     const b = await readBody(req);
     const hasName = Object.hasOwn(b,'fullName'),hasClub=Object.hasOwn(b,'pzwClub'),hasPhone=Object.hasOwn(b,'phone');
-    if(!hasName&&!hasClub&&!hasPhone)return sendJson(res,400,{ok:false,error:'Podaj dane zawodnika do poprawienia'});
+    const password = b.newPassword;
+    const setPassword = password !== undefined && password !== '';
+    if(setPassword && (typeof password !== 'string' || password.length < 8 || Buffer.byteLength(password,'utf8') > 72))
+      return sendJson(res,400,{ok:false,error:'Hasło musi mieć co najmniej 8 znaków i najwyżej 72 bajty.'});
+    if(!hasName&&!hasClub&&!hasPhone&&!setPassword)return sendJson(res,400,{ok:false,error:'Podaj dane zawodnika do poprawienia'});
     const fullName=hasName?normalizePersonName(b.fullName):'';
     if(hasName&&!looksLikePersonName(fullName))return sendJson(res,400,{ok:false,error:'Podaj poprawne imię i nazwisko zawodnika'});
     if(hasClub&&typeof b.pzwClub!=='string')return sendJson(res,400,{ok:false,error:'Podaj poprawne Koło PZW'});
@@ -3297,12 +3301,20 @@ self.addEventListener('notificationclick', event => {
     const parts=hasName?splitFullName(fullName):null;
     let out;
     try{
+      const hash=setPassword?await bcrypt.hash(password,12):null;
+      // Close outstanding SMS drafts together with the credential change.
       out=await pool.query(
-        "update users set first_name=coalesce($1,first_name),last_name=coalesce($2,last_name),pzw_club=coalesce($3,pzw_club),"+
-        "contact_phone=case when $4::boolean then nullif($5::text,'') else contact_phone end "+
+        "with updated as (update users set first_name=coalesce($1,first_name),last_name=coalesce($2,last_name),pzw_club=coalesce($3,pzw_club),"+
+        "contact_phone=case when $4::boolean then nullif($5::text,'') else contact_phone end, "+
+        "password_hash=coalesce($7::text,password_hash), "+
+        "password_must_change=case when $7::text is null then password_must_change else true end, "+
+        "password_temp_expires_at=case when $7::text is null then password_temp_expires_at else now()+interval '24 hours' end, "+
+        "auth_version=auth_version+case when $7::text is null then 0 else 1 end "+
         "where id=$6 and role='PLAYER' and archived_at is null "+
-        "returning id,first_name,last_name,pzw_club,coalesce(nullif(contact_phone,''),phone) as phone",
-        [parts?.firstName??null,parts?.lastName??null,pzwClub,hasPhone,contactPhone,playerId]
+        "returning id,first_name,last_name,pzw_club,coalesce(nullif(contact_phone,''),phone) as phone), "+
+        "closed as (update password_reset_requests set status='REJECTED' where $7::text is not null "+
+        "and user_id in (select id from updated) and status in ('PENDING','PREPARED')) select * from updated",
+        [parts?.firstName??null,parts?.lastName??null,pzwClub,hasPhone,contactPhone,playerId,hash]
       );
     }catch(e){
       if(String(e.code)==='23505')return sendJson(res,409,{ok:false,error:'Ten numer telefonu jest już zajęty'});
@@ -3310,8 +3322,8 @@ self.addEventListener('notificationclick', event => {
     }
     if(!out.rowCount)return sendJson(res,404,{ok:false,error:'Nie znaleziono zawodnika'});
     const p=out.rows[0];
-    const title=hasPhone?'Poprawiono telefon kontaktowy zawodnika':hasName&&hasClub?'Poprawiono dane zawodnika':hasName?'Poprawiono nazwę zawodnika':'Poprawiono Koło PZW zawodnika';
-    await notifyAdmins(hasPhone?'PLAYER_PHONE_EDIT':hasClub?'PLAYER_DETAILS_EDIT':'PLAYER_NAME_EDIT',title,
+    const title=setPassword?'Ustawiono hasło tymczasowe zawodnika':hasPhone?'Poprawiono telefon kontaktowy zawodnika':hasName&&hasClub?'Poprawiono dane zawodnika':hasName?'Poprawiono nazwę zawodnika':'Poprawiono Koło PZW zawodnika';
+    await notifyAdmins(setPassword?'PLAYER_PASSWORD_EDIT':hasPhone?'PLAYER_PHONE_EDIT':hasClub?'PLAYER_DETAILS_EDIT':'PLAYER_NAME_EDIT',title,
       p.first_name+' '+p.last_name+', Koło PZW '+(p.pzw_club||'—'),{userId:playerId});
     return sendJson(res,200,{ok:true,player:{id:playerId,name:(p.first_name+' '+p.last_name).trim(),first_name:p.first_name,last_name:p.last_name,pzw_club:p.pzw_club,phone:p.phone}});
   }
