@@ -40,10 +40,28 @@ async function post(url,body){
 function openRequest(){
   el('passwordRequestDialog')?.remove();
   const d=document.createElement('dialog');d.id='passwordRequestDialog';d.className='passwordResetDialog';
-  d.innerHTML='<form method="dialog" class="passwordResetForm" id="resetRequestForm"><button type="button" data-close class="resetClose" aria-label="Zamknij">×</button><h2>Poproś o nowe hasło</h2><p>Podaj numer telefonu konta zawodnika. Administrator otrzyma osobną prośbę i sam wyśle Ci SMS z hasłem tymczasowym.</p><label for="passwordResetPhone">Numer telefonu</label><input type="tel" id="passwordResetPhone" name="phone" required inputmode="tel" autocomplete="tel" pattern="[\+0-9 ()-]{9,20}" placeholder="np. 500 600 700"><p class="resetFeedback" id="passwordRequestFeedback" role="status" aria-live="polite"></p><button type="submit" class="resetMainButton">WYŚLIJ PROŚBĘ</button><button type="button" data-close class="resetSecondaryButton">Wróć do logowania</button></form>';
+  d.innerHTML='<form method="dialog" class="passwordResetForm" id="resetRequestForm"><button type="button" data-close class="resetClose" aria-label="Zamknij">×</button><h2>Poproś o nowe hasło</h2><p>Podaj numer telefonu konta zawodnika. Możesz wpisać numer z +48 lub bez prefiksu. SMS z hasłem wysyła administrator.</p><label for="passwordResetPhone">Numer telefonu</label><input type="tel" id="passwordResetPhone" name="phone" required inputmode="tel" autocomplete="tel" placeholder="np. 500 600 700"><p class="resetFeedback" id="passwordRequestFeedback" role="status" aria-live="polite"></p><button type="submit" class="resetMainButton">WYŚLIJ PROŚBĘ</button><button type="button" data-help class="resetSecondaryButton">Mam konto — poproś administratora o pomoc</button><button type="button" data-register class="resetSecondaryButton">Startuję pierwszy raz — utwórz konto</button><button type="button" data-close class="resetSecondaryButton">Wróć do logowania</button></form>';
   document.body.appendChild(d);
   d.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>d.close()));
   d.addEventListener('close',()=>d.remove(),{once:true});
+  d.querySelector('[data-register]').onclick=()=>{
+    const field=el('regPhone'),section=field?.closest('details');
+    if(!field)return;
+    d.close();
+    if(section)section.open=true;
+    field.focus();
+  };
+  const help=d.querySelector('[data-help]');
+  help.onclick=async()=>{
+    if(busy)return;
+    busy=true;help.disabled=true;
+    const feedback=el('passwordRequestFeedback');
+    try{
+      const out=await post('/api/password-reset/help',{phone:el('passwordResetPhone').value.trim()});
+      feedback.textContent=out.message;help.textContent='Wysłano do administratora';
+    }catch(error){feedback.textContent=error.message;help.disabled=false}
+    finally{busy=false}
+  };
   const form=d.querySelector('form');form.addEventListener('submit',async event=>{
     event.preventDefault();if(busy)return;
     const phone=el('passwordResetPhone').value.trim();
@@ -51,7 +69,7 @@ function openRequest(){
     try{
       const out=await post('/api/password-reset/request',{phone});
       feedback.className='resetFeedback resetFeedbackSuccess';feedback.textContent=out.message||'Jeśli numer ma konto, administrator otrzyma prośbę.';
-      b.textContent='PROŚBA PRZYJĘTA';el('passwordResetPhone').readOnly=true;
+      b.textContent='WYŚLIJ PROŚBĘ';b.disabled=false;
     }catch(e){feedback.className='resetFeedback resetFeedbackError';feedback.textContent=e.message;b.disabled=false;b.textContent='WYŚLIJ PROŚBĘ'}
     finally{busy=false}
   });

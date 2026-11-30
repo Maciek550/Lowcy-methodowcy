@@ -2272,8 +2272,7 @@ self.addEventListener('notificationclick', event => {
   if (path === '/api/login' && method === 'POST') {
     const b = await readBody(req);
     const phone = normalizePhone(b.phone);
-    const { rows } = await pool.query('select * from users where phone=$1 and archived_at is null', [phone]);
-    const u = rows[0];
+    const u = await passwordRecovery.findLogin(pool,phone);
     if (!u || !(await bcrypt.compare(String(b.password||''), u.password_hash))) return sendJson(res, 401, { ok:false, error:'Błędny telefon lub hasło' });
     if(u.password_must_change&&(!u.password_temp_expires_at||Date.now()>new Date(u.password_temp_expires_at).getTime()))return sendJson(res,403,{ok:false,error:'Hasło tymczasowe wygasło. Poproś o nowe hasło.'});
     if(u.role==='JUDGE'&&u.judge_enabled===false)return sendJson(res,403,{ok:false,error:'Konto sędziego jest wyłączone przez administratora'});

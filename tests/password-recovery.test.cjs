@@ -30,7 +30,7 @@ test('V234: known phone creates exactly one pending admin request',async()=>{
   let output,notified=0,inserted=0;
   const route=makeRoute({
     pool:{query:async(sql)=>{
-      if(sql.includes('select id,phone,first_name,last_name'))return {rows:[{id:55,phone:'500600700',first_name:'Anna',last_name:'Nowak'}]};
+      if(sql.includes('select id,phone,first_name,last_name'))return {rows:[{id:55,role:'PLAYER',phone:'500600700',first_name:'Anna',last_name:'Nowak'}]};
       if(sql.includes('select count(*)::int n from password_reset_requests'))return {rows:[{n:0}]};
       if(sql.includes('insert into password_reset_requests')){inserted++;return {rows:[{id:11}]}};
       throw Error('Unexpected SQL '+sql);
@@ -112,4 +112,15 @@ test('prepared SMS can be closed from the request card after returning from the 
   assert.deepEqual(counts,[1,0]);
   assert.match(tile.innerHTML,/Brak oczekujących próśb/);
   assert.doesNotMatch(tile.innerHTML,/data-reset-action="sent"/);
+});
+
+test('equivalent Polish login numbers select one account; existing exact logins survive collisions',async()=>{
+  const {findLogin}=require('../password-recovery.cjs');
+  const local={id:1,phone:'500600700'},international={id:2,phone:'+48500600700'};
+  const pool=rows=>({query:async()=>({rows})});
+  assert.equal(await findLogin(pool([international]),local.phone),international);
+  assert.equal(await findLogin(pool([local]),international.phone),local);
+  assert.equal(await findLogin(pool([local,international]),local.phone),local);
+  assert.equal(await findLogin(pool([local,international]),'48500600700'),null);
+  assert.equal(await findLogin(pool([]),local.phone),null);
 });

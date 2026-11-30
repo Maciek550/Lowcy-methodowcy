@@ -2,14 +2,24 @@
 // V234: operator-mediated recovery. The application never sends SMS itself.
 const crypto=require('crypto');
 const DEFAULT_PASSWORD='12345678';
-const ACK='Jeśli numer jest przypisany do konta zawodnika, prośba trafi do administratora.';
+const ACK='Jeśli numer jest loginem jednego aktywnego zawodnika, administrator może obsłużyć zgłoszenie. Jeśli masz już konto i SMS nie dociera, wybierz pomoc administratora.';
 const ipTraffic=new Map();
 function phoneVariants(raw){
   const clean=String(raw||'').replace(/[\s()\-]/g,'');
+  if(!/^(?:\+?48)?\d{9}$/.test(clean))return [];
   const digits=clean.replace(/^\+/,'');
   const local=digits.startsWith('48')&&digits.length===11?digits.slice(2):digits;
   if(!/^\d{9}$/.test(local))return [];
   return [local,'+48'+local,'48'+local];
+}
+// Use the same comparison for stored and entered Polish phone numbers.
+const loginPhoneSql = "translate(phone, ' ()-' || chr(9), '')";
+async function findLogin(pool, phone){
+  const variants=phoneVariants(phone);
+  const {rows}=await pool.query("select * from users where archived_at is null and "+
+    "(phone=$1 or "+loginPhoneSql+"=any($2::text[])) order by (phone=$1) desc limit 2",[phone,variants]);
+  if(rows[0]?.phone===phone || rows.length===1)return rows[0];
+  return null;
 }
 function smsBody(name,password){
   return 'Łowcy Methodowcy: nowe hasło tymczasowe: '+password+'. Zaloguj się swoim numerem telefonu i od razu zmień hasło w aplikacji. Hasło jest ważne 24 godziny.';
@@ -42,19 +52,27 @@ async function init(pool){
 }
 function makeRoute({pool,bcrypt,readBody,sendJson,requireAdmin,notifyAdmins}){
   return async function passwordResetRoute(req,res,path,method,user){
-    if(path==='/api/password-reset/request'&&method==='POST'){
+    if((path==='/api/password-reset/request'||path==='/api/password-reset/help')&&method==='POST'){
       const b=await readBody(req),phones=phoneVariants(b.phone);
       if(!phones.length)return sendJson(res,400,{ok:false,error:'Podaj poprawny dziewięciocyfrowy numer telefonu.'}),true;
-      if(!allowIp(req))return sendJson(res,200,{ok:true,message:ACK}),true;
-      const q=await pool.query("select id,phone,first_name,last_name from users where phone=any($1::text[]) and role='PLAYER' and archived_at is null order by case when phone=$2 then 0 else 1 end limit 1",[phones,phones[0]]);
-      const person=q.rows[0];
+      if(!allowIp(req))return sendJson(res,429,{ok:false,error:'Za dużo prób. Spróbuj ponownie za 15 minut.'}),true;
+      if(path.endsWith('/help')){
+        await notifyAdmins('PASSWORD_RESET_HELP','Pomoc przy odzyskaniu konta','Zawodnik prosi o weryfikację numeru '+phones[0]+'. Sprawdź login i telefon kontaktowy przed zmianą hasła.',{url:'/admin'});
+        return sendJson(res,200,{ok:true,message:'Wysłano prośbę o ręczną weryfikację do administratora.'}),true;
+      }
+      const q=await pool.query("select id,phone,first_name,last_name,role,archived_at from users where "+loginPhoneSql+"=any($1::text[]) limit 2",[phones]);
+      const person=q.rows.length===1 && q.rows[0].role==='PLAYER' && !q.rows[0].archived_at ? q.rows[0] : null;
       if(person){
         const recent=await pool.query("select count(*)::int n from password_reset_requests where user_id=$1 and created_at>now()-interval '24 hours'",[person.id]);
         if(Number(recent.rows[0]?.n||0)<3){
           const inserted=await pool.query("insert into password_reset_requests(user_id) values($1) on conflict do nothing returning id",[person.id]);
           if(inserted.rows.length){
-            try{await notifyAdmins('PASSWORD_RESET_REQUEST','Prośba o nowe hasło',person.first_name+' '+person.last_name+' prosi o nowe hasło.',{resetRequestId:Number(inserted.rows[0].id),url:'/admin'})}
-            catch(error){console.error('PASSWORD_RESET_NOTIFY_FAILED',error.message)}
+            const notify=()=>notifyAdmins('PASSWORD_RESET_REQUEST','Prośba o nowe hasło',person.first_name+' '+person.last_name+' prosi o nowe hasło.',{resetRequestId:Number(inserted.rows[0].id),url:'/admin'});
+            try{await notify()}catch{
+              // Delivery can fail after the notification was saved. Keep the request in the queue.
+              const saved=await pool.query("select 1 from notifications where type='PASSWORD_RESET_REQUEST' and data->>'resetRequestId'=$1 limit 1",[String(inserted.rows[0].id)]);
+              if(!saved.rowCount)try{await notify()}catch{console.error('PASSWORD_RESET_NOTIFY_FAILED',inserted.rows[0].id)}
+            }
           }
         }
       }
@@ -101,4 +119,4 @@ function makeRoute({pool,bcrypt,readBody,sendJson,requireAdmin,notifyAdmins}){
     return false;
   };
 }
-module.exports={init,makeRoute,phoneVariants,smsBody};
+module.exports={findLogin,init,makeRoute,phoneVariants,smsBody};
