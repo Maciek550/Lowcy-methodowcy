@@ -18,3 +18,6 @@ jobs:
       - run: node --check pzw7/player-registry.cjs
       - run: node pzw7/player-registry.cjs
       - run: if [ -f pzw7/admin-players.js ]; then node --check pzw7/admin-players.js; fi
+      - run: npm install --no-save --no-package-lock playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node pzw7/admin-players.browser.test.cjs
