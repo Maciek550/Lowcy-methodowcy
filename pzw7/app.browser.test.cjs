@@ -36,7 +36,7 @@ const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
     await page.getByLabel('Data',{exact:true}).fill('2026-06-20');
     await page.getByLabel('Dyscyplina',{exact:true}).fill('Method feeder');
     await page.getByLabel('Łowisko',{exact:true}).fill('Testowe łowisko');
-    await page.getByLabel('Status',{exact:true}).selectOption('open');
+    await page.locator('select[name=status]').first().selectOption('open');
     await page.getByLabel('Zaliczane do Grand Prix Koła').check();
     await page.getByRole('button',{name:'Zapisz zawody',exact:true}).click();
     await page.getByRole('heading',{name:'Edycja zawodów'}).waitFor();
