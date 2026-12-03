@@ -18,6 +18,7 @@ const assert=require('node:assert/strict');
   const api=adminApi(store,req=>req.headers.cookie==='pzw7_test=admin');
   const server=createServer(async(req,res)=>{
     if(await api(req,res))return;
+    if(req.url==='/favicon.ico'){res.writeHead(204);res.end();return;}
     if(req.url==='/admin-players.js'){
       res.writeHead(200,{'Content-Type':'text/javascript'});res.end(readFileSync(join(__dirname,'admin-players.js')));return;
     }
