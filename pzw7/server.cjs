@@ -4,7 +4,7 @@ const {DatabaseSync}=require('node:sqlite');
 const {randomBytes,randomUUID,scryptSync,timingSafeEqual,createHash}=require('node:crypto');
 const fs=require('node:fs'),path=require('node:path');
 const {registry}=require('./player-registry.cjs');
-const VERSION='PZW7 0.1.5';
+const VERSION='PZW7 0.1.6';
 const hash=v=>createHash('sha256').update(v).digest('hex');
 const fail=(message,status=400)=>{throw Object.assign(new Error(message),{status})};
 const str=(v,max=200,required=true)=>{
@@ -37,6 +37,12 @@ function createApp({dbFile,adminPassword,secure=true}){
   );
   CREATE TABLE IF NOT EXISTS pzw7_accounts(
     id TEXT PRIMARY KEY, login TEXT NOT NULL UNIQUE COLLATE NOCASE,password_hash TEXT NOT NULL
+  );
+  CREATE TABLE IF NOT EXISTS pzw7_account_requests(
+    id TEXT PRIMARY KEY, login TEXT NOT NULL UNIQUE COLLATE NOCASE,
+    first_name TEXT NOT NULL,last_name TEXT NOT NULL,password_hash TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN('pending','approved','rejected')),
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
   );
   CREATE TABLE IF NOT EXISTS pzw7_sessions(
     token_hash TEXT PRIMARY KEY, role TEXT NOT NULL, account_id TEXT, expires INTEGER NOT NULL
@@ -166,6 +172,26 @@ function createApp({dbFile,adminPassword,secure=true}){
         const pl=get('SELECT id,first_name,last_name,active FROM pzw7_players WHERE account_id=?',s.account_id);
         return send(200,pl?.active?{role:'player',player:pl}:{role:'guest'});
       }
+      if(m==='POST'&&p==='/api/register'){
+        limit(req,'account-register',8);
+        const b=await body(req),login=str(b.login,100),pw=str(b.password,200),first=str(b.first_name,80),last=str(b.last_name,100);
+        if(login.toLowerCase()==='admin'||!/^[a-zA-Z0-9._@+-]{3,100}$/.test(login)||pw.length<12)fail('Login bez spacji, minimum 3 znaki. Hasło minimum 12 znaków.');
+        transaction(()=>{
+          if(get('SELECT id FROM pzw7_accounts WHERE login=?',login)||get('SELECT id FROM pzw7_account_requests WHERE login=?',login))fail('Login jest zajęty lub oczekuje na zatwierdzenie.',409);
+          run('INSERT INTO pzw7_account_requests(id,login,first_name,last_name,password_hash) VALUES(?,?,?,?,?)',randomUUID(),login,first,last,passwordHash(pw));
+        });
+        return send(201,{ok:true,message:'Zgłoszenie konta przyjęte. Administrator musi powiązać je z kartą zawodnika.'});
+      }
+      if(m==='POST'&&p==='/api/player/password'){
+        if(s?.role!=='player')fail('Zaloguj się.',403);
+        limit(req,'password-change',8);
+        const b=await body(req),old=str(b.old_password,200),pw=str(b.password,200);
+        if(pw.length<12)fail('Hasło minimum 12 znaków.');
+        const acc=get('SELECT a.* FROM pzw7_accounts a JOIN pzw7_players p ON p.account_id=a.id WHERE a.id=? AND p.active=1',s.account_id);
+        if(!acc||!passwordOK(old,acc.password_hash))fail('Nieprawidłowe aktualne hasło.',401);
+        transaction(()=>{run('UPDATE pzw7_accounts SET password_hash=? WHERE id=?',passwordHash(pw),acc.id);run('DELETE FROM pzw7_sessions WHERE account_id=?',acc.id);});
+        res.setHeader('Set-Cookie',cookie('',0));return send(200,{ok:true});
+      }
       if(m==='POST'&&p==='/api/login'){
         limit(req,'login',30);const b=await body(req);const login=str(b.login,100),pw=str(b.password,200);
         if(login.toLowerCase()==='admin'){
@@ -197,6 +223,7 @@ function createApp({dbFile,adminPassword,secure=true}){
       }
       if(p.startsWith('/api/admin/')){
         admin();
+        if(m==='GET'&&p==='/api/admin/account-requests')return send(200,all("SELECT id,login,first_name,last_name,status,created_at FROM pzw7_account_requests WHERE status='pending' ORDER BY created_at,id"));
         if(m==='GET'&&p==='/api/admin/players')return send(200,store.list({search:url.searchParams.get('q')||'',activeOnly:url.searchParams.get('active')==='1'}));
         if(m==='GET'&&/^\/api\/admin\/players\/[^/]+$/.test(p))return send(200,store.card(decodeURIComponent(p.split('/')[4])));
         if(m==='GET'&&p==='/api/admin/events')return send(200,events());
@@ -210,10 +237,25 @@ function createApp({dbFile,adminPassword,secure=true}){
           if(p==='/api/admin/import-results/commit')return send(200,transaction(()=>batchResults(b,true)));
           if(p==='/api/admin/players')return send(201,store.addPlayer({first_name:str(b.first_name,80),last_name:str(b.last_name,100)}));
           if(p==='/api/admin/player-status')return send(200,store.setActive(str(b.player_id,100),b.active));
+          if(p==='/api/admin/account-request'){
+            const rid=str(b.request_id,100);
+            transaction(()=>{
+              const r=get("SELECT * FROM pzw7_account_requests WHERE id=? AND status='pending'",rid);
+              if(!r)fail('Zgłoszenie już rozpatrzone.',409);
+              if(b.reject===true){run("UPDATE pzw7_account_requests SET status='rejected',password_hash='' WHERE id=?",rid);return;}
+              const pid=str(b.player_id,100),pl=store.card(pid).profile;
+              if(!pl.active||pl.account_id)fail('Karta jest nieaktywna lub ma już konto.',409);
+              if(get('SELECT id FROM pzw7_accounts WHERE login=?',r.login))fail('Login jest zajęty.',409);
+              const aid=randomUUID();run('INSERT INTO pzw7_accounts VALUES(?,?,?)',aid,r.login,r.password_hash);store.linkAccount(pid,aid);
+              run("UPDATE pzw7_account_requests SET status='approved',password_hash='' WHERE id=?",rid);
+            });
+            return send(200,{ok:true});
+          }
           if(p==='/api/admin/account'){
             const pid=str(b.player_id,100),login=str(b.login,100),pw=str(b.password,200);
             if(login.toLowerCase()==='admin'||!/^[a-zA-Z0-9._@+-]{3,100}$/.test(login)||pw.length<12)fail('Login bez spacji, hasło minimum 12 znaków.');
             const pl=store.card(pid).profile;
+            if(get("SELECT id FROM pzw7_account_requests WHERE login=? AND status='pending'",login))fail('Login oczekuje na zatwierdzenie w zgłoszeniach kont.',409);
             transaction(()=>{if(pl.account_id){run('UPDATE pzw7_accounts SET login=?,password_hash=? WHERE id=?',login,passwordHash(pw),pl.account_id);run('DELETE FROM pzw7_sessions WHERE account_id=?',pl.account_id);}
               else {const aid=randomUUID();run('INSERT INTO pzw7_accounts VALUES(?,?,?)',aid,login,passwordHash(pw));store.linkAccount(pid,aid);}});
             return send(200,{ok:true});

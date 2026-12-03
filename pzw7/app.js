@@ -64,6 +64,7 @@ async function render(view,opts={}){
     else if(view==='profile'&&session.role==='player')await profileView(seq);
     else if(view==='admin'&&session.role==='admin')await adminView(opts.tab||'events',seq,opts.event);
     else if(view==='login')login();
+    else if(view==='register')register();
     else home();
   }catch(e){if(seq===sequence)main.replaceChildren(n('p',e.message,{class:'error'}),button('Spróbuj ponownie',()=>render(view,opts)))}
 }
@@ -89,7 +90,7 @@ function calendarView(rows){
 function home(){
   const title=n('h1');title.append(document.createTextNode('Koło nr 7'),n('br'),document.createTextNode('Warszawa-Ochota'));
   const copy=box('hero-copy',n('div','POLSKI ZWIĄZEK WĘDKARSKI',{class:'eyebrow'}),title,n('p','Zawody wędkarskie i wydarzenia dla dzieci'));
-  const logo=n('img',null,{src:'/icon.svg?v=015',alt:'Logo Koła PZW nr 7 Warszawa-Ochota',class:'hero-logo',width:'220',height:'220'});
+  const logo=n('img',null,{src:'/icon.svg?v=016',alt:'Logo Koła PZW nr 7 Warszawa-Ochota',class:'hero-logo',width:'220',height:'220'});
   const hero=box('hero',copy,logo);
   main.append(hero,calendarView(events.filter(e=>['planned','open','closed'].includes(e.status))));
   const notice=officialNotice();if(notice)main.append(notice);
@@ -193,8 +194,22 @@ async function profileView(seq){
   const c=await api('/api/me');if(seq!==sequence)return;main.append(heading(c.profile.first_name+' '+c.profile.last_name),box('card metric',n('strong',c.starts),info('Starty w zawodach')),heading('Aktualne zapisy','h3'),table(['Data','Zawody','Status'],c.current_registrations.map(r=>[date(r.event_date),r.title,label(r.registration_status)])),heading('Historia','h3'));
   for(const e of c.history){const card=box('card',heading(eventName(e),'h3'),info(e.discipline+' · '+label(e.registration_status)),table(['Tura','Miejsce','Waga'],e.results.map(r=>[r.round_key==='overall'?'Końcowa':r.round_key,r.placing,weight(r.weight_g)])));main.append(card)}
   if(!c.history.length)main.append(empty('Brak historii.'));
+  main.append(passwordPanel());
 }
-function login(){if(location.protocol!=='https:'&&!['127.0.0.1','localhost'].includes(location.hostname)){main.append(heading('Logowanie'),n('p','Logowanie wymaga bezpiecznego połączenia HTTPS.',{class:'error'}),n('a','Przejdź do HTTPS',{href:'https://'+location.host+'/'}));return;}main.append(heading('Logowanie'),box('card',form([field('Login',input('login','','text',true)),field('Hasło',input('password','','password',true))],'Zaloguj',async b=>{await api('/api/login',b);await loadSession();await render(session.role==='admin'?'admin':'home')})))}
+function login(){
+  if(location.protocol!=='https:'&&!['127.0.0.1','localhost'].includes(location.hostname)){main.append(heading('Logowanie'),n('p','Logowanie wymaga bezpiecznego połączenia HTTPS.',{class:'error'}),n('a','Przejdź do HTTPS',{href:'https://'+location.host+'/'}));return;}
+  main.append(heading('Logowanie'),box('card',form([field('Login',input('login','','text',true)),field('Hasło',input('password','','password',true))],'Zaloguj',async b=>{await api('/api/login',b);await loadSession();await render(session.role==='admin'?'admin':'home')}),button('Załóż konto zawodnika',()=>render('register'))));
+}
+function register(){
+  if(location.protocol!=='https:'&&!['127.0.0.1','localhost'].includes(location.hostname)){main.append(heading('Rejestracja'),info('Rejestracja wymaga HTTPS.'));return;}
+  const loginInput=input('login','','text',true),pw=input('password','','password',true),repeat=input('repeat','','password',true);
+  pw.minLength=repeat.minLength=12;
+  main.append(heading('Załóż konto zawodnika'),box('card',info('Konto zostanie powiązane z istniejącą kartą po zatwierdzeniu przez administratora. Nie tworzymy drugiej historii tej samej osoby.'),form([field('Imię',input('first_name','','text',true)),field('Nazwisko',input('last_name','','text',true)),field('Login',loginInput),field('Hasło (minimum 12 znaków)',pw),field('Powtórz hasło',repeat)],'Zgłoś konto',async(b,f)=>{if(b.password!==b.repeat)throw Error('Hasła muszą być identyczne.');const {repeat,...body}=b;const r=await api('/api/register',body);f.reset();main.replaceChildren(heading('Konto zgłoszone'),n('p',r.message,{class:'ok'}),button('Powrót do logowania',()=>render('login')));})));
+}
+function passwordPanel(){
+  const p=input('password','','password',true);p.minLength=12;
+  return box('card',heading('Zmień hasło','h3'),form([field('Obecne hasło',input('old_password','','password',true)),field('Nowe hasło (minimum 12 znaków)',p)],'Zmień hasło',async b=>{await api('/api/player/password',b);await loadSession();await render('login');main.prepend(n('p','Hasło zmienione. Zaloguj się ponownie.',{class:'ok'}));}));
+}
 
 function parseImportRows(raw){
   if(typeof raw!=='string'||raw.length>200000)throw Error('Plik jest za duży.');
@@ -269,7 +284,7 @@ function importResultsPanel(eventId,onSaved){
 }
 
 async function adminView(tab,seq,eventId){
-  const tabs=[['events','Zawody i wyniki'],['players','Baza zawodników'],['gp','Grand Prix']];
+  const tabs=[['events','Zawody i wyniki'],['players','Baza zawodników'],['accounts','Konta zawodników'],['gp','Grand Prix']];
   main.append(heading('Administracja'),box('admin-tabs',...tabs.map(([k,v])=>button(v,()=>render('admin',{tab:k}),tab===k))));
   const root=box('admin-panel');main.append(root);
   const roster=await api('/api/admin/players');if(seq!==sequence)return;
@@ -278,6 +293,14 @@ async function adminView(tab,seq,eventId){
     root.prepend(box('card',heading('Dodaj zawodnika','h3'),form([field('Imię',input('first_name','','text',true)),field('Nazwisko',input('last_name','','text',true))],'Dodaj',async(b,f)=>{await api('/api/admin/players',b);f.reset();await render('admin',{tab:'players'})})));
     const ps=playerSelect(roster),active=select('active',[['true','Aktywny'],['false','Nieaktywny']]);
     root.append(box('card',heading('Status zawodnika','h3'),form([field('Zawodnik',ps),field('Status',active)],'Zapisz status',async b=>{await api('/api/admin/player-status',{player_id:b.player_id,active:b.active==='true'});await render('admin',{tab:'players'})})),box('card',heading('Konto zawodnika','h3'),info('Powiąż login z istniejącą kartą. Zmiana hasła wyloguje stare sesje. Minimum 12 znaków.'),form([field('Zawodnik',playerSelect(roster)),field('Login',input('login','','text',true)),field('Hasło',input('password','','password',true))],'Utwórz / aktualizuj konto',async b=>{await api('/api/admin/account',b);await mounted.refresh()})));
+  }else if(tab==='accounts'){
+    const requests=await api('/api/admin/account-requests');if(seq!==sequence)return;
+    const available=roster.filter(p=>p.active&&!p.account_id);
+    root.append(box('card',heading('Zgłoszenia kont zawodników','h3'),info('Weryfikuj tożsamość przed przypisaniem konta. Wybierz istniejącą kartę zawodnika. Hasła zgłaszających nie są widoczne.'),requests.length?table(['Zawodnik','Login','Powiązanie'],requests.map(r=>{
+      const sel=playerSelect(available);
+      return [r.first_name+' '+r.last_name,r.login,box('actions',sel,button('Zatwierdź konto',async()=>{if(!sel.value)return alert('Wybierz kartę zawodnika.');if(!confirm('Potwierdzasz tożsamość i powiązanie konta?'))return;try{await api('/api/admin/account-request',{request_id:r.id,player_id:sel.value});await render('admin',{tab:'accounts'});}catch(e){alert(e.message)}},true),button('Odrzuć',async()=>{if(!confirm('Odrzucić zgłoszenie konta?'))return;try{await api('/api/admin/account-request',{request_id:r.id,reject:true});await render('admin',{tab:'accounts'});}catch(e){alert(e.message)}}))];
+    })):empty('Brak oczekujących zgłoszeń.')));
+    root.append(box('card',heading('Powiązane konta','h3'),table(['Zawodnik','Status konta'],roster.filter(p=>p.account_id).map(p=>[p.first_name+' '+p.last_name,p.active?'Aktywne':'Nieaktywne'])),button('Zarządzaj kontami w bazie zawodników',()=>render('admin',{tab:'players'}))));
   }else if(tab==='gp'){
     root.append(box('card',heading('Zasady klasyfikacji rocznej','h3'),n('p','Punkty są wprowadzane przy klasyfikacji końcowej. Ustal kierunek dopiero po potwierdzeniu zasad danej dyscypliny i sezonu.',{class:'notice'}),form([field('Rok',input('year',new Date().getFullYear(),'number',true)),field('Dyscyplina',input('discipline','','text',true)),field('Kolejność',select('direction',[['asc','Mniej punktów = lepsze miejsce'],['desc','Więcej punktów = lepsze miejsce']]))],'Zapisz',async b=>{await api('/api/admin/gp-rule',{...b,year:Number(b.year)})})));
   }else{
