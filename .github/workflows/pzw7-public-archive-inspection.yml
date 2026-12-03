@@ -15,18 +15,16 @@ jobs:
           node-version: '24'
       - run: npm install --no-save --no-package-lock playwright
       - run: npx playwright install chromium
-      - name: Read 2011 official results and classifications
+      - name: Read individual 2011 competitions
         run: |
           cat > inspect.cjs <<'JS'
           const {chromium}=require('playwright');
           (async()=>{
             const browser=await chromium.launch();
             const page=await browser.newPage({locale:'pl-PL'});
-            const index='https://pzw7.ompzw.pl/artykul/wyniki-zawodow-i-klasyfikacje-grand-prix-2011-2021';
-            await page.goto(index,{waitUntil:'domcontentloaded',timeout:30000});
-            const targets=await page.locator('table').first().evaluate(t=>[...t.rows].slice(1).flatMap(r=>[...r.cells[1].querySelectorAll('a[href]')].map(a=>({type:r.cells[0].textContent.trim(),url:a.href}))));
+            const targets=["https://pzw7.ompzw.pl/artykul/2011-splawik-nr-1-aleksandrow-03-04-2011","https://pzw7.ompzw.pl/artykul/2011-splawikowe-gluchow-17-04-2011","https://pzw7.ompzw.pl/artykul/2011-splawikowe-grand-prix-kola-wisla-08-05-2011","https://pzw7.ompzw.pl/artykul/2011-splawikowe-mistrzostwa-kola-kanal-miodunski-21-22-05-2011","https://pzw7.ompzw.pl/artykul/2011-wyniki-zawodow-splawikowych-szczesliwice-04-09-2011","https://pzw7.ompzw.pl/artykul/2011-wyniki-zawodow-splawikowych-gp-nieporet-23-10-2011","https://pzw7.ompzw.pl/artykul/2011-spinningowe-serock-30-04-2011","https://pzw7.ompzw.pl/artykul/2011-spinningowe-mistrzostwa-kola-25-06-2011","https://pzw7.ompzw.pl/artykul/2011-wyniki-zawodow-spinningowych-brzoze-male-05-11-2011","https://pzw7.ompzw.pl/artykul/2011-kolowe-mistrzostwa-sekcji-spec","https://pzw7.ompzw.pl/artykul/2011-wyniki-zawodow-gruntowych-z-lodzi-zegrze","https://pzw7.ompzw.pl/artykul/2011-wyniki-gruntowych-zawodow-serock-wieliszew-2011"];
             console.log('TARGETS',JSON.stringify(targets));
-            for(const url of [...new Set(targets.map(x=>x.url))]){
+            for(const url of targets){
               try{
                 console.log('OPEN',url);
                 const r=await page.goto(url,{waitUntil:'domcontentloaded',timeout:30000});
