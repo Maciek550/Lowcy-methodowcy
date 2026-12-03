@@ -1,0 +1,61 @@
+'use strict';
+const assert=require('node:assert/strict');
+const data=require('./archive-2011.json');
+const key=(a,b)=>[a,b].map(s=>s.normalize('NFC').trim().toLocaleLowerCase('pl').replace(/\s+/g,' ')).join('|');
+function schema(db){
+ db.exec(`CREATE TABLE IF NOT EXISTS pzw7_historical_result (
+ player_id TEXT NOT NULL,event_id TEXT NOT NULL,round_key TEXT NOT NULL,source_name TEXT NOT NULL,points REAL,point_label TEXT,note TEXT NOT NULL DEFAULT '',
+ PRIMARY KEY(player_id,event_id,round_key),FOREIGN KEY(player_id,event_id,round_key) REFERENCES pzw7_player_results(player_id,event_id,round_key));
+ CREATE TABLE IF NOT EXISTS pzw7_historical_gp (
+ id TEXT PRIMARY KEY,year INTEGER NOT NULL,discipline TEXT NOT NULL,category TEXT NOT NULL,source_url TEXT NOT NULL,headers_json TEXT NOT NULL,note TEXT NOT NULL,place_label TEXT NOT NULL);
+ CREATE TABLE IF NOT EXISTS pzw7_historical_gp_rows (
+ gp_id TEXT NOT NULL REFERENCES pzw7_historical_gp(id),seq INTEGER NOT NULL,player_id TEXT NOT NULL REFERENCES pzw7_players(id),source_name TEXT NOT NULL,placing INTEGER NOT NULL,points REAL NOT NULL,cells_json TEXT NOT NULL,
+ PRIMARY KEY(gp_id,seq),UNIQUE(gp_id,player_id));`);
+}
+function apply(db,store){
+ const get=(q,...a)=>db.prepare(q).get(...a),all=(q,...a)=>db.prepare(q).all(...a),run=(q,...a)=>db.prepare(q).run(...a);
+ assert.equal(data.events.length,3);assert.equal(data.events.reduce((s,e)=>s+e.rows.length,0),57);
+ assert.equal(data.classifications.reduce((s,c)=>s+c.rows.length,0),129);
+ db.exec('BEGIN IMMEDIATE');
+ try{
+  if(get('SELECT id FROM pzw7_archive_migrations WHERE id=?','historical-2011-batch1')){db.exec('COMMIT');return 'installed';}
+  const index=new Map();
+  for(const p of all('SELECT id,first_name,last_name FROM pzw7_players')){
+   const k=key(p.first_name,p.last_name);if(!index.has(k))index.set(k,[]);index.get(k).push(p.id);
+  }
+  function player(r){
+   const k=key(r.first_name,r.last_name),matches=index.get(k)||[];
+   if(matches.length>1)throw Error('Niejednoznaczna tożsamość w archiwum: '+r.source);
+   if(matches.length===1)return matches[0];
+   const p=store.addPlayer({first_name:r.first_name,last_name:r.last_name});
+   index.set(k,[p.id]);return p.id;
+  }
+  for(const e of data.events){
+   if(get('SELECT id FROM pzw7_player_events WHERE id=? OR (event_date=? AND discipline=?)',e.id,e.event_date,e.discipline))throw Error('Konflikt zawodów archiwalnych');
+   store.upsertEvent({id:e.id,title:e.title,event_date:e.event_date,discipline:e.discipline,status:'finished'});
+   run('INSERT INTO pzw7_event_meta(event_id,venue,gp,source_url,notes) VALUES(?,?,?,?,?)',e.id,e.venue,0,e.source_url,'Archiwalny wynik źródłowy. GP roczny zachowany osobno.');
+   for(const r of e.rows){
+    const id=player(r);
+    store.setResult({player_id:id,event_id:e.id,round_key:'overall',placing:r.placing,weight_g:r.weight_g,source_ref:e.source_url});
+    run('INSERT INTO pzw7_historical_result VALUES(?,?,?,?,?,?,?)',id,e.id,'overall',r.source,r.points??null,e.pointLabel,r.note||'');
+   }
+  }
+  for(const c of data.classifications){
+   run('INSERT INTO pzw7_historical_gp VALUES(?,?,?,?,?,?,?,?)',c.id,c.year,c.discipline,c.category,c.source_url,JSON.stringify(c.headers),c.note,c.placeLabel);
+   for(const [i,r] of c.rows.entries()){
+    assert.equal(r.cells.length,c.headers.length);
+    run('INSERT INTO pzw7_historical_gp_rows VALUES(?,?,?,?,?,?,?)',c.id,i,player(r),r.source,r.placing,r.points,JSON.stringify(r.cells));
+   }
+  }
+  assert.equal(get("SELECT count(*) n FROM pzw7_historical_result WHERE event_id LIKE 'archive-2011-%'").n,57);
+  assert.equal(get("SELECT count(*) n FROM pzw7_historical_gp_rows WHERE gp_id LIKE 'archive-gp-2011-%'").n,129);
+  run('INSERT INTO pzw7_archive_migrations(id) VALUES(?)','historical-2011-batch1');db.exec('COMMIT');return 'installed';
+ }catch(e){try{db.exec('ROLLBACK')}catch{}throw e;}
+}
+function seasons(db){return db.prepare('SELECT DISTINCT year,discipline FROM pzw7_historical_gp ORDER BY year DESC,discipline').all();}
+function classifications(db,year,discipline){
+ const groups=db.prepare('SELECT id,category,headers_json,note FROM pzw7_historical_gp WHERE year=? AND discipline=? ORDER BY CASE category WHEN \'Seniorzy\' THEN 0 WHEN \'Juniorzy\' THEN 1 ELSE 2 END,id').all(year,discipline);
+ return groups.map(g=>({id:g.id,category:g.category,headers:JSON.parse(g.headers_json),note:g.note,rows:db.prepare('SELECT player_id,cells_json FROM pzw7_historical_gp_rows WHERE gp_id=? ORDER BY seq').all(g.id).map(r=>({player_id:r.player_id,cells:JSON.parse(r.cells_json)}))}));
+}
+function history(db,id){return db.prepare('SELECT g.year,g.discipline,g.category,g.place_label,r.placing,r.points FROM pzw7_historical_gp_rows r JOIN pzw7_historical_gp g ON g.id=r.gp_id WHERE r.player_id=? ORDER BY g.year DESC,g.discipline,g.category').all(id);}
+module.exports={schema,apply,seasons,classifications,history};

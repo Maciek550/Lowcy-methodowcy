@@ -59,7 +59,7 @@ async function render(view,opts={}){
     if(view==='home')home();
     else if(view==='events')eventView();
     else if(view==='results')await resultsView(opts.event,seq);
-    else if(view==='gp')gpView();
+    else if(view==='gp')await gpView(seq);
     else if(view==='points')await pointsView(seq);
     else if(view==='profile'&&session.role==='player')await profileView(seq);
     else if(view==='admin'&&session.role==='admin')await adminView(opts.tab||'events',seq,opts.event);
@@ -90,7 +90,7 @@ function calendarView(rows){
 function home(){
   const title=n('h1');title.append(document.createTextNode('Koło nr 7'),n('br'),document.createTextNode('Warszawa-Ochota'));
   const copy=box('hero-copy',n('div','POLSKI ZWIĄZEK WĘDKARSKI',{class:'eyebrow'}),title,n('p','Zawody wędkarskie i wydarzenia dla dzieci'));
-  const logo=n('img',null,{src:'/logo.avif?v=018',alt:'Logo Koła PZW nr 7 Warszawa-Ochota',class:'hero-logo',width:'220',height:'220'});
+  const logo=n('img',null,{src:'/logo.avif?v=019',alt:'Logo Koła PZW nr 7 Warszawa-Ochota',class:'hero-logo',width:'220',height:'220'});
   const hero=box('hero',copy,logo);
   main.append(hero,calendarView(events.filter(e=>['planned','open','closed'].includes(e.status))));
   const notice=officialNotice();if(notice)main.append(notice);
@@ -137,6 +137,10 @@ async function resultsView(selected,seq){
           rows=items.map(x=>{const p=t1.get(x.player_id),q=t2.get(x.player_id);return [x.placing,x.first_name+' '+x.last_name,p?.station||'—',p?.sector_points,weight(p?.weight_g),q?.station||'—',q?.sector_points,weight(q?.weight_g),x.sector_points,weight(x.weight_g),x.player_id];});
         }else if(rich&&items.some(x=>x.station)){
           headers=['Miejsce','Zawodnik','Sektor / stan.','Pkt sektorowe','Waga'];rows=items.map(x=>[x.placing,x.first_name+' '+x.last_name,x.station||'—',x.sector_points,weight(x.weight_g),x.player_id]);
+        }else if(items.some(x=>x.historical_points!=null||x.historical_note)){
+          const hasPoints=items.some(x=>x.historical_points!=null),hasNote=items.some(x=>x.historical_note);
+          headers=['Miejsce','Zawodnik',...(hasPoints?[items.find(x=>x.point_label)?.point_label||'Punkty']:[]),'Waga',...(hasNote?['Uwagi']:[])];
+          rows=items.map(x=>[x.placing,x.source_name||x.first_name+' '+x.last_name,...(hasPoints?[x.historical_points]:[]),weight(x.weight_g),...(hasNote?[x.historical_note||'']:[]),x.player_id]);
         }else rows=items.map(x=>[x.placing,x.first_name+' '+x.last_name,weight(x.weight_g),x.player_id]);
         detail.append(heading(round==='overall'?'Klasyfikacja końcowa':roundLabel(round),'h4'),table(headers,rows,headers.length));
       }
@@ -146,13 +150,19 @@ async function resultsView(selected,seq){
   function update(){generation++;detail.hidden=true;const visible=f.filter();content.replaceChildren(...(visible.length?visible.map(e=>box('card event',heading(e.title,'h3'),info(date(e.event_date)+' · '+e.discipline),button('Otwórz wyniki',()=>show(e.id),true))):[empty('Brak wyników w tym zakresie.')]))}
   f.y.onchange=f.d.onchange=update;update();if(target)await show(target.id);
 }
-function gpView(){
-  const rows=events.filter(e=>e.gp),years=[...new Set(rows.map(e=>e.event_date.slice(0,4)))].sort().reverse(),ds=[...new Set(rows.map(e=>e.discipline))].sort();
+async function gpView(seq){
+  const archive=await api('/api/gp-seasons');if(seq!==sequence)return;
+  const rows=events.filter(e=>e.gp),years=[...new Set([...rows.map(e=>e.event_date.slice(0,4)),...archive.map(e=>String(e.year))])].sort().reverse(),ds=[...new Set([...rows.map(e=>e.discipline),...archive.map(e=>e.discipline)])].sort();
   main.append(heading('Grand Prix Koła'));
   if(!years.length){main.append(empty('Nie dodano jeszcze zawodów zaliczanych do Grand Prix.'));return}
   const year=select('year',years.map(x=>[x,x]),years[0]),discipline=select('discipline',ds.map(x=>[x,x]),ds[0]),detail=box('card');main.append(box('toolbar',field('Sezon',year),field('Dyscyplina',discipline)),detail);let ticket=0;
   async function update(){const t=++ticket;detail.replaceChildren(info('Odczyt klasyfikacji…'));try{const r=await api('/api/gp?year='+year.value+'&discipline='+encodeURIComponent(discipline.value));if(t!==ticket||current!=='gp')return;
     detail.replaceChildren(heading('Sezon '+r.year+' · '+r.discipline,'h3'),info(r.rounds.length+' zakończonych zawodów zaliczanych do GP'));
+    if(r.archive?.length){
+      detail.replaceChildren(heading('Sezon '+r.year+' · '+r.discipline,'h3'),info('Archiwalna klasyfikacja opublikowana przez koło.'));
+      for(const c of r.archive){if(c.category)detail.append(heading(c.category,'h4'));detail.append(table(c.headers,c.rows.map(x=>[...x.cells,x.player_id]),c.headers.length),info(c.note));}
+      return;
+    }
     if(!r.rule)detail.append(n('p','Nie ustalono zasad kolejności punktowej – tabela nie jest klasyfikacją końcową.',{class:'notice'}));
     detail.append(table(['Miejsce','Zawodnik','Punkty','Starty'],r.rows.map(x=>[x.placing,x.first_name+' '+x.last_name,x.points,x.starts,x.player_id]),4),heading('Zawody cyklu','h4'),...r.rounds.map(e=>box('actions',n('span',eventName(e)),button('Wyniki',()=>showResults(e.id)))));
   }catch(e){if(t===ticket)detail.replaceChildren(n('p',e.message,{class:'error'}))}}
@@ -162,6 +172,7 @@ async function profileView(seq){
   const c=await api('/api/me');if(seq!==sequence)return;main.append(heading(c.profile.first_name+' '+c.profile.last_name),box('card metric',n('strong',c.starts),info('Starty w zawodach')),heading('Aktualne zapisy','h3'),table(['Data','Zawody','Status'],c.current_registrations.map(r=>[date(r.event_date),r.title,label(r.registration_status)])),heading('Historia','h3'));
   for(const e of c.history){const card=box('card',heading(eventName(e),'h3'),info(e.discipline+' · '+label(e.registration_status)),table(['Tura','Miejsce','Waga'],e.results.map(r=>[r.round_key==='overall'?'Końcowa':r.round_key,r.placing,weight(r.weight_g)])));main.append(card)}
   if(!c.history.length)main.append(empty('Brak historii.'));
+  if(c.historical_gp?.length)main.append(heading('Klasyfikacje roczne GPx','h3'),table(['Sezon','Dyscyplina','Kategoria','Miejsce / Lp.','Punkty'],c.historical_gp.map(x=>[x.year,x.discipline,x.category,x.placing,x.points])));
   main.append(passwordPanel());
 }
 function login(){

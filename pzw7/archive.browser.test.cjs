@@ -8,7 +8,7 @@ const {data,validate}=require('./archive-import.cjs');
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'pzw7-archive-')),dbFile=path.join(dir,'archive.sqlite'),pw='test-archive-admin-123';
   let app,browser;
   try{
-    app=createApp({dbFile,adminPassword:pw,secure:false,importArchive:true});
+    app=createApp({dbFile,adminPassword:pw,secure:false,importArchive:true,importHistorical:false});
     const roster=app.store.list();assert.equal(roster.length,28);assert(roster.every(p=>p.starts===1&&p.account_id===null));
     await new Promise(resolve=>app.server.listen(0,'127.0.0.1',resolve));
     const base='http://127.0.0.1:'+app.server.address().port;
@@ -35,11 +35,11 @@ const {data,validate}=require('./archive-import.cjs');
     await page.getByRole('button',{name:'Wyniki',exact:true}).click();await page.getByRole('button',{name:'Otwórz wyniki',exact:true}).click();await page.locator('tr.mine').first().waitFor();
     assert.equal(await page.locator('tr.mine').count(),3);assert.deepEqual(errors,[]);
     await browser.close();browser=null;await new Promise(resolve=>app.server.close(resolve));app.db.close();
-    app=createApp({dbFile,adminPassword:pw,secure:false,importArchive:true});assert.equal(app.store.list().length,28);assert.equal(app.store.card(pid).starts,1);assert(app.store.card(pid).profile.account_id);
+    app=createApp({dbFile,adminPassword:pw,secure:false,importArchive:true,importHistorical:false});assert.equal(app.store.list().length,28);assert.equal(app.store.card(pid).starts,1);assert(app.store.card(pid).profile.account_id);
     app.db.close();app=null;
     const conflictFile=path.join(dir,'conflict.sqlite');app=createApp({dbFile:conflictFile,adminPassword:pw,secure:false});
     app.store.addPlayer({first_name:data.rows[0].first_name,last_name:data.rows[0].last_name});app.db.close();
-    app=createApp({dbFile:conflictFile,adminPassword:pw,secure:false,importArchive:true});
+    app=createApp({dbFile:conflictFile,adminPassword:pw,secure:false,importArchive:true,importHistorical:false});
     assert.equal(app.store.list().length,1);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_events').get().n,0);
     console.log('PASS: archive 28 participants, 84 results, 1,335,028g, exact detail, idempotency, conflict safety, account linkage and highlight');
   }finally{if(browser)await browser.close();if(app){if(app.server.listening)await new Promise(resolve=>app.server.close(resolve));try{app.db.close()}catch{}}fs.rmSync(dir,{recursive:true,force:true});}
