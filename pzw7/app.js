@@ -114,7 +114,7 @@ async function profileView(seq){
   for(const e of c.history){const card=box('card',heading(eventName(e),'h3'),info(e.discipline+' · '+label(e.registration_status)),table(['Tura','Miejsce','Waga'],e.results.map(r=>[r.round_key==='overall'?'Końcowa':r.round_key,r.placing,weight(r.weight_g)])));main.append(card)}
   if(!c.history.length)main.append(empty('Brak historii.'));
 }
-function login(){main.append(heading('Logowanie'),box('card',form([field('Login',input('login','','text',true)),field('Hasło',input('password','','password',true))],'Zaloguj',async b=>{await api('/api/login',b);await loadSession();await render(session.role==='admin'?'admin':'home')})))}
+function login(){if(location.protocol!=='https:'&&!['127.0.0.1','localhost'].includes(location.hostname)){main.append(heading('Logowanie'),n('p','Logowanie wymaga bezpiecznego połączenia HTTPS.',{class:'error'}),n('a','Przejdź do HTTPS',{href:'https://'+location.host+'/'}));return;}main.append(heading('Logowanie'),box('card',form([field('Login',input('login','','text',true)),field('Hasło',input('password','','password',true))],'Zaloguj',async b=>{await api('/api/login',b);await loadSession();await render(session.role==='admin'?'admin':'home')})))}
 async function adminView(tab,seq,eventId){
   const tabs=[['events','Zawody i wyniki'],['players','Baza zawodników'],['gp','Grand Prix']];
   main.append(heading('Administracja'),box('admin-tabs',...tabs.map(([k,v])=>button(v,()=>render('admin',{tab:k}),tab===k))));
