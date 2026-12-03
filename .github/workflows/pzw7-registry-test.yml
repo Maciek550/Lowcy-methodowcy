@@ -21,3 +21,5 @@ jobs:
       - run: npm install --no-save --no-package-lock playwright
       - run: npx playwright install --with-deps chromium
       - run: node pzw7/admin-players.browser.test.cjs
+      - run: node --check pzw7/server.cjs && node --check pzw7/app.js
+      - run: node pzw7/app.browser.test.cjs
