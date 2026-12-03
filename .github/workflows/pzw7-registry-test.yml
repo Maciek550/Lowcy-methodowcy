@@ -63,7 +63,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          d=kolo7-ochota.lowcymethodowcy.smallhost.pl
+          d=pzw7.lowcymethodowcy.smallhost.pl
           ok=0
           for i in $(seq 1 12); do
             if curl -fsSL --max-time 12 "http://$d/health" -o /tmp/pzw7-health.json && node -e 'let j=require("/tmp/pzw7-health.json");process.exit(j.ok&&j.version==="PZW7 0.1.1"&&j.adminConfigured?0:1)'; then ok=1;break;fi
@@ -72,7 +72,7 @@ jobs:
           done
           test "$ok" = 1
           if ! curl -fsS --max-time 20 "https://$d/health" -o /tmp/pzw7-tls.json; then
-            sshpass -e ssh -o StrictHostKeyChecking=yes lowcymethodowcy@s3.small.pl 'set -eu; d=kolo7-ochota.lowcymethodowcy.smallhost.pl; test "$(cat "$HOME/pzw7-independent/PZW7-OWNED")" = "$d"; devil ssl www add 128.204.223.38 le le "$d"'
+            sshpass -e ssh -o StrictHostKeyChecking=yes lowcymethodowcy@s3.small.pl 'set -eu; d=pzw7.lowcymethodowcy.smallhost.pl; test "$(cat "$HOME/pzw7-independent/PZW7-ALIAS-OWNED")" = "$d"; devil ssl www add 128.204.223.38 le le "$d"'
           fi
           ok=0
           for i in $(seq 1 12); do
@@ -87,27 +87,20 @@ jobs:
           test "$(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 "https://$d/api/admin/players")" = 403
           echo PZW7_HTTPS_HEALTH_PUBLIC_DATA_AND_ADMIN_ACCESS_CONTROL_OK
 
-      - name: Configure PZW7 short address with existing database
+
+      - name: Retire old application address only after PZW7 is verified
         shell: bash
         run: |
           set -euo pipefail
-          bash -n pzw7/short-address.sh
-          sshpass -e ssh -o StrictHostKeyChecking=yes lowcymethodowcy@s3.small.pl 'bash -s' < pzw7/short-address.sh
-          d=pzw7.lowcymethodowcy.smallhost.pl
+          bash -n pzw7/retire-old-address.sh
+          sshpass -e ssh -o StrictHostKeyChecking=yes lowcymethodowcy@s3.small.pl 'bash -s' < pzw7/retire-old-address.sh
           old=kolo7-ochota.lowcymethodowcy.smallhost.pl
-          if ! curl -fsS --max-time 20 "https://$d/health" -o /tmp/pzw7-alias-health.json; then
-            sshpass -e ssh -o StrictHostKeyChecking=yes lowcymethodowcy@s3.small.pl 'set -eu; d=pzw7.lowcymethodowcy.smallhost.pl; test "$(cat "$HOME/pzw7-independent/PZW7-ALIAS-OWNED")" = "$d"; devil ssl www add 128.204.223.38 le le "$d"'
-          fi
           ok=0
-          for i in $(seq 1 12); do
-            if curl -fsS --max-time 12 "https://$d/health" -o /tmp/pzw7-alias-health.json && node -e 'let j=require("/tmp/pzw7-alias-health.json");process.exit(j.ok&&j.version==="PZW7 0.1.1"&&j.adminConfigured?0:1)'; then ok=1;break;fi
-            sleep 4
+          for i in $(seq 1 10); do
+            status="$(curl -sS --max-time 12 -o /dev/null -D /tmp/pzw7-old-headers -w '%{http_code}' "https://$old/" || true)"
+            if [ "$status" = 301 ] && grep -iq '^location: https://pzw7.lowcymethodowcy.smallhost.pl/' /tmp/pzw7-old-headers; then ok=1;break;fi
+            sleep 3
           done
           test "$ok" = 1
-          curl -fsS --max-time 20 "https://$d/" -o /tmp/pzw7-alias.html
-          grep -Fq '<title>PZW7 0.1.1</title>' /tmp/pzw7-alias.html
-          curl -fsS --max-time 20 "https://$d/api/events" -o /tmp/pzw7-alias-events.json
-          curl -fsS --max-time 20 "https://$old/api/events" -o /tmp/pzw7-old-events.json
-          cmp /tmp/pzw7-alias-events.json /tmp/pzw7-old-events.json
-          test "$(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 "https://$d/api/admin/players")" = 403
-          echo PZW7_SHORT_ADDRESS_HTTPS_AND_SHARED_DATA_OK
+          test "$(curl -sS -X POST -o /dev/null -w '%{http_code}' --max-time 15 "https://$old/api/login")" = 410
+          echo PZW7_ONE_CANONICAL_ADDRESS_OK

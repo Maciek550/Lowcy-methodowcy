@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 umask 077
-domain='kolo7-ochota.lowcymethodowcy.smallhost.pl'
+domain='pzw7.lowcymethodowcy.smallhost.pl'
 private="$HOME/pzw7-independent"
 target="$HOME/domains/$domain/public_nodejs"
 release="$private/incoming"
@@ -17,12 +17,12 @@ grep -Fq '<title>PZW7 0.1.1</title>' "$release/index.html"
 current="$(devil www list | awk -v d="$domain" '$1==d {print $2}')"
 if [ -n "$current" ]; then
   test "$current" = nodejs
-  test -f "$private/PZW7-OWNED" || { echo UNKNOWN_DOMAIN_ABORT; exit 4; }
-  test "$(cat "$private/PZW7-OWNED")" = "$domain"
+  test -f "$private/PZW7-ALIAS-OWNED" || { echo UNKNOWN_DOMAIN_ABORT; exit 4; }
+  test "$(cat "$private/PZW7-ALIAS-OWNED")" = "$domain"
 else
   test ! -e "$HOME/domains/$domain" || { echo UNKNOWN_TARGET_ABORT; exit 5; }
   devil www add "$domain" nodejs /usr/local/bin/node24 production
-  printf '%s\n' "$domain" > "$private/PZW7-OWNED"
+  printf '%s\n' "$domain" > "$private/PZW7-ALIAS-OWNED"
 fi
 test -d "$target" && test ! -L "$target"
 mkdir -p "$private/data" "$private/backups"
