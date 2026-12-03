@@ -1,0 +1,160 @@
+import {mountAdminPlayers} from './admin-players.js';
+const $=id=>document.getElementById(id);
+const main=$('main'),nav=$('navigation');
+let session={role:'guest'},events=[],current='home',dispose=null,sequence=0;
+const statuses={planned:'Planowane',open:'Zapisy otwarte',closed:'Zapisy zamknięte',finished:'Zakończone',cancelled:'Odwołane',pending:'Oczekuje',confirmed:'Potwierdzony',withdrawn:'Wycofany',reserve:'Rezerwa',approved:'Zaakceptowane',rejected:'Odrzucone'};
+const label=s=>statuses[s]||s||'—';
+const date=s=>s?.split('-').reverse().join('.')||'—';
+const weight=v=>v==null?'—':new Intl.NumberFormat('pl-PL').format(v)+' g';
+const n=(tag,text,attrs={})=>{const el=document.createElement(tag);if(text!=null)el.textContent=String(text);for(const [k,v] of Object.entries(attrs))if(v!=null)el.setAttribute(k,String(v));return el};
+const box=(cls,...children)=>{const a=n('div',null,{class:cls});a.append(...children);return a};
+const button=(text,fn,primary=false)=>{const b=n('button',text,{type:'button',class:primary?'primary':null});b.addEventListener('click',fn);return b};
+const empty=text=>n('p',text,{class:'empty'});
+const heading=(text,tag='h2')=>n(tag,text);
+const info=text=>n('p',text,{class:'muted'});
+const field=(labelText,element)=>{const l=n('label',labelText,{class:'field'});l.append(element);return l};
+function input(name,value='',type='text',required=false){const e=n('input',null,{name,type});e.value=value??'';e.required=required;return e}
+function select(name,options,value=''){const e=n('select',null,{name});for(const [k,v] of options)e.append(n('option',v,{value:k}));e.value=value;if(e.selectedIndex<0&&e.options.length)e.selectedIndex=0;return e}
+function checkbox(name,text,checked=false){const e=n('input',null,{type:'checkbox',name});e.checked=checked;const l=n('label',text,{class:'check'});l.prepend(e);return l}
+function data(form){return Object.fromEntries(new FormData(form))}
+async function api(path,body){
+  const res=await fetch(path,{credentials:'same-origin',cache:'no-store',...(body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})});
+  const result=await res.json();if(!res.ok)throw new Error(result.error||'Błąd połączenia.');return result;
+}
+function form(fields,submit,onSubmit){
+  const f=n('form');const status=n('p','',{role:'status'});const b=n('button',submit,{type:'submit',class:'primary'});
+  f.append(box('formgrid',...fields,box('actions',b)),status);
+  f.addEventListener('submit',async e=>{e.preventDefault();b.disabled=true;status.textContent='';try{await onSubmit(data(f),f);status.textContent='Zapisano.';status.className='ok';}catch(err){status.textContent=err.message;status.className='error';}finally{b.disabled=false}});
+  return f;
+}
+function table(headers,rows,playerIndex=-1){
+  if(!rows.length)return empty('Brak danych.');
+  const t=n('table'),h=n('thead'),tr=n('tr');headers.forEach(x=>tr.append(n('th',x,{scope:'col'})));h.append(tr);t.append(h);const b=n('tbody');
+  for(const row of rows){const r=n('tr');if(playerIndex>=0&&row[playerIndex]===session.player?.id)r.className='mine';row.forEach((v,i)=>{if(i===playerIndex)return;const cell=n('td');cell.append(v instanceof Node?v:document.createTextNode(String(v??'—')));r.append(cell)});b.append(r)}t.append(b);return box('scroll',t)
+}
+const playerOptions=rows=>[['','Wybierz zawodnika'],...rows.map(p=>[p.id,p.last_name+' '+p.first_name+(p.active?'':' (nieaktywny)')+' · '+p.id.slice(0,6)])];
+function playerSelect(rows,selected=''){const e=select('player_id',playerOptions(rows),selected);e.required=true;return e}
+const eventName=e=>date(e.event_date)+' · '+e.title;
+function eventSelect(rows,selected=''){return select('event_id',rows.map(e=>[e.id,eventName(e)]),selected)}
+function selectFilter(rows,defaultYear='',defaultDiscipline=''){
+  const years=[...new Set(rows.map(e=>e.event_date.slice(0,4)))].sort().reverse();
+  const disciplines=[...new Set(rows.map(e=>e.discipline))].sort((a,b)=>a.localeCompare(b,'pl'));
+  const y=select('year',[['','Wszystkie lata'],...years.map(x=>[x,x])],defaultYear);
+  const d=select('discipline',[['','Wszystkie dyscypliny'],...disciplines.map(x=>[x,x])],defaultDiscipline);
+  return {y,d,ui:box('toolbar',field('Rok',y),field('Dyscyplina',d)),filter:()=>rows.filter(e=>(!y.value||e.event_date.startsWith(y.value))&&(!d.value||e.discipline===d.value))};
+}
+function eventCard(e){
+  const c=box('card event',box('actions',n('span',label(e.status),{class:'tag'}),...(e.gp?[n('span','Grand Prix Koła',{class:'tag gp'})]:[])),heading(e.title,'h3'),n('p',date(e.event_date)+' · '+e.discipline),info(e.venue||'Łowisko nieokreślone'));
+  if(e.notes)c.append(n('p',e.notes));
+  if(e.status==='open')c.append(button('Zapisz się',()=>signup(e),true));
+  if(e.status==='finished')c.append(button('Zobacz wyniki',()=>showResults(e.id),true));
+  return c;
+}
+async function loadSession(){session=await api('/api/session');$('account-status').textContent=session.role==='admin'?'Administrator':session.player?session.player.first_name+' '+session.player.last_name:'Gość';$('account-button').textContent=session.role==='guest'?'Zaloguj':'Wyloguj';nav.querySelector('[data-view=admin]').hidden=session.role!=='admin';nav.querySelector('[data-view=profile]').hidden=session.role!=='player'}
+function setNav(view){current=view;for(const b of nav.querySelectorAll('button')){if(b.dataset.view===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}}
+async function render(view,opts={}){
+  if(dispose){dispose();dispose=null}const seq=++sequence;setNav(view);main.replaceChildren(info('Odczyt danych…'));
+  try{
+    events=await api('/api/events');if(seq!==sequence)return;main.replaceChildren();
+    if(view==='home')home();
+    else if(view==='events')eventView();
+    else if(view==='results')await resultsView(opts.event,seq);
+    else if(view==='gp')gpView();
+    else if(view==='profile'&&session.role==='player')await profileView(seq);
+    else if(view==='admin'&&session.role==='admin')await adminView(opts.tab||'events',seq,opts.event);
+    else if(view==='login')login();
+    else home();
+  }catch(e){if(seq===sequence)main.replaceChildren(n('p',e.message,{class:'error'}),button('Spróbuj ponownie',()=>render(view,opts)))}
+}
+function home(){
+  const upcoming=events.filter(e=>['planned','open','closed'].includes(e.status)).sort((a,b)=>a.event_date.localeCompare(b.event_date));
+  const finished=events.filter(e=>e.status==='finished');
+  const hero=box('hero',n('div','SPORT WĘDKARSKI',{class:'eyebrow'}),heading('Zawody, wyniki i Grand Prix Koła nr 7'),n('p','Jedno miejsce na kalendarz zawodów, zapisy, archiwum wyników i klasyfikacje roczne.'),box('actions',button('Kalendarz zawodów',()=>render('events')),button('Archiwum wyników',()=>render('results'))));
+  const metric=(v,t)=>box('card metric',n('strong',v),n('span',t));
+  main.append(hero,box('grid',metric(upcoming.length,'Nadchodzące zawody'),metric(finished.length,'Zakończone zawody'),metric(new Set(events.map(e=>e.discipline)).size,'Dyscypliny')),heading('Najbliższe zawody','h3'),upcoming.length?box('grid',...upcoming.slice(0,3).map(eventCard)):empty('Kalendarz nie zawiera jeszcze nadchodzących zawodów.'),heading('Ostatnie wyniki','h3'),finished.length?box('grid',...finished.slice(0,3).map(eventCard)):empty('Archiwum oczekuje na zweryfikowane wyniki.'));
+}
+function eventView(){
+  main.append(heading('Zawody'));const f=selectFilter(events),content=box('grid');const update=()=>{const rows=f.filter().sort((a,b)=>a.event_date.localeCompare(b.event_date));content.replaceChildren(...(rows.length?rows.map(eventCard):[empty('Brak zawodów w tym zakresie.')]))};main.append(f.ui,content);f.y.onchange=f.d.onchange=update;update();
+}
+function signup(e){
+  const seq=++sequence;main.replaceChildren(heading('Zapisy na zawody'),box('card',heading(e.title,'h3'),info(date(e.event_date)+' · '+e.discipline)));
+  const fields=session.role==='player'?[info('Zapis na podstawie powiązanego konta: '+session.player.first_name+' '+session.player.last_name)]:[field('Imię i nazwisko',input('name','','text',true)),field('Kontakt dla organizatora',input('contact','','text',true)),info('Dane kontaktowe widzi wyłącznie administrator. Zgłoszenie wymaga potwierdzenia.')];
+  main.append(box('card',form(fields,'Wyślij zgłoszenie',async b=>{const r=await api('/api/signup',{event_id:e.id,...b});if(seq===sequence)main.replaceChildren(heading('Zgłoszenie'),n('p',r.message,{class:'ok'}),button('Powrót do zawodów',()=>render('events')))})));
+}
+const showResults=id=>render('results',{event:id});
+async function resultsView(selected,seq){
+  const rows=events.filter(e=>e.status==='finished'),target=rows.find(e=>e.id===selected),f=selectFilter(rows,target?.event_date.slice(0,4)||'',target?.discipline||'');
+  main.append(heading('Wyniki'),f.ui);
+  const content=box('grid'),detail=box('card');detail.hidden=true;main.append(content,detail);
+  let generation=0;
+  async function show(id){const token=++generation;detail.hidden=false;detail.replaceChildren(info('Odczyt wyników…'));
+    try{const r=await api('/api/results?event='+encodeURIComponent(id));if(seq!==sequence||token!==generation)return;
+      detail.replaceChildren(heading(r.event.title,'h3'),info(date(r.event.event_date)+' · '+r.event.discipline),...(r.event.source_url?[n('a','Źródło wyników',{href:r.event.source_url,target:'_blank',rel:'noopener noreferrer'})]:[]));
+      for(const round of [...new Set(r.rows.map(x=>x.round_key))]){detail.append(heading(round==='overall'?'Klasyfikacja końcowa':round,'h4'),table(['Miejsce','Zawodnik','Waga'],r.rows.filter(x=>x.round_key===round).map(x=>[x.placing,x.first_name+' '+x.last_name,weight(x.weight_g),x.player_id]),3))}
+      if(!r.rows.length)detail.append(empty('Brak opublikowanych pozycji.'));
+    }catch(e){if(seq===sequence&&token===generation)detail.replaceChildren(n('p',e.message,{class:'error'}))}
+  }
+  function update(){generation++;detail.hidden=true;const visible=f.filter();content.replaceChildren(...(visible.length?visible.map(e=>box('card event',heading(e.title,'h3'),info(date(e.event_date)+' · '+e.discipline),button('Otwórz wyniki',()=>show(e.id),true))):[empty('Brak wyników w tym zakresie.')]))}
+  f.y.onchange=f.d.onchange=update;update();if(target)await show(target.id);
+}
+function gpView(){
+  const rows=events.filter(e=>e.gp),years=[...new Set(rows.map(e=>e.event_date.slice(0,4)))].sort().reverse(),ds=[...new Set(rows.map(e=>e.discipline))].sort();
+  main.append(heading('Grand Prix Koła'));
+  if(!years.length){main.append(empty('Nie dodano jeszcze zawodów zaliczanych do Grand Prix.'));return}
+  const year=select('year',years.map(x=>[x,x]),years[0]),discipline=select('discipline',ds.map(x=>[x,x]),ds[0]),detail=box('card');main.append(box('toolbar',field('Sezon',year),field('Dyscyplina',discipline)),detail);let ticket=0;
+  async function update(){const t=++ticket;detail.replaceChildren(info('Odczyt klasyfikacji…'));try{const r=await api('/api/gp?year='+year.value+'&discipline='+encodeURIComponent(discipline.value));if(t!==ticket||current!=='gp')return;
+    detail.replaceChildren(heading('Sezon '+r.year+' · '+r.discipline,'h3'),info(r.rounds.length+' zakończonych zawodów zaliczanych do GP'));
+    if(!r.rule)detail.append(n('p','Nie ustalono zasad kolejności punktowej – tabela nie jest klasyfikacją końcową.',{class:'notice'}));
+    detail.append(table(['Miejsce','Zawodnik','Punkty','Starty'],r.rows.map(x=>[x.placing,x.first_name+' '+x.last_name,x.points,x.starts,x.player_id]),4),heading('Zawody cyklu','h4'),...r.rounds.map(e=>box('actions',n('span',eventName(e)),button('Wyniki',()=>showResults(e.id)))));
+  }catch(e){if(t===ticket)detail.replaceChildren(n('p',e.message,{class:'error'}))}}
+  year.onchange=discipline.onchange=update;update();
+}
+async function profileView(seq){
+  const c=await api('/api/me');if(seq!==sequence)return;main.append(heading(c.profile.first_name+' '+c.profile.last_name),box('card metric',n('strong',c.starts),info('Starty w zawodach')),heading('Aktualne zapisy','h3'),table(['Data','Zawody','Status'],c.current_registrations.map(r=>[date(r.event_date),r.title,label(r.registration_status)])),heading('Historia','h3'));
+  for(const e of c.history){const card=box('card',heading(eventName(e),'h3'),info(e.discipline+' · '+label(e.registration_status)),table(['Tura','Miejsce','Waga'],e.results.map(r=>[r.round_key==='overall'?'Końcowa':r.round_key,r.placing,weight(r.weight_g)])));main.append(card)}
+  if(!c.history.length)main.append(empty('Brak historii.'));
+}
+function login(){main.append(heading('Logowanie'),box('card',form([field('Login',input('login','','text',true)),field('Hasło',input('password','','password',true))],'Zaloguj',async b=>{await api('/api/login',b);await loadSession();await render(session.role==='admin'?'admin':'home')})))}
+async function adminView(tab,seq,eventId){
+  const tabs=[['events','Zawody i wyniki'],['players','Baza zawodników'],['gp','Grand Prix']];
+  main.append(heading('Administracja'),box('admin-tabs',...tabs.map(([k,v])=>button(v,()=>render('admin',{tab:k}),tab===k))));
+  const root=box('admin-panel');main.append(root);
+  const roster=await api('/api/admin/players');if(seq!==sequence)return;
+  if(tab==='players'){
+    const view=box('card');root.append(view);const mounted=mountAdminPlayers(view);dispose=mounted.dispose;
+    root.prepend(box('card',heading('Dodaj zawodnika','h3'),form([field('Imię',input('first_name','','text',true)),field('Nazwisko',input('last_name','','text',true))],'Dodaj',async(b,f)=>{await api('/api/admin/players',b);f.reset();await render('admin',{tab:'players'})})));
+    const ps=playerSelect(roster),active=select('active',[['true','Aktywny'],['false','Nieaktywny']]);
+    root.append(box('card',heading('Status zawodnika','h3'),form([field('Zawodnik',ps),field('Status',active)],'Zapisz status',async b=>{await api('/api/admin/player-status',{player_id:b.player_id,active:b.active==='true'});await render('admin',{tab:'players'})})),box('card',heading('Konto zawodnika','h3'),info('Powiąż login z istniejącą kartą. Zmiana hasła wyloguje stare sesje. Minimum 12 znaków.'),form([field('Zawodnik',playerSelect(roster)),field('Login',input('login','','text',true)),field('Hasło',input('password','','password',true))],'Utwórz / aktualizuj konto',async b=>{await api('/api/admin/account',b);await mounted.refresh()})));
+  }else if(tab==='gp'){
+    root.append(box('card',heading('Zasady klasyfikacji rocznej','h3'),n('p','Punkty są wprowadzane przy klasyfikacji końcowej. Ustal kierunek dopiero po potwierdzeniu zasad danej dyscypliny i sezonu.',{class:'notice'}),form([field('Rok',input('year',new Date().getFullYear(),'number',true)),field('Dyscyplina',input('discipline','','text',true)),field('Kolejność',select('direction',[['asc','Mniej punktów = lepsze miejsce'],['desc','Więcej punktów = lepsze miejsce']]))],'Zapisz',async b=>{await api('/api/admin/gp-rule',{...b,year:Number(b.year)})})));
+  }else{
+    const rows=await api('/api/admin/events');if(seq!==sequence)return;
+    const es=select('event_id',[['','Nowe zawody'],...rows.map(e=>[e.id,eventName(e)])],eventId||'');
+    root.append(box('card',heading('Zarządzanie zawodami','h3'),field('Wybierz zawody',es)));
+    const content=box('admin-panel');root.append(content);
+    let load=0;
+    async function edit(id){
+      const token=++load;content.replaceChildren(info('Odczyt zawodów…'));
+      const ed=id?await api('/api/admin/event?event='+encodeURIComponent(id)):{event:{}};
+      if(seq!==sequence||token!==load)return;
+      const e=ed.event;
+      const fields=[field('Nazwa zawodów',input('title',e.title,'text',true)),field('Data',input('event_date',e.event_date,'date',true)),field('Dyscyplina',input('discipline',e.discipline,'text',true)),field('Łowisko',input('venue',e.venue)),field('Status',select('status',Object.entries(statuses).filter(([k])=>['planned','open','closed','finished','cancelled'].includes(k)),e.status||'planned')),checkbox('gp','Zaliczane do Grand Prix Koła',!!e.gp),field('Źródło historycznych wyników',input('source_url',e.source_url,'url')),field('Informacje',input('notes',e.notes))];
+      content.replaceChildren(box('card',heading(id?'Edycja zawodów':'Nowe zawody','h3'),form(fields,'Zapisz zawody',async(b,f)=>{const r=await api('/api/admin/event',{...b,id:id||undefined,gp:f.elements.gp.checked});await render('admin',{tab:'events',event:r.id})})));
+      if(!id)return;
+      const reload=()=>edit(id);
+      const regStatus=select('status',[['confirmed','Potwierdzony'],['pending','Oczekuje'],['reserve','Rezerwa'],['withdrawn','Wycofany']]);
+      content.append(box('card',heading('Lista startowa i zapisy','h3'),table(['Zawodnik','Status'],ed.registrations.map(r=>[r.first_name+' '+r.last_name,label(r.status)])),form([field('Zawodnik',playerSelect(roster)),field('Status',regStatus)],'Zapisz / aktualizuj',async b=>{await api('/api/admin/registration',{...b,event_id:id});await reload()})));
+      const req=box('card',heading('Zgłoszenia bez logowania','h3'));
+      for(const r of ed.requests){const c=box('card',heading(r.name,'h4'),info(r.contact+' · '+label(r.status)));if(r.status==='pending'){c.append(form([field('Przypisz do istniejącego zawodnika',playerSelect(roster))],'Potwierdź',async b=>{await api('/api/admin/request',{request_id:r.id,player_id:b.player_id});await reload()}),button('Odrzuć',async()=>{if(confirm('Odrzucić to zgłoszenie?')){try{await api('/api/admin/request',{request_id:r.id,reject:true});await reload()}catch(e){alert(e.message)}}}))}req.append(c)}
+      if(!ed.requests.length)req.append(empty('Brak zgłoszeń.'));content.append(req);
+      const results=box('card',heading('Wyniki zawodów','h3'),info('Wyniki stają się publiczne po ustawieniu statusu „Zakończone”. Klucz overall oznacza klasyfikację końcową, T1 / T2 poszczególne tury.'));
+      const psel=playerSelect(roster),round=input('round_key','overall','text',true),placing=input('placing','','number'),w=input('weight_g','','number'),points=input('points','','number'),source=input('source_ref','');placing.min='1';w.min='0';points.min='0';points.step='any';
+      const rf=form([field('Zawodnik',psel),field('Klasyfikacja / tura',round),field('Miejsce',placing),field('Waga w gramach',w),...(e.gp?[field('Punkty GP (overall)',points),checkbox('clear_points','Usuń przypisane punkty GP')]:[]),field('Źródło wiersza',source)],'Zapisz wynik',async(b,f)=>{await api('/api/admin/result',{...b,event_id:id,placing:b.placing===''?null:Number(b.placing),weight_g:b.weight_g===''?null:Number(b.weight_g),points:b.points==null||b.points===''?null:Number(b.points),clear_points:!!f.elements.clear_points?.checked});await reload()});
+      results.append(table(['Zawodnik','Tura','Miejsce','Waga','Punkty GP','Edycja'],ed.results.map(r=>[r.first_name+' '+r.last_name,r.round_key,r.placing,weight(r.weight_g),r.round_key==='overall'?r.points:null,button('Edytuj',()=>{psel.value=r.player_id;round.value=r.round_key;placing.value=r.placing??'';w.value=r.weight_g??'';points.value=r.round_key==='overall'?r.points??'':'';source.value=r.source_ref??'';rf.scrollIntoView({block:'center'});psel.focus()})])),rf);content.append(results);
+    }
+    es.onchange=()=>edit(es.value).catch(e=>content.replaceChildren(n('p',e.message,{class:'error'})));await edit(es.value);
+  }
+}
+nav.addEventListener('click',e=>{const b=e.target.closest('button[data-view]');if(b)render(b.dataset.view)});
+$('account-button').addEventListener('click',async()=>{try{if(session.role==='guest')await render('login');else{await api('/api/logout',{});await loadSession();await render('home')}}catch(e){main.prepend(n('p',e.message,{class:'error'}))}});
+loadSession().then(()=>render('home')).catch(e=>main.replaceChildren(n('p',e.message,{class:'error'})));
