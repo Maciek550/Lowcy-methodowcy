@@ -4,7 +4,7 @@ const {DatabaseSync}=require('node:sqlite');
 const {randomBytes,randomUUID,scryptSync,timingSafeEqual,createHash}=require('node:crypto');
 const fs=require('node:fs'),path=require('node:path');
 const {registry}=require('./player-registry.cjs');
-const VERSION='PZW7 0.1.1';
+const VERSION='PZW7 0.1.2';
 const hash=v=>createHash('sha256').update(v).digest('hex');
 const fail=(message,status=400)=>{throw Object.assign(new Error(message),{status})};
 const str=(v,max=200,required=true)=>{
