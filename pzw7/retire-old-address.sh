@@ -29,7 +29,7 @@ require('node:http').createServer((req,res)=>{
   res.end();
 }).listen(process.env.PORT||3000);
 JS
-/usr/local/bin/node24 --check "$target/app.js.next"
+/usr/local/bin/node24 --check < "$target/app.js.next"
 chmod 644 "$target/app.js.next"
 mv "$target/app.js.next" "$target/app.js"
 devil www restart "$old"
