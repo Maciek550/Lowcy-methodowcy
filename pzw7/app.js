@@ -50,7 +50,7 @@ function eventCard(e){
   if(e.status==='finished')c.append(button('Zobacz wyniki',()=>showResults(e.id),true));
   return c;
 }
-async function loadSession(){session=await api('/api/session');$('account-status').textContent=session.role==='admin'?'Administrator':session.player?session.player.first_name+' '+session.player.last_name:'Gość';$('account-button').textContent=session.role==='guest'?'Zaloguj się':'Wyloguj';nav.querySelector('[data-view=admin]').hidden=session.role!=='admin';nav.querySelector('[data-view=profile]').hidden=session.role!=='player'}
+async function loadSession(){session=await api('/api/session');$('account-status').textContent=session.role==='admin'?'Administrator':session.player?session.player.first_name+' '+session.player.last_name:'';$('account-button').textContent=session.role==='guest'?'Zaloguj się':'Wyloguj';nav.querySelector('[data-view=admin]').hidden=session.role!=='admin';nav.querySelector('[data-view=profile]').hidden=session.role!=='player'}
 function setNav(view){current=view;for(const b of nav.querySelectorAll('button')){if(b.dataset.view===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}}
 async function render(view,opts={}){
   if(dispose){dispose();dispose=null}const seq=++sequence;setNav(view);main.replaceChildren(info('Odczyt danych…'));
@@ -68,7 +68,7 @@ async function render(view,opts={}){
   }catch(e){if(seq===sequence)main.replaceChildren(n('p',e.message,{class:'error'}),button('Spróbuj ponownie',()=>render(view,opts)))}
 }
 const standardDisciplines=['Spinning','Method feeder','Spławik','Impreza dla dzieci'];
-const disciplineKey=s=>String(s||'').trim().toLocaleLowerCase('pl').replace(/\\s+/g,' ');
+const disciplineKey=s=>String(s||'').trim().toLocaleLowerCase('pl').replace(/\s+/g,' ');
 function calendarView(rows){
   const standard=standardDisciplines.slice();
   const keys=new Set(standard.map(disciplineKey));
