@@ -13,7 +13,7 @@ test -f "$release/player-registry.cjs"
 test -x /usr/local/bin/node24
 /usr/local/bin/node24 --check "$release/server.cjs"
 /usr/local/bin/node24 --check "$release/app.js"
-grep -Fq '<title>PZW7 0.1.0</title>' "$release/index.html"
+grep -Fq '<title>PZW7 0.1.1</title>' "$release/index.html"
 current="$(devil www list | awk -v d="$domain" '$1==d {print $2}')"
 if [ -n "$current" ]; then
   test "$current" = nodejs

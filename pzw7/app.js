@@ -50,7 +50,7 @@ function eventCard(e){
   if(e.status==='finished')c.append(button('Zobacz wyniki',()=>showResults(e.id),true));
   return c;
 }
-async function loadSession(){session=await api('/api/session');$('account-status').textContent=session.role==='admin'?'Administrator':session.player?session.player.first_name+' '+session.player.last_name:'Gość';$('account-button').textContent=session.role==='guest'?'Zaloguj':'Wyloguj';nav.querySelector('[data-view=admin]').hidden=session.role!=='admin';nav.querySelector('[data-view=profile]').hidden=session.role!=='player'}
+async function loadSession(){session=await api('/api/session');$('account-status').textContent=session.role==='admin'?'Administrator':session.player?session.player.first_name+' '+session.player.last_name:'Gość';$('account-button').textContent=session.role==='guest'?'Zaloguj się':'Wyloguj';nav.querySelector('[data-view=admin]').hidden=session.role!=='admin';nav.querySelector('[data-view=profile]').hidden=session.role!=='player'}
 function setNav(view){current=view;for(const b of nav.querySelectorAll('button')){if(b.dataset.view===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}}
 async function render(view,opts={}){
   if(dispose){dispose();dispose=null}const seq=++sequence;setNav(view);main.replaceChildren(info('Odczyt danych…'));
@@ -60,21 +60,46 @@ async function render(view,opts={}){
     else if(view==='events')eventView();
     else if(view==='results')await resultsView(opts.event,seq);
     else if(view==='gp')gpView();
+    else if(view==='points')await pointsView(seq);
     else if(view==='profile'&&session.role==='player')await profileView(seq);
     else if(view==='admin'&&session.role==='admin')await adminView(opts.tab||'events',seq,opts.event);
     else if(view==='login')login();
     else home();
   }catch(e){if(seq===sequence)main.replaceChildren(n('p',e.message,{class:'error'}),button('Spróbuj ponownie',()=>render(view,opts)))}
 }
-function home(){
-  const upcoming=events.filter(e=>['planned','open','closed'].includes(e.status)).sort((a,b)=>a.event_date.localeCompare(b.event_date));
-  const finished=events.filter(e=>e.status==='finished');
-  const hero=box('hero',n('div','SPORT WĘDKARSKI',{class:'eyebrow'}),heading('Zawody, wyniki i Grand Prix Koła nr 7'),n('p','Jedno miejsce na kalendarz zawodów, zapisy, archiwum wyników i klasyfikacje roczne.'),box('actions',button('Kalendarz zawodów',()=>render('events')),button('Archiwum wyników',()=>render('results'))));
-  const metric=(v,t)=>box('card metric',n('strong',v),n('span',t));
-  main.append(hero,box('grid',metric(upcoming.length,'Nadchodzące zawody'),metric(finished.length,'Zakończone zawody'),metric(new Set(events.map(e=>e.discipline)).size,'Dyscypliny')),heading('Najbliższe zawody','h3'),upcoming.length?box('grid',...upcoming.slice(0,3).map(eventCard)):empty('Kalendarz nie zawiera jeszcze nadchodzących zawodów.'),heading('Ostatnie wyniki','h3'),finished.length?box('grid',...finished.slice(0,3).map(eventCard)):empty('Archiwum oczekuje na zweryfikowane wyniki.'));
+const standardDisciplines=['Spinning','Method feeder','Spławik','Impreza dla dzieci'];
+const disciplineKey=s=>String(s||'').trim().toLocaleLowerCase('pl').replace(/\\s+/g,' ');
+function calendarView(rows){
+  const standard=standardDisciplines.slice();
+  const keys=new Set(standard.map(disciplineKey));
+  for(const event of rows){const key=disciplineKey(event.discipline);if(key&&!keys.has(key)){standard.push(event.discipline);keys.add(key)}}
+  const section=box('calendar-section',heading('Kalendarz wydarzeń'));
+  const filters=box('calendar-filters'),content=box('calendar-content');let selected='';
+  const categories=[['','Wszystkie'],...standard.map(x=>[disciplineKey(x),x])];
+  const draw=()=>{
+    for(const b of filters.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.category===selected));
+    const visible=rows.filter(e=>!selected||disciplineKey(e.discipline)===selected).sort((a,b)=>a.event_date.localeCompare(b.event_date));
+    if(visible.length){content.replaceChildren(box('grid',...visible.map(eventCard)));return}
+    const icon=box('calendar-empty-icon',n('span','7'));icon.setAttribute('aria-hidden','true');
+    content.replaceChildren(box('calendar-empty',icon,heading('Brak wydarzeń','h3'),n('p',selected?'Brak wydarzeń w tej dyscyplinie.':'Nowe terminy i zapisy pojawią się tutaj po ogłoszeniu ich przez koło.')));
+  };
+  for(const [key,name] of categories){const b=button(name,()=>{selected=key;draw()});b.dataset.category=key;filters.append(b)}
+  section.append(filters,content);draw();return section;
 }
-function eventView(){
-  main.append(heading('Zawody'));const f=selectFilter(events),content=box('grid');const update=()=>{const rows=f.filter().sort((a,b)=>a.event_date.localeCompare(b.event_date));content.replaceChildren(...(rows.length?rows.map(eventCard):[empty('Brak zawodów w tym zakresie.')]))};main.append(f.ui,content);f.y.onchange=f.d.onchange=update;update();
+function home(){
+  const title=n('h1');title.append(document.createTextNode('Koło nr 7'),n('br'),document.createTextNode('Warszawa-Ochota'));
+  const copy=box('hero-copy',n('div','POLSKI ZWIĄZEK WĘDKARSKI',{class:'eyebrow'}),title,n('p','Zawody wędkarskie i wydarzenia dla dzieci'));
+  const logo=n('img',null,{src:'/icon.svg?v=011',alt:'Logo Koła PZW nr 7 Warszawa-Ochota',class:'hero-logo',width:'220',height:'220'});
+  const hero=box('hero',copy,logo);
+  main.append(hero,calendarView(events.filter(e=>['planned','open','closed'].includes(e.status))));
+}
+function eventView(){main.append(calendarView(events))}
+async function pointsView(seq){
+  main.append(heading('Punktacja Grand Prix Koła'));
+  const pairs=[...new Map(events.filter(e=>e.gp).map(e=>[e.event_date.slice(0,4)+'|'+e.discipline,{year:e.event_date.slice(0,4),discipline:e.discipline}])).values()].sort((a,b)=>b.year.localeCompare(a.year)||a.discipline.localeCompare(b.discipline,'pl'));
+  if(!pairs.length){main.append(empty('Zasady punktacji zostaną udostępnione po ich zatwierdzeniu przez koło.'));return;}
+  const rows=await Promise.all(pairs.map(async e=>{const r=await api('/api/gp?year='+e.year+'&discipline='+encodeURIComponent(e.discipline));return [e.year,e.discipline,r.rule?.direction==='asc'?'Mniej punktów = lepsze miejsce':r.rule?.direction==='desc'?'Więcej punktów = lepsze miejsce':'Nie ustalono zasad']}));if(seq!==sequence)return;
+  main.append(table(['Sezon','Dyscyplina','Kolejność punktacji'],rows),info('Tabela pokazuje zapisane zasady kolejności. Szczegółowe regulaminy i sposób przyznawania punktów wymagają zatwierdzenia przez koło.'));
 }
 function signup(e){
   const seq=++sequence;main.replaceChildren(heading('Zapisy na zawody'),box('card',heading(e.title,'h3'),info(date(e.event_date)+' · '+e.discipline)));
@@ -155,6 +180,7 @@ async function adminView(tab,seq,eventId){
     es.onchange=()=>edit(es.value).catch(e=>content.replaceChildren(n('p',e.message,{class:'error'})));await edit(es.value);
   }
 }
+$('brand-home').addEventListener('click',()=>render('home'));
 nav.addEventListener('click',e=>{const b=e.target.closest('button[data-view]');if(b)render(b.dataset.view)});
 $('account-button').addEventListener('click',async()=>{try{if(session.role==='guest')await render('login');else{await api('/api/logout',{});await loadSession();await render('home')}}catch(e){main.prepend(n('p',e.message,{class:'error'}))}});
 loadSession().then(()=>render('home')).catch(e=>main.replaceChildren(n('p',e.message,{class:'error'})));
