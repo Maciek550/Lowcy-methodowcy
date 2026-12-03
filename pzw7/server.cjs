@@ -6,7 +6,8 @@ const fs=require('node:fs'),path=require('node:path');
 const {registry}=require('./player-registry.cjs');
 const archiveImport=require('./archive-import.cjs');
 const historical=require('./historical.cjs');
-const VERSION='PZW7 0.1.9';
+const historicalEvents=require('./historical-events.cjs');
+const VERSION='PZW7 0.1.10';
 const hash=v=>createHash('sha256').update(v).digest('hex');
 const fail=(message,status=400)=>{throw Object.assign(new Error(message),{status})};
 const str=(v,max=200,required=true)=>{
@@ -20,7 +21,7 @@ function passwordOK(p,stored){
   const [salt,h]=stored.split(':');if(!salt||!h||h.length!==128)return false;
   return timingSafeEqual(Buffer.from(h,'hex'),Buffer.from(passwordHash(p,salt).split(':')[1],'hex'));
 }
-function createApp({dbFile,adminPassword,secure=true,importArchive=false,importHistorical=importArchive}){
+function createApp({dbFile,adminPassword,secure=true,importArchive=false,importHistorical=importArchive,importHistoricalEvents=importHistorical}){
   const db=new DatabaseSync(dbFile);db.exec('PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000');
   const store=registry(db);
   const all=(q,...a)=>db.prepare(q).all(...a),get=(q,...a)=>db.prepare(q).get(...a),run=(q,...a)=>db.prepare(q).run(...a);
@@ -58,6 +59,8 @@ function createApp({dbFile,adminPassword,secure=true,importArchive=false,importH
   const archiveStatus=importArchive?archiveImport.applyArchive(db,store).status:null;
   historical.schema(db);
   const historicalStatus=importHistorical&&archiveStatus==='installed'?historical.apply(db,store):null;
+  historicalEvents.schema(db);
+  const historicalEventsStatus=importHistoricalEvents&&historicalStatus==='installed'?historicalEvents.apply(db,store):null;
   const playerCard=id=>({...store.card(id),historical_gp:historical.history(db,id)});
   const transaction=fn=>{db.exec('BEGIN IMMEDIATE');try{const v=fn();db.exec('COMMIT');return v}catch(e){db.exec('ROLLBACK');throw e}};
   const event=(id)=>{const e=get('SELECT e.*,m.venue,m.gp,m.source_url,m.notes FROM pzw7_player_events e LEFT JOIN pzw7_event_meta m ON m.event_id=e.id WHERE e.id=?',id);if(!e)fail('Nie znaleziono zawodów.',404);return e;};
@@ -146,7 +149,7 @@ function createApp({dbFile,adminPassword,secure=true,importArchive=false,importH
   }
   function publicResult(id){
     const e=event(id);if(e.status!=='finished')fail('Wyniki nie są opublikowane.',404);
-    return {event:e,rows:all(`SELECT p.id AS player_id,p.first_name,p.last_name,r.round_key,r.placing,r.weight_g,d.station,d.sector_points,h.points AS historical_points,h.point_label,h.note AS historical_note,h.source_name
+    return {event:e,sections:historicalEvents.sections(db,id),rows:all(`SELECT p.id AS player_id,p.first_name,p.last_name,r.round_key,r.placing,r.weight_g,d.station,d.sector_points,h.points AS historical_points,h.point_label,h.note AS historical_note,h.source_name
       FROM pzw7_player_results r JOIN pzw7_players p ON p.id=r.player_id LEFT JOIN pzw7_result_detail d ON d.player_id=r.player_id AND d.event_id=r.event_id AND d.round_key=r.round_key LEFT JOIN pzw7_historical_result h ON h.player_id=r.player_id AND h.event_id=r.event_id AND h.round_key=r.round_key WHERE r.event_id=?
       ORDER BY CASE WHEN r.round_key='overall' THEN 0 ELSE 1 END,r.round_key,r.placing IS NULL,r.placing,p.last_name,p.first_name`,id)};
   }
@@ -170,7 +173,7 @@ function createApp({dbFile,adminPassword,secure=true,importArchive=false,importH
       const url=new URL(req.url,'http://localhost'),p=url.pathname,m=req.method;
       if(m==='GET'&&staticFiles[p]){const [file,type]=staticFiles[p];res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-cache'});res.end(fs.readFileSync(path.join(__dirname,file)));return;}
       if(p==='/favicon.ico'){res.writeHead(204);res.end();return;}
-      if(m==='GET'&&p==='/health')return send(200,{ok:true,version:VERSION,adminConfigured:!!adminHash,archiveStatus,historicalStatus});
+      if(m==='GET'&&p==='/health')return send(200,{ok:true,version:VERSION,adminConfigured:!!adminHash,archiveStatus,historicalStatus,historicalEventsStatus});
       const s=session(req);
       const admin=()=>{if(s?.role!=='admin')fail('Brak uprawnień administratora.',403)};
       if(m==='GET'&&p==='/api/session'){

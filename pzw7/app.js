@@ -2,6 +2,7 @@ import {mountAdminPlayers} from './admin-players.js';
 const $=id=>document.getElementById(id);
 const main=$('main'),nav=$('navigation');
 let session={role:'guest'},events=[],current='home',dispose=null,sequence=0;
+let resultFilters={year:'',discipline:''};
 const statuses={planned:'Planowane',open:'Zapisy otwarte',closed:'Zapisy zamknięte',finished:'Zakończone',cancelled:'Odwołane',pending:'Oczekuje',confirmed:'Potwierdzony',withdrawn:'Wycofany',reserve:'Rezerwa',approved:'Zaakceptowane',rejected:'Odrzucone'};
 const label=s=>statuses[s]||s||'—';
 const date=s=>s?.split('-').reverse().join('.')||'—';
@@ -90,7 +91,7 @@ function calendarView(rows){
 function home(){
   const title=n('h1');title.append(document.createTextNode('Koło nr 7'),n('br'),document.createTextNode('Warszawa-Ochota'));
   const copy=box('hero-copy',n('div','POLSKI ZWIĄZEK WĘDKARSKI',{class:'eyebrow'}),title,n('p','Zawody wędkarskie i wydarzenia dla dzieci'));
-  const logo=n('img',null,{src:'/logo.avif?v=019',alt:'Logo Koła PZW nr 7 Warszawa-Ochota',class:'hero-logo',width:'220',height:'220'});
+  const logo=n('img',null,{src:'/logo.avif?v=0100',alt:'Logo Koła PZW nr 7 Warszawa-Ochota',class:'hero-logo',width:'220',height:'220'});
   const hero=box('hero',copy,logo);
   main.append(hero,calendarView(events.filter(e=>['planned','open','closed'].includes(e.status))));
   const notice=officialNotice();if(notice)main.append(notice);
@@ -118,13 +119,27 @@ function officialNotice(){
   return box('source-catalogue',heading('Ogłoszenie koła','h2'),box('card event',n('span','Ogłoszenie z oficjalnej strony',{class:'tag'}),heading(clubNotice.title,'h3'),info(date(clubNotice.event_date)+' · '+clubNotice.discipline),n('p','Termin według tytułu komunikatu. Szczegóły i zapisy u organizatora.'),sourceLink('Otwórz ogłoszenie',clubNotice.url)));
 }
 async function resultsView(selected,seq){
-  const rows=events.filter(e=>e.status==='finished'),target=rows.find(e=>e.id===selected),f=selectFilter(rows,target?.event_date.slice(0,4)||'',target?.discipline||'');
-  main.append(heading('Wyniki'),f.ui);
-  const content=box('grid'),detail=box('card');detail.hidden=true;main.append(content,detail);
-  let generation=0;
-  async function show(id){const token=++generation;detail.hidden=false;detail.replaceChildren(info('Odczyt wyników…'));
+  const rows=events.filter(e=>e.status==='finished'),target=rows.find(e=>e.id===selected),f=selectFilter(rows,target?.event_date.slice(0,4)||resultFilters.year,target?.discipline||resultFilters.discipline);
+  const content=box('grid'),list=box('result-list',heading('Wyniki'),f.ui,content),detail=box('result-detail');
+  main.append(list);
+  let generation=0,previousScroll=0,previousButton=null;
+  function back(){
+    generation++;detail.remove();main.replaceChildren(list);
+    if(previousButton?.isConnected)previousButton.focus({preventScroll:true});
+    window.scrollTo({top:previousScroll,behavior:'instant'});
+  }
+  async function show(id,trigger=null){
+    const token=++generation;previousScroll=window.scrollY;previousButton=trigger;
+    const backButton=button('← Powrót do listy zawodów',back);
+    const title=heading(rows.find(e=>e.id===id)?.title||'Wyniki zawodów');
+    const resultBody=box('card',info('Odczyt wyników…'));
+    detail.replaceChildren(box('actions',backButton),title,resultBody);
+    main.replaceChildren(detail);window.scrollTo({top:0,behavior:'instant'});backButton.focus({preventScroll:true});
     try{const r=await api('/api/results?event='+encodeURIComponent(id));if(seq!==sequence||token!==generation)return;
-      detail.replaceChildren(heading(r.event.title,'h3'),info(date(r.event.event_date)+' · '+r.event.discipline));
+      title.textContent=r.event.title;
+      resultBody.replaceChildren(info(date(r.event.event_date)+' · '+r.event.discipline+(r.event.venue?' · '+r.event.venue:'')));
+      if(r.event.notes)resultBody.append(info(r.event.notes));
+      if(r.sections?.length){for(const t of r.sections)resultBody.append(heading(t.label,'h3'),table(t.headers,t.rows.map(x=>[...x.cells,x.player_id]),t.headers.length));return;}
       const byRound=new Map();
       for(const item of r.rows){if(!byRound.has(item.round_key))byRound.set(item.round_key,[]);byRound.get(item.round_key).push(item);}
       const rich=r.rows.some(x=>x.sector_points!=null);
@@ -142,12 +157,12 @@ async function resultsView(selected,seq){
           headers=['Miejsce','Zawodnik',...(hasPoints?[items.find(x=>x.point_label)?.point_label||'Punkty']:[]),'Waga',...(hasNote?['Uwagi']:[])];
           rows=items.map(x=>[x.placing,x.source_name||x.first_name+' '+x.last_name,...(hasPoints?[x.historical_points]:[]),weight(x.weight_g),...(hasNote?[x.historical_note||'']:[]),x.player_id]);
         }else rows=items.map(x=>[x.placing,x.first_name+' '+x.last_name,weight(x.weight_g),x.player_id]);
-        detail.append(heading(round==='overall'?'Klasyfikacja końcowa':roundLabel(round),'h4'),table(headers,rows,headers.length));
+        resultBody.append(heading(round==='overall'?'Klasyfikacja końcowa':roundLabel(round),'h3'),table(headers,rows,headers.length));
       }
-      if(!r.rows.length)detail.append(empty('Brak opublikowanych pozycji.'));
-    }catch(e){if(seq===sequence&&token===generation)detail.replaceChildren(n('p',e.message,{class:'error'}))}
+      if(!r.rows.length)resultBody.append(empty('Brak opublikowanych pozycji.'));
+    }catch(e){if(seq===sequence&&token===generation)resultBody.replaceChildren(n('p',e.message,{class:'error'}))}
   }
-  function update(){generation++;detail.hidden=true;const visible=f.filter();content.replaceChildren(...(visible.length?visible.map(e=>box('card event',heading(e.title,'h3'),info(date(e.event_date)+' · '+e.discipline),button('Otwórz wyniki',()=>show(e.id),true))):[empty('Brak wyników w tym zakresie.')]))}
+  function update(){generation++;resultFilters={year:f.y.value,discipline:f.d.value};const visible=f.filter();content.replaceChildren(...(visible.length?visible.map(e=>{const open=button('Otwórz wyniki',()=>show(e.id,open),true);const title=heading(e.title,'h3');const titleButton=button(e.title,()=>show(e.id,open));titleButton.className='result-title';title.replaceChildren(titleButton);return box('card event',title,info(date(e.event_date)+' · '+e.discipline),open)}):[empty('Brak wyników w tym zakresie.')]))}
   f.y.onchange=f.d.onchange=update;update();if(target)await show(target.id);
 }
 async function gpView(seq){
