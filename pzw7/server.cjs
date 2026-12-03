@@ -4,7 +4,7 @@ const {DatabaseSync}=require('node:sqlite');
 const {randomBytes,randomUUID,scryptSync,timingSafeEqual,createHash}=require('node:crypto');
 const fs=require('node:fs'),path=require('node:path');
 const {registry}=require('./player-registry.cjs');
-const VERSION='PZW7 0.1.4';
+const VERSION='PZW7 0.1.5';
 const hash=v=>createHash('sha256').update(v).digest('hex');
 const fail=(message,status=400)=>{throw Object.assign(new Error(message),{status})};
 const str=(v,max=200,required=true)=>{
@@ -50,6 +50,59 @@ function createApp({dbFile,adminPassword,secure=true}){
   const event=(id)=>{const e=get('SELECT e.*,m.venue,m.gp,m.source_url,m.notes FROM pzw7_player_events e LEFT JOIN pzw7_event_meta m ON m.event_id=e.id WHERE e.id=?',id);if(!e)fail('Nie znaleziono zawodów.',404);return e;};
   const events=()=>all('SELECT e.*,COALESCE(m.venue,\'\') venue,COALESCE(m.gp,0) gp,COALESCE(m.source_url,\'\') source_url,COALESCE(m.notes,\'\') notes FROM pzw7_player_events e LEFT JOIN pzw7_event_meta m ON m.event_id=e.id ORDER BY event_date DESC,e.id');
   const players=()=>store.list();
+  // Authenticated, transactional result import. No name-based automatic linking.
+  const importKey=(first,last)=>JSON.stringify([first.normalize('NFC').trim().replace(/\s+/g,' ').toLocaleLowerCase('pl'),last.normalize('NFC').trim().replace(/\s+/g,' ').toLocaleLowerCase('pl')]);
+  function batchResults(b,commit){
+    const ev=event(str(b.event_id,100));
+    if(ev.status==='cancelled')fail('Nie można importować wyników odwołanych zawodów.');
+    if(!Array.isArray(b.rows)||!b.rows.length||b.rows.length>1000)fail('Wymagane 1–1000 wierszy.');
+    const groups=new Map();
+    for(const row of b.rows){
+      if(!row||typeof row!=='object')fail('Nieprawidłowy wiersz.');
+      const first=str(row.first_name,80),last=str(row.last_name,100),round=str(row.round_key,100);
+      const placing=row.placing===null?null:num(row.placing,1),weight_g=row.weight_g===null?null:num(row.weight_g);
+      if(placing===null&&weight_g===null)fail('Brak miejsca i wagi.');
+      const key=importKey(first,last);
+      if(!groups.has(key))groups.set(key,{key,first_name:first,last_name:last,rows:[]});
+      const g=groups.get(key);
+      if(g.rows.some(r=>r.round_key===round))fail('Powtórzony zawodnik w tej samej turze: '+first+' '+last+'. Sprawdź tożsamość.');
+      g.rows.push({round_key:round,placing,weight_g});
+    }
+    const roster=all('SELECT id,first_name,last_name,active FROM pzw7_players');
+    const ids=new Set(roster.map(p=>p.id));
+    for(const g of groups.values())g.matches=roster.filter(p=>importKey(p.first_name,p.last_name)===g.key);
+    const summary={participants:groups.size,rows:b.rows.length,rounds:[...new Set(b.rows.map(r=>r.round_key))]};
+    if(!commit)return {...summary,event:{id:ev.id,title:ev.title},groups:[...groups.values()],roster};
+    if(b.confirm!==true||!Array.isArray(b.mappings)||b.mappings.length!==groups.size)fail('Potwierdź wszystkie powiązania.');
+    const map=new Map();
+    for(const m of b.mappings){
+      if(!m||typeof m.key!=='string'||!groups.has(m.key)||map.has(m.key))fail('Nieprawidłowe powiązania.');
+      map.set(m.key,m);
+    }
+    const used=new Set();let created=0,inserted=0,unchanged=0;
+    for(const g of groups.values()){
+      const m=map.get(g.key);let id;
+      if(m.create===true){
+        if(g.matches.length)fail('Istnieje karta o tym imieniu i nazwisku. Wskaż zawodnika: '+g.first_name+' '+g.last_name,409);
+        id=store.addPlayer({first_name:g.first_name,last_name:g.last_name}).id;created++;
+      }else{
+        id=str(m.player_id,100);
+        if(!ids.has(id))fail('Wybrana karta nie istnieje.',409);
+      }
+      if(used.has(id))fail('Dwa wpisy wskazują tę samą kartę.',409);
+      used.add(id);
+      for(const row of g.rows){
+        const prev=get('SELECT placing,weight_g FROM pzw7_player_results WHERE player_id=? AND event_id=? AND round_key=?',id,ev.id,row.round_key);
+        if(prev){
+          if(prev.placing!==row.placing||prev.weight_g!==row.weight_g)fail('Konflikt wyniku: '+g.first_name+' '+g.last_name+' / '+row.round_key+'. Nic nie nadpisano.',409);
+          unchanged++;continue;
+        }
+        store.setResult({...row,player_id:id,event_id:ev.id,source_ref:ev.source_url||null});inserted++;
+      }
+    }
+    return {...summary,created,inserted,unchanged};
+  }
+
   const session=req=>{
     const token=(req.headers.cookie||'').split(';').map(s=>s.trim()).find(s=>s.startsWith('pzw7_session='))?.slice(13);
     return token&&/^[a-f0-9]{64}$/.test(token)?get('SELECT * FROM pzw7_sessions WHERE token_hash=? AND expires>?',hash(token),Date.now()):null;
@@ -153,6 +206,8 @@ function createApp({dbFile,adminPassword,secure=true}){
         }
         if(m==='POST'){
           const b=await body(req);
+          if(p==='/api/admin/import-results/preview')return send(200,batchResults(b,false));
+          if(p==='/api/admin/import-results/commit')return send(200,transaction(()=>batchResults(b,true)));
           if(p==='/api/admin/players')return send(201,store.addPlayer({first_name:str(b.first_name,80),last_name:str(b.last_name,100)}));
           if(p==='/api/admin/player-status')return send(200,store.setActive(str(b.player_id,100),b.active));
           if(p==='/api/admin/account'){

@@ -30,7 +30,7 @@ function form(fields,submit,onSubmit){
 function table(headers,rows,playerIndex=-1){
   if(!rows.length)return empty('Brak danych.');
   const t=n('table'),h=n('thead'),tr=n('tr');headers.forEach(x=>tr.append(n('th',x,{scope:'col'})));h.append(tr);t.append(h);const b=n('tbody');
-  for(const row of rows){const r=n('tr');if(playerIndex>=0&&row[playerIndex]===session.player?.id)r.className='mine';row.forEach((v,i)=>{if(i===playerIndex)return;const cell=n('td');cell.append(v instanceof Node?v:document.createTextNode(String(v??'—')));r.append(cell)});b.append(r)}t.append(b);return box('scroll',t)
+  for(const row of rows){const r=n('tr');if(playerIndex>=0&&session.role==='player'&&session.player?.id&&row[playerIndex]===session.player.id){r.className='mine';r.setAttribute('aria-label','Twój wynik');}row.forEach((v,i)=>{if(i===playerIndex)return;const cell=n('td');cell.append(v instanceof Node?v:document.createTextNode(String(v??'—')));r.append(cell)});b.append(r)}t.append(b);return box('scroll',t)
 }
 const playerOptions=rows=>[['','Wybierz zawodnika'],...rows.map(p=>[p.id,p.last_name+' '+p.first_name+(p.active?'':' (nieaktywny)')+' · '+p.id.slice(0,6)])];
 function playerSelect(rows,selected=''){const e=select('player_id',playerOptions(rows),selected);e.required=true;return e}
@@ -89,7 +89,7 @@ function calendarView(rows){
 function home(){
   const title=n('h1');title.append(document.createTextNode('Koło nr 7'),n('br'),document.createTextNode('Warszawa-Ochota'));
   const copy=box('hero-copy',n('div','POLSKI ZWIĄZEK WĘDKARSKI',{class:'eyebrow'}),title,n('p','Zawody wędkarskie i wydarzenia dla dzieci'));
-  const logo=n('img',null,{src:'/icon.svg?v=014',alt:'Logo Koła PZW nr 7 Warszawa-Ochota',class:'hero-logo',width:'220',height:'220'});
+  const logo=n('img',null,{src:'/icon.svg?v=015',alt:'Logo Koła PZW nr 7 Warszawa-Ochota',class:'hero-logo',width:'220',height:'220'});
   const hero=box('hero',copy,logo);
   main.append(hero,calendarView(events.filter(e=>['planned','open','closed'].includes(e.status))));
   const notice=officialNotice();if(notice)main.append(notice);
@@ -195,6 +195,79 @@ async function profileView(seq){
   if(!c.history.length)main.append(empty('Brak historii.'));
 }
 function login(){if(location.protocol!=='https:'&&!['127.0.0.1','localhost'].includes(location.hostname)){main.append(heading('Logowanie'),n('p','Logowanie wymaga bezpiecznego połączenia HTTPS.',{class:'error'}),n('a','Przejdź do HTTPS',{href:'https://'+location.host+'/'}));return;}main.append(heading('Logowanie'),box('card',form([field('Login',input('login','','text',true)),field('Hasło',input('password','','password',true))],'Zaloguj',async b=>{await api('/api/login',b);await loadSession();await render(session.role==='admin'?'admin':'home')})))}
+
+function parseImportRows(raw){
+  if(typeof raw!=='string'||raw.length>200000)throw Error('Plik jest za duży.');
+  const lines=raw.replace(/^\uFEFF/,'').trim().split(/\r?\n/).filter(x=>x.trim());
+  const sep=lines[0]?.includes('\t')?'\t':';';
+  const parse=line=>{
+    let result=[],part='',quoted=false,closed=false;
+    for(let i=0;i<line.length;i++){
+      const c=line[i];
+      if(quoted){if(c==='"'){if(line[i+1]==='"'){part+='"';i++;}else{quoted=false;closed=true;}}else part+=c;}
+      else if(c===sep){result.push(part.trim());part='';closed=false;}
+      else if(c==='"'&&!part&&!closed){quoted=true;}
+      else if(closed){if(c.trim())throw Error('Nieprawidłowy cudzysłów w CSV.');}
+      else {if(c==='"')throw Error('Nieprawidłowy cudzysłów w CSV.');part+=c;}
+    }
+    if(quoted)throw Error('Nie zamknięto cudzysłowu w CSV.');
+    result.push(part.trim());return result;
+  };
+  if(!lines.length)throw Error('Brak danych.');
+  if(parse(lines[0]).join('|')!=='first_name|last_name|round_key|placing|weight_g')throw Error('Nieprawidłowy nagłówek CSV. Użyj wzoru.');
+  if(lines.length<2||lines.length>1001)throw Error('Wymagane 1–1000 wierszy wyników.');
+  const integer=(value,min,line)=>{if(value==='')return null;if(!/^\d+$/.test(value)||!Number.isSafeInteger(Number(value))||Number(value)<min)throw Error('Nieprawidłowa liczba w wierszu '+line+'.');return Number(value)};
+  return lines.slice(1).map((line,i)=>{const a=parse(line);if(a.length!==5)throw Error('Wiersz '+(i+2)+': oczekiwano 5 kolumn.');
+    return {first_name:a[0],last_name:a[1],round_key:a[2],placing:integer(a[3],1,i+2),weight_g:integer(a[4],0,i+2)};});
+}
+function importResultsPanel(eventId,onSaved){
+  const area=n('textarea',null,{rows:'7',placeholder:'first_name;last_name;round_key;placing;weight_g','aria-label':'Dane wyników CSV'});
+  const file=n('input',null,{type:'file',accept:'.csv,.tsv,.txt,text/csv,text/tab-separated-values,text/plain','aria-label':'Plik wyników CSV'});
+  const status=n('p','',{role:'status'}),preview=box('import-preview');
+  let revision=0;
+  const invalidate=()=>{revision++;preview.replaceChildren();status.textContent='';};
+  area.addEventListener('input',invalidate);
+  file.addEventListener('change',async()=>{invalidate();const ticket=revision;try{const f=file.files[0];if(!f)return;if(f.size>400000)throw Error('Plik jest za duży.');const content=await f.text();if(ticket===revision)area.value=content;}catch(e){if(ticket===revision){status.className='error';status.textContent=e.message;}}});
+  const template=button('Pobierz wzór CSV',()=>{const blob=new Blob(['\uFEFFfirst_name;last_name;round_key;placing;weight_g\r\n'],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob);const link=n('a',null,{href:url,download:'pzw7-wzor-wynikow.csv'});link.click();setTimeout(()=>URL.revokeObjectURL(url),2000);});
+  const inspect=button('Sprawdź import',async()=>{
+    invalidate();const ticket=revision;inspect.disabled=true;
+    try{
+      const rows=parseImportRows(area.value),plan=await api('/api/admin/import-results/preview',{event_id:eventId,rows});
+      if(ticket!==revision)return;
+      const options=[['','Wybierz kartę zawodnika'],...plan.roster.map(p=>[p.id,p.last_name+' '+p.first_name+' · '+p.id.slice(0,6)])];
+      const choices=plan.groups.map(g=>{
+        const opts=options.slice();if(!g.matches.length)opts.push(['__new__','Utwórz nową kartę']);
+        const sel=select('import_mapping',opts,g.matches.length===1?g.matches[0].id:'');
+        sel.setAttribute('aria-label','Powiąż '+g.first_name+' '+g.last_name);
+        return {g,sel};
+      });
+      const confirmBox=checkbox('import_confirm','Sprawdziłem powiązania zawodników oraz wyniki.');
+      const check=confirmBox.querySelector('input');
+      const save=button('Zatwierdź i zapisz import',async()=>{
+        save.disabled=true;status.textContent='';
+        try{
+          if(ticket!==revision||!check.checked||choices.some(x=>!x.sel.value))throw Error('Uzupełnij wszystkie powiązania i potwierdź podgląd.');
+          const mappings=choices.map(({g,sel})=>sel.value==='__new__'?{key:g.key,create:true}:{key:g.key,player_id:sel.value});
+          const r=await api('/api/admin/import-results/commit',{event_id:eventId,rows,mappings,confirm:true});
+          if(ticket!==revision)return;
+          area.value='';file.value='';preview.replaceChildren();status.className='ok';
+          status.textContent='Zapisano '+r.inserted+' wyników, nowe karty: '+r.created+', bez zmian: '+r.unchanged+'.';
+          await onSaved(r);
+        }catch(e){status.className='error';status.textContent=e.message;}finally{save.disabled=false;}
+      },true);
+      save.disabled=true;
+      const refresh=()=>{check.checked=false;save.disabled=true;};
+      for(const {sel} of choices)sel.addEventListener('change',refresh);
+      check.addEventListener('change',()=>{save.disabled=!check.checked||choices.some(x=>!x.sel.value);});
+      const newAll=button('Wybierz nowe karty dla nieznanych',()=>{for(const {g,sel} of choices)if(!g.matches.length&&!sel.value)sel.value='__new__';refresh();});
+      const summary=table(['Zawodnik ze źródła','Wyniki (tura / miejsce / waga)','Karta w bazie'],choices.map(({g,sel})=>[g.first_name+' '+g.last_name,g.rows.map(r=>r.round_key+' / '+(r.placing??'—')+' / '+weight(r.weight_g)).join(' • '),sel]));
+      preview.replaceChildren(heading('Podgląd importu','h4'),info(plan.participants+' zawodników · '+plan.rows+' wyników · '+plan.rounds.join(', ')),newAll,summary,confirmBox,save);
+      status.className='ok';status.textContent='Podgląd gotowy. Nie zapisano żadnych danych.';
+    }catch(e){if(ticket===revision){status.className='error';status.textContent=e.message;}}finally{inspect.disabled=false;}
+  },true);
+  return box('card import-results',heading('Import wyników z CSV','h3'),info('Wczytaj plik UTF-8 lub wklej dane. Zachowujemy miejsca i wagi ze źródła, także remisy i zera. Import nie zmienia statusu zawodów ani punktów GP.'),field('Plik CSV',file),field('Dane wyników CSV',area),box('actions',template,inspect),status,preview);
+}
+
 async function adminView(tab,seq,eventId){
   const tabs=[['events','Zawody i wyniki'],['players','Baza zawodników'],['gp','Grand Prix']];
   main.append(heading('Administracja'),box('admin-tabs',...tabs.map(([k,v])=>button(v,()=>render('admin',{tab:k}),tab===k))));
@@ -230,7 +303,7 @@ async function adminView(tab,seq,eventId){
       const results=box('card',heading('Wyniki zawodów','h3'),info('Wyniki stają się publiczne po ustawieniu statusu „Zakończone”. Klucz overall oznacza klasyfikację końcową, T1 / T2 poszczególne tury.'));
       const psel=playerSelect(roster),round=input('round_key','overall','text',true),placing=input('placing','','number'),w=input('weight_g','','number'),points=input('points','','number'),source=input('source_ref','');placing.min='1';w.min='0';points.min='0';points.step='any';
       const rf=form([field('Zawodnik',psel),field('Klasyfikacja / tura',round),field('Miejsce',placing),field('Waga w gramach',w),...(e.gp?[field('Punkty GP (overall)',points),checkbox('clear_points','Usuń przypisane punkty GP')]:[]),field('Źródło wiersza',source)],'Zapisz wynik',async(b,f)=>{await api('/api/admin/result',{...b,event_id:id,placing:b.placing===''?null:Number(b.placing),weight_g:b.weight_g===''?null:Number(b.weight_g),points:b.points==null||b.points===''?null:Number(b.points),clear_points:!!f.elements.clear_points?.checked});await reload()});
-      results.append(table(['Zawodnik','Tura','Miejsce','Waga','Punkty GP','Edycja'],ed.results.map(r=>[r.first_name+' '+r.last_name,r.round_key,r.placing,weight(r.weight_g),r.round_key==='overall'?r.points:null,button('Edytuj',()=>{psel.value=r.player_id;round.value=r.round_key;placing.value=r.placing??'';w.value=r.weight_g??'';points.value=r.round_key==='overall'?r.points??'':'';source.value=r.source_ref??'';rf.scrollIntoView({block:'center'});psel.focus()})])),rf);content.append(results);
+      results.append(table(['Zawodnik','Tura','Miejsce','Waga','Punkty GP','Edycja'],ed.results.map(r=>[r.first_name+' '+r.last_name,r.round_key,r.placing,weight(r.weight_g),r.round_key==='overall'?r.points:null,button('Edytuj',()=>{psel.value=r.player_id;round.value=r.round_key;placing.value=r.placing??'';w.value=r.weight_g??'';points.value=r.round_key==='overall'?r.points??'':'';source.value=r.source_ref??'';rf.scrollIntoView({block:'center'});psel.focus()})])),rf);content.append(results,importResultsPanel(id,()=>render('admin',{tab:'events',event:id})));
     }
     es.onchange=()=>edit(es.value).catch(e=>content.replaceChildren(n('p',e.message,{class:'error'})));await edit(es.value);
   }
