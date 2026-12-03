@@ -199,12 +199,13 @@ function createApp({dbFile,adminPassword,secure=true}){
   };
   return {server:http.createServer(handler),db,store};
 }
-module.exports={createApp,VERSION};
-if(require.main===module){
+function start(){
   const home=process.env.PZW7_DATA_DIR||path.join(process.env.HOME||__dirname,'pzw7-independent','data');
   fs.mkdirSync(home,{recursive:true,mode:0o700});
   const passFile=path.join(home,'admin-password');
   const adminPassword=process.env.PZW7_ADMIN_PASSWORD||(fs.existsSync(passFile)?fs.readFileSync(passFile,'utf8').trim():'');
   const {server}=createApp({dbFile:path.join(home,'pzw7.sqlite'),adminPassword,secure:process.env.PZW7_INSECURE_LOCAL!=='1'});
-  server.listen(process.env.PORT||3000);
+  return server.listen(process.env.PORT||3000);
 }
+module.exports={createApp,VERSION,start};
+if(require.main===module)start();
