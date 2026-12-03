@@ -4,7 +4,7 @@ const {DatabaseSync}=require('node:sqlite');
 const {randomBytes,randomUUID,scryptSync,timingSafeEqual,createHash}=require('node:crypto');
 const fs=require('node:fs'),path=require('node:path');
 const {registry}=require('./player-registry.cjs');
-const VERSION='PZW7 0.1.6';
+const VERSION='PZW7 0.1.7';
 const hash=v=>createHash('sha256').update(v).digest('hex');
 const fail=(message,status=400)=>{throw Object.assign(new Error(message),{status})};
 const str=(v,max=200,required=true)=>{
@@ -154,7 +154,7 @@ function createApp({dbFile,adminPassword,secure=true}){
     if(rule){rows.sort((a,b)=>(rule.direction==='asc'?1:-1)*(a.points-b.points)||a.last_name.localeCompare(b.last_name,'pl'));let last=null,place=0;rows.forEach((r,i)=>{if(last!==r.points){place=i+1;last=r.points}r.placing=place})}
     return {year,discipline,rule,rounds,rows};
   }
-  const staticFiles={'/':['index.html','text/html; charset=utf-8'],'/app.js':['app.js','text/javascript; charset=utf-8'],'/style.css':['style.css','text/css; charset=utf-8'],'/admin-players.js':['admin-players.js','text/javascript; charset=utf-8'],'/icon.svg':['icon.svg','image/svg+xml']};
+  const staticFiles={'/':['index.html','text/html; charset=utf-8'],'/app.js':['app.js','text/javascript; charset=utf-8'],'/style.css':['style.css','text/css; charset=utf-8'],'/admin-players.js':['admin-players.js','text/javascript; charset=utf-8'],'/icon.svg':['icon.svg','image/svg+xml'],'/logo.avif':['logo.avif','image/avif'],'/favicon.ico':['logo.avif','image/avif']};
   const handler=async(req,res)=>{
     res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','no-referrer');
     res.setHeader('X-Frame-Options','DENY');res.setHeader('Content-Security-Policy',"default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
