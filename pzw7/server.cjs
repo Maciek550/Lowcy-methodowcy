@@ -1,0 +1,210 @@
+'use strict';
+const http=require('node:http');
+const {DatabaseSync}=require('node:sqlite');
+const {randomBytes,randomUUID,scryptSync,timingSafeEqual,createHash}=require('node:crypto');
+const fs=require('node:fs'),path=require('node:path');
+const {registry}=require('./player-registry.cjs');
+const VERSION='PZW7 0.1.0';
+const hash=v=>createHash('sha256').update(v).digest('hex');
+const fail=(message,status=400)=>{throw Object.assign(new Error(message),{status})};
+const str=(v,max=200,required=true)=>{
+  if(typeof v!=='string'||v.length>max||(required&&!v.trim()))fail('Nieprawidłowe dane tekstowe.');
+  return v.trim();
+};
+const num=(v,min=0)=>{if(!Number.isSafeInteger(v)||v<min)fail('Nieprawidłowa liczba.');return v;};
+const passwordHash=(p,salt=randomBytes(16).toString('hex'))=>salt+':'+scryptSync(p,salt,64).toString('hex');
+function passwordOK(p,stored){
+  if(typeof p!=='string'||p.length>200||!stored)return false;
+  const [salt,h]=stored.split(':');if(!salt||!h||h.length!==128)return false;
+  return timingSafeEqual(Buffer.from(h,'hex'),Buffer.from(passwordHash(p,salt).split(':')[1],'hex'));
+}
+function createApp({dbFile,adminPassword,secure=true}){
+  const db=new DatabaseSync(dbFile);db.exec('PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000');
+  const store=registry(db);
+  const all=(q,...a)=>db.prepare(q).all(...a),get=(q,...a)=>db.prepare(q).get(...a),run=(q,...a)=>db.prepare(q).run(...a);
+  db.exec(`CREATE TABLE IF NOT EXISTS pzw7_event_meta (
+    event_id TEXT PRIMARY KEY REFERENCES pzw7_player_events(id),
+    venue TEXT NOT NULL DEFAULT '', gp INTEGER NOT NULL DEFAULT 0 CHECK(gp IN(0,1)),
+    source_url TEXT NOT NULL DEFAULT '', notes TEXT NOT NULL DEFAULT ''
+  );
+  CREATE TABLE IF NOT EXISTS pzw7_gp_rules(
+    year INTEGER NOT NULL, discipline TEXT NOT NULL, direction TEXT NOT NULL CHECK(direction IN('asc','desc')),
+    PRIMARY KEY(year,discipline)
+  );
+  CREATE TABLE IF NOT EXISTS pzw7_gp_points (
+    event_id TEXT NOT NULL REFERENCES pzw7_player_events(id),player_id TEXT NOT NULL REFERENCES pzw7_players(id),
+    points REAL NOT NULL, PRIMARY KEY(event_id,player_id)
+  );
+  CREATE TABLE IF NOT EXISTS pzw7_accounts(
+    id TEXT PRIMARY KEY, login TEXT NOT NULL UNIQUE COLLATE NOCASE,password_hash TEXT NOT NULL
+  );
+  CREATE TABLE IF NOT EXISTS pzw7_sessions(
+    token_hash TEXT PRIMARY KEY, role TEXT NOT NULL, account_id TEXT, expires INTEGER NOT NULL
+  );
+  CREATE TABLE IF NOT EXISTS pzw7_signup_requests(
+    id TEXT PRIMARY KEY,event_id TEXT NOT NULL REFERENCES pzw7_player_events(id),
+    name TEXT NOT NULL,contact TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'pending',
+    player_id TEXT REFERENCES pzw7_players(id),created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+  );`);
+  const transaction=fn=>{db.exec('BEGIN IMMEDIATE');try{const v=fn();db.exec('COMMIT');return v}catch(e){db.exec('ROLLBACK');throw e}};
+  const event=(id)=>{const e=get('SELECT e.*,m.venue,m.gp,m.source_url,m.notes FROM pzw7_player_events e LEFT JOIN pzw7_event_meta m ON m.event_id=e.id WHERE e.id=?',id);if(!e)fail('Nie znaleziono zawodów.',404);return e;};
+  const events=()=>all('SELECT e.*,COALESCE(m.venue,\'\') venue,COALESCE(m.gp,0) gp,COALESCE(m.source_url,\'\') source_url,COALESCE(m.notes,\'\') notes FROM pzw7_player_events e LEFT JOIN pzw7_event_meta m ON m.event_id=e.id ORDER BY event_date DESC,e.id');
+  const players=()=>store.list();
+  const session=req=>{
+    const token=(req.headers.cookie||'').split(';').map(s=>s.trim()).find(s=>s.startsWith('pzw7_session='))?.slice(13);
+    return token&&/^[a-f0-9]{64}$/.test(token)?get('SELECT * FROM pzw7_sessions WHERE token_hash=? AND expires>?',hash(token),Date.now()):null;
+  };
+  const cookie=(v,maxAge)=>'pzw7_session='+v+'; Path=/; HttpOnly; SameSite=Strict; Max-Age='+maxAge+(secure?'; Secure':'');
+  const createSession=(res,role,accountId=null)=>{
+    const token=randomBytes(32).toString('hex');
+    run('DELETE FROM pzw7_sessions WHERE expires<=?',Date.now());
+    run('INSERT INTO pzw7_sessions VALUES(?,?,?,?)',hash(token),role,accountId,Date.now()+12*3600*1000);
+    res.setHeader('Set-Cookie',cookie(token,43200));
+  };
+  const adminHash=adminPassword&&adminPassword.length>=12?passwordHash(adminPassword):null;
+  const loginAttempts=new Map();
+  function limit(req,key,limit=8,period=600000){
+    const ip=req.socket.remoteAddress||'unknown';const k=key+':'+ip,now=Date.now();
+    for(const [id,v] of loginAttempts)if(v.until<=now)loginAttempts.delete(id);
+    const v=loginAttempts.get(k)||{count:0,until:now+period};
+    if(v.count>=limit)fail('Zbyt wiele prób. Spróbuj później.',429);
+    v.count++;loginAttempts.set(k,v);
+  }
+  async function body(req){
+    if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']||''))fail('Wymagany JSON.',415);
+    if(req.headers['sec-fetch-site']==='cross-site')fail('Nieprawidłowe źródło.',403);
+    if(req.headers.origin){let origin;try{origin=new URL(req.headers.origin)}catch{fail('Nieprawidłowe źródło.',403)}if(origin.host!==req.headers.host)fail('Nieprawidłowe źródło.',403);}
+    let size=0;const chunks=[];for await(const chunk of req){size+=chunk.length;if(size>262144)fail('Za duże żądanie.',413);chunks.push(chunk)}
+    let b;try{b=JSON.parse(Buffer.concat(chunks).toString('utf8'))}catch{fail('Nieprawidłowy JSON.')}
+    if(!b||typeof b!=='object'||Array.isArray(b))fail('Nieprawidłowy JSON.');return b;
+  }
+  function publicResult(id){
+    const e=event(id);if(e.status!=='finished')fail('Wyniki nie są opublikowane.',404);
+    return {event:e,rows:all(`SELECT p.id AS player_id,p.first_name,p.last_name,r.round_key,r.placing,r.weight_g
+      FROM pzw7_player_results r JOIN pzw7_players p ON p.id=r.player_id WHERE r.event_id=?
+      ORDER BY CASE WHEN r.round_key='overall' THEN 0 ELSE 1 END,r.round_key,r.placing IS NULL,r.placing,p.last_name,p.first_name`,id)};
+  }
+  function gp(year,discipline){
+    const rule=get('SELECT direction FROM pzw7_gp_rules WHERE year=? AND discipline=?',year,discipline)||null;
+    const rows=all(`SELECT p.id AS player_id,p.first_name,p.last_name,SUM(g.points) points,COUNT(*) starts
+       FROM pzw7_gp_points g JOIN pzw7_players p ON p.id=g.player_id JOIN pzw7_player_events e ON e.id=g.event_id
+       JOIN pzw7_event_meta m ON m.event_id=e.id WHERE m.gp=1 AND e.status='finished' AND substr(e.event_date,1,4)=? AND e.discipline=?
+       GROUP BY p.id,p.first_name,p.last_name ORDER BY p.last_name,p.first_name`,String(year),discipline);
+    const rounds=all(`SELECT e.id,e.title,e.event_date FROM pzw7_player_events e JOIN pzw7_event_meta m ON m.event_id=e.id
+      WHERE m.gp=1 AND e.status='finished' AND substr(e.event_date,1,4)=? AND e.discipline=? ORDER BY e.event_date`,String(year),discipline);
+    if(rule){rows.sort((a,b)=>(rule.direction==='asc'?1:-1)*(a.points-b.points)||a.last_name.localeCompare(b.last_name,'pl'));let last=null,place=0;rows.forEach((r,i)=>{if(last!==r.points){place=i+1;last=r.points}r.placing=place})}
+    return {year,discipline,rule,rounds,rows};
+  }
+  const staticFiles={'/':['index.html','text/html; charset=utf-8'],'/app.js':['app.js','text/javascript; charset=utf-8'],'/style.css':['style.css','text/css; charset=utf-8'],'/admin-players.js':['admin-players.js','text/javascript; charset=utf-8'],'/icon.svg':['icon.svg','image/svg+xml']};
+  const handler=async(req,res)=>{
+    res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','no-referrer');
+    res.setHeader('X-Frame-Options','DENY');res.setHeader('Content-Security-Policy',"default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
+    const send=(status,value)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(value));};
+    try{
+      const url=new URL(req.url,'http://localhost'),p=url.pathname,m=req.method;
+      if(m==='GET'&&staticFiles[p]){const [file,type]=staticFiles[p];res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-cache'});res.end(fs.readFileSync(path.join(__dirname,file)));return;}
+      if(p==='/favicon.ico'){res.writeHead(204);res.end();return;}
+      if(m==='GET'&&p==='/health')return send(200,{ok:true,version:VERSION,adminConfigured:!!adminHash});
+      const s=session(req);
+      const admin=()=>{if(s?.role!=='admin')fail('Brak uprawnień administratora.',403)};
+      if(m==='GET'&&p==='/api/session'){
+        if(!s)return send(200,{role:'guest'});
+        if(s.role==='admin')return send(200,{role:'admin'});
+        const pl=get('SELECT id,first_name,last_name,active FROM pzw7_players WHERE account_id=?',s.account_id);
+        return send(200,pl?.active?{role:'player',player:pl}:{role:'guest'});
+      }
+      if(m==='POST'&&p==='/api/login'){
+        limit(req,'login',30);const b=await body(req);const login=str(b.login,100),pw=str(b.password,200);
+        if(login.toLowerCase()==='admin'){
+          if(!passwordOK(pw,adminHash))fail('Nieprawidłowy login lub hasło.',401);
+          createSession(res,'admin');return send(200,{role:'admin'});
+        }
+        const acc=get('SELECT a.*,p.id player_id FROM pzw7_accounts a JOIN pzw7_players p ON p.account_id=a.id WHERE a.login=? AND p.active=1',login);
+        if(!acc||!passwordOK(pw,acc.password_hash))fail('Nieprawidłowy login lub hasło.',401);
+        createSession(res,'player',acc.id);return send(200,{role:'player'});
+      }
+      if(m==='POST'&&p==='/api/logout'){await body(req);if(s)run('DELETE FROM pzw7_sessions WHERE token_hash=?',s.token_hash);res.setHeader('Set-Cookie',cookie('',0));return send(200,{ok:true});}
+      if(m==='GET'&&p==='/api/events')return send(200,events());
+      if(m==='GET'&&p==='/api/results')return send(200,publicResult(str(url.searchParams.get('event'),100)));
+      if(m==='GET'&&p==='/api/gp')return send(200,gp(num(Number(url.searchParams.get('year')),1900),str(url.searchParams.get('discipline'),100)));
+      if(m==='GET'&&p==='/api/me'){
+        if(s?.role!=='player')fail('Zaloguj się.',403);
+        const pl=get('SELECT id FROM pzw7_players WHERE account_id=? AND active=1',s.account_id);if(!pl)fail('Brak aktywnego konta.',403);
+        const c=store.card(pl.id);delete c.profile.account_id;return send(200,c);
+      }
+      if(m==='POST'&&p==='/api/signup'){
+        limit(req,'signup',30);const b=await body(req),id=str(b.event_id,100);if(event(id).status!=='open')fail('Zapisy nie są otwarte.');
+        if(s?.role==='player'){const pl=get('SELECT id FROM pzw7_players WHERE account_id=? AND active=1',s.account_id);if(!pl)fail('Brak aktywnego konta.',403);const old=get('SELECT status FROM pzw7_player_registrations WHERE player_id=? AND event_id=?',pl.id,id);
+          if(!old||old.status==='withdrawn')store.setRegistration({player_id:pl.id,event_id:id,status:'pending'});
+          return send(200,{ok:true,message:'Zapis przyjęty.'});
+        }
+        const name=str(b.name,150),contact=str(b.contact,150);
+        if(get("SELECT id FROM pzw7_signup_requests WHERE event_id=? AND lower(name)=lower(?) AND contact=? AND status='pending'",id,name,contact))return send(200,{ok:true,message:'Zgłoszenie oczekuje na potwierdzenie.'});
+        run('INSERT INTO pzw7_signup_requests(id,event_id,name,contact) VALUES(?,?,?,?)',randomUUID(),id,name,contact);return send(201,{ok:true,message:'Zgłoszenie oczekuje na potwierdzenie.'});
+      }
+      if(p.startsWith('/api/admin/')){
+        admin();
+        if(m==='GET'&&p==='/api/admin/players')return send(200,store.list({search:url.searchParams.get('q')||'',activeOnly:url.searchParams.get('active')==='1'}));
+        if(m==='GET'&&/^\/api\/admin\/players\/[^/]+$/.test(p))return send(200,store.card(decodeURIComponent(p.split('/')[4])));
+        if(m==='GET'&&p==='/api/admin/events')return send(200,events());
+        if(m==='GET'&&p==='/api/admin/event'){
+          const id=str(url.searchParams.get('event'),100);
+          return send(200,{event:event(id),registrations:all('SELECT r.*,p.first_name,p.last_name FROM pzw7_player_registrations r JOIN pzw7_players p ON p.id=r.player_id WHERE event_id=? ORDER BY p.last_name',id),results:all('SELECT r.*,p.first_name,p.last_name,g.points FROM pzw7_player_results r JOIN pzw7_players p ON p.id=r.player_id LEFT JOIN pzw7_gp_points g ON g.event_id=r.event_id AND g.player_id=r.player_id WHERE r.event_id=? ORDER BY r.round_key,r.placing',id),requests:all('SELECT * FROM pzw7_signup_requests WHERE event_id=? ORDER BY created_at',id)});
+        }
+        if(m==='POST'){
+          const b=await body(req);
+          if(p==='/api/admin/players')return send(201,store.addPlayer({first_name:str(b.first_name,80),last_name:str(b.last_name,100)}));
+          if(p==='/api/admin/player-status')return send(200,store.setActive(str(b.player_id,100),b.active));
+          if(p==='/api/admin/account'){
+            const pid=str(b.player_id,100),login=str(b.login,100),pw=str(b.password,200);
+            if(login.toLowerCase()==='admin'||!/^[a-zA-Z0-9._@+-]{3,100}$/.test(login)||pw.length<12)fail('Login bez spacji, hasło minimum 12 znaków.');
+            const pl=store.card(pid).profile;
+            transaction(()=>{if(pl.account_id){run('UPDATE pzw7_accounts SET login=?,password_hash=? WHERE id=?',login,passwordHash(pw),pl.account_id);run('DELETE FROM pzw7_sessions WHERE account_id=?',pl.account_id);}
+              else {const aid=randomUUID();run('INSERT INTO pzw7_accounts VALUES(?,?,?)',aid,login,passwordHash(pw));store.linkAccount(pid,aid);}});
+            return send(200,{ok:true});
+          }
+          if(p==='/api/admin/event'){
+            const id=b.id?str(b.id,100):randomUUID(),status=str(b.status,20),date=str(b.event_date,10),title=str(b.title),discipline=str(b.discipline,100),venue=str(b.venue??'',150,false),source=str(b.source_url??'',500,false),notes=str(b.notes??'',1000,false);
+            if(source){let u;try{u=new URL(source)}catch{fail('Nieprawidłowy adres źródła.')}if(u.protocol!=='https:'&&u.protocol!=='http:')fail('Nieprawidłowy adres źródła.');}
+            if(typeof b.gp!=='boolean')fail('Wskaż, czy zawody są do GP.');
+            transaction(()=>{store.upsertEvent({id,title,event_date:date,discipline,status});run(`INSERT INTO pzw7_event_meta VALUES(?,?,?,?,?)
+              ON CONFLICT(event_id) DO UPDATE SET venue=excluded.venue,gp=excluded.gp,source_url=excluded.source_url,notes=excluded.notes`,id,venue,Number(b.gp),source,notes);});
+            return send(200,event(id));
+          }
+          if(p==='/api/admin/registration'){store.setRegistration({player_id:str(b.player_id,100),event_id:str(b.event_id,100),status:str(b.status,20)});return send(200,{ok:true});}
+          if(p==='/api/admin/request'){
+            const r=get('SELECT * FROM pzw7_signup_requests WHERE id=?',str(b.request_id,100));if(!r||r.status!=='pending')fail('Zgłoszenie już rozpatrzone.');
+            transaction(()=>{if(b.reject===true){run("UPDATE pzw7_signup_requests SET status='rejected' WHERE id=?",r.id);}
+              else{const pid=str(b.player_id,100);store.setRegistration({player_id:pid,event_id:r.event_id,status:'confirmed'});run("UPDATE pzw7_signup_requests SET status='approved',player_id=? WHERE id=?",pid,r.id);}});
+            return send(200,{ok:true});
+          }
+          if(p==='/api/admin/result'){
+            const id=str(b.event_id,100),pid=str(b.player_id,100),round=str(b.round_key,100);
+            const e=event(id);
+            if(b.points!=null&&(!e.gp||round!=='overall'||typeof b.points!=='number'||!Number.isFinite(b.points)||b.points<0))fail('Punkty GP tylko dla klasyfikacji końcowej zawodów GP.');
+            transaction(()=>{store.setResult({player_id:pid,event_id:id,round_key:round,placing:b.placing==null?null:num(b.placing,1),weight_g:b.weight_g==null?null:num(b.weight_g),source_ref:str(b.source_ref??'',500,false)});
+              if(b.points!=null)run('INSERT INTO pzw7_gp_points VALUES(?,?,?) ON CONFLICT(event_id,player_id) DO UPDATE SET points=excluded.points',id,pid,b.points);
+              if(b.clear_points===true&&round==='overall')run('DELETE FROM pzw7_gp_points WHERE event_id=? AND player_id=?',id,pid);});
+            return send(200,{ok:true});
+          }
+          if(p==='/api/admin/gp-rule'){
+            const year=num(b.year,1900),discipline=str(b.discipline,100),direction=str(b.direction,4);
+            if(!['asc','desc'].includes(direction))fail('Wybierz kierunek punktacji.');
+            run('INSERT INTO pzw7_gp_rules VALUES(?,?,?) ON CONFLICT(year,discipline) DO UPDATE SET direction=excluded.direction',year,discipline,direction);return send(200,{ok:true});
+          }
+        }
+      }
+      return send(404,{error:'Nie znaleziono.'});
+    }catch(e){if(!res.headersSent){const constraint=String(e.code||'').includes('SQLITE_CONSTRAINT')||/constraint failed/i.test(e.message);send(e.status||(constraint?409:400),{error:e.status?e.message:constraint?'Dane są sprzeczne z istniejącymi wpisami.':'Nie można wykonać operacji. Sprawdź dane.'});}else res.end();}
+  };
+  return {server:http.createServer(handler),db,store};
+}
+module.exports={createApp,VERSION};
+if(require.main===module){
+  const home=process.env.PZW7_DATA_DIR||path.join(process.env.HOME||__dirname,'pzw7-independent','data');
+  fs.mkdirSync(home,{recursive:true,mode:0o700});
+  const passFile=path.join(home,'admin-password');
+  const adminPassword=process.env.PZW7_ADMIN_PASSWORD||(fs.existsSync(passFile)?fs.readFileSync(passFile,'utf8').trim():'');
+  const {server}=createApp({dbFile:path.join(home,'pzw7.sqlite'),adminPassword,secure:process.env.PZW7_INSECURE_LOCAL!=='1'});
+  server.listen(process.env.PORT||3000);
+}
