@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+domain='kolo7-ochota.lowcymethodowcy.smallhost.pl'
+private="$HOME/pzw7-independent"
+target="$HOME/domains/$domain/public_nodejs"
+release="$private/incoming"
+test "$(id -un)" = lowcymethodowcy
+test -d "$release"
+test -f "$release/server.cjs"
+test -f "$release/index.html"
+test -f "$release/player-registry.cjs"
+test -x /usr/local/bin/node24
+/usr/local/bin/node24 --check "$release/server.cjs"
+/usr/local/bin/node24 --check "$release/app.js"
+grep -Fq '<title>PZW7 0.1.0</title>' "$release/index.html"
+current="$(devil www list | awk -v d="$domain" '$1==d {print $2}')"
+if [ -n "$current" ]; then
+  test "$current" = nodejs
+  test -f "$private/PZW7-OWNED" || { echo UNKNOWN_DOMAIN_ABORT; exit 4; }
+  test "$(cat "$private/PZW7-OWNED")" = "$domain"
+else
+  test ! -e "$HOME/domains/$domain" || { echo UNKNOWN_TARGET_ABORT; exit 5; }
+  devil www add "$domain" nodejs /usr/local/bin/node24 production
+  printf '%s\n' "$domain" > "$private/PZW7-OWNED"
+fi
+test -d "$target" && test ! -L "$target"
+mkdir -p "$private/data" "$private/backups"
+chmod 700 "$private" "$private/data" "$private/backups"
+if [ ! -f "$private/data/admin-password" ]; then
+  if [ -f "$private/admin-password.incoming" ]; then
+    test "$(wc -c < "$private/admin-password.incoming" | tr -d ' ')" -ge 12
+    mv "$private/admin-password.incoming" "$private/data/admin-password"
+  else
+    /usr/local/bin/node24 -e 'process.stdout.write(require("node:crypto").randomBytes(24).toString("base64url"))' > "$private/data/admin-password"
+  fi
+fi
+rm -f "$private/admin-password.incoming"
+chmod 600 "$private/data/admin-password"
+stamp="$(date +%Y%m%d-%H%M%S)"
+if [ -f "$target/app.js" ]; then
+  tar -czf "$private/backups/code-$stamp.tgz" -C "$target" app.js $(test -d "$target/pzw7" && echo pzw7 || true)
+fi
+if [ -f "$private/data/pzw7.sqlite" ]; then
+  /usr/local/bin/node24 -e 'const {DatabaseSync,backup}=require("node:sqlite");const db=new DatabaseSync(process.argv[1]);backup(db,process.argv[2]).then(()=>db.close()).catch(e=>{console.error("BACKUP_FAILED");process.exitCode=1})' "$private/data/pzw7.sqlite" "$private/backups/database-$stamp.sqlite"
+fi
+mkdir -p "$target/pzw7"
+for f in server.cjs player-registry.cjs admin-players.js index.html app.js style.css icon.svg; do
+  test -f "$release/$f"
+  cp "$release/$f" "$target/pzw7/$f.next"
+  chmod 644 "$target/pzw7/$f.next"
+  mv "$target/pzw7/$f.next" "$target/pzw7/$f"
+done
+printf '%s\n' "'use strict';require('./pzw7/server.cjs').start();" > "$target/app.js.next"
+chmod 644 "$target/app.js.next"
+mv "$target/app.js.next" "$target/app.js"
+if [ -f "$target/public/index.html" ]; then
+  mv "$target/public/index.html" "$private/backups/placeholder-$stamp.html"
+fi
+devil www restart "$domain"
+echo PZW7_DEPLOYED_SEPARATE_DOMAIN
