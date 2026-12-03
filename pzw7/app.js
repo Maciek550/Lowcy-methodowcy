@@ -89,9 +89,10 @@ function calendarView(rows){
 function home(){
   const title=n('h1');title.append(document.createTextNode('Koło nr 7'),n('br'),document.createTextNode('Warszawa-Ochota'));
   const copy=box('hero-copy',n('div','POLSKI ZWIĄZEK WĘDKARSKI',{class:'eyebrow'}),title,n('p','Zawody wędkarskie i wydarzenia dla dzieci'));
-  const logo=n('img',null,{src:'/icon.svg?v=012',alt:'Logo Koła PZW nr 7 Warszawa-Ochota',class:'hero-logo',width:'220',height:'220'});
+  const logo=n('img',null,{src:'/icon.svg?v=013',alt:'Logo Koła PZW nr 7 Warszawa-Ochota',class:'hero-logo',width:'220',height:'220'});
   const hero=box('hero',copy,logo);
   main.append(hero,calendarView(events.filter(e=>['planned','open','closed'].includes(e.status))));
+  const notice=officialNotice();if(notice)main.append(notice);
 }
 function eventView(){main.append(calendarView(events))}
 async function pointsView(seq){
@@ -107,6 +108,60 @@ function signup(e){
   main.append(box('card',form(fields,'Wyślij zgłoszenie',async b=>{const r=await api('/api/signup',{event_id:e.id,...b});if(seq===sequence)main.replaceChildren(heading('Zgłoszenie'),n('p',r.message,{class:'ok'}),button('Powrót do zawodów',()=>render('events')))})));
 }
 const showResults=id=>render('results',{event:id});
+// Public source catalogue, separate from imported participant records.
+const archiveSources=[
+  {
+    "id": "pzw-mf-2026",
+    "event_date": "2026-09-29",
+    "discipline": "Method feeder",
+    "title": "Wyniki GPX Koła nr 7 – Method Feeder",
+    "url": "https://pzw7.pzw.pl/szczegoly-artykulu/wyniki-zawodow-gpx-kola-nr-7-method-feeder_G2FHmL17fnYqiiC1eakb?parent_way=5065",
+    "kind": "Komunikat koła",
+    "note": "29.09.2026 – data publikacji. Treść załączników wymaga potwierdzenia."
+  },
+  {
+    "id": "pzw-spin-2026",
+    "event_date": "2026-10-15",
+    "discipline": "Spinning",
+    "title": "Teamowe zawody spinningowe Koła nr 7 – wyniki",
+    "url": "https://pzw7.pzw.pl/szczegoly-artykulu/teamowe-zawody-spinningowe-kola-nr-7-wyniki_TpJa0ZFfI3iUUSe8viev?parent_way=5065",
+    "kind": "Komunikat koła",
+    "note": "15.10.2026 – data publikacji. Treść załączników wymaga potwierdzenia."
+  },
+  {
+    "id": "zp78",
+    "event_date": "2026-09-05",
+    "discipline": "Method feeder",
+    "title": "Lasomin – 5 września 2026",
+    "url": "https://www.zawody.pro/public/szczegoly/78",
+    "kind": "Tabela wyników",
+    "note": "28 uczestników, dwie tury i klasyfikacja generalna. Powiązanie z GP koła wymaga potwierdzenia."
+  },
+  {
+    "id": "zp79",
+    "event_date": "2026-09-26",
+    "discipline": "Method feeder",
+    "title": "Lasomin – 26 września 2026",
+    "url": "https://www.zawody.pro/public/szczegoly/79",
+    "kind": "Tabela wyników",
+    "note": "28 uczestników, dwie tury i klasyfikacja generalna. Powiązanie z GP koła wymaga potwierdzenia."
+  }
+];
+const clubNotice={"event_date":"2026-12-19","discipline":"Spinning / mucha","title":"Towarzyskie zawody – spinning kontra mucha","url":"https://pzw7.pzw.pl/szczegoly-artykulu/zawody-towarzyskie-spinning-kontar-mucha-19122026_nX4RP3RmHR6HWWozVIql?parent_way=5065"};
+function sourceLink(title,url){return n('a',title,{href:url,target:'_blank',rel:'noopener noreferrer',class:'source-link'});}
+function sourceCatalogue(){
+  const section=box('source-catalogue',heading('Archiwum źródłowe','h2'),n('p','Materiały zewnętrzne. Nie są jeszcze przepisane do bazy zawodników.',{class:'muted'}));
+  const f=selectFilter(archiveSources,'',''),content=box('grid');section.append(f.ui,content);
+  const draw=()=>{const rows=f.filter().sort((a,b)=>b.event_date.localeCompare(a.event_date));content.replaceChildren(...(rows.length?rows.map(e=>box('card event',n('span',e.kind,{class:'tag'}),heading(e.title,'h3'),info(e.discipline+' · '+date(e.event_date)),n('p',e.note),sourceLink(e.kind==='Tabela wyników'?'Otwórz pełne wyniki':'Otwórz komunikat',e.url))):[empty('Brak materiałów w tym zakresie.')]))};
+  f.y.onchange=f.d.onchange=draw;draw();
+  section.append(box('actions',sourceLink('Wszystkie aktualności koła','https://pzw7.pzw.pl/nasze-kolo/aktualnosci'),sourceLink('Galerie koła','https://pzw7.pzw.pl/multimedia/galerie-zdjec'),sourceLink('Relacje sportowe','https://pzw7.pzw.pl/multimedia/relacje-z-zawodow-sportowych')));
+  return section;
+}
+function officialNotice(){
+  const today=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Warsaw'});
+  if(today>clubNotice.event_date||events.some(e=>e.source_url===clubNotice.url||e.event_date===clubNotice.event_date&&/spinning/i.test(e.discipline)))return null;
+  return box('source-catalogue',heading('Ogłoszenie koła','h2'),box('card event',n('span','Ogłoszenie z oficjalnej strony',{class:'tag'}),heading(clubNotice.title,'h3'),info(date(clubNotice.event_date)+' · '+clubNotice.discipline),n('p','Termin według tytułu komunikatu. Szczegóły i zapisy u organizatora.'),sourceLink('Otwórz ogłoszenie',clubNotice.url)));
+}
 async function resultsView(selected,seq){
   const rows=events.filter(e=>e.status==='finished'),target=rows.find(e=>e.id===selected),f=selectFilter(rows,target?.event_date.slice(0,4)||'',target?.discipline||'');
   main.append(heading('Wyniki'),f.ui);
@@ -121,6 +176,7 @@ async function resultsView(selected,seq){
   }
   function update(){generation++;detail.hidden=true;const visible=f.filter();content.replaceChildren(...(visible.length?visible.map(e=>box('card event',heading(e.title,'h3'),info(date(e.event_date)+' · '+e.discipline),button('Otwórz wyniki',()=>show(e.id),true))):[empty('Brak wyników w tym zakresie.')]))}
   f.y.onchange=f.d.onchange=update;update();if(target)await show(target.id);
+  if(seq===sequence)main.append(sourceCatalogue());
 }
 function gpView(){
   const rows=events.filter(e=>e.gp),years=[...new Set(rows.map(e=>e.event_date.slice(0,4)))].sort().reverse(),ds=[...new Set(rows.map(e=>e.discipline))].sort();
