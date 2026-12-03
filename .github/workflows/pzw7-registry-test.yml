@@ -1,0 +1,20 @@
+name: PZW7 – testy rejestru zawodników
+on:
+  push:
+    branches: [kolo7-ochota-small2]
+    paths:
+      - 'pzw7/**'
+      - '.github/workflows/pzw7-registry-test.yml'
+permissions:
+  contents: read
+jobs:
+  registry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --check pzw7/player-registry.cjs
+      - run: node pzw7/player-registry.cjs
+      - run: if [ -f pzw7/admin-players.js ]; then node --check pzw7/admin-players.js; fi
