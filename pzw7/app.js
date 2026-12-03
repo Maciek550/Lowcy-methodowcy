@@ -90,7 +90,7 @@ function calendarView(rows){
 function home(){
   const title=n('h1');title.append(document.createTextNode('Koło nr 7'),n('br'),document.createTextNode('Warszawa-Ochota'));
   const copy=box('hero-copy',n('div','POLSKI ZWIĄZEK WĘDKARSKI',{class:'eyebrow'}),title,n('p','Zawody wędkarskie i wydarzenia dla dzieci'));
-  const logo=n('img',null,{src:'/logo.avif?v=017',alt:'Logo Koła PZW nr 7 Warszawa-Ochota',class:'hero-logo',width:'220',height:'220'});
+  const logo=n('img',null,{src:'/logo.avif?v=018',alt:'Logo Koła PZW nr 7 Warszawa-Ochota',class:'hero-logo',width:'220',height:'220'});
   const hero=box('hero',copy,logo);
   main.append(hero,calendarView(events.filter(e=>['planned','open','closed'].includes(e.status))));
   const notice=officialNotice();if(notice)main.append(notice);
@@ -125,7 +125,21 @@ async function resultsView(selected,seq){
   async function show(id){const token=++generation;detail.hidden=false;detail.replaceChildren(info('Odczyt wyników…'));
     try{const r=await api('/api/results?event='+encodeURIComponent(id));if(seq!==sequence||token!==generation)return;
       detail.replaceChildren(heading(r.event.title,'h3'),info(date(r.event.event_date)+' · '+r.event.discipline));
-      for(const round of [...new Set(r.rows.map(x=>x.round_key))]){detail.append(heading(round==='overall'?'Klasyfikacja końcowa':round,'h4'),table(['Miejsce','Zawodnik','Waga'],r.rows.filter(x=>x.round_key===round).map(x=>[x.placing,x.first_name+' '+x.last_name,weight(x.weight_g),x.player_id]),3))}
+      const byRound=new Map();
+      for(const item of r.rows){if(!byRound.has(item.round_key))byRound.set(item.round_key,[]);byRound.get(item.round_key).push(item);}
+      const rich=r.rows.some(x=>x.sector_points!=null);
+      const roundLabel=k=>k==='T1'?'Tura 1':k==='T2'?'Tura 2':k;
+      for(const [round,items] of byRound){
+        let headers=['Miejsce','Zawodnik','Waga'],rows;
+        if(round==='overall'&&rich&&byRound.has('T1')&&byRound.has('T2')){
+          headers=['Miejsce','Zawodnik','T1 stan.','T1 pkt','T1 waga','T2 stan.','T2 pkt','T2 waga','Suma pkt','Suma waga'];
+          const t1=new Map(byRound.get('T1').map(x=>[x.player_id,x])),t2=new Map(byRound.get('T2').map(x=>[x.player_id,x]));
+          rows=items.map(x=>{const p=t1.get(x.player_id),q=t2.get(x.player_id);return [x.placing,x.first_name+' '+x.last_name,p?.station||'—',p?.sector_points,weight(p?.weight_g),q?.station||'—',q?.sector_points,weight(q?.weight_g),x.sector_points,weight(x.weight_g),x.player_id];});
+        }else if(rich&&items.some(x=>x.station)){
+          headers=['Miejsce','Zawodnik','Sektor / stan.','Pkt sektorowe','Waga'];rows=items.map(x=>[x.placing,x.first_name+' '+x.last_name,x.station||'—',x.sector_points,weight(x.weight_g),x.player_id]);
+        }else rows=items.map(x=>[x.placing,x.first_name+' '+x.last_name,weight(x.weight_g),x.player_id]);
+        detail.append(heading(round==='overall'?'Klasyfikacja końcowa':roundLabel(round),'h4'),table(headers,rows,headers.length));
+      }
       if(!r.rows.length)detail.append(empty('Brak opublikowanych pozycji.'));
     }catch(e){if(seq===sequence&&token===generation)detail.replaceChildren(n('p',e.message,{class:'error'}))}
   }

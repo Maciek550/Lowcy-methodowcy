@@ -4,7 +4,8 @@ const {DatabaseSync}=require('node:sqlite');
 const {randomBytes,randomUUID,scryptSync,timingSafeEqual,createHash}=require('node:crypto');
 const fs=require('node:fs'),path=require('node:path');
 const {registry}=require('./player-registry.cjs');
-const VERSION='PZW7 0.1.7';
+const archiveImport=require('./archive-import.cjs');
+const VERSION='PZW7 0.1.8';
 const hash=v=>createHash('sha256').update(v).digest('hex');
 const fail=(message,status=400)=>{throw Object.assign(new Error(message),{status})};
 const str=(v,max=200,required=true)=>{
@@ -18,7 +19,7 @@ function passwordOK(p,stored){
   const [salt,h]=stored.split(':');if(!salt||!h||h.length!==128)return false;
   return timingSafeEqual(Buffer.from(h,'hex'),Buffer.from(passwordHash(p,salt).split(':')[1],'hex'));
 }
-function createApp({dbFile,adminPassword,secure=true}){
+function createApp({dbFile,adminPassword,secure=true,importArchive=false}){
   const db=new DatabaseSync(dbFile);db.exec('PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000');
   const store=registry(db);
   const all=(q,...a)=>db.prepare(q).all(...a),get=(q,...a)=>db.prepare(q).get(...a),run=(q,...a)=>db.prepare(q).run(...a);
@@ -52,6 +53,8 @@ function createApp({dbFile,adminPassword,secure=true}){
     name TEXT NOT NULL,contact TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'pending',
     player_id TEXT REFERENCES pzw7_players(id),created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
   );`);
+  archiveImport.schema(db);
+  const archiveStatus=importArchive?archiveImport.applyArchive(db,store).status:null;
   const transaction=fn=>{db.exec('BEGIN IMMEDIATE');try{const v=fn();db.exec('COMMIT');return v}catch(e){db.exec('ROLLBACK');throw e}};
   const event=(id)=>{const e=get('SELECT e.*,m.venue,m.gp,m.source_url,m.notes FROM pzw7_player_events e LEFT JOIN pzw7_event_meta m ON m.event_id=e.id WHERE e.id=?',id);if(!e)fail('Nie znaleziono zawodów.',404);return e;};
   const events=()=>all('SELECT e.*,COALESCE(m.venue,\'\') venue,COALESCE(m.gp,0) gp,COALESCE(m.source_url,\'\') source_url,COALESCE(m.notes,\'\') notes FROM pzw7_player_events e LEFT JOIN pzw7_event_meta m ON m.event_id=e.id ORDER BY event_date DESC,e.id');
@@ -139,8 +142,8 @@ function createApp({dbFile,adminPassword,secure=true}){
   }
   function publicResult(id){
     const e=event(id);if(e.status!=='finished')fail('Wyniki nie są opublikowane.',404);
-    return {event:e,rows:all(`SELECT p.id AS player_id,p.first_name,p.last_name,r.round_key,r.placing,r.weight_g
-      FROM pzw7_player_results r JOIN pzw7_players p ON p.id=r.player_id WHERE r.event_id=?
+    return {event:e,rows:all(`SELECT p.id AS player_id,p.first_name,p.last_name,r.round_key,r.placing,r.weight_g,d.station,d.sector_points
+      FROM pzw7_player_results r JOIN pzw7_players p ON p.id=r.player_id LEFT JOIN pzw7_result_detail d ON d.player_id=r.player_id AND d.event_id=r.event_id AND d.round_key=r.round_key WHERE r.event_id=?
       ORDER BY CASE WHEN r.round_key='overall' THEN 0 ELSE 1 END,r.round_key,r.placing IS NULL,r.placing,p.last_name,p.first_name`,id)};
   }
   function gp(year,discipline){
@@ -163,7 +166,7 @@ function createApp({dbFile,adminPassword,secure=true}){
       const url=new URL(req.url,'http://localhost'),p=url.pathname,m=req.method;
       if(m==='GET'&&staticFiles[p]){const [file,type]=staticFiles[p];res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-cache'});res.end(fs.readFileSync(path.join(__dirname,file)));return;}
       if(p==='/favicon.ico'){res.writeHead(204);res.end();return;}
-      if(m==='GET'&&p==='/health')return send(200,{ok:true,version:VERSION,adminConfigured:!!adminHash});
+      if(m==='GET'&&p==='/health')return send(200,{ok:true,version:VERSION,adminConfigured:!!adminHash,archiveStatus});
       const s=session(req);
       const admin=()=>{if(s?.role!=='admin')fail('Brak uprawnień administratora.',403)};
       if(m==='GET'&&p==='/api/session'){
@@ -301,7 +304,7 @@ function start(){
   fs.mkdirSync(home,{recursive:true,mode:0o700});
   const passFile=path.join(home,'admin-password');
   const adminPassword=process.env.PZW7_ADMIN_PASSWORD||(fs.existsSync(passFile)?fs.readFileSync(passFile,'utf8').trim():'');
-  const {server}=createApp({dbFile:path.join(home,'pzw7.sqlite'),adminPassword,secure:process.env.PZW7_INSECURE_LOCAL!=='1'});
+  const {server}=createApp({dbFile:path.join(home,'pzw7.sqlite'),adminPassword,secure:process.env.PZW7_INSECURE_LOCAL!=='1',importArchive:true});
   return server.listen(process.env.PORT||3000);
 }
 module.exports={createApp,VERSION,start};
