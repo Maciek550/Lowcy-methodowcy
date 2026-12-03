@@ -14,22 +14,29 @@ jobs:
         with:
           node-version: '24'
       - run: npm install --no-save --no-package-lock playwright
-      - run: npx playwright install --with-deps chromium
-      - name: Read public archive pages only
+      - run: npx playwright install chromium
+      - name: Read both official archives
         run: |
           cat > inspect.cjs <<'JS'
           const {chromium}=require('playwright');
           (async()=>{
             const browser=await chromium.launch();
             const page=await browser.newPage({locale:'pl-PL'});
-            for(const url of ['https://pzw7.ompzw.pl/','http://pzw7.ompzw.pl/','https://pzw7.pzw.pl/multimedia/galerie-zdjec','https://pzw7.pzw.pl/multimedia/relacje-z-zawodow-sportowych','https://pzw7.pzw.pl/nasze-kolo/aktualnosci']){
+            for(const url of ['https://pzw7.ompzw.pl/artykul/wyniki-zawodow-i-klasyfikacje-grand-prix-2011-2021','https://pzw7.ompzw.pl/artykul/wyniki-zawodow-i-klasyfikacja-grand-prix-2022-2031']){
               try{
                 console.log('OPEN',url);
-                const r=await page.goto(url,{waitUntil:'domcontentloaded',timeout:20000});
-                await page.waitForTimeout(3000);
+                const r=await page.goto(url,{waitUntil:'domcontentloaded',timeout:30000});
                 console.log('STATUS',r?.status(),page.url(),await page.title());
-                console.log('TEXT',(await page.locator('body').innerText()).slice(0,16000));
-                console.log('LINKS',JSON.stringify(await page.locator('a[href]').evaluateAll(els=>els.map(e=>({label:e.innerText.trim(),url:e.href})).filter(x=>/wynik|klasyfik|galeri|201[1-9]|202[0-5]|archiw|następn/i.test(x.label)).slice(0,120))));
+                const data=await page.evaluate(()=>({
+                  text:document.body.textContent.replace(/\s+/g,' ').slice(0,32000),
+                  links:[...document.querySelectorAll('a[href]')].map(e=>({label:e.textContent.trim().replace(/\s+/g,' '),url:e.href,title:e.title})).filter(x=>x.url.startsWith('http')),
+                  tables:[...document.querySelectorAll('table')].map(t=>[...t.rows].map(r=>[...r.cells].map(c=>c.textContent.trim()))),
+                  images:[...document.querySelectorAll('img')].map(e=>({src:e.src,alt:e.alt})).filter(x=>x.src.startsWith('http'))
+                }));
+                console.log('TEXT',data.text);
+                for(const l of data.links)console.log('LINK',JSON.stringify(l));
+                for(const t of data.tables)console.log('TABLE',JSON.stringify(t));
+                for(const i of data.images)console.log('IMAGE',JSON.stringify(i));
               }catch(e){console.log('OPEN_ERROR',e.message);}
             }
             await browser.close();
