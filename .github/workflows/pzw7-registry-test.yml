@@ -36,6 +36,7 @@ jobs:
       - run: node pzw7/archive.browser.test.cjs
       - run: node pzw7/historical.browser.test.cjs
       - run: node pzw7/historical-events.browser.test.cjs
+      - run: node pzw7/archive-next.browser.test.cjs
 
   deploy:
     needs: registry
@@ -64,7 +65,7 @@ jobs:
           ssh-keyscan -T 15 -t ed25519 s3.small.pl > ~/.ssh/known_hosts 2>/dev/null
           test "$(ssh-keygen -lf ~/.ssh/known_hosts -E sha256 | awk '{print $2}')" = 'SHA256:mr4Xcr1WrWoINIWGI2KwI3c/KI94+L2hL4FVeCsphh8'
           sshpass -e ssh -o StrictHostKeyChecking=yes lowcymethodowcy@s3.small.pl 'set -eu; umask 077; test ! -L "$HOME/pzw7-independent"; mkdir -p "$HOME/pzw7-independent/incoming"; test ! -L "$HOME/pzw7-independent/incoming"; chmod 700 "$HOME/pzw7-independent" "$HOME/pzw7-independent/incoming"'
-          sshpass -e scp -o StrictHostKeyChecking=yes pzw7/{server.cjs,player-registry.cjs,admin-players.js,index.html,app.js,style.css,icon.svg,logo.avif,archive-import.cjs,archive-lasomin-20260905.json,historical.cjs,archive-2011.json,historical-events.cjs,archive-2011-events.json,manifest.webmanifest,pwa-install.js,sw.js,pwa-192.png,pwa-512.png,pwa-maskable-512.png} lowcymethodowcy@s3.small.pl:pzw7-independent/incoming/
+          sshpass -e scp -o StrictHostKeyChecking=yes pzw7/{server.cjs,player-registry.cjs,admin-players.js,index.html,app.js,style.css,icon.svg,logo.avif,archive-import.cjs,archive-lasomin-20260905.json,historical.cjs,archive-2011.json,historical-events.cjs,archive-2011-events.json,archive-next.cjs,archive-next.json,manifest.webmanifest,pwa-install.js,sw.js,pwa-192.png,pwa-512.png,pwa-maskable-512.png} lowcymethodowcy@s3.small.pl:pzw7-independent/incoming/
           if [ -n "$PZW7_ADMIN_PASSWORD" ]; then
             umask 077
             printf '%s' "$PZW7_ADMIN_PASSWORD" > "$RUNNER_TEMP/pzw7-admin"
@@ -83,8 +84,8 @@ jobs:
           d=pzw7.lowcymethodowcy.smallhost.pl
           ok=0
           for i in $(seq 1 12); do
-            if curl -fsSL --max-time 12 "http://$d/health" -o /tmp/pzw7-health.json && node -e 'let j=require("/tmp/pzw7-health.json");process.exit(j.ok&&j.version==="PZW7 0.1.13"&&j.adminConfigured?0:1)'; then ok=1;break;fi
-            if curl -fsS --max-time 12 "https://$d/health" -o /tmp/pzw7-health.json && node -e 'let j=require("/tmp/pzw7-health.json");process.exit(j.ok&&j.version==="PZW7 0.1.13"&&j.adminConfigured?0:1)'; then ok=1;break;fi
+            if curl -fsSL --max-time 12 "http://$d/health" -o /tmp/pzw7-health.json && node -e 'let j=require("/tmp/pzw7-health.json");process.exit(j.ok&&j.version==="PZW7 0.1.14"&&j.adminConfigured?0:1)'; then ok=1;break;fi
+            if curl -fsS --max-time 12 "https://$d/health" -o /tmp/pzw7-health.json && node -e 'let j=require("/tmp/pzw7-health.json");process.exit(j.ok&&j.version==="PZW7 0.1.14"&&j.adminConfigured?0:1)'; then ok=1;break;fi
             sleep 3
           done
           test "$ok" = 1
@@ -93,16 +94,16 @@ jobs:
           fi
           ok=0
           for i in $(seq 1 12); do
-            if curl -fsS --max-time 12 "https://$d/health" -o /tmp/pzw7-tls.json && node -e 'let j=require("/tmp/pzw7-tls.json");process.exit(j.ok&&j.version==="PZW7 0.1.13"&&j.adminConfigured?0:1)'; then ok=1;break;fi
+            if curl -fsS --max-time 12 "https://$d/health" -o /tmp/pzw7-tls.json && node -e 'let j=require("/tmp/pzw7-tls.json");process.exit(j.ok&&j.version==="PZW7 0.1.14"&&j.adminConfigured?0:1)'; then ok=1;break;fi
             sleep 4
           done
           test "$ok" = 1
           curl -fsS --max-time 20 "https://$d/" -o /tmp/pzw7.html
-          grep -Fq '<title>PZW7 0.1.13</title>' /tmp/pzw7.html
+          grep -Fq '<title>PZW7 0.1.14</title>' /tmp/pzw7.html
           curl -fsS --max-time 20 "https://$d/api/events" -o /tmp/pzw7-events.json
           node -e 'if(!Array.isArray(require("/tmp/pzw7-events.json")))process.exit(1)'
           test "$(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 "https://$d/api/admin/players")" = 403
-          curl -fsS --max-time 20 "https://$d/logo.avif?v=013" -o /tmp/pzw7-logo.avif
+          curl -fsS --max-time 20 "https://$d/logo.avif?v=014" -o /tmp/pzw7-logo.avif
           test "$(sha256sum /tmp/pzw7-logo.avif | cut -d' ' -f1)" = 'f1de4b07762af127f05609a3bc135e2e5738662b6483e675d5d88b852e9a09a0'
           curl -fsS --max-time 20 "https://$d/api/results?event=pzw7-archive-20260905-lasomin" -o /tmp/pzw7-archive.json
           node -e 'const a=require("/tmp/pzw7-archive.json"),r=a.rows.filter(x=>x.round_key==="overall");if(a.rows.length!==84||r.length!==28||r.reduce((s,x)=>s+x.weight_g,0)!==1335028||a.rows.some(x=>x.sector_points==null))process.exit(1);console.log("PZW7_ARCHIVE_28_PARTICIPANTS_84_RESULTS_VERIFIED")'
@@ -124,6 +125,7 @@ jobs:
           node -e 'const a=require("/tmp/pzw7-tls.json");if(a.merklerStatus!=="corrected")throw Error("Korekta nazwiska: "+a.merklerStatus)'
           curl -fsS "https://$d/api/results?event=archive-2011-szczesliwice" -o /tmp/pzw7-merkler.json
           node -e 'const a=require("/tmp/pzw7-merkler.json"),r=a.rows.find(x=>x.first_name==="Mariusz"&&x.last_name==="Merkler"),s=a.sections.flatMap(t=>t.rows).find(x=>x.display_cells?.[1]==="Merkler Mariusz");if(!r||!s||r.player_id!==s.player_id||r.placing!==8||r.historical_points!==1300)process.exit(1);console.log("PZW7_MERKLER_CORRECTION_VERIFIED")'
+          node -e 'const a=require("./pzw7/archive-next.json");(async()=>{const base="https://pzw7.lowcymethodowcy.smallhost.pl";const r=await fetch(base+"/api/results?event=archive-2011-brzoze-male");if(!r.ok)throw Error("Brzoze");const v=await r.json();if(v.rows.length!==37||JSON.stringify(v.sections.map(t=>t.rows.map(x=>x.cells)))!==JSON.stringify(a.events[0].sections.map(t=>t.rows.map(x=>x.cells))))throw Error("Brzoze mismatch");let n=0;for(const d of ["Spławik","Spinning","Podlodowe"]){const q=await fetch(base+"/api/gp?year=2012&discipline="+encodeURIComponent(d));if(!q.ok)throw Error(d);const g=await q.json();for(const t of g.archive){const src=a.classifications.find(x=>x.id===t.id);if(!src||JSON.stringify(t.rows.map(x=>x.cells))!==JSON.stringify(src.rows.map(x=>x.cells)))throw Error(t.id);n+=t.rows.length}}if(n!==139)throw Error("GP count "+n);console.log("PZW7_BRZOZE_37_GP2012_139_VERIFIED")})().catch(e=>{console.error(e.message);process.exitCode=1})'
           echo PZW7_HTTPS_HEALTH_PUBLIC_DATA_AND_ADMIN_ACCESS_CONTROL_OK
 
 

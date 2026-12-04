@@ -6,12 +6,12 @@ const migration='historical-2011-batch2';
 function schema(db){
  db.exec("CREATE TABLE IF NOT EXISTS pzw7_archive_sections (event_id TEXT NOT NULL REFERENCES pzw7_player_events(id),seq INTEGER NOT NULL,label TEXT NOT NULL,headers_json TEXT NOT NULL,PRIMARY KEY(event_id,seq)); CREATE TABLE IF NOT EXISTS pzw7_archive_section_rows (event_id TEXT NOT NULL,section_seq INTEGER NOT NULL,seq INTEGER NOT NULL,player_id TEXT NOT NULL,round_key TEXT NOT NULL,cells_json TEXT NOT NULL,PRIMARY KEY(event_id,section_seq,seq),FOREIGN KEY(event_id,section_seq) REFERENCES pzw7_archive_sections(event_id,seq),FOREIGN KEY(player_id,event_id,round_key) REFERENCES pzw7_player_results(player_id,event_id,round_key));");
 }
-function apply(db,store){
+function apply(db,store,batch=data,batchId=migration,expectedEvents=12,expectedRows=354){
  const get=(q,...a)=>db.prepare(q).get(...a),all=(q,...a)=>db.prepare(q).all(...a),run=(q,...a)=>db.prepare(q).run(...a);
- assert.equal(data.events.length,12);assert.equal(data.events.reduce((s,e)=>s+e.sections.reduce((n,t)=>n+t.rows.length,0),0),354);
+ assert.equal(batch.events.length,expectedEvents);assert.equal(batch.events.reduce((s,e)=>s+e.sections.reduce((n,t)=>n+t.rows.length,0),0),expectedRows);
  db.exec('BEGIN IMMEDIATE');
  try{
-  if(get('SELECT id FROM pzw7_archive_migrations WHERE id=?',migration)){db.exec('COMMIT');return 'installed';}
+  if(get('SELECT id FROM pzw7_archive_migrations WHERE id=?',batchId)){db.exec('COMMIT');return 'installed';}
   const index=new Map();
   for(const p of all('SELECT id,first_name,last_name FROM pzw7_players')){
    const k=key(p.first_name,p.last_name);if(!index.has(k))index.set(k,[]);index.get(k).push(p.id);
@@ -23,7 +23,7 @@ function apply(db,store){
    const p=store.addPlayer({first_name:r.first_name,last_name:r.last_name});
    index.set(k,[p.id]);return p.id;
   }
-  for(const e of data.events){
+  for(const e of batch.events){
    if(get('SELECT id FROM pzw7_player_events WHERE id=? OR (event_date=? AND discipline=?)',e.id,e.event_date,e.discipline))throw Error('Konflikt zawodów archiwalnych');
    store.upsertEvent({id:e.id,title:e.title,event_date:e.event_date,discipline:e.discipline,status:'finished'});
    run('INSERT INTO pzw7_event_meta(event_id,venue,gp,source_url,notes) VALUES(?,?,?,?,?)',e.id,e.venue,Number(e.gp),e.source_url,e.note||'');
@@ -39,8 +39,8 @@ function apply(db,store){
     }
    }
   }
-  assert.equal(get('SELECT count(*) n FROM pzw7_archive_section_rows').n,354);
-  run('INSERT INTO pzw7_archive_migrations(id) VALUES(?)',migration);db.exec('COMMIT');return 'installed';
+  assert.equal(batch.events.reduce((s,e)=>s+get('SELECT count(*) n FROM pzw7_archive_section_rows WHERE event_id=?',e.id).n,0),expectedRows);
+  run('INSERT INTO pzw7_archive_migrations(id) VALUES(?)',batchId);db.exec('COMMIT');return 'installed';
  }catch(e){try{db.exec('ROLLBACK')}catch{}throw e;}
 }
 function sections(db,id){
