@@ -8,4 +8,5 @@ function apply(db,store){
 }
 function applyMarine(db,store){return events.apply(db,store,require('./archive-2012-marine.json'),'historical-2012-marine',1,20);}
 function applyGruntGP(db,store){return historical.apply(db,store,require('./archive-2012-grunt-gp.json'),'historical-2012-grunt-gp',0,0,37);}
-module.exports={apply,applyMarine,applyGruntGP};
+function applyPartialGP(db,store){return historical.apply(db,store,require('./archive-2012-spin-partial.json'),'historical-2012-spin-partial3',0,0,40);}
+module.exports={apply,applyMarine,applyGruntGP,applyPartialGP};

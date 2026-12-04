@@ -1,0 +1,22 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os');
+const {chromium}=require('playwright'),{createApp}=require('./server.cjs'),source=require('./archive-2012-spin-partial.json').classifications[0];
+(async()=>{const dir=fs.mkdtempSync(path.join(os.tmpdir(),'pzw7-partial-')),dbFile=path.join(dir,'db'),pw='test-partial-admin-123';let app,browser;
+const opts={dbFile,adminPassword:pw,secure:false,importArchive:true,importNext:true,importMarine:true,importGruntGP:true,importPartialGP:true};
+try{
+ app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,552);
+ assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rows').get().n,342);
+ assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_unlinked_rows').get().n,3);
+ await new Promise(r=>app.server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+app.server.address().port;
+ const resp=await fetch(base+'/api/gp?year=2012&discipline=Spinning');assert.equal(resp.status,200);const g=(await resp.json()).archive;
+ assert.equal(g.length,2);assert.equal(g[0].id,'archive-gp-2012-spinning');assert.equal(g[0].rows.length,59);assert.equal(g[1].id,source.id);assert.equal(g[1].category,source.category);assert.deepEqual(g[1].rows.map(x=>x.cells),source.rows.map(x=>x.cells));
+ assert(g[1].rows.every(x=>g[0].rows.some(y=>y.player_id===x.player_id)));
+ browser=await chromium.launch();const page=await browser.newPage({viewport:{width:390,height:844}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(base);await page.getByRole('button',{name:'GPx Koła',exact:true}).click();
+ await page.locator('select[name=year]').selectOption('2012');await page.locator('select[name=discipline]').selectOption('Spinning');
+ await page.getByRole('heading',{name:source.category,exact:true}).waitFor();assert.equal(await page.locator('main tbody tr').count(),99);
+ assert.equal(await page.locator('.ranking-table').count(),2);assert.deepEqual(await page.locator('.ranking-table').nth(1).locator('tbody tr').evaluateAll(rs=>rs.map(r=>[...r.cells].map(c=>c.textContent))),source.rows.map(x=>x.cells));
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.deepEqual(errors,[]);
+ await browser.close();browser=null;await new Promise(r=>app.server.close(r));app.db.close();app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rows').get().n,342);
+ console.log('PASS 2012 spin intermediate GP: 40 distinct interim rows, final classification unchanged, no duplicate cards, persistence');
+}finally{if(browser)await browser.close();if(app){if(app.server.listening)await new Promise(r=>app.server.close(r));try{app.db.close()}catch{}}fs.rmSync(dir,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exitCode=1});

@@ -15,7 +15,7 @@ test -x /usr/local/bin/node24
 /usr/local/bin/node24 --check "$release/app.js"
 /usr/local/bin/node24 --check "$release/sw.js"
 /usr/local/bin/node24 --check "$release/pwa-install.js"
-grep -Fq '<title>PZW7 0.1.18</title>' "$release/index.html"
+grep -Fq '<title>PZW7 0.1.19</title>' "$release/index.html"
 current="$(devil www list | awk -v d="$domain" '$1==d {print $2}')"
 if [ -n "$current" ]; then
   test "$current" = nodejs
@@ -47,7 +47,7 @@ if [ -f "$private/data/pzw7.sqlite" ]; then
   /usr/local/bin/node24 -e 'const {DatabaseSync,backup}=require("node:sqlite");const db=new DatabaseSync(process.argv[1]);backup(db,process.argv[2]).then(()=>db.close()).catch(e=>{console.error("BACKUP_FAILED");process.exitCode=1})' "$private/data/pzw7.sqlite" "$private/backups/database-$stamp.sqlite"
 fi
 mkdir -p "$target/pzw7"
-for f in server.cjs player-registry.cjs admin-players.js index.html app.js style.css icon.svg logo.avif archive-import.cjs archive-lasomin-20260905.json historical.cjs archive-2011.json historical-events.cjs archive-2011-events.json archive-next.cjs archive-next.json archive-2012-marine.json archive-2012-grunt-gp.json manifest.webmanifest pwa-install.js sw.js pwa-192.png pwa-512.png pwa-maskable-512.png; do
+for f in server.cjs player-registry.cjs admin-players.js index.html app.js style.css icon.svg logo.avif archive-import.cjs archive-lasomin-20260905.json historical.cjs archive-2011.json historical-events.cjs archive-2011-events.json archive-next.cjs archive-next.json archive-2012-marine.json archive-2012-grunt-gp.json archive-2012-spin-partial.json manifest.webmanifest pwa-install.js sw.js pwa-192.png pwa-512.png pwa-maskable-512.png; do
   test -f "$release/$f"
   cp "$release/$f" "$target/pzw7/$f.next"
   chmod 644 "$target/pzw7/$f.next"
