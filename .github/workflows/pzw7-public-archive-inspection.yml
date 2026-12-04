@@ -8,40 +8,53 @@ permissions:
 jobs:
   inspect:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
       - run: npm install --no-save --no-package-lock playwright
       - run: npx playwright install chromium
-      - name: Read individual 2011 competitions
+      - name: Read remaining 2011 attachments and 2012 index
         run: |
           cat > inspect.cjs <<'JS'
           const {chromium}=require('playwright');
+          const fs=require('node:fs'),{execFileSync}=require('node:child_process');
           (async()=>{
             const browser=await chromium.launch();
             const page=await browser.newPage({locale:'pl-PL'});
-            const targets=["https://pzw7.ompzw.pl/artykul/2011-splawik-nr-1-aleksandrow-03-04-2011","https://pzw7.ompzw.pl/artykul/2011-splawikowe-gluchow-17-04-2011","https://pzw7.ompzw.pl/artykul/2011-splawikowe-grand-prix-kola-wisla-08-05-2011","https://pzw7.ompzw.pl/artykul/2011-splawikowe-mistrzostwa-kola-kanal-miodunski-21-22-05-2011","https://pzw7.ompzw.pl/artykul/2011-wyniki-zawodow-splawikowych-szczesliwice-04-09-2011","https://pzw7.ompzw.pl/artykul/2011-wyniki-zawodow-splawikowych-gp-nieporet-23-10-2011","https://pzw7.ompzw.pl/artykul/2011-spinningowe-serock-30-04-2011","https://pzw7.ompzw.pl/artykul/2011-spinningowe-mistrzostwa-kola-25-06-2011","https://pzw7.ompzw.pl/artykul/2011-wyniki-zawodow-spinningowych-brzoze-male-05-11-2011","https://pzw7.ompzw.pl/artykul/2011-kolowe-mistrzostwa-sekcji-spec","https://pzw7.ompzw.pl/artykul/2011-wyniki-zawodow-gruntowych-z-lodzi-zegrze","https://pzw7.ompzw.pl/artykul/2011-wyniki-gruntowych-zawodow-serock-wieliszew-2011"];
-            console.log('TARGETS',JSON.stringify(targets));
-            for(const url of targets){
-              try{
+            try{
+              const index='https://pzw7.ompzw.pl/artykul/wyniki-zawodow-i-klasyfikacje-grand-prix-2011-2021';
+              await page.goto(index,{waitUntil:'domcontentloaded',timeout:30000});
+              const targets=await page.locator('table').first().evaluate(t=>[...t.rows].slice(1).flatMap(r=>[...r.cells[2].querySelectorAll('a[href]')].map(a=>({type:r.cells[0].textContent.trim(),url:a.href}))));
+              console.log('TARGETS2012',JSON.stringify(targets));
+              const read=async(url,type)=>{
                 console.log('OPEN',url);
                 const r=await page.goto(url,{waitUntil:'domcontentloaded',timeout:30000});
                 console.log('STATUS',r?.status(),page.url(),await page.title());
                 const data=await page.evaluate(()=>({
-                  text:document.body.textContent.replace(/\s+/g,' ').slice(0,12000),
-                  links:[...document.querySelectorAll('a[href]')].map(e=>({label:e.textContent.trim().replace(/\s+/g,' '),url:e.href,title:e.title})).filter(x=>x.url.startsWith('http')),
-                  tables:[...document.querySelectorAll('table')].map(t=>[...t.rows].map(r=>[...r.cells].map(c=>c.textContent.trim()))),
-                  images:[...document.querySelectorAll('img')].map(e=>({src:e.src,alt:e.alt})).filter(x=>x.src.startsWith('http'))
+                  text:document.body.textContent.replace(/\s+/g,' ').slice(0,20000),
+                  links:[...document.querySelectorAll('a[href]')].map(e=>({label:e.textContent.trim().replace(/\s+/g,' '),url:e.href})).filter(x=>x.url.startsWith('http')),
+                  tables:[...document.querySelectorAll('table')].map(t=>[...t.rows].map(r=>[...r.cells].map(c=>c.textContent.trim())))
                 }));
+                console.log('TYPE',type);
                 console.log('TEXT',data.text);
-                for(const l of data.links)if(!l.url.includes('facebook.com')&&!l.url.includes('youtube.com'))console.log('LINK',JSON.stringify(l));
                 for(const t of data.tables)console.log('TABLE',JSON.stringify(t));
-                for(const i of data.images)console.log('IMAGE',JSON.stringify(i));
-              }catch(e){console.log('OPEN_ERROR',e.message);}
-            }
-            await browser.close();
+                for(const l of data.links)if(/\/artykul\/2012-|\.pdf(?:\?|$)|\.xlsx?(?:\?|$)|\.docx?(?:\?|$)/i.test(l.url))console.log('LINK',JSON.stringify(l));
+                return data;
+              };
+              for(const url of ['https://pzw7.ompzw.pl/files/filesfile/1/file-2448.pdf','https://pzw7.ompzw.pl/files/filesfile/1/file-2449.pdf']){
+                try{
+                  console.log('PDF',url);
+                  const r=await page.request.get(url,{timeout:30000});console.log('PDF_STATUS',r.status(),r.headers()['content-type']);
+                  const body=await r.body();if(body.subarray(0,5).toString()!=='%PDF-')throw Error('Nie jest PDF');
+                  fs.writeFileSync('/tmp/result.pdf',body);
+                  console.log('PDF_TEXT',execFileSync('pdftotext',['-layout','/tmp/result.pdf','-'],{encoding:'utf8'}));
+                }catch(e){console.log('PDF_ERROR',e.message)}
+              }
+              for(const t of targets){try{await read(t.url,t.type)}catch(e){console.log('OPEN_ERROR',e.message)}}
+            }finally{await browser.close()}
           })().catch(e=>{console.error(e.message);process.exitCode=1});
           JS
+          command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils)
           node inspect.cjs
