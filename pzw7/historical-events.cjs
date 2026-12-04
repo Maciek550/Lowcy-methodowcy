@@ -44,6 +44,36 @@ function apply(db,store){
  }catch(e){try{db.exec('ROLLBACK')}catch{}throw e;}
 }
 function sections(db,id){
- return db.prepare('SELECT seq,label,headers_json FROM pzw7_archive_sections WHERE event_id=? ORDER BY seq').all(id).map(t=>({label:t.label,headers:JSON.parse(t.headers_json),rows:db.prepare('SELECT player_id,cells_json FROM pzw7_archive_section_rows WHERE event_id=? AND section_seq=? ORDER BY seq').all(id,t.seq).map(r=>({player_id:r.player_id,cells:JSON.parse(r.cells_json)}))}));
+ return db.prepare('SELECT seq,label,headers_json FROM pzw7_archive_sections WHERE event_id=? ORDER BY seq').all(id).map(t=>({label:t.label,headers:JSON.parse(t.headers_json),rows:db.prepare('SELECT r.player_id,r.cells_json,p.first_name,p.last_name FROM pzw7_archive_section_rows r JOIN pzw7_players p ON p.id=r.player_id WHERE r.event_id=? AND r.section_seq=? ORDER BY r.seq').all(id,t.seq).map(r=>{const cells=JSON.parse(r.cells_json);return {player_id:r.player_id,cells,...(id==='archive-2011-szczesliwice'&&cells[1]==='Mekler Mariusz'&&r.first_name==='Mariusz'&&r.last_name==='Merkler'?{display_cells:cells.map((c,i)=>i===1?'Merkler Mariusz':c)}:{})}})}));
 }
-module.exports={schema,apply,sections};
+
+function correctMerkler(db){
+ const get=(q,...a)=>db.prepare(q).get(...a),all=(q,...a)=>db.prepare(q).all(...a),run=(q,...a)=>db.prepare(q).run(...a);
+ const migration='2011-szczesliwice-merkler-confirmed-v1',event='archive-2011-szczesliwice',round='overall';
+ db.exec('BEGIN IMMEDIATE');
+ try{
+  if(get('SELECT id FROM pzw7_archive_migrations WHERE id=?',migration)){db.exec('COMMIT');return 'corrected';}
+  const good=all("SELECT * FROM pzw7_players WHERE first_name='Mariusz' AND last_name='Merkler'"),bad=all("SELECT * FROM pzw7_players WHERE first_name='Mariusz' AND last_name='Mekler'");
+  if(good.length!==1||bad.length!==1)throw Error('MERKLER_IDENTITY_CONFLICT');
+  const target=good[0],source=bad[0];
+  const r=get('SELECT * FROM pzw7_player_results WHERE player_id=? AND event_id=? AND round_key=?',source.id,event,round);
+  const h=get('SELECT * FROM pzw7_historical_result WHERE player_id=? AND event_id=? AND round_key=?',source.id,event,round);
+  const sections=all('SELECT * FROM pzw7_archive_section_rows WHERE player_id=?',source.id);
+  if(!r||!h||r.placing!==8||r.weight_g!==null||h.points!==1300||h.source_name!=='Mekler Mariusz'||sections.length!==1||sections[0].event_id!==event||JSON.parse(sections[0].cells_json)[1]!=='Mekler Mariusz')throw Error('MERKLER_SOURCE_CONFLICT');
+  if(get('SELECT count(*) n FROM pzw7_player_results WHERE player_id=?',source.id).n!==1||get('SELECT 1 FROM pzw7_player_results WHERE player_id=? AND event_id=? AND round_key=?',target.id,event,round)||get('SELECT 1 FROM pzw7_player_registrations WHERE player_id=?',source.id)||get('SELECT 1 FROM pzw7_gp_points WHERE player_id=?',source.id)||get('SELECT 1 FROM pzw7_historical_gp_rows WHERE player_id=?',source.id)||get('SELECT 1 FROM pzw7_result_detail WHERE player_id=?',source.id)||get('SELECT 1 FROM pzw7_signup_requests WHERE player_id=?',source.id)||(source.account_id&&target.account_id))throw Error('MERKLER_ADDITIONAL_DATA_CONFLICT');
+  db.exec('PRAGMA defer_foreign_keys=ON');
+  // The participant was explicitly confirmed by the user. Preserve original
+  // source cells and source_name; transfer only the exact identified start.
+  run('UPDATE pzw7_player_results SET player_id=? WHERE player_id=? AND event_id=? AND round_key=?',target.id,source.id,event,round);
+  run('UPDATE pzw7_historical_result SET player_id=? WHERE player_id=? AND event_id=? AND round_key=?',target.id,source.id,event,round);
+  run('UPDATE pzw7_archive_section_rows SET player_id=? WHERE player_id=? AND event_id=? AND round_key=?',target.id,source.id,event,round);
+  if(source.account_id){run('UPDATE pzw7_players SET account_id=NULL WHERE id=?',source.id);run('UPDATE pzw7_players SET account_id=? WHERE id=?',source.account_id,target.id);}
+  run('DELETE FROM pzw7_players WHERE id=?',source.id);
+  assert.equal(get('SELECT count(*) n FROM pzw7_player_results WHERE player_id=? AND event_id=? AND round_key=?',target.id,event,round).n,1);
+  assert.equal(all('PRAGMA foreign_key_check').length,0);
+  run('INSERT INTO pzw7_archive_migrations(id) VALUES(?)',migration);
+  db.exec('COMMIT');return 'corrected';
+ }catch(e){db.exec('ROLLBACK');if(/^MERKLER_/.test(e.message))return e.message;throw e;}
+}
+
+module.exports={schema,apply,sections,correctMerkler};

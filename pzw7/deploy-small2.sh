@@ -15,7 +15,7 @@ test -x /usr/local/bin/node24
 /usr/local/bin/node24 --check "$release/app.js"
 /usr/local/bin/node24 --check "$release/sw.js"
 /usr/local/bin/node24 --check "$release/pwa-install.js"
-grep -Fq '<title>PZW7 0.1.12</title>' "$release/index.html"
+grep -Fq '<title>PZW7 0.1.13</title>' "$release/index.html"
 current="$(devil www list | awk -v d="$domain" '$1==d {print $2}')"
 if [ -n "$current" ]; then
   test "$current" = nodejs

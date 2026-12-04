@@ -5,12 +5,26 @@ const {chromium}=require('playwright'),{createApp}=require('./server.cjs'),data=
 try{
  app=createApp({dbFile,adminPassword:pw,secure:false,importArchive:true});const db=app.db;
  assert.equal(db.prepare('SELECT count(*) n FROM pzw7_archive_section_rows').get().n,354);
+ const correct=db.prepare("SELECT id FROM pzw7_players WHERE first_name='Mariusz' AND last_name='Merkler'").all();
+ assert.equal(correct.length,1);assert.equal(db.prepare("SELECT count(*) n FROM pzw7_players WHERE first_name='Mariusz' AND last_name='Mekler'").get().n,0);
+ assert.equal(app.store.card(correct[0].id).starts,11);
+ assert.equal(db.prepare("SELECT count(*) n FROM pzw7_historical_gp_rows WHERE player_id=?").get(correct[0].id).n,3);
+ assert.equal(db.prepare("SELECT points FROM pzw7_historical_result WHERE event_id='archive-2011-szczesliwice' AND player_id=?").get(correct[0].id).points,1300);
  assert.equal(db.prepare("SELECT count(*) n FROM pzw7_player_events WHERE event_date LIKE '2011-%'").get().n,15);
  await new Promise(r=>app.server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+app.server.address().port;
  for(const e of data.events){const r=await fetch(base+'/api/results?event='+e.id);assert.equal(r.status,200);const v=await r.json();assert.equal(v.sections.length,e.sections.length);for(let i=0;i<e.sections.length;i++){assert.deepEqual(v.sections[i].headers,e.sections[i].headers);assert.deepEqual(v.sections[i].rows.map(x=>x.cells),e.sections[i].rows.map(x=>x.cells));assert(v.sections[i].rows.every(x=>x.player_id));}}
  browser=await chromium.launch();const page=await browser.newPage({viewport:{width:390,height:844}});const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
  await page.goto(base);await page.getByRole('button',{name:'Wyniki',exact:true}).click();await page.locator('select[name=year]').selectOption('2011');await page.locator('select[name=discipline]').selectOption('Spławik');
  assert.equal(await page.locator('.result-list .event').count(),6);
+ await page.getByRole('button',{name:'Grand Prix Koła – Szczęśliwice',exact:true}).click();
+ await page.locator('.ranking-table').waitFor();
+ const corrected=page.locator('.ranking-table tbody tr').filter({hasText:'Merkler Mariusz'});
+ assert.equal(await corrected.count(),1);assert.match(await corrected.innerText(),/1 300/);
+ assert.equal(await page.getByText('Mekler Mariusz',{exact:true}).count(),0);
+ assert.equal(await page.locator('.ranking-table .medal-1').count(),1);
+ assert.equal(await page.locator('.ranking-table th').first().evaluate(x=>getComputedStyle(x).backgroundColor),'rgb(20, 91, 76)');
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await page.getByRole('button',{name:'← Powrót do listy zawodów',exact:true}).click();
  await page.locator('.result-list .event').last().getByRole('button',{name:'Otwórz wyniki',exact:true}).click();
  await page.locator('.result-detail table').first().waitFor();assert.equal(await page.locator('.result-list').count(),0);
  assert.equal(await page.evaluate(()=>window.scrollY),0);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));

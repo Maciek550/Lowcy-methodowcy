@@ -7,7 +7,7 @@ const {registry}=require('./player-registry.cjs');
 const archiveImport=require('./archive-import.cjs');
 const historical=require('./historical.cjs');
 const historicalEvents=require('./historical-events.cjs');
-const VERSION='PZW7 0.1.12';
+const VERSION='PZW7 0.1.13';
 const hash=v=>createHash('sha256').update(v).digest('hex');
 const fail=(message,status=400)=>{throw Object.assign(new Error(message),{status})};
 const str=(v,max=200,required=true)=>{
@@ -61,6 +61,7 @@ function createApp({dbFile,adminPassword,secure=true,importArchive=false,importH
   const historicalStatus=importHistorical&&archiveStatus==='installed'?historical.apply(db,store):null;
   historicalEvents.schema(db);
   const historicalEventsStatus=importHistoricalEvents&&historicalStatus==='installed'?historicalEvents.apply(db,store):null;
+  const merklerStatus=historicalEventsStatus==='installed'?historicalEvents.correctMerkler(db):null;
   const playerCard=id=>({...store.card(id),historical_gp:historical.history(db,id)});
   const transaction=fn=>{db.exec('BEGIN IMMEDIATE');try{const v=fn();db.exec('COMMIT');return v}catch(e){db.exec('ROLLBACK');throw e}};
   const event=(id)=>{const e=get('SELECT e.*,m.venue,m.gp,m.source_url,m.notes FROM pzw7_player_events e LEFT JOIN pzw7_event_meta m ON m.event_id=e.id WHERE e.id=?',id);if(!e)fail('Nie znaleziono zawodów.',404);return e;};
@@ -173,7 +174,7 @@ function createApp({dbFile,adminPassword,secure=true,importArchive=false,importH
       const url=new URL(req.url,'http://localhost'),p=url.pathname,m=req.method;
       if(m==='GET'&&staticFiles[p]){const [file,type]=staticFiles[p];res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-cache'});res.end(fs.readFileSync(path.join(__dirname,file)));return;}
       if(p==='/favicon.ico'){res.writeHead(204);res.end();return;}
-      if(m==='GET'&&p==='/health')return send(200,{ok:true,version:VERSION,adminConfigured:!!adminHash,archiveStatus,historicalStatus,historicalEventsStatus});
+      if(m==='GET'&&p==='/health')return send(200,{ok:true,version:VERSION,adminConfigured:!!adminHash,archiveStatus,historicalStatus,historicalEventsStatus,merklerStatus});
       const s=session(req);
       const admin=()=>{if(s?.role!=='admin')fail('Brak uprawnień administratora.',403)};
       if(m==='GET'&&p==='/api/session'){
