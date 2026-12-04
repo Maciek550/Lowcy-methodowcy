@@ -7,4 +7,5 @@ function apply(db,store){
  return {brzoze,gp2012};
 }
 function applyMarine(db,store){return events.apply(db,store,require('./archive-2012-marine.json'),'historical-2012-marine',1,20);}
-module.exports={apply,applyMarine};
+function applyGruntGP(db,store){return historical.apply(db,store,require('./archive-2012-grunt-gp.json'),'historical-2012-grunt-gp',0,0,37);}
+module.exports={apply,applyMarine,applyGruntGP};

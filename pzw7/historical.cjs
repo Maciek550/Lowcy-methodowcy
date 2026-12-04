@@ -10,7 +10,9 @@ function schema(db){
  id TEXT PRIMARY KEY,year INTEGER NOT NULL,discipline TEXT NOT NULL,category TEXT NOT NULL,source_url TEXT NOT NULL,headers_json TEXT NOT NULL,note TEXT NOT NULL,place_label TEXT NOT NULL);
  CREATE TABLE IF NOT EXISTS pzw7_historical_gp_rows (
  gp_id TEXT NOT NULL REFERENCES pzw7_historical_gp(id),seq INTEGER NOT NULL,player_id TEXT NOT NULL REFERENCES pzw7_players(id),source_name TEXT NOT NULL,placing INTEGER NOT NULL,points REAL NOT NULL,cells_json TEXT NOT NULL,
- PRIMARY KEY(gp_id,seq),UNIQUE(gp_id,player_id));`);
+ PRIMARY KEY(gp_id,seq),UNIQUE(gp_id,player_id));
+ CREATE TABLE IF NOT EXISTS pzw7_historical_gp_unlinked_rows (
+ gp_id TEXT NOT NULL REFERENCES pzw7_historical_gp(id),seq INTEGER NOT NULL,source_name TEXT NOT NULL,placing INTEGER NOT NULL,points REAL NOT NULL,cells_json TEXT NOT NULL,PRIMARY KEY(gp_id,seq));`);
 }
 function apply(db,store,batch=data,batchId='historical-2011-batch1',expectedEvents=3,expectedResults=57,expectedGP=129){
  const get=(q,...a)=>db.prepare(q).get(...a),all=(q,...a)=>db.prepare(q).all(...a),run=(q,...a)=>db.prepare(q).run(...a);
@@ -44,18 +46,21 @@ function apply(db,store,batch=data,batchId='historical-2011-batch1',expectedEven
    run('INSERT INTO pzw7_historical_gp VALUES(?,?,?,?,?,?,?,?)',c.id,c.year,c.discipline,c.category,c.source_url,JSON.stringify(c.headers),c.note,c.placeLabel);
    for(const [i,r] of c.rows.entries()){
     assert.equal(r.cells.length,c.headers.length);
-    run('INSERT INTO pzw7_historical_gp_rows VALUES(?,?,?,?,?,?,?)',c.id,i,player(r),r.source,r.placing,r.points,JSON.stringify(r.cells));
+    if(r.unlinked===true){
+     assert(r.source&&!r.first_name&&!r.last_name);
+     run('INSERT INTO pzw7_historical_gp_unlinked_rows VALUES(?,?,?,?,?,?)',c.id,i,r.source,r.placing,r.points,JSON.stringify(r.cells));
+    }else run('INSERT INTO pzw7_historical_gp_rows VALUES(?,?,?,?,?,?,?)',c.id,i,player(r),r.source,r.placing,r.points,JSON.stringify(r.cells));
    }
   }
   assert.equal(batch.events.reduce((s,e)=>s+get('SELECT count(*) n FROM pzw7_historical_result WHERE event_id=?',e.id).n,0),expectedResults);
-  assert.equal(batch.classifications.reduce((s,c)=>s+get('SELECT count(*) n FROM pzw7_historical_gp_rows WHERE gp_id=?',c.id).n,0),expectedGP);
+  assert.equal(batch.classifications.reduce((s,c)=>s+get('SELECT count(*) n FROM pzw7_historical_gp_rows WHERE gp_id=?',c.id).n+get('SELECT count(*) n FROM pzw7_historical_gp_unlinked_rows WHERE gp_id=?',c.id).n,0),expectedGP);
   run('INSERT INTO pzw7_archive_migrations(id) VALUES(?)',batchId);db.exec('COMMIT');return 'installed';
  }catch(e){try{db.exec('ROLLBACK')}catch{}throw e;}
 }
 function seasons(db){return db.prepare('SELECT DISTINCT year,discipline FROM pzw7_historical_gp ORDER BY year DESC,discipline').all();}
 function classifications(db,year,discipline){
  const groups=db.prepare('SELECT id,category,headers_json,note FROM pzw7_historical_gp WHERE year=? AND discipline=? ORDER BY CASE WHEN category LIKE \'Seniorzy%\' THEN 0 WHEN category=\'Juniorzy\' THEN 1 ELSE 2 END,id').all(year,discipline);
- return groups.map(g=>({id:g.id,category:g.category,headers:JSON.parse(g.headers_json),note:g.note,rows:db.prepare('SELECT player_id,cells_json FROM pzw7_historical_gp_rows WHERE gp_id=? ORDER BY seq').all(g.id).map(r=>({player_id:r.player_id,cells:JSON.parse(r.cells_json)}))}));
+ return groups.map(g=>({id:g.id,category:g.category,headers:JSON.parse(g.headers_json),note:g.note,rows:db.prepare('SELECT player_id,cells_json,seq FROM pzw7_historical_gp_rows WHERE gp_id=? UNION ALL SELECT NULL AS player_id,cells_json,seq FROM pzw7_historical_gp_unlinked_rows WHERE gp_id=? ORDER BY seq').all(g.id,g.id).map(r=>({player_id:r.player_id,cells:JSON.parse(r.cells_json)}))}));
 }
 function history(db,id){return db.prepare('SELECT g.year,g.discipline,g.category,g.place_label,r.placing,r.points FROM pzw7_historical_gp_rows r JOIN pzw7_historical_gp g ON g.id=r.gp_id WHERE r.player_id=? ORDER BY g.year DESC,g.discipline,g.category').all(id);}
 module.exports={schema,apply,seasons,classifications,history};
