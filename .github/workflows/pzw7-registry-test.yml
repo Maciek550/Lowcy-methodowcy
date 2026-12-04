@@ -20,6 +20,16 @@ jobs:
       - run: if [ -f pzw7/admin-players.js ]; then node --check pzw7/admin-players.js; fi
       - run: npm install --no-save --no-package-lock playwright
       - run: npx playwright install --with-deps chromium
+      - run: node pzw7/build-pwa-icons.cjs
+      - run: node pzw7/pwa.browser.test.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pzw7-pwa-icons
+          path: |
+            pzw7/pwa-192.png
+            pzw7/pwa-512.png
+            pzw7/pwa-maskable-512.png
+          if-no-files-found: error
       - run: node pzw7/admin-players.browser.test.cjs
       - run: node --check pzw7/server.cjs && node --check pzw7/app.js
       - run: node pzw7/app.browser.test.cjs
@@ -38,6 +48,10 @@ jobs:
       PZW7_ADMIN_PASSWORD: ${{ secrets.PZW7_ADMIN_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: pzw7-pwa-icons
+          path: pzw7
       - name: Validate release, host and isolated staging
         shell: bash
         run: |
@@ -50,7 +64,7 @@ jobs:
           ssh-keyscan -T 15 -t ed25519 s3.small.pl > ~/.ssh/known_hosts 2>/dev/null
           test "$(ssh-keygen -lf ~/.ssh/known_hosts -E sha256 | awk '{print $2}')" = 'SHA256:mr4Xcr1WrWoINIWGI2KwI3c/KI94+L2hL4FVeCsphh8'
           sshpass -e ssh -o StrictHostKeyChecking=yes lowcymethodowcy@s3.small.pl 'set -eu; umask 077; test ! -L "$HOME/pzw7-independent"; mkdir -p "$HOME/pzw7-independent/incoming"; test ! -L "$HOME/pzw7-independent/incoming"; chmod 700 "$HOME/pzw7-independent" "$HOME/pzw7-independent/incoming"'
-          sshpass -e scp -o StrictHostKeyChecking=yes pzw7/{server.cjs,player-registry.cjs,admin-players.js,index.html,app.js,style.css,icon.svg,logo.avif,archive-import.cjs,archive-lasomin-20260905.json,historical.cjs,archive-2011.json,historical-events.cjs,archive-2011-events.json} lowcymethodowcy@s3.small.pl:pzw7-independent/incoming/
+          sshpass -e scp -o StrictHostKeyChecking=yes pzw7/{server.cjs,player-registry.cjs,admin-players.js,index.html,app.js,style.css,icon.svg,logo.avif,archive-import.cjs,archive-lasomin-20260905.json,historical.cjs,archive-2011.json,historical-events.cjs,archive-2011-events.json,manifest.webmanifest,pwa-install.js,sw.js,pwa-192.png,pwa-512.png,pwa-maskable-512.png} lowcymethodowcy@s3.small.pl:pzw7-independent/incoming/
           if [ -n "$PZW7_ADMIN_PASSWORD" ]; then
             umask 077
             printf '%s' "$PZW7_ADMIN_PASSWORD" > "$RUNNER_TEMP/pzw7-admin"
@@ -69,8 +83,8 @@ jobs:
           d=pzw7.lowcymethodowcy.smallhost.pl
           ok=0
           for i in $(seq 1 12); do
-            if curl -fsSL --max-time 12 "http://$d/health" -o /tmp/pzw7-health.json && node -e 'let j=require("/tmp/pzw7-health.json");process.exit(j.ok&&j.version==="PZW7 0.1.10"&&j.adminConfigured?0:1)'; then ok=1;break;fi
-            if curl -fsS --max-time 12 "https://$d/health" -o /tmp/pzw7-health.json && node -e 'let j=require("/tmp/pzw7-health.json");process.exit(j.ok&&j.version==="PZW7 0.1.10"&&j.adminConfigured?0:1)'; then ok=1;break;fi
+            if curl -fsSL --max-time 12 "http://$d/health" -o /tmp/pzw7-health.json && node -e 'let j=require("/tmp/pzw7-health.json");process.exit(j.ok&&j.version==="PZW7 0.1.11"&&j.adminConfigured?0:1)'; then ok=1;break;fi
+            if curl -fsS --max-time 12 "https://$d/health" -o /tmp/pzw7-health.json && node -e 'let j=require("/tmp/pzw7-health.json");process.exit(j.ok&&j.version==="PZW7 0.1.11"&&j.adminConfigured?0:1)'; then ok=1;break;fi
             sleep 3
           done
           test "$ok" = 1
@@ -79,16 +93,16 @@ jobs:
           fi
           ok=0
           for i in $(seq 1 12); do
-            if curl -fsS --max-time 12 "https://$d/health" -o /tmp/pzw7-tls.json && node -e 'let j=require("/tmp/pzw7-tls.json");process.exit(j.ok&&j.version==="PZW7 0.1.10"&&j.adminConfigured?0:1)'; then ok=1;break;fi
+            if curl -fsS --max-time 12 "https://$d/health" -o /tmp/pzw7-tls.json && node -e 'let j=require("/tmp/pzw7-tls.json");process.exit(j.ok&&j.version==="PZW7 0.1.11"&&j.adminConfigured?0:1)'; then ok=1;break;fi
             sleep 4
           done
           test "$ok" = 1
           curl -fsS --max-time 20 "https://$d/" -o /tmp/pzw7.html
-          grep -Fq '<title>PZW7 0.1.10</title>' /tmp/pzw7.html
+          grep -Fq '<title>PZW7 0.1.11</title>' /tmp/pzw7.html
           curl -fsS --max-time 20 "https://$d/api/events" -o /tmp/pzw7-events.json
           node -e 'if(!Array.isArray(require("/tmp/pzw7-events.json")))process.exit(1)'
           test "$(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 "https://$d/api/admin/players")" = 403
-          curl -fsS --max-time 20 "https://$d/logo.avif?v=0100" -o /tmp/pzw7-logo.avif
+          curl -fsS --max-time 20 "https://$d/logo.avif?v=011" -o /tmp/pzw7-logo.avif
           test "$(sha256sum /tmp/pzw7-logo.avif | cut -d' ' -f1)" = 'f1de4b07762af127f05609a3bc135e2e5738662b6483e675d5d88b852e9a09a0'
           curl -fsS --max-time 20 "https://$d/api/results?event=pzw7-archive-20260905-lasomin" -o /tmp/pzw7-archive.json
           node -e 'const a=require("/tmp/pzw7-archive.json"),r=a.rows.filter(x=>x.round_key==="overall");if(a.rows.length!==84||r.length!==28||r.reduce((s,x)=>s+x.weight_g,0)!==1335028||a.rows.some(x=>x.sector_points==null))process.exit(1);console.log("PZW7_ARCHIVE_28_PARTICIPANTS_84_RESULTS_VERIFIED")'
@@ -101,6 +115,12 @@ jobs:
           curl -fsS "https://$d/api/events" -o /tmp/pzw7-2011-events.json
           node -e 'const a=require("/tmp/pzw7-2011-events.json");if(a.filter(e=>e.event_date.startsWith("2011")&&e.status==="finished").length<15)process.exit(1)'
           node -e 'const a=require("./pzw7/archive-2011-events.json");(async()=>{let n=0;for(const e of a.events){const r=await fetch("https://pzw7.lowcymethodowcy.smallhost.pl/api/results?event="+e.id);if(!r.ok)throw Error(e.id);const v=await r.json();if(v.sections.length!==e.sections.length)throw Error(e.id);for(let i=0;i<e.sections.length;i++){const t=e.sections[i],u=v.sections[i];if(JSON.stringify(u.headers)!==JSON.stringify(t.headers)||JSON.stringify(u.rows.map(x=>x.cells))!==JSON.stringify(t.rows.map(x=>x.cells))||u.rows.some(x=>!x.player_id))throw Error(e.id);n+=u.rows.length}}if(n!==354)throw Error("count");console.log("PZW7_2011_NEW_RESULTS_VERIFIED",n)})().catch(e=>{console.error(e.message);process.exitCode=1})'
+          for f in manifest.webmanifest pwa-install.js sw.js pwa-192.png pwa-512.png pwa-maskable-512.png; do
+            curl -fsS --max-time 20 "https://$d/$f" -o "/tmp/pzw7-live-$f"
+            cmp "pzw7/$f" "/tmp/pzw7-live-$f"
+          done
+          grep -Fq 'rel="manifest" href="/manifest.webmanifest"' /tmp/pzw7.html
+          echo PZW7_PWA_LIVE_ASSETS_VERIFIED
           echo PZW7_HTTPS_HEALTH_PUBLIC_DATA_AND_ADMIN_ACCESS_CONTROL_OK
 
 
