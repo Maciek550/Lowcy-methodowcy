@@ -17,6 +17,28 @@ const {chromium}=require('playwright'),{createApp,VERSION}=require('./server.cjs
    const response=await page.request.get(base+i.src);assert.equal(response.status(),200);assert.equal(response.headers()['content-type'],'image/png');
    const actual=await page.evaluate(async src=>{const im=new Image();im.src=src;await im.decode();return [im.naturalWidth,im.naturalHeight]},i.src);
    assert.equal(actual.join('x'),i.sizes);
+   // Regression test: the dark emblem must fill the icon, while maskable
+   // artwork stays inside Android's safe 80%-diameter circle.
+   const bounds=await page.evaluate(async src=>{
+    const im=new Image();im.src=src;await im.decode();
+    const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;
+    const ctx=c.getContext('2d');ctx.drawImage(im,0,0);
+    const w=c.width,h=c.height,p=ctx.getImageData(0,0,w,h).data;
+    let x0=w,x1=-1,y0=h,y1=-1,r=0;
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+     const i=4*(y*w+x);if(p[i+3]>128&&Math.max(p[i],p[i+1],p[i+2])<180){
+      x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);
+      r=Math.max(r,Math.hypot(x+.5-w/2,y+.5-h/2)/w);
+     }
+    }
+    return {width:(x1-x0+1)/w,height:(y1-y0+1)/h,r,centerX:(x0+x1+1)/(2*w),centerY:(y0+y1+1)/(2*h)};
+   },i.src);
+   const mask=i.purpose==='maskable';
+   assert(bounds.width>=(mask ? .74 : .89)&&bounds.width<=(mask ? .80 : .97),JSON.stringify({icon:i.src,bounds}));
+   assert(bounds.height>=(mask ? .72 : .87)&&bounds.height<=(mask ? .80 : .97),JSON.stringify({icon:i.src,bounds}));
+   assert(Math.abs(bounds.centerX-.5)<.025&&Math.abs(bounds.centerY-.5)<.025);
+   if(mask)assert(bounds.r<=.405,JSON.stringify({icon:i.src,bounds}));
+   console.log('PWA_ICON_BOUNDS',i.src,JSON.stringify(bounds));
   }
   await page.waitForFunction(()=>navigator.serviceWorker.controller?.scriptURL.endsWith('/sw.js'));
   const client=await context.newCDPSession(page);const result=await client.send('Page.getInstallabilityErrors');

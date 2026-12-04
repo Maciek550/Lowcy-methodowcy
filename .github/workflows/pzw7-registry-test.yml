@@ -83,8 +83,8 @@ jobs:
           d=pzw7.lowcymethodowcy.smallhost.pl
           ok=0
           for i in $(seq 1 12); do
-            if curl -fsSL --max-time 12 "http://$d/health" -o /tmp/pzw7-health.json && node -e 'let j=require("/tmp/pzw7-health.json");process.exit(j.ok&&j.version==="PZW7 0.1.11"&&j.adminConfigured?0:1)'; then ok=1;break;fi
-            if curl -fsS --max-time 12 "https://$d/health" -o /tmp/pzw7-health.json && node -e 'let j=require("/tmp/pzw7-health.json");process.exit(j.ok&&j.version==="PZW7 0.1.11"&&j.adminConfigured?0:1)'; then ok=1;break;fi
+            if curl -fsSL --max-time 12 "http://$d/health" -o /tmp/pzw7-health.json && node -e 'let j=require("/tmp/pzw7-health.json");process.exit(j.ok&&j.version==="PZW7 0.1.12"&&j.adminConfigured?0:1)'; then ok=1;break;fi
+            if curl -fsS --max-time 12 "https://$d/health" -o /tmp/pzw7-health.json && node -e 'let j=require("/tmp/pzw7-health.json");process.exit(j.ok&&j.version==="PZW7 0.1.12"&&j.adminConfigured?0:1)'; then ok=1;break;fi
             sleep 3
           done
           test "$ok" = 1
@@ -93,16 +93,16 @@ jobs:
           fi
           ok=0
           for i in $(seq 1 12); do
-            if curl -fsS --max-time 12 "https://$d/health" -o /tmp/pzw7-tls.json && node -e 'let j=require("/tmp/pzw7-tls.json");process.exit(j.ok&&j.version==="PZW7 0.1.11"&&j.adminConfigured?0:1)'; then ok=1;break;fi
+            if curl -fsS --max-time 12 "https://$d/health" -o /tmp/pzw7-tls.json && node -e 'let j=require("/tmp/pzw7-tls.json");process.exit(j.ok&&j.version==="PZW7 0.1.12"&&j.adminConfigured?0:1)'; then ok=1;break;fi
             sleep 4
           done
           test "$ok" = 1
           curl -fsS --max-time 20 "https://$d/" -o /tmp/pzw7.html
-          grep -Fq '<title>PZW7 0.1.11</title>' /tmp/pzw7.html
+          grep -Fq '<title>PZW7 0.1.12</title>' /tmp/pzw7.html
           curl -fsS --max-time 20 "https://$d/api/events" -o /tmp/pzw7-events.json
           node -e 'if(!Array.isArray(require("/tmp/pzw7-events.json")))process.exit(1)'
           test "$(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 "https://$d/api/admin/players")" = 403
-          curl -fsS --max-time 20 "https://$d/logo.avif?v=011" -o /tmp/pzw7-logo.avif
+          curl -fsS --max-time 20 "https://$d/logo.avif?v=012" -o /tmp/pzw7-logo.avif
           test "$(sha256sum /tmp/pzw7-logo.avif | cut -d' ' -f1)" = 'f1de4b07762af127f05609a3bc135e2e5738662b6483e675d5d88b852e9a09a0'
           curl -fsS --max-time 20 "https://$d/api/results?event=pzw7-archive-20260905-lasomin" -o /tmp/pzw7-archive.json
           node -e 'const a=require("/tmp/pzw7-archive.json"),r=a.rows.filter(x=>x.round_key==="overall");if(a.rows.length!==84||r.length!==28||r.reduce((s,x)=>s+x.weight_g,0)!==1335028||a.rows.some(x=>x.sector_points==null))process.exit(1);console.log("PZW7_ARCHIVE_28_PARTICIPANTS_84_RESULTS_VERIFIED")'
