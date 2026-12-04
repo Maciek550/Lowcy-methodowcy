@@ -15,7 +15,7 @@ jobs:
           node-version: '24'
       - run: npm install --no-save --no-package-lock playwright
       - run: npx playwright install chromium
-      - name: Read archive via its public HTTP and HTTPS addresses
+      - name: Read individual 2012 competitions
         run: |
           cat > inspect.cjs <<'JS'
           const {chromium}=require('playwright');
@@ -24,8 +24,7 @@ jobs:
             const browser=await chromium.launch();
             const page=await browser.newPage({locale:'pl-PL'});
             try{
-              const targets=[{"type":"Spławik","url":"https://pzw7.ompzw.pl/artykul/2012-wyniki-splawik-kolowe"},{"type":"Spinning","url":"https://pzw7.ompzw.pl/artykul/2012-wyniki-zawodow-spinningowych"},{"type":"Podlodowe","url":"https://pzw7.ompzw.pl/artykul/2012-wyniki-kolowych-zawodow-podlodowych"},{"type":"Gruntowe","url":"https://pzw7.ompzw.pl/artykul/2012-wyniki-zawodow-gruntowych"},{"type":"Morskie","url":"https://pzw7.ompzw.pl/artykul/2012-wyniki-morskich-mistrzostw-kola-08-09-06-2012"},{"type":"GP Spławik","url":"https://pzw7.ompzw.pl/artykul/2012-splawikowe-grand-prix"},{"type":"GP Spinning","url":"https://pzw7.ompzw.pl/artykul/2012-spiningowe-grand-prix-kola"},{"type":"GP Podlodowe","url":"https://pzw7.ompzw.pl/artykul/2012-podlodowa-klasyfikacja-grand-prix-kola"},{"type":"GP Gruntowe","url":"https://pzw7.ompzw.pl/artykul/2012-gruntowe-grand-prix"}];
-              console.log('TARGETS2012',JSON.stringify(targets));
+              const targets=[{"label":"Międzykołowe \"Pętla\" 31.03.2012","url":"https://pzw7.ompzw.pl/artykul/2012-wyniki-zawodow-miedzykolowych-31-03-2012"},{"label":"Nieporęt 01.04.2012","url":"https://pzw7.ompzw.pl/artykul/2012-splawikowe-nieporet-01-04-2012"},{"label":"Głuchów 15.01.2012","url":"https://pzw7.ompzw.pl/artykul/2012-wyniki-zawodow-splawikowych-gluchow"},{"label":"Kanał Mioduński Mistrzostwa Koła 02-03.06.2012","url":"https://pzw7.ompzw.pl/artykul/2012-wyniki-splawikowych-mistrzostw-kola-02-06-2012"},{"label":"Ponikiew - rzeka Narew - Puchar Prezesa","url":"https://pzw7.ompzw.pl/artykul/2012-ponikiew-wyniki-splawikowych-zawodow-o-puchar-prezesa"},{"label":"Szczęśliwice - Jezioro Szczęśliwickie - Złota Łuska - Puchar Burmistrza Ochoty","url":"https://pzw7.ompzw.pl/artykul/2012-splawik-zlota-luska-08-09-2012"},{"label":"Nieporęt 27.10.2012","url":"https://pzw7.ompzw.pl/artykul/2012-wyniki-splawikowych-nieporet-27-10-2012"},{"label":"Nowy Dwór Mazowiecki - Narew","url":"https://pzw7.ompzw.pl/artykul/2012-wyniki-spinning-nowy-dwor-06-05-2012"},{"label":"Wierzbica - Pogorzelec 20.05.2012","url":"https://pzw7.ompzw.pl/artykul/2012-05-20-wyniki-spinningowych-zawodow-serock-pogorzelec"},{"label":"Serock 24.06.2012","url":"https://pzw7.ompzw.pl/artykul/2012-wyniki-zawodow-spinningowych-serock-24-06-2012"},{"label":"Mistrzostwa Koła Zegrze 02.09.2012","url":"https://pzw7.ompzw.pl/artykul/2012-spinningowe-mistrzostwa-kola-02-09-2012"},{"label":"Różan - Narew","url":"https://pzw7.ompzw.pl/artykul/2012-wyniki-zawodow-spinningowych-rozan-16-09-2012"},{"label":"Serock 20.10.2012","url":"https://pzw7.ompzw.pl/artykul/2012-wyniki-spinningowe-serock-20-10-2012"},{"label":"Brzóze 10.11.2012","url":"https://pzw7.ompzw.pl/artykul/2012-wyniki-zawodow-spinningowych-brzoze-10-11-2012"},{"label":"1. 05.02.2012 Puchały","url":"https://pzw7.ompzw.pl/artykul/2012-wyniki-towarzyskich-zawodow-podlodowych-puchaly-05-02-2012"},{"label":"2. 11.02.2012 Dziekanów Mistrzostwa Koła","url":"https://pzw7.ompzw.pl/artykul/2012-podlodowe-mistrzostwa-kola-nr-7-11-02-2012"},{"label":"Mistrzostwa Koła oraz Sekcji Spec","url":"https://pzw7.ompzw.pl/artykul/2012-wyniki-gruntowych-mistrzostw-kola-i-sekcji-spec"},{"label":"Gruntowe zawody z cyklu Grand Prix","url":"https://pzw7.ompzw.pl/artykul/2012-wyniki-gruntowych-zawodow-gp-2-21-22-07-2012"}];
               const read=async(url,type)=>{
                 console.log('OPEN',url);
                 let r;
@@ -43,17 +42,8 @@ jobs:
                 for(const l of data.links)if(/\/artykul\/2012-|\.pdf(?:\?|$)|\.xlsx?(?:\?|$)|\.docx?(?:\?|$)/i.test(l.url))console.log('LINK',JSON.stringify(l));
                 return data;
               };
-              for(const url of ['https://pzw7.ompzw.pl/files/filesfile/1/file-2448.pdf','https://pzw7.ompzw.pl/files/filesfile/1/file-2449.pdf']){
-                try{
-                  console.log('PDF',url);
-                  const r=await page.request.get(url,{timeout:12000});console.log('PDF_STATUS',r.status(),r.headers()['content-type']);
-                  const body=await r.body();if(body.subarray(0,5).toString()!=='%PDF-')throw Error('Nie jest PDF');
-                  fs.writeFileSync('/tmp/result.pdf',body);
-                  console.log('PDF_TEXT',execFileSync('pdftotext',['-layout','/tmp/result.pdf','-'],{encoding:'utf8'}));
-                }catch(e){console.log('PDF_ERROR',e.message)}
-              }
               let success=0;
-              for(const t of targets){try{await read(t.url,t.type);success++}catch(e){console.log('OPEN_ERROR',e.message)}}
+              for(const t of targets){try{await read(t.url,t.label);success++}catch(e){console.log('OPEN_ERROR',e.message)}}
               console.log('READ_PAGES',success);
               if(!success)throw Error('Brak dostępnych stron wynikowych 2012');
             }finally{await browser.close()}
