@@ -8,7 +8,7 @@ const archiveImport=require('./archive-import.cjs');
 const historical=require('./historical.cjs');
 const historicalEvents=require('./historical-events.cjs');
 const archiveNext=require('./archive-next.cjs');
-const VERSION='PZW7 0.1.14';
+const VERSION='PZW7 0.1.15';
 const hash=v=>createHash('sha256').update(v).digest('hex');
 const fail=(message,status=400)=>{throw Object.assign(new Error(message),{status})};
 const str=(v,max=200,required=true)=>{
@@ -22,7 +22,7 @@ function passwordOK(p,stored){
   const [salt,h]=stored.split(':');if(!salt||!h||h.length!==128)return false;
   return timingSafeEqual(Buffer.from(h,'hex'),Buffer.from(passwordHash(p,salt).split(':')[1],'hex'));
 }
-function createApp({dbFile,adminPassword,secure=true,importArchive=false,importHistorical=importArchive,importHistoricalEvents=importHistorical,importNext=false}){
+function createApp({dbFile,adminPassword,secure=true,importArchive=false,importHistorical=importArchive,importHistoricalEvents=importHistorical,importNext=false,importMarine=false}){
   const db=new DatabaseSync(dbFile);db.exec('PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000');
   const store=registry(db);
   const all=(q,...a)=>db.prepare(q).all(...a),get=(q,...a)=>db.prepare(q).get(...a),run=(q,...a)=>db.prepare(q).run(...a);
@@ -64,6 +64,7 @@ function createApp({dbFile,adminPassword,secure=true,importArchive=false,importH
   const historicalEventsStatus=importHistoricalEvents&&historicalStatus==='installed'?historicalEvents.apply(db,store):null;
   const merklerStatus=historicalEventsStatus==='installed'?historicalEvents.correctMerkler(db):null;
   const archiveNextStatus=importNext&&merklerStatus==='corrected'?archiveNext.apply(db,store):null;
+  const marineStatus=importMarine&&archiveNextStatus?.brzoze==='installed'&&archiveNextStatus?.gp2012==='installed'?archiveNext.applyMarine(db,store):null;
   const playerCard=id=>({...store.card(id),historical_gp:historical.history(db,id)});
   const transaction=fn=>{db.exec('BEGIN IMMEDIATE');try{const v=fn();db.exec('COMMIT');return v}catch(e){db.exec('ROLLBACK');throw e}};
   const event=(id)=>{const e=get('SELECT e.*,m.venue,m.gp,m.source_url,m.notes FROM pzw7_player_events e LEFT JOIN pzw7_event_meta m ON m.event_id=e.id WHERE e.id=?',id);if(!e)fail('Nie znaleziono zawodów.',404);return e;};
@@ -176,7 +177,7 @@ function createApp({dbFile,adminPassword,secure=true,importArchive=false,importH
       const url=new URL(req.url,'http://localhost'),p=url.pathname,m=req.method;
       if(m==='GET'&&staticFiles[p]){const [file,type]=staticFiles[p];res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-cache'});res.end(fs.readFileSync(path.join(__dirname,file)));return;}
       if(p==='/favicon.ico'){res.writeHead(204);res.end();return;}
-      if(m==='GET'&&p==='/health')return send(200,{ok:true,version:VERSION,adminConfigured:!!adminHash,archiveStatus,historicalStatus,historicalEventsStatus,merklerStatus,archiveNextStatus});
+      if(m==='GET'&&p==='/health')return send(200,{ok:true,version:VERSION,adminConfigured:!!adminHash,archiveStatus,historicalStatus,historicalEventsStatus,merklerStatus,archiveNextStatus,marineStatus});
       const s=session(req);
       const admin=()=>{if(s?.role!=='admin')fail('Brak uprawnień administratora.',403)};
       if(m==='GET'&&p==='/api/session'){
@@ -315,7 +316,7 @@ function start(){
   fs.mkdirSync(home,{recursive:true,mode:0o700});
   const passFile=path.join(home,'admin-password');
   const adminPassword=process.env.PZW7_ADMIN_PASSWORD||(fs.existsSync(passFile)?fs.readFileSync(passFile,'utf8').trim():'');
-  const {server}=createApp({dbFile:path.join(home,'pzw7.sqlite'),adminPassword,secure:process.env.PZW7_INSECURE_LOCAL!=='1',importArchive:true,importNext:true});
+  const {server}=createApp({dbFile:path.join(home,'pzw7.sqlite'),adminPassword,secure:process.env.PZW7_INSECURE_LOCAL!=='1',importArchive:true,importNext:true,importMarine:true});
   return server.listen(process.env.PORT||3000);
 }
 module.exports={createApp,VERSION,start};

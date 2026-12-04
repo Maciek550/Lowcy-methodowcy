@@ -1,0 +1,23 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os');
+const {chromium}=require('playwright'),{createApp}=require('./server.cjs'),source=require('./archive-2012-marine.json').events[0];
+(async()=>{const dir=fs.mkdtempSync(path.join(os.tmpdir(),'pzw7-marine-')),dbFile=path.join(dir,'db'),pw='test-marine-admin-123';let app,browser;
+try{
+ app=createApp({dbFile,adminPassword:pw,secure:false,importArchive:true,importNext:true,importMarine:true});
+ assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,552);
+ assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rows').get().n,268);
+ await new Promise(r=>app.server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+app.server.address().port;
+ const res=await fetch(base+'/api/results?event='+source.id);assert.equal(res.status,200);const data=await res.json();
+ assert.equal(data.rows.length,20);assert(data.rows.every(x=>x.weight_g===null));assert.deepEqual(data.sections[0].rows.map(x=>x.cells),source.sections[0].rows.map(x=>x.cells));
+ assert.equal(data.rows[0].first_name,'Marcin');assert.equal(data.rows[0].last_name,'Lisowski');assert.equal(data.rows[0].placing,1);assert.equal(data.rows[0].historical_points,5);
+ browser=await chromium.launch();const page=await browser.newPage({viewport:{width:390,height:844}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(base);await page.getByRole('button',{name:'Wyniki',exact:true}).click();
+ await page.locator('select[name=year]').selectOption('2012');await page.locator('select[name=discipline]').selectOption('Morskie');await page.getByRole('button',{name:'Morskie Mistrzostwa Koła',exact:true}).click();
+ await page.getByRole('columnheader',{name:'Najdłuższa ryba',exact:true}).waitFor();assert.equal(await page.locator('main tbody tr').count(),20);
+ assert.match(await page.locator('main tbody tr').first().innerText(),/Lisowski Marcin/);
+ assert.equal(await page.locator('main th').filter({hasText:'Waga'}).count(),0);
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.deepEqual(errors,[]);
+ await browser.close();browser=null;await new Promise(r=>app.server.close(r));app.db.close();app=createApp({dbFile,adminPassword:pw,secure:false,importArchive:true,importNext:true,importMarine:true});
+ assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,552);
+ console.log('PASS marine 2012: 20 rows, source columns, no invented weights, mobile, idempotency');
+}finally{if(browser)await browser.close();if(app){if(app.server.listening)await new Promise(r=>app.server.close(r));try{app.db.close()}catch{}}fs.rmSync(dir,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exitCode=1});

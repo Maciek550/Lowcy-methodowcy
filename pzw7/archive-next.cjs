@@ -6,4 +6,5 @@ function apply(db,store){
  const gp2012=historical.apply(db,store,{events:[],classifications:data.classifications},'historical-2012-gp-batch1',0,0,139);
  return {brzoze,gp2012};
 }
-module.exports={apply};
+function applyMarine(db,store){return events.apply(db,store,require('./archive-2012-marine.json'),'historical-2012-marine',1,20);}
+module.exports={apply,applyMarine};
