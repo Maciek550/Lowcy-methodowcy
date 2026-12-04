@@ -15,7 +15,7 @@ jobs:
           node-version: '24'
       - run: npm install --no-save --no-package-lock playwright
       - run: npx playwright install chromium
-      - name: Read remaining 2011 attachments and 2012 index
+      - name: Read archive via its public HTTP and HTTPS addresses
         run: |
           cat > inspect.cjs <<'JS'
           const {chromium}=require('playwright');
@@ -28,7 +28,9 @@ jobs:
               console.log('TARGETS2012',JSON.stringify(targets));
               const read=async(url,type)=>{
                 console.log('OPEN',url);
-                const r=await page.goto(url,{waitUntil:'domcontentloaded',timeout:12000});
+                let r;
+                try{r=await page.goto(url,{waitUntil:'domcontentloaded',timeout:12000});}catch(e){console.log('HTTPS_ERROR',e.message);r=await page.goto(url.replace(/^https:/,'http:'),{waitUntil:'domcontentloaded',timeout:12000});}
+                if(!r?.ok())throw Error('HTTP '+r?.status());
                 console.log('STATUS',r?.status(),page.url(),await page.title());
                 const data=await page.evaluate(()=>({
                   text:document.body.textContent.replace(/\s+/g,' ').slice(0,20000),
@@ -50,7 +52,10 @@ jobs:
                   console.log('PDF_TEXT',execFileSync('pdftotext',['-layout','/tmp/result.pdf','-'],{encoding:'utf8'}));
                 }catch(e){console.log('PDF_ERROR',e.message)}
               }
-              for(const t of targets){try{await read(t.url,t.type)}catch(e){console.log('OPEN_ERROR',e.message)}}
+              let success=0;
+              for(const t of targets){try{await read(t.url,t.type);success++}catch(e){console.log('OPEN_ERROR',e.message)}}
+              console.log('READ_PAGES',success);
+              if(!success)throw Error('Brak dostępnych stron wynikowych 2012');
             }finally{await browser.close()}
           })().catch(e=>{console.error(e.message);process.exitCode=1});
           JS
