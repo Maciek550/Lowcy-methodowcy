@@ -16,7 +16,26 @@ try{
  await page.getByRole('columnheader',{name:'Najdłuższa ryba',exact:true}).waitFor();assert.equal(await page.locator('main tbody tr').count(),20);
  assert.match(await page.locator('main tbody tr').first().innerText(),/Lisowski Marcin/);
  assert.equal(await page.locator('main th').filter({hasText:'Waga'}).count(),0);
- assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.deepEqual(errors,[]);
+ const measure=()=>page.locator('.ranking-table').evaluate(t=>{
+  const r=t.getBoundingClientRect(),w=t.parentElement.getBoundingClientRect(),c=t.closest('.card').getBoundingClientRect();
+  const cells=[...t.rows].flatMap(r=>[...r.cells]);
+  return {table:r.width,wrapper:w.width,card:c.width,row:t.tBodies[0].rows[0].getBoundingClientRect().height,bodyFont:getComputedStyle(t.tBodies[0].rows[0].cells[0]).fontSize,headFont:getComputedStyle(t.tHead.rows[0].cells[0]).fontSize,clipped:cells.some(x=>x.scrollWidth>x.clientWidth+1),scroll:t.parentElement.scrollWidth,client:t.parentElement.clientWidth,pageOverflow:document.documentElement.scrollWidth>innerWidth};
+ });
+ for(const width of [1536,1024,390,320]){
+  await page.setViewportSize({width,height:844});const m=await measure();
+  assert(m.row<=34,JSON.stringify(m));assert(!m.clipped&&!m.pageOverflow,JSON.stringify(m));
+  assert.equal(m.bodyFont,width<=600?'14px':'15px');assert.equal(m.headFont,width<=600?'12px':'13px');
+  if(width>=1024){assert(m.table<850&&m.wrapper<m.card*.9,JSON.stringify(m));}
+  else {assert(m.scroll>m.client,JSON.stringify(m));const moved=await page.locator('.ranking-scroll').evaluate(e=>{e.scrollLeft=e.scrollWidth;return e.scrollLeft});assert(moved>0);}
+  console.log('COMPACT_MARINE',width,JSON.stringify(m));
+ }
+ await page.setViewportSize({width:1536,height:844});
+ await page.getByRole('button',{name:'GPx Koła',exact:true}).click();
+ await page.locator('select[name=year]').selectOption('2012');await page.locator('select[name=discipline]').selectOption('Spinning');
+ await page.waitForFunction(()=>document.querySelectorAll('main tbody tr').length===59);
+ const gp=await measure();assert(gp.table<650&&gp.row<=34&&!gp.clipped,JSON.stringify(gp));
+ await page.setViewportSize({width:390,height:844});assert(!(await measure()).pageOverflow);
+ assert.deepEqual(errors,[]);
  await browser.close();browser=null;await new Promise(r=>app.server.close(r));app.db.close();app=createApp({dbFile,adminPassword:pw,secure:false,importArchive:true,importNext:true,importMarine:true});
  assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,552);
  console.log('PASS marine 2012: 20 rows, source columns, no invented weights, mobile, idempotency');

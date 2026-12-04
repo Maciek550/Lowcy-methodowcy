@@ -32,7 +32,7 @@ function table(headers,rows,playerIndex=-1){
   if(!rows.length)return empty('Brak danych.');
   const result=playerIndex>=0&&headers.includes('Zawodnik');
   const rankIndex=headers.findIndex(x=>/^Miejsce(?: w sektorze| ogólne)?$/i.test(x));
-  const numeric=x=>/^(?:Lp\.|Miejsce(?: |$)|Waga|Punkty|Grand Prix|Suma|Pkt|Sztuk|Stanowisko|Nr startowy|Wynik|MIN1|T[12] (?:pkt|waga|szt\.|punkty|miejsce|największa ryba)|\d+$)/i.test(x);
+  const numeric=x=>/^(?:Lp\.|Miejsce(?: |$)|Waga|Punkty|Grand Prix|Suma|Pkt|Sztuk|Stanowisko|Nr startowy|Wynik|Najdłuższa ryba|Długość|Ilość ryb|Premia czas|MIN1|T[12] (?:pkt|waga|szt\.|punkty|miejsce|największa ryba)|\d+$)/i.test(x);
   const t=n('table',null,{class:result?'ranking-table':null}),h=n('thead'),tr=n('tr');
   const columnClass=i=>headers[i]==='Zawodnik'?'rank-name':i===rankIndex?'rank-place':numeric(headers[i])?'rank-num':'';
   headers.forEach((x,i)=>tr.append(n('th',x,{scope:'col',class:result?columnClass(i):null})));h.append(tr);t.append(h);const b=n('tbody');
@@ -105,7 +105,7 @@ function calendarView(rows){
 function home(){
   const title=n('h1');title.append(document.createTextNode('Koło nr 7'),n('br'),document.createTextNode('Warszawa-Ochota'));
   const copy=box('hero-copy',n('div','POLSKI ZWIĄZEK WĘDKARSKI',{class:'eyebrow'}),title,n('p','Zawody wędkarskie i wydarzenia dla dzieci'));
-  const logo=n('img',null,{src:'/logo.avif?v=015',alt:'Logo Koła PZW nr 7 Warszawa-Ochota',class:'hero-logo',width:'220',height:'220'});
+  const logo=n('img',null,{src:'/logo.avif?v=016',alt:'Logo Koła PZW nr 7 Warszawa-Ochota',class:'hero-logo',width:'220',height:'220'});
   const hero=box('hero',copy,logo);
   main.append(hero,calendarView(events.filter(e=>['planned','open','closed'].includes(e.status))));
   const notice=officialNotice();if(notice)main.append(notice);
