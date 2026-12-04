@@ -24,13 +24,11 @@ jobs:
             const browser=await chromium.launch();
             const page=await browser.newPage({locale:'pl-PL'});
             try{
-              const index='https://pzw7.ompzw.pl/artykul/wyniki-zawodow-i-klasyfikacje-grand-prix-2011-2021';
-              await page.goto(index,{waitUntil:'domcontentloaded',timeout:30000});
-              const targets=await page.locator('table').first().evaluate(t=>[...t.rows].slice(1).flatMap(r=>[...r.cells[2].querySelectorAll('a[href]')].map(a=>({type:r.cells[0].textContent.trim(),url:a.href}))));
+              const targets=[{"type":"Spławik","url":"https://pzw7.ompzw.pl/artykul/2012-wyniki-splawik-kolowe"},{"type":"Spinning","url":"https://pzw7.ompzw.pl/artykul/2012-wyniki-zawodow-spinningowych"},{"type":"Podlodowe","url":"https://pzw7.ompzw.pl/artykul/2012-wyniki-kolowych-zawodow-podlodowych"},{"type":"Gruntowe","url":"https://pzw7.ompzw.pl/artykul/2012-wyniki-zawodow-gruntowych"},{"type":"Morskie","url":"https://pzw7.ompzw.pl/artykul/2012-wyniki-morskich-mistrzostw-kola-08-09-06-2012"},{"type":"GP Spławik","url":"https://pzw7.ompzw.pl/artykul/2012-splawikowe-grand-prix"},{"type":"GP Spinning","url":"https://pzw7.ompzw.pl/artykul/2012-spiningowe-grand-prix-kola"},{"type":"GP Podlodowe","url":"https://pzw7.ompzw.pl/artykul/2012-podlodowa-klasyfikacja-grand-prix-kola"},{"type":"GP Gruntowe","url":"https://pzw7.ompzw.pl/artykul/2012-gruntowe-grand-prix"}];
               console.log('TARGETS2012',JSON.stringify(targets));
               const read=async(url,type)=>{
                 console.log('OPEN',url);
-                const r=await page.goto(url,{waitUntil:'domcontentloaded',timeout:30000});
+                const r=await page.goto(url,{waitUntil:'domcontentloaded',timeout:12000});
                 console.log('STATUS',r?.status(),page.url(),await page.title());
                 const data=await page.evaluate(()=>({
                   text:document.body.textContent.replace(/\s+/g,' ').slice(0,20000),
@@ -46,7 +44,7 @@ jobs:
               for(const url of ['https://pzw7.ompzw.pl/files/filesfile/1/file-2448.pdf','https://pzw7.ompzw.pl/files/filesfile/1/file-2449.pdf']){
                 try{
                   console.log('PDF',url);
-                  const r=await page.request.get(url,{timeout:30000});console.log('PDF_STATUS',r.status(),r.headers()['content-type']);
+                  const r=await page.request.get(url,{timeout:12000});console.log('PDF_STATUS',r.status(),r.headers()['content-type']);
                   const body=await r.body();if(body.subarray(0,5).toString()!=='%PDF-')throw Error('Nie jest PDF');
                   fs.writeFileSync('/tmp/result.pdf',body);
                   console.log('PDF_TEXT',execFileSync('pdftotext',['-layout','/tmp/result.pdf','-'],{encoding:'utf8'}));
