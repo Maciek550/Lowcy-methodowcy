@@ -85,8 +85,8 @@ jobs:
           d=pzw7.lowcymethodowcy.smallhost.pl
           ok=0
           for i in $(seq 1 12); do
-            if curl -fsSL --max-time 12 "http://$d/health" -o /tmp/pzw7-health.json && node -e 'let j=require("/tmp/pzw7-health.json");process.exit(j.ok&&j.version==="PZW7 0.1.16"&&j.adminConfigured?0:1)'; then ok=1;break;fi
-            if curl -fsS --max-time 12 "https://$d/health" -o /tmp/pzw7-health.json && node -e 'let j=require("/tmp/pzw7-health.json");process.exit(j.ok&&j.version==="PZW7 0.1.16"&&j.adminConfigured?0:1)'; then ok=1;break;fi
+            if curl -fsSL --max-time 12 "http://$d/health" -o /tmp/pzw7-health.json && node -e 'let j=require("/tmp/pzw7-health.json");process.exit(j.ok&&j.version==="PZW7 0.1.17"&&j.adminConfigured?0:1)'; then ok=1;break;fi
+            if curl -fsS --max-time 12 "https://$d/health" -o /tmp/pzw7-health.json && node -e 'let j=require("/tmp/pzw7-health.json");process.exit(j.ok&&j.version==="PZW7 0.1.17"&&j.adminConfigured?0:1)'; then ok=1;break;fi
             sleep 3
           done
           test "$ok" = 1
@@ -95,16 +95,16 @@ jobs:
           fi
           ok=0
           for i in $(seq 1 12); do
-            if curl -fsS --max-time 12 "https://$d/health" -o /tmp/pzw7-tls.json && node -e 'let j=require("/tmp/pzw7-tls.json");process.exit(j.ok&&j.version==="PZW7 0.1.16"&&j.adminConfigured?0:1)'; then ok=1;break;fi
+            if curl -fsS --max-time 12 "https://$d/health" -o /tmp/pzw7-tls.json && node -e 'let j=require("/tmp/pzw7-tls.json");process.exit(j.ok&&j.version==="PZW7 0.1.17"&&j.adminConfigured?0:1)'; then ok=1;break;fi
             sleep 4
           done
           test "$ok" = 1
           curl -fsS --max-time 20 "https://$d/" -o /tmp/pzw7.html
-          grep -Fq '<title>PZW7 0.1.16</title>' /tmp/pzw7.html
+          grep -Fq '<title>PZW7 0.1.17</title>' /tmp/pzw7.html
           curl -fsS --max-time 20 "https://$d/api/events" -o /tmp/pzw7-events.json
           node -e 'if(!Array.isArray(require("/tmp/pzw7-events.json")))process.exit(1)'
           test "$(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 "https://$d/api/admin/players")" = 403
-          curl -fsS --max-time 20 "https://$d/logo.avif?v=016" -o /tmp/pzw7-logo.avif
+          curl -fsS --max-time 20 "https://$d/logo.avif?v=017" -o /tmp/pzw7-logo.avif
           test "$(sha256sum /tmp/pzw7-logo.avif | cut -d' ' -f1)" = 'f1de4b07762af127f05609a3bc135e2e5738662b6483e675d5d88b852e9a09a0'
           curl -fsS --max-time 20 "https://$d/api/results?event=pzw7-archive-20260905-lasomin" -o /tmp/pzw7-archive.json
           node -e 'const a=require("/tmp/pzw7-archive.json"),r=a.rows.filter(x=>x.round_key==="overall");if(a.rows.length!==84||r.length!==28||r.reduce((s,x)=>s+x.weight_g,0)!==1335028||a.rows.some(x=>x.sector_points==null))process.exit(1);console.log("PZW7_ARCHIVE_28_PARTICIPANTS_84_RESULTS_VERIFIED")'
@@ -129,7 +129,7 @@ jobs:
           node -e 'const a=require("./pzw7/archive-next.json");(async()=>{const base="https://pzw7.lowcymethodowcy.smallhost.pl";const r=await fetch(base+"/api/results?event=archive-2011-brzoze-male");if(!r.ok)throw Error("Brzoze");const v=await r.json();if(v.rows.length!==37||JSON.stringify(v.sections.map(t=>t.rows.map(x=>x.cells)))!==JSON.stringify(a.events[0].sections.map(t=>t.rows.map(x=>x.cells))))throw Error("Brzoze mismatch");let n=0;for(const d of ["Spławik","Spinning","Podlodowe"]){const q=await fetch(base+"/api/gp?year=2012&discipline="+encodeURIComponent(d));if(!q.ok)throw Error(d);const g=await q.json();for(const t of g.archive){const src=a.classifications.find(x=>x.id===t.id);if(!src||JSON.stringify(t.rows.map(x=>x.cells))!==JSON.stringify(src.rows.map(x=>x.cells)))throw Error(t.id);n+=t.rows.length}}if(n!==139)throw Error("GP count "+n);console.log("PZW7_BRZOZE_37_GP2012_139_VERIFIED")})().catch(e=>{console.error(e.message);process.exitCode=1})'
           curl -fsS "https://$d/api/results?event=archive-2012-morskie-mk" -o /tmp/pzw7-marine.json
           node -e 'const a=require("./pzw7/archive-2012-marine.json").events[0],r=require("/tmp/pzw7-marine.json");if(r.rows.length!==20||r.rows.some(x=>x.weight_g!==null)||JSON.stringify(r.sections[0].rows.map(x=>x.cells))!==JSON.stringify(a.sections[0].rows.map(x=>x.cells)))process.exit(1);console.log("PZW7_2012_MARINE_20_VERIFIED")'
-          curl -fsS "https://$d/style.css?v=016" -o /tmp/pzw7-compact.css
+          curl -fsS "https://$d/style.css?v=017" -o /tmp/pzw7-compact.css
           cmp pzw7/style.css /tmp/pzw7-compact.css
           echo PZW7_COMPACT_TABLES_CSS_VERIFIED
           echo PZW7_HTTPS_HEALTH_PUBLIC_DATA_AND_ADMIN_ACCESS_CONTROL_OK
