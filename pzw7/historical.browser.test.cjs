@@ -18,8 +18,8 @@ try{
  await page.getByRole('heading',{name:'Seniorzy',exact:true}).waitFor();assert.equal(await page.locator('main tbody tr').count(),65);
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  const post=async(p,b,cookie)=>{const r=await fetch(base+p,{method:'POST',headers:{'content-type':'application/json',...(cookie?{cookie}:{})},body:JSON.stringify(b)});assert.equal(r.status,200);return r;};
- const login=await post('/api/login',{login:'admin',password:pw});await post('/api/admin/account',{player_id:pid,login:'historical-test',password:'test-historical-player-123'},login.headers.get('set-cookie').split(';')[0]);
- await page.getByRole('button',{name:'Zaloguj się',exact:true}).click();await page.getByLabel('Login',{exact:true}).fill('historical-test');await page.getByLabel('Hasło',{exact:true}).fill('test-historical-player-123');await page.getByRole('button',{name:'Zaloguj',exact:true}).last().click();
+ const login=await post('/api/login',{login:'admin',password:pw});await post('/api/admin/account',{player_id:pid,login:'historical-test',password:'hiS123'},login.headers.get('set-cookie').split(';')[0]);
+ await page.getByRole('button',{name:'Zaloguj się',exact:true}).click();await page.getByLabel('Login',{exact:true}).fill('historical-test');await page.getByLabel('Hasło',{exact:true}).fill('hiS123');await page.getByRole('button',{name:'Zaloguj',exact:true}).last().click();
  await page.getByRole('button',{name:'GPx Koła',exact:true}).click();await page.locator('select[name=year]').selectOption('2011');await page.locator('select[name=discipline]').selectOption('Spinning');
  await page.locator('tr.mine').waitFor();assert.equal(await page.locator('tr.mine').count(),1);assert.match(await page.locator('tr.mine').innerText(),/LIPSKI\s+HENRYK/);
  assert.deepEqual(errors,[]);

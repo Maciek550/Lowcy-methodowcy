@@ -8,7 +8,7 @@ const archiveImport=require('./archive-import.cjs');
 const historical=require('./historical.cjs');
 const historicalEvents=require('./historical-events.cjs');
 const archiveNext=require('./archive-next.cjs');
-const VERSION='PZW7 0.1.19';
+const VERSION='PZW7 0.1.20';
 const hash=v=>createHash('sha256').update(v).digest('hex');
 const fail=(message,status=400)=>{throw Object.assign(new Error(message),{status})};
 const str=(v,max=200,required=true)=>{
@@ -22,7 +22,10 @@ function passwordOK(p,stored){
   const [salt,h]=stored.split(':');if(!salt||!h||h.length!==128)return false;
   return timingSafeEqual(Buffer.from(h,'hex'),Buffer.from(passwordHash(p,salt).split(':')[1],'hex'));
 }
-function createApp({dbFile,adminPassword,secure=true,importArchive=false,importHistorical=importArchive,importHistoricalEvents=importHistorical,importNext=false,importMarine=false,importGruntGP=false,importPartialGP=false}){
+const namedAdminLogins=['admin1','admin2','admin3','admin4'];
+const reservedLogin=login=>login.toLowerCase()==='admin'||namedAdminLogins.includes(login.toLowerCase());
+const validPlayerPassword=p=>p.length>=4&&p.length<=6;
+function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,importArchive=false,importHistorical=importArchive,importHistoricalEvents=importHistorical,importNext=false,importMarine=false,importGruntGP=false,importPartialGP=false}){
   const db=new DatabaseSync(dbFile);db.exec('PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000');
   const store=registry(db);
   const all=(q,...a)=>db.prepare(q).all(...a),get=(q,...a)=>db.prepare(q).get(...a),run=(q,...a)=>db.prepare(q).run(...a);
@@ -137,6 +140,9 @@ function createApp({dbFile,adminPassword,secure=true,importArchive=false,importH
     res.setHeader('Set-Cookie',cookie(token,43200));
   };
   const adminHash=adminPassword&&adminPassword.length>=12?passwordHash(adminPassword):null;
+  // Do not shadow any pre-existing player account or pending registration.
+  const namedAdminConflict=namedAdminLogins.some(login=>get('SELECT id FROM pzw7_accounts WHERE login=?',login)||get("SELECT id FROM pzw7_account_requests WHERE login=? AND status='pending'",login));
+  const namedAdminHash=!namedAdminConflict&&typeof namedAdminPassword==='string'&&validPlayerPassword(namedAdminPassword)?passwordHash(namedAdminPassword):null;
   const loginAttempts=new Map();
   function limit(req,key,limit=8,period=600000){
     const ip=req.socket.remoteAddress||'unknown';const k=key+':'+ip,now=Date.now();
@@ -179,7 +185,7 @@ function createApp({dbFile,adminPassword,secure=true,importArchive=false,importH
       const url=new URL(req.url,'http://localhost'),p=url.pathname,m=req.method;
       if(m==='GET'&&staticFiles[p]){const [file,type]=staticFiles[p];res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-cache'});res.end(fs.readFileSync(path.join(__dirname,file)));return;}
       if(p==='/favicon.ico'){res.writeHead(204);res.end();return;}
-      if(m==='GET'&&p==='/health')return send(200,{ok:true,version:VERSION,adminConfigured:!!adminHash,archiveStatus,historicalStatus,historicalEventsStatus,merklerStatus,archiveNextStatus,marineStatus,gruntGPStatus,partialGPStatus});
+      if(m==='GET'&&p==='/health')return send(200,{ok:true,version:VERSION,adminConfigured:!!adminHash,namedAdminsConfigured:!!namedAdminHash,archiveStatus,historicalStatus,historicalEventsStatus,merklerStatus,archiveNextStatus,marineStatus,gruntGPStatus,partialGPStatus});
       const s=session(req);
       const admin=()=>{if(s?.role!=='admin')fail('Brak uprawnień administratora.',403)};
       if(m==='GET'&&p==='/api/session'){
@@ -191,7 +197,7 @@ function createApp({dbFile,adminPassword,secure=true,importArchive=false,importH
       if(m==='POST'&&p==='/api/register'){
         limit(req,'account-register',8);
         const b=await body(req),login=str(b.login,100),pw=str(b.password,200),first=str(b.first_name,80),last=str(b.last_name,100);
-        if(login.toLowerCase()==='admin'||!/^[a-zA-Z0-9._@+-]{3,100}$/.test(login)||pw.length<12)fail('Login bez spacji, minimum 3 znaki. Hasło minimum 12 znaków.');
+        if(reservedLogin(login)||!/^[a-zA-Z0-9._@+-]{3,100}$/.test(login)||!validPlayerPassword(pw))fail('Login bez spacji, minimum 3 znaki, nie może być loginem administratora. Hasło od 4 do 6 znaków.');
         transaction(()=>{
           if(get('SELECT id FROM pzw7_accounts WHERE login=?',login)||get('SELECT id FROM pzw7_account_requests WHERE login=?',login))fail('Login jest zajęty lub oczekuje na zatwierdzenie.',409);
           run('INSERT INTO pzw7_account_requests(id,login,first_name,last_name,password_hash) VALUES(?,?,?,?,?)',randomUUID(),login,first,last,passwordHash(pw));
@@ -202,7 +208,7 @@ function createApp({dbFile,adminPassword,secure=true,importArchive=false,importH
         if(s?.role!=='player')fail('Zaloguj się.',403);
         limit(req,'password-change',8);
         const b=await body(req),old=str(b.old_password,200),pw=str(b.password,200);
-        if(pw.length<12)fail('Hasło minimum 12 znaków.');
+        if(!validPlayerPassword(pw))fail('Hasło od 4 do 6 znaków.');
         const acc=get('SELECT a.* FROM pzw7_accounts a JOIN pzw7_players p ON p.account_id=a.id WHERE a.id=? AND p.active=1',s.account_id);
         if(!acc||!passwordOK(old,acc.password_hash))fail('Nieprawidłowe aktualne hasło.',401);
         transaction(()=>{run('UPDATE pzw7_accounts SET password_hash=? WHERE id=?',passwordHash(pw),acc.id);run('DELETE FROM pzw7_sessions WHERE account_id=?',acc.id);});
@@ -212,6 +218,11 @@ function createApp({dbFile,adminPassword,secure=true,importArchive=false,importH
         limit(req,'login',30);const b=await body(req);const login=str(b.login,100),pw=str(b.password,200);
         if(login.toLowerCase()==='admin'){
           if(!passwordOK(pw,adminHash))fail('Nieprawidłowy login lub hasło.',401);
+          createSession(res,'admin');return send(200,{role:'admin'});
+        }
+        if(namedAdminHash&&namedAdminLogins.includes(login.toLowerCase())){
+          limit(req,'named-admin-login',8);
+          if(!passwordOK(pw,namedAdminHash))fail('Nieprawidłowy login lub hasło.',401);
           createSession(res,'admin');return send(200,{role:'admin'});
         }
         const acc=get('SELECT a.*,p.id player_id FROM pzw7_accounts a JOIN pzw7_players p ON p.account_id=a.id WHERE a.login=? AND p.active=1',login);
@@ -270,7 +281,7 @@ function createApp({dbFile,adminPassword,secure=true,importArchive=false,importH
           }
           if(p==='/api/admin/account'){
             const pid=str(b.player_id,100),login=str(b.login,100),pw=str(b.password,200);
-            if(login.toLowerCase()==='admin'||!/^[a-zA-Z0-9._@+-]{3,100}$/.test(login)||pw.length<12)fail('Login bez spacji, hasło minimum 12 znaków.');
+            if(reservedLogin(login)||!/^[a-zA-Z0-9._@+-]{3,100}$/.test(login)||!validPlayerPassword(pw))fail('Login bez spacji, nie może być loginem administratora. Hasło od 4 do 6 znaków.');
             const pl=store.card(pid).profile;
             if(get("SELECT id FROM pzw7_account_requests WHERE login=? AND status='pending'",login))fail('Login oczekuje na zatwierdzenie w zgłoszeniach kont.',409);
             transaction(()=>{if(pl.account_id){run('UPDATE pzw7_accounts SET login=?,password_hash=? WHERE id=?',login,passwordHash(pw),pl.account_id);run('DELETE FROM pzw7_sessions WHERE account_id=?',pl.account_id);}
@@ -318,7 +329,9 @@ function start(){
   fs.mkdirSync(home,{recursive:true,mode:0o700});
   const passFile=path.join(home,'admin-password');
   const adminPassword=process.env.PZW7_ADMIN_PASSWORD||(fs.existsSync(passFile)?fs.readFileSync(passFile,'utf8').trim():'');
-  const {server}=createApp({dbFile:path.join(home,'pzw7.sqlite'),adminPassword,secure:process.env.PZW7_INSECURE_LOCAL!=='1',importArchive:true,importNext:true,importMarine:true,importGruntGP:true,importPartialGP:true});
+  const namedPassFile=path.join(home,'named-admin-password');
+  const namedAdminPassword=process.env.PZW7_NAMED_ADMIN_PASSWORD||(fs.existsSync(namedPassFile)?fs.readFileSync(namedPassFile,'utf8').trim():'');
+  const {server}=createApp({dbFile:path.join(home,'pzw7.sqlite'),adminPassword,namedAdminPassword,secure:process.env.PZW7_INSECURE_LOCAL!=='1',importArchive:true,importNext:true,importMarine:true,importGruntGP:true,importPartialGP:true});
   return server.listen(process.env.PORT||3000);
 }
 module.exports={createApp,VERSION,start};

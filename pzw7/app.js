@@ -105,7 +105,7 @@ function calendarView(rows){
 function home(){
   const title=n('h1');title.append(document.createTextNode('Koło nr 7'),n('br'),document.createTextNode('Warszawa-Ochota'));
   const copy=box('hero-copy',n('div','POLSKI ZWIĄZEK WĘDKARSKI',{class:'eyebrow'}),title,n('p','Zawody wędkarskie i wydarzenia dla dzieci'));
-  const logo=n('img',null,{src:'/logo.avif?v=019',alt:'Logo Koła PZW nr 7 Warszawa-Ochota',class:'hero-logo',width:'220',height:'220'});
+  const logo=n('img',null,{src:'/logo.avif?v=020',alt:'Logo Koła PZW nr 7 Warszawa-Ochota',class:'hero-logo',width:'220',height:'220'});
   const hero=box('hero',copy,logo);
   main.append(hero,calendarView(events.filter(e=>['planned','open','closed'].includes(e.status))));
   const notice=officialNotice();if(notice)main.append(notice);
@@ -208,15 +208,17 @@ function login(){
   if(location.protocol!=='https:'&&!['127.0.0.1','localhost'].includes(location.hostname)){main.append(heading('Logowanie'),n('p','Logowanie wymaga bezpiecznego połączenia HTTPS.',{class:'error'}),n('a','Przejdź do HTTPS',{href:'https://'+location.host+'/'}));return;}
   main.append(heading('Logowanie'),box('card',form([field('Login',input('login','','text',true)),field('Hasło',input('password','','password',true))],'Zaloguj',async b=>{await api('/api/login',b);await loadSession();await render(session.role==='admin'?'admin':'home')}),button('Załóż konto zawodnika',()=>render('register'))));
 }
+function newPasswordInput(name='password'){
+  const p=input(name,'','password',true);p.minLength=4;p.maxLength=6;return p;
+}
 function register(){
   if(location.protocol!=='https:'&&!['127.0.0.1','localhost'].includes(location.hostname)){main.append(heading('Rejestracja'),info('Rejestracja wymaga HTTPS.'));return;}
-  const loginInput=input('login','','text',true),pw=input('password','','password',true),repeat=input('repeat','','password',true);
-  pw.minLength=repeat.minLength=12;
-  main.append(heading('Załóż konto zawodnika'),box('card',info('Konto zostanie powiązane z istniejącą kartą po zatwierdzeniu przez administratora. Nie tworzymy drugiej historii tej samej osoby.'),form([field('Imię',input('first_name','','text',true)),field('Nazwisko',input('last_name','','text',true)),field('Login',loginInput),field('Hasło (minimum 12 znaków)',pw),field('Powtórz hasło',repeat)],'Zgłoś konto',async(b,f)=>{if(b.password!==b.repeat)throw Error('Hasła muszą być identyczne.');const {repeat,...body}=b;const r=await api('/api/register',body);f.reset();main.replaceChildren(heading('Konto zgłoszone'),n('p',r.message,{class:'ok'}),button('Powrót do logowania',()=>render('login')));})));
+  const loginInput=input('login','','text',true),pw=newPasswordInput(),repeat=newPasswordInput('repeat');
+  main.append(heading('Załóż konto zawodnika'),box('card',info('Konto zostanie powiązane z istniejącą kartą po zatwierdzeniu przez administratora. Nie tworzymy drugiej historii tej samej osoby.'),form([field('Imię',input('first_name','','text',true)),field('Nazwisko',input('last_name','','text',true)),field('Login',loginInput),field('Hasło (4–6 znaków)',pw),field('Powtórz hasło',repeat)],'Zgłoś konto',async(b,f)=>{if(b.password!==b.repeat)throw Error('Hasła muszą być identyczne.');const {repeat,...body}=b;const r=await api('/api/register',body);f.reset();main.replaceChildren(heading('Konto zgłoszone'),n('p',r.message,{class:'ok'}),button('Powrót do logowania',()=>render('login')));})));
 }
 function passwordPanel(){
-  const p=input('password','','password',true);p.minLength=12;
-  return box('card',heading('Zmień hasło','h3'),form([field('Obecne hasło',input('old_password','','password',true)),field('Nowe hasło (minimum 12 znaków)',p)],'Zmień hasło',async b=>{await api('/api/player/password',b);await loadSession();await render('login');main.prepend(n('p','Hasło zmienione. Zaloguj się ponownie.',{class:'ok'}));}));
+  const p=newPasswordInput();
+  return box('card',heading('Zmień hasło','h3'),form([field('Obecne hasło',input('old_password','','password',true)),field('Nowe hasło (4–6 znaków)',p)],'Zmień hasło',async b=>{await api('/api/player/password',b);await loadSession();await render('login');main.prepend(n('p','Hasło zmienione. Zaloguj się ponownie.',{class:'ok'}));}));
 }
 
 function parseImportRows(raw){
@@ -300,7 +302,7 @@ async function adminView(tab,seq,eventId){
     const view=box('card');root.append(view);const mounted=mountAdminPlayers(view);dispose=mounted.dispose;
     root.prepend(box('card',heading('Dodaj zawodnika','h3'),form([field('Imię',input('first_name','','text',true)),field('Nazwisko',input('last_name','','text',true))],'Dodaj',async(b,f)=>{await api('/api/admin/players',b);f.reset();await render('admin',{tab:'players'})})));
     const ps=playerSelect(roster),active=select('active',[['true','Aktywny'],['false','Nieaktywny']]);
-    root.append(box('card',heading('Status zawodnika','h3'),form([field('Zawodnik',ps),field('Status',active)],'Zapisz status',async b=>{await api('/api/admin/player-status',{player_id:b.player_id,active:b.active==='true'});await render('admin',{tab:'players'})})),box('card',heading('Konto zawodnika','h3'),info('Powiąż login z istniejącą kartą. Zmiana hasła wyloguje stare sesje. Minimum 12 znaków.'),form([field('Zawodnik',playerSelect(roster)),field('Login',input('login','','text',true)),field('Hasło',input('password','','password',true))],'Utwórz / aktualizuj konto',async b=>{await api('/api/admin/account',b);await mounted.refresh()})));
+    root.append(box('card',heading('Status zawodnika','h3'),form([field('Zawodnik',ps),field('Status',active)],'Zapisz status',async b=>{await api('/api/admin/player-status',{player_id:b.player_id,active:b.active==='true'});await render('admin',{tab:'players'})})),box('card',heading('Konto zawodnika','h3'),info('Powiąż login z istniejącą kartą. Zmiana hasła wyloguje stare sesje. 4–6 znaków.'),form([field('Zawodnik',playerSelect(roster)),field('Login',input('login','','text',true)),field('Hasło (4–6 znaków)',newPasswordInput())],'Utwórz / aktualizuj konto',async b=>{await api('/api/admin/account',b);await mounted.refresh()})));
   }else if(tab==='accounts'){
     const requests=await api('/api/admin/account-requests');if(seq!==sequence)return;
     const available=roster.filter(p=>p.active&&!p.account_id);

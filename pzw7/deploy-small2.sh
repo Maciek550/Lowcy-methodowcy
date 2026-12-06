@@ -15,7 +15,7 @@ test -x /usr/local/bin/node24
 /usr/local/bin/node24 --check "$release/app.js"
 /usr/local/bin/node24 --check "$release/sw.js"
 /usr/local/bin/node24 --check "$release/pwa-install.js"
-grep -Fq '<title>PZW7 0.1.19</title>' "$release/index.html"
+grep -Fq '<title>PZW7 0.1.20</title>' "$release/index.html"
 current="$(devil www list | awk -v d="$domain" '$1==d {print $2}')"
 if [ -n "$current" ]; then
   test "$current" = nodejs
@@ -39,6 +39,11 @@ if [ ! -f "$private/data/admin-password" ]; then
 fi
 rm -f "$private/admin-password.incoming"
 chmod 600 "$private/data/admin-password"
+if [ -f "$private/named-admin-password.incoming" ]; then
+  /usr/local/bin/node24 -e 'const p=require("node:fs").readFileSync(process.argv[1],"utf8").trim();if(p.length<4||p.length>6)process.exit(1)' "$private/named-admin-password.incoming"
+  chmod 600 "$private/named-admin-password.incoming"
+  mv "$private/named-admin-password.incoming" "$private/data/named-admin-password"
+fi
 stamp="$(date +%Y%m%d-%H%M%S)"
 if [ -f "$target/app.js" ]; then
   tar -czf "$private/backups/code-$stamp.tgz" -C "$target" app.js $(test -d "$target/pzw7" && echo pzw7 || true)
