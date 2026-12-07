@@ -8,6 +8,7 @@ function registry(db) {
     CREATE TABLE IF NOT EXISTS pzw7_players (
       id TEXT PRIMARY KEY, first_name TEXT NOT NULL, last_name TEXT NOT NULL,
       active INTEGER NOT NULL DEFAULT 1 CHECK(active IN(0,1)),
+      historical INTEGER NOT NULL DEFAULT 0 CHECK(historical IN(0,1)),
       account_id TEXT UNIQUE, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     );
     CREATE TABLE IF NOT EXISTS pzw7_player_events (
@@ -27,6 +28,10 @@ function registry(db) {
     CREATE INDEX IF NOT EXISTS pzw7_reg_event ON pzw7_player_registrations(event_id);
     CREATE INDEX IF NOT EXISTS pzw7_results_event ON pzw7_player_results(event_id);
   `);
+  // Additive schema upgrade; preserve existing IDs, results, accounts and explicit inactive status.
+  if(!db.prepare('PRAGMA table_info(pzw7_players)').all().some(c=>c.name==='historical')){
+    db.exec('ALTER TABLE pzw7_players ADD COLUMN historical INTEGER NOT NULL DEFAULT 0 CHECK(historical IN(0,1))');
+  }
   const query = (s,...a) => db.prepare(s).all(...a);
   const run = (s,...a) => db.prepare(s).run(...a);
   const get = (s,...a) => db.prepare(s).get(...a);
@@ -42,14 +47,21 @@ function registry(db) {
   };
   const fold = s => String(s).toLocaleLowerCase('pl').normalize('NFD').replace(/\p{M}/gu,'').replace(/ł/g,'l');
   return {
-    addPlayer({first_name,last_name,id=randomUUID()}) {
-      run('INSERT INTO pzw7_players(id,first_name,last_name) VALUES(?,?,?)',cleanId(id),required(first_name,'imię'),required(last_name,'nazwisko'));
+    addPlayer({first_name,last_name,id=randomUUID(),historical=false}) {
+      if(typeof historical!=='boolean') throw new Error('Nieprawidłowy status');
+      run('INSERT INTO pzw7_players(id,first_name,last_name,active,historical) VALUES(?,?,?,?,?)',cleanId(id),required(first_name,'imię'),required(last_name,'nazwisko'),Number(!historical),Number(historical));
       return player(id);
     },
     setActive(id,active) {
       player(id);
       if(typeof active!=='boolean') throw new Error('Nieprawidłowy status');
-      run('UPDATE pzw7_players SET active=? WHERE id=?',Number(active),id);
+      run('UPDATE pzw7_players SET active=?,historical=0 WHERE id=?',Number(active),id);
+      return player(id);
+    },
+    setStatus(id,status) {
+      player(id);
+      if(!['active','inactive','historical'].includes(status)) throw new Error('Nieprawidłowy status');
+      run('UPDATE pzw7_players SET active=?,historical=? WHERE id=?',Number(status==='active'),Number(status==='historical'),id);
       return player(id);
     },
     linkAccount(id,accountId) {

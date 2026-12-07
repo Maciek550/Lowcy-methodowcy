@@ -47,7 +47,7 @@ function table(headers,rows,playerIndex=-1){
   }t.append(b);
   return box(result?'scroll ranking-scroll':'scroll',t);
 }
-const playerOptions=rows=>[['','Wybierz zawodnika'],...rows.map(p=>[p.id,p.last_name+' '+p.first_name+(p.active?'':' (nieaktywny)')+' · '+p.id.slice(0,6)])];
+const playerOptions=rows=>[['','Wybierz zawodnika'],...rows.map(p=>[p.id,p.last_name+' '+p.first_name+(p.historical?' (historyczny)':p.active?'':' (nieaktywny)')+' · '+p.id.slice(0,6)])];
 function playerSelect(rows,selected=''){const e=select('player_id',playerOptions(rows),selected);e.required=true;return e}
 const eventName=e=>date(e.event_date)+' · '+e.title;
 function eventSelect(rows,selected=''){return select('event_id',rows.map(e=>[e.id,eventName(e)]),selected)}
@@ -105,7 +105,7 @@ function calendarView(rows){
 function home(){
   const title=n('h1');title.append(document.createTextNode('Koło nr 7'),n('br'),document.createTextNode('Warszawa-Ochota'));
   const copy=box('hero-copy',n('div','POLSKI ZWIĄZEK WĘDKARSKI',{class:'eyebrow'}),title,n('p','Zawody wędkarskie i wydarzenia dla dzieci'));
-  const logo=n('img',null,{src:'/logo.avif?v=020',alt:'Logo Koła PZW nr 7 Warszawa-Ochota',class:'hero-logo',width:'220',height:'220'});
+  const logo=n('img',null,{src:'/logo.avif?v=021',alt:'Logo Koła PZW nr 7 Warszawa-Ochota',class:'hero-logo',width:'220',height:'220'});
   const hero=box('hero',copy,logo);
   main.append(hero,calendarView(events.filter(e=>['planned','open','closed'].includes(e.status))));
   const notice=officialNotice();if(notice)main.append(notice);
@@ -301,12 +301,14 @@ async function adminView(tab,seq,eventId){
   if(tab==='players'){
     const view=box('card');root.append(view);const mounted=mountAdminPlayers(view);dispose=mounted.dispose;
     root.prepend(box('card',heading('Dodaj zawodnika','h3'),form([field('Imię',input('first_name','','text',true)),field('Nazwisko',input('last_name','','text',true))],'Dodaj',async(b,f)=>{await api('/api/admin/players',b);f.reset();await render('admin',{tab:'players'})})));
-    const ps=playerSelect(roster),active=select('active',[['true','Aktywny'],['false','Nieaktywny']]);
-    root.append(box('card',heading('Status zawodnika','h3'),form([field('Zawodnik',ps),field('Status',active)],'Zapisz status',async b=>{await api('/api/admin/player-status',{player_id:b.player_id,active:b.active==='true'});await render('admin',{tab:'players'})})),box('card',heading('Konto zawodnika','h3'),info('Powiąż login z istniejącą kartą. Zmiana hasła wyloguje stare sesje. 4–6 znaków.'),form([field('Zawodnik',playerSelect(roster)),field('Login',input('login','','text',true)),field('Hasło (4–6 znaków)',newPasswordInput())],'Utwórz / aktualizuj konto',async b=>{await api('/api/admin/account',b);await mounted.refresh()})));
+    const ps=playerSelect(roster),active=select('status',[['','Wybierz status'],['active','Aktywny'],['inactive','Nieaktywny'],['historical','Historyczny']]);
+    active.required=true;
+    ps.addEventListener('change',()=>{const p=roster.find(x=>x.id===ps.value);active.value=p?(p.historical?'historical':p.active?'active':'inactive'):'';});
+    root.append(box('card',heading('Status zawodnika','h3'),form([field('Zawodnik',ps),field('Status',active)],'Zapisz status',async b=>{await api('/api/admin/player-status',{player_id:b.player_id,status:b.status});await render('admin',{tab:'players'})})),box('card',heading('Konto zawodnika','h3'),info('Powiąż login z istniejącą kartą. Nadanie konta zawodnikowi historycznemu potwierdza jego aktywność. Zmiana hasła wyloguje stare sesje. 4–6 znaków.'),form([field('Zawodnik',playerSelect(roster)),field('Login',input('login','','text',true)),field('Hasło (4–6 znaków)',newPasswordInput())],'Utwórz / aktualizuj konto',async b=>{await api('/api/admin/account',b);await mounted.refresh()})));
   }else if(tab==='accounts'){
     const requests=await api('/api/admin/account-requests');if(seq!==sequence)return;
-    const available=roster.filter(p=>p.active&&!p.account_id);
-    root.append(box('card',heading('Zgłoszenia kont zawodników','h3'),info('Weryfikuj tożsamość przed przypisaniem konta. Wybierz istniejącą kartę zawodnika. Hasła zgłaszających nie są widoczne.'),requests.length?table(['Zawodnik','Login','Powiązanie'],requests.map(r=>{
+    const available=roster.filter(p=>(p.active||p.historical)&&!p.account_id);
+    root.append(box('card',heading('Zgłoszenia kont zawodników','h3'),info('Weryfikuj tożsamość przed przypisaniem konta. Zatwierdzenie konta zawodnika historycznego nada mu status aktywny. Wybierz istniejącą kartę. Hasła zgłaszających nie są widoczne.'),requests.length?table(['Zawodnik','Login','Powiązanie'],requests.map(r=>{
       const sel=playerSelect(available);
       return [r.first_name+' '+r.last_name,r.login,box('actions',sel,button('Zatwierdź konto',async()=>{if(!sel.value)return alert('Wybierz kartę zawodnika.');if(!confirm('Potwierdzasz tożsamość i powiązanie konta?'))return;try{await api('/api/admin/account-request',{request_id:r.id,player_id:sel.value});await render('admin',{tab:'accounts'});}catch(e){alert(e.message)}},true),button('Odrzuć',async()=>{if(!confirm('Odrzucić zgłoszenie konta?'))return;try{await api('/api/admin/account-request',{request_id:r.id,reject:true});await render('admin',{tab:'accounts'});}catch(e){alert(e.message)}}))];
     })):empty('Brak oczekujących zgłoszeń.')));

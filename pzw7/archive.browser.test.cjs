@@ -9,7 +9,7 @@ const {data,validate}=require('./archive-import.cjs');
   let app,browser;
   try{
     app=createApp({dbFile,adminPassword:pw,secure:false,importArchive:true,importHistorical:false});
-    const roster=app.store.list();assert.equal(roster.length,28);assert(roster.every(p=>p.starts===1&&p.account_id===null));
+    const roster=app.store.list();assert.equal(roster.length,28);assert(roster.every(p=>p.starts===1&&p.account_id===null&&p.historical===1&&p.active===0));assert.equal(app.store.list({activeOnly:true}).length,0);
     await new Promise(resolve=>app.server.listen(0,'127.0.0.1',resolve));
     const base='http://127.0.0.1:'+app.server.address().port;
     const get=async p=>{const res=await fetch(base+p);assert.equal(res.status,200);return res.json();};
@@ -34,8 +34,15 @@ const {data,validate}=require('./archive-import.cjs');
     await page.getByLabel('Login',{exact:true}).fill('archive-test-player');await page.getByLabel('Hasło',{exact:true}).fill('arC123');await page.getByRole('button',{name:'Zaloguj',exact:true}).last().click();
     await page.getByRole('button',{name:'Wyniki',exact:true}).click();await page.getByRole('button',{name:'Otwórz wyniki',exact:true}).click();await page.locator('tr.mine').first().waitFor();
     assert.equal(await page.locator('tr.mine').count(),3);assert.deepEqual(errors,[]);
+    // Simulate the legacy 0.1.20 imported active flags. Account and explicit inactive status survive migration.
+    const legacy=roster.find(p=>p.id!==pid),inactive=roster.find(p=>p.id!==pid&&p.id!==legacy.id);
+    app.store.setActive(legacy.id,true);app.store.setActive(inactive.id,false);
+    app.db.prepare('DELETE FROM pzw7_archive_migrations WHERE id=?').run('player-historical-status-v1');
     await browser.close();browser=null;await new Promise(resolve=>app.server.close(resolve));app.db.close();
     app=createApp({dbFile,adminPassword:pw,secure:false,importArchive:true,importHistorical:false});assert.equal(app.store.list().length,28);assert.equal(app.store.card(pid).starts,1);assert(app.store.card(pid).profile.account_id);
+    assert.equal(app.store.card(pid).profile.active,1);assert.equal(app.store.card(legacy.id).profile.historical,1);assert.equal(app.store.card(legacy.id).profile.active,0);assert.equal(app.store.card(inactive.id).profile.historical,0);assert.equal(app.store.card(inactive.id).profile.active,0);
+    app.store.setStatus(legacy.id,'active');app.db.close();
+    app=createApp({dbFile,adminPassword:pw,secure:false,importArchive:true,importHistorical:false});assert.equal(app.store.card(legacy.id).profile.active,1);assert.equal(app.store.card(legacy.id).profile.historical,0);assert.equal(app.store.list().length,28);
     app.db.close();app=null;
     const conflictFile=path.join(dir,'conflict.sqlite');app=createApp({dbFile:conflictFile,adminPassword:pw,secure:false});
     app.store.addPlayer({first_name:data.rows[0].first_name,last_name:data.rows[0].last_name});app.db.close();

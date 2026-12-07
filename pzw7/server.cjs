@@ -8,7 +8,7 @@ const archiveImport=require('./archive-import.cjs');
 const historical=require('./historical.cjs');
 const historicalEvents=require('./historical-events.cjs');
 const archiveNext=require('./archive-next.cjs');
-const VERSION='PZW7 0.1.20';
+const VERSION='PZW7 0.1.21';
 const hash=v=>createHash('sha256').update(v).digest('hex');
 const fail=(message,status=400)=>{throw Object.assign(new Error(message),{status})};
 const str=(v,max=200,required=true)=>{
@@ -70,6 +70,22 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
   const marineStatus=importMarine&&archiveNextStatus?.brzoze==='installed'&&archiveNextStatus?.gp2012==='installed'?archiveNext.applyMarine(db,store):null;
   const gruntGPStatus=importGruntGP&&marineStatus==='installed'?archiveNext.applyGruntGP(db,store):null;
   const partialGPStatus=importPartialGP&&gruntGPStatus==='installed'?archiveNext.applyPartialGP(db,store):null;
+  // One-time classification of legacy archive-only cards whose active status was imported implicitly.
+  // Preserve linked accounts, explicit inactive status, current registrations and non-archive starts.
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    const migration='player-historical-status-v1';
+    if(!get('SELECT id FROM pzw7_archive_migrations WHERE id=?',migration)){
+      run(`UPDATE pzw7_players SET active=0,historical=1
+        WHERE active=1 AND historical=0 AND account_id IS NULL
+        AND (EXISTS (SELECT 1 FROM pzw7_player_results r WHERE r.player_id=pzw7_players.id AND (r.event_id LIKE 'archive-%' OR r.event_id LIKE 'pzw7-archive-%'))
+          OR EXISTS (SELECT 1 FROM pzw7_historical_gp_rows g WHERE g.player_id=pzw7_players.id))
+        AND NOT EXISTS (SELECT 1 FROM pzw7_player_results r WHERE r.player_id=pzw7_players.id AND r.event_id NOT LIKE 'archive-%' AND r.event_id NOT LIKE 'pzw7-archive-%')
+        AND NOT EXISTS (SELECT 1 FROM pzw7_player_registrations r JOIN pzw7_player_events e ON e.id=r.event_id WHERE r.player_id=pzw7_players.id AND r.status IN ('pending','confirmed','reserve') AND e.status IN ('planned','open','closed'))`);
+      run('INSERT INTO pzw7_archive_migrations(id) VALUES(?)',migration);
+    }
+    db.exec('COMMIT');
+  }catch(e){db.exec('ROLLBACK');throw e;}
   const playerCard=id=>({...store.card(id),historical_gp:historical.history(db,id)});
   const transaction=fn=>{db.exec('BEGIN IMMEDIATE');try{const v=fn();db.exec('COMMIT');return v}catch(e){db.exec('ROLLBACK');throw e}};
   const event=(id)=>{const e=get('SELECT e.*,m.venue,m.gp,m.source_url,m.notes FROM pzw7_player_events e LEFT JOIN pzw7_event_meta m ON m.event_id=e.id WHERE e.id=?',id);if(!e)fail('Nie znaleziono zawodów.',404);return e;};
@@ -264,7 +280,7 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
           if(p==='/api/admin/import-results/preview')return send(200,batchResults(b,false));
           if(p==='/api/admin/import-results/commit')return send(200,transaction(()=>batchResults(b,true)));
           if(p==='/api/admin/players')return send(201,store.addPlayer({first_name:str(b.first_name,80),last_name:str(b.last_name,100)}));
-          if(p==='/api/admin/player-status')return send(200,store.setActive(str(b.player_id,100),b.active));
+          if(p==='/api/admin/player-status')return send(200,b.status===undefined?store.setActive(str(b.player_id,100),b.active):store.setStatus(str(b.player_id,100),b.status));
           if(p==='/api/admin/account-request'){
             const rid=str(b.request_id,100);
             transaction(()=>{
@@ -272,9 +288,10 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
               if(!r)fail('Zgłoszenie już rozpatrzone.',409);
               if(b.reject===true){run("UPDATE pzw7_account_requests SET status='rejected',password_hash='' WHERE id=?",rid);return;}
               const pid=str(b.player_id,100),pl=store.card(pid).profile;
-              if(!pl.active||pl.account_id)fail('Karta jest nieaktywna lub ma już konto.',409);
+              if((!pl.active&&!pl.historical)||pl.account_id)fail('Karta jest nieaktywna lub ma już konto.',409);
               if(get('SELECT id FROM pzw7_accounts WHERE login=?',r.login))fail('Login jest zajęty.',409);
               const aid=randomUUID();run('INSERT INTO pzw7_accounts VALUES(?,?,?)',aid,r.login,r.password_hash);store.linkAccount(pid,aid);
+              if(pl.historical)store.setStatus(pid,'active');
               run("UPDATE pzw7_account_requests SET status='approved',password_hash='' WHERE id=?",rid);
             });
             return send(200,{ok:true});
@@ -285,7 +302,8 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
             const pl=store.card(pid).profile;
             if(get("SELECT id FROM pzw7_account_requests WHERE login=? AND status='pending'",login))fail('Login oczekuje na zatwierdzenie w zgłoszeniach kont.',409);
             transaction(()=>{if(pl.account_id){run('UPDATE pzw7_accounts SET login=?,password_hash=? WHERE id=?',login,passwordHash(pw),pl.account_id);run('DELETE FROM pzw7_sessions WHERE account_id=?',pl.account_id);}
-              else {const aid=randomUUID();run('INSERT INTO pzw7_accounts VALUES(?,?,?)',aid,login,passwordHash(pw));store.linkAccount(pid,aid);}});
+              else {const aid=randomUUID();run('INSERT INTO pzw7_accounts VALUES(?,?,?)',aid,login,passwordHash(pw));store.linkAccount(pid,aid);}
+              if(pl.historical)store.setStatus(pid,'active');});
             return send(200,{ok:true});
           }
           if(p==='/api/admin/event'){

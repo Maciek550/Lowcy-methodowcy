@@ -44,7 +44,7 @@ function applyArchive(db,store){
     store.upsertEvent({id:data.id,title:data.title,event_date:data.event_date,discipline:data.discipline,status:'finished'});
     run('INSERT INTO pzw7_event_meta(event_id,venue,gp,source_url,notes) VALUES(?,?,?,?,?)',data.id,data.venue,1,data.source_url,'Archiwalne wyniki obu tur. Punkty sektorowe nie są punktami rocznej klasyfikacji GPx.');
     for(const p of data.rows){
-      const id=store.addPlayer({first_name:p.first_name,last_name:p.last_name}).id;
+      const id=store.addPlayer({first_name:p.first_name,last_name:p.last_name,historical:true}).id;
       for(const [round_key,r] of [['overall',{placing:p.placing,weight_g:p.total,station:'',points:p.points}],['T1',p.T1],['T2',p.T2]]){
         store.setResult({player_id:id,event_id:data.id,round_key,placing:r.placing,weight_g:r.weight_g,source_ref:data.source_url});
         run('INSERT INTO pzw7_result_detail VALUES(?,?,?,?,?)',id,data.id,round_key,r.station,r.points);

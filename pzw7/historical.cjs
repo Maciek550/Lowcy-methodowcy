@@ -29,7 +29,7 @@ function apply(db,store,batch=data,batchId='historical-2011-batch1',expectedEven
    const k=key(r.first_name,r.last_name),matches=index.get(k)||[];
    if(matches.length>1)throw Error('Niejednoznaczna tożsamość w archiwum: '+r.source);
    if(matches.length===1)return matches[0];
-   const p=store.addPlayer({first_name:r.first_name,last_name:r.last_name});
+   const p=store.addPlayer({first_name:r.first_name,last_name:r.last_name,historical:true});
    index.set(k,[p.id]);return p.id;
   }
   for(const e of batch.events){

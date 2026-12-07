@@ -41,7 +41,7 @@ export function mountAdminPlayers(root, {fetcher=window.fetch.bind(window)}={}) 
       if(disposed||seq!==cardVersion)return;
       const p=data.profile;
       const title=el('h3',p.first_name+' '+p.last_name);
-      const info=el('p',(p.active?'Aktywny':'Nieaktywny')+' · '+(p.account_id?'Konto powiązane':'Bez powiązanego konta')+' · Starty: '+data.starts);
+      const info=el('p',(p.historical?'Historyczny':p.active?'Aktywny':'Nieaktywny')+' · '+(p.account_id?'Konto powiązane':'Bez powiązanego konta')+' · Starty: '+data.starts);
       detail.replaceChildren(title,info,el('h4','Aktualne zapisy ('+data.current_registrations.length+')'));
       detail.append(data.current_registrations.length?table(['Data','Zawody','Dyscyplina','Status'],data.current_registrations.map(r=>[date(r.event_date),r.title,r.discipline,label(r.registration_status)])):el('p','Brak aktualnych zapisów.'));
       detail.append(el('h4','Pełna historia ('+data.history.length+' zawodów)'));
@@ -65,7 +65,7 @@ export function mountAdminPlayers(root, {fetcher=window.fetch.bind(window)}={}) 
       const entries=rows.map(p=>{
         const b=el('button',p.last_name+' '+p.first_name,{type:'button','data-player':p.id,'aria-pressed':String(selected===p.id)});
         b.addEventListener('click',()=>show(p.id));
-        return [b,p.active?'Aktywny':'Nieaktywny',p.account_id?'Tak':'Nie',p.starts,p.current_registrations];
+        return [b,p.historical?'Historyczny':p.active?'Aktywny':'Nieaktywny',p.account_id?'Tak':'Nie',p.starts,p.current_registrations];
       });
       list.replaceChildren(rows.length?table(['Zawodnik','Status','Konto','Starty','Aktualne zapisy'],entries):el('p','Brak zawodników spełniających kryteria.'));
     }catch(e){if(!disposed&&seq===listVersion){list.replaceChildren();error.textContent=e.message;}}
