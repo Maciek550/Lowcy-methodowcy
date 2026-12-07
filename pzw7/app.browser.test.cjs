@@ -181,7 +181,7 @@ const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
     await statusCard.locator('select[name=status]').selectOption('historical');
     await statusCard.getByRole('button',{name:'Zapisz status'}).click();
     await page.getByRole('row').filter({hasText:'Testowa Anna'}).filter({hasText:'Historyczny'}).waitFor();
-    await page.reload();await page.getByRole('button',{name:'Baza zawodników',exact:true}).click();
+    await page.reload();await page.getByRole('button',{name:'Administracja',exact:true}).click();await page.getByRole('button',{name:'Baza zawodników',exact:true}).click();
     await page.getByRole('row').filter({hasText:'Testowa Anna'}).filter({hasText:'Historyczny'}).waitFor();
     await page.getByRole('button',{name:'Konta zawodników',exact:true}).click();
     await page.getByRole('heading',{name:'Zgłoszenia kont zawodników'}).waitFor();
