@@ -41,4 +41,11 @@ function applyWieliszew(db,store){
   db.exec('COMMIT');return 'installed';
  }catch(e){db.exec('ROLLBACK');throw e;}
 }
-module.exports={apply,applyMarine,applyGruntGP,applyPartialGP,applyWieliszew};
+function apply2022to2025(db,store){
+ const a=require('./archive-2022-2025-batch1.json');
+ const attempt=f=>{try{return f()}catch(e){if(/Konflikt zawodów archiwalnych|Niejednoznaczna tożsamość w archiwum/.test(e.message))return e.message;throw e;}};
+ const results=a.events.map(e=>({id:e.id,status:attempt(()=>events.apply(db,store,{events:[e]},e.id+'-source-v1',1,e.sections.reduce((n,t)=>n+t.rows.length,0)))}));
+ const gp=a.classifications.map(c=>({id:c.id,status:attempt(()=>historical.apply(db,store,{events:[],classifications:[c]},c.id+'-source-v1',0,0,c.rows.length)))}));
+ return {results,gp};
+}
+module.exports={apply,applyMarine,applyGruntGP,applyPartialGP,applyWieliszew,apply2022to2025};

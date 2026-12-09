@@ -41,6 +41,7 @@ jobs:
       - run: node pzw7/archive-grunt-gp.browser.test.cjs
       - run: node pzw7/archive-partial-gp.browser.test.cjs
       - run: node pzw7/archive-wieliszew.browser.test.cjs
+      - run: node pzw7/archive-2022-2025.browser.test.cjs
 
   deploy:
     needs: registry
@@ -70,7 +71,7 @@ jobs:
           ssh-keyscan -T 15 -t ed25519 s3.small.pl > ~/.ssh/known_hosts 2>/dev/null
           test "$(ssh-keygen -lf ~/.ssh/known_hosts -E sha256 | awk '{print $2}')" = 'SHA256:mr4Xcr1WrWoINIWGI2KwI3c/KI94+L2hL4FVeCsphh8'
           sshpass -e ssh -o StrictHostKeyChecking=yes lowcymethodowcy@s3.small.pl 'set -eu; umask 077; test ! -L "$HOME/pzw7-independent"; mkdir -p "$HOME/pzw7-independent/incoming"; test ! -L "$HOME/pzw7-independent/incoming"; chmod 700 "$HOME/pzw7-independent" "$HOME/pzw7-independent/incoming"'
-          sshpass -e scp -o StrictHostKeyChecking=yes pzw7/{server.cjs,player-registry.cjs,admin-players.js,index.html,app.js,style.css,icon.svg,logo.avif,archive-import.cjs,archive-lasomin-20260905.json,historical.cjs,archive-2011.json,historical-events.cjs,archive-2011-events.json,archive-next.cjs,archive-next.json,archive-2012-marine.json,archive-2012-grunt-gp.json,archive-2012-spin-partial.json,archive-wieliszew-20260418.json,manifest.webmanifest,pwa-install.js,sw.js,pwa-192.png,pwa-512.png,pwa-maskable-512.png} lowcymethodowcy@s3.small.pl:pzw7-independent/incoming/
+          sshpass -e scp -o StrictHostKeyChecking=yes pzw7/{server.cjs,player-registry.cjs,admin-players.js,index.html,app.js,style.css,icon.svg,logo.avif,archive-import.cjs,archive-lasomin-20260905.json,historical.cjs,archive-2011.json,historical-events.cjs,archive-2011-events.json,archive-next.cjs,archive-next.json,archive-2012-marine.json,archive-2012-grunt-gp.json,archive-2012-spin-partial.json,archive-wieliszew-20260418.json,archive-2022-2025-batch1.json,manifest.webmanifest,pwa-install.js,sw.js,pwa-192.png,pwa-512.png,pwa-maskable-512.png} lowcymethodowcy@s3.small.pl:pzw7-independent/incoming/
           if [ -n "$PZW7_ADMIN_PASSWORD" ]; then
             umask 077
             printf '%s' "$PZW7_ADMIN_PASSWORD" > "$RUNNER_TEMP/pzw7-admin"
@@ -95,8 +96,8 @@ jobs:
           d=pzw7.lowcymethodowcy.smallhost.pl
           ok=0
           for i in $(seq 1 12); do
-            if curl -fsSL --max-time 12 "http://$d/health" -o /tmp/pzw7-health.json && node -e 'let j=require("/tmp/pzw7-health.json");process.exit(j.ok&&j.version==="PZW7 0.1.22"&&j.adminConfigured?0:1)'; then ok=1;break;fi
-            if curl -fsS --max-time 12 "https://$d/health" -o /tmp/pzw7-health.json && node -e 'let j=require("/tmp/pzw7-health.json");process.exit(j.ok&&j.version==="PZW7 0.1.22"&&j.adminConfigured?0:1)'; then ok=1;break;fi
+            if curl -fsSL --max-time 12 "http://$d/health" -o /tmp/pzw7-health.json && node -e 'let j=require("/tmp/pzw7-health.json");process.exit(j.ok&&j.version==="PZW7 0.1.23"&&j.adminConfigured?0:1)'; then ok=1;break;fi
+            if curl -fsS --max-time 12 "https://$d/health" -o /tmp/pzw7-health.json && node -e 'let j=require("/tmp/pzw7-health.json");process.exit(j.ok&&j.version==="PZW7 0.1.23"&&j.adminConfigured?0:1)'; then ok=1;break;fi
             sleep 3
           done
           test "$ok" = 1
@@ -105,16 +106,16 @@ jobs:
           fi
           ok=0
           for i in $(seq 1 12); do
-            if curl -fsS --max-time 12 "https://$d/health" -o /tmp/pzw7-tls.json && node -e 'let j=require("/tmp/pzw7-tls.json");process.exit(j.ok&&j.version==="PZW7 0.1.22"&&j.adminConfigured?0:1)'; then ok=1;break;fi
+            if curl -fsS --max-time 12 "https://$d/health" -o /tmp/pzw7-tls.json && node -e 'let j=require("/tmp/pzw7-tls.json");process.exit(j.ok&&j.version==="PZW7 0.1.23"&&j.adminConfigured?0:1)'; then ok=1;break;fi
             sleep 4
           done
           test "$ok" = 1
           curl -fsS --max-time 20 "https://$d/" -o /tmp/pzw7.html
-          grep -Fq '<title>PZW7 0.1.22</title>' /tmp/pzw7.html
+          grep -Fq '<title>PZW7 0.1.23</title>' /tmp/pzw7.html
           curl -fsS --max-time 20 "https://$d/api/events" -o /tmp/pzw7-events.json
           node -e 'if(!Array.isArray(require("/tmp/pzw7-events.json")))process.exit(1)'
           test "$(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 "https://$d/api/admin/players")" = 403
-          curl -fsS --max-time 20 "https://$d/logo.avif?v=022" -o /tmp/pzw7-logo.avif
+          curl -fsS --max-time 20 "https://$d/logo.avif?v=023" -o /tmp/pzw7-logo.avif
           test "$(sha256sum /tmp/pzw7-logo.avif | cut -d' ' -f1)" = 'f1de4b07762af127f05609a3bc135e2e5738662b6483e675d5d88b852e9a09a0'
           curl -fsS --max-time 20 "https://$d/api/results?event=pzw7-archive-20260905-lasomin" -o /tmp/pzw7-archive.json
           node -e 'const a=require("/tmp/pzw7-archive.json"),r=a.rows.filter(x=>x.round_key==="overall");if(a.rows.length!==84||r.length!==28||r.reduce((s,x)=>s+x.weight_g,0)!==1335028||a.rows.some(x=>x.sector_points==null))process.exit(1);console.log("PZW7_ARCHIVE_28_PARTICIPANTS_84_RESULTS_VERIFIED")'
@@ -139,7 +140,7 @@ jobs:
           node -e 'const a=require("./pzw7/archive-next.json");(async()=>{const base="https://pzw7.lowcymethodowcy.smallhost.pl";const r=await fetch(base+"/api/results?event=archive-2011-brzoze-male");if(!r.ok)throw Error("Brzoze");const v=await r.json();if(v.rows.length!==37||JSON.stringify(v.sections.map(t=>t.rows.map(x=>x.cells)))!==JSON.stringify(a.events[0].sections.map(t=>t.rows.map(x=>x.cells))))throw Error("Brzoze mismatch");let n=0;for(const d of ["Spławik","Spinning","Podlodowe"]){const q=await fetch(base+"/api/gp?year=2012&discipline="+encodeURIComponent(d));if(!q.ok)throw Error(d);const g=await q.json();for(const t of g.archive.filter(x=>x.id!=="archive-gp-2012-spinning-partial3")){const src=a.classifications.find(x=>x.id===t.id);if(!src||JSON.stringify(t.rows.map(x=>x.cells))!==JSON.stringify(src.rows.map(x=>x.cells)))throw Error(t.id);n+=t.rows.length}}if(n!==139)throw Error("GP count "+n);console.log("PZW7_BRZOZE_37_GP2012_139_VERIFIED")})().catch(e=>{console.error(e.message);process.exitCode=1})'
           curl -fsS "https://$d/api/results?event=archive-2012-morskie-mk" -o /tmp/pzw7-marine.json
           node -e 'const a=require("./pzw7/archive-2012-marine.json").events[0],r=require("/tmp/pzw7-marine.json");if(r.rows.length!==20||r.rows.some(x=>x.weight_g!==null)||JSON.stringify(r.sections[0].rows.map(x=>x.cells))!==JSON.stringify(a.sections[0].rows.map(x=>x.cells)))process.exit(1);console.log("PZW7_2012_MARINE_20_VERIFIED")'
-          curl -fsS "https://$d/style.css?v=022" -o /tmp/pzw7-compact.css
+          curl -fsS "https://$d/style.css?v=023" -o /tmp/pzw7-compact.css
           cmp pzw7/style.css /tmp/pzw7-compact.css
           echo PZW7_COMPACT_TABLES_CSS_VERIFIED
           curl -fsS --retry 2 --max-time 20 "https://$d/api/gp?year=2012&discipline=Gruntowe" -o /tmp/pzw7-gruntgp.json
@@ -148,6 +149,7 @@ jobs:
           node -e 'const a=require("./pzw7/archive-2012-spin-partial.json").classifications[0],g=require("/tmp/pzw7-spin-partial.json").archive,r=g.find(x=>x.id===a.id);if(!r||g.length!==2||g[0].rows.length!==59||JSON.stringify(r.rows.map(x=>x.cells))!==JSON.stringify(a.rows.map(x=>x.cells))||r.rows.some(x=>!x.player_id))process.exit(1);console.log("PZW7_2012_SPIN_PARTIAL_40_VERIFIED")'
           curl -fsS "https://$d/api/results?event=pzw7-archive-20260418-wieliszew" -o /tmp/pzw7-wieliszew.json
           node -e 'const a=require("./pzw7/archive-wieliszew-20260418.json"),v=require("/tmp/pzw7-wieliszew.json");if(v.rows.length!==33||v.rows.filter(r=>r.round_key==="overall").reduce((s,r)=>s+r.weight_g,0)!==15690)process.exit(1);for(const p of a.rows){const rr=v.rows.filter(r=>r.first_name===p.first_name&&r.last_name===p.last_name);if(rr.length!==3||!rr.some(r=>r.round_key==="overall"&&r.placing===p.placing&&r.weight_g===p.total&&r.sector_points===p.points))process.exit(1);for(const k of ["T1","T2"]){const r=rr.find(r=>r.round_key===k);if(!r||r.station!==p[k].station||r.weight_g!==p[k].weight_g||r.sector_points!==p[k].points)process.exit(1)}}console.log("PZW7_WIELISZEW_11_33_VERIFIED")'
+          node -e 'const a=require("./pzw7/archive-2022-2025-batch1.json"),assert=require("node:assert/strict");(async()=>{const base="https://pzw7.lowcymethodowcy.smallhost.pl";const get=async p=>{const r=await fetch(base+p);assert(r.ok,p);return r.json()};let n=0,g=0;for(const e of a.events){const v=await get("/api/results?event="+e.id);assert.equal(v.sections.length,e.sections.length);for(let i=0;i<e.sections.length;i++){assert.deepEqual(v.sections[i].rows.map(x=>x.cells),e.sections[i].rows.map(x=>x.cells));n+=v.sections[i].rows.length;}}for(const c of a.classifications){const v=await get("/api/gp?year="+c.year+"&discipline="+encodeURIComponent(c.discipline)),t=v.archive.find(x=>x.id===c.id);assert(t,c.id);assert.deepEqual(t.rows.map(x=>x.cells),c.rows.map(x=>x.cells));g+=t.rows.length;}assert.equal(n,117);assert.equal(g,86);console.log("PZW7_MODERN_117_86_VERIFIED")})().catch(e=>{console.error(e);process.exitCode=1})'
           if [ -n "$PZW7_NAMED_ADMIN_PASSWORD" ]; then
             node -e 'const base="https://pzw7.lowcymethodowcy.smallhost.pl";(async()=>{for(let i=1;i<=4;i++){const r=await fetch(base+"/api/login",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({login:"Admin"+i,password:process.env.PZW7_NAMED_ADMIN_PASSWORD})});if(!r.ok||(await r.json()).role!=="admin")throw Error("Named administrator login failed");const c=r.headers.get("set-cookie").split(";")[0];const a=await fetch(base+"/api/session",{headers:{cookie:c}});if((await a.json()).role!=="admin")throw Error("Named administrator session failed");await fetch(base+"/api/logout",{method:"POST",headers:{cookie:c}})}})().catch(e=>{console.error(e.message);process.exitCode=1})'
           fi

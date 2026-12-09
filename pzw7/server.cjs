@@ -8,7 +8,7 @@ const archiveImport=require('./archive-import.cjs');
 const historical=require('./historical.cjs');
 const historicalEvents=require('./historical-events.cjs');
 const archiveNext=require('./archive-next.cjs');
-const VERSION='PZW7 0.1.22';
+const VERSION='PZW7 0.1.23';
 const hash=v=>createHash('sha256').update(v).digest('hex');
 const fail=(message,status=400)=>{throw Object.assign(new Error(message),{status})};
 const str=(v,max=200,required=true)=>{
@@ -25,7 +25,7 @@ function passwordOK(p,stored){
 const namedAdminLogins=['admin1','admin2','admin3','admin4'];
 const reservedLogin=login=>login.toLowerCase()==='admin'||namedAdminLogins.includes(login.toLowerCase());
 const validPlayerPassword=p=>p.length>=4&&p.length<=6;
-function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,importArchive=false,importHistorical=importArchive,importHistoricalEvents=importHistorical,importNext=false,importMarine=false,importGruntGP=false,importPartialGP=false,importWieliszew=false}){
+function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,importArchive=false,importHistorical=importArchive,importHistoricalEvents=importHistorical,importNext=false,importMarine=false,importGruntGP=false,importPartialGP=false,importWieliszew=false,import2022to2025=false}){
   const db=new DatabaseSync(dbFile);db.exec('PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000');
   const store=registry(db);
   const all=(q,...a)=>db.prepare(q).all(...a),get=(q,...a)=>db.prepare(q).get(...a),run=(q,...a)=>db.prepare(q).run(...a);
@@ -71,6 +71,7 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
   const gruntGPStatus=importGruntGP&&marineStatus==='installed'?archiveNext.applyGruntGP(db,store):null;
   const partialGPStatus=importPartialGP&&gruntGPStatus==='installed'?archiveNext.applyPartialGP(db,store):null;
   const wieliszewStatus=importWieliszew?archiveNext.applyWieliszew(db,store):null;
+  const modernArchiveStatus=import2022to2025?archiveNext.apply2022to2025(db,store):null;
   // One-time classification of legacy archive-only cards whose active status was imported implicitly.
   // Preserve linked accounts, explicit inactive status, current registrations and non-archive starts.
   db.exec('BEGIN IMMEDIATE');
@@ -202,7 +203,7 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
       const url=new URL(req.url,'http://localhost'),p=url.pathname,m=req.method;
       if(m==='GET'&&staticFiles[p]){const [file,type]=staticFiles[p];res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-cache'});res.end(fs.readFileSync(path.join(__dirname,file)));return;}
       if(p==='/favicon.ico'){res.writeHead(204);res.end();return;}
-      if(m==='GET'&&p==='/health')return send(200,{ok:true,version:VERSION,adminConfigured:!!adminHash,namedAdminsConfigured:!!namedAdminHash,archiveStatus,historicalStatus,historicalEventsStatus,merklerStatus,archiveNextStatus,marineStatus,gruntGPStatus,partialGPStatus,wieliszewStatus});
+      if(m==='GET'&&p==='/health')return send(200,{ok:true,version:VERSION,adminConfigured:!!adminHash,namedAdminsConfigured:!!namedAdminHash,archiveStatus,historicalStatus,historicalEventsStatus,merklerStatus,archiveNextStatus,marineStatus,gruntGPStatus,partialGPStatus,wieliszewStatus,modernArchiveStatus});
       const s=session(req);
       const admin=()=>{if(s?.role!=='admin')fail('Brak uprawnień administratora.',403)};
       if(m==='GET'&&p==='/api/session'){
@@ -350,7 +351,7 @@ function start(){
   const adminPassword=process.env.PZW7_ADMIN_PASSWORD||(fs.existsSync(passFile)?fs.readFileSync(passFile,'utf8').trim():'');
   const namedPassFile=path.join(home,'named-admin-password');
   const namedAdminPassword=process.env.PZW7_NAMED_ADMIN_PASSWORD||(fs.existsSync(namedPassFile)?fs.readFileSync(namedPassFile,'utf8').trim():'');
-  const {server}=createApp({dbFile:path.join(home,'pzw7.sqlite'),adminPassword,namedAdminPassword,secure:process.env.PZW7_INSECURE_LOCAL!=='1',importArchive:true,importNext:true,importMarine:true,importGruntGP:true,importPartialGP:true,importWieliszew:true});
+  const {server}=createApp({dbFile:path.join(home,'pzw7.sqlite'),adminPassword,namedAdminPassword,secure:process.env.PZW7_INSECURE_LOCAL!=='1',importArchive:true,importNext:true,importMarine:true,importGruntGP:true,importPartialGP:true,importWieliszew:true,import2022to2025:true});
   return server.listen(process.env.PORT||3000);
 }
 module.exports={createApp,VERSION,start};

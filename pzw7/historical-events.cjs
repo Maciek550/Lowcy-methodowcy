@@ -33,7 +33,7 @@ function apply(db,store,batch=data,batchId=migration,expectedEvents=12,expectedR
      assert.equal(r.cells.length,t.headers.length);
      const id=player(r);
      if(get('SELECT 1 FROM pzw7_player_results WHERE player_id=? AND event_id=? AND round_key=?',id,e.id,r.round_key))throw Error('Powtórzony wynik: '+e.id+' '+r.source);
-     store.setResult({player_id:id,event_id:e.id,round_key:r.round_key,placing:r.placing,weight_g:r.weight_g,source_ref:e.source_url});
+     store.setResult({player_id:id,event_id:e.id,round_key:r.round_key,placing:r.placing,weight_g:r.weight_g,source_ref:e.source_url,allowFractionalPlace:true});
      run('INSERT INTO pzw7_historical_result VALUES(?,?,?,?,?,?,?)',id,e.id,r.round_key,r.source,r.points??null,r.point_label??null,r.note||'');
      run('INSERT INTO pzw7_archive_section_rows VALUES(?,?,?,?,?,?)',e.id,i,j,id,r.round_key,JSON.stringify(r.cells));
     }

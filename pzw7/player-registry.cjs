@@ -91,9 +91,9 @@ function registry(db) {
       player(player_id);
       run(`INSERT INTO pzw7_player_registrations VALUES(?,?,?) ON CONFLICT(player_id,event_id) DO UPDATE SET status=excluded.status`,player_id,cleanId(event_id),status);
     },
-    setResult({player_id,event_id,round_key='overall',placing=null,weight_g=null,source_ref=null}) {
+    setResult({player_id,event_id,round_key='overall',placing=null,weight_g=null,source_ref=null,allowFractionalPlace=false}) {
       player(player_id);
-      if(placing!==null && (!Number.isSafeInteger(placing)||placing<1)) throw new Error('Nieprawidłowe miejsce');
+      if(placing!==null && (typeof placing!=='number'||placing<1||!(Number.isSafeInteger(placing)||(allowFractionalPlace&&Number.isSafeInteger(placing*2))))) throw new Error('Nieprawidłowe miejsce');
       if(weight_g!==null && (!Number.isSafeInteger(weight_g)||weight_g<0)) throw new Error('Nieprawidłowa waga');
       run(`INSERT INTO pzw7_player_results VALUES(?,?,?,?,?,?)
         ON CONFLICT(player_id,event_id,round_key) DO UPDATE SET placing=excluded.placing,weight_g=excluded.weight_g,source_ref=excluded.source_ref`,
