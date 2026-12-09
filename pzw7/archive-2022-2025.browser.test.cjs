@@ -4,7 +4,7 @@ const {chromium}=require('playwright'),{createApp,VERSION}=require('./server.cjs
 (async()=>{const dir=fs.mkdtempSync(path.join(os.tmpdir(),'pzw7-modern-')),dbFile=path.join(dir,'db');let app,browser;
 const opts={dbFile,adminPassword:'test-modern-123',secure:false,importArchive:true,importNext:true,importMarine:true,importGruntGP:true,importPartialGP:true,importWieliszew:true,import2022to2025:true};
 try{
-app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,1678);
+app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,1716);
 assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rank_only_rows').get().n,46);
 assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results WHERE placing=20.5').get().n,4);
 assert.equal(app.db.prepare('PRAGMA foreign_key_check').all().length,0);
@@ -82,6 +82,14 @@ for(const [year,title,id,count] of [['2023','II Zawody Spinningowe Teamów GPx O
  const v=await get('/api/results?event='+id);assert.equal(v.rows.length,count);assert(v.rows.every(r=>r.weight_g===null));assert.equal(v.rows.filter(r=>r.round_key==='overall').length,count/3);assert(!(await get('/api/events')).find(e=>e.id===id).gp);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
 }
 const last25=await get('/api/results?event=archive-2025-10-25-okreg-team');assert.equal(last25.rows.filter(r=>r.round_key==='overall'&&r.placing===40&&r.historical_points===0).length,4);assert(last25.sections[0].rows.some(r=>r.cells[0]==='43'&&r.cells[1]==='40'));
+for(const [year,disc,title,id,count,heading] of [['2022','Spinning','II Eliminacyjne Zawody Spinningowe Okręgu – reprezentanci Koła 7','archive-2022-10-29-okreg-spinning',8,'Klasyfikacja indywidualna seniorów – reprezentanci Koła 7'],['2024','Spinning teamowy','Teamowe Mistrzostwa Okręgu Mazowieckiego – reprezentanci Koła 7 (04–05.05.2024)','archive-2024-05-04-okreg-team',30,'Klasyfikacja końcowa – wyniki teamów Koła 7']]){
+ await page.goto(base);await page.getByRole('button',{name:'Wyniki',exact:true}).click();
+ await page.locator('select[name=year]').selectOption(year);await page.locator('select[name=discipline]').selectOption(disc);
+ await page.getByRole('button',{name:title,exact:true}).click();await page.getByRole('heading',{name:heading,exact:true}).waitFor();assert.equal(await page.locator('main tbody tr').count(),count);
+ const v=await get('/api/results?event='+id);assert.equal(v.rows.length,count);assert(v.rows.every(r=>r.weight_g===null));assert(!(await get('/api/events')).find(e=>e.id===id).gp);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+}
+const indiv22=await get('/api/results?event=archive-2022-10-29-okreg-spinning');assert(indiv22.rows.some(r=>r.last_name==='Dąbrowski'&&r.placing===3&&r.historical_points===4390));assert(indiv22.rows.some(r=>r.last_name==='Skwarski'&&r.placing===37&&r.historical_points===1440));
+const teamMay24=await get('/api/results?event=archive-2024-05-04-okreg-team');assert.equal(teamMay24.rows.filter(r=>r.round_key==='overall'&&r.placing===1&&r.historical_points===11570).length,2);assert(teamMay24.sections[2].rows.some(r=>r.cells.includes('90,1')));
 assert.deepEqual(errors,[]);
-await browser.close();browser=null;await new Promise(r=>app.server.close(r));app.db.close();app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,1678);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rank_only_rows').get().n,46);console.log('PASS archive 1093 results, 216 GP rows, fractional ties, rank-only, Chromium and reimport');
+await browser.close();browser=null;await new Promise(r=>app.server.close(r));app.db.close();app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,1716);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rank_only_rows').get().n,46);console.log('PASS archive 1131 results, 216 GP rows, fractional ties, rank-only, Chromium and reimport');
 }finally{if(browser)await browser.close();if(app){if(app.server.listening)await new Promise(r=>app.server.close(r));try{app.db.close()}catch{}}fs.rmSync(dir,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exitCode=1});
