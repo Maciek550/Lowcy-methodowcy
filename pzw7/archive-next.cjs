@@ -30,7 +30,7 @@ function applyWieliszew(db,store){
   run('INSERT INTO pzw7_event_meta(event_id,venue,gp,source_url,notes) VALUES(?,?,?,?,?)',a.id,a.venue,0,a.source_url,'Wyniki obu tur ze źródła. Przynależność do GPx niepotwierdzona; nie naliczono punktów rocznych.');
   for(const p of a.rows){
    const id=(index.get(key(p.first_name,p.last_name))||[])[0]||store.addPlayer({first_name:p.first_name,last_name:p.last_name,historical:true}).id;
-   for(const [round_key,r] of [['overall',{placing:p.placing,weight_g:p.total,station:'',points:p.points}],['T1',p.T1],['T2',p.T2']]){
+   for(const [round_key,r] of [['overall',{placing:p.placing,weight_g:p.total,station:'',points:p.points}],['T1',p.T1],['T2',p.T2]]){
     store.setResult({player_id:id,event_id:a.id,round_key,placing:r.placing,weight_g:r.weight_g,source_ref:a.source_url});
     run('INSERT INTO pzw7_result_detail VALUES(?,?,?,?,?)',id,a.id,round_key,r.station,r.points);
    }
