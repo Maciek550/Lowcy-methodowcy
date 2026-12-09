@@ -7,37 +7,64 @@ permissions:
 jobs:
   source:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        slug: [2013-grand-prix-splawik, 2013-grand-prix-spinning, 2013-podlodowe-grand-prix-kola, 2013-pickerowe-grand-prix-2013, 2013-muchowe-grand-prix-kola-nr-7-2013, 2013-wyniki-splawikowe, 2013-wyniki-zawodow-spinningowych, 2013-wyniki-zawodow-podlodowych, zawody-gruntowe-2013]
     steps:
-      - name: Fetch specified source and list links
+      - name: Fetch linked archive article and inspect tables
         shell: bash
+        env:
+          SLUG: ${{ matrix.slug }}
         run: |
           set -eu
-          url='https://pzw7.ompzw.pl/artykul/wyniki-zawodow-i-klasyfikacje-grand-prix-2011-2021'
           mkdir -p /tmp/pzw7-source
-          curl --fail --location --connect-timeout 12 --max-time 35 --retry 1 --user-agent 'Mozilla/5.0' --output /tmp/pzw7-source/archive.html --write-out 'HTTP %{http_code} URL %{url_effective} BYTES %{size_download}\n' "$url"
+          url="https://pzw7.ompzw.pl/artykul/$SLUG"
+          curl --fail --location --connect-timeout 12 --max-time 40 --retry 1 --user-agent 'Mozilla/5.0' --output /tmp/pzw7-source/article.html --write-out 'HTTP %{http_code} URL %{url_effective} BYTES %{size_download}\n' "$url"
           python - <<'PY'
+          import os
           from html.parser import HTMLParser
           from pathlib import Path
           from urllib.parse import urljoin
-          base='https://pzw7.ompzw.pl/artykul/wyniki-zawodow-i-klasyfikacje-grand-prix-2011-2021'
-          class Links(HTMLParser):
+          base='https://pzw7.ompzw.pl/artykul/'+os.environ['SLUG']
+          class Extract(HTMLParser):
               def __init__(self):
-                  super().__init__(); self.href=None; self.parts=[]
+                  super().__init__(); self.href=None; self.parts=[]; self.t=0; self.r=None; self.c=None; self.heading=None; self.h=[]; self.p=None
               def handle_starttag(self,tag,attrs):
-                  if tag=='a':
-                      self.href=dict(attrs).get('href'); self.parts=[]
+                  a=dict(attrs)
+                  if tag=='a': self.href=a.get('href'); self.parts=[]
+                  if tag=='table': self.t+=1; print('TABLE',self.t)
+                  if tag=='tr': self.r=[]
+                  if tag in ('td','th') and self.r is not None: self.c=[]
+                  if tag in ('h1','h2','h3','h4'): self.heading=tag; self.h=[]
+                  if tag=='p': self.p=[]
+                  if tag=='img': print('IMG',urljoin(base,a.get('src','')),a.get('alt',''))
               def handle_data(self,data):
                   if self.href: self.parts.append(data)
+                  if self.c is not None: self.c.append(data)
+                  if self.heading: self.h.append(data)
+                  if self.p is not None: self.p.append(data)
               def handle_endtag(self,tag):
+                  clean=lambda a:' '.join(' '.join(a).split())
                   if tag=='a' and self.href:
-                      print('LINK',urljoin(base,self.href), ' '.join(' '.join(self.parts).split())[:500]); self.href=None
-          p=Links()
-          p.feed(Path('/tmp/pzw7-source/archive.html').read_text(errors='replace'))
+                      print('LINK',urljoin(base,self.href),clean(self.parts)); self.href=None
+                  if tag in ('td','th') and self.c is not None:
+                      self.r.append(clean(self.c)); self.c=None
+                  if tag=='tr' and self.r is not None:
+                      print('ROW',__import__('json').dumps(self.r,ensure_ascii=False)); self.r=None
+                  if tag==self.heading:
+                      print('HEADING',clean(self.h)); self.heading=None
+                  if tag=='p' and self.p is not None:
+                      s=clean(self.p)
+                      if s: print('PARA',s[:1000])
+                      self.p=None
+          p=Extract()
+          p.feed(Path('/tmp/pzw7-source/article.html').read_text(errors='replace'))
           PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: pzw7-source-2011-2021
-          path: /tmp/pzw7-source/archive.html
+          name: source-${{ matrix.slug }}
+          path: /tmp/pzw7-source/article.html
           if-no-files-found: warn
