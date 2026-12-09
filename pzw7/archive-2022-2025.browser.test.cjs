@@ -4,7 +4,7 @@ const {chromium}=require('playwright'),{createApp,VERSION}=require('./server.cjs
 (async()=>{const dir=fs.mkdtempSync(path.join(os.tmpdir(),'pzw7-modern-')),dbFile=path.join(dir,'db');let app,browser;
 const opts={dbFile,adminPassword:'test-modern-123',secure:false,importArchive:true,importNext:true,importMarine:true,importGruntGP:true,importPartialGP:true,importWieliszew:true,import2022to2025:true};
 try{
-app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,876);
+app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,987);
 assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rank_only_rows').get().n,24);
 assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results WHERE placing=20.5').get().n,4);
 assert.equal(app.db.prepare('PRAGMA foreign_key_check').all().length,0);
@@ -33,6 +33,14 @@ assert.equal(await page.locator('main tbody tr').count(),18);
 const team=await get('/api/results?event=archive-2026-10-10-serock-team');assert.equal(team.rows.length,18);assert(team.rows.every(x=>x.weight_g===null));assert.equal(team.rows.filter(x=>x.placing===1&&x.historical_points===12250).length,2);
 assert.equal((await get('/api/gp?year=2026&discipline=Spinning%20teamowy')).rows.length,0);
 assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+for(const [year,disc,title,count] of [['2022','Feeder',"Feederowe Mistrzostwa Koła nr 7 – Zalew Wykrot",45],['2023','Spinning',"Spinningowe Indywidualne Mistrzostwa Koła nr 7 – Serock",66]]){
+ await page.goto(base);await page.getByRole('button',{name:'Wyniki',exact:true}).click();
+ await page.locator('select[name=year]').selectOption(year);await page.locator('select[name=discipline]').selectOption(disc);
+ await page.getByRole('button',{name:title,exact:true}).click();await page.getByRole('heading',{name:'Klasyfikacja końcowa',exact:true}).waitFor();assert.equal(await page.locator('main tbody tr').count(),count);
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+}
+const wykrot=await get('/api/results?event=archive-2022-04-23-wykrot');assert.equal(wykrot.rows.length,45);assert.equal(wykrot.rows.filter(x=>x.round_key==='overall'&&x.placing===1&&x.weight_g===2060).length,1);assert.equal(wykrot.rows.filter(x=>x.round_key==='overall'&&x.placing===null&&x.weight_g===0).length,1);
+const serock=await get('/api/results?event=archive-2023-06-25-serock');assert.equal(serock.rows.length,66);assert(serock.rows.every(x=>x.weight_g===null));assert.equal(serock.rows.filter(x=>x.round_key==='overall'&&x.placing===1&&x.historical_points===6020).length,1);
 assert.deepEqual(errors,[]);
-await browser.close();browser=null;await new Promise(r=>app.server.close(r));app.db.close();app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,876);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rank_only_rows').get().n,24);console.log('PASS modern archive 291 results, 86 GP rows, fractional ties, rank-only, Chromium and reimport');
+await browser.close();browser=null;await new Promise(r=>app.server.close(r));app.db.close();app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,987);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rank_only_rows').get().n,24);console.log('PASS modern archive 402 results, 86 GP rows, fractional ties, rank-only, Chromium and reimport');
 }finally{if(browser)await browser.close();if(app){if(app.server.listening)await new Promise(r=>app.server.close(r));try{app.db.close()}catch{}}fs.rmSync(dir,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exitCode=1});
