@@ -1,0 +1,2990 @@
+{
+  "events": [
+    {
+      "id": "archive-2024-01-20-brajnickie",
+      "title": "Podlodowe Mistrzostwa Koła – jezioro Brajnickie",
+      "event_date": "2024-01-20",
+      "venue": "Jezioro Brajnickie",
+      "discipline": "Podlodowe",
+      "source_url": "https://pzw7.ompzw.pl/artykul/20-01-2024-podlodowe-mistrzostwa-kola-j-brajnickie",
+      "gp": false,
+      "note": "Protokół źródłowy 303275. Nie potwierdzono punktów rocznych GPx.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Waga T1 [g]",
+            "Miejsce T1",
+            "Waga T2 [g]",
+            "Miejsce T2",
+            "Suma miejsc",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Paweł",
+              "last_name": "Wilk",
+              "source": "Paweł Wilk",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": 1095,
+              "points": 4,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "1",
+                "Paweł Wilk",
+                "620",
+                "3",
+                "475",
+                "1",
+                "4",
+                "1095"
+              ]
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "Kamil Miłoński",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": 940,
+              "points": 5,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "2",
+                "Kamil Miłoński",
+                "685",
+                "1",
+                "255",
+                "4",
+                "5",
+                "940"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "Sebastian Skwarski",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": 760,
+              "points": 7,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "3",
+                "Sebastian Skwarski",
+                "435",
+                "4",
+                "325",
+                "3",
+                "7",
+                "760"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej Fabisiak",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": 895,
+              "points": 8,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "4",
+                "Maciej Fabisiak",
+                "650",
+                "2",
+                "245",
+                "6",
+                "8",
+                "895"
+              ]
+            },
+            {
+              "first_name": "Henryk",
+              "last_name": "Lipski",
+              "source": "Henryk Lipski",
+              "round_key": "overall",
+              "placing": 5,
+              "weight_g": 655,
+              "points": 9,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "5",
+                "Henryk Lipski",
+                "270",
+                "7",
+                "385",
+                "2",
+                "9",
+                "655"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr Kozak",
+              "round_key": "overall",
+              "placing": 6,
+              "weight_g": 630,
+              "points": 10,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "6",
+                "Piotr Kozak",
+                "380",
+                "5",
+                "250",
+                "5",
+                "10",
+                "630"
+              ]
+            },
+            {
+              "first_name": "Hubert",
+              "last_name": "Muszyński",
+              "source": "Hubert Muszyński",
+              "round_key": "overall",
+              "placing": 7,
+              "weight_g": 355,
+              "points": 15,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "7",
+                "Hubert Muszyński",
+                "285",
+                "6",
+                "70",
+                "9",
+                "15",
+                "355"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Jan Frąckiewicz",
+              "round_key": "overall",
+              "placing": 8,
+              "weight_g": 465,
+              "points": 16,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "8",
+                "Jan Frąckiewicz",
+                "235",
+                "9",
+                "230",
+                "7",
+                "16",
+                "465"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "Monika Urbańska",
+              "round_key": "overall",
+              "placing": 9,
+              "weight_g": 390,
+              "points": 16,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "9",
+                "Monika Urbańska",
+                "255",
+                "8",
+                "135",
+                "8",
+                "16",
+                "390"
+              ]
+            },
+            {
+              "first_name": "Michał",
+              "last_name": "Najder",
+              "source": "Michał Najder",
+              "round_key": "overall",
+              "placing": 10,
+              "weight_g": 155,
+              "points": 20,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "10",
+                "Michał Najder",
+                "120",
+                "10",
+                "35",
+                "10",
+                "20",
+                "155"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "Kamil Miłoński",
+              "round_key": "T1",
+              "placing": 1,
+              "weight_g": 685,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "1",
+                "Kamil Miłoński",
+                "685"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej Fabisiak",
+              "round_key": "T1",
+              "placing": 2,
+              "weight_g": 650,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "2",
+                "Maciej Fabisiak",
+                "650"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Wilk",
+              "source": "Paweł Wilk",
+              "round_key": "T1",
+              "placing": 3,
+              "weight_g": 620,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "3",
+                "Paweł Wilk",
+                "620"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "Sebastian Skwarski",
+              "round_key": "T1",
+              "placing": 4,
+              "weight_g": 435,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "4",
+                "Sebastian Skwarski",
+                "435"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr Kozak",
+              "round_key": "T1",
+              "placing": 5,
+              "weight_g": 380,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "5",
+                "Piotr Kozak",
+                "380"
+              ]
+            },
+            {
+              "first_name": "Hubert",
+              "last_name": "Muszyński",
+              "source": "Hubert Muszyński",
+              "round_key": "T1",
+              "placing": 6,
+              "weight_g": 285,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "6",
+                "Hubert Muszyński",
+                "285"
+              ]
+            },
+            {
+              "first_name": "Henryk",
+              "last_name": "Lipski",
+              "source": "Henryk Lipski",
+              "round_key": "T1",
+              "placing": 7,
+              "weight_g": 270,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "7",
+                "Henryk Lipski",
+                "270"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "Monika Urbańska",
+              "round_key": "T1",
+              "placing": 8,
+              "weight_g": 255,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "8",
+                "Monika Urbańska",
+                "255"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Jan Frąckiewicz",
+              "round_key": "T1",
+              "placing": 9,
+              "weight_g": 235,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "9",
+                "Jan Frąckiewicz",
+                "235"
+              ]
+            },
+            {
+              "first_name": "Michał",
+              "last_name": "Najder",
+              "source": "Michał Najder",
+              "round_key": "T1",
+              "placing": 10,
+              "weight_g": 120,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "10",
+                "Michał Najder",
+                "120"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Paweł",
+              "last_name": "Wilk",
+              "source": "Paweł Wilk",
+              "round_key": "T2",
+              "placing": 1,
+              "weight_g": 475,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "1",
+                "Paweł Wilk",
+                "475"
+              ]
+            },
+            {
+              "first_name": "Henryk",
+              "last_name": "Lipski",
+              "source": "Henryk Lipski",
+              "round_key": "T2",
+              "placing": 2,
+              "weight_g": 385,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "2",
+                "Henryk Lipski",
+                "385"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "Sebastian Skwarski",
+              "round_key": "T2",
+              "placing": 3,
+              "weight_g": 325,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "3",
+                "Sebastian Skwarski",
+                "325"
+              ]
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "Kamil Miłoński",
+              "round_key": "T2",
+              "placing": 4,
+              "weight_g": 255,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "4",
+                "Kamil Miłoński",
+                "255"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr Kozak",
+              "round_key": "T2",
+              "placing": 5,
+              "weight_g": 250,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "5",
+                "Piotr Kozak",
+                "250"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej Fabisiak",
+              "round_key": "T2",
+              "placing": 6,
+              "weight_g": 245,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "6",
+                "Maciej Fabisiak",
+                "245"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Jan Frąckiewicz",
+              "round_key": "T2",
+              "placing": 7,
+              "weight_g": 230,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "7",
+                "Jan Frąckiewicz",
+                "230"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "Monika Urbańska",
+              "round_key": "T2",
+              "placing": 8,
+              "weight_g": 135,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "8",
+                "Monika Urbańska",
+                "135"
+              ]
+            },
+            {
+              "first_name": "Hubert",
+              "last_name": "Muszyński",
+              "source": "Hubert Muszyński",
+              "round_key": "T2",
+              "placing": 9,
+              "weight_g": 70,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "9",
+                "Hubert Muszyński",
+                "70"
+              ]
+            },
+            {
+              "first_name": "Michał",
+              "last_name": "Najder",
+              "source": "Michał Najder",
+              "round_key": "T2",
+              "placing": 10,
+              "weight_g": 35,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "10",
+                "Michał Najder",
+                "35"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2023-04-22-wapnica",
+      "title": "Karpiowe GPx Koła nr 7 – Wapnica",
+      "event_date": "2023-04-22",
+      "venue": "Wapnica",
+      "discipline": "Karp",
+      "source_url": "https://pzw7.ompzw.pl/artykul/22-04-2023-grand-prix-karpiowe-wapnica",
+      "gp": true,
+      "note": "Protokół obu tur i klasyfikacja końcowa. Miejsca ex aequo zachowano.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "T1",
+            "T2",
+            "Suma miejsc",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Marcin",
+              "last_name": "Czarnocki",
+              "source": "Marcin Czarnocki",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": 39310,
+              "points": 2,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "1",
+                "Marcin Czarnocki",
+                "1",
+                "1",
+                "2",
+                "39310"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej Fabisiak",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": 59840,
+              "points": 4,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "2",
+                "Maciej Fabisiak",
+                "1",
+                "3",
+                "4",
+                "59840"
+              ]
+            },
+            {
+              "first_name": "Dariusz",
+              "last_name": "Zatorski",
+              "source": "Dariusz Zatorski",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": 15720,
+              "points": 4,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "3",
+                "Dariusz Zatorski",
+                "2",
+                "2",
+                "4",
+                "15720"
+              ]
+            },
+            {
+              "first_name": "Michał",
+              "last_name": "Wilk",
+              "source": "Michał Wilk",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": 26340,
+              "points": 5,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "4",
+                "Michał Wilk",
+                "3",
+                "2",
+                "5",
+                "26340"
+              ]
+            },
+            {
+              "first_name": "Ryszard",
+              "last_name": "Rączka",
+              "source": "Ryszard Rączka",
+              "round_key": "overall",
+              "placing": 5,
+              "weight_g": 12750,
+              "points": 6,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "5",
+                "Ryszard Rączka",
+                "2",
+                "4",
+                "6",
+                "12750"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Wilk",
+              "source": "Paweł Wilk",
+              "round_key": "overall",
+              "placing": 6,
+              "weight_g": 14610,
+              "points": 7,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "6",
+                "Paweł Wilk",
+                "3",
+                "4",
+                "7",
+                "14610"
+              ]
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał Pykało",
+              "round_key": "overall",
+              "placing": 7,
+              "weight_g": 11150,
+              "points": 7,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "7",
+                "Rafał Pykało",
+                "5",
+                "2",
+                "7",
+                "11150"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Zabielski",
+              "source": "Jacek Zabielski",
+              "round_key": "overall",
+              "placing": 8,
+              "weight_g": 10720,
+              "points": 7,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "8",
+                "Jacek Zabielski",
+                "3",
+                "4",
+                "7",
+                "10720"
+              ]
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Bieńczak",
+              "source": "Kamil Bieńczak",
+              "round_key": "overall",
+              "placing": 9,
+              "weight_g": 19480,
+              "points": 8,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "9",
+                "Kamil Bieńczak",
+                "1",
+                "7",
+                "8",
+                "19480"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Machalski",
+              "source": "Piotr Machalski",
+              "round_key": "overall",
+              "placing": 10,
+              "weight_g": 14870,
+              "points": 8,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "10",
+                "Piotr Machalski",
+                "7",
+                "1",
+                "8",
+                "14870"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Grzegorczyk",
+              "source": "Paweł Grzegorczyk",
+              "round_key": "overall",
+              "placing": 11,
+              "weight_g": 8210,
+              "points": 8,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "11",
+                "Paweł Grzegorczyk",
+                "7",
+                "1",
+                "8",
+                "8210"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Jacek Dorant",
+              "round_key": "overall",
+              "placing": 12,
+              "weight_g": 9010,
+              "points": 9,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "12",
+                "Jacek Dorant",
+                "2",
+                "7",
+                "9",
+                "9010"
+              ]
+            },
+            {
+              "first_name": "Kuba",
+              "last_name": "Radoń",
+              "source": "Kuba Radoń",
+              "round_key": "overall",
+              "placing": 13,
+              "weight_g": 6490,
+              "points": 9,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "13",
+                "Kuba Radoń",
+                "4",
+                "5",
+                "9",
+                "6490"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Dorant",
+              "source": "Andrzej Dorant",
+              "round_key": "overall",
+              "placing": 14,
+              "weight_g": 10140,
+              "points": 10,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "14",
+                "Andrzej Dorant",
+                "7",
+                "3",
+                "10",
+                "10140"
+              ]
+            },
+            {
+              "first_name": "Krystian",
+              "last_name": "Rączka",
+              "source": "Krystian Rączka",
+              "round_key": "overall",
+              "placing": 15,
+              "weight_g": 10090,
+              "points": 10,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "15",
+                "Krystian Rączka",
+                "4",
+                "6",
+                "10",
+                "10090"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "Sebastian Skwarski",
+              "round_key": "overall",
+              "placing": 16,
+              "weight_g": 3920,
+              "points": 10,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "16",
+                "Sebastian Skwarski",
+                "7",
+                "3",
+                "10",
+                "3920"
+              ]
+            },
+            {
+              "first_name": "Tomasz",
+              "last_name": "Zaborowski",
+              "source": "Tomasz Zaborowski",
+              "round_key": "overall",
+              "placing": 17,
+              "weight_g": 4550,
+              "points": 12,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "17",
+                "Tomasz Zaborowski",
+                "7",
+                "5",
+                "12",
+                "4550"
+              ]
+            },
+            {
+              "first_name": "Artur",
+              "last_name": "Kaliszewski",
+              "source": "Artur Kaliszewski",
+              "round_key": "overall",
+              "placing": 18,
+              "weight_g": 450,
+              "points": 12,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "18",
+                "Artur Kaliszewski",
+                "7",
+                "5",
+                "12",
+                "450"
+              ]
+            },
+            {
+              "first_name": "Henryk",
+              "last_name": "Lipski",
+              "source": "Henryk Lipski",
+              "round_key": "overall",
+              "placing": 19,
+              "weight_g": 0,
+              "points": 14,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "19",
+                "Henryk Lipski",
+                "7",
+                "7",
+                "14",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Tomasz",
+              "last_name": "Kociński",
+              "source": "Tomasz Kociński",
+              "round_key": "overall",
+              "placing": 19,
+              "weight_g": 0,
+              "points": 14,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "19",
+                "Tomasz Kociński",
+                "7",
+                "7",
+                "14",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Lisowski",
+              "source": "Marek Lisowski",
+              "round_key": "overall",
+              "placing": 19,
+              "weight_g": 0,
+              "points": 14,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "19",
+                "Marek Lisowski",
+                "7",
+                "7",
+                "14",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – sektor A",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Stanowisko",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej Fabisiak",
+              "round_key": "T1",
+              "placing": 1,
+              "weight_g": 52920,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "1",
+                "Maciej Fabisiak",
+                "A2",
+                "52920"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Jacek Dorant",
+              "round_key": "T1",
+              "placing": 2,
+              "weight_g": 9010,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "2",
+                "Jacek Dorant",
+                "A6",
+                "9010"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Zabielski",
+              "source": "Jacek Zabielski",
+              "round_key": "T1",
+              "placing": 3,
+              "weight_g": 8660,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "3",
+                "Jacek Zabielski",
+                "A4",
+                "8660"
+              ]
+            },
+            {
+              "first_name": "Kuba",
+              "last_name": "Radoń",
+              "source": "Kuba Radoń",
+              "round_key": "T1",
+              "placing": 4,
+              "weight_g": 5740,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "4",
+                "Kuba Radoń",
+                "A3",
+                "5740"
+              ]
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał Pykało",
+              "round_key": "T1",
+              "placing": 5,
+              "weight_g": 1990,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "5",
+                "Rafał Pykało",
+                "A1",
+                "1990"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Dorant",
+              "source": "Andrzej Dorant",
+              "round_key": "T1",
+              "placing": 7,
+              "weight_g": 0,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "7",
+                "Andrzej Dorant",
+                "A7",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Tomasz",
+              "last_name": "Zaborowski",
+              "source": "Tomasz Zaborowski",
+              "round_key": "T1",
+              "placing": 7,
+              "weight_g": 0,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "7",
+                "Tomasz Zaborowski",
+                "A5",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – sektor B",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Stanowisko",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Marcin",
+              "last_name": "Czarnocki",
+              "source": "Marcin Czarnocki",
+              "round_key": "T1",
+              "placing": 1,
+              "weight_g": 14300,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "1",
+                "Marcin Czarnocki",
+                "B13",
+                "14300"
+              ]
+            },
+            {
+              "first_name": "Dariusz",
+              "last_name": "Zatorski",
+              "source": "Dariusz Zatorski",
+              "round_key": "T1",
+              "placing": 2,
+              "weight_g": 9770,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "2",
+                "Dariusz Zatorski",
+                "B11",
+                "9770"
+              ]
+            },
+            {
+              "first_name": "Michał",
+              "last_name": "Wilk",
+              "source": "Michał Wilk",
+              "round_key": "T1",
+              "placing": 3,
+              "weight_g": 5190,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "3",
+                "Michał Wilk",
+                "B12",
+                "5190"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Grzegorczyk",
+              "source": "Paweł Grzegorczyk",
+              "round_key": "T1",
+              "placing": 7,
+              "weight_g": 0,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "7",
+                "Paweł Grzegorczyk",
+                "B14",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "Sebastian Skwarski",
+              "round_key": "T1",
+              "placing": 7,
+              "weight_g": 0,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "7",
+                "Sebastian Skwarski",
+                "B9",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Tomasz",
+              "last_name": "Kociński",
+              "source": "Tomasz Kociński",
+              "round_key": "T1",
+              "placing": 7,
+              "weight_g": 0,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "7",
+                "Tomasz Kociński",
+                "B10",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Lisowski",
+              "source": "Marek Lisowski",
+              "round_key": "T1",
+              "placing": 7,
+              "weight_g": 0,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "7",
+                "Marek Lisowski",
+                "B8",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – sektor C",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Stanowisko",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Kamil",
+              "last_name": "Bieńczak",
+              "source": "Kamil Bieńczak",
+              "round_key": "T1",
+              "placing": 1,
+              "weight_g": 19480,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "1",
+                "Kamil Bieńczak",
+                "C19",
+                "19480"
+              ]
+            },
+            {
+              "first_name": "Ryszard",
+              "last_name": "Rączka",
+              "source": "Ryszard Rączka",
+              "round_key": "T1",
+              "placing": 2,
+              "weight_g": 12000,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "2",
+                "Ryszard Rączka",
+                "C21",
+                "12000"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Wilk",
+              "source": "Paweł Wilk",
+              "round_key": "T1",
+              "placing": 3,
+              "weight_g": 8460,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "3",
+                "Paweł Wilk",
+                "C20",
+                "8460"
+              ]
+            },
+            {
+              "first_name": "Krystian",
+              "last_name": "Rączka",
+              "source": "Krystian Rączka",
+              "round_key": "T1",
+              "placing": 4,
+              "weight_g": 7400,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "4",
+                "Krystian Rączka",
+                "C17",
+                "7400"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Machalski",
+              "source": "Piotr Machalski",
+              "round_key": "T1",
+              "placing": 7,
+              "weight_g": 0,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "7",
+                "Piotr Machalski",
+                "C18",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Artur",
+              "last_name": "Kaliszewski",
+              "source": "Artur Kaliszewski",
+              "round_key": "T1",
+              "placing": 7,
+              "weight_g": 0,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "7",
+                "Artur Kaliszewski",
+                "C15",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Henryk",
+              "last_name": "Lipski",
+              "source": "Henryk Lipski",
+              "round_key": "T1",
+              "placing": 7,
+              "weight_g": 0,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "7",
+                "Henryk Lipski",
+                "C16",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – sektor A",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Stanowisko",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Paweł",
+              "last_name": "Grzegorczyk",
+              "source": "Paweł Grzegorczyk",
+              "round_key": "T2",
+              "placing": 1,
+              "weight_g": 8210,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "1",
+                "Paweł Grzegorczyk",
+                "A5",
+                "8210"
+              ]
+            },
+            {
+              "first_name": "Dariusz",
+              "last_name": "Zatorski",
+              "source": "Dariusz Zatorski",
+              "round_key": "T2",
+              "placing": 2,
+              "weight_g": 5950,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "2",
+                "Dariusz Zatorski",
+                "A2",
+                "5950"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "Sebastian Skwarski",
+              "round_key": "T2",
+              "placing": 3,
+              "weight_g": 3920,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "3",
+                "Sebastian Skwarski",
+                "A1",
+                "3920"
+              ]
+            },
+            {
+              "first_name": "Ryszard",
+              "last_name": "Rączka",
+              "source": "Ryszard Rączka",
+              "round_key": "T2",
+              "placing": 4,
+              "weight_g": 750,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "4",
+                "Ryszard Rączka",
+                "A7",
+                "750"
+              ]
+            },
+            {
+              "first_name": "Artur",
+              "last_name": "Kaliszewski",
+              "source": "Artur Kaliszewski",
+              "round_key": "T2",
+              "placing": 5,
+              "weight_g": 450,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "5",
+                "Artur Kaliszewski",
+                "A3",
+                "450"
+              ]
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Bieńczak",
+              "source": "Kamil Bieńczak",
+              "round_key": "T2",
+              "placing": 7,
+              "weight_g": 0,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "7",
+                "Kamil Bieńczak",
+                "A6",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Henryk",
+              "last_name": "Lipski",
+              "source": "Henryk Lipski",
+              "round_key": "T2",
+              "placing": 7,
+              "weight_g": 0,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "7",
+                "Henryk Lipski",
+                "A4",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – sektor B",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Stanowisko",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Machalski",
+              "source": "Piotr Machalski",
+              "round_key": "T2",
+              "placing": 1,
+              "weight_g": 14870,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "1",
+                "Piotr Machalski",
+                "B11",
+                "14870"
+              ]
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał Pykało",
+              "round_key": "T2",
+              "placing": 2,
+              "weight_g": 9160,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "2",
+                "Rafał Pykało",
+                "B8",
+                "9160"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej Fabisiak",
+              "round_key": "T2",
+              "placing": 3,
+              "weight_g": 6920,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "3",
+                "Maciej Fabisiak",
+                "B10",
+                "6920"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Wilk",
+              "source": "Paweł Wilk",
+              "round_key": "T2",
+              "placing": 4,
+              "weight_g": 6150,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "4",
+                "Paweł Wilk",
+                "B9",
+                "6150"
+              ]
+            },
+            {
+              "first_name": "Tomasz",
+              "last_name": "Zaborowski",
+              "source": "Tomasz Zaborowski",
+              "round_key": "T2",
+              "placing": 5,
+              "weight_g": 4550,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "5",
+                "Tomasz Zaborowski",
+                "B13",
+                "4550"
+              ]
+            },
+            {
+              "first_name": "Krystian",
+              "last_name": "Rączka",
+              "source": "Krystian Rączka",
+              "round_key": "T2",
+              "placing": 6,
+              "weight_g": 2690,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "6",
+                "Krystian Rączka",
+                "B12",
+                "2690"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Jacek Dorant",
+              "round_key": "T2",
+              "placing": 7,
+              "weight_g": 0,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "7",
+                "Jacek Dorant",
+                "B14",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – sektor C",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Stanowisko",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Marcin",
+              "last_name": "Czarnocki",
+              "source": "Marcin Czarnocki",
+              "round_key": "T2",
+              "placing": 1,
+              "weight_g": 25010,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "1",
+                "Marcin Czarnocki",
+                "C16",
+                "25010"
+              ]
+            },
+            {
+              "first_name": "Michał",
+              "last_name": "Wilk",
+              "source": "Michał Wilk",
+              "round_key": "T2",
+              "placing": 2,
+              "weight_g": 21150,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "2",
+                "Michał Wilk",
+                "C18",
+                "21150"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Dorant",
+              "source": "Andrzej Dorant",
+              "round_key": "T2",
+              "placing": 3,
+              "weight_g": 10140,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "3",
+                "Andrzej Dorant",
+                "C20",
+                "10140"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Zabielski",
+              "source": "Jacek Zabielski",
+              "round_key": "T2",
+              "placing": 4,
+              "weight_g": 2060,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "4",
+                "Jacek Zabielski",
+                "C17",
+                "2060"
+              ]
+            },
+            {
+              "first_name": "Kuba",
+              "last_name": "Radoń",
+              "source": "Kuba Radoń",
+              "round_key": "T2",
+              "placing": 5,
+              "weight_g": 750,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "5",
+                "Kuba Radoń",
+                "C15",
+                "750"
+              ]
+            },
+            {
+              "first_name": "Tomasz",
+              "last_name": "Kociński",
+              "source": "Tomasz Kociński",
+              "round_key": "T2",
+              "placing": 7,
+              "weight_g": 0,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "7",
+                "Tomasz Kociński",
+                "C19",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Lisowski",
+              "source": "Marek Lisowski",
+              "round_key": "T2",
+              "placing": 7,
+              "weight_g": 0,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "7",
+                "Marek Lisowski",
+                "C21",
+                "0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2023-06-24-sokolow",
+      "title": "Karpiowe Mistrzostwa Koła – łowisko u Sokołów",
+      "event_date": "2023-06-24",
+      "venue": "Łowisko u Sokołów",
+      "discipline": "Karp",
+      "source_url": "https://pzw7.ompzw.pl/artykul/gruntowe-karpiowe-mistrzostwa-kola-nr-7-na-lowisku-lowisko-u-sokolow-24-06-2023",
+      "gp": false,
+      "note": "Protokół obu tur i klasyfikacja końcowa. Ostatnie trzy miejsca 19 zapisano zgodnie ze źródłem.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "T1",
+            "T2",
+            "Suma miejsc",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Kuba",
+              "last_name": "Radoń",
+              "source": "Kuba Radoń",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": 50360,
+              "points": 2,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "1",
+                "Kuba Radoń",
+                "1",
+                "1",
+                "2",
+                "50360"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Wilk",
+              "source": "Paweł Wilk",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": 38100,
+              "points": 2,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "2",
+                "Paweł Wilk",
+                "1",
+                "1",
+                "2",
+                "38100"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Czarnocki",
+              "source": "Marcin Czarnocki",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": 47750,
+              "points": 3,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "3",
+                "Marcin Czarnocki",
+                "1",
+                "2",
+                "3",
+                "47750"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej Fabisiak",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": 24150,
+              "points": 4,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "4",
+                "Maciej Fabisiak",
+                "3",
+                "1",
+                "4",
+                "24150"
+              ]
+            },
+            {
+              "first_name": "Michał",
+              "last_name": "Wilk",
+              "source": "Michał Wilk",
+              "round_key": "overall",
+              "placing": 5,
+              "weight_g": 16720,
+              "points": 5,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "5",
+                "Michał Wilk",
+                "2",
+                "3",
+                "5",
+                "16720"
+              ]
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał Pykało",
+              "round_key": "overall",
+              "placing": 6,
+              "weight_g": 15540,
+              "points": 5,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "6",
+                "Rafał Pykało",
+                "2",
+                "3",
+                "5",
+                "15540"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Machalski",
+              "source": "Piotr Machalski",
+              "round_key": "overall",
+              "placing": 7,
+              "weight_g": 21020,
+              "points": 6,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "7",
+                "Piotr Machalski",
+                "4",
+                "2",
+                "6",
+                "21020"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Zabielski",
+              "source": "Jacek Zabielski",
+              "round_key": "overall",
+              "placing": 8,
+              "weight_g": 16340,
+              "points": 6,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "8",
+                "Jacek Zabielski",
+                "3",
+                "3",
+                "6",
+                "16340"
+              ]
+            },
+            {
+              "first_name": "Henryk",
+              "last_name": "Lipski",
+              "source": "Henryk Lipski",
+              "round_key": "overall",
+              "placing": 9,
+              "weight_g": 17010,
+              "points": 8,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "9",
+                "Henryk Lipski",
+                "3",
+                "5",
+                "8",
+                "17010"
+              ]
+            },
+            {
+              "first_name": "Tomasz",
+              "last_name": "Kosiński",
+              "source": "Tomasz Kosiński",
+              "round_key": "overall",
+              "placing": 10,
+              "weight_g": 24660,
+              "points": 9,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "10",
+                "Tomasz Kosiński",
+                "7",
+                "2",
+                "9",
+                "24660"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr Kozak",
+              "round_key": "overall",
+              "placing": 11,
+              "weight_g": 15620,
+              "points": 9,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "11",
+                "Piotr Kozak",
+                "2",
+                "7",
+                "9",
+                "15620"
+              ]
+            },
+            {
+              "first_name": "Artur",
+              "last_name": "Kaliszewski",
+              "source": "Artur Kaliszewski",
+              "round_key": "overall",
+              "placing": 12,
+              "weight_g": 9010,
+              "points": 9,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "12",
+                "Artur Kaliszewski",
+                "4",
+                "5",
+                "9",
+                "9010"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Grzegorczyk",
+              "source": "Paweł Grzegorczyk",
+              "round_key": "overall",
+              "placing": 13,
+              "weight_g": 6480,
+              "points": 9,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "13",
+                "Paweł Grzegorczyk",
+                "5",
+                "4",
+                "9",
+                "6480"
+              ]
+            },
+            {
+              "first_name": "Tomasz",
+              "last_name": "Zaborowski",
+              "source": "Tomasz Zaborowski",
+              "round_key": "overall",
+              "placing": 14,
+              "weight_g": 7530,
+              "points": 11,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "14",
+                "Tomasz Zaborowski",
+                "5",
+                "6",
+                "11",
+                "7530"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Zarychta",
+              "source": "Paweł Zarychta",
+              "round_key": "overall",
+              "placing": 15,
+              "weight_g": 5830,
+              "points": 11,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "15",
+                "Paweł Zarychta",
+                "7",
+                "4",
+                "11",
+                "5830"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Koper",
+              "source": "Marek Koper",
+              "round_key": "overall",
+              "placing": 16,
+              "weight_g": 5070,
+              "points": 11,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "16",
+                "Marek Koper",
+                "7",
+                "4",
+                "11",
+                "5070"
+              ]
+            },
+            {
+              "first_name": "Henryk",
+              "last_name": "Kurpiewski",
+              "source": "Henryk Kurpiewski",
+              "round_key": "overall",
+              "placing": 17,
+              "weight_g": 4350,
+              "points": 11,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "17",
+                "Henryk Kurpiewski",
+                "4",
+                "7",
+                "11",
+                "4350"
+              ]
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Bieńczak",
+              "source": "Kamil Bieńczak",
+              "round_key": "overall",
+              "placing": 18,
+              "weight_g": 4940,
+              "points": 12,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "18",
+                "Kamil Bieńczak",
+                "7",
+                "5",
+                "12",
+                "4940"
+              ]
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Grążewski",
+              "source": "Rafał Grążewski",
+              "round_key": "overall",
+              "placing": 19,
+              "weight_g": 1400,
+              "points": 12,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "19",
+                "Rafał Grążewski",
+                "6",
+                "6",
+                "12",
+                "1400"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Jacek Dorant",
+              "round_key": "overall",
+              "placing": 19,
+              "weight_g": 4680,
+              "points": 13,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "19",
+                "Jacek Dorant",
+                "7",
+                "6",
+                "13",
+                "4680"
+              ]
+            },
+            {
+              "first_name": "Waldemar",
+              "last_name": "Kukuła",
+              "source": "Waldemar Kukuła",
+              "round_key": "overall",
+              "placing": 19,
+              "weight_g": 1800,
+              "points": 14,
+              "point_label": "Suma miejsc",
+              "note": "",
+              "cells": [
+                "19",
+                "Waldemar Kukuła",
+                "7",
+                "7",
+                "14",
+                "1800"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – sektor A",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Stanowisko",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Paweł",
+              "last_name": "Wilk",
+              "source": "Paweł Wilk",
+              "round_key": "T1",
+              "placing": 1,
+              "weight_g": 16910,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "1",
+                "Paweł Wilk",
+                "A4",
+                "16910"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr Kozak",
+              "round_key": "T1",
+              "placing": 2,
+              "weight_g": 15620,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "2",
+                "Piotr Kozak",
+                "A28",
+                "15620"
+              ]
+            },
+            {
+              "first_name": "Henryk",
+              "last_name": "Lipski",
+              "source": "Henryk Lipski",
+              "round_key": "T1",
+              "placing": 3,
+              "weight_g": 15170,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "3",
+                "Henryk Lipski",
+                "A30",
+                "15170"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Machalski",
+              "source": "Piotr Machalski",
+              "round_key": "T1",
+              "placing": 4,
+              "weight_g": 9420,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "4",
+                "Piotr Machalski",
+                "A3",
+                "9420"
+              ]
+            },
+            {
+              "first_name": "Tomasz",
+              "last_name": "Zaborowski",
+              "source": "Tomasz Zaborowski",
+              "round_key": "T1",
+              "placing": 5,
+              "weight_g": 4730,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "5",
+                "Tomasz Zaborowski",
+                "A2",
+                "4730"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Zarychta",
+              "source": "Paweł Zarychta",
+              "round_key": "T1",
+              "placing": 7,
+              "weight_g": 0,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "7",
+                "Paweł Zarychta",
+                "A29",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Waldemar",
+              "last_name": "Kukuła",
+              "source": "Waldemar Kukuła",
+              "round_key": "T1",
+              "placing": 7,
+              "weight_g": 0,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "7",
+                "Waldemar Kukuła",
+                "A1",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – sektor B",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Stanowisko",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Kuba",
+              "last_name": "Radoń",
+              "source": "Kuba Radoń",
+              "round_key": "T1",
+              "placing": 1,
+              "weight_g": 13240,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "1",
+                "Kuba Radoń",
+                "B7",
+                "13240"
+              ]
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał Pykało",
+              "round_key": "T1",
+              "placing": 2,
+              "weight_g": 8200,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "2",
+                "Rafał Pykało",
+                "B27",
+                "8200"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Zabielski",
+              "source": "Jacek Zabielski",
+              "round_key": "T1",
+              "placing": 3,
+              "weight_g": 7800,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "3",
+                "Jacek Zabielski",
+                "B6",
+                "7800"
+              ]
+            },
+            {
+              "first_name": "Artur",
+              "last_name": "Kaliszewski",
+              "source": "Artur Kaliszewski",
+              "round_key": "T1",
+              "placing": 4,
+              "weight_g": 4160,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "4",
+                "Artur Kaliszewski",
+                "B25",
+                "4160"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Grzegorczyk",
+              "source": "Paweł Grzegorczyk",
+              "round_key": "T1",
+              "placing": 5,
+              "weight_g": 3540,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "5",
+                "Paweł Grzegorczyk",
+                "B26",
+                "3540"
+              ]
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Grążewski",
+              "source": "Rafał Grążewski",
+              "round_key": "T1",
+              "placing": 6,
+              "weight_g": 510,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "6",
+                "Rafał Grążewski",
+                "B5",
+                "510"
+              ]
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Bieńczak",
+              "source": "Kamil Bieńczak",
+              "round_key": "T1",
+              "placing": 7,
+              "weight_g": 0,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "7",
+                "Kamil Bieńczak",
+                "B24",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – sektor C",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Stanowisko",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Marcin",
+              "last_name": "Czarnocki",
+              "source": "Marcin Czarnocki",
+              "round_key": "T1",
+              "placing": 1,
+              "weight_g": 27360,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "1",
+                "Marcin Czarnocki",
+                "C20",
+                "27360"
+              ]
+            },
+            {
+              "first_name": "Michał",
+              "last_name": "Wilk",
+              "source": "Michał Wilk",
+              "round_key": "T1",
+              "placing": 2,
+              "weight_g": 7650,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "2",
+                "Michał Wilk",
+                "C23",
+                "7650"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej Fabisiak",
+              "round_key": "T1",
+              "placing": 3,
+              "weight_g": 1930,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "3",
+                "Maciej Fabisiak",
+                "C9",
+                "1930"
+              ]
+            },
+            {
+              "first_name": "Henryk",
+              "last_name": "Kurpiewski",
+              "source": "Henryk Kurpiewski",
+              "round_key": "T1",
+              "placing": 4,
+              "weight_g": 1890,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "4",
+                "Henryk Kurpiewski",
+                "C10",
+                "1890"
+              ]
+            },
+            {
+              "first_name": "Tomasz",
+              "last_name": "Kosiński",
+              "source": "Tomasz Kosiński",
+              "round_key": "T1",
+              "placing": 7,
+              "weight_g": 0,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "7",
+                "Tomasz Kosiński",
+                "C21",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Koper",
+              "source": "Marek Koper",
+              "round_key": "T1",
+              "placing": 7,
+              "weight_g": 0,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "7",
+                "Marek Koper",
+                "C8",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Jacek Dorant",
+              "round_key": "T1",
+              "placing": 7,
+              "weight_g": 0,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "7",
+                "Jacek Dorant",
+                "C22",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – sektor A",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Stanowisko",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Kuba",
+              "last_name": "Radoń",
+              "source": "Kuba Radoń",
+              "round_key": "T2",
+              "placing": 1,
+              "weight_g": 37120,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "1",
+                "Kuba Radoń",
+                "A3",
+                "37120"
+              ]
+            },
+            {
+              "first_name": "Tomasz",
+              "last_name": "Kosiński",
+              "source": "Tomasz Kosiński",
+              "round_key": "T2",
+              "placing": 2,
+              "weight_g": 24660,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "2",
+                "Tomasz Kosiński",
+                "A29",
+                "24660"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Zabielski",
+              "source": "Jacek Zabielski",
+              "round_key": "T2",
+              "placing": 3,
+              "weight_g": 8540,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "3",
+                "Jacek Zabielski",
+                "A1",
+                "8540"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Koper",
+              "source": "Marek Koper",
+              "round_key": "T2",
+              "placing": 4,
+              "weight_g": 5070,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "4",
+                "Marek Koper",
+                "A2",
+                "5070"
+              ]
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Bieńczak",
+              "source": "Kamil Bieńczak",
+              "round_key": "T2",
+              "placing": 5,
+              "weight_g": 4940,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "5",
+                "Kamil Bieńczak",
+                "A30",
+                "4940"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Jacek Dorant",
+              "round_key": "T2",
+              "placing": 6,
+              "weight_g": 4680,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "6",
+                "Jacek Dorant",
+                "A28",
+                "4680"
+              ]
+            },
+            {
+              "first_name": "Henryk",
+              "last_name": "Kurpiewski",
+              "source": "Henryk Kurpiewski",
+              "round_key": "T2",
+              "placing": 7,
+              "weight_g": 2460,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "7",
+                "Henryk Kurpiewski",
+                "A4",
+                "2460"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – sektor B",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Stanowisko",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej Fabisiak",
+              "round_key": "T2",
+              "placing": 1,
+              "weight_g": 22220,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "1",
+                "Maciej Fabisiak",
+                "B5",
+                "22220"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Czarnocki",
+              "source": "Marcin Czarnocki",
+              "round_key": "T2",
+              "placing": 2,
+              "weight_g": 20390,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "2",
+                "Marcin Czarnocki",
+                "B27",
+                "20390"
+              ]
+            },
+            {
+              "first_name": "Michał",
+              "last_name": "Wilk",
+              "source": "Michał Wilk",
+              "round_key": "T2",
+              "placing": 3,
+              "weight_g": 9070,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "3",
+                "Michał Wilk",
+                "B26",
+                "9070"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Zarychta",
+              "source": "Paweł Zarychta",
+              "round_key": "T2",
+              "placing": 4,
+              "weight_g": 5830,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "4",
+                "Paweł Zarychta",
+                "B25",
+                "5830"
+              ]
+            },
+            {
+              "first_name": "Artur",
+              "last_name": "Kaliszewski",
+              "source": "Artur Kaliszewski",
+              "round_key": "T2",
+              "placing": 5,
+              "weight_g": 4850,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "5",
+                "Artur Kaliszewski",
+                "B24",
+                "4850"
+              ]
+            },
+            {
+              "first_name": "Tomasz",
+              "last_name": "Zaborowski",
+              "source": "Tomasz Zaborowski",
+              "round_key": "T2",
+              "placing": 6,
+              "weight_g": 2800,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "6",
+                "Tomasz Zaborowski",
+                "B6",
+                "2800"
+              ]
+            },
+            {
+              "first_name": "Waldemar",
+              "last_name": "Kukuła",
+              "source": "Waldemar Kukuła",
+              "round_key": "T2",
+              "placing": 7,
+              "weight_g": 1800,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "7",
+                "Waldemar Kukuła",
+                "B7",
+                "1800"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – sektor C",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Stanowisko",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Paweł",
+              "last_name": "Wilk",
+              "source": "Paweł Wilk",
+              "round_key": "T2",
+              "placing": 1,
+              "weight_g": 21190,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "1",
+                "Paweł Wilk",
+                "C9",
+                "21190"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Machalski",
+              "source": "Piotr Machalski",
+              "round_key": "T2",
+              "placing": 2,
+              "weight_g": 11600,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "2",
+                "Piotr Machalski",
+                "C10",
+                "11600"
+              ]
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał Pykało",
+              "round_key": "T2",
+              "placing": 3,
+              "weight_g": 7340,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "3",
+                "Rafał Pykało",
+                "C21",
+                "7340"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Grzegorczyk",
+              "source": "Paweł Grzegorczyk",
+              "round_key": "T2",
+              "placing": 4,
+              "weight_g": 2940,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "4",
+                "Paweł Grzegorczyk",
+                "C22",
+                "2940"
+              ]
+            },
+            {
+              "first_name": "Henryk",
+              "last_name": "Lipski",
+              "source": "Henryk Lipski",
+              "round_key": "T2",
+              "placing": 5,
+              "weight_g": 1840,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "5",
+                "Henryk Lipski",
+                "C20",
+                "1840"
+              ]
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Grążewski",
+              "source": "Rafał Grążewski",
+              "round_key": "T2",
+              "placing": 6,
+              "weight_g": 890,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "6",
+                "Rafał Grążewski",
+                "C8",
+                "890"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr Kozak",
+              "round_key": "T2",
+              "placing": 7,
+              "weight_g": 0,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "7",
+                "Piotr Kozak",
+                "C23",
+                "0"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "classifications": []
+}

@@ -1,5 +1,5 @@
 'use strict';
-// PZW7 0.1.23 – network-first, no personal data or API cache.
+// PZW7 0.1.24 – network-first, no personal data or API cache.
 self.addEventListener('install',event=>event.waitUntil(self.skipWaiting()));
 self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',event=>{

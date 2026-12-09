@@ -1,10 +1,10 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os');
-const {chromium}=require('playwright'),{createApp,VERSION}=require('./server.cjs'),source=require('./archive-2022-2025-batch1.json');
+const {chromium}=require('playwright'),{createApp,VERSION}=require('./server.cjs'),first=require('./archive-2022-2025-batch1.json'),second=require('./archive-2022-2025-batch2.json'),source={events:[...first.events,...second.events],classifications:first.classifications};
 (async()=>{const dir=fs.mkdtempSync(path.join(os.tmpdir(),'pzw7-modern-')),dbFile=path.join(dir,'db');let app,browser;
 const opts={dbFile,adminPassword:'test-modern-123',secure:false,importArchive:true,importNext:true,importMarine:true,importGruntGP:true,importPartialGP:true,importWieliszew:true,import2022to2025:true};
 try{
-app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,702);
+app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,858);
 assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rank_only_rows').get().n,24);
 assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results WHERE placing=20.5').get().n,4);
 assert.equal(app.db.prepare('PRAGMA foreign_key_check').all().length,0);
@@ -18,6 +18,13 @@ await page.locator('select[name=year]').selectOption('2022');await page.locator(
 const buttons=page.getByRole('button',{name:'Otwórz wyniki',exact:true});assert.equal(await buttons.count(),3);
 await page.getByRole('button',{name:'Spławikowe Mistrzostwa Koła nr 7 – Kanał Grunwaldzki',exact:true}).click();
 await page.getByRole('heading',{name:'Tura 3',exact:true}).waitFor();assert.equal(await page.locator('main tbody tr').count(),60);
-assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.deepEqual(errors,[]);
-await browser.close();browser=null;await new Promise(r=>app.server.close(r));app.db.close();app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,702);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rank_only_rows').get().n,24);console.log('PASS modern archive 117 results, 86 GP rows, fractional ties, rank-only, Chromium and reimport');
+assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+for(const [year,disc,title,count] of [['2023','Karp','Karpiowe GPx Koła nr 7 – Wapnica',63],['2023','Karp','Karpiowe Mistrzostwa Koła – łowisko u Sokołów',63],['2024','Podlodowe','Podlodowe Mistrzostwa Koła – jezioro Brajnickie',30]]){
+ await page.goto(base);await page.getByRole('button',{name:'Wyniki',exact:true}).click();
+ await page.locator('select[name=year]').selectOption(year);await page.locator('select[name=discipline]').selectOption(disc);
+ await page.getByRole('button',{name:title,exact:true}).click();await page.getByRole('heading',{name:'Klasyfikacja końcowa',exact:true}).waitFor();assert.equal(await page.locator('main tbody tr').count(),count);
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+}
+assert.deepEqual(errors,[]);
+await browser.close();browser=null;await new Promise(r=>app.server.close(r));app.db.close();app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,858);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rank_only_rows').get().n,24);console.log('PASS modern archive 273 results, 86 GP rows, fractional ties, rank-only, Chromium and reimport');
 }finally{if(browser)await browser.close();if(app){if(app.server.listening)await new Promise(r=>app.server.close(r));try{app.db.close()}catch{}}fs.rmSync(dir,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exitCode=1});
