@@ -10,8 +10,8 @@
 <link rel="apple-touch-icon" href="/pwa-192.png?v=012">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <script defer src="/pwa-install.js?v=024"></script>
-<link rel="stylesheet" href="/style.css?v=024">
-<script type="module" src="/app.js?v=024"></script>
+<link rel="stylesheet" href="/style.css?v=024-nav1">
+<script type="module" src="/app.js?v=024-nav1"></script>
 </head>
 <body>
 <header class="masthead">
@@ -26,6 +26,7 @@
 </nav>
 <div class="account"><span id="account-status">Gość</span><button id="account-button" type="button">Zaloguj się</button></div>
 </header>
+<button type="button" id="app-back" aria-label="Wstecz" hidden>← Wstecz</button>
 <main id="main" tabindex="-1"><p>Odczyt danych…</p></main>
 <footer><button type="button" id="pwa-install" hidden>Zainstaluj PZW7</button><span>Koło PZW nr 7 Warszawa-Ochota</span><span>PZW7 0.1.24</span><a href="https://pzw7.pzw.pl/" target="_blank" rel="noopener noreferrer">Strona koła</a></footer>
 </body>
