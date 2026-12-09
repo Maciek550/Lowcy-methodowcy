@@ -104,6 +104,21 @@ for(const [disc,title,id,count,heading] of [['Podlodowe','Podlodowe Mistrzostwa 
 }
 const ice13=await get('/api/results?event=archive-2013-01-01-dziekanow-mk');assert(ice13.rows.some(r=>r.round_key==='overall'&&r.last_name==='Fabisiak'&&r.weight_g===3275&&r.placing===1));assert(ice13.rows.some(r=>r.round_key==='T1'&&r.placing===8.5));
 const bug13=await get('/api/results?event=archive-2013-07-06-kania-nowa');assert.equal(bug13.rows.filter(r=>r.weight_g===null).length,2);assert(bug13.sections[0].rows.some(r=>r.cells.includes('Mackiewicz Tata')&&r.cells.includes('NK')));
+// Return to a long result list at exactly the same position, including after native Back.
+await page.goto(base);await page.getByRole('button',{name:'Wyniki',exact:true}).click();
+await page.getByRole('heading',{name:'Wyniki',exact:true}).waitFor();
+await page.locator('select[name=year]').selectOption('');
+await page.locator('select[name=discipline]').selectOption('');
+const lastOpen=page.getByRole('button',{name:'Otwórz wyniki',exact:true}).last();
+await lastOpen.scrollIntoViewIfNeeded();
+const listPosition=await page.evaluate(()=>window.scrollY);
+assert(listPosition>0);
+await lastOpen.click();await page.locator('.result-detail h2').waitFor();
+await page.goBack();await page.getByRole('heading',{name:'Wyniki',exact:true}).waitFor();
+await page.waitForFunction(y=>Math.abs(window.scrollY-y)<=3,listPosition);
+assert.equal(await page.locator('select[name=year]').inputValue(),'');
+assert.equal(await page.locator('select[name=discipline]').inputValue(),'');
+assert(await page.evaluate(()=>document.activeElement?.hasAttribute('data-result-id')));
 assert.deepEqual(errors,[]);
 await browser.close();browser=null;await new Promise(r=>app.server.close(r));app.db.close();app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,1899);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rank_only_rows').get().n,46);console.log('PASS archive 1314 results, 385 GP rows, fractional ties, rank-only, Chromium and reimport');
 }finally{if(browser)await browser.close();if(app){if(app.server.listening)await new Promise(r=>app.server.close(r));try{app.db.close()}catch{}}fs.rmSync(dir,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exitCode=1});
