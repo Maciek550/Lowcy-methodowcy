@@ -1,0 +1,43 @@
+name: PZW7 source-only archive check
+on:
+  push:
+    branches: [pzw7-source-2011-2021-check-20261209]
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Fetch specified source and list links
+        shell: bash
+        run: |
+          set -eu
+          url='https://pzw7.ompzw.pl/artykul/wyniki-zawodow-i-klasyfikacje-grand-prix-2011-2021'
+          mkdir -p /tmp/pzw7-source
+          curl --fail --location --connect-timeout 12 --max-time 35 --retry 1 --user-agent 'Mozilla/5.0' --output /tmp/pzw7-source/archive.html --write-out 'HTTP %{http_code} URL %{url_effective} BYTES %{size_download}\n' "$url"
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urljoin
+          base='https://pzw7.ompzw.pl/artykul/wyniki-zawodow-i-klasyfikacje-grand-prix-2011-2021'
+          class Links(HTMLParser):
+              def __init__(self):
+                  super().__init__(); self.href=None; self.parts=[]
+              def handle_starttag(self,tag,attrs):
+                  if tag=='a':
+                      self.href=dict(attrs).get('href'); self.parts=[]
+              def handle_data(self,data):
+                  if self.href: self.parts.append(data)
+              def handle_endtag(self,tag):
+                  if tag=='a' and self.href:
+                      print('LINK',urljoin(base,self.href), ' '.join(' '.join(self.parts).split())[:500]); self.href=None
+          p=Links()
+          p.feed(Path('/tmp/pzw7-source/archive.html').read_text(errors='replace'))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pzw7-source-2011-2021
+          path: /tmp/pzw7-source/archive.html
+          if-no-files-found: warn
