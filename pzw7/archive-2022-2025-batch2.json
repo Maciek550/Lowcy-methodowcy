@@ -5340,6 +5340,1507 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2010-11-13-nieporet",
+      "title": "Spławikowe zakończenie sezonu – Nieporęt",
+      "event_date": "2010-11-13",
+      "venue": "Nieporęt – Kanał Żerański",
+      "discipline": "Spławik",
+      "source_url": "https://pzw7.pl.tl/Wyniki-dyscyplina-sp%26%23322%3Bawikowa.htm",
+      "gp": false,
+      "note": "Archiwalna strona Koła nr 7 Warszawa Ochota. Miejsca odrębne dla kategorii wiekowych. Źródło podaje punkty, nie jednostkę wagi; brak potwierdzenia punktów rocznego GPx.",
+      "sections": [
+        {
+          "label": "Seniorzy",
+          "headers": [
+            "Lp.",
+            "Nazwisko i imię",
+            "Punkty",
+            "Zajęte miejsce"
+          ],
+          "rows": [
+            {
+              "first_name": "Marcin",
+              "last_name": "Lisowski",
+              "source": "Lisowski Marcin",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": 5385,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "1",
+                "Lisowski Marcin",
+                "5385",
+                "I"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "Skwarski Sebastian",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": 5160,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "2",
+                "Skwarski Sebastian",
+                "5160",
+                "II"
+              ]
+            },
+            {
+              "first_name": "Mirosław",
+              "last_name": "Skoczek",
+              "source": "Skoczek Mirosław",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": 3195,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "3",
+                "Skoczek Mirosław",
+                "3195",
+                "III"
+              ]
+            },
+            {
+              "first_name": "Ryszard",
+              "last_name": "Rączka",
+              "source": "Rączka Ryszard",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": null,
+              "points": 3185,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "4",
+                "Rączka Ryszard",
+                "3185",
+                "IV"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Srebnik",
+              "source": "Srebnik Marek",
+              "round_key": "overall",
+              "placing": 5,
+              "weight_g": null,
+              "points": 2985,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "5",
+                "Srebnik Marek",
+                "2985",
+                "V"
+              ]
+            },
+            {
+              "first_name": "Leszek",
+              "last_name": "Tarasow",
+              "source": "Tarasow Leszek",
+              "round_key": "overall",
+              "placing": 6,
+              "weight_g": null,
+              "points": 2855,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "6",
+                "Tarasow Leszek",
+                "2855",
+                "VI"
+              ]
+            },
+            {
+              "first_name": "Konrad",
+              "last_name": "Kwaśnik",
+              "source": "Kwaśnik Konrad",
+              "round_key": "overall",
+              "placing": 7,
+              "weight_g": null,
+              "points": 2645,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "7",
+                "Kwaśnik Konrad",
+                "2645",
+                "VII"
+              ]
+            },
+            {
+              "first_name": "Grzegorz",
+              "last_name": "Tkacz",
+              "source": "Tkacz Grzegorz",
+              "round_key": "overall",
+              "placing": 8,
+              "weight_g": null,
+              "points": 2595,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "8",
+                "Tkacz Grzegorz",
+                "2595",
+                "VIII"
+              ]
+            },
+            {
+              "first_name": "Krzysztof",
+              "last_name": "Wroniewicz",
+              "source": "Wroniewicz Krzysztof",
+              "round_key": "overall",
+              "placing": 9,
+              "weight_g": null,
+              "points": 2395,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "9",
+                "Wroniewicz Krzysztof",
+                "2395",
+                "IX"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy",
+          "headers": [
+            "Lp.",
+            "Nazwisko i imię",
+            "Punkty",
+            "Zajęte miejsce"
+          ],
+          "rows": [
+            {
+              "first_name": "Mariusz",
+              "last_name": "Cykała",
+              "source": "Cykała Mariusz",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": 3970,
+              "point_label": "Punkty",
+              "note": "Kategoria: Juniorzy",
+              "cells": [
+                "1",
+                "Cykała Mariusz",
+                "3970",
+                "I"
+              ]
+            },
+            {
+              "first_name": "Karol",
+              "last_name": "Traczewski",
+              "source": "Traczewski Karol",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": 3025,
+              "point_label": "Punkty",
+              "note": "Kategoria: Juniorzy",
+              "cells": [
+                "2",
+                "Traczewski Karol",
+                "3025",
+                "II"
+              ]
+            },
+            {
+              "first_name": "Artur",
+              "last_name": "Kaliszewski",
+              "source": "Kaliszewski Artur",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": 2415,
+              "point_label": "Punkty",
+              "note": "Kategoria: Juniorzy",
+              "cells": [
+                "3",
+                "Kaliszewski Artur",
+                "2415",
+                "III"
+              ]
+            },
+            {
+              "first_name": "Mateusz",
+              "last_name": "Gontarczyk",
+              "source": "Gontarczyk Mateusz",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": null,
+              "points": 1200,
+              "point_label": "Punkty",
+              "note": "Kategoria: Juniorzy",
+              "cells": [
+                "4",
+                "Gontarczyk Mateusz",
+                "1200",
+                "IV"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Kadeci",
+          "headers": [
+            "Lp.",
+            "Nazwisko i imię",
+            "Punkty",
+            "Zajęte miejsce"
+          ],
+          "rows": [
+            {
+              "first_name": "Artur",
+              "last_name": "Prokopowicz",
+              "source": "Prokopowicz Artur",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": 3330,
+              "point_label": "Punkty",
+              "note": "Kategoria: Kadeci",
+              "cells": [
+                "1",
+                "Prokopowicz Artur",
+                "3330",
+                "I"
+              ]
+            },
+            {
+              "first_name": "Wiktoria",
+              "last_name": "Elert",
+              "source": "Elert Wiktoria",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": 2820,
+              "point_label": "Punkty",
+              "note": "Kategoria: Kadeci",
+              "cells": [
+                "2",
+                "Elert Wiktoria",
+                "2820",
+                "II"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2010-04-10-nieporet",
+      "title": "Spławikowe rozpoczęcie sezonu – Nieporęt",
+      "event_date": "2010-04-10",
+      "venue": "Nieporęt",
+      "discipline": "Spławik",
+      "source_url": "https://pzw7.pl.tl/Wyniki-dyscyplina-sp%26%23322%3Bawikowa.htm",
+      "gp": false,
+      "note": "Archiwalna strona Koła nr 7 Warszawa Ochota. Miejsca odrębne dla kategorii wiekowych. Źródło podaje punkty, nie jednostkę wagi; brak potwierdzenia punktów rocznego GPx.",
+      "sections": [
+        {
+          "label": "Seniorzy",
+          "headers": [
+            "Lp.",
+            "Nazwisko i imię",
+            "Punkty",
+            "Zajęte miejsce"
+          ],
+          "rows": [
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "Skwarski Sebastian",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": 2000,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "1",
+                "Skwarski Sebastian",
+                "2000",
+                "I"
+              ]
+            },
+            {
+              "first_name": "Ryszard",
+              "last_name": "Rączka",
+              "source": "Rączka Ryszard",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": 1910,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "2",
+                "Rączka Ryszard",
+                "1910",
+                "II"
+              ]
+            },
+            {
+              "first_name": "Cezary",
+              "last_name": "Kwaśny",
+              "source": "Kwaśny Cezary",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": 1750,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "3",
+                "Kwaśny Cezary",
+                "1750",
+                "III"
+              ]
+            },
+            {
+              "first_name": "Mirosław",
+              "last_name": "Skoczek",
+              "source": "Skoczek Mirosław",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": null,
+              "points": 1670,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "4",
+                "Skoczek Mirosław",
+                "1670",
+                "IV"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Lisowski",
+              "source": "Lisowski Marcin",
+              "round_key": "overall",
+              "placing": 5,
+              "weight_g": null,
+              "points": 1430,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "5",
+                "Lisowski Marcin",
+                "1430",
+                "V"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Szulak",
+              "source": "Szulak Piotr",
+              "round_key": "overall",
+              "placing": 6,
+              "weight_g": null,
+              "points": 1260,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "6",
+                "Szulak Piotr",
+                "1260",
+                "VI"
+              ]
+            },
+            {
+              "first_name": "Konrad",
+              "last_name": "Kwaśnik",
+              "source": "Kwaśnik Konrad",
+              "round_key": "overall",
+              "placing": 7,
+              "weight_g": null,
+              "points": 1145,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "7",
+                "Kwaśnik Konrad",
+                "1145",
+                "VII"
+              ]
+            },
+            {
+              "first_name": "Mateusz",
+              "last_name": "Szabelski",
+              "source": "Szabelski Mateusz",
+              "round_key": "overall",
+              "placing": 8,
+              "weight_g": null,
+              "points": 1070,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "8",
+                "Szabelski Mateusz",
+                "1070",
+                "VIII"
+              ]
+            },
+            {
+              "first_name": "Waldemar",
+              "last_name": "Kukuła",
+              "source": "Kukuła Waldemar",
+              "round_key": "overall",
+              "placing": 9,
+              "weight_g": null,
+              "points": 905,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "9",
+                "Kukuła Waldemar",
+                "905",
+                "IX"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Srebnik",
+              "source": "Srebnik Marek",
+              "round_key": "overall",
+              "placing": 10,
+              "weight_g": null,
+              "points": 550,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "10",
+                "Srebnik Marek",
+                "550",
+                "X"
+              ]
+            },
+            {
+              "first_name": "Leszek",
+              "last_name": "Tarasow",
+              "source": "Tarasow Leszek",
+              "round_key": "overall",
+              "placing": 11,
+              "weight_g": null,
+              "points": 400,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "11",
+                "Tarasow Leszek",
+                "400",
+                "XI"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Elert",
+              "source": "Elert Paweł",
+              "round_key": "overall",
+              "placing": 13,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "12",
+                "Elert Paweł",
+                "0",
+                "XIII"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy",
+          "headers": [
+            "Lp.",
+            "Nazwisko i imię",
+            "Punkty",
+            "Zajęte miejsce"
+          ],
+          "rows": [
+            {
+              "first_name": "Mariusz",
+              "last_name": "Cykała",
+              "source": "Cykała Mariusz",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": 1610,
+              "point_label": "Punkty",
+              "note": "Kategoria: Juniorzy",
+              "cells": [
+                "1",
+                "Cykała Mariusz",
+                "1610",
+                "I"
+              ]
+            },
+            {
+              "first_name": "Karol",
+              "last_name": "Traczewski",
+              "source": "Traczewski Karol",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": 910,
+              "point_label": "Punkty",
+              "note": "Kategoria: Juniorzy",
+              "cells": [
+                "2",
+                "Traczewski Karol",
+                "910",
+                "II"
+              ]
+            },
+            {
+              "first_name": "Mariusz",
+              "last_name": "Strzelczyk",
+              "source": "Strzelczyk Mariusz",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": 805,
+              "point_label": "Punkty",
+              "note": "Kategoria: Juniorzy",
+              "cells": [
+                "3",
+                "Strzelczyk Mariusz",
+                "805",
+                "III"
+              ]
+            },
+            {
+              "first_name": "Artur",
+              "last_name": "Kaliszewski",
+              "source": "Kaliszewski Artur",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": null,
+              "points": 630,
+              "point_label": "Punkty",
+              "note": "Kategoria: Juniorzy",
+              "cells": [
+                "4",
+                "Kaliszewski Artur",
+                "630",
+                "IV"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Bielawski",
+              "source": "Bielawski Piotr",
+              "round_key": "overall",
+              "placing": 5,
+              "weight_g": null,
+              "points": 425,
+              "point_label": "Punkty",
+              "note": "Kategoria: Juniorzy",
+              "cells": [
+                "5",
+                "Bielawski Piotr",
+                "425",
+                "V"
+              ]
+            },
+            {
+              "first_name": "Mateusz",
+              "last_name": "Gontarczyk",
+              "source": "Gontarczyk Mateusz",
+              "round_key": "overall",
+              "placing": 6,
+              "weight_g": null,
+              "points": 405,
+              "point_label": "Punkty",
+              "note": "Kategoria: Juniorzy",
+              "cells": [
+                "6",
+                "Gontarczyk Mateusz",
+                "405",
+                "VI"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Kadeci",
+          "headers": [
+            "Lp.",
+            "Nazwisko i imię",
+            "Punkty",
+            "Zajęte miejsce"
+          ],
+          "rows": [
+            {
+              "first_name": "Wiktoria",
+              "last_name": "Elert",
+              "source": "Elert Wiktoria",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": 50,
+              "point_label": "Punkty",
+              "note": "Kategoria: Kadeci",
+              "cells": [
+                "1",
+                "Elert Wiktoria",
+                "50",
+                "I"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2010-11-07-zegrze",
+      "title": "Spinningowe zakończenie sezonu – Zegrze",
+      "event_date": "2010-11-07",
+      "venue": "Zegrze",
+      "discipline": "Spinning",
+      "source_url": "https://pzw7.pl.tl/Wyniki-dyscyplina-spinningowa.htm",
+      "gp": false,
+      "note": "Archiwalna strona Koła nr 7 Warszawa Ochota. Miejsca odrębne dla kategorii wiekowych. Źródło podaje punkty, nie jednostkę wagi; brak potwierdzenia punktów rocznego GPx.",
+      "sections": [
+        {
+          "label": "Seniorzy",
+          "headers": [
+            "Lp.",
+            "Nazwisko i imię",
+            "Punkty",
+            "Zajęte miejsce"
+          ],
+          "rows": [
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Tyszkiewicz Remigiusz",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": 1085,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "1",
+                "Tyszkiewicz Remigiusz",
+                "1085",
+                "I"
+              ]
+            },
+            {
+              "first_name": "Janusz",
+              "last_name": "Kołaczek",
+              "source": "Kołaczek Janusz",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": 790,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "2",
+                "Kołaczek Janusz",
+                "790",
+                "II"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Pakuła",
+              "source": "Pakuła Sebastian",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": 715,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "3",
+                "Pakuła Sebastian",
+                "715",
+                "III"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Dąbrowski Adam",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": null,
+              "points": 340,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "4",
+                "Dąbrowski Adam",
+                "340",
+                "IV"
+              ]
+            },
+            {
+              "first_name": "Arkadiusz",
+              "last_name": "Maziarz",
+              "source": "Maziarz Arkadiusz",
+              "round_key": "overall",
+              "placing": 5,
+              "weight_g": null,
+              "points": 275,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "5",
+                "Maziarz Arkadiusz",
+                "275",
+                "V"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Lisowski",
+              "source": "Lisowski Marcin",
+              "round_key": "overall",
+              "placing": 6,
+              "weight_g": null,
+              "points": 250,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "6",
+                "Lisowski Marcin",
+                "250",
+                "VI"
+              ]
+            },
+            {
+              "first_name": "Sławomir",
+              "last_name": "Królikowski",
+              "source": "Królikowski Sławomir",
+              "round_key": "overall",
+              "placing": 7,
+              "weight_g": null,
+              "points": 150,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "7",
+                "Królikowski Sławomir",
+                "150",
+                "VII"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Srebnik",
+              "source": "Srebnik Marek",
+              "round_key": "overall",
+              "placing": 8,
+              "weight_g": null,
+              "points": 85,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "8",
+                "Srebnik Marek",
+                "85",
+                "VIII"
+              ]
+            },
+            {
+              "first_name": "Krzysztof",
+              "last_name": "Pęczak",
+              "source": "Pęczak Krzysztof",
+              "round_key": "overall",
+              "placing": 9,
+              "weight_g": null,
+              "points": 75,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "9",
+                "Pęczak Krzysztof",
+                "75",
+                "IX"
+              ]
+            },
+            {
+              "first_name": "Konrad",
+              "last_name": "Kwaśnik",
+              "source": "Kwaśnik Konrad",
+              "round_key": "overall",
+              "placing": 9,
+              "weight_g": null,
+              "points": 75,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "10",
+                "Kwaśnik Konrad",
+                "75",
+                "IX"
+              ]
+            },
+            {
+              "first_name": "Mariusz",
+              "last_name": "Merkler",
+              "source": "Merkler Mariusz",
+              "round_key": "overall",
+              "placing": 21,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "11",
+                "Merkler Mariusz",
+                "0",
+                "XXI"
+              ]
+            },
+            {
+              "first_name": "Leszek",
+              "last_name": "Tarasow",
+              "source": "Tarasow Leszek",
+              "round_key": "overall",
+              "placing": 21,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "12",
+                "Tarasow Leszek",
+                "0",
+                "XXI"
+              ]
+            },
+            {
+              "first_name": "Mateusz",
+              "last_name": "Szabelski",
+              "source": "Szabelski Mateusz",
+              "round_key": "overall",
+              "placing": 21,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "13",
+                "Szabelski Mateusz",
+                "0",
+                "XXI"
+              ]
+            },
+            {
+              "first_name": "Bartłomiej",
+              "last_name": "Majewski",
+              "source": "Majewski Bartłomiej",
+              "round_key": "overall",
+              "placing": 21,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "14",
+                "Majewski Bartłomiej",
+                "0",
+                "XXI"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "Kucharczuk Paweł",
+              "round_key": "overall",
+              "placing": 21,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "15",
+                "Kucharczuk Paweł",
+                "0",
+                "XXI"
+              ]
+            },
+            {
+              "first_name": "Wiktor",
+              "last_name": "Korniluk",
+              "source": "Korniluk Wiktor",
+              "round_key": "overall",
+              "placing": 21,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "16",
+                "Korniluk Wiktor",
+                "0",
+                "XXI"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Frąckiewicz Jan",
+              "round_key": "overall",
+              "placing": 21,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "17",
+                "Frąckiewicz Jan",
+                "0",
+                "XXI"
+              ]
+            },
+            {
+              "first_name": "Roman",
+              "last_name": "Szabelski",
+              "source": "Szabelski Roman",
+              "round_key": "overall",
+              "placing": 21,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "18",
+                "Szabelski Roman",
+                "0",
+                "XXI"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "Skwarski Sebastian",
+              "round_key": "overall",
+              "placing": 21,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "19",
+                "Skwarski Sebastian",
+                "0",
+                "XXI"
+              ]
+            },
+            {
+              "first_name": "Tadeusz",
+              "last_name": "Banaszewski",
+              "source": "Banaszewski Tadeusz",
+              "round_key": "overall",
+              "placing": 21,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "20",
+                "Banaszewski Tadeusz",
+                "0",
+                "XXI"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy",
+          "headers": [
+            "Lp.",
+            "Nazwisko i imię",
+            "Punkty",
+            "Zajęte miejsce"
+          ],
+          "rows": [
+            {
+              "first_name": "Mateusz",
+              "last_name": "Gontarczyk",
+              "source": "Gontarczyk Mateusz",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty",
+              "note": "Kategoria: Juniorzy",
+              "cells": [
+                "1",
+                "Gontarczyk Mateusz",
+                "0",
+                "IV"
+              ]
+            },
+            {
+              "first_name": "Artur",
+              "last_name": "Kaliszewski",
+              "source": "Kaliszewski Artur",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty",
+              "note": "Kategoria: Juniorzy",
+              "cells": [
+                "2",
+                "Kaliszewski Artur",
+                "0",
+                "IV"
+              ]
+            },
+            {
+              "first_name": "Mariusz",
+              "last_name": "Cykała",
+              "source": "Cykała Mariusz",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty",
+              "note": "Kategoria: Juniorzy",
+              "cells": [
+                "4",
+                "Cykała Mariusz",
+                "0",
+                "IV"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2010-10-09-serock",
+      "title": "Spinningowe zawody jesienne II – Serock",
+      "event_date": "2010-10-09",
+      "venue": "Serock",
+      "discipline": "Spinning",
+      "source_url": "https://pzw7.pl.tl/Wyniki-dyscyplina-spinningowa.htm",
+      "gp": false,
+      "note": "Archiwalna strona Koła nr 7 Warszawa Ochota. Miejsca odrębne dla kategorii wiekowych. Źródło podaje punkty, nie jednostkę wagi; brak potwierdzenia punktów rocznego GPx.",
+      "sections": [
+        {
+          "label": "Seniorzy",
+          "headers": [
+            "Lp.",
+            "Nazwisko i imię",
+            "Punkty",
+            "Zajęte miejsce"
+          ],
+          "rows": [
+            {
+              "first_name": "Waldemar",
+              "last_name": "Kukuła",
+              "source": "Kukuła Waldemar",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": 6300,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "1",
+                "Kukuła Waldemar",
+                "6300",
+                "I"
+              ]
+            },
+            {
+              "first_name": "Arkadiusz",
+              "last_name": "Maziarz",
+              "source": "Maziarz Arkadiusz",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": 2010,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "2",
+                "Maziarz Arkadiusz",
+                "2010",
+                "II"
+              ]
+            },
+            {
+              "first_name": "Mariusz",
+              "last_name": "Merkler",
+              "source": "Merkler Mariusz",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": 1950,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "3",
+                "Merkler Mariusz",
+                "1950",
+                "III"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Tyszkiewicz Remigiusz",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": null,
+              "points": 1490,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "4",
+                "Tyszkiewicz Remigiusz",
+                "1490",
+                "IV"
+              ]
+            },
+            {
+              "first_name": "Krzysztof",
+              "last_name": "Pęczak",
+              "source": "Pęczak Krzysztof",
+              "round_key": "overall",
+              "placing": 5,
+              "weight_g": null,
+              "points": 1335,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "5",
+                "Pęczak Krzysztof",
+                "1335",
+                "V"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Dąbrowski Adam",
+              "round_key": "overall",
+              "placing": 6,
+              "weight_g": null,
+              "points": 1280,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "6",
+                "Dąbrowski Adam",
+                "1280",
+                "VI"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Lisowski",
+              "source": "Lisowski Marcin",
+              "round_key": "overall",
+              "placing": 7,
+              "weight_g": null,
+              "points": 1130,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "7",
+                "Lisowski Marcin",
+                "1130",
+                "VII"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Karpiński",
+              "source": "Karpiński Andrzej",
+              "round_key": "overall",
+              "placing": 8,
+              "weight_g": null,
+              "points": 1005,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "8",
+                "Karpiński Andrzej",
+                "1005",
+                "VIII"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "Kucharczuk Paweł",
+              "round_key": "overall",
+              "placing": 9,
+              "weight_g": null,
+              "points": 930,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "9",
+                "Kucharczuk Paweł",
+                "930",
+                "IX"
+              ]
+            },
+            {
+              "first_name": "Leszek",
+              "last_name": "Tarasow",
+              "source": "Tarasow Leszek",
+              "round_key": "overall",
+              "placing": 10,
+              "weight_g": null,
+              "points": 910,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "10",
+                "Tarasow Leszek",
+                "910",
+                "X"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Sobczak Daniel",
+              "round_key": "overall",
+              "placing": 11,
+              "weight_g": null,
+              "points": 815,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "11",
+                "Sobczak Daniel",
+                "815",
+                "XI"
+              ]
+            },
+            {
+              "first_name": "Bartłomiej",
+              "last_name": "Majewski",
+              "source": "Majewski Bartłomiej",
+              "round_key": "overall",
+              "placing": 12,
+              "weight_g": null,
+              "points": 740,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "12",
+                "Majewski Bartłomiej",
+                "740",
+                "XII"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Zaborowski",
+              "source": "Zaborowski Piotr",
+              "round_key": "overall",
+              "placing": 13,
+              "weight_g": null,
+              "points": 695,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "13",
+                "Zaborowski Piotr",
+                "695",
+                "XIII"
+              ]
+            },
+            {
+              "first_name": "Sławomir",
+              "last_name": "Królikowski",
+              "source": "Królikowski Sławomir",
+              "round_key": "overall",
+              "placing": 14,
+              "weight_g": null,
+              "points": 410,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "14",
+                "Królikowski Sławomir",
+                "410",
+                "XIV"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Pakuła",
+              "source": "Pakuła Sebastian",
+              "round_key": "overall",
+              "placing": 15,
+              "weight_g": null,
+              "points": 325,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "15",
+                "Pakuła Sebastian",
+                "325",
+                "XV"
+              ]
+            },
+            {
+              "first_name": "Janusz",
+              "last_name": "Kołaczek",
+              "source": "Kołaczek Janusz",
+              "round_key": "overall",
+              "placing": 16,
+              "weight_g": null,
+              "points": 210,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "16",
+                "Kołaczek Janusz",
+                "210",
+                "XVI"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Srebnik",
+              "source": "Srebnik Marek",
+              "round_key": "overall",
+              "placing": 17,
+              "weight_g": null,
+              "points": 170,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "17",
+                "Srebnik Marek",
+                "170",
+                "XVII"
+              ]
+            },
+            {
+              "first_name": "Jarosław",
+              "last_name": "Matuszewski",
+              "source": "Matuszewski Jarosław",
+              "round_key": "overall",
+              "placing": 19,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty",
+              "note": "Kategoria: Seniorzy",
+              "cells": [
+                "18",
+                "Matuszewski Jarosław",
+                "0",
+                "XIX"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy",
+          "headers": [
+            "Lp.",
+            "Nazwisko i imię",
+            "Punkty",
+            "Zajęte miejsce"
+          ],
+          "rows": [
+            {
+              "first_name": "Mateusz",
+              "last_name": "Gontarczyk",
+              "source": "Gontarczyk Mateusz",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": 1800,
+              "point_label": "Punkty",
+              "note": "Kategoria: Juniorzy",
+              "cells": [
+                "1",
+                "Gontarczyk Mateusz",
+                "1800",
+                "I"
+              ]
+            },
+            {
+              "first_name": "Artur",
+              "last_name": "Kaliszewski",
+              "source": "Kaliszewski Artur",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": 485,
+              "point_label": "Punkty",
+              "note": "Kategoria: Juniorzy",
+              "cells": [
+                "2",
+                "Kaliszewski Artur",
+                "485",
+                "II"
+              ]
+            },
+            {
+              "first_name": "Artur",
+              "last_name": "Prokopowicz",
+              "source": "Prokopowicz Artur",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": 105,
+              "point_label": "Punkty",
+              "note": "Kategoria: Juniorzy",
+              "cells": [
+                "3",
+                "Prokopowicz Artur",
+                "105",
+                "III"
+              ]
+            },
+            {
+              "first_name": "Mariusz",
+              "last_name": "Cykała",
+              "source": "Cykała Mariusz",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": null,
+              "points": 70,
+              "point_label": "Punkty",
+              "note": "Kategoria: Juniorzy",
+              "cells": [
+                "4",
+                "Cykała Mariusz",
+                "70",
+                "IV"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "classifications": []
