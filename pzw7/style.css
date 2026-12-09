@@ -50,3 +50,8 @@ tr.mine>td{background:#f6e8c6!important;color:#163a30;font-weight:700}tr.mine>td
 .ranking-table tr.mine>td{background:#f6e8c6!important;color:#163a30;font-weight:750}
 .result-detail .card>h3{margin-top:16px;color:#123f37;font-size:19px}
 @media(max-width:600px){.ranking-table{font-size:14px}.ranking-table th{padding:6px 7px;font-size:12px}.ranking-table td{padding:5px 7px}.result-detail .card{padding:10px}.ranking-scroll{margin-bottom:14px}}
+
+/* Back control for internal screens; native Android/browser history uses the same routes. */
+#app-back{margin:12px max(24px,calc((100vw - 1200px)/2)) 0;min-height:44px}
+#app-back:not([hidden])+main{padding-top:12px}
+@media(max-width:600px){#app-back{margin:10px 12px 0;min-height:44px}}
