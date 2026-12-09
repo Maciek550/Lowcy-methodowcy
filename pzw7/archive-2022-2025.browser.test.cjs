@@ -90,6 +90,12 @@ for(const [year,disc,title,id,count,heading] of [['2022','Spinning','II Eliminac
 }
 const indiv22=await get('/api/results?event=archive-2022-10-29-okreg-spinning');assert(indiv22.rows.some(r=>r.last_name==='Dąbrowski'&&r.placing===3&&r.historical_points===4390));assert(indiv22.rows.some(r=>r.last_name==='Skwarski'&&r.placing===37&&r.historical_points===1440));
 const teamMay24=await get('/api/results?event=archive-2024-05-04-okreg-team');assert.equal(teamMay24.rows.filter(r=>r.round_key==='overall'&&r.placing===1&&r.historical_points===11570).length,2);assert(teamMay24.sections[2].rows.some(r=>r.cells.includes('90,1')));
+const gp13Specs=[['Spławik',40],['Spinning',53],['Podlodowe',29],['Gruntowe',42],['Mucha',5]];
+for(const [disc,count] of gp13Specs){const a=(await get('/api/gp?year=2013&discipline='+encodeURIComponent(disc))).archive;assert.equal(a.reduce((n,t)=>n+t.rows.length,0),count);assert(a.every(t=>t.rows.every(r=>r.player_id)));}
+const gp13=(await get('/api/gp?year=2013&discipline=Sp%C5%82awik')).archive;
+assert(gp13.find(t=>t.id==='archive-gp-2013-splawik-zawodowcy').rows.some(r=>r.cells[1]==='Fabisiak Maciej'&&r.cells[2]==='133,5'&&r.cells[4]==='147,5'));
+assert(gp13.find(t=>t.id==='archive-gp-2013-splawik-amatorzy').rows.some(r=>r.cells[1]==='Murasicka Sylwia'&&r.cells[2]==='129'));
+assert.equal(app.db.prepare("SELECT points FROM pzw7_historical_gp_rows WHERE gp_id=? AND source_name=?").get('archive-gp-2013-splawik-zawodowcy','Fabisiak Maciej').points,133.5);
 assert.deepEqual(errors,[]);
-await browser.close();browser=null;await new Promise(r=>app.server.close(r));app.db.close();app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,1716);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rank_only_rows').get().n,46);console.log('PASS archive 1131 results, 216 GP rows, fractional ties, rank-only, Chromium and reimport');
+await browser.close();browser=null;await new Promise(r=>app.server.close(r));app.db.close();app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,1716);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rank_only_rows').get().n,46);console.log('PASS archive 1131 results, 385 GP rows, fractional ties, rank-only, Chromium and reimport');
 }finally{if(browser)await browser.close();if(app){if(app.server.listening)await new Promise(r=>app.server.close(r));try{app.db.close()}catch{}}fs.rmSync(dir,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exitCode=1});
