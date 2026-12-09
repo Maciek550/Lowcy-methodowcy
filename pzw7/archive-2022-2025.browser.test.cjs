@@ -16,7 +16,7 @@ browser=await chromium.launch();const page=await browser.newPage({viewport:{widt
 await page.goto(base);assert.equal(await page.title(),VERSION);await page.getByRole('button',{name:'Wyniki',exact:true}).click();
 await page.locator('select[name=year]').selectOption('2022');await page.locator('select[name=discipline]').selectOption('Spławik');
 const buttons=page.getByRole('button',{name:'Otwórz wyniki',exact:true});assert.equal(await buttons.count(),3);
-await page.locator('main').getByText('Spławikowe Mistrzostwa Koła nr 7 – Kanał Grunwaldzki',{exact:true}).locator('..').getByRole('button',{name:'Otwórz wyniki',exact:true}).click();
+await page.getByRole('button',{name:'Spławikowe Mistrzostwa Koła nr 7 – Kanał Grunwaldzki',exact:true}).click();
 await page.getByRole('heading',{name:'Tura 3',exact:true}).waitFor();assert.equal(await page.locator('main tbody tr').count(),60);
 assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.deepEqual(errors,[]);
 await browser.close();browser=null;await new Promise(r=>app.server.close(r));app.db.close();app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,702);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rank_only_rows').get().n,24);console.log('PASS modern archive 117 results, 86 GP rows, fractional ties, rank-only, Chromium and reimport');
