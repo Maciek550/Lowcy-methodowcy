@@ -20,12 +20,13 @@ jobs:
           mkdir -p ~/.ssh
           ssh-keyscan -T 15 -t ed25519 s3.small.pl > ~/.ssh/known_hosts 2>/dev/null
           test "$(ssh-keygen -lf ~/.ssh/known_hosts -E sha256 | awk '{print $2}')" = 'SHA256:mr4Xcr1WrWoINIWGI2KwI3c/KI94+L2hL4FVeCsphh8'
+          python -m pip install --quiet pillow
           python - <<'PY'
           import json,subprocess,re,shlex,concurrent.futures,os,base64
           from html.parser import HTMLParser
           from urllib.parse import urljoin,urlparse
           base='https://pzw7.ompzw.pl/'
-          names=["2022-03-26-splawikowe-grand-prix-kanal-zeranski","2022-04-09-grand-prix-kanal-zeranski","18-19-06-2022-kanal-grunwaldzki-splawikowe-mistrzostwa-kola-7","07-05-2022-spinningowe-indywidualne-mistrzostwa-kola","29-05-2022-spinningowe-gpx-indywidualne-serock","25-06-2023-spinningowe-indywidualne-mistrzostwa-kola-serock","20-01-2024-podlodowe-mistrzostwa-kola-j-brajnickie","2022-04-23-feeder-grand-prix-zalew-wykrot","8-9-07-2022-kania-feeder","22-04-2023-grand-prix-karpiowe-wapnica","gruntowe-karpiowe-mistrzostwa-kola-nr-7-na-lowisku-lowisko-u-sokolow-24-06-2023","2024-zawody-splawikowe","2024-zawody-karp-i-feeder","2024-zawody-muchowe","2023-wyniki-zawodow-spinningowych","2023-wyniki-zawodow-gruntowych-i-karpiowych"]
+          names=[]
           ssh=['sshpass','-e','ssh','-o','StrictHostKeyChecking=yes','-o','ConnectTimeout=10','lowcymethodowcy@s3.small.pl']
           def get(url):
               if urlparse(url).hostname!='pzw7.ompzw.pl': raise ValueError(url)
@@ -71,7 +72,7 @@ jobs:
           with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex: data=list(ex.map(read,names))
           for d in data:
               print('PAGE_JSON '+json.dumps(d,ensure_ascii=False)[:150000],flush=True)
-          photos=['/photos/w800/articlephoto/52/photo-266049.jpg','/photos/w800/articlephoto/57/photo-307809.png','/photos/w800/articlephoto/52/photo-266050.jpg','/photos/w800/articlephoto/49/photo-253307.jpg','/photos/w800/articlephoto/49/photo-253305.jpg','/photos/w800/articlephoto/49/photo-253309.jpg','/photos/w800/articlephoto/49/photo-253308.jpg','/photos/w800/articlephoto/49/photo-253306.jpg']
+          photos=["/photos/w800/articlephoto/48/photo-244349.jpg","/photos/w800/articlephoto/48/photo-244379.jpg","/photos/w800/articlephoto/49/photo-253764.jpg","/photos/w800/articlephoto/49/photo-253763.jpg","/photos/w800/articlephoto/49/photo-253765.jpg","/photos/w800/articlephoto/52/photo-270565.jpg","/photos/w800/articlephoto/56/photo-303275.png","/photos/w800/articlephoto/48/photo-244421.jpg","/photos/w800/articlephoto/52/photo-269650.jpg","/photos/w800/articlephoto/52/photo-269648.jpg","/photos/w800/articlephoto/52/photo-269649.jpg","/photos/w800/articlephoto/52/photo-269637.jpg","/photos/w800/articlephoto/52/photo-269638.jpg","/photos/w800/articlephoto/52/photo-269639.jpg","/photos/w800/articlephoto/52/photo-266049.jpg","/photos/w800/articlephoto/52/photo-266050.jpg"]
           def photo(p):
               try:
                   raw=get(urljoin(base,p));name=p.rsplit('/',1)[1]
@@ -79,7 +80,15 @@ jobs:
                   return name,base64.b64encode(raw).decode('ascii')
               except Exception as e:return p,'ERROR '+str(e)
           with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex: images=list(ex.map(photo,photos))
+          from PIL import Image
+          from io import BytesIO
           for name,encoded in images:
+              if name in ('photo-266049.jpg','photo-266050.jpg') and not encoded.startswith('ERROR'):
+                  im=Image.open(BytesIO(base64.b64decode(encoded)))
+                  for j in range(2):
+                      crop=im.crop((0,j*im.height//2,im.width,(j+1)*im.height//2)).resize((1600,im.height))
+                      b=BytesIO();crop.save(b,format='PNG');s=base64.b64encode(b.getvalue()).decode('ascii')
+                      for i in range(0,len(s),5000):print('PHOTO64',name+'-part'+str(j)+'.png',i//5000,s[i:i+5000])
               if encoded.startswith('ERROR'):print('PHOTO_ERROR',name,encoded);continue
               for i in range(0,len(encoded),5000):print('PHOTO64',name,i//5000,encoded[i:i+5000])
           PY
