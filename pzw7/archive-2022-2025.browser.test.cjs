@@ -4,7 +4,7 @@ const {chromium}=require('playwright'),{createApp,VERSION}=require('./server.cjs
 (async()=>{const dir=fs.mkdtempSync(path.join(os.tmpdir(),'pzw7-modern-')),dbFile=path.join(dir,'db');let app,browser;
 const opts={dbFile,adminPassword:'test-modern-123',secure:false,importArchive:true,importNext:true,importMarine:true,importGruntGP:true,importPartialGP:true,importWieliszew:true,import2022to2025:true};
 try{
-app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,1066);
+app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,1323);
 assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rank_only_rows').get().n,24);
 assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results WHERE placing=20.5').get().n,4);
 assert.equal(app.db.prepare('PRAGMA foreign_key_check').all().length,0);
@@ -48,6 +48,14 @@ for(const [disc,title,id,count] of [['Spławik','Spławikowe zakończenie sezonu
  const v=await get('/api/results?event='+id);assert.equal(v.rows.length,count);assert(v.rows.every(r=>r.weight_g===null&&r.historical_points!==null));assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
 }
 const z=await get('/api/results?event=archive-2010-11-07-zegrze');assert.equal(z.rows.filter(r=>r.placing===21&&r.historical_points===0).length,10);assert.equal(z.rows.filter(r=>r.placing===9&&r.historical_points===75).length,2);
+for(const [disc,title,id,count,heading] of [['Spławik','Spławikowe zawody towarzyskie V – Nieporęt','archive-2010-10-24-nieporet',14,'Seniorzy'],['Spławik','Spławikowy Puchar Wisły','archive-2010-10-17-wisla',19,'Seniorzy'],['Spławik','Złota Łuska Szczęśliwic','archive-2010-09-05-szczesliwice',24,'Seniorzy'],['Spinning','Spinningowe zawody towarzyskie II – Zegrze Rybaki','archive-2010-06-27-zegrze',22,'Seniorzy'],['Spinning','Spinningowe rozpoczęcie sezonu – Zegrze Rybaki','archive-2010-05-08-zegrze',33,'Seniorzy'],['Spinning','Spinningowe Mistrzostwa Koła – Strzyże','archive-2010-06-06-strzyze',87,'Seniorzy'],['Morskie','Morskie Mistrzostwa Koła – Gdańsk (21–22.08.2010)','archive-2010-08-21-gdansk',42,'Klasyfikacja końcowa'],['Podlodowe','Zawody podlodowe – Żwirownia Puchały','archive-2010-12-18-puchaly',16,'Klasyfikacja końcowa']]){
+ await page.goto(base);await page.getByRole('button',{name:'Wyniki',exact:true}).click();
+ await page.locator('select[name=year]').selectOption('2010');await page.locator('select[name=discipline]').selectOption(disc);
+ await page.getByRole('button',{name:title,exact:true}).click();await page.getByRole('heading',{name:heading,exact:true}).waitFor();assert.equal(await page.locator('main tbody tr').count(),count);
+ const v=await get('/api/results?event='+id);assert.equal(v.rows.length,count);assert(v.rows.every(r=>r.weight_g===null&&r.historical_points!==null));assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+}
+const opening=await get('/api/results?event=archive-2010-05-08-zegrze');assert.equal(opening.rows.filter(r=>r.placing===null&&r.first_name==='Bartłomiej'&&r.last_name==='Majewski').length,1);assert(opening.sections[0].rows.some(r=>r.cells[3]==='DYS'));
+const strzyze=await get('/api/results?event=archive-2010-06-06-strzyze');assert.equal(strzyze.rows.filter(r=>r.round_key==='overall').length,29);assert.equal(strzyze.rows.filter(r=>r.round_key==='T1').length,29);assert.equal(strzyze.rows.filter(r=>r.round_key==='T2').length,29);assert(strzyze.rows.some(r=>r.round_key==='overall'&&r.last_name==='Dąbrowski'&&r.historical_points===260));
 assert.deepEqual(errors,[]);
-await browser.close();browser=null;await new Promise(r=>app.server.close(r));app.db.close();app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,1066);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rank_only_rows').get().n,24);console.log('PASS archive 481 results, 86 GP rows, fractional ties, rank-only, Chromium and reimport');
+await browser.close();browser=null;await new Promise(r=>app.server.close(r));app.db.close();app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,1323);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rank_only_rows').get().n,24);console.log('PASS archive 738 results, 86 GP rows, fractional ties, rank-only, Chromium and reimport');
 }finally{if(browser)await browser.close();if(app){if(app.server.listening)await new Promise(r=>app.server.close(r));try{app.db.close()}catch{}}fs.rmSync(dir,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exitCode=1});
