@@ -25,7 +25,7 @@ jobs:
           from html.parser import HTMLParser
           from urllib.parse import urljoin,urlparse
           base='https://pzw7.ompzw.pl/'
-          names=['2022-wyniki-zawodow-splawikowych','2022-wyniki-zawodow-spinningowych','2023-wyniki-zawodow-spinningowych','2024-zawody-splawikowe','2024-wyniki-zawodow-podlodowych','2022r-wyniki-feeder','2023-wyniki-zawodow-gruntowych-i-karpiowych','2024-zawody-karp-i-feeder','2024-zawody-muchowe','grand-prix-splawik-2022','wyniki-gpx-i-mistrzostw-kola-w-splawiku-2024','klasyfikacja-2025-gpx-splawik','grand-prix-spinning-2022','karpiowe-i-feederowe-wyniki-gpx-i-mistrzostw-kola-2024','muchowe-wyniki-gpx-i-mistrzostw-kola-2024','18-19-06-2022-kanal-grunwaldzki-splawikowe-mistrzostwa-kola-7']
+          names=["2022-03-26-splawikowe-grand-prix-kanal-zeranski","2022-04-09-grand-prix-kanal-zeranski","18-19-06-2022-kanal-grunwaldzki-splawikowe-mistrzostwa-kola-7","07-05-2022-spinningowe-indywidualne-mistrzostwa-kola","29-05-2022-spinningowe-gpx-indywidualne-serock","25-06-2023-spinningowe-indywidualne-mistrzostwa-kola-serock","20-01-2024-podlodowe-mistrzostwa-kola-j-brajnickie","2022-04-23-feeder-grand-prix-zalew-wykrot","8-9-07-2022-kania-feeder","22-04-2023-grand-prix-karpiowe-wapnica","gruntowe-karpiowe-mistrzostwa-kola-nr-7-na-lowisku-lowisko-u-sokolow-24-06-2023","2024-zawody-splawikowe","2024-zawody-karp-i-feeder","2024-zawody-muchowe","2023-wyniki-zawodow-spinningowych","2023-wyniki-zawodow-gruntowych-i-karpiowych"]
           ssh=['sshpass','-e','ssh','-o','StrictHostKeyChecking=yes','-o','ConnectTimeout=10','lowcymethodowcy@s3.small.pl']
           def get(url):
               if urlparse(url).hostname!='pzw7.ompzw.pl': raise ValueError(url)
@@ -62,7 +62,7 @@ jobs:
                   html=get(url);p=P();p.feed(html.decode('utf-8','replace'))
                   text=' '.join(' '.join(p.text).split())
                   if 'Szukaj Szukaj' in text:text=text.split('Szukaj Szukaj')[0]
-                  links=[[urljoin(url,l),label] for l,label in p.links if l and re.search(r'/artykul/|/photos/w|/files/|\.(pdf|xlsx?|docx?)($|\?)',l,re.I)]
+                  links=[[urljoin(url,l),label] for l,label in p.links if l and not l.startswith('javascript:')]
                   links=[x for x in links if not re.search(r'wyniki-zawodow-i-klasyfikacj|szkolka-wedkarska|sukcesy-na-arenie|sklad-zarzadu|egzamin-na-karte|zarybienia|uchwaly-regulaminy|starty-w-zawodach-okregu|podium-zawodow|dojazdy-na-lowiska|rekordy-lowisk|sukcesy-zawodnikow',x[0])]
                   d={'name':name,'text':text,'tables':p.tables,'links':list(dict((a,(a,b)) for a,b in links).values())}
                   open('archive-data/'+name+'.json','w').write(json.dumps(d,ensure_ascii=False))
@@ -71,6 +71,17 @@ jobs:
           with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex: data=list(ex.map(read,names))
           for d in data:
               print('PAGE_JSON '+json.dumps(d,ensure_ascii=False)[:150000],flush=True)
+          photos=['/photos/w800/articlephoto/52/photo-266049.jpg','/photos/w800/articlephoto/57/photo-307809.png','/photos/w800/articlephoto/52/photo-266050.jpg','/photos/w800/articlephoto/49/photo-253307.jpg','/photos/w800/articlephoto/49/photo-253305.jpg','/photos/w800/articlephoto/49/photo-253309.jpg','/photos/w800/articlephoto/49/photo-253308.jpg','/photos/w800/articlephoto/49/photo-253306.jpg']
+          def photo(p):
+              try:
+                  raw=get(urljoin(base,p));name=p.rsplit('/',1)[1]
+                  open('archive-data/'+name,'wb').write(raw)
+                  return name,base64.b64encode(raw).decode('ascii')
+              except Exception as e:return p,'ERROR '+str(e)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex: images=list(ex.map(photo,photos))
+          for name,encoded in images:
+              if encoded.startswith('ERROR'):print('PHOTO_ERROR',name,encoded);continue
+              for i in range(0,len(encoded),5000):print('PHOTO64',name,i//5000,encoded[i:i+5000])
           PY
       - uses: actions/upload-artifact@v4
         with:
