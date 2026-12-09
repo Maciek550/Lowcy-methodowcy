@@ -1,0 +1,42 @@
+name: PZW7 Halinów public results inspection
+on:
+  push:
+    branches: [kolo7-ochota-small2]
+    paths: ['.github/workflows/pzw7-halinow-source-inspection.yml']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-save --no-package-lock playwright
+      - run: npx playwright install chromium
+      - name: Read public competition results in browser
+        run: |
+          cat > inspect.cjs <<'JS'
+          const {chromium}=require('playwright');
+          (async()=>{
+            const browser=await chromium.launch();
+            try {
+              const page=await browser.newPage({locale:'pl-PL'});
+              const pending=[];
+              page.on('response',r=>{
+                const u=new URL(r.url());
+                if(!['www.zawody.pro','zawody.pro'].includes(u.hostname)||!['xhr','fetch'].includes(r.request().resourceType()))return;
+                if(r.request().method()!=='GET'||!/result|wynik|ranking|klasyfik|general|score/i.test(u.pathname))return;
+                pending.push((async()=>{try{const v=await r.json();console.log('PUBLIC_RESULT_RESPONSE',u.pathname,JSON.stringify(v).slice(0,60000))}catch{}})());
+              });
+              const r=await page.goto('https://www.zawody.pro/public/szczegoly/64',{waitUntil:'domcontentloaded',timeout:25000});
+              if(!r?.ok())throw Error('HTTP '+r?.status());
+              await page.waitForTimeout(10000);
+              await Promise.allSettled(pending);
+              console.log('PUBLIC_PAGE',await page.locator('body').innerText());
+              console.log('TABLES',JSON.stringify(await page.locator('table').evaluateAll(ts=>ts.map(t=>[...t.rows].map(r=>[...r.cells].map(c=>c.innerText))))));
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e.message);process.exitCode=1});
+          JS
+          node inspect.cjs
