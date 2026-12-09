@@ -1,0 +1,219 @@
+{
+  "id": "pzw7-archive-20260418-wieliszew",
+  "title": "Feederowe Mistrzostwa Koła nr 7 Warszawa Ochota",
+  "event_date": "2026-04-18",
+  "discipline": "Feeder",
+  "venue": "Zalew Zegrzyński – Wieliszew",
+  "source_url": "https://www.zawody.pro/public/szczegoly/62",
+  "rows": [
+    {
+      "first_name": "Maciek",
+      "last_name": "Fabisiak",
+      "placing": 1,
+      "T1": {
+        "station": "A4",
+        "placing": 1,
+        "weight_g": 2650,
+        "points": 1
+      },
+      "T2": {
+        "station": "A4",
+        "placing": 1,
+        "weight_g": 2430,
+        "points": 1
+      },
+      "total": 5080,
+      "points": 2
+    },
+    {
+      "first_name": "Piotr",
+      "last_name": "Machalski",
+      "placing": 2,
+      "T1": {
+        "station": "A7",
+        "placing": 5,
+        "weight_g": 500,
+        "points": 5
+      },
+      "T2": {
+        "station": "A11",
+        "placing": 2,
+        "weight_g": 1770,
+        "points": 2
+      },
+      "total": 2270,
+      "points": 7
+    },
+    {
+      "first_name": "Tomasz",
+      "last_name": "Mackiewicz",
+      "placing": 3,
+      "T1": {
+        "station": "A2",
+        "placing": 2,
+        "weight_g": 960,
+        "points": 2
+      },
+      "T2": {
+        "station": "A3",
+        "placing": 7,
+        "weight_g": 490,
+        "points": 7
+      },
+      "total": 1450,
+      "points": 9
+    },
+    {
+      "first_name": "Paweł",
+      "last_name": "Grzegorczyk",
+      "placing": 4,
+      "T1": {
+        "station": "A9",
+        "placing": 4,
+        "weight_g": 610,
+        "points": 4
+      },
+      "T2": {
+        "station": "A8",
+        "placing": 6,
+        "weight_g": 690,
+        "points": 6
+      },
+      "total": 1300,
+      "points": 10
+    },
+    {
+      "first_name": "Andrzej",
+      "last_name": "Dorant",
+      "placing": 5,
+      "T1": {
+        "station": "A5",
+        "placing": 3,
+        "weight_g": 650,
+        "points": 3
+      },
+      "T2": {
+        "station": "A10",
+        "placing": 8,
+        "weight_g": 340,
+        "points": 8
+      },
+      "total": 990,
+      "points": 11
+    },
+    {
+      "first_name": "Michał",
+      "last_name": "Sulej",
+      "placing": 6,
+      "T1": {
+        "station": "A11",
+        "placing": 9,
+        "weight_g": 350,
+        "points": 9
+      },
+      "T2": {
+        "station": "A2",
+        "placing": 3,
+        "weight_g": 770,
+        "points": 3
+      },
+      "total": 1120,
+      "points": 12
+    },
+    {
+      "first_name": "Jacek",
+      "last_name": "Dorant",
+      "placing": 7,
+      "T1": {
+        "station": "A10",
+        "placing": 8,
+        "weight_g": 360,
+        "points": 8
+      },
+      "T2": {
+        "station": "A9",
+        "placing": 4,
+        "weight_g": 750,
+        "points": 4
+      },
+      "total": 1110,
+      "points": 12
+    },
+    {
+      "first_name": "Sebastian",
+      "last_name": "Skwarski",
+      "placing": 8,
+      "T1": {
+        "station": "A6",
+        "placing": 10,
+        "weight_g": 280,
+        "points": 10
+      },
+      "T2": {
+        "station": "A7",
+        "placing": 5,
+        "weight_g": 700,
+        "points": 5
+      },
+      "total": 980,
+      "points": 15
+    },
+    {
+      "first_name": "Artur",
+      "last_name": "Kaliszewski",
+      "placing": 9,
+      "T1": {
+        "station": "A8",
+        "placing": 6,
+        "weight_g": 440,
+        "points": 6
+      },
+      "T2": {
+        "station": "A5",
+        "placing": 10,
+        "weight_g": 90,
+        "points": 10
+      },
+      "total": 530,
+      "points": 16
+    },
+    {
+      "first_name": "Marek",
+      "last_name": "Srebnik",
+      "placing": 10,
+      "T1": {
+        "station": "A3",
+        "placing": 7,
+        "weight_g": 430,
+        "points": 7
+      },
+      "T2": {
+        "station": "A1",
+        "placing": 11,
+        "weight_g": 50,
+        "points": 11
+      },
+      "total": 480,
+      "points": 18
+    },
+    {
+      "first_name": "Marek",
+      "last_name": "Koper",
+      "placing": 11,
+      "T1": {
+        "station": "A1",
+        "placing": 11,
+        "weight_g": 260,
+        "points": 11
+      },
+      "T2": {
+        "station": "A6",
+        "placing": 9,
+        "weight_g": 120,
+        "points": 9
+      },
+      "total": 380,
+      "points": 20
+    }
+  ]
+}

@@ -9,4 +9,36 @@ function apply(db,store){
 function applyMarine(db,store){return events.apply(db,store,require('./archive-2012-marine.json'),'historical-2012-marine',1,20);}
 function applyGruntGP(db,store){return historical.apply(db,store,require('./archive-2012-grunt-gp.json'),'historical-2012-grunt-gp',0,0,37);}
 function applyPartialGP(db,store){return historical.apply(db,store,require('./archive-2012-spin-partial.json'),'historical-2012-spin-partial3',0,0,40);}
-module.exports={apply,applyMarine,applyGruntGP,applyPartialGP};
+// Source: published final classification, both rounds, 18 April 2026.
+function applyWieliszew(db,store){
+ const a=require('./archive-wieliszew-20260418.json'),assert=require('node:assert/strict');
+ const get=(q,...p)=>db.prepare(q).get(...p),all=(q,...p)=>db.prepare(q).all(...p),run=(q,...p)=>db.prepare(q).run(...p);
+ const key=(a,b)=>JSON.stringify([a,b].map(s=>s.normalize('NFC').trim().replace(/\s+/g,' ').toLocaleLowerCase('pl')));
+ assert.equal(a.rows.length,11);assert.equal(new Set(a.rows.map(r=>key(r.first_name,r.last_name))).size,11);
+ assert.deepEqual(a.rows.map(r=>r.placing),Array.from({length:11},(_,i)=>i+1));
+ for(const k of ['T1','T2']){assert.deepEqual(a.rows.map(r=>r[k].placing).sort((a,b)=>a-b),Array.from({length:11},(_,i)=>i+1));assert.equal(new Set(a.rows.map(r=>r[k].station)).size,11);}
+ assert.deepEqual([a.rows.reduce((s,r)=>s+r.T1.weight_g,0),a.rows.reduce((s,r)=>s+r.T2.weight_g,0),a.rows.reduce((s,r)=>s+r.total,0)],[7490,8200,15690]);
+ for(const r of a.rows){assert.equal(r.total,r.T1.weight_g+r.T2.weight_g);assert.equal(r.points,r.T1.points+r.T2.points);}
+ db.exec('BEGIN IMMEDIATE');
+ try{
+  if(get('SELECT id FROM pzw7_archive_migrations WHERE id=?',a.id)){db.exec('COMMIT');return 'installed';}
+  if(get("SELECT e.id FROM pzw7_player_events e LEFT JOIN pzw7_event_meta m ON m.event_id=e.id WHERE e.id=? OR m.source_url=? OR (e.event_date=? AND lower(e.discipline) LIKE '%feeder%')",a.id,a.source_url,a.event_date)){db.exec('ROLLBACK');return 'conflict';}
+  const index=new Map();
+  for(const p of all('SELECT id,first_name,last_name FROM pzw7_players')){const k=key(p.first_name,p.last_name);index.set(k,[...(index.get(k)||[]),p.id]);}
+  if(a.rows.some(r=>(index.get(key(r.first_name,r.last_name))||[]).length>1)){db.exec('ROLLBACK');return 'identity-conflict';}
+  store.upsertEvent({id:a.id,title:a.title,event_date:a.event_date,discipline:a.discipline,status:'finished'});
+  run('INSERT INTO pzw7_event_meta(event_id,venue,gp,source_url,notes) VALUES(?,?,?,?,?)',a.id,a.venue,0,a.source_url,'Wyniki obu tur ze źródła. Przynależność do GPx niepotwierdzona; nie naliczono punktów rocznych.');
+  for(const p of a.rows){
+   const id=(index.get(key(p.first_name,p.last_name))||[])[0]||store.addPlayer({first_name:p.first_name,last_name:p.last_name,historical:true}).id;
+   for(const [round_key,r] of [['overall',{placing:p.placing,weight_g:p.total,station:'',points:p.points}],['T1',p.T1],['T2',p.T2']]){
+    store.setResult({player_id:id,event_id:a.id,round_key,placing:r.placing,weight_g:r.weight_g,source_ref:a.source_url});
+    run('INSERT INTO pzw7_result_detail VALUES(?,?,?,?,?)',id,a.id,round_key,r.station,r.points);
+   }
+  }
+  assert.equal(get('SELECT count(*) n FROM pzw7_player_results WHERE event_id=?',a.id).n,33);
+  assert.equal(get("SELECT sum(weight_g) n FROM pzw7_player_results WHERE event_id=? AND round_key='overall'",a.id).n,15690);
+  run('INSERT INTO pzw7_archive_migrations(id) VALUES(?)',a.id);
+  db.exec('COMMIT');return 'installed';
+ }catch(e){db.exec('ROLLBACK');throw e;}
+}
+module.exports={apply,applyMarine,applyGruntGP,applyPartialGP,applyWieliszew};
