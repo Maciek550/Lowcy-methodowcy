@@ -3477,6 +3477,2406 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-gp-2010-splawik-seniorzy",
+      "year": 2010,
+      "discipline": "Spławik",
+      "category": "Seniorzy",
+      "source_url": "https://pzw7.pl.tl/Klasyfikacje.htm",
+      "headers": [
+        "Miejsce",
+        "Nazwisko i imię",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "Suma"
+      ],
+      "note": "Zachowano miejsca i sumy opublikowane w źródle, bez przeliczania. Źródło zaznacza brak odjęcia najsłabszych wyników; opis wskazuje pięć najlepszych z siedmiu. 1: 10.04; 2: 25.04; 3: 09.05; 4: 05.09; 5: 17.10; 6: 24.10; 7: 14.11 (w protokole 13.11).",
+      "placeLabel": "Miejsce",
+      "rows": [
+        {
+          "first_name": "Ryszard",
+          "last_name": "Rączka",
+          "source": "Rączka Ryszard",
+          "placing": 1,
+          "points": 59,
+          "cells": [
+            "1",
+            "Rączka Ryszard",
+            "11",
+            "13",
+            "9",
+            "14",
+            "11",
+            "10",
+            "6",
+            "59"
+          ]
+        },
+        {
+          "first_name": "Cezary",
+          "last_name": "Kwaśny",
+          "source": "Kwaśny Cezary",
+          "placing": 2,
+          "points": 54,
+          "cells": [
+            "2",
+            "Kwaśny Cezary",
+            "10",
+            "12",
+            "7",
+            "16",
+            "9",
+            "0",
+            "0",
+            "54"
+          ]
+        },
+        {
+          "first_name": "Mirosław",
+          "last_name": "Skoczek",
+          "source": "Skoczek Mirosław",
+          "placing": 3,
+          "points": 48,
+          "cells": [
+            "3",
+            "Skoczek Mirosław",
+            "9",
+            "11",
+            "8",
+            "12",
+            "0",
+            "8",
+            "7",
+            "48"
+          ]
+        },
+        {
+          "first_name": "Marcin",
+          "last_name": "Lisowski",
+          "source": "Lisowski Marcin",
+          "placing": 4,
+          "points": 46,
+          "cells": [
+            "4",
+            "Lisowski Marcin",
+            "8",
+            "10",
+            "10",
+            "9",
+            "7",
+            "6",
+            "9",
+            "46"
+          ]
+        },
+        {
+          "first_name": "Mateusz",
+          "last_name": "Szabelski",
+          "source": "Szabelski Mateusz",
+          "placing": 5,
+          "points": 46,
+          "cells": [
+            "5",
+            "Szabelski Mateusz",
+            "5",
+            "9",
+            "0",
+            "15",
+            "10",
+            "7",
+            "0",
+            "46"
+          ]
+        },
+        {
+          "first_name": "Krzysztof",
+          "last_name": "Wroniewicz",
+          "source": "Wroniewicz Krzysztof",
+          "placing": 6,
+          "points": 37,
+          "cells": [
+            "6",
+            "Wroniewicz Krzysztof",
+            "0",
+            "0",
+            "6",
+            "13",
+            "8",
+            "9",
+            "1",
+            "37"
+          ]
+        },
+        {
+          "first_name": "Marek",
+          "last_name": "Srebnik",
+          "source": "Srebnik Marek",
+          "placing": 7,
+          "points": 31,
+          "cells": [
+            "7",
+            "Srebnik Marek",
+            "3",
+            "7",
+            "5",
+            "7",
+            "0",
+            "4",
+            "5",
+            "31"
+          ]
+        },
+        {
+          "first_name": "Sebastian",
+          "last_name": "Skwarski",
+          "source": "Skwarski Sebastian",
+          "placing": 8,
+          "points": 28,
+          "cells": [
+            "8",
+            "Skwarski Sebastian",
+            "12",
+            "6",
+            "0",
+            "0",
+            "0",
+            "2",
+            "8",
+            "28"
+          ]
+        },
+        {
+          "first_name": "Waldemar",
+          "last_name": "Kukuła",
+          "source": "Kukuła Waldemar",
+          "placing": 9,
+          "points": 26,
+          "cells": [
+            "9",
+            "Kukuła Waldemar",
+            "4",
+            "14",
+            "0",
+            "8",
+            "0",
+            "0",
+            "0",
+            "26"
+          ]
+        },
+        {
+          "first_name": "Konra",
+          "last_name": "Kwaśnik",
+          "source": "Kwaśnik Konra",
+          "placing": 10,
+          "points": 25,
+          "cells": [
+            "10",
+            "Kwaśnik Konra",
+            "6",
+            "8",
+            "0",
+            "5",
+            "0",
+            "3",
+            "3",
+            "25"
+          ]
+        },
+        {
+          "first_name": "Mariusz",
+          "last_name": "Merkler",
+          "source": "Merkler Mariusz",
+          "placing": 10,
+          "points": 20,
+          "cells": [
+            "10",
+            "Merkler Mariusz",
+            "0",
+            "0",
+            "4",
+            "11",
+            "0",
+            "5",
+            "0",
+            "20"
+          ]
+        },
+        {
+          "first_name": "Alicja",
+          "last_name": "Bartosiak",
+          "source": "Bartosiak Alicja",
+          "placing": 12,
+          "points": 10,
+          "cells": [
+            "12",
+            "Bartosiak Alicja",
+            "0",
+            "0",
+            "0",
+            "10",
+            "0",
+            "0",
+            "0",
+            "10"
+          ]
+        },
+        {
+          "first_name": "Krystian",
+          "last_name": "Prószczyński",
+          "source": "Prószczyński Krystian",
+          "placing": 13,
+          "points": 9,
+          "cells": [
+            "13",
+            "Prószczyński Krystian",
+            "0",
+            "0",
+            "3",
+            "6",
+            "0",
+            "0",
+            "0",
+            "9"
+          ]
+        },
+        {
+          "first_name": "Leszek",
+          "last_name": "Tarasow",
+          "source": "Tarasow Leszek",
+          "placing": 13,
+          "points": 9,
+          "cells": [
+            "13",
+            "Tarasow Leszek",
+            "2",
+            "3",
+            "0",
+            "0",
+            "0",
+            "0",
+            "4",
+            "9"
+          ]
+        },
+        {
+          "first_name": "Piotr",
+          "last_name": "Szulak",
+          "source": "Szulak Piotr",
+          "placing": 15,
+          "points": 7,
+          "cells": [
+            "15",
+            "Szulak Piotr",
+            "7",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "7"
+          ]
+        },
+        {
+          "first_name": "Tadeusz",
+          "last_name": "Banaszewski",
+          "source": "Banaszewski Tadeusz",
+          "placing": 16,
+          "points": 5,
+          "cells": [
+            "16",
+            "Banaszewski Tadeusz",
+            "0",
+            "5",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "5"
+          ]
+        },
+        {
+          "first_name": "Mariusz",
+          "last_name": "Fudała",
+          "source": "Fudała Mariusz",
+          "placing": 16,
+          "points": 5,
+          "cells": [
+            "16",
+            "Fudała Mariusz",
+            "0",
+            "4",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "5"
+          ]
+        },
+        {
+          "first_name": "Mariusz",
+          "last_name": "Dobiasz",
+          "source": "Dobiasz Mariusz",
+          "placing": 18,
+          "points": 4,
+          "cells": [
+            "18",
+            "Dobiasz Mariusz",
+            "0",
+            "0",
+            "0",
+            "4",
+            "0",
+            "0",
+            "0",
+            "4"
+          ]
+        },
+        {
+          "first_name": "Jerzy",
+          "last_name": "Adamkiewicz",
+          "source": "Adamkiewicz Jerzy",
+          "placing": 19,
+          "points": 3,
+          "cells": [
+            "19",
+            "Adamkiewicz Jerzy",
+            "0",
+            "0",
+            "0",
+            "3",
+            "0",
+            "0",
+            "0",
+            "3"
+          ]
+        },
+        {
+          "first_name": "Krzysztof",
+          "last_name": "Pęczak",
+          "source": "Pęczak Krzysztof",
+          "placing": 19,
+          "points": 3,
+          "cells": [
+            "19",
+            "Pęczak Krzysztof",
+            "0",
+            "0",
+            "0",
+            "2",
+            "0",
+            "1",
+            "0",
+            "3"
+          ]
+        },
+        {
+          "first_name": "Piotr",
+          "last_name": "Apanasiewicz",
+          "source": "Apanasiewicz Piotr",
+          "placing": 21,
+          "points": 2,
+          "cells": [
+            "21",
+            "Apanasiewicz Piotr",
+            "0",
+            "0",
+            "2",
+            "0",
+            "0",
+            "0",
+            "0",
+            "2"
+          ]
+        },
+        {
+          "first_name": "Grzegorz",
+          "last_name": "Tkacz",
+          "source": "Tkacz Grzegorz",
+          "placing": 22,
+          "points": 2,
+          "cells": [
+            "22",
+            "Tkacz Grzegorz",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "2",
+            "2"
+          ]
+        },
+        {
+          "first_name": "Jerzy",
+          "last_name": "Bartosiak",
+          "source": "Bartosiak Jerzy",
+          "placing": 22,
+          "points": 0,
+          "cells": [
+            "22",
+            "Bartosiak Jerzy",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "first_name": "Paweł",
+          "last_name": "Elert",
+          "source": "Elert Paweł",
+          "placing": 22,
+          "points": 0,
+          "cells": [
+            "22",
+            "Elert Paweł",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "first_name": "Sławomir",
+          "last_name": "Siatkowski",
+          "source": "Siatkowski Sławomir",
+          "placing": 22,
+          "points": 0,
+          "cells": [
+            "22",
+            "Siatkowski Sławomir",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-gp-2010-splawik-juniorzy",
+      "year": 2010,
+      "discipline": "Spławik",
+      "category": "Juniorzy",
+      "source_url": "https://pzw7.pl.tl/Klasyfikacje.htm",
+      "headers": [
+        "Miejsce",
+        "Nazwisko i imię",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "Suma"
+      ],
+      "note": "Zachowano miejsca i sumy opublikowane w źródle, bez przeliczania. Źródło zaznacza brak odjęcia najsłabszych wyników; opis wskazuje pięć najlepszych z siedmiu. 1: 10.04; 2: 25.04; 3: 09.05; 4: 05.09; 5: 17.10; 6: 24.10; 7: 14.11 (w protokole 13.11).",
+      "placeLabel": "Miejsce",
+      "rows": [
+        {
+          "first_name": "Mariusz",
+          "last_name": "Cykała",
+          "source": "Cykała Mariusz",
+          "placing": 1,
+          "points": 24,
+          "cells": [
+            "1",
+            "Cykała Mariusz",
+            "6",
+            "6",
+            "2",
+            "5",
+            "0",
+            "3",
+            "4",
+            "24"
+          ]
+        },
+        {
+          "first_name": "Mariusz",
+          "last_name": "Strzelczyk",
+          "source": "Strzelczyk Mariusz",
+          "placing": 2,
+          "points": 18,
+          "cells": [
+            "2",
+            "Strzelczyk Mariusz",
+            "4",
+            "4",
+            "3",
+            "0",
+            "5",
+            "2",
+            "0",
+            "18"
+          ]
+        },
+        {
+          "first_name": "Artur",
+          "last_name": "Kaliszewski",
+          "source": "Kaliszewski Artur",
+          "placing": 3,
+          "points": 14,
+          "cells": [
+            "3",
+            "Kaliszewski Artur",
+            "3",
+            "5",
+            "0",
+            "3",
+            "0",
+            "0",
+            "3",
+            "14"
+          ]
+        },
+        {
+          "first_name": "Mateusz",
+          "last_name": "Gontarczyk",
+          "source": "Gontarczyk Mateusz",
+          "placing": 4,
+          "points": 10,
+          "cells": [
+            "4",
+            "Gontarczyk Mateusz",
+            "1",
+            "2",
+            "1",
+            "4",
+            "0",
+            "1",
+            "1",
+            "10"
+          ]
+        },
+        {
+          "first_name": "Karol",
+          "last_name": "Traczewski",
+          "source": "Traczewski Karol",
+          "placing": 4,
+          "points": 10,
+          "cells": [
+            "4",
+            "Traczewski Karol",
+            "5",
+            "3",
+            "0",
+            "0",
+            "0",
+            "0",
+            "2",
+            "10"
+          ]
+        },
+        {
+          "first_name": "Piotr",
+          "last_name": "Bielawski",
+          "source": "Bielawski Piotr",
+          "placing": 6,
+          "points": 3,
+          "cells": [
+            "6",
+            "Bielawski Piotr",
+            "2",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "3"
+          ]
+        },
+        {
+          "first_name": "Robert",
+          "last_name": "Szymczuk",
+          "source": "Szymczuk Robert",
+          "placing": 7,
+          "points": 2,
+          "cells": [
+            "7",
+            "Szymczuk Robert",
+            "0",
+            "0",
+            "0",
+            "2",
+            "0",
+            "0",
+            "0",
+            "2"
+          ]
+        },
+        {
+          "first_name": "Maciej",
+          "last_name": "Kraszewski",
+          "source": "Kraszewski Maciej",
+          "placing": 8,
+          "points": 1,
+          "cells": [
+            "8",
+            "Kraszewski Maciej",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-gp-2010-splawik-kadeci",
+      "year": 2010,
+      "discipline": "Spławik",
+      "category": "Kadeci",
+      "source_url": "https://pzw7.pl.tl/Klasyfikacje.htm",
+      "headers": [
+        "Miejsce",
+        "Nazwisko i imię",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "Suma"
+      ],
+      "note": "Zachowano miejsca i sumy opublikowane w źródle, bez przeliczania. Źródło zaznacza brak odjęcia najsłabszych wyników; opis wskazuje pięć najlepszych z siedmiu. 1: 10.04; 2: 25.04; 3: 09.05; 4: 05.09; 5: 17.10; 6: 24.10; 7: 14.11 (w protokole 13.11).",
+      "placeLabel": "Miejsce",
+      "rows": [
+        {
+          "first_name": "Wiktoria",
+          "last_name": "Elert",
+          "source": "Elert Wiktoria",
+          "placing": 1,
+          "points": 8,
+          "cells": [
+            "1",
+            "Elert Wiktoria",
+            "1",
+            "2",
+            "2",
+            "2",
+            "0",
+            "0",
+            "1",
+            "8"
+          ]
+        },
+        {
+          "first_name": "Artur",
+          "last_name": "Propokowicz",
+          "source": "Propokowicz Artur",
+          "placing": 2,
+          "points": 6,
+          "cells": [
+            "2",
+            "Propokowicz Artur",
+            "0",
+            "0",
+            "0",
+            "3",
+            "0",
+            "1",
+            "2",
+            "6"
+          ]
+        },
+        {
+          "first_name": "Adam",
+          "last_name": "Szymczak",
+          "source": "Szymczak Adam",
+          "placing": 2,
+          "points": 3,
+          "cells": [
+            "2",
+            "Szymczak Adam",
+            "0",
+            "1",
+            "1",
+            "1",
+            "0",
+            "0",
+            "0",
+            "3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-gp-2010-spinning-seniorzy",
+      "year": 2010,
+      "discipline": "Spinning",
+      "category": "Seniorzy",
+      "source_url": "https://pzw7.pl.tl/Klasyfikacje.htm",
+      "headers": [
+        "Miejsce",
+        "Nazwisko i imię",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "Suma"
+      ],
+      "note": "Suma pięciu najlepszych z sześciu według opisu. Zachowano wszystkie wartości, nawet niespójne sumy i miejsca. 1: 08.05; 2: 06.06; 3: 27.06; 4: 11.09; 5: 10.10 (w protokole 09.10); 6: 07.11.",
+      "placeLabel": "Miejsce",
+      "rows": [
+        {
+          "first_name": "Waldemar",
+          "last_name": "Kukuła",
+          "source": "Kukuła Waldemar",
+          "placing": 1,
+          "points": 101,
+          "cells": [
+            "1",
+            "Kukuła Waldemar",
+            "22",
+            "25",
+            "17",
+            "19",
+            "18",
+            "0",
+            "101"
+          ]
+        },
+        {
+          "first_name": "Marcin",
+          "last_name": "Lisowski",
+          "source": "Lisowski Marcin",
+          "placing": 2,
+          "points": 94,
+          "cells": [
+            "2",
+            "Lisowski Marcin",
+            "26",
+            "19",
+            "0",
+            "22",
+            "12",
+            "15",
+            "94"
+          ]
+        },
+        {
+          "first_name": "Remigiusz",
+          "last_name": "Tyszkiewicz",
+          "source": "Tyszkiewicz Remigiusz",
+          "placing": 3,
+          "points": 88,
+          "cells": [
+            "3",
+            "Tyszkiewicz Remigiusz",
+            "9",
+            "24",
+            "18",
+            "11",
+            "15",
+            "20",
+            "88"
+          ]
+        },
+        {
+          "first_name": "Daniel",
+          "last_name": "Sobczak",
+          "source": "Sobczak Daniel",
+          "placing": 4,
+          "points": 79,
+          "cells": [
+            "4",
+            "Sobczak Daniel",
+            "14",
+            "23",
+            "14",
+            "20",
+            "8",
+            "0",
+            "79"
+          ]
+        },
+        {
+          "first_name": "Piotr",
+          "last_name": "Zaborowski",
+          "source": "Zaborowski Piotr",
+          "placing": 5,
+          "points": 77,
+          "cells": [
+            "5",
+            "Zaborowski Piotr",
+            "18",
+            "22",
+            "16",
+            "15",
+            "6",
+            "0",
+            "77"
+          ]
+        },
+        {
+          "first_name": "Mariusz",
+          "last_name": "Merkler",
+          "source": "Merkler Mariusz",
+          "placing": 6,
+          "points": 74,
+          "cells": [
+            "6",
+            "Merkler Mariusz",
+            "12",
+            "18",
+            "7",
+            "21",
+            "16",
+            "0",
+            "74"
+          ]
+        },
+        {
+          "first_name": "Janusz",
+          "last_name": "Kołaczek",
+          "source": "Kołaczek Janusz",
+          "placing": 7,
+          "points": 72,
+          "cells": [
+            "7",
+            "Kołaczek Janusz",
+            "20",
+            "12",
+            "0",
+            "18",
+            "3",
+            "19",
+            "72"
+          ]
+        },
+        {
+          "first_name": "Leszek",
+          "last_name": "Tarasow",
+          "source": "Tarasow Leszek",
+          "placing": 8,
+          "points": 65,
+          "cells": [
+            "8",
+            "Tarasow Leszek",
+            "23",
+            "20",
+            "0",
+            "13",
+            "9",
+            "0",
+            "65"
+          ]
+        },
+        {
+          "first_name": "Adam",
+          "last_name": "Dąbrowski",
+          "source": "Dąbrowski Adam",
+          "placing": 9,
+          "points": 64,
+          "cells": [
+            "9",
+            "Dąbrowski Adam",
+            "11",
+            "11",
+            "12",
+            "0",
+            "13",
+            "17",
+            "64"
+          ]
+        },
+        {
+          "first_name": "Marek",
+          "last_name": "Srebnik",
+          "source": "Srebnik Marek",
+          "placing": 10,
+          "points": 55,
+          "cells": [
+            "10",
+            "Srebnik Marek",
+            "24",
+            "10",
+            "6",
+            "0",
+            "2",
+            "13",
+            "55"
+          ]
+        },
+        {
+          "first_name": "Arkadiusz",
+          "last_name": "Maziarz",
+          "source": "Maziarz Arkadiusz",
+          "placing": 11,
+          "points": 54,
+          "cells": [
+            "11",
+            "Maziarz Arkadiusz",
+            "21",
+            "0",
+            "0",
+            "0",
+            "17",
+            "16",
+            "54"
+          ]
+        },
+        {
+          "first_name": "Sławomir",
+          "last_name": "Królikowski",
+          "source": "Królikowski Sławomir",
+          "placing": 12,
+          "points": 53,
+          "cells": [
+            "12",
+            "Królikowski Sławomir",
+            "17",
+            "17",
+            "0",
+            "0",
+            "5",
+            "14",
+            "53"
+          ]
+        },
+        {
+          "first_name": "Andrzej",
+          "last_name": "Karpiński",
+          "source": "Karpiński Andrzej",
+          "placing": 13,
+          "points": 48,
+          "cells": [
+            "13",
+            "Karpiński Andrzej",
+            "8",
+            "13",
+            "0",
+            "16",
+            "11",
+            "0",
+            "48"
+          ]
+        },
+        {
+          "first_name": "Bartłomiej",
+          "last_name": "Majewski",
+          "source": "Majewski Bartłomiej",
+          "placing": 14,
+          "points": 43,
+          "cells": [
+            "14",
+            "Majewski Bartłomiej",
+            "0",
+            "8",
+            "11",
+            "17",
+            "7",
+            "0",
+            "43"
+          ]
+        },
+        {
+          "first_name": "Jerzy",
+          "last_name": "Adamkiewicz",
+          "source": "Adamkiewicz Jerzy",
+          "placing": 15,
+          "points": 35,
+          "cells": [
+            "15",
+            "Adamkiewicz Jerzy",
+            "16",
+            "14",
+            "5",
+            "0",
+            "0",
+            "0",
+            "35"
+          ]
+        },
+        {
+          "first_name": "Mirosław",
+          "last_name": "Gwiazda",
+          "source": "Gwiazda Mirosław",
+          "placing": 16,
+          "points": 34,
+          "cells": [
+            "16",
+            "Gwiazda Mirosław",
+            "19",
+            "0",
+            "15",
+            "0",
+            "0",
+            "0",
+            "34"
+          ]
+        },
+        {
+          "first_name": "Konrad",
+          "last_name": "Kwaśnik",
+          "source": "Kwaśnik Konrad",
+          "placing": 17,
+          "points": 33,
+          "cells": [
+            "17",
+            "Kwaśnik Konrad",
+            "11",
+            "0",
+            "10",
+            "0",
+            "0",
+            "12",
+            "33"
+          ]
+        },
+        {
+          "first_name": "Mateusz",
+          "last_name": "Szabelski",
+          "source": "Szabelski Mateusz",
+          "placing": 18,
+          "points": 30,
+          "cells": [
+            "18",
+            "Szabelski Mateusz",
+            "0",
+            "21",
+            "9",
+            "0",
+            "0",
+            "0",
+            "30"
+          ]
+        },
+        {
+          "first_name": "Grzegorz",
+          "last_name": "Tkacz",
+          "source": "Tkacz Grzegorz",
+          "placing": 19,
+          "points": 29,
+          "cells": [
+            "19",
+            "Tkacz Grzegorz",
+            "0",
+            "15",
+            "0",
+            "14",
+            "0",
+            "0",
+            "29"
+          ]
+        },
+        {
+          "first_name": "Krzysztof",
+          "last_name": "Pęczak",
+          "source": "Pęczak Krzysztof",
+          "placing": 20,
+          "points": 26,
+          "cells": [
+            "20",
+            "Pęczak Krzysztof",
+            "0",
+            "0",
+            "0",
+            "0",
+            "14",
+            "12",
+            "26"
+          ]
+        },
+        {
+          "first_name": "Jan",
+          "last_name": "Nowicki",
+          "source": "Nowicki Jan",
+          "placing": 20,
+          "points": 25,
+          "cells": [
+            "20",
+            "Nowicki Jan",
+            "25",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "25"
+          ]
+        },
+        {
+          "first_name": "Sebastian",
+          "last_name": "Pakuła",
+          "source": "Pakuła Sebastian",
+          "placing": 22,
+          "points": 22,
+          "cells": [
+            "22",
+            "Pakuła Sebastian",
+            "0",
+            "0",
+            "0",
+            "0",
+            "4",
+            "18",
+            "22"
+          ]
+        },
+        {
+          "first_name": "Wiktor",
+          "last_name": "Korniluk",
+          "source": "Korniluk Wiktor",
+          "placing": 23,
+          "points": 21,
+          "cells": [
+            "23",
+            "Korniluk Wiktor",
+            "8",
+            "0",
+            "13",
+            "0",
+            "0",
+            "0",
+            "21"
+          ]
+        },
+        {
+          "first_name": "Tadeusz",
+          "last_name": "Banaszewski",
+          "source": "Banaszewski Tadeusz",
+          "placing": 24,
+          "points": 19,
+          "cells": [
+            "24",
+            "Banaszewski Tadeusz",
+            "15",
+            "0",
+            "4",
+            "0",
+            "0",
+            "0",
+            "19"
+          ]
+        },
+        {
+          "first_name": "Jarosław",
+          "last_name": "Matuszewski",
+          "source": "Matuszewski Jarosław",
+          "placing": 25,
+          "points": 16,
+          "cells": [
+            "25",
+            "Matuszewski Jarosław",
+            "0",
+            "16",
+            "0",
+            "0",
+            "0",
+            "0",
+            "16"
+          ]
+        },
+        {
+          "first_name": "Marcin",
+          "last_name": "Kubiak",
+          "source": "Kubiak Marcin",
+          "placing": 26,
+          "points": 14,
+          "cells": [
+            "26",
+            "Kubiak Marcin",
+            "14",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "14"
+          ]
+        },
+        {
+          "first_name": "Sebastian",
+          "last_name": "Skwarski",
+          "source": "Skwarski Sebastian",
+          "placing": 27,
+          "points": 12,
+          "cells": [
+            "27",
+            "Skwarski Sebastian",
+            "0",
+            "0",
+            "0",
+            "12",
+            "0",
+            "0",
+            "12"
+          ]
+        },
+        {
+          "first_name": "Jerzy",
+          "last_name": "Szczygielski",
+          "source": "Szczygielski Jerzy",
+          "placing": 28,
+          "points": 10,
+          "cells": [
+            "28",
+            "Szczygielski Jerzy",
+            "0",
+            "0",
+            "0",
+            "10",
+            "0",
+            "0",
+            "10"
+          ]
+        },
+        {
+          "first_name": "Paweł",
+          "last_name": "Kucharczuk",
+          "source": "Kucharczuk Paweł",
+          "placing": 28,
+          "points": 10,
+          "cells": [
+            "28",
+            "Kucharczuk Paweł",
+            "0",
+            "0",
+            "0",
+            "0",
+            "10",
+            "0",
+            "10"
+          ]
+        },
+        {
+          "first_name": "Michał",
+          "last_name": "Żołnierczyk",
+          "source": "Żołnierczyk Michał",
+          "placing": 30,
+          "points": 9,
+          "cells": [
+            "30",
+            "Żołnierczyk Michał",
+            "0",
+            "9",
+            "0",
+            "0",
+            "0",
+            "0",
+            "9"
+          ]
+        },
+        {
+          "first_name": "Jan",
+          "last_name": "Frąckiewicz",
+          "source": "Frąckiewicz Jan",
+          "placing": 31,
+          "points": 8,
+          "cells": [
+            "31",
+            "Frąckiewicz Jan",
+            "0",
+            "0",
+            "8",
+            "0",
+            "0",
+            "0",
+            "8"
+          ]
+        },
+        {
+          "first_name": "Cezary",
+          "last_name": "Kwaśny",
+          "source": "Kwaśny Cezary",
+          "placing": 32,
+          "points": 6,
+          "cells": [
+            "32",
+            "Kwaśny Cezary",
+            "6",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "6"
+          ]
+        },
+        {
+          "first_name": "Mirosław",
+          "last_name": "Skoczek",
+          "source": "Skoczek Mirosław",
+          "placing": 32,
+          "points": 6,
+          "cells": [
+            "32",
+            "Skoczek Mirosław",
+            "6",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "6"
+          ]
+        },
+        {
+          "first_name": "Mariusz",
+          "last_name": "Fudała",
+          "source": "Fudała Mariusz",
+          "placing": 34,
+          "points": 0,
+          "cells": [
+            "34",
+            "Fudała Mariusz",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "first_name": "Krystian",
+          "last_name": "Pruszczyński",
+          "source": "Pruszczyński Krystian",
+          "placing": 34,
+          "points": 0,
+          "cells": [
+            "34",
+            "Pruszczyński Krystian",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "first_name": "Maciej",
+          "last_name": "Rup",
+          "source": "Rup Maciej",
+          "placing": 34,
+          "points": 0,
+          "cells": [
+            "34",
+            "Rup Maciej",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "first_name": "Roman",
+          "last_name": "Szabelski",
+          "source": "Szabelski Roman",
+          "placing": 34,
+          "points": 0,
+          "cells": [
+            "34",
+            "Szabelski Roman",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-gp-2010-spinning-juniorzy",
+      "year": 2010,
+      "discipline": "Spinning",
+      "category": "Juniorzy",
+      "source_url": "https://pzw7.pl.tl/Klasyfikacje.htm",
+      "headers": [
+        "Miejsce",
+        "Nazwisko i imię",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "Suma"
+      ],
+      "note": "Suma pięciu najlepszych z sześciu według opisu. Zachowano wszystkie wartości, nawet niespójne sumy i miejsca. 1: 08.05; 2: 06.06; 3: 27.06; 4: 11.09; 5: 10.10 (w protokole 09.10); 6: 07.11.",
+      "placeLabel": "Miejsce",
+      "rows": [
+        {
+          "first_name": "Mariusz",
+          "last_name": "Cykała",
+          "source": "Cykała Mariusz",
+          "placing": 1,
+          "points": 18,
+          "cells": [
+            "1",
+            "Cykała Mariusz",
+            "7",
+            "2",
+            "4",
+            "4",
+            "1",
+            "0",
+            "18"
+          ]
+        },
+        {
+          "first_name": "Mateusz",
+          "last_name": "Gontarczyk",
+          "source": "Gontarczyk Mateusz",
+          "placing": 2,
+          "points": 18,
+          "cells": [
+            "2",
+            "Gontarczyk Mateusz",
+            "4",
+            "4",
+            "3",
+            "3",
+            "4",
+            "0",
+            "18"
+          ]
+        },
+        {
+          "first_name": "Artur",
+          "last_name": "Kaliszewski",
+          "source": "Kaliszewski Artur",
+          "placing": 3,
+          "points": 14,
+          "cells": [
+            "3",
+            "Kaliszewski Artur",
+            "6",
+            "0",
+            "0",
+            "5",
+            "3",
+            "0",
+            "14"
+          ]
+        },
+        {
+          "first_name": "Maciej",
+          "last_name": "Piotrowski",
+          "source": "Piotrowski Maciej",
+          "placing": 4,
+          "points": 6,
+          "cells": [
+            "4",
+            "Piotrowski Maciej",
+            "3",
+            "3",
+            "0",
+            "0",
+            "0",
+            "0",
+            "6"
+          ]
+        },
+        {
+          "first_name": "Mariusz",
+          "last_name": "Strzelczyk",
+          "source": "Strzelczyk Mariusz",
+          "placing": 5,
+          "points": 5,
+          "cells": [
+            "5",
+            "Strzelczyk Mariusz",
+            "5",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "5"
+          ]
+        },
+        {
+          "first_name": "Karol",
+          "last_name": "Traczewski",
+          "source": "Traczewski Karol",
+          "placing": 6,
+          "points": 2,
+          "cells": [
+            "6",
+            "Traczewski Karol",
+            "2",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "2"
+          ]
+        },
+        {
+          "first_name": "Artur",
+          "last_name": "Prokopowicz",
+          "source": "Prokopowicz Artur",
+          "placing": 6,
+          "points": 0,
+          "cells": [
+            "6",
+            "Prokopowicz Artur",
+            "0",
+            "0",
+            "0",
+            "0",
+            "2",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "first_name": "Piotr",
+          "last_name": "Bielawski",
+          "source": "Bielawski Piotr",
+          "placing": 8,
+          "points": 0,
+          "cells": [
+            "8",
+            "Bielawski Piotr",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "first_name": "Rafał",
+          "last_name": "Ernst",
+          "source": "Ernst Rafał",
+          "placing": 8,
+          "points": 0,
+          "cells": [
+            "8",
+            "Ernst Rafał",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-gp-2010-podlodowe",
+      "year": 2010,
+      "discipline": "Podlodowe",
+      "category": "Seniorzy",
+      "source_url": "https://pzw7.pl.tl/Klasyfikacje.htm",
+      "headers": [
+        "Miejsce",
+        "Nazwisko i imię",
+        "1",
+        "2",
+        "3",
+        "4",
+        "Suma"
+      ],
+      "note": "Suma trzech najlepszych z czterech. 1: 10.01; 2: 16–17.01; 3: 31.01; 4: 13.02. Zachowano wartości źródłowe.",
+      "placeLabel": "Miejsce",
+      "rows": [
+        {
+          "first_name": "Mirosław",
+          "last_name": "Gwiazda",
+          "source": "Gwiazda Mirosław",
+          "placing": 1,
+          "points": 46,
+          "cells": [
+            "1",
+            "Gwiazda Mirosław",
+            "18",
+            "14",
+            "13",
+            "14",
+            "46"
+          ]
+        },
+        {
+          "first_name": "Marcin",
+          "last_name": "Lisowski",
+          "source": "Lisowski Marcin",
+          "placing": 2,
+          "points": 46,
+          "cells": [
+            "2",
+            "Lisowski Marcin",
+            "14",
+            "15",
+            "12",
+            "17",
+            "46"
+          ]
+        },
+        {
+          "first_name": "Waldemar",
+          "last_name": "Kukuła",
+          "source": "Kukuła Waldemar",
+          "placing": 3,
+          "points": 42,
+          "cells": [
+            "3",
+            "Kukuła Waldemar",
+            "19",
+            "11",
+            "11",
+            "12",
+            "42"
+          ]
+        },
+        {
+          "first_name": "Jerzy",
+          "last_name": "Adamkiewicz",
+          "source": "Adamkiewicz Jerzy",
+          "placing": 4,
+          "points": 37,
+          "cells": [
+            "4",
+            "Adamkiewicz Jerzy",
+            "20",
+            "8",
+            "7",
+            "9",
+            "37"
+          ]
+        },
+        {
+          "first_name": "Mariusz",
+          "last_name": "Merkler",
+          "source": "Merkler Mariusz",
+          "placing": 5,
+          "points": 36,
+          "cells": [
+            "5",
+            "Merkler Mariusz",
+            "13",
+            "13",
+            "10",
+            "0",
+            "36"
+          ]
+        },
+        {
+          "first_name": "Mariusz",
+          "last_name": "Cykała",
+          "source": "Cykała Mariusz",
+          "placing": 6,
+          "points": 35,
+          "cells": [
+            "6",
+            "Cykała Mariusz",
+            "15",
+            "9",
+            "6",
+            "11",
+            "35"
+          ]
+        },
+        {
+          "first_name": "Andrzej",
+          "last_name": "Karpiński",
+          "source": "Karpiński Andrzej",
+          "placing": 7,
+          "points": 32,
+          "cells": [
+            "7",
+            "Karpiński Andrzej",
+            "17",
+            "5",
+            "5",
+            "10",
+            "32"
+          ]
+        },
+        {
+          "first_name": "Sebastian",
+          "last_name": "Skwarski",
+          "source": "Skwarski Sebastian",
+          "placing": 8,
+          "points": 31,
+          "cells": [
+            "8",
+            "Skwarski Sebastian",
+            "0",
+            "16",
+            "0",
+            "15",
+            "31"
+          ]
+        },
+        {
+          "first_name": "Konrad",
+          "last_name": "Kwaśnik",
+          "source": "Kwaśnik Konrad",
+          "placing": 9,
+          "points": 29,
+          "cells": [
+            "9",
+            "Kwaśnik Konrad",
+            "10",
+            "0",
+            "3",
+            "16",
+            "29"
+          ]
+        },
+        {
+          "first_name": "Remigiusz",
+          "last_name": "Tyszkiewicz",
+          "source": "Tyszkiewicz Remigiusz",
+          "placing": 10,
+          "points": 27,
+          "cells": [
+            "10",
+            "Tyszkiewicz Remigiusz",
+            "5",
+            "0",
+            "9",
+            "13",
+            "27"
+          ]
+        },
+        {
+          "first_name": "Mateusz",
+          "last_name": "Szabelski",
+          "source": "Szabelski Mateusz",
+          "placing": 11,
+          "points": 24,
+          "cells": [
+            "11",
+            "Szabelski Mateusz",
+            "0",
+            "6",
+            "0",
+            "18",
+            "24"
+          ]
+        },
+        {
+          "first_name": "Bartłomiej",
+          "last_name": "Majewski",
+          "source": "Majewski Bartłomiej",
+          "placing": 12,
+          "points": 22,
+          "cells": [
+            "12",
+            "Majewski Bartłomiej",
+            "12",
+            "10",
+            "0",
+            "0",
+            "22"
+          ]
+        },
+        {
+          "first_name": "Marek",
+          "last_name": "Srebnik",
+          "source": "Srebnik Marek",
+          "placing": 12,
+          "points": 22,
+          "cells": [
+            "12",
+            "Srebnik Marek",
+            "9",
+            "0",
+            "8",
+            "5",
+            "22"
+          ]
+        },
+        {
+          "first_name": "Leszek",
+          "last_name": "Tarasow",
+          "source": "Tarasow Leszek",
+          "placing": 14,
+          "points": 16,
+          "cells": [
+            "14",
+            "Tarasow Leszek",
+            "0",
+            "12",
+            "4",
+            "0",
+            "16"
+          ]
+        },
+        {
+          "first_name": "Grzegorz",
+          "last_name": "Tkacz",
+          "source": "Tkacz Grzegorz",
+          "placing": 14,
+          "points": 16,
+          "cells": [
+            "14",
+            "Tkacz Grzegorz",
+            "16",
+            "0",
+            "0",
+            "0",
+            "16"
+          ]
+        },
+        {
+          "first_name": "Piotr",
+          "last_name": "Bielawski",
+          "source": "Bielawski Piotr",
+          "placing": 16,
+          "points": 14,
+          "cells": [
+            "16",
+            "Bielawski Piotr",
+            "7",
+            "4",
+            "2",
+            "3",
+            "14"
+          ]
+        },
+        {
+          "first_name": "Adam",
+          "last_name": "Dąbrowski",
+          "source": "Dąbrowski Adam",
+          "placing": 17,
+          "points": 13,
+          "cells": [
+            "17",
+            "Dąbrowski Adam",
+            "0",
+            "7",
+            "0",
+            "6",
+            "13"
+          ]
+        },
+        {
+          "first_name": "Janusz",
+          "last_name": "Kołaczek",
+          "source": "Kołaczek Janusz",
+          "placing": 17,
+          "points": 13,
+          "cells": [
+            "17",
+            "Kołaczek Janusz",
+            "6",
+            "0",
+            "0",
+            "7",
+            "13"
+          ]
+        },
+        {
+          "first_name": "Ryszard",
+          "last_name": "Rączka",
+          "source": "Rączka Ryszard",
+          "placing": 19,
+          "points": 11,
+          "cells": [
+            "19",
+            "Rączka Ryszard",
+            "11",
+            "0",
+            "0",
+            "0",
+            "11"
+          ]
+        },
+        {
+          "first_name": "Mariusz",
+          "last_name": "Strzelczyk",
+          "source": "Strzelczyk Mariusz",
+          "placing": 20,
+          "points": 8,
+          "cells": [
+            "20",
+            "Strzelczyk Mariusz",
+            "8",
+            "0",
+            "0",
+            "0",
+            "8"
+          ]
+        },
+        {
+          "first_name": "Karol",
+          "last_name": "Traczewski",
+          "source": "Traczewski Karol",
+          "placing": 20,
+          "points": 8,
+          "cells": [
+            "20",
+            "Traczewski Karol",
+            "0",
+            "0",
+            "0",
+            "8",
+            "8"
+          ]
+        },
+        {
+          "first_name": "Artur",
+          "last_name": "Kaliszewski",
+          "source": "Kaliszewski Artur",
+          "placing": 22,
+          "points": 4,
+          "cells": [
+            "22",
+            "Kaliszewski Artur",
+            "0",
+            "0",
+            "0",
+            "4",
+            "4"
+          ]
+        },
+        {
+          "first_name": "Tadeusz",
+          "last_name": "Banaszewski",
+          "source": "Banaszewski Tadeusz",
+          "placing": 23,
+          "points": 3,
+          "cells": [
+            "23",
+            "Banaszewski Tadeusz",
+            "0",
+            "3",
+            "0",
+            "0",
+            "3"
+          ]
+        },
+        {
+          "first_name": "Maciej",
+          "last_name": "Rup",
+          "source": "Rup Maciej",
+          "placing": 24,
+          "points": 2,
+          "cells": [
+            "24",
+            "Rup Maciej",
+            "0",
+            "2",
+            "0",
+            "0",
+            "2"
+          ]
+        },
+        {
+          "first_name": "Cezary",
+          "last_name": "Kwaśny",
+          "source": "Kwaśny Cezary",
+          "placing": 27,
+          "points": 0,
+          "cells": [
+            "27",
+            "Kwaśny Cezary",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "first_name": "Mirosław",
+          "last_name": "Skoczek",
+          "source": "Skoczek Mirosław",
+          "placing": 27,
+          "points": 0,
+          "cells": [
+            "27",
+            "Skoczek Mirosław",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-gp-2009-splawik-seniorzy",
+      "year": 2009,
+      "discipline": "Spławik",
+      "category": "Seniorzy",
+      "source_url": "https://pzw7.pl.tl/Wyniki-dyscyplina-sp&%23322;awikowa.htm",
+      "headers": [
+        "Miejsce",
+        "Nazwisko i imię"
+      ],
+      "note": "Źródło publikuje tylko czołowe miejsca; brak punktów i pełnej klasyfikacji.",
+      "placeLabel": "Miejsce",
+      "rows": [
+        {
+          "first_name": "Cezary",
+          "last_name": "Kwaśny",
+          "source": "Kwaśny Cezary",
+          "placing": 1,
+          "points": null,
+          "placeOnly": true,
+          "cells": [
+            "1",
+            "Kwaśny Cezary"
+          ]
+        },
+        {
+          "first_name": "Marcin",
+          "last_name": "Lisowski",
+          "source": "Lisowski Marcin",
+          "placing": 2,
+          "points": null,
+          "placeOnly": true,
+          "cells": [
+            "2",
+            "Lisowski Marcin"
+          ]
+        },
+        {
+          "first_name": "Ryszard",
+          "last_name": "Rączka",
+          "source": "Rączka Ryszard",
+          "placing": 3,
+          "points": null,
+          "placeOnly": true,
+          "cells": [
+            "3",
+            "Rączka Ryszard"
+          ]
+        },
+        {
+          "first_name": "Waldemar",
+          "last_name": "Kukuła",
+          "source": "Kukuła Waldemar",
+          "placing": 4,
+          "points": null,
+          "placeOnly": true,
+          "cells": [
+            "4",
+            "Kukuła Waldemar"
+          ]
+        },
+        {
+          "first_name": "Mirosław",
+          "last_name": "Skoczek",
+          "source": "Skoczek Mirosław",
+          "placing": 5,
+          "points": null,
+          "placeOnly": true,
+          "cells": [
+            "5",
+            "Skoczek Mirosław"
+          ]
+        },
+        {
+          "first_name": "Konrad",
+          "last_name": "Kwaśnik",
+          "source": "Kwaśnik Konrad",
+          "placing": 6,
+          "points": null,
+          "placeOnly": true,
+          "cells": [
+            "6",
+            "Kwaśnik Konrad"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-gp-2009-splawik-juniorzy",
+      "year": 2009,
+      "discipline": "Spławik",
+      "category": "Juniorzy",
+      "source_url": "https://pzw7.pl.tl/Wyniki-dyscyplina-sp&%23322;awikowa.htm",
+      "headers": [
+        "Miejsce",
+        "Nazwisko i imię"
+      ],
+      "note": "Źródło publikuje tylko czołowe miejsca; brak punktów i pełnej klasyfikacji.",
+      "placeLabel": "Miejsce",
+      "rows": [
+        {
+          "first_name": "Artur",
+          "last_name": "Kaliszewski",
+          "source": "Kaliszewski Artur",
+          "placing": 1,
+          "points": null,
+          "placeOnly": true,
+          "cells": [
+            "1",
+            "Kaliszewski Artur"
+          ]
+        },
+        {
+          "first_name": "Mariusz",
+          "last_name": "Strzelczyk",
+          "source": "Strzelczyk Mariusz",
+          "placing": 2,
+          "points": null,
+          "placeOnly": true,
+          "cells": [
+            "2",
+            "Strzelczyk Mariusz"
+          ]
+        },
+        {
+          "first_name": "Piotr",
+          "last_name": "Bielawski",
+          "source": "Bielawski Piotr",
+          "placing": 3,
+          "points": null,
+          "placeOnly": true,
+          "cells": [
+            "3",
+            "Bielawski Piotr"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-gp-2009-splawik-kadeci",
+      "year": 2009,
+      "discipline": "Spławik",
+      "category": "Kadeci",
+      "source_url": "https://pzw7.pl.tl/Wyniki-dyscyplina-sp&%23322;awikowa.htm",
+      "headers": [
+        "Miejsce",
+        "Nazwisko i imię"
+      ],
+      "note": "Źródło publikuje tylko czołowe miejsca; brak punktów i pełnej klasyfikacji.",
+      "placeLabel": "Miejsce",
+      "rows": [
+        {
+          "first_name": "Wiktoria",
+          "last_name": "Elert",
+          "source": "Elert Wiktoria",
+          "placing": 1,
+          "points": null,
+          "placeOnly": true,
+          "cells": [
+            "1",
+            "Elert Wiktoria"
+          ]
+        },
+        {
+          "first_name": "Adam",
+          "last_name": "Szymczak",
+          "source": "Szymczak Adam",
+          "placing": 2,
+          "points": null,
+          "placeOnly": true,
+          "cells": [
+            "2",
+            "Szymczak Adam"
+          ]
+        },
+        {
+          "first_name": "Patrycja",
+          "last_name": "Cholewińska",
+          "source": "Cholewińska Patrycja",
+          "placing": 2,
+          "points": null,
+          "placeOnly": true,
+          "cells": [
+            "2",
+            "Cholewińska Patrycja"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-gp-2009-spinning-seniorzy",
+      "year": 2009,
+      "discipline": "Spinning",
+      "category": "Seniorzy",
+      "source_url": "https://pzw7.pl.tl/Wyniki-dyscyplina-spinningowa.htm",
+      "headers": [
+        "Miejsce",
+        "Nazwisko i imię"
+      ],
+      "note": "Źródło publikuje tylko czołowe miejsca; brak punktów i pełnej klasyfikacji.",
+      "placeLabel": "Miejsce",
+      "rows": [
+        {
+          "first_name": "Mirosław",
+          "last_name": "Gwiazda",
+          "source": "Gwiazda Mirosław",
+          "placing": 1,
+          "points": null,
+          "placeOnly": true,
+          "cells": [
+            "1",
+            "Gwiazda Mirosław"
+          ]
+        },
+        {
+          "first_name": "Mirosław",
+          "last_name": "Skoczek",
+          "source": "Skoczek Mirosław",
+          "placing": 2,
+          "points": null,
+          "placeOnly": true,
+          "cells": [
+            "2",
+            "Skoczek Mirosław"
+          ]
+        },
+        {
+          "first_name": "Waldemar",
+          "last_name": "Kukuła",
+          "source": "Kukuła Waldemar",
+          "placing": 3,
+          "points": null,
+          "placeOnly": true,
+          "cells": [
+            "3",
+            "Kukuła Waldemar"
+          ]
+        },
+        {
+          "first_name": "Cezary",
+          "last_name": "Kwaśny",
+          "source": "Kwaśny Cezary",
+          "placing": 4,
+          "points": null,
+          "placeOnly": true,
+          "cells": [
+            "4",
+            "Kwaśny Cezary"
+          ]
+        },
+        {
+          "first_name": "Leszek",
+          "last_name": "Tarasow",
+          "source": "Tarasow Leszek",
+          "placing": 5,
+          "points": null,
+          "placeOnly": true,
+          "cells": [
+            "5",
+            "Tarasow Leszek"
+          ]
+        },
+        {
+          "first_name": "Remigiusz",
+          "last_name": "Tyszkiewicz",
+          "source": "Tyszkiewicz Remigiusz",
+          "placing": 6,
+          "points": null,
+          "placeOnly": true,
+          "cells": [
+            "6",
+            "Tyszkiewicz Remigiusz"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-gp-2009-spinning-juniorzy",
+      "year": 2009,
+      "discipline": "Spinning",
+      "category": "Juniorzy",
+      "source_url": "https://pzw7.pl.tl/Wyniki-dyscyplina-spinningowa.htm",
+      "headers": [
+        "Miejsce",
+        "Nazwisko i imię"
+      ],
+      "note": "Źródło publikuje tylko czołowe miejsca; brak punktów i pełnej klasyfikacji.",
+      "placeLabel": "Miejsce",
+      "rows": [
+        {
+          "first_name": "Adam",
+          "last_name": "Dąbrowski",
+          "source": "Dąbrowski Adam",
+          "placing": 1,
+          "points": null,
+          "placeOnly": true,
+          "cells": [
+            "1",
+            "Dąbrowski Adam"
+          ]
+        },
+        {
+          "first_name": "Artur",
+          "last_name": "Kaliszewski",
+          "source": "Kaliszewski Artur",
+          "placing": 2,
+          "points": null,
+          "placeOnly": true,
+          "cells": [
+            "2",
+            "Kaliszewski Artur"
+          ]
+        },
+        {
+          "first_name": "Mariusz",
+          "last_name": "Strzelczyk",
+          "source": "Strzelczyk Mariusz",
+          "placing": 3,
+          "points": null,
+          "placeOnly": true,
+          "cells": [
+            "3",
+            "Strzelczyk Mariusz"
+          ]
+        },
+        {
+          "first_name": "Mariusz",
+          "last_name": "Cykała",
+          "source": "Cykała Mariusz",
+          "placing": 3,
+          "points": null,
+          "placeOnly": true,
+          "cells": [
+            "3",
+            "Cykała Mariusz"
+          ]
+        }
+      ]
     }
   ]
 }
