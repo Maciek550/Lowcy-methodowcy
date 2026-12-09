@@ -4,8 +4,8 @@ const {chromium}=require('playwright'),{createApp,VERSION}=require('./server.cjs
 (async()=>{const dir=fs.mkdtempSync(path.join(os.tmpdir(),'pzw7-modern-')),dbFile=path.join(dir,'db');let app,browser;
 const opts={dbFile,adminPassword:'test-modern-123',secure:false,importArchive:true,importNext:true,importMarine:true,importGruntGP:true,importPartialGP:true,importWieliszew:true,import2022to2025:true};
 try{
-app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,1323);
-assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rank_only_rows').get().n,24);
+app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,1454);
+assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rank_only_rows').get().n,46);
 assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results WHERE placing=20.5').get().n,4);
 assert.equal(app.db.prepare('PRAGMA foreign_key_check').all().length,0);
 await new Promise(r=>app.server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+app.server.address().port;
@@ -56,6 +56,15 @@ for(const [disc,title,id,count,heading] of [['Spławik','Spławikowe zawody towa
 }
 const opening=await get('/api/results?event=archive-2010-05-08-zegrze');assert.equal(opening.rows.filter(r=>r.placing===null&&r.first_name==='Bartłomiej'&&r.last_name==='Majewski').length,1);assert(opening.sections[0].rows.some(r=>r.cells[3]==='DYS'));
 const strzyze=await get('/api/results?event=archive-2010-06-06-strzyze');assert.equal(strzyze.rows.filter(r=>r.round_key==='overall').length,29);assert.equal(strzyze.rows.filter(r=>r.round_key==='T1').length,29);assert.equal(strzyze.rows.filter(r=>r.round_key==='T2').length,29);assert(strzyze.rows.some(r=>r.round_key==='overall'&&r.last_name==='Dąbrowski'&&r.historical_points===260));
+for(const [year,disc,title,count,heading] of [['2010','Podlodowe','Podlodowe zakończenie sezonu – Puchały',18,'Klasyfikacja końcowa'],['2010','Podlodowe','Podlodowe zawody towarzyskie – Puchały',13,'Klasyfikacja końcowa'],['2010','Podlodowe','Podlodowe Mistrzostwa Koła – jezioro Konik (16–17.01.2010)',16,'Klasyfikacja końcowa'],['2010','Podlodowe','Podlodowe rozpoczęcie sezonu – Szczęśliwice',20,'Klasyfikacja końcowa'],['2010','Spinning','Spinningowe zawody jesienne I – Strzyże',27,'Seniorzy'],['2010','Spinning','I eliminacje Mistrzostw Okręgu – Puchar Prezydenta Legionowa (wyniki Koła 7)',11,'Sektor A – Pogorzelec']]){
+ await page.goto(base);await page.getByRole('button',{name:'Wyniki',exact:true}).click();
+ await page.locator('select[name=year]').selectOption(year);await page.locator('select[name=discipline]').selectOption(disc);
+ await page.getByRole('button',{name:title,exact:true}).click();await page.getByRole('heading',{name:heading,exact:true}).waitFor();assert.equal(await page.locator('main tbody tr').count(),count);
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+}
+await page.goto(base);await page.getByRole('button',{name:'Wyniki',exact:true}).click();await page.locator('select[name=year]').selectOption('2009');await page.locator('select[name=discipline]').selectOption('Spinning');await page.getByRole('button',{name:'Spinning – Zegrze Rybaki (opublikowana czołówka)',exact:true}).first().click();await page.getByRole('heading',{name:'Seniorzy',exact:true}).waitFor();assert.equal(await page.locator('main tbody tr').count(),3);
+const partial=await get('/api/results?event=archive-2009-11-08-rybaki');assert.equal(partial.rows.length,3);assert(partial.rows.every(r=>r.weight_g===null&&r.historical_points===null));
+const gp2010=(await get('/api/gp?year=2010&discipline=Spinning')).archive;assert.equal(gp2010.reduce((n,t)=>n+t.rows.length,0),46);const gp2009=(await get('/api/gp?year=2009&discipline=Spinning')).archive;assert.equal(gp2009.reduce((n,t)=>n+t.rows.length,0),10);
 assert.deepEqual(errors,[]);
-await browser.close();browser=null;await new Promise(r=>app.server.close(r));app.db.close();app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,1323);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rank_only_rows').get().n,24);console.log('PASS archive 738 results, 86 GP rows, fractional ties, rank-only, Chromium and reimport');
+await browser.close();browser=null;await new Promise(r=>app.server.close(r));app.db.close();app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,1454);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rank_only_rows').get().n,46);console.log('PASS archive 869 results, 216 GP rows, fractional ties, rank-only, Chromium and reimport');
 }finally{if(browser)await browser.close();if(app){if(app.server.listening)await new Promise(r=>app.server.close(r));try{app.db.close()}catch{}}fs.rmSync(dir,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exitCode=1});
