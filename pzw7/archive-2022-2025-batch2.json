@@ -2984,6 +2984,335 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2026-10-10-serock-team",
+      "title": "Teamowe GPx Koła nr 7 – Serock",
+      "event_date": "2026-10-10",
+      "venue": "Serock",
+      "discipline": "Spinning teamowy",
+      "source_url": "https://pzw7.pzw.pl/szczegoly-artykulu/teamowe-zawody-spinningowe-kola-nr-7-wyniki_TpJa0ZFfI3iUUSe8viev",
+      "gp": true,
+      "note": "9 teamów, 18 zawodników. Wynik i miejsce wspólne dla obu członków; brak indywidualnych wag. Nie naliczono punktów rocznej klasyfikacji.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – wyniki teamów",
+          "headers": [
+            "Miejsce teamu",
+            "Zawodnik",
+            "Partner",
+            "Punkty teamu"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel Sobczak",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": 12250,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "1",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "12250"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam Dąbrowski",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": 12250,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "1",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "12250"
+              ]
+            },
+            {
+              "first_name": "Robert",
+              "last_name": "Zieliński",
+              "source": "Robert Zieliński",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": 8310,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "2",
+                "Robert Zieliński",
+                "Piotr Nowakowski",
+                "8310"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "Piotr Nowakowski",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": 8310,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "2",
+                "Piotr Nowakowski",
+                "Robert Zieliński",
+                "8310"
+              ]
+            },
+            {
+              "first_name": "Henryk",
+              "last_name": "Lipski",
+              "source": "Henryk Lipski",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": 5070,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "3",
+                "Henryk Lipski",
+                "Witold Janiak",
+                "5070"
+              ]
+            },
+            {
+              "first_name": "Witold",
+              "last_name": "Janiak",
+              "source": "Witold Janiak",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": 5070,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "3",
+                "Witold Janiak",
+                "Henryk Lipski",
+                "5070"
+              ]
+            },
+            {
+              "first_name": "Ernest",
+              "last_name": "Domagała",
+              "source": "Ernest Domagała",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": null,
+              "points": 2170,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "4",
+                "Ernest Domagała",
+                "Artur Woźniak",
+                "2170"
+              ]
+            },
+            {
+              "first_name": "Artur",
+              "last_name": "Woźniak",
+              "source": "Artur Woźniak",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": null,
+              "points": 2170,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "4",
+                "Artur Woźniak",
+                "Ernest Domagała",
+                "2170"
+              ]
+            },
+            {
+              "first_name": "Ireneusz",
+              "last_name": "Wiercioch",
+              "source": "Ireneusz Wiercioch",
+              "round_key": "overall",
+              "placing": 5,
+              "weight_g": null,
+              "points": 1880,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "5",
+                "Ireneusz Wiercioch",
+                "Paweł Elert",
+                "1880"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Elert",
+              "source": "Paweł Elert",
+              "round_key": "overall",
+              "placing": 5,
+              "weight_g": null,
+              "points": 1880,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "5",
+                "Paweł Elert",
+                "Ireneusz Wiercioch",
+                "1880"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Jacek Dorant",
+              "round_key": "overall",
+              "placing": 6,
+              "weight_g": null,
+              "points": 1740,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "6",
+                "Jacek Dorant",
+                "Andrzej Dorant",
+                "1740"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Dorant",
+              "source": "Andrzej Dorant",
+              "round_key": "overall",
+              "placing": 6,
+              "weight_g": null,
+              "points": 1740,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "6",
+                "Andrzej Dorant",
+                "Jacek Dorant",
+                "1740"
+              ]
+            },
+            {
+              "first_name": "Robert",
+              "last_name": "Hankiewicz",
+              "source": "Robert Hankiewicz",
+              "round_key": "overall",
+              "placing": 7,
+              "weight_g": null,
+              "points": 1430,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "7",
+                "Robert Hankiewicz",
+                "Robert Kozłowski",
+                "1430"
+              ]
+            },
+            {
+              "first_name": "Robert",
+              "last_name": "Kozłowski",
+              "source": "Robert Kozłowski",
+              "round_key": "overall",
+              "placing": 7,
+              "weight_g": null,
+              "points": 1430,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "7",
+                "Robert Kozłowski",
+                "Robert Hankiewicz",
+                "1430"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Srebnik",
+              "source": "Marek Srebnik",
+              "round_key": "overall",
+              "placing": 8,
+              "weight_g": null,
+              "points": 1000,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "8",
+                "Marek Srebnik",
+                "Waldemar Kukuła",
+                "1000"
+              ]
+            },
+            {
+              "first_name": "Waldemar",
+              "last_name": "Kukuła",
+              "source": "Waldemar Kukuła",
+              "round_key": "overall",
+              "placing": 8,
+              "weight_g": null,
+              "points": 1000,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "8",
+                "Waldemar Kukuła",
+                "Marek Srebnik",
+                "1000"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Jan Frąckiewicz",
+              "round_key": "overall",
+              "placing": 9,
+              "weight_g": null,
+              "points": 760,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "9",
+                "Jan Frąckiewicz",
+                "Ireneusz Jakubowski",
+                "760"
+              ]
+            },
+            {
+              "first_name": "Ireneusz",
+              "last_name": "Jakubowski",
+              "source": "Ireneusz Jakubowski",
+              "round_key": "overall",
+              "placing": 9,
+              "weight_g": null,
+              "points": 760,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "9",
+                "Ireneusz Jakubowski",
+                "Jan Frąckiewicz",
+                "760"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "classifications": []
