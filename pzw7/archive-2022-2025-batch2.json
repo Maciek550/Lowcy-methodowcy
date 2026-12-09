@@ -16359,6 +16359,3161 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2023-10-28-okreg-team",
+      "title": "II Zawody Spinningowe Teamów GPx Okręgu – reprezentanci Koła 7 (28–29.10.2023)",
+      "event_date": "2023-10-28",
+      "venue": "Nie ustalono z protokołu",
+      "discipline": "Spinning teamowy",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-7534.pdf",
+      "gp": false,
+      "note": "Wyniki wszystkich 4 teamów oznaczonych jako Koło 7 w klasyfikacji 37 teamów. Nie wliczać do GPx Koła. Wyniki drużynowe powiązane z oboma zawodnikami; nie sumować ich podwójnie. Puste pola długości zachowano. Termin z protokołu wyników.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – wyniki teamów Koła 7",
+          "headers": [
+            "Lp. źródłowe",
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "T1 najdłuższa [cm]",
+            "T1 punkty",
+            "T1 punkty sektorowe",
+            "T2 najdłuższa [cm]",
+            "T2 punkty",
+            "T2 punkty sektorowe",
+            "Najdłuższa [cm]",
+            "Punkty razem",
+            "Suma punktów sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Sobczak Daniel",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": 11650,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "1",
+                "1",
+                "Koło 7 Warszawa Ochota",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "75",
+                "7600",
+                "1,0",
+                "56",
+                "4050",
+                "2,0",
+                "75",
+                "11650",
+                "3,0"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Dąbrowski Adam",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": 11650,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "1",
+                "1",
+                "Koło 7 Warszawa Ochota",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "75",
+                "7600",
+                "1,0",
+                "56",
+                "4050",
+                "2,0",
+                "75",
+                "11650",
+                "3,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "overall",
+              "placing": 16,
+              "weight_g": null,
+              "points": 3940,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "16",
+                "16",
+                "Koło 7 Warszawa Ochota III",
+                "Piotr Kozak",
+                "Monika Urbańska",
+                "69",
+                "3540",
+                "7,0",
+                "28",
+                "400",
+                "28,0",
+                "69",
+                "3940",
+                "35,0"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "Urbańska Monika",
+              "round_key": "overall",
+              "placing": 16,
+              "weight_g": null,
+              "points": 3940,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "16",
+                "16",
+                "Koło 7 Warszawa Ochota III",
+                "Monika Urbańska",
+                "Piotr Kozak",
+                "69",
+                "3540",
+                "7,0",
+                "28",
+                "400",
+                "28,0",
+                "69",
+                "3940",
+                "35,0"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "Kucharczuk Paweł",
+              "round_key": "overall",
+              "placing": 22,
+              "weight_g": null,
+              "points": 2080,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "22",
+                "22",
+                "Koło 7 Warszawa Ochota I",
+                "Paweł Kucharczuk",
+                "Sebastian Skwarski",
+                "46",
+                "840",
+                "23,0",
+                "49",
+                "1240",
+                "19,0",
+                "49",
+                "2080",
+                "42,0"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "Skwarski Sebastian",
+              "round_key": "overall",
+              "placing": 22,
+              "weight_g": null,
+              "points": 2080,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "22",
+                "22",
+                "Koło 7 Warszawa Ochota I",
+                "Sebastian Skwarski",
+                "Paweł Kucharczuk",
+                "46",
+                "840",
+                "23,0",
+                "49",
+                "1240",
+                "19,0",
+                "49",
+                "2080",
+                "42,0"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Frąckiewicz Jan",
+              "round_key": "overall",
+              "placing": 36,
+              "weight_g": null,
+              "points": 140,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "36",
+                "36",
+                "Koło 7 Warszawa Ochota II",
+                "Jan Frąckiewicz",
+                "Remigiusz Tyszkiewicz",
+                "22",
+                "140",
+                "33,0",
+                "",
+                "0",
+                "37,0",
+                "22",
+                "140",
+                "70,0"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Tyszkiewicz Remigiusz",
+              "round_key": "overall",
+              "placing": 36,
+              "weight_g": null,
+              "points": 140,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "36",
+                "36",
+                "Koło 7 Warszawa Ochota II",
+                "Remigiusz Tyszkiewicz",
+                "Jan Frąckiewicz",
+                "22",
+                "140",
+                "33,0",
+                "",
+                "0",
+                "37,0",
+                "22",
+                "140",
+                "70,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki teamów Koła 7",
+          "headers": [
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Najdłuższa [cm]",
+            "Punkty teamu",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Sobczak Daniel",
+              "round_key": "T1",
+              "placing": 1,
+              "weight_g": null,
+              "points": 7600,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "75",
+                "7600",
+                "1,0"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Dąbrowski Adam",
+              "round_key": "T1",
+              "placing": 1,
+              "weight_g": null,
+              "points": 7600,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "75",
+                "7600",
+                "1,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "T1",
+              "placing": 7,
+              "weight_g": null,
+              "points": 3540,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota III",
+                "Piotr Kozak",
+                "Monika Urbańska",
+                "69",
+                "3540",
+                "7,0"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "Urbańska Monika",
+              "round_key": "T1",
+              "placing": 7,
+              "weight_g": null,
+              "points": 3540,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota III",
+                "Monika Urbańska",
+                "Piotr Kozak",
+                "69",
+                "3540",
+                "7,0"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "Kucharczuk Paweł",
+              "round_key": "T1",
+              "placing": 23,
+              "weight_g": null,
+              "points": 840,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota I",
+                "Paweł Kucharczuk",
+                "Sebastian Skwarski",
+                "46",
+                "840",
+                "23,0"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "Skwarski Sebastian",
+              "round_key": "T1",
+              "placing": 23,
+              "weight_g": null,
+              "points": 840,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota I",
+                "Sebastian Skwarski",
+                "Paweł Kucharczuk",
+                "46",
+                "840",
+                "23,0"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Frąckiewicz Jan",
+              "round_key": "T1",
+              "placing": 33,
+              "weight_g": null,
+              "points": 140,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota II",
+                "Jan Frąckiewicz",
+                "Remigiusz Tyszkiewicz",
+                "22",
+                "140",
+                "33,0"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Tyszkiewicz Remigiusz",
+              "round_key": "T1",
+              "placing": 33,
+              "weight_g": null,
+              "points": 140,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota II",
+                "Remigiusz Tyszkiewicz",
+                "Jan Frąckiewicz",
+                "22",
+                "140",
+                "33,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki teamów Koła 7",
+          "headers": [
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Najdłuższa [cm]",
+            "Punkty teamu",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Sobczak Daniel",
+              "round_key": "T2",
+              "placing": 2,
+              "weight_g": null,
+              "points": 4050,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "56",
+                "4050",
+                "2,0"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Dąbrowski Adam",
+              "round_key": "T2",
+              "placing": 2,
+              "weight_g": null,
+              "points": 4050,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "56",
+                "4050",
+                "2,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "T2",
+              "placing": 28,
+              "weight_g": null,
+              "points": 400,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota III",
+                "Piotr Kozak",
+                "Monika Urbańska",
+                "28",
+                "400",
+                "28,0"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "Urbańska Monika",
+              "round_key": "T2",
+              "placing": 28,
+              "weight_g": null,
+              "points": 400,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota III",
+                "Monika Urbańska",
+                "Piotr Kozak",
+                "28",
+                "400",
+                "28,0"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "Kucharczuk Paweł",
+              "round_key": "T2",
+              "placing": 19,
+              "weight_g": null,
+              "points": 1240,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota I",
+                "Paweł Kucharczuk",
+                "Sebastian Skwarski",
+                "49",
+                "1240",
+                "19,0"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "Skwarski Sebastian",
+              "round_key": "T2",
+              "placing": 19,
+              "weight_g": null,
+              "points": 1240,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota I",
+                "Sebastian Skwarski",
+                "Paweł Kucharczuk",
+                "49",
+                "1240",
+                "19,0"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Frąckiewicz Jan",
+              "round_key": "T2",
+              "placing": 37,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota II",
+                "Jan Frąckiewicz",
+                "Remigiusz Tyszkiewicz",
+                "",
+                "0",
+                "37,0"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Tyszkiewicz Remigiusz",
+              "round_key": "T2",
+              "placing": 37,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota II",
+                "Remigiusz Tyszkiewicz",
+                "Jan Frąckiewicz",
+                "",
+                "0",
+                "37,0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2024-09-28-okreg-team",
+      "title": "I Zawody Spinningowe Teamów GPx Okręgu – reprezentanci Koła 7 (28–29.09.2024)",
+      "event_date": "2024-09-28",
+      "venue": "Zalew Zegrzyński – Serock",
+      "discipline": "Spinning teamowy",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-8150.pdf",
+      "gp": false,
+      "note": "Wyniki wszystkich 5 teamów oznaczonych jako Koło 7 w klasyfikacji 53 teamów. Nie wliczać do GPx Koła. Wyniki drużynowe powiązane z oboma zawodnikami; nie sumować ich podwójnie. Puste pola długości zachowano. Termin i miejsce według aktualizacji terminarza OMPZW: https://ompzw.pl/files/filesfile/1/file-7916.pdf.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – wyniki teamów Koła 7",
+          "headers": [
+            "Lp. źródłowe",
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "T1 najdłuższa [cm]",
+            "T1 punkty",
+            "T1 punkty sektorowe",
+            "T2 najdłuższa [cm]",
+            "T2 punkty",
+            "T2 punkty sektorowe",
+            "Najdłuższa [cm]",
+            "Punkty razem",
+            "Suma punktów sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Sobczak Daniel",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": 13030,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "2",
+                "2",
+                "Koło 7 Warszawa Ochota",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "60",
+                "5600",
+                "7,0",
+                "53",
+                "7430",
+                "3,0",
+                "60",
+                "13030",
+                "10,0"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Dąbrowski Adam",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": 13030,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "2",
+                "2",
+                "Koło 7 Warszawa Ochota",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "60",
+                "5600",
+                "7,0",
+                "53",
+                "7430",
+                "3,0",
+                "60",
+                "13030",
+                "10,0"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Elert",
+              "source": "Elert Paweł",
+              "round_key": "overall",
+              "placing": 19,
+              "weight_g": null,
+              "points": 8000,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "19",
+                "19",
+                "Koło 7 Warszawa Ochota VI",
+                "Paweł Elert",
+                "Tomasz Kordys",
+                "58",
+                "7310",
+                "4,0",
+                "45",
+                "690",
+                "35,0",
+                "58",
+                "8000",
+                "39,0"
+              ]
+            },
+            {
+              "first_name": "Tomasz",
+              "last_name": "Kordys",
+              "source": "Kordys Tomasz",
+              "round_key": "overall",
+              "placing": 19,
+              "weight_g": null,
+              "points": 8000,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "19",
+                "19",
+                "Koło 7 Warszawa Ochota VI",
+                "Tomasz Kordys",
+                "Paweł Elert",
+                "58",
+                "7310",
+                "4,0",
+                "45",
+                "690",
+                "35,0",
+                "58",
+                "8000",
+                "39,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "overall",
+              "placing": 21,
+              "weight_g": null,
+              "points": 5320,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "21",
+                "21",
+                "Koło 7 Warszawa Ochota III",
+                "Piotr Kozak",
+                "Monika Urbańska",
+                "64",
+                "3000",
+                "20,0",
+                "56",
+                "2320",
+                "20,0",
+                "64",
+                "5320",
+                "40,0"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "Urbańska Monika",
+              "round_key": "overall",
+              "placing": 21,
+              "weight_g": null,
+              "points": 5320,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "21",
+                "21",
+                "Koło 7 Warszawa Ochota III",
+                "Monika Urbańska",
+                "Piotr Kozak",
+                "64",
+                "3000",
+                "20,0",
+                "56",
+                "2320",
+                "20,0",
+                "64",
+                "5320",
+                "40,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Anasik",
+              "source": "Anasik Piotr",
+              "round_key": "overall",
+              "placing": 26,
+              "weight_g": null,
+              "points": 4090,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "26",
+                "26",
+                "Koło 7 Warszawa Ochota V",
+                "Piotr Anasik",
+                "Jan Okolus",
+                "61",
+                "3440",
+                "16,0",
+                "47",
+                "650",
+                "37,0",
+                "61",
+                "4090",
+                "53,0"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Okolus",
+              "source": "Okolus Jan",
+              "round_key": "overall",
+              "placing": 26,
+              "weight_g": null,
+              "points": 4090,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "26",
+                "26",
+                "Koło 7 Warszawa Ochota V",
+                "Jan Okolus",
+                "Piotr Anasik",
+                "61",
+                "3440",
+                "16,0",
+                "47",
+                "650",
+                "37,0",
+                "61",
+                "4090",
+                "53,0"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Frąckiewicz Jan",
+              "round_key": "overall",
+              "placing": 28,
+              "weight_g": null,
+              "points": 3340,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "28",
+                "28",
+                "Koło 7 Warszawa Ochota II",
+                "Jan Frąckiewicz",
+                "Remigiusz Tyszkiewicz",
+                "34",
+                "800",
+                "42,0",
+                "53",
+                "2540",
+                "17,0",
+                "53",
+                "3340",
+                "59,0"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Tyszkiewicz Remigiusz",
+              "round_key": "overall",
+              "placing": 28,
+              "weight_g": null,
+              "points": 3340,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "28",
+                "28",
+                "Koło 7 Warszawa Ochota II",
+                "Remigiusz Tyszkiewicz",
+                "Jan Frąckiewicz",
+                "34",
+                "800",
+                "42,0",
+                "53",
+                "2540",
+                "17,0",
+                "53",
+                "3340",
+                "59,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki teamów Koła 7",
+          "headers": [
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Najdłuższa [cm]",
+            "Punkty teamu",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Sobczak Daniel",
+              "round_key": "T1",
+              "placing": 7,
+              "weight_g": null,
+              "points": 5600,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "60",
+                "5600",
+                "7,0"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Dąbrowski Adam",
+              "round_key": "T1",
+              "placing": 7,
+              "weight_g": null,
+              "points": 5600,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "60",
+                "5600",
+                "7,0"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Elert",
+              "source": "Elert Paweł",
+              "round_key": "T1",
+              "placing": 4,
+              "weight_g": null,
+              "points": 7310,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota VI",
+                "Paweł Elert",
+                "Tomasz Kordys",
+                "58",
+                "7310",
+                "4,0"
+              ]
+            },
+            {
+              "first_name": "Tomasz",
+              "last_name": "Kordys",
+              "source": "Kordys Tomasz",
+              "round_key": "T1",
+              "placing": 4,
+              "weight_g": null,
+              "points": 7310,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota VI",
+                "Tomasz Kordys",
+                "Paweł Elert",
+                "58",
+                "7310",
+                "4,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "T1",
+              "placing": 20,
+              "weight_g": null,
+              "points": 3000,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota III",
+                "Piotr Kozak",
+                "Monika Urbańska",
+                "64",
+                "3000",
+                "20,0"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "Urbańska Monika",
+              "round_key": "T1",
+              "placing": 20,
+              "weight_g": null,
+              "points": 3000,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota III",
+                "Monika Urbańska",
+                "Piotr Kozak",
+                "64",
+                "3000",
+                "20,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Anasik",
+              "source": "Anasik Piotr",
+              "round_key": "T1",
+              "placing": 16,
+              "weight_g": null,
+              "points": 3440,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota V",
+                "Piotr Anasik",
+                "Jan Okolus",
+                "61",
+                "3440",
+                "16,0"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Okolus",
+              "source": "Okolus Jan",
+              "round_key": "T1",
+              "placing": 16,
+              "weight_g": null,
+              "points": 3440,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota V",
+                "Jan Okolus",
+                "Piotr Anasik",
+                "61",
+                "3440",
+                "16,0"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Frąckiewicz Jan",
+              "round_key": "T1",
+              "placing": 42,
+              "weight_g": null,
+              "points": 800,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota II",
+                "Jan Frąckiewicz",
+                "Remigiusz Tyszkiewicz",
+                "34",
+                "800",
+                "42,0"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Tyszkiewicz Remigiusz",
+              "round_key": "T1",
+              "placing": 42,
+              "weight_g": null,
+              "points": 800,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota II",
+                "Remigiusz Tyszkiewicz",
+                "Jan Frąckiewicz",
+                "34",
+                "800",
+                "42,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki teamów Koła 7",
+          "headers": [
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Najdłuższa [cm]",
+            "Punkty teamu",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Sobczak Daniel",
+              "round_key": "T2",
+              "placing": 3,
+              "weight_g": null,
+              "points": 7430,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "53",
+                "7430",
+                "3,0"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Dąbrowski Adam",
+              "round_key": "T2",
+              "placing": 3,
+              "weight_g": null,
+              "points": 7430,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "53",
+                "7430",
+                "3,0"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Elert",
+              "source": "Elert Paweł",
+              "round_key": "T2",
+              "placing": 35,
+              "weight_g": null,
+              "points": 690,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota VI",
+                "Paweł Elert",
+                "Tomasz Kordys",
+                "45",
+                "690",
+                "35,0"
+              ]
+            },
+            {
+              "first_name": "Tomasz",
+              "last_name": "Kordys",
+              "source": "Kordys Tomasz",
+              "round_key": "T2",
+              "placing": 35,
+              "weight_g": null,
+              "points": 690,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota VI",
+                "Tomasz Kordys",
+                "Paweł Elert",
+                "45",
+                "690",
+                "35,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "T2",
+              "placing": 20,
+              "weight_g": null,
+              "points": 2320,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota III",
+                "Piotr Kozak",
+                "Monika Urbańska",
+                "56",
+                "2320",
+                "20,0"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "Urbańska Monika",
+              "round_key": "T2",
+              "placing": 20,
+              "weight_g": null,
+              "points": 2320,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota III",
+                "Monika Urbańska",
+                "Piotr Kozak",
+                "56",
+                "2320",
+                "20,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Anasik",
+              "source": "Anasik Piotr",
+              "round_key": "T2",
+              "placing": 37,
+              "weight_g": null,
+              "points": 650,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota V",
+                "Piotr Anasik",
+                "Jan Okolus",
+                "47",
+                "650",
+                "37,0"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Okolus",
+              "source": "Okolus Jan",
+              "round_key": "T2",
+              "placing": 37,
+              "weight_g": null,
+              "points": 650,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota V",
+                "Jan Okolus",
+                "Piotr Anasik",
+                "47",
+                "650",
+                "37,0"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Frąckiewicz Jan",
+              "round_key": "T2",
+              "placing": 17,
+              "weight_g": null,
+              "points": 2540,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota II",
+                "Jan Frąckiewicz",
+                "Remigiusz Tyszkiewicz",
+                "53",
+                "2540",
+                "17,0"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Tyszkiewicz Remigiusz",
+              "round_key": "T2",
+              "placing": 17,
+              "weight_g": null,
+              "points": 2540,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota II",
+                "Remigiusz Tyszkiewicz",
+                "Jan Frąckiewicz",
+                "53",
+                "2540",
+                "17,0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2024-10-26-okreg-team",
+      "title": "II Zawody Spinningowe Teamów GPx Okręgu – reprezentanci Koła 7 (26–27.10.2024)",
+      "event_date": "2024-10-26",
+      "venue": "Zalew Zegrzyński – Serock",
+      "discipline": "Spinning teamowy",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-8214.pdf",
+      "gp": false,
+      "note": "Wyniki wszystkich 5 teamów oznaczonych jako Koło 7 w klasyfikacji 42 teamów. Nie wliczać do GPx Koła. Wyniki drużynowe powiązane z oboma zawodnikami; nie sumować ich podwójnie. Puste pola długości zachowano. Termin i miejsce według aktualizacji terminarza OMPZW: https://ompzw.pl/files/filesfile/1/file-7916.pdf.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – wyniki teamów Koła 7",
+          "headers": [
+            "Lp. źródłowe",
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "T1 najdłuższa [cm]",
+            "T1 punkty",
+            "T1 punkty sektorowe",
+            "T2 najdłuższa [cm]",
+            "T2 punkty",
+            "T2 punkty sektorowe",
+            "Najdłuższa [cm]",
+            "Punkty razem",
+            "Suma punktów sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": 11600,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "2",
+                "2",
+                "Koło 7 Warszawa Ochota III",
+                "Piotr Kozak",
+                "Monika Urbańska",
+                "75",
+                "7900",
+                "1,0",
+                "66",
+                "3700",
+                "6,0",
+                "75",
+                "11600",
+                "7,0"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "Urbańska Monika",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": 11600,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "2",
+                "2",
+                "Koło 7 Warszawa Ochota III",
+                "Monika Urbańska",
+                "Piotr Kozak",
+                "75",
+                "7900",
+                "1,0",
+                "66",
+                "3700",
+                "6,0",
+                "75",
+                "11600",
+                "7,0"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Sobczak Daniel",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": 10300,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "3",
+                "3",
+                "Koło 7 Warszawa Ochota",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "58",
+                "5350",
+                "7,0",
+                "67",
+                "4950",
+                "2,0",
+                "67",
+                "10300",
+                "9,0"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Dąbrowski Adam",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": 10300,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "3",
+                "3",
+                "Koło 7 Warszawa Ochota",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "58",
+                "5350",
+                "7,0",
+                "67",
+                "4950",
+                "2,0",
+                "67",
+                "10300",
+                "9,0"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Elert",
+              "source": "Elert Paweł",
+              "round_key": "overall",
+              "placing": 14,
+              "weight_g": null,
+              "points": 5420,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "14",
+                "14",
+                "Koło 7 Warszawa Ochota VI",
+                "Paweł Elert",
+                "Tomasz Kordys",
+                "52",
+                "3540",
+                "15,0",
+                "53",
+                "1880",
+                "17,0",
+                "53",
+                "5420",
+                "32,0"
+              ]
+            },
+            {
+              "first_name": "Tomasz",
+              "last_name": "Kordys",
+              "source": "Kordys Tomasz",
+              "round_key": "overall",
+              "placing": 14,
+              "weight_g": null,
+              "points": 5420,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "14",
+                "14",
+                "Koło 7 Warszawa Ochota VI",
+                "Tomasz Kordys",
+                "Paweł Elert",
+                "52",
+                "3540",
+                "15,0",
+                "53",
+                "1880",
+                "17,0",
+                "53",
+                "5420",
+                "32,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Anasik",
+              "source": "Anasik Piotr",
+              "round_key": "overall",
+              "placing": 28,
+              "weight_g": null,
+              "points": 2450,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "28",
+                "28",
+                "Koło 7 Warszawa Ochota V",
+                "Piotr Anasik",
+                "Jan Okolus",
+                "49",
+                "1250",
+                "32,0",
+                "58",
+                "1200",
+                "23,0",
+                "58",
+                "2450",
+                "55,0"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Okolus",
+              "source": "Okolus Jan",
+              "round_key": "overall",
+              "placing": 28,
+              "weight_g": null,
+              "points": 2450,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "28",
+                "28",
+                "Koło 7 Warszawa Ochota V",
+                "Jan Okolus",
+                "Piotr Anasik",
+                "49",
+                "1250",
+                "32,0",
+                "58",
+                "1200",
+                "23,0",
+                "58",
+                "2450",
+                "55,0"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Frąckiewicz Jan",
+              "round_key": "overall",
+              "placing": 40,
+              "weight_g": null,
+              "points": 200,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "40",
+                "40",
+                "Koło 7 Warszawa Ochota II",
+                "Jan Frąckiewicz",
+                "Remigiusz Tyszkiewicz",
+                "25",
+                "200",
+                "40,0",
+                "",
+                "0",
+                "42,0",
+                "25",
+                "200",
+                "82,0"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Tyszkiewicz Remigiusz",
+              "round_key": "overall",
+              "placing": 40,
+              "weight_g": null,
+              "points": 200,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "40",
+                "40",
+                "Koło 7 Warszawa Ochota II",
+                "Remigiusz Tyszkiewicz",
+                "Jan Frąckiewicz",
+                "25",
+                "200",
+                "40,0",
+                "",
+                "0",
+                "42,0",
+                "25",
+                "200",
+                "82,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki teamów Koła 7",
+          "headers": [
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Najdłuższa [cm]",
+            "Punkty teamu",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "T1",
+              "placing": 1,
+              "weight_g": null,
+              "points": 7900,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota III",
+                "Piotr Kozak",
+                "Monika Urbańska",
+                "75",
+                "7900",
+                "1,0"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "Urbańska Monika",
+              "round_key": "T1",
+              "placing": 1,
+              "weight_g": null,
+              "points": 7900,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota III",
+                "Monika Urbańska",
+                "Piotr Kozak",
+                "75",
+                "7900",
+                "1,0"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Sobczak Daniel",
+              "round_key": "T1",
+              "placing": 7,
+              "weight_g": null,
+              "points": 5350,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "58",
+                "5350",
+                "7,0"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Dąbrowski Adam",
+              "round_key": "T1",
+              "placing": 7,
+              "weight_g": null,
+              "points": 5350,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "58",
+                "5350",
+                "7,0"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Elert",
+              "source": "Elert Paweł",
+              "round_key": "T1",
+              "placing": 15,
+              "weight_g": null,
+              "points": 3540,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota VI",
+                "Paweł Elert",
+                "Tomasz Kordys",
+                "52",
+                "3540",
+                "15,0"
+              ]
+            },
+            {
+              "first_name": "Tomasz",
+              "last_name": "Kordys",
+              "source": "Kordys Tomasz",
+              "round_key": "T1",
+              "placing": 15,
+              "weight_g": null,
+              "points": 3540,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota VI",
+                "Tomasz Kordys",
+                "Paweł Elert",
+                "52",
+                "3540",
+                "15,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Anasik",
+              "source": "Anasik Piotr",
+              "round_key": "T1",
+              "placing": 32,
+              "weight_g": null,
+              "points": 1250,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota V",
+                "Piotr Anasik",
+                "Jan Okolus",
+                "49",
+                "1250",
+                "32,0"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Okolus",
+              "source": "Okolus Jan",
+              "round_key": "T1",
+              "placing": 32,
+              "weight_g": null,
+              "points": 1250,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota V",
+                "Jan Okolus",
+                "Piotr Anasik",
+                "49",
+                "1250",
+                "32,0"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Frąckiewicz Jan",
+              "round_key": "T1",
+              "placing": 40,
+              "weight_g": null,
+              "points": 200,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota II",
+                "Jan Frąckiewicz",
+                "Remigiusz Tyszkiewicz",
+                "25",
+                "200",
+                "40,0"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Tyszkiewicz Remigiusz",
+              "round_key": "T1",
+              "placing": 40,
+              "weight_g": null,
+              "points": 200,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota II",
+                "Remigiusz Tyszkiewicz",
+                "Jan Frąckiewicz",
+                "25",
+                "200",
+                "40,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki teamów Koła 7",
+          "headers": [
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Najdłuższa [cm]",
+            "Punkty teamu",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "T2",
+              "placing": 6,
+              "weight_g": null,
+              "points": 3700,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota III",
+                "Piotr Kozak",
+                "Monika Urbańska",
+                "66",
+                "3700",
+                "6,0"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "Urbańska Monika",
+              "round_key": "T2",
+              "placing": 6,
+              "weight_g": null,
+              "points": 3700,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota III",
+                "Monika Urbańska",
+                "Piotr Kozak",
+                "66",
+                "3700",
+                "6,0"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Sobczak Daniel",
+              "round_key": "T2",
+              "placing": 2,
+              "weight_g": null,
+              "points": 4950,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "67",
+                "4950",
+                "2,0"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Dąbrowski Adam",
+              "round_key": "T2",
+              "placing": 2,
+              "weight_g": null,
+              "points": 4950,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "67",
+                "4950",
+                "2,0"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Elert",
+              "source": "Elert Paweł",
+              "round_key": "T2",
+              "placing": 17,
+              "weight_g": null,
+              "points": 1880,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota VI",
+                "Paweł Elert",
+                "Tomasz Kordys",
+                "53",
+                "1880",
+                "17,0"
+              ]
+            },
+            {
+              "first_name": "Tomasz",
+              "last_name": "Kordys",
+              "source": "Kordys Tomasz",
+              "round_key": "T2",
+              "placing": 17,
+              "weight_g": null,
+              "points": 1880,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota VI",
+                "Tomasz Kordys",
+                "Paweł Elert",
+                "53",
+                "1880",
+                "17,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Anasik",
+              "source": "Anasik Piotr",
+              "round_key": "T2",
+              "placing": 23,
+              "weight_g": null,
+              "points": 1200,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota V",
+                "Piotr Anasik",
+                "Jan Okolus",
+                "58",
+                "1200",
+                "23,0"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Okolus",
+              "source": "Okolus Jan",
+              "round_key": "T2",
+              "placing": 23,
+              "weight_g": null,
+              "points": 1200,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota V",
+                "Jan Okolus",
+                "Piotr Anasik",
+                "58",
+                "1200",
+                "23,0"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Frąckiewicz Jan",
+              "round_key": "T2",
+              "placing": 42,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota II",
+                "Jan Frąckiewicz",
+                "Remigiusz Tyszkiewicz",
+                "",
+                "0",
+                "42,0"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Tyszkiewicz Remigiusz",
+              "round_key": "T2",
+              "placing": 42,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota II",
+                "Remigiusz Tyszkiewicz",
+                "Jan Frąckiewicz",
+                "",
+                "0",
+                "42,0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2025-09-27-okreg-team",
+      "title": "I Zawody Spinningowe Teamów GPx Okręgu – reprezentanci Koła 7 (27–28.09.2025)",
+      "event_date": "2025-09-27",
+      "venue": "Zalew Zegrzyński – Serock",
+      "discipline": "Spinning teamowy",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-8705.pdf",
+      "gp": false,
+      "note": "Wyniki wszystkich 4 teamów oznaczonych jako Koło 7 w klasyfikacji 55 teamów. Nie wliczać do GPx Koła. Wyniki drużynowe powiązane z oboma zawodnikami; nie sumować ich podwójnie. Puste pola długości zachowano. Termin i miejsce według terminarza OMPZW: https://ompzw.pl/files/filesfile/1/file-8273.pdf.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – wyniki teamów Koła 7",
+          "headers": [
+            "Lp. źródłowe",
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "T1 najdłuższa [cm]",
+            "T1 punkty",
+            "T1 punkty sektorowe",
+            "T2 najdłuższa [cm]",
+            "T2 punkty",
+            "T2 punkty sektorowe",
+            "Najdłuższa [cm]",
+            "Punkty razem",
+            "Suma punktów sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Sobczak Daniel",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": 12310,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "2",
+                "2",
+                "Koło 7 Warszawa Ochota",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "64",
+                "7100",
+                "5,0",
+                "61",
+                "5210",
+                "6,0",
+                "64",
+                "12310",
+                "11,0"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Dąbrowski Adam",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": 12310,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "2",
+                "2",
+                "Koło 7 Warszawa Ochota",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "64",
+                "7100",
+                "5,0",
+                "61",
+                "5210",
+                "6,0",
+                "64",
+                "12310",
+                "11,0"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Elert",
+              "source": "Elert Paweł",
+              "round_key": "overall",
+              "placing": 9,
+              "weight_g": null,
+              "points": 7240,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "9",
+                "9",
+                "Koło 7 Warszawa Ochota VI",
+                "Paweł Elert",
+                "Tomasz Kordys",
+                "59",
+                "2490",
+                "26,0",
+                "67",
+                "4750",
+                "7,0",
+                "67",
+                "7240",
+                "33,0"
+              ]
+            },
+            {
+              "first_name": "Tomasz",
+              "last_name": "Kordys",
+              "source": "Kordys Tomasz",
+              "round_key": "overall",
+              "placing": 9,
+              "weight_g": null,
+              "points": 7240,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "9",
+                "9",
+                "Koło 7 Warszawa Ochota VI",
+                "Tomasz Kordys",
+                "Paweł Elert",
+                "59",
+                "2490",
+                "26,0",
+                "67",
+                "4750",
+                "7,0",
+                "67",
+                "7240",
+                "33,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "overall",
+              "placing": 28,
+              "weight_g": null,
+              "points": 4890,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "28",
+                "28",
+                "Koło 7 Warszawa Ochota III",
+                "Piotr Kozak",
+                "Monika Urbańska",
+                "51",
+                "3270",
+                "20,0",
+                "46",
+                "1620",
+                "33,0",
+                "51",
+                "4890",
+                "53,0"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "Urbańska Monika",
+              "round_key": "overall",
+              "placing": 28,
+              "weight_g": null,
+              "points": 4890,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "28",
+                "28",
+                "Koło 7 Warszawa Ochota III",
+                "Monika Urbańska",
+                "Piotr Kozak",
+                "51",
+                "3270",
+                "20,0",
+                "46",
+                "1620",
+                "33,0",
+                "51",
+                "4890",
+                "53,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Anasik",
+              "source": "Anasik Piotr",
+              "round_key": "overall",
+              "placing": 31,
+              "weight_g": null,
+              "points": 5190,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "31",
+                "31",
+                "Koło 7 Warszawa Ochota V",
+                "Piotr Anasik",
+                "Jan Okolus",
+                "54",
+                "950",
+                "44,0",
+                "56",
+                "4240",
+                "11,0",
+                "56",
+                "5190",
+                "55,0"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Okolus",
+              "source": "Okolus Jan",
+              "round_key": "overall",
+              "placing": 31,
+              "weight_g": null,
+              "points": 5190,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "31",
+                "31",
+                "Koło 7 Warszawa Ochota V",
+                "Jan Okolus",
+                "Piotr Anasik",
+                "54",
+                "950",
+                "44,0",
+                "56",
+                "4240",
+                "11,0",
+                "56",
+                "5190",
+                "55,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki teamów Koła 7",
+          "headers": [
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Najdłuższa [cm]",
+            "Punkty teamu",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Sobczak Daniel",
+              "round_key": "T1",
+              "placing": 5,
+              "weight_g": null,
+              "points": 7100,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "64",
+                "7100",
+                "5,0"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Dąbrowski Adam",
+              "round_key": "T1",
+              "placing": 5,
+              "weight_g": null,
+              "points": 7100,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "64",
+                "7100",
+                "5,0"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Elert",
+              "source": "Elert Paweł",
+              "round_key": "T1",
+              "placing": 26,
+              "weight_g": null,
+              "points": 2490,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota VI",
+                "Paweł Elert",
+                "Tomasz Kordys",
+                "59",
+                "2490",
+                "26,0"
+              ]
+            },
+            {
+              "first_name": "Tomasz",
+              "last_name": "Kordys",
+              "source": "Kordys Tomasz",
+              "round_key": "T1",
+              "placing": 26,
+              "weight_g": null,
+              "points": 2490,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota VI",
+                "Tomasz Kordys",
+                "Paweł Elert",
+                "59",
+                "2490",
+                "26,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "T1",
+              "placing": 20,
+              "weight_g": null,
+              "points": 3270,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota III",
+                "Piotr Kozak",
+                "Monika Urbańska",
+                "51",
+                "3270",
+                "20,0"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "Urbańska Monika",
+              "round_key": "T1",
+              "placing": 20,
+              "weight_g": null,
+              "points": 3270,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota III",
+                "Monika Urbańska",
+                "Piotr Kozak",
+                "51",
+                "3270",
+                "20,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Anasik",
+              "source": "Anasik Piotr",
+              "round_key": "T1",
+              "placing": 44,
+              "weight_g": null,
+              "points": 950,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota V",
+                "Piotr Anasik",
+                "Jan Okolus",
+                "54",
+                "950",
+                "44,0"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Okolus",
+              "source": "Okolus Jan",
+              "round_key": "T1",
+              "placing": 44,
+              "weight_g": null,
+              "points": 950,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota V",
+                "Jan Okolus",
+                "Piotr Anasik",
+                "54",
+                "950",
+                "44,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki teamów Koła 7",
+          "headers": [
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Najdłuższa [cm]",
+            "Punkty teamu",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Sobczak Daniel",
+              "round_key": "T2",
+              "placing": 6,
+              "weight_g": null,
+              "points": 5210,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "61",
+                "5210",
+                "6,0"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Dąbrowski Adam",
+              "round_key": "T2",
+              "placing": 6,
+              "weight_g": null,
+              "points": 5210,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "61",
+                "5210",
+                "6,0"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Elert",
+              "source": "Elert Paweł",
+              "round_key": "T2",
+              "placing": 7,
+              "weight_g": null,
+              "points": 4750,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota VI",
+                "Paweł Elert",
+                "Tomasz Kordys",
+                "67",
+                "4750",
+                "7,0"
+              ]
+            },
+            {
+              "first_name": "Tomasz",
+              "last_name": "Kordys",
+              "source": "Kordys Tomasz",
+              "round_key": "T2",
+              "placing": 7,
+              "weight_g": null,
+              "points": 4750,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota VI",
+                "Tomasz Kordys",
+                "Paweł Elert",
+                "67",
+                "4750",
+                "7,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "T2",
+              "placing": 33,
+              "weight_g": null,
+              "points": 1620,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota III",
+                "Piotr Kozak",
+                "Monika Urbańska",
+                "46",
+                "1620",
+                "33,0"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "Urbańska Monika",
+              "round_key": "T2",
+              "placing": 33,
+              "weight_g": null,
+              "points": 1620,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota III",
+                "Monika Urbańska",
+                "Piotr Kozak",
+                "46",
+                "1620",
+                "33,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Anasik",
+              "source": "Anasik Piotr",
+              "round_key": "T2",
+              "placing": 11,
+              "weight_g": null,
+              "points": 4240,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota V",
+                "Piotr Anasik",
+                "Jan Okolus",
+                "56",
+                "4240",
+                "11,0"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Okolus",
+              "source": "Okolus Jan",
+              "round_key": "T2",
+              "placing": 11,
+              "weight_g": null,
+              "points": 4240,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota V",
+                "Jan Okolus",
+                "Piotr Anasik",
+                "56",
+                "4240",
+                "11,0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2025-10-25-okreg-team",
+      "title": "II Zawody Spinningowe Teamów GPx Okręgu – reprezentanci Koła 7 (25–26.10.2025)",
+      "event_date": "2025-10-25",
+      "venue": "Zalew Zegrzyński – Serock",
+      "discipline": "Spinning teamowy",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-8790.pdf",
+      "gp": false,
+      "note": "Wyniki wszystkich 4 teamów oznaczonych jako Koło 7 w klasyfikacji 44 teamów. Nie wliczać do GPx Koła. Wyniki drużynowe powiązane z oboma zawodnikami; nie sumować ich podwójnie. Puste pola długości zachowano. Termin i miejsce według terminarza OMPZW: https://ompzw.pl/files/filesfile/1/file-8273.pdf.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – wyniki teamów Koła 7",
+          "headers": [
+            "Lp. źródłowe",
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "T1 najdłuższa [cm]",
+            "T1 punkty",
+            "T1 punkty sektorowe",
+            "T2 najdłuższa [cm]",
+            "T2 punkty",
+            "T2 punkty sektorowe",
+            "Najdłuższa [cm]",
+            "Punkty razem",
+            "Suma punktów sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Sobczak Daniel",
+              "round_key": "overall",
+              "placing": 11,
+              "weight_g": null,
+              "points": 9230,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "11",
+                "11",
+                "Koło 7 Warszawa Ochota",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "50",
+                "750",
+                "27,0",
+                "88",
+                "8480",
+                "1,0",
+                "88",
+                "9230",
+                "28,0"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Dąbrowski Adam",
+              "round_key": "overall",
+              "placing": 11,
+              "weight_g": null,
+              "points": 9230,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "11",
+                "11",
+                "Koło 7 Warszawa Ochota",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "50",
+                "750",
+                "27,0",
+                "88",
+                "8480",
+                "1,0",
+                "88",
+                "9230",
+                "28,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "overall",
+              "placing": 12,
+              "weight_g": null,
+              "points": 5830,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "12",
+                "12",
+                "Koło 7 Warszawa Ochota III",
+                "Piotr Kozak",
+                "Monika Urbańska",
+                "51",
+                "800",
+                "26,0",
+                "74",
+                "5030",
+                "3,0",
+                "74",
+                "5830",
+                "29,0"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "Urbańska Monika",
+              "round_key": "overall",
+              "placing": 12,
+              "weight_g": null,
+              "points": 5830,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "12",
+                "12",
+                "Koło 7 Warszawa Ochota III",
+                "Monika Urbańska",
+                "Piotr Kozak",
+                "51",
+                "800",
+                "26,0",
+                "74",
+                "5030",
+                "3,0",
+                "74",
+                "5830",
+                "29,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Anasik",
+              "source": "Anasik Piotr",
+              "round_key": "overall",
+              "placing": 40,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "40",
+                "40",
+                "Koło 7 Warszawa Ochota V",
+                "Piotr Anasik",
+                "Jan Okolus",
+                "",
+                "0",
+                "44,0",
+                "",
+                "0",
+                "44,0",
+                "0",
+                "0",
+                "88,0"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Okolus",
+              "source": "Okolus Jan",
+              "round_key": "overall",
+              "placing": 40,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "40",
+                "40",
+                "Koło 7 Warszawa Ochota V",
+                "Jan Okolus",
+                "Piotr Anasik",
+                "",
+                "0",
+                "44,0",
+                "",
+                "0",
+                "44,0",
+                "0",
+                "0",
+                "88,0"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Elert",
+              "source": "Elert Paweł",
+              "round_key": "overall",
+              "placing": 40,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "43",
+                "40",
+                "Koło 7 Warszawa Ochota VI",
+                "Paweł Elert",
+                "Tomasz Kordys",
+                "",
+                "0",
+                "44,0",
+                "",
+                "0",
+                "44,0",
+                "0",
+                "0",
+                "88,0"
+              ]
+            },
+            {
+              "first_name": "Tomasz",
+              "last_name": "Kordys",
+              "source": "Kordys Tomasz",
+              "round_key": "overall",
+              "placing": 40,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "43",
+                "40",
+                "Koło 7 Warszawa Ochota VI",
+                "Tomasz Kordys",
+                "Paweł Elert",
+                "",
+                "0",
+                "44,0",
+                "",
+                "0",
+                "44,0",
+                "0",
+                "0",
+                "88,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki teamów Koła 7",
+          "headers": [
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Najdłuższa [cm]",
+            "Punkty teamu",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Sobczak Daniel",
+              "round_key": "T1",
+              "placing": 27,
+              "weight_g": null,
+              "points": 750,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "50",
+                "750",
+                "27,0"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Dąbrowski Adam",
+              "round_key": "T1",
+              "placing": 27,
+              "weight_g": null,
+              "points": 750,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "50",
+                "750",
+                "27,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "T1",
+              "placing": 26,
+              "weight_g": null,
+              "points": 800,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota III",
+                "Piotr Kozak",
+                "Monika Urbańska",
+                "51",
+                "800",
+                "26,0"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "Urbańska Monika",
+              "round_key": "T1",
+              "placing": 26,
+              "weight_g": null,
+              "points": 800,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota III",
+                "Monika Urbańska",
+                "Piotr Kozak",
+                "51",
+                "800",
+                "26,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Anasik",
+              "source": "Anasik Piotr",
+              "round_key": "T1",
+              "placing": 44,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota V",
+                "Piotr Anasik",
+                "Jan Okolus",
+                "",
+                "0",
+                "44,0"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Okolus",
+              "source": "Okolus Jan",
+              "round_key": "T1",
+              "placing": 44,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota V",
+                "Jan Okolus",
+                "Piotr Anasik",
+                "",
+                "0",
+                "44,0"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Elert",
+              "source": "Elert Paweł",
+              "round_key": "T1",
+              "placing": 44,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota VI",
+                "Paweł Elert",
+                "Tomasz Kordys",
+                "",
+                "0",
+                "44,0"
+              ]
+            },
+            {
+              "first_name": "Tomasz",
+              "last_name": "Kordys",
+              "source": "Kordys Tomasz",
+              "round_key": "T1",
+              "placing": 44,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota VI",
+                "Tomasz Kordys",
+                "Paweł Elert",
+                "",
+                "0",
+                "44,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki teamów Koła 7",
+          "headers": [
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Najdłuższa [cm]",
+            "Punkty teamu",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Sobczak Daniel",
+              "round_key": "T2",
+              "placing": 1,
+              "weight_g": null,
+              "points": 8480,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "88",
+                "8480",
+                "1,0"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Dąbrowski Adam",
+              "round_key": "T2",
+              "placing": 1,
+              "weight_g": null,
+              "points": 8480,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "88",
+                "8480",
+                "1,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "T2",
+              "placing": 3,
+              "weight_g": null,
+              "points": 5030,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota III",
+                "Piotr Kozak",
+                "Monika Urbańska",
+                "74",
+                "5030",
+                "3,0"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "Urbańska Monika",
+              "round_key": "T2",
+              "placing": 3,
+              "weight_g": null,
+              "points": 5030,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota III",
+                "Monika Urbańska",
+                "Piotr Kozak",
+                "74",
+                "5030",
+                "3,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Anasik",
+              "source": "Anasik Piotr",
+              "round_key": "T2",
+              "placing": 44,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota V",
+                "Piotr Anasik",
+                "Jan Okolus",
+                "",
+                "0",
+                "44,0"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Okolus",
+              "source": "Okolus Jan",
+              "round_key": "T2",
+              "placing": 44,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota V",
+                "Jan Okolus",
+                "Piotr Anasik",
+                "",
+                "0",
+                "44,0"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Elert",
+              "source": "Elert Paweł",
+              "round_key": "T2",
+              "placing": 44,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota VI",
+                "Paweł Elert",
+                "Tomasz Kordys",
+                "",
+                "0",
+                "44,0"
+              ]
+            },
+            {
+              "first_name": "Tomasz",
+              "last_name": "Kordys",
+              "source": "Kordys Tomasz",
+              "round_key": "T2",
+              "placing": 44,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty teamu",
+              "note": "Wspólny wynik dwuosobowego teamu; nie jest indywidualnym wynikiem ani punktami rocznymi GPx.",
+              "cells": [
+                "Koło 7 Warszawa Ochota VI",
+                "Tomasz Kordys",
+                "Paweł Elert",
+                "",
+                "0",
+                "44,0"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "classifications": []
