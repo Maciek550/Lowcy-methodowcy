@@ -1,0 +1,59 @@
+name: PZW7 2022 – read-only source check via SMALL2
+on:
+  push:
+    branches: [pzw7-inspect-2022-readonly-20261209]
+    paths: ['.github/workflows/pzw7-readonly-2022.yml']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Fetch two public archive pages without changing the host
+        env:
+          SSHPASS: ${{ secrets.SMALL2_SSH_PASSWORD }}
+        run: |
+          set -eu
+          test -n "$SSHPASS"
+          command -v sshpass || sudo apt-get -qq install -y sshpass
+          mkdir -p ~/.ssh
+          ssh-keyscan -T 15 -t ed25519 s3.small.pl > ~/.ssh/known_hosts 2>/dev/null
+          test "$(ssh-keygen -lf ~/.ssh/known_hosts -E sha256 | awk '{print $2}')" = 'SHA256:mr4Xcr1WrWoINIWGI2KwI3c/KI94+L2hL4FVeCsphh8'
+          for path in 18-19-06-2022-kanal-grunwaldzki-splawikowe-mistrzostwa-kola-7 wyniki-zawodow-i-klasyfikacja-grand-prix-2022-2031; do
+            echo "SOURCE $path"
+            if sshpass -e ssh -o StrictHostKeyChecking=yes -o ConnectTimeout=10 lowcymethodowcy@s3.small.pl "curl --silent --show-error --fail --location --max-time 18 --max-filesize 5000000 'https://pzw7.ompzw.pl/artykul/$path'" > "$path.html"; then
+              echo "FETCH_OK $(wc -c < "$path.html") bytes"
+              python - "$path.html" <<'PY'
+          import sys
+          from html.parser import HTMLParser
+          class P(HTMLParser):
+              def __init__(self):
+                  super().__init__(); self.skip=0; self.links=[]; self.text=[]; self.tables=[]; self.table=None; self.row=None; self.cell=None
+              def handle_starttag(self,tag,attrs):
+                  if tag in ('script','style'): self.skip+=1
+                  if self.skip:return
+                  if tag in ('a','img'): self.links.append(dict(attrs).get('href') or dict(attrs).get('src') or '')
+                  if tag=='table':self.table=[]
+                  if tag=='tr' and self.table is not None:self.row=[]
+                  if tag in ('td','th') and self.row is not None:self.cell=[]
+              def handle_endtag(self,tag):
+                  if tag in ('script','style'): self.skip=max(0,self.skip-1)
+                  if self.skip:return
+                  if tag in ('td','th') and self.cell is not None:self.row.append(' '.join(' '.join(self.cell).split()));self.cell=None
+                  if tag=='tr' and self.row is not None:self.table.append(self.row);self.row=None
+                  if tag=='table' and self.table is not None:self.tables.append(self.table);self.table=None
+              def handle_data(self,d):
+                  if self.skip:return
+                  self.text.append(d)
+                  if self.cell is not None:self.cell.append(d)
+          import json
+          p=P();p.feed(open(sys.argv[1],encoding='utf-8',errors='replace').read())
+          print('TEXT', ' '.join(' '.join(p.text).split())[:25000])
+          print('TABLES',json.dumps(p.tables,ensure_ascii=False)[:50000])
+          print('LINKS',json.dumps(list(dict.fromkeys(l for l in p.links if l))[:300],ensure_ascii=False)[:30000])
+          PY
+            else
+              echo "FETCH_FAILED $path"
+            fi
+          done
