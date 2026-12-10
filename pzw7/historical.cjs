@@ -1,6 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict');
 const data=require('./archive-2011.json');
+const {zimCells}=require('./historical-events.cjs');
 const key=(a,b)=>[a,b].map(s=>s.normalize('NFC').trim().toLocaleLowerCase('pl').replace(/\s+/g,' ')).join('|');
 function schema(db){
  db.exec(`CREATE TABLE IF NOT EXISTS pzw7_historical_result (
@@ -64,7 +65,8 @@ function apply(db,store,batch=data,batchId='historical-2011-batch1',expectedEven
 function seasons(db){return db.prepare('SELECT DISTINCT year,discipline FROM pzw7_historical_gp ORDER BY year DESC,discipline').all();}
 function classifications(db,year,discipline){
  const groups=db.prepare('SELECT id,category,headers_json,note FROM pzw7_historical_gp WHERE year=? AND discipline=? ORDER BY CASE WHEN category LIKE \'Seniorzy%\' THEN 0 WHEN category=\'Juniorzy\' THEN 1 ELSE 2 END,id').all(year,discipline);
- return groups.map(g=>({id:g.id,category:g.category,headers:JSON.parse(g.headers_json),note:g.note,rows:db.prepare('SELECT player_id,cells_json,seq FROM pzw7_historical_gp_rows WHERE gp_id=? UNION ALL SELECT NULL AS player_id,cells_json,seq FROM pzw7_historical_gp_unlinked_rows WHERE gp_id=? UNION ALL SELECT player_id,cells_json,seq FROM pzw7_historical_gp_rank_only_rows WHERE gp_id=? ORDER BY seq').all(g.id,g.id,g.id).map(r=>({player_id:r.player_id,cells:JSON.parse(r.cells_json)}))}));
+ const zim=db.prepare("SELECT id FROM pzw7_players WHERE first_name='Piotr' AND last_name='Zimniewicz'").all();const zimIds=new Set(zim.map(p=>p.id));
+ return groups.map(g=>({id:g.id,category:g.category,headers:JSON.parse(g.headers_json),note:g.note,rows:db.prepare('SELECT player_id,cells_json,seq FROM pzw7_historical_gp_rows WHERE gp_id=? UNION ALL SELECT NULL AS player_id,cells_json,seq FROM pzw7_historical_gp_unlinked_rows WHERE gp_id=? UNION ALL SELECT player_id,cells_json,seq FROM pzw7_historical_gp_rank_only_rows WHERE gp_id=? ORDER BY seq').all(g.id,g.id,g.id).map(r=>{const cells=JSON.parse(r.cells_json),display=zimIds.has(r.player_id)?zimCells(cells,'Piotr','Zimniewicz'):null;return {player_id:r.player_id,cells,...(display?{display_cells:display}:{})}})}));
 }
 function history(db,id){return db.prepare('SELECT g.year,g.discipline,g.category,g.place_label,r.placing,r.points FROM pzw7_historical_gp_rows r JOIN pzw7_historical_gp g ON g.id=r.gp_id WHERE r.player_id=? UNION ALL SELECT g.year,g.discipline,g.category,g.place_label,r.placing,NULL AS points FROM pzw7_historical_gp_rank_only_rows r JOIN pzw7_historical_gp g ON g.id=r.gp_id WHERE r.player_id=? ORDER BY year DESC,discipline,category').all(id,id);}
 module.exports={schema,apply,seasons,classifications,history};
