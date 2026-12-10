@@ -15,7 +15,7 @@ try{
  await page.goto(base);await page.getByRole('button',{name:'GPx Koła',exact:true}).click();
  await page.locator('select[name=year]').selectOption('2012');await page.locator('select[name=discipline]').selectOption('Spinning');
  await page.getByRole('heading',{name:source.category,exact:true}).waitFor();assert.equal(await page.locator('main tbody tr').count(),99);
- assert.equal(await page.locator('.ranking-table').count(),2);assert.deepEqual(await page.locator('.ranking-table').nth(1).locator('tbody tr').evaluateAll(rs=>rs.map(r=>[...r.cells].map(c=>c.textContent))),source.rows.map(x=>x.cells));
+ assert.equal(await page.locator('.ranking-table').count(),2);assert.deepEqual(await page.locator('.ranking-table').nth(1).locator('tbody tr').evaluateAll(rs=>rs.map(r=>[...r.cells].map(c=>c.textContent))),(typeof g!=='undefined'&&Array.isArray(g)?g[1]:g).rows.map(x=>x.display_cells||x.cells));
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.deepEqual(errors,[]);
  await browser.close();browser=null;await new Promise(r=>app.server.close(r));app.db.close();app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rows').get().n,342);
  console.log('PASS 2012 spin intermediate GP: 40 distinct interim rows, final classification unchanged, no duplicate cards, persistence');
