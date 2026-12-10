@@ -8,7 +8,7 @@ const archiveImport=require('./archive-import.cjs');
 const historical=require('./historical.cjs');
 const historicalEvents=require('./historical-events.cjs');
 const archiveNext=require('./archive-next.cjs');
-const VERSION='PZW7 0.1.27';
+const VERSION='PZW7 0.1.28';
 const hash=v=>createHash('sha256').update(v).digest('hex');
 const fail=(message,status=400)=>{throw Object.assign(new Error(message),{status})};
 const str=(v,max=200,required=true)=>{
@@ -181,7 +181,8 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
   }
   function publicResult(id){
     const e=event(id);if(e.status!=='finished')fail('Wyniki nie są opublikowane.',404);
-    return {event:e,sections:historicalEvents.sections(db,id),rows:all(`SELECT p.id AS player_id,p.first_name,p.last_name,r.round_key,r.placing,r.weight_g,d.station,d.sector_points,h.points AS historical_points,h.point_label,h.note AS historical_note,h.source_name
+    const sections=historicalEvents.sections(db,id);
+    return {event:e,sections,interclub_sections:historicalEvents.interclubSections(id,sections),rows:all(`SELECT p.id AS player_id,p.first_name,p.last_name,r.round_key,r.placing,r.weight_g,d.station,d.sector_points,h.points AS historical_points,h.point_label,h.note AS historical_note,h.source_name
       FROM pzw7_player_results r JOIN pzw7_players p ON p.id=r.player_id LEFT JOIN pzw7_result_detail d ON d.player_id=r.player_id AND d.event_id=r.event_id AND d.round_key=r.round_key LEFT JOIN pzw7_historical_result h ON h.player_id=r.player_id AND h.event_id=r.event_id AND h.round_key=r.round_key WHERE r.event_id=?
       ORDER BY CASE WHEN r.round_key='overall' THEN 0 ELSE 1 END,r.round_key,r.placing IS NULL,r.placing,p.last_name,p.first_name`,id).map(r=>({...r,display_name:r.source_name?historicalEvents.approvedDisplay([r.source_name],r.first_name,r.last_name)?.[0]:null}))};
   }

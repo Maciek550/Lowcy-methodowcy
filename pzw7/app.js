@@ -210,8 +210,9 @@ async function resultsView(selected,seq){
           roundGroup.append(section);
         }else{roundGroup=null;resultBody.append(section);}
       }
-      if(r.sections?.length){
-        for(const t of r.sections)appendSection(t.label,table(t.headers,t.rows.map(x=>[...(x.display_cells||x.cells),x.player_id]),t.headers.length,t.rows.map(x=>x.placing)),/(?:^|\s)(?:I{1,3}|IV|V|\d+)\s+tura\b|\btura\s+(?:I{1,3}|IV|V|\d+)\b/i.test(t.label));
+      const publishedSections=r.interclub_sections||r.sections;
+      if(publishedSections?.length){
+        for(const t of publishedSections)appendSection(t.label,table(t.headers,t.rows.map(x=>[...(x.display_cells||x.cells),x.player_id]),t.headers.length,t.rows.map(x=>x.placing)),/(?:^|\s)(?:I{1,3}|IV|V|\d+)\s+tura\b|\btura\s+(?:I{1,3}|IV|V|\d+)\b/i.test(t.label));
         return;
       }
       const byRound=new Map();
