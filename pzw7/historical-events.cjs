@@ -151,7 +151,7 @@ function approvedDisplay(cells,first,last){
  const pair=approvedNames.find(([a])=>nameNorm(a.join(' '))===nameNorm(first+' '+last));if(!pair)return null;
  const [good,bad]=pair,forward=nameNorm(bad.join(' ')),reverse=nameNorm(bad.slice().reverse().join(' '));
  let changed=false;
- const out=cells.map(c=>{if(typeof c!=='string')return c;const n=nameNorm(c);if(n===forward){changed=true;return good.join(' ')}if(n===reverse){changed=true;return good.slice().reverse().join(' ')}return c});
+ const out=cells.map(c=>{if(typeof c!=='string')return c;const n=nameNorm(c);if(first==='Marcin'&&last==='Błażejewski'&&n==='błaże jewski marcinek'){changed=true;return 'Błażejewski Marcin'}if(n===forward){changed=true;return good.join(' ')}if(n===reverse){changed=true;return good.slice().reverse().join(' ')}return c});
  // Some protocols split surname and given name into neighboring columns.
  for(let i=0;i<out.length-1;i++){
   const a=nameNorm(out[i]),b=nameNorm(out[i+1]);
