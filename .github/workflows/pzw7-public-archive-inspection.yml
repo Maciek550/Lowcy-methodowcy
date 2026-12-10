@@ -24,7 +24,7 @@ jobs:
             const browser=await chromium.launch();
             const page=await browser.newPage({locale:'pl-PL'});
             try{
-              const targets=[{"label":"2013-wyniki-spinningowych-mistrzostw-kola-04-05-2013","url":"https://pzw7.ompzw.pl/artykul/2013-wyniki-spinningowych-mistrzostw-kola-04-05-2013"},{"label":"2105-spinningowe-mk-21-06-2015","url":"https://pzw7.ompzw.pl/artykul/2105-spinningowe-mk-21-06-2015"},{"label":"2015-spinning-18-04-2015","url":"https://pzw7.ompzw.pl/artykul/2015-spinning-18-04-2015"},{"label":"2015-spinning-klub-siodemka-druzno-27-28-11-2015","url":"https://pzw7.ompzw.pl/artykul/2015-spinning-klub-siodemka-druzno-27-28-11-2015"},{"label":"2013-muchowe-mo-i-mk-31-05-01-06-2013","url":"https://pzw7.ompzw.pl/artykul/2013-muchowe-mo-i-mk-31-05-01-06-2013"},{"label":"2012-ponikiew-wyniki-splawikowych-zawodow-o-puchar-prezesa","url":"https://pzw7.ompzw.pl/artykul/2012-ponikiew-wyniki-splawikowych-zawodow-o-puchar-prezesa"}];
+              const targets=[{"label":"2013 spinningowe MK","url":"https://pzw7.ompzw.pl/artykul/2013-wyniki-spinningowych-mistrzostw-kola-04-05-2013"}];
               const read=async(url,type)=>{
                 console.log('OPEN',url);
                 let r;
@@ -58,6 +58,11 @@ jobs:
                 }catch(e){failures++;console.log('OPEN_ERROR',e.message)}
                 await page.waitForTimeout(500);
               }
+              try{
+                const url='https://pzw7.ompzw.pl/files/filesfile/1/file-2460.pdf';const res=await page.request.get(url,{timeout:20000});if(!res.ok())throw Error('HTTP '+res.status());
+                const buffer=await res.body();fs.writeFileSync('/tmp/mk2013.pdf',buffer);console.log('PDF_BYTES',buffer.length);
+                console.log('PDF_TEXT',execFileSync('pdftotext',['-layout','/tmp/mk2013.pdf','-'],{encoding:'utf8'}));
+              }catch(e){console.log('PDF_ERROR',e.message)}
               console.log('READ_PAGES',success);
               if(!success)throw Error('Brak dostępnych protokołów i galerii');
             }finally{await browser.close()}
