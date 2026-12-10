@@ -152,6 +152,12 @@ function approvedDisplay(cells,first,last){
  const [good,bad]=pair,forward=nameNorm(bad.join(' ')),reverse=nameNorm(bad.slice().reverse().join(' '));
  let changed=false;
  const out=cells.map(c=>{if(typeof c!=='string')return c;const n=nameNorm(c);if(n===forward){changed=true;return good.join(' ')}if(n===reverse){changed=true;return good.slice().reverse().join(' ')}return c});
+ // Some protocols split surname and given name into neighboring columns.
+ for(let i=0;i<out.length-1;i++){
+  const a=nameNorm(out[i]),b=nameNorm(out[i+1]);
+  if(a===nameNorm(bad[1])&&b===nameNorm(bad[0])){out[i]=good[1];out[i+1]=good[0];changed=true;}
+  else if(a===nameNorm(bad[0])&&b===nameNorm(bad[1])){out[i]=good[0];out[i+1]=good[1];changed=true;}
+ }
  return changed?out:null;
 }
 function correctApprovedNames(db){
