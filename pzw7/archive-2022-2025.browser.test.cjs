@@ -4,7 +4,7 @@ const {chromium}=require('playwright'),{createApp,VERSION}=require('./server.cjs
 (async()=>{const dir=fs.mkdtempSync(path.join(os.tmpdir(),'pzw7-modern-')),dbFile=path.join(dir,'db');let app,browser;
 const opts={dbFile,adminPassword:'test-modern-123',secure:false,importArchive:true,importNext:true,importMarine:true,importGruntGP:true,importPartialGP:true,importWieliszew:true,import2022to2025:true};
 try{
-app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,3671);
+app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,3964);
 assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rank_only_rows').get().n,46);
 assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results WHERE placing=20.5').get().n,4);
 assert.equal(app.db.prepare('PRAGMA foreign_key_check').all().length,0);
@@ -156,7 +156,7 @@ app.db.prepare('UPDATE pzw7_players SET active=0,historical=1 WHERE id=?').run(a
 assert.equal(fix(app.db),'corrected');assert.equal(fix(app.db),'corrected');
 assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_players WHERE id=?').get(alias).n,0);
 assert.equal(app.db.prepare('SELECT weight_g FROM pzw7_player_results WHERE player_id=? AND event_id=?').get(zid,ze).weight_g,750);
-assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,3671);
+assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,3964);
 assert.equal(app.db.prepare('PRAGMA foreign_key_check').all().length,0);
 // Administrator-approved identity pairs, no loss of results or source evidence.
 const names=require('./historical-events.cjs'),pairs=names.approvedNames;
@@ -186,7 +186,7 @@ app.db.prepare('DELETE FROM pzw7_player_results WHERE player_id=? AND event_id=?
 assert(names.correctApprovedNames(app.db).some(s=>s.alias==='Marek Srebrnik'&&s.status==='merged'));
 assert(!app.db.prepare('SELECT 1 FROM pzw7_players WHERE id=?').get(alt));
 assert.equal(app.db.prepare('SELECT source_name FROM pzw7_historical_result WHERE player_id=? AND event_id=? AND round_key=?').get(g,old.event_id,old.round_key).source_name,old.source_name);
-assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,3671);
+assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,3964);
 assert.equal(app.db.prepare('PRAGMA foreign_key_check').all().length,0);
 // 2014 GP from the official club archive; preserve missing positions and source values.
 for(const [disc,count] of [['Spławik',36],['Spinning',53],['Podlodowe',29],['Gruntowe',28]]){
@@ -230,5 +230,6 @@ assert(!(await get('/api/events')).find(e=>e.id==='archive-2015-11-14-brzoze').g
 for(const [d,n] of [['Spławik',36],['Spinning',49],['Gruntowe',34]])assert.equal((await get('/api/gp?year=2015&discipline='+encodeURIComponent(d))).archive.reduce((s,c)=>s+c.rows.length,0),n);
 const marine15=await get('/api/results?event=archive-2015-04-25-morskie-mk');assert.equal(marine15.rows.length,51);assert(marine15.rows.every(r=>r.weight_g===null));
 const m16=await get('/api/results?event=archive-2016-04-16-darlowek-mk');for(const k of ['overall','T1','T2'])assert.equal(m16.rows.filter(r=>r.round_key===k).length,17);assert(m16.rows.every(r=>r.weight_g===null));for(const [d,n] of [['Spławik',36],['Spinning',38],['Gruntowe',33]])assert.equal((await get('/api/gp?year=2016&discipline='+encodeURIComponent(d))).archive.reduce((s,c)=>s+c.rows.length,0),n);assert((await get('/api/gp?year=2016&discipline=Sp%C5%82awik')).archive.flatMap(c=>c.rows).some(r=>r.cells.includes('90,5')));
-await browser.close();browser=null;await new Promise(r=>app.server.close(r));app.db.close();app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,3671);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rank_only_rows').get().n,46);console.log('PASS archive 3086 results, 757 GP rows, fractional ties, rank-only, Chromium and reimport');
+for(const [id,rounds,count] of [['archive-2016-05-28-miodunski-mk',['overall','T1','T2','T3'],21],['archive-2016-05-21-serock-mk',['overall','T1','T2'],34],['archive-2016-01-23-dziekanow-mk',['overall','T1','T2'],22]]){const v=await get('/api/results?event='+id);for(const k of rounds)assert.equal(v.rows.filter(r=>r.round_key===k).length,count);}const ice16=await get('/api/results?event=archive-2016-01-23-dziekanow-mk');assert.equal(ice16.rows.filter(r=>r.round_key==='T1'&&r.placing===12.5).length,2);const mk16=await get('/api/results?event=archive-2016-05-28-miodunski-mk');assert.equal(mk16.rows.filter(r=>r.round_key==='T3'&&r.placing===2.5).length,2);const bug16=await get('/api/results?event=archive-2016-07-01-bug-mk');assert.equal(bug16.rows.find(r=>r.first_name==='Maciej'&&r.last_name==='Fabisiak').weight_g,17460);const plock16=await get('/api/results?event=archive-2016-09-03-plock-puchar');assert.equal(plock16.rows.length,5);
+await browser.close();browser=null;await new Promise(r=>app.server.close(r));app.db.close();app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,3964);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rank_only_rows').get().n,46);console.log('PASS archive 3379 results, 757 GP rows, fractional ties, rank-only, Chromium and reimport');
 }finally{if(browser)await browser.close();if(app){if(app.server.listening)await new Promise(r=>app.server.close(r));try{app.db.close()}catch{}}fs.rmSync(dir,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exitCode=1});
