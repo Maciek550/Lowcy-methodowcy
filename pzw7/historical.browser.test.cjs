@@ -16,6 +16,12 @@ try{
  await page.goto(base);await page.getByRole('button',{name:'GPx Koła',exact:true}).click();
  await page.locator('select[name=year]').selectOption('2011');await page.locator('select[name=discipline]').selectOption('Spinning');
  await page.getByRole('heading',{name:'Seniorzy',exact:true}).waitFor();assert.equal(await page.locator('main tbody tr').count(),65);
+ // The 2011 Spinning GP source uses Lp., not Miejsce. Both categories must show actual podium.
+ for(let place=1;place<=3;place++){
+   const medals=page.locator('main table .medal-'+place);assert.equal(await medals.count(),2);
+   for(const m of await medals.all()){assert.equal(await m.innerText(),String(place));assert.notEqual(await m.evaluate(el=>getComputedStyle(el).backgroundColor),'rgba(0, 0, 0, 0)');assert.equal(await m.evaluate(el=>el.parentElement.cellIndex),0);}
+ }
+ assert.equal(await page.locator('main .place-medal').count(),6);
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  const post=async(p,b,cookie)=>{const r=await fetch(base+p,{method:'POST',headers:{'content-type':'application/json',...(cookie?{cookie}:{})},body:JSON.stringify(b)});assert.equal(r.status,200);return r;};
  const login=await post('/api/login',{login:'admin',password:pw});await post('/api/admin/account',{player_id:pid,login:'historical-test',password:'hiS123'},login.headers.get('set-cookie').split(';')[0]);

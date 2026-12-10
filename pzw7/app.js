@@ -47,20 +47,32 @@ function form(fields,submit,onSubmit){
   f.addEventListener('submit',async e=>{e.preventDefault();b.disabled=true;status.textContent='';try{await onSubmit(data(f),f);status.textContent='Zapisano.';status.className='ok';}catch(err){status.textContent=err.message;status.className='error';}finally{b.disabled=false}});
   return f;
 }
-function table(headers,rows,playerIndex=-1){
+function table(headers,rows,playerIndex=-1,placements=null){
   if(!rows.length)return empty('Brak danych.');
   const result=playerIndex>=0&&headers.includes('Zawodnik');
-  const rankIndex=headers.findIndex(x=>/^Miejsce(?: w sektorze| ogólne)?$/i.test(x));
+  const placeValue=v=>{const s=String(v??'').trim().replace(/\.$/,'').toUpperCase();return ({I:1,II:2,III:3}[s]||(/^\d+$/.test(s)?Number(s):0));};
+  const nameIndex=headers.findIndex(x=>/^(?:zawodnik|nazwisko(?: i imię(?: zawodnika)?)?|imię(?: i)? nazwisko|zawodowcy|amatorzy|juniorzy)$/i.test(x));
+  const placeHeaders=headers.map((x,i)=>({i,priority:/^(?:zajęte miejsce|miejsce (?:końcowe|ogólne|w zawodach|grand prix))$/i.test(x)?3:/^miejsce$/i.test(x)?2:/^miejsce (?:w sektorze|w turze|teamu|pkt\. ujemne)$/i.test(x)?1:0})).filter(x=>x.priority);
+  // Only use a column whose values agree with recorded places, never row order.
+  const matches=i=>placements?rows.reduce((n,r,j)=>n+(placements[j]!=null&&placeValue(r[i])===placements[j]?1:0),0):0;
+  placeHeaders.sort((a,b)=>matches(b.i)-matches(a.i)||b.priority-a.priority||a.i-b.i);
+  const ordinalIndex=headers.findIndex(x=>/^l\.?p\.?$/i.test(x));
+  const rankIndex=placeHeaders[0]?.i??(placements&&ordinalIndex>=0&&matches(ordinalIndex)>0?ordinalIndex:-1);
   const numeric=x=>/^(?:Lp\.|Miejsce(?: |$)|Waga|Punkty|Grand Prix|Suma|Pkt|Sztuk|Stanowisko|Nr startowy|Wynik|Najdłuższa ryba|Długość|Ilość ryb|Premia czas|MIN1|T[12] (?:pkt|waga|szt\.|punkty|miejsce|największa ryba)|\d+$)/i.test(x);
   const t=n('table',null,{class:result?'ranking-table':null}),h=n('thead'),tr=n('tr');
   const columnClass=i=>headers[i]==='Zawodnik'?'rank-name':i===rankIndex?'rank-place':numeric(headers[i])?'rank-num':'';
   headers.forEach((x,i)=>tr.append(n('th',x,{scope:'col',class:result?columnClass(i):null})));h.append(tr);t.append(h);const b=n('tbody');
-  for(const row of rows){
+  for(const [rowIndex,row] of rows.entries()){
+    const recorded=placements?placements[rowIndex]:null;
+    const medal=placements?([1,2,3].includes(recorded)?recorded:0):([1,2,3].includes(placeValue(row[rankIndex]))?placeValue(row[rankIndex]):0);
+    const medalIndex=medal?(rankIndex>=0&&placeValue(row[rankIndex])===medal?rankIndex:(nameIndex>=0?nameIndex:0)):-1;
     const r=n('tr');if(playerIndex>=0&&session.role==='player'&&session.player?.id&&row[playerIndex]===session.player.id){r.className='mine';r.setAttribute('aria-label','Twój wynik');}
     row.forEach((v,i)=>{if(i===playerIndex)return;const cell=n('td',null,{class:result?columnClass(i):null});
-      const rank=result&&i===rankIndex?({'1':1,'2':2,'3':3,'I':1,'II':2,'III':3}[String(v??'').trim().replace(/\.$/,'')]||0):0;
-      if(rank)cell.append(n('span',String(v),{class:'place-medal medal-'+rank}));
-      else cell.append(v instanceof Node?v:document.createTextNode(String(v??'—')));
+      if(playerIndex>=0&&i===medalIndex){
+        const sameCell=i===rankIndex&&placeValue(v)===medal;
+        cell.append(n('span',sameCell?String(v):String(medal),{class:'place-medal medal-'+medal,'aria-label':'Miejsce '+medal}));
+        if(!sameCell)cell.append(document.createTextNode(' '),v instanceof Node?v:document.createTextNode(String(v??'—')));
+      }else cell.append(v instanceof Node?v:document.createTextNode(String(v??'—')));
       r.append(cell);
     });b.append(r);
   }t.append(b);
@@ -199,7 +211,7 @@ async function resultsView(selected,seq){
         }else{roundGroup=null;resultBody.append(section);}
       }
       if(r.sections?.length){
-        for(const t of r.sections)appendSection(t.label,table(t.headers,t.rows.map(x=>[...(x.display_cells||x.cells),x.player_id]),t.headers.length),/(?:^|\s)(?:I{1,3}|IV|V|\d+)\s+tura\b|\btura\s+(?:I{1,3}|IV|V|\d+)\b/i.test(t.label));
+        for(const t of r.sections)appendSection(t.label,table(t.headers,t.rows.map(x=>[...(x.display_cells||x.cells),x.player_id]),t.headers.length,t.rows.map(x=>x.placing)),/(?:^|\s)(?:I{1,3}|IV|V|\d+)\s+tura\b|\btura\s+(?:I{1,3}|IV|V|\d+)\b/i.test(t.label));
         return;
       }
       const byRound=new Map();
@@ -237,7 +249,7 @@ async function gpView(seq){
     detail.replaceChildren(heading('Sezon '+r.year+' · '+r.discipline,'h3'),info(r.rounds.length+' zakończonych zawodów zaliczanych do GP'));
     if(r.archive?.length){
       detail.replaceChildren(heading('Sezon '+r.year+' · '+r.discipline,'h3'),info('Archiwalna klasyfikacja opublikowana przez koło.'));
-      for(const c of r.archive){if(c.category)detail.append(heading(c.category,'h4'));detail.append(table(c.headers,c.rows.map(x=>[...(x.display_cells||x.cells),x.player_id]),c.headers.length),info(c.note));}
+      for(const c of r.archive){if(c.category)detail.append(heading(c.category,'h4'));detail.append(table(c.headers,c.rows.map(x=>[...(x.display_cells||x.cells),x.player_id]),c.headers.length,c.rows.map(x=>x.placing)),info(c.note));}
       return;
     }
     if(!r.rule)detail.append(n('p','Nie ustalono zasad kolejności punktowej – tabela nie jest klasyfikacją końcową.',{class:'notice'}));

@@ -10,8 +10,8 @@ assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results WHERE pl
 assert.equal(app.db.prepare('PRAGMA foreign_key_check').all().length,0);
 await new Promise(r=>app.server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+app.server.address().port;
 const get=async p=>{const r=await fetch(base+p);assert(r.ok,p);return r.json()};
-for(const e of source.events){const v=await get('/api/results?event='+e.id);assert.equal(v.sections.length,e.sections.length);for(let i=0;i<e.sections.length;i++){assert.deepEqual(v.sections[i].headers,e.sections[i].headers);assert.deepEqual(v.sections[i].rows.map(x=>x.cells),e.sections[i].rows.map(x=>x.cells));assert(v.sections[i].rows.every(x=>x.player_id));}}
-for(const c of source.classifications){const v=await get('/api/gp?year='+c.year+'&discipline='+encodeURIComponent(c.discipline)),t=v.archive.find(x=>x.id===c.id);assert(t,c.id);assert.deepEqual(t.rows.map(x=>x.cells),c.rows.map(x=>x.cells));}
+for(const e of source.events){const v=await get('/api/results?event='+e.id);assert.equal(v.sections.length,e.sections.length);for(let i=0;i<e.sections.length;i++){assert.deepEqual(v.sections[i].headers,e.sections[i].headers);assert.deepEqual(v.sections[i].rows.map(x=>x.cells),e.sections[i].rows.map(x=>x.cells));assert(v.sections[i].rows.every(x=>x.player_id&&Object.hasOwn(x,'placing')));}}
+for(const c of source.classifications){const v=await get('/api/gp?year='+c.year+'&discipline='+encodeURIComponent(c.discipline)),t=v.archive.find(x=>x.id===c.id);assert(t,c.id);assert.deepEqual(t.rows.map(x=>x.cells),c.rows.map(x=>x.cells));assert(t.rows.every(x=>Object.hasOwn(x,'placing')));}
 browser=await chromium.launch();const page=await browser.newPage({viewport:{width:390,height:844}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
 await page.goto(base);assert.equal(await page.title(),VERSION);await page.getByRole('button',{name:'Wyniki',exact:true}).click();
 await page.locator('select[name=year]').selectOption('2022');await page.locator('select[name=discipline]').selectOption('Spławik');

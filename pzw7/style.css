@@ -45,8 +45,8 @@ tr.mine>td{background:#f6e8c6!important;color:#163a30;font-weight:700}tr.mine>td
 .ranking-table .rank-name{font-weight:750;text-align:left}
 .ranking-table .rank-num,.ranking-table .rank-place{text-align:right}
 .ranking-table .rank-place{text-align:center}
-.ranking-table .place-medal{display:inline-flex;align-items:center;justify-content:center;min-width:25px;height:22px;padding:0 5px;border-radius:5px;font-weight:850;font-size:13px}
-.ranking-table .medal-1{background:#f5dc8c;color:#614508}.ranking-table .medal-2{background:#dce4e9;color:#35464e}.ranking-table .medal-3{background:#f1d2b7;color:#71401a}
+table .place-medal{display:inline-flex;align-items:center;justify-content:center;min-width:25px;height:22px;padding:0 5px;border-radius:5px;font-weight:850;font-size:13px}
+table .medal-1{background:#f5dc8c;color:#614508}table .medal-2{background:#dce4e9;color:#35464e}table .medal-3{background:#f1d2b7;color:#71401a}
 .ranking-table tr.mine>td{background:#f6e8c6!important;color:#163a30;font-weight:750}
 .result-detail .card>h3{margin-top:16px;color:#123f37;font-size:19px}
 @media(max-width:600px){.ranking-table{font-size:14px}.ranking-table th{padding:6px 7px;font-size:12px}.ranking-table td{padding:5px 7px}.result-detail .card{padding:10px}.ranking-scroll{margin-bottom:14px}}
