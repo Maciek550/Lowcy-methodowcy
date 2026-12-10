@@ -29,6 +29,8 @@ const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
     await page.goto(base);assert.equal(await page.title(),VERSION);
     await page.locator('.hero h1').waitFor();
     assert.match(await page.locator('.hero h1').innerText(),/Koło nr 7[\s\S]*Warszawa-Ochota/);
+    const numeral=await page.locator('.hero-number').evaluate(el=>({text:el.textContent,top:parseFloat(getComputedStyle(el).top),size:getComputedStyle(el).fontSize,parentSize:getComputedStyle(el.parentElement).fontSize}));
+    assert.equal(numeral.text,'7');assert(numeral.top<-3&&numeral.top>-6);assert.equal(numeral.size,numeral.parentSize);
     const logo=page.locator('.hero-logo');
     await logo.waitFor();
     await page.waitForFunction(()=>{const im=document.querySelector('.hero-logo');return im.complete&&im.naturalWidth>0});

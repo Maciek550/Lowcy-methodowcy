@@ -154,7 +154,7 @@ function calendarView(rows){
   section.append(filters,content);draw();return section;
 }
 function home(){
-  const title=n('h1','Koło nr 7 Warszawa-Ochota');
+  const title=n('h1');title.append(document.createTextNode('Koło nr '),n('span','7',{class:'hero-number'}),document.createTextNode(' Warszawa-Ochota'));
   const copy=box('hero-copy',n('div','POLSKI ZWIĄZEK WĘDKARSKI',{class:'eyebrow'}),title,n('p','Zawody wędkarskie i wydarzenia dla dzieci'));
   const logo=n('img',null,{src:'/logo.avif?v=024',alt:'Logo Koła PZW nr 7 Warszawa-Ochota',class:'hero-logo',width:'110',height:'110'});
   const hero=box('hero',copy,logo);

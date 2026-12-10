@@ -97,3 +97,6 @@ main[data-view=home] .calendar-empty p{flex-basis:100%;margin:0;font-size:13px}
  .home-shortcut strong{font-size:12px}
  .home-shortcut span{font-size:11px}
 }
+
+/* Lift the old-style Georgia numeral without changing its size or line height. */
+main[data-view=home] .hero-number{position:relative;top:-.12em}
