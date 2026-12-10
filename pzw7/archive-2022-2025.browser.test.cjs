@@ -148,6 +148,36 @@ assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_players WHERE id=?').ge
 assert.equal(app.db.prepare('SELECT weight_g FROM pzw7_player_results WHERE player_id=? AND event_id=?').get(zid,ze).weight_g,750);
 assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,1899);
 assert.equal(app.db.prepare('PRAGMA foreign_key_check').all().length,0);
+// Administrator-approved identity pairs, no loss of results or source evidence.
+const names=require('./historical-events.cjs'),pairs=names.approvedNames;
+assert.equal(pairs.length,35);
+const health=await get('/health');assert.equal(health.approvedNamesStatus.length,35);
+assert.deepEqual(health.approvedNamesStatus.filter(s=>s.status==='conflict'),[]);
+for(const [good,bad] of pairs){
+ const a=app.db.prepare('SELECT id FROM pzw7_players WHERE first_name=? AND last_name=?').all(...good);
+ const b=app.db.prepare('SELECT id FROM pzw7_players WHERE first_name=? AND last_name=?').all(...bad);
+ assert.equal(b.length,0,bad.join(' '));assert(a.length<=1,good.join(' '));
+}
+for(const last of ['Koper','Komar'])assert.equal(app.db.prepare("SELECT count(*) n FROM pzw7_players WHERE first_name='Marek' AND last_name=?").get(last).n,1);
+for(const e of source.events){const v=await get('/api/results?event='+e.id);for(const section of v.sections)for(const r of section.rows){const p=app.db.prepare('SELECT first_name,last_name FROM pzw7_players WHERE id=?').get(r.player_id);const expected=names.approvedDisplay(r.cells,p.first_name,p.last_name);if(expected)assert.deepEqual(r.display_cells,expected);}}
+for(const c of source.classifications){const v=await get('/api/gp?year='+c.year+'&discipline='+encodeURIComponent(c.discipline)),t=v.archive.find(x=>x.id===c.id);for(const r of t.rows){if(!r.player_id)continue;const p=app.db.prepare('SELECT first_name,last_name FROM pzw7_players WHERE id=?').get(r.player_id);const expected=names.approvedDisplay(r.cells,p.first_name,p.last_name);if(expected)assert.deepEqual(r.display_cells,expected);}}
+const g=app.db.prepare("SELECT id FROM pzw7_players WHERE first_name='Marek' AND last_name='Srebnik'").get().id;
+const old=app.db.prepare("SELECT * FROM pzw7_historical_result WHERE player_id=? AND source_name LIKE '%Srebrnik%' LIMIT 1").get(g);
+assert(old);
+const alt=app.store.addPlayer({first_name:'Marek',last_name:'Srebrnik',historical:true}).id;
+app.db.exec('BEGIN IMMEDIATE; PRAGMA defer_foreign_keys=ON');
+for(const t of ['pzw7_player_results','pzw7_historical_result','pzw7_archive_section_rows'])app.db.prepare('UPDATE '+t+' SET player_id=? WHERE player_id=? AND event_id=? AND round_key=?').run(alt,g,old.event_id,old.round_key);
+app.db.exec('COMMIT');
+// Create a real overlap on temporary data, prove rollback, then remove test row.
+app.store.setResult({player_id:g,event_id:old.event_id,round_key:old.round_key,placing:1,weight_g:1});
+assert(names.correctApprovedNames(app.db).some(s=>s.alias==='Marek Srebrnik'&&s.status==='conflict'));
+assert(app.db.prepare('SELECT 1 FROM pzw7_players WHERE id=?').get(alt));
+app.db.prepare('DELETE FROM pzw7_player_results WHERE player_id=? AND event_id=? AND round_key=?').run(g,old.event_id,old.round_key);
+assert(names.correctApprovedNames(app.db).some(s=>s.alias==='Marek Srebrnik'&&s.status==='merged'));
+assert(!app.db.prepare('SELECT 1 FROM pzw7_players WHERE id=?').get(alt));
+assert.equal(app.db.prepare('SELECT source_name FROM pzw7_historical_result WHERE player_id=? AND event_id=? AND round_key=?').get(g,old.event_id,old.round_key).source_name,old.source_name);
+assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,1899);
+assert.equal(app.db.prepare('PRAGMA foreign_key_check').all().length,0);
 assert.deepEqual(errors,[]);
 await browser.close();browser=null;await new Promise(r=>app.server.close(r));app.db.close();app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,1899);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rank_only_rows').get().n,46);console.log('PASS archive 1314 results, 385 GP rows, fractional ties, rank-only, Chromium and reimport');
 }finally{if(browser)await browser.close();if(app){if(app.server.listening)await new Promise(r=>app.server.close(r));try{app.db.close()}catch{}}fs.rmSync(dir,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exitCode=1});
