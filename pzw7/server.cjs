@@ -73,6 +73,7 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
   const wieliszewStatus=importWieliszew?archiveNext.applyWieliszew(db,store):null;
   const modernArchiveStatus=import2022to2025?archiveNext.apply2022to2025(db,store):null;
   const zimniewiczStatus=historicalEvents.correctZimniewicz(db);
+  const approvedNamesStatus=historicalEvents.correctApprovedNames(db);
   // One-time classification of legacy archive-only cards whose active status was imported implicitly.
   // Preserve linked accounts, explicit inactive status, current registrations and non-archive starts.
   db.exec('BEGIN IMMEDIATE');
@@ -182,7 +183,7 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
     const e=event(id);if(e.status!=='finished')fail('Wyniki nie są opublikowane.',404);
     return {event:e,sections:historicalEvents.sections(db,id),rows:all(`SELECT p.id AS player_id,p.first_name,p.last_name,r.round_key,r.placing,r.weight_g,d.station,d.sector_points,h.points AS historical_points,h.point_label,h.note AS historical_note,h.source_name
       FROM pzw7_player_results r JOIN pzw7_players p ON p.id=r.player_id LEFT JOIN pzw7_result_detail d ON d.player_id=r.player_id AND d.event_id=r.event_id AND d.round_key=r.round_key LEFT JOIN pzw7_historical_result h ON h.player_id=r.player_id AND h.event_id=r.event_id AND h.round_key=r.round_key WHERE r.event_id=?
-      ORDER BY CASE WHEN r.round_key='overall' THEN 0 ELSE 1 END,r.round_key,r.placing IS NULL,r.placing,p.last_name,p.first_name`,id)};
+      ORDER BY CASE WHEN r.round_key='overall' THEN 0 ELSE 1 END,r.round_key,r.placing IS NULL,r.placing,p.last_name,p.first_name`,id).map(r=>({...r,display_name:r.source_name?historicalEvents.approvedDisplay([r.source_name],r.first_name,r.last_name)?.[0]:null}))};
   }
   function gp(year,discipline){
     const rule=get('SELECT direction FROM pzw7_gp_rules WHERE year=? AND discipline=?',year,discipline)||null;
@@ -204,7 +205,7 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
       const url=new URL(req.url,'http://localhost'),p=url.pathname,m=req.method;
       if(m==='GET'&&staticFiles[p]){const [file,type]=staticFiles[p];res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-cache'});res.end(fs.readFileSync(path.join(__dirname,file)));return;}
       if(p==='/favicon.ico'){res.writeHead(204);res.end();return;}
-      if(m==='GET'&&p==='/health')return send(200,{ok:true,version:VERSION,adminConfigured:!!adminHash,namedAdminsConfigured:!!namedAdminHash,archiveStatus,historicalStatus,historicalEventsStatus,merklerStatus,archiveNextStatus,marineStatus,gruntGPStatus,partialGPStatus,wieliszewStatus,modernArchiveStatus,zimniewiczStatus});
+      if(m==='GET'&&p==='/health')return send(200,{ok:true,version:VERSION,adminConfigured:!!adminHash,namedAdminsConfigured:!!namedAdminHash,archiveStatus,historicalStatus,historicalEventsStatus,merklerStatus,archiveNextStatus,marineStatus,gruntGPStatus,partialGPStatus,wieliszewStatus,modernArchiveStatus,zimniewiczStatus,approvedNamesStatus});
       const s=session(req);
       const admin=()=>{if(s?.role!=='admin')fail('Brak uprawnień administratora.',403)};
       if(m==='GET'&&p==='/api/session'){
