@@ -60,14 +60,15 @@ function table(headers,rows,playerIndex=-1,placements=null){
   const rankIndex=placeHeaders[0]?.i??(placements&&ordinalIndex>=0&&matches(ordinalIndex)>0?ordinalIndex:-1);
   const numeric=x=>/^(?:Lp\.|Miejsce(?: |$)|Waga|Punkty|Grand Prix|Suma|Pkt|Sztuk|Stanowisko|Nr startowy|Wynik|Najdłuższa ryba|Długość|Ilość ryb|Premia czas|MIN1|T[12] (?:pkt|waga|szt\.|punkty|miejsce|największa ryba)|\d+$)/i.test(x);
   const t=n('table',null,{class:result?'ranking-table':null}),h=n('thead'),tr=n('tr');
-  const columnClass=i=>headers[i]==='Zawodnik'?'rank-name':i===rankIndex?'rank-place':numeric(headers[i])?'rank-num':'';
-  headers.forEach((x,i)=>tr.append(n('th',x,{scope:'col',class:result?columnClass(i):null})));h.append(tr);t.append(h);const b=n('tbody');
+  const columnClass=i=>i===nameIndex?'rank-name':i===rankIndex?'rank-place':numeric(headers[i])?'rank-num':'';
+  t.classList.add('compact-table');
+  headers.forEach((x,i)=>{const th=n('th',null,{scope:'col',class:columnClass(i)});th.append(n('span',x,{class:'column-label'}));tr.append(th)});h.append(tr);t.append(h);const b=n('tbody');
   for(const [rowIndex,row] of rows.entries()){
     const recorded=placements?placements[rowIndex]:null;
     const medal=placements?([1,2,3].includes(recorded)?recorded:0):([1,2,3].includes(placeValue(row[rankIndex]))?placeValue(row[rankIndex]):0);
     const medalIndex=medal?(rankIndex>=0&&placeValue(row[rankIndex])===medal?rankIndex:(nameIndex>=0?nameIndex:0)):-1;
     const r=n('tr');if(playerIndex>=0&&session.role==='player'&&session.player?.id&&(Array.isArray(row[playerIndex])?row[playerIndex].includes(session.player.id):row[playerIndex]===session.player.id)){r.className='mine';r.setAttribute('aria-label','Twój wynik');}
-    row.forEach((v,i)=>{if(i===playerIndex)return;const cell=n('td',null,{class:result?columnClass(i):null});
+    row.forEach((v,i)=>{if(i===playerIndex)return;const cell=n('td',null,{class:columnClass(i)});
       if(playerIndex>=0&&i===medalIndex){
         const sameCell=i===rankIndex&&placeValue(v)===medal;
         cell.append(n('span',sameCell?String(v):String(medal),{class:'place-medal medal-'+medal,'aria-label':'Miejsce '+medal}));

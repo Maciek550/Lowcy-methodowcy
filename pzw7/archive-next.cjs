@@ -41,6 +41,30 @@ function applyWieliszew(db,store){
   db.exec('COMMIT');return 'installed';
  }catch(e){db.exec('ROLLBACK');throw e;}
 }
+
+// Correct the approved ordinal in both existing and newly imported databases.
+function correctGrzegorzewice2019(db){
+ const id='archive-2019-08-25-grzegorzewice',source='https://pzw7.ompzw.pl/artykul/25-08-2019-grzegorzewice-karpie';
+ const oldNote="Źródło podaje dwukrotnie miejsce 4; nie zmieniano. Bez identyfikacji: 12. <no name> – 1270 pkt. Dalszy zapis źródłowy: „14-19. Bez ryby 5 zawodników.”",newNote="Skorygowano pomyłkę numeracji: Rafał Pykało – 5. miejsce (15 670 pkt). Bez identyfikacji: 12. <no name> – 1270 pkt. Dalszy zapis źródłowy: „14-19. Bez ryby 5 zawodników.”";
+ const get=(q,...p)=>db.prepare(q).get(...p),run=(q,...p)=>db.prepare(q).run(...p);
+ const m=get('SELECT source_url,notes FROM pzw7_event_meta WHERE event_id=?',id);
+ if(!m||m.source_url!==source)return;
+ const r=get(`SELECT a.player_id,a.section_seq,a.seq,a.cells_json,v.placing,h.points
+ FROM pzw7_archive_section_rows a JOIN pzw7_player_results v ON v.event_id=a.event_id AND v.player_id=a.player_id AND v.round_key=a.round_key
+ JOIN pzw7_historical_result h ON h.event_id=a.event_id AND h.player_id=a.player_id AND h.round_key=a.round_key
+ WHERE a.event_id=? AND a.round_key='overall' AND h.source_name=?`,id,'Rafał Pykało');
+ if(!r||r.points!==15670||![4,5].includes(r.placing))return;
+ const cells=JSON.parse(r.cells_json);if(!['4','5'].includes(cells[0]))return;
+ if(r.placing===5&&cells[0]==='5'&&m.notes!==oldNote)return;
+ db.exec('BEGIN IMMEDIATE');
+ try{
+  run("UPDATE pzw7_player_results SET placing=5 WHERE event_id=? AND player_id=? AND round_key='overall' AND placing=4",id,r.player_id);
+  cells[0]='5';run('UPDATE pzw7_archive_section_rows SET cells_json=? WHERE event_id=? AND section_seq=? AND seq=?',JSON.stringify(cells),id,r.section_seq,r.seq);
+  run('UPDATE pzw7_event_meta SET notes=? WHERE event_id=? AND notes=?',newNote,id,oldNote);
+  db.exec('COMMIT');
+ }catch(e){db.exec('ROLLBACK');throw e;}
+}
+
 function apply2022to2025(db,store){
  const first=require('./archive-2022-2025-batch1.json'),second=require('./archive-2022-2025-batch2.json'),next=require('./archive-2017-2018.json'),last=require('./archive-2019-2021.json');
  const a={events:[...first.events,...second.events,...next.events,...last.events],classifications:[...first.classifications,...second.classifications,...next.classifications,...last.classifications]};
@@ -49,6 +73,7 @@ function apply2022to2025(db,store){
  // Source describes Brzóze as a friendly event after GP had ended.
  db.prepare('UPDATE pzw7_event_meta SET gp=0 WHERE event_id=? AND source_url=? AND gp=1').run('archive-2015-11-14-brzoze','https://pzw7.ompzw.pl/artykul/2015-spinning-brzoze-14-11-2015');
  const gp=a.classifications.map(c=>({id:c.id,status:attempt(()=>historical.apply(db,store,{events:[],classifications:[c]},c.id+'-source-v1',0,0,c.rows.length))}));
+ correctGrzegorzewice2019(db);
  return {results,gp};
 }
 module.exports={apply,applyMarine,applyGruntGP,applyPartialGP,applyWieliszew,apply2022to2025};

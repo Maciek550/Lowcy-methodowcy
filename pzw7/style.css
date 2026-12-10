@@ -100,3 +100,23 @@ main[data-view=home] .calendar-empty p{flex-basis:100%;margin:0;font-size:13px}
 
 /* Lift the old-style Georgia numeral without changing its size or line height. */
 main[data-view=home] .hero-number{position:relative;top:-.12em}
+
+/* Compact columns globally; retain full text and individual scroll containers. */
+main table th,main table td{padding:4px 6px}
+main table th{white-space:normal;line-height:1.15;vertical-align:middle;overflow-wrap:normal;word-break:normal;hyphens:auto}
+main table th .column-label{display:block;width:max-content;max-width:10ch;white-space:normal;overflow-wrap:anywhere}
+main table th.rank-name .column-label{max-width:15ch}
+main table th.rank-place .column-label{max-width:9ch}
+main table td{line-height:1.28}
+main .compact-table td.rank-name{white-space:normal;min-width:105px;max-width:220px;overflow-wrap:normal;word-break:normal}
+main .compact-table td.rank-num,main .compact-table td.rank-place{white-space:nowrap;font-variant-numeric:tabular-nums}
+main .compact-table td.rank-num{text-align:right}
+main .compact-table td.rank-place{text-align:center}
+main .compact-table td:not(.rank-num):not(.rank-place):not(.rank-name){white-space:normal;max-width:240px;overflow-wrap:anywhere}
+main table:not(.compact-table) th{max-width:125px;overflow-wrap:anywhere}
+@media(max-width:600px){
+ main table th,main table td{padding:4px 5px}
+ main table th .column-label{max-width:9ch}
+ main table th.rank-name .column-label{max-width:13ch}
+ main .compact-table td.rank-name{min-width:95px;max-width:165px}
+}

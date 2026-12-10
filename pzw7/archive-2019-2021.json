@@ -4001,7 +4001,7 @@
       "discipline": "Karpiowe",
       "source_url": "https://pzw7.ompzw.pl/artykul/25-08-2019-grzegorzewice-karpie",
       "gp": false,
-      "note": "Źródło podaje dwukrotnie miejsce 4; nie zmieniano. Bez identyfikacji: 12. <no name> – 1270 pkt. Dalszy zapis źródłowy: „14-19. Bez ryby 5 zawodników.”",
+      "note": "Skorygowano pomyłkę numeracji: Rafał Pykało – 5. miejsce (15 670 pkt). Bez identyfikacji: 12. <no name> – 1270 pkt. Dalszy zapis źródłowy: „14-19. Bez ryby 5 zawodników.”",
       "sections": [
         {
           "label": "Opublikowane wyniki imienne",
@@ -4080,13 +4080,13 @@
               "last_name": "Pykało",
               "source": "Rafał Pykało",
               "round_key": "overall",
-              "placing": 4,
+              "placing": 5,
               "weight_g": null,
               "points": 15670,
               "point_label": "Punkty",
               "note": "",
               "cells": [
-                "4",
+                "5",
                 "Rafał Pykało",
                 "15 670"
               ]
