@@ -114,7 +114,8 @@ async function render(view,opts={},mode='push',state=null){
   }
   const scroll=mode==='restore'?route.scroll||0:0,focus=mode==='restore'?route.returnFocus:null;
   restoring=true;
-  backControl.hidden=route.depth===0||(view==='results'&&!!opts.event);
+  backControl.hidden=view==='home'||route.depth===0||(view==='results'&&!!opts.event);
+  main.dataset.view=view;
   if(dispose){dispose();dispose=null}const seq=++sequence;setNav(view);main.replaceChildren(info('Odczyt danych…'));
   window.scrollTo({top:0,behavior:'instant'});
   try{
@@ -153,11 +154,19 @@ function calendarView(rows){
   section.append(filters,content);draw();return section;
 }
 function home(){
-  const title=n('h1');title.append(document.createTextNode('Koło nr 7'),n('br'),document.createTextNode('Warszawa-Ochota'));
+  const title=n('h1','Koło nr 7 Warszawa-Ochota');
   const copy=box('hero-copy',n('div','POLSKI ZWIĄZEK WĘDKARSKI',{class:'eyebrow'}),title,n('p','Zawody wędkarskie i wydarzenia dla dzieci'));
-  const logo=n('img',null,{src:'/logo.avif?v=024',alt:'Logo Koła PZW nr 7 Warszawa-Ochota',class:'hero-logo',width:'220',height:'220'});
+  const logo=n('img',null,{src:'/logo.avif?v=024',alt:'Logo Koła PZW nr 7 Warszawa-Ochota',class:'hero-logo',width:'110',height:'110'});
   const hero=box('hero',copy,logo);
-  main.append(hero,calendarView(events.filter(e=>['planned','open','closed'].includes(e.status))));
+  const calendar=calendarView(events.filter(e=>['planned','open','closed'].includes(e.status)));
+  const calendarHeading=calendar.querySelector('h2');calendarHeading.tabIndex=-1;
+  const shortcut=(label,description,fn)=>{const b=button('',fn);b.className='home-shortcut';b.append(n('strong',label),n('span',description));return b;};
+  const shortcuts=box('home-shortcuts',
+    shortcut('Wyniki zawodów','Archiwum wyników',()=>render('results')),
+    shortcut('Grand Prix','Klasyfikacje roczne',()=>render('gp')),
+    shortcut('Terminarz','Nadchodzące zawody',()=>{calendarHeading.focus({preventScroll:true});calendar.scrollIntoView({block:'start',behavior:'instant'});}));
+  shortcuts.setAttribute('role','group');shortcuts.setAttribute('aria-label','Szybki dostęp');
+  main.append(hero,calendar,shortcuts);
   const notice=officialNotice();if(notice)main.append(notice);
 }
 function eventView(){main.append(calendarView(events))}
