@@ -19,7 +19,7 @@ try{
  await page.goto(base);await page.getByRole('button',{name:'GPx Koła',exact:true}).click();
  await page.locator('select[name=year]').selectOption('2012');await page.locator('select[name=discipline]').selectOption('Gruntowe');
  await page.waitForFunction(()=>document.querySelectorAll('main tbody tr').length===37);
- assert.deepEqual(await page.locator('main tbody tr').evaluateAll(rs=>rs.map(r=>[...r.cells].map(c=>c.textContent))),source.rows.map(x=>x.cells));
+ assert.deepEqual(await page.locator('main tbody tr').evaluateAll(rs=>rs.map(r=>[...r.cells].map(c=>c.textContent))),(typeof g!=='undefined'&&Array.isArray(g)?g[1]:g).rows.map(x=>x.display_cells||x.cells));
  const bounds=()=>page.locator('.ranking-scroll').evaluate(e=>{const a=e.getBoundingClientRect(),b=e.closest('.card').getBoundingClientRect();return {center:Math.abs(a.left+a.width/2-b.left-b.width/2),overflow:document.documentElement.scrollWidth>innerWidth}});
  assert((await bounds()).center<=1);
  await page.setViewportSize({width:390,height:844});assert(!(await bounds()).overflow);assert.deepEqual(errors,[]);
