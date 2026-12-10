@@ -188,6 +188,18 @@ assert(!app.db.prepare('SELECT 1 FROM pzw7_players WHERE id=?').get(alt));
 assert.equal(app.db.prepare('SELECT source_name FROM pzw7_historical_result WHERE player_id=? AND event_id=? AND round_key=?').get(g,old.event_id,old.round_key).source_name,old.source_name);
 assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,2284);
 assert.equal(app.db.prepare('PRAGMA foreign_key_check').all().length,0);
+// 2014 GP from the official club archive; preserve missing positions and source values.
+for(const [disc,count] of [['Spławik',36],['Spinning',53],['Podlodowe',29],['Gruntowe',28]]){
+ const v=await get('/api/gp?year=2014&discipline='+encodeURIComponent(disc));assert.equal(v.archive.reduce((s,t)=>s+t.rows.length,0),count);
+ assert(v.archive.every(t=>t.rows.every(r=>r.player_id)));
+}
+const s14=(await get('/api/gp?year=2014&discipline=Spinning')).archive[0];assert.equal(s14.rows[7].cells[0],'9.');assert.equal(s14.rows[8].cells[0],'8.');assert.equal(s14.rows.at(-1).cells[0],'56.');
+assert(s14.rows.some(r=>r.cells[1]==='Kucharczyk Paweł'&&r.display_cells[1]==='Kucharczuk Paweł'));
+const gr14=(await get('/api/gp?year=2014&discipline=Gruntowe')).archive[0];assert(!gr14.rows.some(r=>['9','26'].includes(r.cells[0])));
+await page.goto(base);await page.getByRole('button',{name:'GPx Koła',exact:true}).click();
+await page.locator('select[name=year]').selectOption('2014');await page.locator('select[name=discipline]').selectOption('Spinning');
+await page.getByRole('cell',{name:'Piotr Zimniewicz',exact:true}).waitFor();await page.getByRole('cell',{name:'Kucharczuk Paweł',exact:true}).waitFor();
+assert.equal(await page.locator('main tbody tr').count(),53);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
 assert.deepEqual(errors,[]);
-await browser.close();browser=null;await new Promise(r=>app.server.close(r));app.db.close();app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,2284);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rank_only_rows').get().n,46);console.log('PASS archive 1699 results, 385 GP rows, fractional ties, rank-only, Chromium and reimport');
+await browser.close();browser=null;await new Promise(r=>app.server.close(r));app.db.close();app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,2284);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rank_only_rows').get().n,46);console.log('PASS archive 1699 results, 531 GP rows, fractional ties, rank-only, Chromium and reimport');
 }finally{if(browser)await browser.close();if(app){if(app.server.listening)await new Promise(r=>app.server.close(r));try{app.db.close()}catch{}}fs.rmSync(dir,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exitCode=1});
