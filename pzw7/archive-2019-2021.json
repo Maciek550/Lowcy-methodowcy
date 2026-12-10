@@ -5532,6 +5532,60 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-gp-2019-splawik-seniorzy",
+      "year": 2019,
+      "discipline": "Spławik",
+      "category": "Seniorzy",
+      "source_url": "https://pzw7.ompzw.pl/artykul/2019-grand-prix-splawik",
+      "headers": [
+        "Miejsce",
+        "Zawodnik"
+      ],
+      "note": "Częściowa klasyfikacja. Oficjalny opis potwierdza zwycięzcę kategorii; bez punktów i dalszych miejsc do czasu odczytu protokołu.",
+      "placeLabel": "Miejsce",
+      "rows": [
+        {
+          "first_name": "Maciej",
+          "last_name": "Fabisiak",
+          "source": "Maciej Fabisiak",
+          "placing": 1,
+          "points": null,
+          "placeOnly": true,
+          "cells": [
+            "1",
+            "Maciej Fabisiak"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-gp-2019-splawik-juniorzy",
+      "year": 2019,
+      "discipline": "Spławik",
+      "category": "Juniorzy",
+      "source_url": "https://pzw7.ompzw.pl/artykul/2019-grand-prix-splawik",
+      "headers": [
+        "Miejsce",
+        "Zawodnik"
+      ],
+      "note": "Częściowa klasyfikacja. Oficjalny opis potwierdza zwycięzcę kategorii; bez punktów i dalszych miejsc do czasu odczytu protokołu.",
+      "placeLabel": "Miejsce",
+      "rows": [
+        {
+          "first_name": "Łukasz",
+          "last_name": "Puchalski",
+          "source": "Łukasz Puchalski",
+          "placing": 1,
+          "points": null,
+          "placeOnly": true,
+          "cells": [
+            "1",
+            "Łukasz Puchalski"
+          ]
+        }
+      ]
     }
   ]
 }

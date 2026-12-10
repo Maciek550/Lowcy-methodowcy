@@ -24,7 +24,7 @@ jobs:
             const browser=await chromium.launch();
             const page=await browser.newPage({locale:'pl-PL'});
             try{
-              const targets=[{label:"Podlodowe międzykołowe 16.02.2013",url:"https://pzw7.ompzw.pl/artykul/2013-wyniki-zawodow-miedzykolowych-16-02-2013"}];
+              const targets=[{"label":"podium-zawodow-mistrzowskich-i-gp","url":"https://pzw7.ompzw.pl/artykul/podium-zawodow-mistrzowskich-i-gp"},{"label":"2019-grand-prix-splawik","url":"https://pzw7.ompzw.pl/artykul/2019-grand-prix-splawik"},{"label":"2019-06-8-9-kanal-miodunski-splawikowe-mistrzostwa-kola","url":"https://pzw7.ompzw.pl/artykul/2019-06-8-9-kanal-miodunski-splawikowe-mistrzostwa-kola"},{"label":"2019-05-04-serock-spinningowe-mistrzostwa-kola","url":"https://pzw7.ompzw.pl/artykul/2019-05-04-serock-spinningowe-mistrzostwa-kola"},{"label":"28-04-2019-feeder-mistrzostwa-kola-kanal-zeranski","url":"https://pzw7.ompzw.pl/artykul/28-04-2019-feeder-mistrzostwa-kola-kanal-zeranski"},{"label":"29-30-06-2019-przystanek-stawy-grebow","url":"https://pzw7.ompzw.pl/artykul/29-30-06-2019-przystanek-stawy-grebow"},{"label":"2021-05-29-spinningowe-mistrzostwa-kola-nr-7-serock","url":"https://pzw7.ompzw.pl/artykul/2021-05-29-spinningowe-mistrzostwa-kola-nr-7-serock"},{"label":"25-27-06-2021-przystanek-stawy-grebow","url":"https://pzw7.ompzw.pl/artykul/25-27-06-2021-przystanek-stawy-grebow"},{"label":"03-07-2021-halinow-mistrzostwa-kola-w-dyscyplinie-karpiowej","url":"https://pzw7.ompzw.pl/artykul/03-07-2021-halinow-mistrzostwa-kola-w-dyscyplinie-karpiowej"}];
               const read=async(url,type)=>{
                 console.log('OPEN',url);
                 let r;
@@ -34,11 +34,13 @@ jobs:
                 const data=await page.evaluate(()=>({
                   text:document.body.textContent.replace(/\s+/g,' ').slice(0,20000),
                   links:[...document.querySelectorAll('a[href]')].map(e=>({label:e.textContent.trim().replace(/\s+/g,' '),url:e.href})).filter(x=>x.url.startsWith('http')),
+                  media:[...document.querySelectorAll('img, a[href], iframe[src], object[data], embed[src]')].map(e=>({tag:e.tagName,src:e.currentSrc||e.src||e.href||e.data||'',alt:e.alt||e.textContent?.trim().slice(0,120)||'',width:e.naturalWidth||0,height:e.naturalHeight||0})).filter(x=>x.src&&(/\.(?:png|jpe?g|webp|pdf|xlsx?|docx?)(?:[?#]|$)|\/uploads\/|\/files\//i.test(x.src))),
                   tables:[...document.querySelectorAll('table')].map(t=>[...t.rows].map(r=>[...r.cells].map(c=>c.textContent.trim())))
                 }));
                 console.log('TYPE',type);
                 console.log('TEXT',data.text);
                 for(const t of data.tables)console.log('TABLE',JSON.stringify(t));
+                for(const m of data.media)console.log('MEDIA',JSON.stringify(m));
                 for(const l of data.links)if(/\/artykul\/|\.pdf(?:\?|$)|\.xlsx?(?:\?|$)|\.docx?(?:\?|$)/i.test(l.url))console.log('LINK',JSON.stringify(l));
                 return data;
               };
@@ -57,7 +59,7 @@ jobs:
                 await page.waitForTimeout(500);
               }
               console.log('READ_PAGES',success);
-              if(!success)throw Error('Brak dostępnych stron wynikowych 2012');
+              if(!success)throw Error('Brak dostępnych protokołów i galerii');
             }finally{await browser.close()}
           })().catch(e=>{console.error(e.message);process.exitCode=1});
           JS
