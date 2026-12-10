@@ -24,7 +24,7 @@ jobs:
             const browser=await chromium.launch();
             const page=await browser.newPage({locale:'pl-PL'});
             try{
-              const targets=[{label:"Archiwum 2011–2021",url:"https://pzw7.ompzw.pl/artykul/wyniki-zawodow-i-klasyfikacje-grand-prix-2011-2021"}];
+              const targets=[{label:"Podlodowe międzykołowe 16.02.2013",url:"https://pzw7.ompzw.pl/artykul/2013-wyniki-zawodow-miedzykolowych-16-02-2013"}];
               const read=async(url,type)=>{
                 console.log('OPEN',url);
                 let r;
@@ -49,7 +49,7 @@ jobs:
                 try{
                   const d=await read(t.url,t.label);success++;failures=0;
                   for(const link of d.links){
-                    if(/^https?:\/\/pzw7\.ompzw\.pl\/artykul\/[a-z0-9-]+$/.test(link.url)&&(/(?:2019|2021)/.test(link.url+' '+link.label))&&!/202[2-9]|2011-2021|2011–2021/.test(link.url+' '+link.label)&&!seen.has(link.url)&&targets.length<65){
+                    if(/^https?:\/\/pzw7\.ompzw\.pl\/artykul\/[a-z0-9-]+$/.test(link.url)&&(/(?:2019|2021)/.test(link.url+' '+link.label))&&!/202[2-9]|2011-2021|2011–2021/.test(link.url+' '+link.label)&&!seen.has(link.url)&&targets.length<1){
                       seen.add(link.url);targets.push(link);
                     }
                   }

@@ -66,7 +66,7 @@ function table(headers,rows,playerIndex=-1,placements=null){
     const recorded=placements?placements[rowIndex]:null;
     const medal=placements?([1,2,3].includes(recorded)?recorded:0):([1,2,3].includes(placeValue(row[rankIndex]))?placeValue(row[rankIndex]):0);
     const medalIndex=medal?(rankIndex>=0&&placeValue(row[rankIndex])===medal?rankIndex:(nameIndex>=0?nameIndex:0)):-1;
-    const r=n('tr');if(playerIndex>=0&&session.role==='player'&&session.player?.id&&row[playerIndex]===session.player.id){r.className='mine';r.setAttribute('aria-label','Twój wynik');}
+    const r=n('tr');if(playerIndex>=0&&session.role==='player'&&session.player?.id&&(Array.isArray(row[playerIndex])?row[playerIndex].includes(session.player.id):row[playerIndex]===session.player.id)){r.className='mine';r.setAttribute('aria-label','Twój wynik');}
     row.forEach((v,i)=>{if(i===playerIndex)return;const cell=n('td',null,{class:result?columnClass(i):null});
       if(playerIndex>=0&&i===medalIndex){
         const sameCell=i===rankIndex&&placeValue(v)===medal;
