@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        slug: [2015-wyniki-splawikowe, 2015-wyniki-spinningowe, 2015-wyniki-gruntowe, 2015-morskie-mk-25-26-04-2015, 2015-splawikowe-grand-prix-2015, 2015-spinningowe-grand-prix-2015, 2015-grand-prix-picker]
+        slug: [2015-pickeriada-mk-grunt-wieliszew-4-5-07-2015, 2015-gruntowe-grand-prix-ii-halinow-16-08-2015, 2015-splawik-miedzykolowe-21-03-2015, 2015-splawik-gluchow-29-03-2015, 2015-splawik-falbet-19-04-2015, 2015-dzien-dziecka-31-05-2015, 2015-splawikowe-mk-13-14-06-2015, 2015-splawik-puchar-wisly-06-09-2015-r, 2015-zlota-luska-dzieci-12-09-2015-r, 2015-zlota-luska-27-09-2015, 2015-splawik-modlinska-24-10-2015, 2015-spinning-18-04-2015, 2015-spinning-serock-02-05-2015, 2015-spining-zegrze-gp-ii-24-05-2015, 2105-spinningowe-mk-21-06-2015, 2015-spinning-gp-v-rozan-narew-29-08-2015-r, 2015-spinning-serock-10-10-2015, 2015-spinning-brzoze-14-11-2015, 2015-spinning-klub-siodemka-druzno-27-28-11-2015]
     steps:
       - name: Fetch linked archive article and inspect tables
         shell: bash
