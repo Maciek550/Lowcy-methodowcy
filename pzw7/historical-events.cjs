@@ -44,7 +44,7 @@ function apply(db,store,batch=data,batchId=migration,expectedEvents=12,expectedR
  }catch(e){try{db.exec('ROLLBACK')}catch{}throw e;}
 }
 function sections(db,id){
- return db.prepare('SELECT seq,label,headers_json FROM pzw7_archive_sections WHERE event_id=? ORDER BY seq').all(id).map(t=>({label:t.label,headers:JSON.parse(t.headers_json),rows:db.prepare('SELECT r.player_id,r.cells_json,p.first_name,p.last_name FROM pzw7_archive_section_rows r JOIN pzw7_players p ON p.id=r.player_id WHERE r.event_id=? AND r.section_seq=? ORDER BY r.seq').all(id,t.seq).map(r=>{const cells=JSON.parse(r.cells_json);return {player_id:r.player_id,cells,...(id==='archive-2011-szczesliwice'&&cells[1]==='Mekler Mariusz'&&r.first_name==='Mariusz'&&r.last_name==='Merkler'?{display_cells:cells.map((c,i)=>i===1?'Merkler Mariusz':c)}:{})}})}));
+ return db.prepare('SELECT seq,label,headers_json FROM pzw7_archive_sections WHERE event_id=? ORDER BY seq').all(id).map(t=>({label:t.label,headers:JSON.parse(t.headers_json),rows:db.prepare('SELECT r.player_id,r.cells_json,p.first_name,p.last_name FROM pzw7_archive_section_rows r JOIN pzw7_players p ON p.id=r.player_id WHERE r.event_id=? AND r.section_seq=? ORDER BY r.seq').all(id,t.seq).map(r=>{const cells=JSON.parse(r.cells_json),zim=zimCells(cells,r.first_name,r.last_name);return {player_id:r.player_id,cells,...(zim?{display_cells:zim}:{}),...(id==='archive-2011-szczesliwice'&&cells[1]==='Mekler Mariusz'&&r.first_name==='Mariusz'&&r.last_name==='Merkler'?{display_cells:cells.map((c,i)=>i===1?'Merkler Mariusz':c)}:{})}})}));
 }
 
 function correctMerkler(db){
@@ -76,4 +76,34 @@ function correctMerkler(db){
  }catch(e){db.exec('ROLLBACK');if(/^MERKLER_/.test(e.message))return e.message;throw e;}
 }
 
-module.exports={schema,apply,sections,correctMerkler};
+// Explicitly confirmed identity. Raw archival source cells are retained for audit.
+const zimName='Piotr Zimniewicz';
+function zimCells(cells,first,last){
+ if(first!=='Piotr'||last!=='Zimniewicz')return null;
+ const names=/^(?:piotr\s+zimn?iewicz|zimn?iewicz\s+piotr)$/i;
+ return cells.some(c=>typeof c==='string'&&names.test(c.trim()))?cells.map(c=>typeof c==='string'&&names.test(c.trim())?zimName:c):null;
+}
+function correctZimniewicz(db){
+ const get=(q,...a)=>db.prepare(q).get(...a),all=(q,...a)=>db.prepare(q).all(...a),run=(q,...a)=>db.prepare(q).run(...a);
+ const event='archive-2013-01-20-puchaly',round='overall';
+ db.exec('BEGIN IMMEDIATE');
+ try{
+  const good=all("SELECT * FROM pzw7_players WHERE first_name='Piotr' AND last_name='Zimniewicz'"),bad=all("SELECT * FROM pzw7_players WHERE first_name='Piotr' AND last_name='Zimiewicz'");
+  if(!bad.length){db.exec('COMMIT');return 'corrected';}
+  if(good.length!==1||bad.length!==1)throw Error('ZIMNIEWICZ_IDENTITY_CONFLICT');
+  const target=good[0],source=bad[0];
+  const r=get('SELECT * FROM pzw7_player_results WHERE player_id=? AND event_id=? AND round_key=?',source.id,event,round);
+  const h=get('SELECT * FROM pzw7_historical_result WHERE player_id=? AND event_id=? AND round_key=?',source.id,event,round);
+  const sections=all('SELECT * FROM pzw7_archive_section_rows WHERE player_id=?',source.id);
+  if(!r||!h||r.placing!==6||r.weight_g!==750||h.source_name!=='Zimiewicz Piotr'||sections.length!==1||sections[0].event_id!==event||!JSON.parse(sections[0].cells_json).includes('Zimiewicz Piotr'))throw Error('ZIMNIEWICZ_SOURCE_CONFLICT');
+  if(source.account_id||!source.historical||source.active||get('SELECT count(*) n FROM pzw7_player_results WHERE player_id=?',source.id).n!==1||get('SELECT 1 FROM pzw7_player_results WHERE player_id=? AND event_id=? AND round_key=?',target.id,event,round))throw Error('ZIMNIEWICZ_ADDITIONAL_DATA_CONFLICT');
+  for(const table of ['pzw7_player_registrations','pzw7_gp_points','pzw7_historical_gp_rows','pzw7_historical_gp_rank_only_rows','pzw7_result_detail','pzw7_signup_requests'])if(get('SELECT 1 FROM '+table+' WHERE player_id=?',source.id))throw Error('ZIMNIEWICZ_ADDITIONAL_DATA_CONFLICT');
+  db.exec('PRAGMA defer_foreign_keys=ON');
+  for(const table of ['pzw7_player_results','pzw7_historical_result','pzw7_archive_section_rows'])run('UPDATE '+table+' SET player_id=? WHERE player_id=? AND event_id=? AND round_key=?',target.id,source.id,event,round);
+  run('DELETE FROM pzw7_players WHERE id=?',source.id);
+  assert.equal(get('SELECT count(*) n FROM pzw7_player_results WHERE player_id=? AND event_id=? AND round_key=?',target.id,event,round).n,1);
+  assert.equal(all('PRAGMA foreign_key_check').length,0);
+  db.exec('COMMIT');return 'corrected';
+ }catch(e){db.exec('ROLLBACK');if(/^ZIMNIEWICZ_/.test(e.message))return e.message;throw e;}
+}
+module.exports={schema,apply,sections,correctMerkler,correctZimniewicz,zimCells};
