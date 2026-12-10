@@ -119,6 +119,35 @@ await page.waitForFunction(y=>Math.abs(window.scrollY-y)<=3,listPosition);
 assert.equal(await page.locator('select[name=year]').inputValue(),'');
 assert.equal(await page.locator('select[name=discipline]').inputValue(),'');
 assert(await page.evaluate(()=>document.activeElement?.hasAttribute('data-result-id')));
+// Explicitly confirmed identity, including original evidence and canonical display.
+const zim=app.db.prepare("SELECT id FROM pzw7_players WHERE first_name='Piotr' AND last_name='Zimniewicz'").all();assert.equal(zim.length,1);
+const zid=zim[0].id,ze='archive-2013-01-20-puchaly';
+assert.equal(app.db.prepare("SELECT count(*) n FROM pzw7_players WHERE first_name='Piotr' AND last_name='Zimiewicz'").get().n,0);
+const puch=await get('/api/results?event='+ze);
+assert(puch.rows.some(r=>r.player_id===zid&&r.placing===6&&r.weight_g===750));
+assert(puch.sections[0].rows.some(r=>r.player_id===zid&&r.cells.includes('Zimiewicz Piotr')&&r.display_cells.includes('Piotr Zimniewicz')));
+await page.goto(base);await page.getByRole('button',{name:'Wyniki',exact:true}).click();
+await page.locator('select[name=year]').selectOption('2013');await page.locator('select[name=discipline]').selectOption('Podlodowe');
+await page.getByRole('button',{name:'Podlodowe Grand Prix Koła – Puchały',exact:true}).click();
+await page.getByRole('cell',{name:'Piotr Zimniewicz',exact:true}).waitFor();assert.equal(await page.getByRole('cell',{name:'Zimiewicz Piotr',exact:true}).count(),0);
+await page.getByRole('button',{name:'GPx Koła',exact:true}).click();await page.locator('select[name=year]').selectOption('2013');await page.locator('select[name=discipline]').selectOption('Podlodowe');
+await page.getByRole('cell',{name:'Piotr Zimniewicz',exact:true}).waitFor();
+for(const disc of ['Spławik','Spinning','Podlodowe','Gruntowe']){const g=(await get('/api/gp?year=2013&discipline='+encodeURIComponent(disc))).archive;assert(g.some(t=>t.rows.some(r=>r.player_id===zid&&r.display_cells.includes('Piotr Zimniewicz'))));}
+// Reconstruct the prior release's stored alias on the temporary test DB.
+const alias=app.store.addPlayer({first_name:'Piotr',last_name:'Zimiewicz',historical:true}).id;
+app.db.exec('BEGIN IMMEDIATE; PRAGMA defer_foreign_keys=ON');
+for(const t of ['pzw7_player_results','pzw7_historical_result','pzw7_archive_section_rows'])app.db.prepare('UPDATE '+t+' SET player_id=? WHERE player_id=? AND event_id=? AND round_key=?').run(alias,zid,ze,'overall');
+app.db.exec('COMMIT');
+const fix=require('./historical-events.cjs').correctZimniewicz;
+app.db.prepare('UPDATE pzw7_players SET active=1,historical=0 WHERE id=?').run(alias);
+assert.equal(fix(app.db),'ZIMNIEWICZ_ADDITIONAL_DATA_CONFLICT');
+assert.equal(app.db.prepare('SELECT player_id FROM pzw7_player_results WHERE player_id=? AND event_id=?').get(alias,ze).player_id,alias);
+app.db.prepare('UPDATE pzw7_players SET active=0,historical=1 WHERE id=?').run(alias);
+assert.equal(fix(app.db),'corrected');assert.equal(fix(app.db),'corrected');
+assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_players WHERE id=?').get(alias).n,0);
+assert.equal(app.db.prepare('SELECT weight_g FROM pzw7_player_results WHERE player_id=? AND event_id=?').get(zid,ze).weight_g,750);
+assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,1899);
+assert.equal(app.db.prepare('PRAGMA foreign_key_check').all().length,0);
 assert.deepEqual(errors,[]);
 await browser.close();browser=null;await new Promise(r=>app.server.close(r));app.db.close();app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,1899);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rank_only_rows').get().n,46);console.log('PASS archive 1314 results, 385 GP rows, fractional ties, rank-only, Chromium and reimport');
 }finally{if(browser)await browser.close();if(app){if(app.server.listening)await new Promise(r=>app.server.close(r));try{app.db.close()}catch{}}fs.rmSync(dir,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exitCode=1});
