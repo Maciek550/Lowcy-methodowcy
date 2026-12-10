@@ -181,13 +181,14 @@ async function resultsView(selected,seq){
     const token=++generation;
     const fromList=route?.parent?.view==='results'&&!route.parent.opts?.event;
     const backButton=button(fromList||!route?.depth?'← Powrót do listy zawodów':'← Wstecz',()=>goBack('results'));
-    const title=heading(rows.find(e=>e.id===id)?.title||'Wyniki zawodów');
+    const detailTitle=e=>e?.title+(e?.event_date?' · '+date(e.event_date):'');
+    const title=heading(rows.find(e=>e.id===id)?detailTitle(rows.find(e=>e.id===id)):'Wyniki zawodów');
     const resultBody=box('card',info('Odczyt wyników…'));
     detail.replaceChildren(box('actions',backButton),title,resultBody);
     main.replaceChildren(detail);window.scrollTo({top:0,behavior:'instant'});backButton.focus({preventScroll:true});
     try{const r=await api('/api/results?event='+encodeURIComponent(id));if(seq!==sequence||token!==generation)return;
-      title.textContent=r.event.title;
-      resultBody.replaceChildren(info(date(r.event.event_date)+' · '+r.event.discipline+(r.event.venue?' · '+r.event.venue:'')));
+      title.textContent=detailTitle(r.event);
+      resultBody.replaceChildren(info(r.event.discipline+(r.event.venue?' · '+r.event.venue:'')));
       if(r.event.notes)resultBody.append(info(r.event.notes));
       if(r.sections?.length){for(const t of r.sections)resultBody.append(heading(t.label,'h3'),table(t.headers,t.rows.map(x=>[...(x.display_cells||x.cells),x.player_id]),t.headers.length));return;}
       const byRound=new Map();
