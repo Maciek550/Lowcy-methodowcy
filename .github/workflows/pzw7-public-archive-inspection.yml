@@ -24,7 +24,7 @@ jobs:
             const browser=await chromium.launch();
             const page=await browser.newPage({locale:'pl-PL'});
             try{
-              const targets=[{"label":"2013 spinningowe MK","url":"https://pzw7.ompzw.pl/artykul/2013-wyniki-spinningowych-mistrzostw-kola-04-05-2013"}];
+              const targets=[{"label":"2013 spinningowe MK","url":"https://pzw7.ompzw.pl/artykul/2013-wyniki-spinningowych-mistrzostw-kola-04-05-2013"},{"label":"Indeks 2011–2021","url":"https://pzw7.ompzw.pl/artykul/wyniki-zawodow-i-klasyfikacje-grand-prix-2011-2021"}];
               const read=async(url,type)=>{
                 console.log('OPEN',url);
                 let r;
@@ -62,6 +62,10 @@ jobs:
                 const url='https://pzw7.ompzw.pl/files/filesfile/1/file-2460.pdf';const res=await page.request.get(url,{timeout:20000});if(!res.ok())throw Error('HTTP '+res.status());
                 const buffer=await res.body();fs.writeFileSync('/tmp/mk2013.pdf',buffer);console.log('PDF_BYTES',buffer.length);
                 console.log('PDF_TEXT',execFileSync('pdftotext',['-layout','/tmp/mk2013.pdf','-'],{encoding:'utf8'}));
+                execFileSync('pdftoppm',['-r','350','-png','/tmp/mk2013.pdf','/tmp/mk2013-page']);
+                for(const name of fs.readdirSync('/tmp').filter(n=>/^mk2013-page.*\.png$/.test(n)).sort()){
+                  for(const psm of ['6','4'])console.log('OCR_PAGE',name,'PSM',psm,'\n'+execFileSync('tesseract',['/tmp/'+name,'stdout','-l','pol+eng','--psm',psm],{encoding:'utf8',maxBuffer:1048576}));
+                }
               }catch(e){console.log('PDF_ERROR',e.message)}
               console.log('READ_PAGES',success);
               if(!success)throw Error('Brak dostępnych protokołów i galerii');
@@ -70,4 +74,5 @@ jobs:
           JS
           command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils)
           command -v antiword || (sudo apt-get update -qq && sudo apt-get install -y antiword)
+          sudo apt-get update -qq && sudo apt-get install -y tesseract-ocr tesseract-ocr-pol
           node inspect.cjs
