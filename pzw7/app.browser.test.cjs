@@ -49,7 +49,7 @@ const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
     await page.locator('.hero').waitFor();
     assert.equal(await page.locator('#app-back').isVisible(),false);
     await page.locator('.home-shortcuts button').filter({hasText:'Grand Prix'}).click();
-    await page.locator('select[name=year]').waitFor();
+    await page.getByRole('heading',{name:'Grand Prix Koła',exact:true}).waitFor();
     await page.getByRole('button',{name:'Wydarzenia',exact:true}).click();
     await page.locator('.hero').waitFor();
     await page.locator('.home-shortcuts button').filter({hasText:'Terminarz'}).click();
