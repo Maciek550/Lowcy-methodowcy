@@ -99,7 +99,7 @@ main[data-view=home] .calendar-empty p{flex-basis:100%;margin:0;font-size:13px}
 }
 
 /* Lift the old-style Georgia numeral without changing its size or line height. */
-main[data-view=home] .hero-number{position:relative;top:-.12em}
+main[data-view=home] .hero-number{position:static;vertical-align:baseline}
 
 /* Compact columns globally; retain full text and individual scroll containers. */
 main table th,main table td{padding:4px 6px}
