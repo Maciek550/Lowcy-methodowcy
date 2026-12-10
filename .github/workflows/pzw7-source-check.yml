@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        slug: [2014-splawik-kolo-wyniki, 2014-wyniki-spinning-kolo, podlodowe-wyniki-2014, 2014-wyniki-pickeriady, 2014-wyniki-morskie, 2014-zawody-muchowe-mk-mo, 2014-splawik-grand-prix, 2014-spinningowe-grand-prix, 2014-podlodowe-grand-prix-2014, 2014-grand-prix-w-wedkarstwie-gruntowym]
+        slug: [podlodowe-gp-1-puchaly-02-02-2014, 2014-podlodowe-mistrzostwa-kola-j-dziekanowskie-09-02-2014, 2014-spinning-serock-wierzbica-01-05-2014, 2014-spinningowe-mistrzostwa-kola-01-06-2014, 2014-spinningowe-gp-iv-pogorzelec-22-07-2014, 2014-spinning-zegrze-31-08-2014-r, 2014-spining-rozan-narew-21-09-2014, 2014-spinnning-serock-05-10-2014, 2014-wyniki-mk-grunt-5-6-07-2014, 2014-ii-tura-gruntowego-grand-prix, 2014-splawik-gluchow-23-03-2014, 2014-miedzykolowe-splawikowe-05-04-2014-r, 2014-splawik-kobialka-27-04-2014, 2014-splawikowe-mk-kanal-miodunski-24-25-05-2014, 2014-dzien-dziecka-31-05-2014, 2014-wyniki-zawody-dla-dzieci-szczesliwice-06-09-2014-r, 2014-puchar-wisly-plock-07-09-2014-r, 2014-splawik-j-szczesliwickie-12-09-2014, 2014-splawik-nieporet-25-10-2014, 2014-mk-darlowek-10-11-maj-2014, 2014-morze-wladyslawowo-8-9-11-2014]
     steps:
       - name: Fetch linked archive article and inspect tables
         shell: bash
