@@ -1,0 +1,39 @@
+name: PZW7 public identity audit
+on:
+  push:
+    branches: [pzw7-identity-audit-live-20261210]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify published identity migration and corrected result
+        run: |
+          set -eu
+          base=https://pzw7.lowcymethodowcy.smallhost.pl
+          for i in $(seq 1 12); do
+            if curl -fsS --connect-timeout 5 --max-time 10 "$base/health" -o /tmp/pzw7-health.json && python -c 'import json; d=json.load(open("/tmp/pzw7-health.json")); assert len(d.get("approvedNamesStatus",[]))==35' 2>/dev/null; then break; fi
+            sleep 5
+          done
+          python - <<'PY'
+          import json,collections
+          d=json.load(open('/tmp/pzw7-health.json'))
+          s=d['approvedNamesStatus']
+          assert len(s)==35
+          print('PZW7_IDENTITY_STATUS',json.dumps(collections.Counter(x['status'] for x in s),ensure_ascii=False))
+          for x in s: print('PZW7_IDENTITY',json.dumps(x,ensure_ascii=False))
+          assert not any(x['status']=='conflict' for x in s)
+          assert d['zimniewiczStatus']=='corrected'
+          PY
+          curl -fsS --connect-timeout 5 --max-time 15 "$base/api/results?event=archive-2013-01-20-puchaly" -o /tmp/pzw7-result.json
+          python - <<'PY'
+          import json
+          r=json.load(open('/tmp/pzw7-result.json'))
+          assert len(r['rows'])==21
+          assert any(x['first_name']=='Piotr' and x['last_name']=='Zimniewicz' and x['weight_g']==750 and x['placing']==6 for x in r['rows'])
+          assert any(x['first_name']=='Mariusz' and x['last_name']=='Merkler' for x in r['rows'])
+          assert any(x['first_name']=='Henryk' and x['last_name']=='Lipski' for x in r['rows'])
+          print('PZW7_LIVE_IDENTITY_CHECK_OK')
+          PY
