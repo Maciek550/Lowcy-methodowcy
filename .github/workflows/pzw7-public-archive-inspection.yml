@@ -10,15 +10,23 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Retrieve original handwritten protocol and render second page
+      - name: Read club archive catalogue and recent result notice
         run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install chromium
           mkdir -p scans
-          curl --fail --location --retry 2 'https://pzw7.ompzw.pl/files/filesfile/1/file-2460.pdf' -o /tmp/pzw7.pdf
-          command -v pdftoppm || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils)
-          pdftoppm -f 2 -l 2 -r 220 -png /tmp/pzw7.pdf scans/protokol
-          cp /tmp/pzw7.pdf scans/protokol.pdf
+          node <<'NODE'
+          const {chromium}=require('playwright');
+          const fs=require('fs');
+          const urls=[
+            'https://pzw7.ompzw.pl/artykul/wyniki-zawodow-i-klasyfikacje-grand-prix-2011-2021',
+            'https://pzw7.ompzw.pl/artykul/wyniki-zawodow-i-klasyfikacja-grand-prix-2022-2031',
+            'https://pzw7.pzw.pl/szczegoly-artykulu/wyniki-zawodow-gpx-kola-nr-7-method-feeder_G2FHmL17fnYqiiC1eakb?parent_way=137'
+          ];
+          (async()=>{const b=await chromium.launch();for(const [i,url] of urls.entries()){const p=await b.newPage();try{const r=await p.goto(url,{waitUntil:'domcontentloaded',timeout:30000});await p.waitForTimeout(1000);const data=await p.evaluate(()=>({title:document.title,text:document.body.innerText,links:[...document.querySelectorAll('a[href]')].map(a=>[a.innerText.trim(),a.href]).filter(x=>x[0]||/pdf|file/i.test(x[1])),images:[...document.querySelectorAll('img')].map(a=>[a.alt,a.src])}));fs.writeFileSync('scans/source-'+i+'.json',JSON.stringify(data,null,2));console.log('SOURCE',i,r.status(),JSON.stringify(data).slice(0,60000));}catch(e){console.error('SOURCE',i,String(e));}await p.close();}await b.close();})().catch(e=>{console.error(e);process.exitCode=1;});
+          NODE
       - uses: actions/upload-artifact@v4
         with:
-          name: PZW7-Zegrze-2013-oryginal-strona-2
+          name: PZW7-club-catalogue-inspection
           path: scans/
-          retention-days: 30
+          retention-days: 7
