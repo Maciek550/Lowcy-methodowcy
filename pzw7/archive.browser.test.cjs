@@ -18,7 +18,7 @@ const {data,validate}=require('./archive-import.cjs');
     const result=await get('/api/results?event='+data.id);assert.equal(result.rows.length,84);
     const overall=result.rows.filter(x=>x.round_key==='overall');assert.equal(overall.length,28);assert.equal(overall.reduce((s,r)=>s+r.weight_g,0),1335028);
     assert.equal(overall[0].sector_points,2);assert.equal(overall[0].weight_g,55390);
-    for(const p of data.rows){const rr=result.rows.filter(x=>x.first_name===p.first_name&&x.last_name===p.last_name);assert.equal(rr.length,3);for(const k of ['T1','T2']){const r=rr.find(x=>x.round_key===k);assert.equal(r.station,p[k].station);assert.equal(r.sector_points,p[k].points);assert.equal(r.weight_g,p[k].weight_g);assert.equal(r.placing,p[k].placing);}}
+    for(const p of data.rows){const pair=require('./historical-events.cjs').approvedNames.find(([,bad])=>bad[0]===p.first_name&&bad[1]===p.last_name),[first,last]=pair?pair[0]:[p.first_name,p.last_name];const rr=result.rows.filter(x=>x.first_name===first&&x.last_name===last);assert.equal(rr.length,3);for(const k of ['T1','T2']){const r=rr.find(x=>x.round_key===k);assert.equal(r.station,p[k].station);assert.equal(r.sector_points,p[k].points);assert.equal(r.weight_g,p[k].weight_g);assert.equal(r.placing,p[k].placing);}}
     const gp=await get('/api/gp?year=2026&discipline=Method%20feeder');assert.equal(gp.rows.length,0);assert.equal(gp.rounds.length,1);
     browser=await chromium.launch({headless:true});const page=await browser.newPage({viewport:{width:390,height:844}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
     await page.goto(base);await page.getByRole('button',{name:'Wyniki',exact:true}).click();await page.getByRole('button',{name:'Otwórz wyniki',exact:true}).click();
