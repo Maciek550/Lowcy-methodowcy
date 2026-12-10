@@ -24,7 +24,7 @@ jobs:
             const browser=await chromium.launch();
             const page=await browser.newPage({locale:'pl-PL'});
             try{
-              const targets=[{"label":"2017-wyniki-splawikowe","url":"https://pzw7.ompzw.pl/artykul/2017-wyniki-splawikowe"},{"label":"2017-wyniki-spininngowe-2017-r","url":"https://pzw7.ompzw.pl/artykul/2017-wyniki-spininngowe-2017-r"},{"label":"2017-wyniki-podlodowe","url":"https://pzw7.ompzw.pl/artykul/2017-wyniki-podlodowe"},{"label":"2017-wyniki-grunt","url":"https://pzw7.ompzw.pl/artykul/2017-wyniki-grunt"},{"label":"2017-morskie-mk-13-14-05-2017-r","url":"https://pzw7.ompzw.pl/artykul/2017-morskie-mk-13-14-05-2017-r"},{"label":"2017-splawik-grand-prix","url":"https://pzw7.ompzw.pl/artykul/2017-splawik-grand-prix"},{"label":"2017-spinningowe-grand-prix-kola-nr-7-warszawa-ochota","url":"https://pzw7.ompzw.pl/artykul/2017-spinningowe-grand-prix-kola-nr-7-warszawa-ochota"},{"label":"2017-feederowe-grand-prix","url":"https://pzw7.ompzw.pl/artykul/2017-feederowe-grand-prix"}];
+              const targets=[{label:"Archiwum 2011–2021",url:"https://pzw7.ompzw.pl/artykul/wyniki-zawodow-i-klasyfikacje-grand-prix-2011-2021"}];
               const read=async(url,type)=>{
                 console.log('OPEN',url);
                 let r;
@@ -42,6 +42,17 @@ jobs:
                 for(const l of data.links)if(/\/artykul\/201[23]-|\.pdf(?:\?|$)|\.xlsx?(?:\?|$)|\.docx?(?:\?|$)/i.test(l.url))console.log('LINK',JSON.stringify(l));
                 return data;
               };
+              for(const name of ["file-3654","file-3655"]){
+                const address="https://pzw7.ompzw.pl/files/filesfile/1/"+name+".pdf";
+                try{
+                  const res=await page.request.get(address,{timeout:20000});
+                  if(!res.ok())throw Error("HTTP "+res.status());
+                  const file="/tmp/"+name+".pdf";fs.writeFileSync(file,await res.body());
+                  const info=execFileSync("pdfinfo",[file],{encoding:"utf8"});
+                  console.log("PDF_INFO",name,info);
+                  console.log("PDF_LAYOUT",name,JSON.stringify(execFileSync("pdftotext",["-layout",file,"-"],{encoding:"utf8"})));
+                }catch(e){console.log("PDF_ERROR",name,e.message);}
+              }
               let success=0,failures=0;
               const seen=new Set(targets.map(t=>t.url)),deadline=Date.now()+240000;
               for(const t of targets){
@@ -49,7 +60,7 @@ jobs:
                 try{
                   const d=await read(t.url,t.label);success++;failures=0;
                   for(const link of d.links){
-                    if(/^https?:\/\/pzw7\.ompzw\.pl\/artykul\/(?:201[2-9]|202[0-6])-[a-z0-9-]+$/.test(link.url)&&!seen.has(link.url)&&targets.length<45){
+                    if(/^https?:\/\/pzw7\.ompzw\.pl\/artykul\/2018-[a-z0-9-]+$/.test(link.url)&&!seen.has(link.url)&&targets.length<45){
                       seen.add(link.url);targets.push(link);
                     }
                   }
