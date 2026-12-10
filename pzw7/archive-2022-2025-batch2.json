@@ -43207,6 +43207,788 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2014-05-01-serock-wierzbica",
+      "title": "Spinningowe GP I – Serock i Wierzbica",
+      "event_date": "2014-05-01",
+      "venue": "Zalew Zegrzyński – Serock i Wierzbica",
+      "discipline": "Spinning",
+      "source_url": "https://pzw7.ompzw.pl/artykul/2014-spinning-serock-wierzbica-01-05-2014",
+      "gp": false,
+      "note": "Seniorzy z tabeli, juniorzy z opisu. Zawody na żywej rybie. Zachowano oryginalną punktację i remisy; GP roczne osobno. Oryginalny zapis Błaże jewski Marcinek zawiera dodatkową spację.",
+      "sections": [
+        {
+          "label": "Seniorzy",
+          "headers": [
+            "Lp.",
+            "Zawodnik",
+            "Punkty za szt.i cm.",
+            "Miejsce"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "Zimniewicz Piotr",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": 3260,
+              "point_label": "Punkty za szt. i cm",
+              "note": "",
+              "cells": [
+                "1",
+                "Zimniewicz Piotr",
+                "3260",
+                "1"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Lisowski",
+              "source": "Lisowski Marcin",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": 2680,
+              "point_label": "Punkty za szt. i cm",
+              "note": "",
+              "cells": [
+                "2",
+                "Lisowski Marcin",
+                "2680",
+                "2"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Błażejewski",
+              "source": "Błaże jewski Marcinek",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": 2180,
+              "point_label": "Punkty za szt. i cm",
+              "note": "",
+              "cells": [
+                "3",
+                "Błaże jewski Marcinek",
+                "2180",
+                "3"
+              ]
+            },
+            {
+              "first_name": "Waldemar",
+              "last_name": "Kukuła",
+              "source": "Kukuła Waldemar",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": null,
+              "points": 1750,
+              "point_label": "Punkty za szt. i cm",
+              "note": "",
+              "cells": [
+                "4",
+                "Kukuła Waldemar",
+                "1750",
+                "4"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Dorant Jacek",
+              "round_key": "overall",
+              "placing": 5,
+              "weight_g": null,
+              "points": 1440,
+              "point_label": "Punkty za szt. i cm",
+              "note": "",
+              "cells": [
+                "5",
+                "Dorant Jacek",
+                "1440",
+                "5"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "Urbańska Monika",
+              "round_key": "overall",
+              "placing": 6,
+              "weight_g": null,
+              "points": 1400,
+              "point_label": "Punkty za szt. i cm",
+              "note": "",
+              "cells": [
+                "6",
+                "Urbańska Monika",
+                "1400",
+                "6"
+              ]
+            },
+            {
+              "first_name": "Bartłomiej",
+              "last_name": "Majewski",
+              "source": "Majewski Bartłomiej",
+              "round_key": "overall",
+              "placing": 7,
+              "weight_g": null,
+              "points": 1380,
+              "point_label": "Punkty za szt. i cm",
+              "note": "",
+              "cells": [
+                "7",
+                "Majewski Bartłomiej",
+                "1380",
+                "7"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Sobczak Daniel",
+              "round_key": "overall",
+              "placing": 8,
+              "weight_g": null,
+              "points": 1150,
+              "point_label": "Punkty za szt. i cm",
+              "note": "",
+              "cells": [
+                "8",
+                "Sobczak Daniel",
+                "1150",
+                "8"
+              ]
+            },
+            {
+              "first_name": "Tomasz",
+              "last_name": "Sadowski",
+              "source": "Sadowski Tomasz",
+              "round_key": "overall",
+              "placing": 9,
+              "weight_g": null,
+              "points": 1130,
+              "point_label": "Punkty za szt. i cm",
+              "note": "",
+              "cells": [
+                "9",
+                "Sadowski Tomasz",
+                "1130",
+                "9"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Frąckiewicz Jan",
+              "round_key": "overall",
+              "placing": 10,
+              "weight_g": null,
+              "points": 1050,
+              "point_label": "Punkty za szt. i cm",
+              "note": "",
+              "cells": [
+                "10",
+                "Frąckiewicz Jan",
+                "1050",
+                "10"
+              ]
+            },
+            {
+              "first_name": "Robert",
+              "last_name": "Balikowski",
+              "source": "Balikowski Robert",
+              "round_key": "overall",
+              "placing": 11,
+              "weight_g": null,
+              "points": 1040,
+              "point_label": "Punkty za szt. i cm",
+              "note": "",
+              "cells": [
+                "11",
+                "Balikowski Robert",
+                "1040",
+                "11"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Tyszkiewicz Remigiusz",
+              "round_key": "overall",
+              "placing": 12,
+              "weight_g": null,
+              "points": 960,
+              "point_label": "Punkty za szt. i cm",
+              "note": "",
+              "cells": [
+                "12",
+                "Tyszkiewicz Remigiusz",
+                "960",
+                "12"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Nowicki",
+              "source": "Nowicki Jan",
+              "round_key": "overall",
+              "placing": 13,
+              "weight_g": null,
+              "points": 900,
+              "point_label": "Punkty za szt. i cm",
+              "note": "",
+              "cells": [
+                "13",
+                "Nowicki Jan",
+                "900",
+                "13"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "overall",
+              "placing": 14,
+              "weight_g": null,
+              "points": 770,
+              "point_label": "Punkty za szt. i cm",
+              "note": "",
+              "cells": [
+                "14",
+                "Kozak Piotr",
+                "770",
+                "14"
+              ]
+            },
+            {
+              "first_name": "Jerzy",
+              "last_name": "Adamkiewicz",
+              "source": "Adamkiewicz Jerzy",
+              "round_key": "overall",
+              "placing": 15,
+              "weight_g": null,
+              "points": 700,
+              "point_label": "Punkty za szt. i cm",
+              "note": "",
+              "cells": [
+                "15",
+                "Adamkiewicz Jerzy",
+                "700",
+                "15"
+              ]
+            },
+            {
+              "first_name": "Ireneusz",
+              "last_name": "Salonek",
+              "source": "Salonek Ireneusz",
+              "round_key": "overall",
+              "placing": 16,
+              "weight_g": null,
+              "points": 640,
+              "point_label": "Punkty za szt. i cm",
+              "note": "",
+              "cells": [
+                "16",
+                "Salonek Ireneusz",
+                "640",
+                "16"
+              ]
+            },
+            {
+              "first_name": "Sylwia",
+              "last_name": "Murasicka",
+              "source": "Murasicka Sylwia",
+              "round_key": "overall",
+              "placing": 17,
+              "weight_g": null,
+              "points": 600,
+              "point_label": "Punkty za szt. i cm",
+              "note": "",
+              "cells": [
+                "17",
+                "Murasicka Sylwia",
+                "600",
+                "17"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "Kujanek Michejasz",
+              "round_key": "overall",
+              "placing": 18,
+              "weight_g": null,
+              "points": 550,
+              "point_label": "Punkty za szt. i cm",
+              "note": "",
+              "cells": [
+                "18",
+                "Kujanek Michejasz",
+                "550",
+                "18"
+              ]
+            },
+            {
+              "first_name": "Henryk",
+              "last_name": "Lipski",
+              "source": "Lipski Henryk",
+              "round_key": "overall",
+              "placing": 19,
+              "weight_g": null,
+              "points": 540,
+              "point_label": "Punkty za szt. i cm",
+              "note": "",
+              "cells": [
+                "19",
+                "Lipski Henryk",
+                "540",
+                "19"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "Kucharczyk Paweł",
+              "round_key": "overall",
+              "placing": 20,
+              "weight_g": null,
+              "points": 510,
+              "point_label": "Punkty za szt. i cm",
+              "note": "",
+              "cells": [
+                "20",
+                "Kucharczyk Paweł",
+                "510",
+                "20"
+              ]
+            },
+            {
+              "first_name": "Wiesław",
+              "last_name": "Kozicki",
+              "source": "Kozicki Wiesław",
+              "round_key": "overall",
+              "placing": 21,
+              "weight_g": null,
+              "points": 501,
+              "point_label": "Punkty za szt. i cm",
+              "note": "",
+              "cells": [
+                "21",
+                "Kozicki Wiesław",
+                "501",
+                "21"
+              ]
+            },
+            {
+              "first_name": "Artur",
+              "last_name": "Gurtat",
+              "source": "Gurtat Artur",
+              "round_key": "overall",
+              "placing": 22,
+              "weight_g": null,
+              "points": 500,
+              "point_label": "Punkty za szt. i cm",
+              "note": "",
+              "cells": [
+                "22",
+                "Gurtat Artur",
+                "500",
+                "22"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Dorant",
+              "source": "Dorant Andrzej",
+              "round_key": "overall",
+              "placing": 23,
+              "weight_g": null,
+              "points": 440,
+              "point_label": "Punkty za szt. i cm",
+              "note": "",
+              "cells": [
+                "23",
+                "Dorant Andrzej",
+                "440",
+                "23"
+              ]
+            },
+            {
+              "first_name": "Witold",
+              "last_name": "Janiak",
+              "source": "Janiak Witold",
+              "round_key": "overall",
+              "placing": 24,
+              "weight_g": null,
+              "points": 420,
+              "point_label": "Punkty za szt. i cm",
+              "note": "",
+              "cells": [
+                "24",
+                "Janiak Witold",
+                "420",
+                "24"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Rup",
+              "source": "Rup Maciej",
+              "round_key": "overall",
+              "placing": 25,
+              "weight_g": null,
+              "points": 370,
+              "point_label": "Punkty za szt. i cm",
+              "note": "",
+              "cells": [
+                "25",
+                "Rup Maciej",
+                "370",
+                "25"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Srebnik",
+              "source": "Srebrnik Marek",
+              "round_key": "overall",
+              "placing": 26,
+              "weight_g": null,
+              "points": 350,
+              "point_label": "Punkty za szt. i cm",
+              "note": "",
+              "cells": [
+                "26",
+                "Srebrnik Marek",
+                "350",
+                "26"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Szwejkowski",
+              "source": "Szwejkowski Daniel",
+              "round_key": "overall",
+              "placing": 27,
+              "weight_g": null,
+              "points": 330,
+              "point_label": "Punkty za szt. i cm",
+              "note": "",
+              "cells": [
+                "27",
+                "Szwejkowski Daniel",
+                "330",
+                "27"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Zaborowski",
+              "source": "Zaborowski Piotr",
+              "round_key": "overall",
+              "placing": 28,
+              "weight_g": null,
+              "points": 290,
+              "point_label": "Punkty za szt. i cm",
+              "note": "",
+              "cells": [
+                "28",
+                "Zaborowski Piotr",
+                "290",
+                "28"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Wilk",
+              "source": "Wilk Paweł",
+              "round_key": "overall",
+              "placing": 29,
+              "weight_g": null,
+              "points": 260,
+              "point_label": "Punkty za szt. i cm",
+              "note": "",
+              "cells": [
+                "29",
+                "Wilk Paweł",
+                "260",
+                "29"
+              ]
+            },
+            {
+              "first_name": "Mariusz",
+              "last_name": "Cykała",
+              "source": "Cykała Mariusz",
+              "round_key": "overall",
+              "placing": 30,
+              "weight_g": null,
+              "points": 231,
+              "point_label": "Punkty za szt. i cm",
+              "note": "",
+              "cells": [
+                "30",
+                "Cykała Mariusz",
+                "231",
+                "30"
+              ]
+            },
+            {
+              "first_name": "Jarosław",
+              "last_name": "Matuszkiewicz",
+              "source": "Matuszkiewicz Jarosław",
+              "round_key": "overall",
+              "placing": 31,
+              "weight_g": null,
+              "points": 230,
+              "point_label": "Punkty za szt. i cm",
+              "note": "",
+              "cells": [
+                "31",
+                "Matuszkiewicz Jarosław",
+                "230",
+                "31"
+              ]
+            },
+            {
+              "first_name": "Mariusz",
+              "last_name": "Merkler",
+              "source": "Merkler Mariusz",
+              "round_key": "overall",
+              "placing": 32,
+              "weight_g": null,
+              "points": 220,
+              "point_label": "Punkty za szt. i cm",
+              "note": "",
+              "cells": [
+                "32",
+                "Merkler Mariusz",
+                "220",
+                "32"
+              ]
+            },
+            {
+              "first_name": "Janusz",
+              "last_name": "Kołaczek",
+              "source": "Kołaczek Janusz",
+              "round_key": "overall",
+              "placing": 33,
+              "weight_g": null,
+              "points": 190,
+              "point_label": "Punkty za szt. i cm",
+              "note": "",
+              "cells": [
+                "33",
+                "Kołaczek Janusz",
+                "190",
+                "33"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Gałaj",
+              "source": "Gałaj Paweł",
+              "round_key": "overall",
+              "placing": 34,
+              "weight_g": null,
+              "points": 180,
+              "point_label": "Punkty za szt. i cm",
+              "note": "",
+              "cells": [
+                "34",
+                "Gałaj Paweł",
+                "180",
+                "34"
+              ]
+            },
+            {
+              "first_name": "Michał",
+              "last_name": "Fijałkowski",
+              "source": "Fijałkowski Michał",
+              "round_key": "overall",
+              "placing": 35,
+              "weight_g": null,
+              "points": 160,
+              "point_label": "Punkty za szt. i cm",
+              "note": "",
+              "cells": [
+                "35",
+                "Fijałkowski Michał",
+                "160",
+                "35"
+              ]
+            },
+            {
+              "first_name": "Halina",
+              "last_name": "Michalska",
+              "source": "Michalska Halina",
+              "round_key": "overall",
+              "placing": 36,
+              "weight_g": null,
+              "points": 130,
+              "point_label": "Punkty za szt. i cm",
+              "note": "",
+              "cells": [
+                "36",
+                "Michalska Halina",
+                "130",
+                "36"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Dąbrowski Adam",
+              "round_key": "overall",
+              "placing": 37,
+              "weight_g": null,
+              "points": 110,
+              "point_label": "Punkty za szt. i cm",
+              "note": "",
+              "cells": [
+                "37",
+                "Dąbrowski Adam",
+                "110",
+                "37"
+              ]
+            },
+            {
+              "first_name": "Sławomir",
+              "last_name": "Królikowski",
+              "source": "Królikowski Sławomir",
+              "round_key": "overall",
+              "placing": 38,
+              "weight_g": null,
+              "points": 90,
+              "point_label": "Punkty za szt. i cm",
+              "note": "",
+              "cells": [
+                "38",
+                "Królikowski Sławomir",
+                "90",
+                "38"
+              ]
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Czyż",
+              "source": "Czyż Rafał",
+              "round_key": "overall",
+              "placing": 39,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za szt. i cm",
+              "note": "",
+              "cells": [
+                "39",
+                "Czyż Rafał",
+                "0",
+                "39"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "Nowakowski Piotr",
+              "round_key": "overall",
+              "placing": 39,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za szt. i cm",
+              "note": "",
+              "cells": [
+                "40",
+                "Nowakowski Piotr",
+                "0",
+                "39"
+              ]
+            },
+            {
+              "first_name": "Mirosław",
+              "last_name": "Skoczek",
+              "source": "Skoczek Mirosław",
+              "round_key": "overall",
+              "placing": 39,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za szt. i cm",
+              "note": "",
+              "cells": [
+                "41",
+                "Skoczek Mirosław",
+                "0",
+                "39"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Soszka",
+              "source": "Soszka Andrzej",
+              "round_key": "overall",
+              "placing": 39,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za szt. i cm",
+              "note": "",
+              "cells": [
+                "42",
+                "Soszka Andrzej",
+                "0",
+                "39"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy",
+          "headers": [
+            "Lp.",
+            "Zawodnik",
+            "Punkty",
+            "Miejsce"
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szczęsny",
+              "source": "Szczęsny Eryk",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": 410,
+              "point_label": "Punkty za szt. i cm",
+              "note": "",
+              "cells": [
+                "1",
+                "Szczęsny Eryk",
+                "410",
+                "1"
+              ]
+            },
+            {
+              "first_name": "Eryk",
+              "last_name": "Szmel",
+              "source": "Szmel Eryk",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": 90,
+              "point_label": "Punkty za szt. i cm",
+              "note": "",
+              "cells": [
+                "2",
+                "Szmel Eryk",
+                "90",
+                "2"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "classifications": []
