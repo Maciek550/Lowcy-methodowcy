@@ -65,6 +65,37 @@ function correctGrzegorzewice2019(db){
  }catch(e){db.exec('ROLLBACK');throw e;}
 }
 
+
+function correctZegrze2015(db){
+ const id="archive-2015-06-21-zegrze-mk",source="https://pzw7.ompzw.pl/artykul/2105-spinningowe-mk-21-06-2015",oldNote="Seniorzy: kompletny opublikowany protokół dwóch tur, z miejscami końcowymi zachowanymi według źródła. Przy sumie 38 miejsc kolejność Joński/Domagała wymaga wyjaśnienia. Juniorzy: opis potwierdza wyłącznie zwycięzcę, bez wyniku punktowego.",newNote="Seniorzy: kompletny opublikowany protokół dwóch tur, z miejscami końcowymi według źródła, z zatwierdzoną korektą: przy sumie 38 miejsc Ernest Domagała (980 pkt) zajmuje 8. miejsce, Grzegorz Joński (760 pkt) – 9. Juniorzy: opis potwierdza wyłącznie zwycięzcę, bez wyniku punktowego.";
+ const get=(q,...p)=>db.prepare(q).get(...p),run=(q,...p)=>db.prepare(q).run(...p);
+ const m=get('SELECT source_url,notes FROM pzw7_event_meta WHERE event_id=?',id);
+ if(!m||m.source_url!==source)return;
+ const q=`SELECT a.player_id,a.section_seq,a.seq,a.cells_json,v.placing,h.points
+ FROM pzw7_archive_section_rows a JOIN pzw7_player_results v ON v.event_id=a.event_id AND v.player_id=a.player_id AND v.round_key=a.round_key
+ JOIN pzw7_historical_result h ON h.event_id=a.event_id AND h.player_id=a.player_id AND h.round_key=a.round_key
+ WHERE a.event_id=? AND a.round_key='overall' AND h.source_name=?`;
+ const j=get(q,id,'Joński Grzegorz'),d=get(q,id,'Domagała Ernest');
+ if(!j||!d||j.points!==760||d.points!==980||j.section_seq!==d.section_seq)return;
+ const jc=JSON.parse(j.cells_json),dc=JSON.parse(d.cells_json);
+ if(jc[7]!=='38'||dc[7]!=='38')return;
+ if(j.placing===9&&d.placing===8&&jc[0]==='9'&&dc[0]==='8'&&jc[8]==='9'&&dc[8]==='8'&&d.seq<j.seq)return;
+ if(j.placing!==8||d.placing!==9||jc[8]!=='8'||dc[8]!=='9'||jc[0]!=='8'||dc[0]!=='9'||j.seq+1!==d.seq)return;
+ const temp=get('SELECT max(seq) n FROM pzw7_archive_section_rows WHERE event_id=? AND section_seq=?',id,j.section_seq).n+1;
+ db.exec('BEGIN IMMEDIATE');
+ try{
+  run("UPDATE pzw7_player_results SET placing=9 WHERE event_id=? AND player_id=? AND round_key='overall'",id,j.player_id);
+  run("UPDATE pzw7_player_results SET placing=8 WHERE event_id=? AND player_id=? AND round_key='overall'",id,d.player_id);
+  jc[0]=jc[8]='9';dc[0]=dc[8]='8';
+  const sql='UPDATE pzw7_archive_section_rows SET seq=?,cells_json=? WHERE event_id=? AND section_seq=? AND seq=?';
+  run(sql,temp,JSON.stringify(jc),id,j.section_seq,j.seq);
+  run(sql,j.seq,JSON.stringify(dc),id,d.section_seq,d.seq);
+  run(sql,d.seq,JSON.stringify(jc),id,j.section_seq,temp);
+  run('UPDATE pzw7_event_meta SET notes=? WHERE event_id=? AND notes=?',newNote,id,oldNote);
+  db.exec('COMMIT');
+ }catch(e){db.exec('ROLLBACK');throw e;}
+}
+
 function apply2022to2025(db,store){
  const first=require('./archive-2022-2025-batch1.json'),second=require('./archive-2022-2025-batch2.json'),next=require('./archive-2017-2018.json'),last=require('./archive-2019-2021.json');
  const a={events:[...first.events,...second.events,...next.events,...last.events,...require('./archive-2012-club.json').events],classifications:[...first.classifications,...second.classifications,...next.classifications,...last.classifications]};
@@ -74,6 +105,7 @@ function apply2022to2025(db,store){
  db.prepare('UPDATE pzw7_event_meta SET gp=0 WHERE event_id=? AND source_url=? AND gp=1').run('archive-2015-11-14-brzoze','https://pzw7.ompzw.pl/artykul/2015-spinning-brzoze-14-11-2015');
  const gp=a.classifications.map(c=>({id:c.id,status:attempt(()=>historical.apply(db,store,{events:[],classifications:[c]},c.id+'-source-v1',0,0,c.rows.length))}));
  correctGrzegorzewice2019(db);
+ correctZegrze2015(db);
  return {results,gp};
 }
 module.exports={apply,applyMarine,applyGruntGP,applyPartialGP,applyWieliszew,apply2022to2025};

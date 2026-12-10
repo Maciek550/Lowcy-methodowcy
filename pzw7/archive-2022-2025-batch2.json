@@ -57327,7 +57327,7 @@
       "discipline": "Spinning",
       "source_url": "https://pzw7.ompzw.pl/artykul/2105-spinningowe-mk-21-06-2015",
       "gp": true,
-      "note": "Seniorzy: kompletny opublikowany protokół dwóch tur, z miejscami końcowymi zachowanymi według źródła. Przy sumie 38 miejsc kolejność Joński/Domagała wymaga wyjaśnienia. Juniorzy: opis potwierdza wyłącznie zwycięzcę, bez wyniku punktowego.",
+      "note": "Seniorzy: kompletny opublikowany protokół dwóch tur, z miejscami końcowymi według źródła, z zatwierdzoną korektą: przy sumie 38 miejsc Ernest Domagała (980 pkt) zajmuje 8. miejsce, Grzegorz Joński (760 pkt) – 9. Juniorzy: opis potwierdza wyłącznie zwycięzcę, bez wyniku punktowego.",
       "sections": [
         {
           "label": "Seniorzy – klasyfikacja końcowa",
@@ -57498,45 +57498,45 @@
               ]
             },
             {
-              "first_name": "Grzegorz",
-              "last_name": "Joński",
-              "source": "Joński Grzegorz",
-              "round_key": "overall",
-              "placing": 8,
-              "weight_g": null,
-              "points": 760,
-              "point_label": "Punkty za ryby",
-              "note": "",
-              "cells": [
-                "8",
-                "Joński Grzegorz",
-                "0",
-                "37",
-                "760",
-                "1",
-                "760",
-                "38",
-                "8"
-              ]
-            },
-            {
               "first_name": "Ernest",
               "last_name": "Domagała",
               "source": "Domagała Ernest",
               "round_key": "overall",
-              "placing": 9,
+              "placing": 8,
               "weight_g": null,
               "points": 980,
               "point_label": "Punkty za ryby",
               "note": "",
               "cells": [
-                "9",
+                "8",
                 "Domagała Ernest",
                 "980",
                 "1",
                 "0",
                 "37",
                 "980",
+                "38",
+                "8"
+              ]
+            },
+            {
+              "first_name": "Grzegorz",
+              "last_name": "Joński",
+              "source": "Joński Grzegorz",
+              "round_key": "overall",
+              "placing": 9,
+              "weight_g": null,
+              "points": 760,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "9",
+                "Joński Grzegorz",
+                "0",
+                "37",
+                "760",
+                "1",
+                "760",
                 "38",
                 "9"
               ]
