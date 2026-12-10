@@ -125,6 +125,35 @@ function addMatuszewski2013(db,store){
  }catch(err){db.exec('ROLLBACK');throw err;}
 }
 
+
+function addSzolucha2013(db,store){
+ const id='archive-2013-05-04-zegrze-mk',mig=id+'-szolucha-39-v1';
+ const get=(q,...p)=>db.prepare(q).get(...p),all=(q,...p)=>db.prepare(q).all(...p),run=(q,...p)=>db.prepare(q).run(...p);
+ const e=require('./archive-2022-2025-batch2.json').events.find(e=>e.id===id),r=e.sections[0].rows.find(r=>r.placing===39);
+ const m=get('SELECT source_url FROM pzw7_event_meta WHERE event_id=?',id);
+ if(!m||m.source_url!==e.source_url)return;
+ db.exec('BEGIN IMMEDIATE');
+ try{
+  if(get('SELECT id FROM pzw7_archive_migrations WHERE id=?',mig)){db.exec('COMMIT');return;}
+  const ps=all('SELECT id FROM pzw7_players WHERE first_name=? AND last_name=?',r.first_name,r.last_name);
+  if(ps.length!==1)throw Error('SZOLUCHA_2013_IDENTITY_CONFLICT');
+  const pid=ps[0].id;
+  const existing=get("SELECT placing FROM pzw7_player_results WHERE event_id=? AND player_id=? AND round_key='overall'",id,pid);
+  if(existing){if(existing.placing!==39)throw Error('SZOLUCHA_2013_PLACE_CONFLICT');}
+  else{
+   const sr=all('SELECT seq,cells_json FROM pzw7_archive_section_rows WHERE event_id=? AND section_seq=0 ORDER BY seq',id);
+   if(sr.length!==46||JSON.parse(sr[38].cells_json)[0]!=='40'||sr.some(x=>JSON.parse(x.cells_json)[0]==='39'))throw Error('SZOLUCHA_2013_SECTION_CONFLICT');
+   for(const x of sr.slice(38).reverse())run('UPDATE pzw7_archive_section_rows SET seq=? WHERE event_id=? AND section_seq=0 AND seq=?',x.seq+1,id,x.seq);
+   store.setResult({player_id:pid,event_id:id,round_key:'overall',placing:39,weight_g:null,source_ref:e.source_url,allowFractionalPlace:true});
+   run("INSERT INTO pzw7_historical_result VALUES(?,?,'overall',?,?,?,?)",pid,id,r.source,r.points,r.point_label,r.note);
+   run("INSERT INTO pzw7_archive_section_rows VALUES(?,0,38,?,'overall',?)",id,pid,JSON.stringify(r.cells));
+  }
+  run('UPDATE pzw7_archive_sections SET label=? WHERE event_id=? AND seq=0 AND label=?',e.sections[0].label,id,'Seniorzy – odczyt miejsc (niepełny protokół)');
+  run('UPDATE pzw7_event_meta SET notes=? WHERE event_id=? AND notes=?',e.note,id,"Wstępny odczyt klasyfikacji końcowej z dwustronicowego rękopisu (https://pzw7.ompzw.pl/files/filesfile/1/file-2460.pdf). Nazwiska dopasowano do archiwum; miejsce 19 seniorów potwierdzone przez użytkownika; miejsce 39 wymaga identyfikacji. Punktacja i wyniki tur wymagają weryfikacji, nie uzupełniano ich zgadywanymi wartościami. Przynależność do GP niezweryfikowana.");
+  run('INSERT INTO pzw7_archive_migrations(id) VALUES(?)',mig);db.exec('COMMIT');
+ }catch(err){db.exec('ROLLBACK');throw err;}
+}
+
 function apply2022to2025(db,store){
  const first=require('./archive-2022-2025-batch1.json'),second=require('./archive-2022-2025-batch2.json'),next=require('./archive-2017-2018.json'),last=require('./archive-2019-2021.json');
  const a={events:[...first.events,...second.events,...next.events,...last.events,...require('./archive-2012-club.json').events],classifications:[...first.classifications,...second.classifications,...next.classifications,...last.classifications]};
@@ -136,6 +165,7 @@ function apply2022to2025(db,store){
  correctGrzegorzewice2019(db);
  correctZegrze2015(db);
  addMatuszewski2013(db,store);
+ addSzolucha2013(db,store);
  return {results,gp};
 }
 module.exports={apply,applyMarine,applyGruntGP,applyPartialGP,applyWieliszew,apply2022to2025};
