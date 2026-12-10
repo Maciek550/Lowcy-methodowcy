@@ -24,7 +24,7 @@ jobs:
             const browser=await chromium.launch();
             const page=await browser.newPage({locale:'pl-PL'});
             try{
-              const targets=[{"label":"Międzykołowe \"Pętla\" 31.03.2012","url":"https://pzw7.ompzw.pl/artykul/2012-wyniki-zawodow-miedzykolowych-31-03-2012"},{"label":"Nieporęt 01.04.2012","url":"https://pzw7.ompzw.pl/artykul/2012-splawikowe-nieporet-01-04-2012"},{"label":"Głuchów 15.01.2012","url":"https://pzw7.ompzw.pl/artykul/2012-wyniki-zawodow-splawikowych-gluchow"},{"label":"Kanał Mioduński Mistrzostwa Koła 02-03.06.2012","url":"https://pzw7.ompzw.pl/artykul/2012-wyniki-splawikowych-mistrzostw-kola-02-06-2012"},{"label":"Ponikiew - rzeka Narew - Puchar Prezesa","url":"https://pzw7.ompzw.pl/artykul/2012-ponikiew-wyniki-splawikowych-zawodow-o-puchar-prezesa"},{"label":"Szczęśliwice - Jezioro Szczęśliwickie - Złota Łuska - Puchar Burmistrza Ochoty","url":"https://pzw7.ompzw.pl/artykul/2012-splawik-zlota-luska-08-09-2012"},{"label":"Nieporęt 27.10.2012","url":"https://pzw7.ompzw.pl/artykul/2012-wyniki-splawikowych-nieporet-27-10-2012"},{"label":"Nowy Dwór Mazowiecki - Narew","url":"https://pzw7.ompzw.pl/artykul/2012-wyniki-spinning-nowy-dwor-06-05-2012"},{"label":"Wierzbica - Pogorzelec 20.05.2012","url":"https://pzw7.ompzw.pl/artykul/2012-05-20-wyniki-spinningowych-zawodow-serock-pogorzelec"},{"label":"Serock 24.06.2012","url":"https://pzw7.ompzw.pl/artykul/2012-wyniki-zawodow-spinningowych-serock-24-06-2012"},{"label":"Mistrzostwa Koła Zegrze 02.09.2012","url":"https://pzw7.ompzw.pl/artykul/2012-spinningowe-mistrzostwa-kola-02-09-2012"},{"label":"Różan - Narew","url":"https://pzw7.ompzw.pl/artykul/2012-wyniki-zawodow-spinningowych-rozan-16-09-2012"},{"label":"Serock 20.10.2012","url":"https://pzw7.ompzw.pl/artykul/2012-wyniki-spinningowe-serock-20-10-2012"},{"label":"Brzóze 10.11.2012","url":"https://pzw7.ompzw.pl/artykul/2012-wyniki-zawodow-spinningowych-brzoze-10-11-2012"},{"label":"1. 05.02.2012 Puchały","url":"https://pzw7.ompzw.pl/artykul/2012-wyniki-towarzyskich-zawodow-podlodowych-puchaly-05-02-2012"},{"label":"2. 11.02.2012 Dziekanów Mistrzostwa Koła","url":"https://pzw7.ompzw.pl/artykul/2012-podlodowe-mistrzostwa-kola-nr-7-11-02-2012"},{"label":"Mistrzostwa Koła oraz Sekcji Spec","url":"https://pzw7.ompzw.pl/artykul/2012-wyniki-gruntowych-mistrzostw-kola-i-sekcji-spec"},{"label":"Gruntowe zawody z cyklu Grand Prix","url":"https://pzw7.ompzw.pl/artykul/2012-wyniki-gruntowych-zawodow-gp-2-21-22-07-2012"}];
+              const targets=[{"label":"2012-wyniki-splawik-kolowe","url":"https://pzw7.ompzw.pl/artykul/2012-wyniki-splawik-kolowe"},{"label":"2012-splawikowe-grand-prix","url":"https://pzw7.ompzw.pl/artykul/2012-splawikowe-grand-prix"},{"label":"2012-wyniki-zawodow-gruntowych","url":"https://pzw7.ompzw.pl/artykul/2012-wyniki-zawodow-gruntowych"},{"label":"2012-wyniki-zawodow-miedzykolowych-31-03-2012","url":"https://pzw7.ompzw.pl/artykul/2012-wyniki-zawodow-miedzykolowych-31-03-2012"},{"label":"2012-wyniki-zawodow-splawikowych-gluchow","url":"https://pzw7.ompzw.pl/artykul/2012-wyniki-zawodow-splawikowych-gluchow"},{"label":"2012-ponikiew-wyniki-splawikowych-zawodow-o-puchar-prezesa","url":"https://pzw7.ompzw.pl/artykul/2012-ponikiew-wyniki-splawikowych-zawodow-o-puchar-prezesa"},{"label":"2013-wyniki-zawodow-spinningowych","url":"https://pzw7.ompzw.pl/artykul/2013-wyniki-zawodow-spinningowych"},{"label":"2015-wyniki-spinningowe","url":"https://pzw7.ompzw.pl/artykul/2015-wyniki-spinningowe"}];
               const read=async(url,type)=>{
                 console.log('OPEN',url);
                 let r;
@@ -58,10 +58,17 @@ jobs:
                 }catch(e){failures++;console.log('OPEN_ERROR',e.message)}
                 await page.waitForTimeout(500);
               }
+              try{
+                const url='https://pzw7.ompzw.pl/files/filesfile/1/file-2451.doc';
+                const response=await page.request.get(url,{timeout:20000});if(!response.ok())throw Error('HTTP '+response.status());
+                const buffer=await response.body();fs.writeFileSync('/tmp/interclub2012.doc',buffer);console.log('DOC_BYTES',buffer.length);
+                console.log('DOC_TEXT',execFileSync('antiword',['-w','0','/tmp/interclub2012.doc'],{encoding:'utf8'}));
+              }catch(e){console.log('DOC_ERROR',e.message)}
               console.log('READ_PAGES',success);
               if(!success)throw Error('Brak dostępnych protokołów i galerii');
             }finally{await browser.close()}
           })().catch(e=>{console.error(e.message);process.exitCode=1});
           JS
           command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils)
+          command -v antiword || (sudo apt-get update -qq && sudo apt-get install -y antiword)
           node inspect.cjs
