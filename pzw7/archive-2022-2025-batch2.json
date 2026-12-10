@@ -60033,7 +60033,7 @@
       "discipline": "Spinning",
       "source_url": "https://pzw7.ompzw.pl/artykul/2013-wyniki-spinningowych-mistrzostw-kola-04-05-2013",
       "gp": false,
-      "note": "Wstępny odczyt klasyfikacji końcowej z dwustronicowego rękopisu (https://pzw7.ompzw.pl/files/filesfile/1/file-2460.pdf). Nazwiska dopasowano do archiwum; miejsca 19 i 39 seniorów wymagają identyfikacji. Punktacja i wyniki tur wymagają weryfikacji, nie uzupełniano ich zgadywanymi wartościami. Przynależność do GP niezweryfikowana.",
+      "note": "Wstępny odczyt klasyfikacji końcowej z dwustronicowego rękopisu (https://pzw7.ompzw.pl/files/filesfile/1/file-2460.pdf). Nazwiska dopasowano do archiwum; miejsce 19 seniorów potwierdzone przez użytkownika; miejsce 39 wymaga identyfikacji. Punktacja i wyniki tur wymagają weryfikacji, nie uzupełniano ich zgadywanymi wartościami. Przynależność do GP niezweryfikowana.",
       "sections": [
         {
           "label": "Seniorzy – odczyt miejsc (niepełny protokół)",
@@ -60310,6 +60310,21 @@
               "cells": [
                 "18",
                 "Gurtat Artur"
+              ]
+            },
+            {
+              "first_name": "Jarosław",
+              "last_name": "Matuszewski",
+              "source": "Matuszewski Jarosław",
+              "round_key": "overall",
+              "placing": 19,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Tożsamość potwierdzona przez użytkownika.",
+              "cells": [
+                "19",
+                "Matuszewski Jarosław"
               ]
             },
             {
