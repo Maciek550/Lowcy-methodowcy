@@ -8,71 +8,17 @@ permissions:
 jobs:
   inspect:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 5
     steps:
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-      - run: npm install --no-save --no-package-lock playwright
-      - run: npx playwright install chromium
-      - name: Read the exact archive address and its results
+      - name: Retrieve original handwritten protocol and render second page
         run: |
-          cat > inspect.cjs <<'JS'
-          const {chromium}=require('playwright');
-          const fs=require('node:fs'),{execFileSync}=require('node:child_process');
-          (async()=>{
-            const browser=await chromium.launch();
-            const page=await browser.newPage({locale:'pl-PL'});
-            try{
-              const targets=[{"label":"2013 spinningowe MK","url":"https://pzw7.ompzw.pl/artykul/2013-wyniki-spinningowych-mistrzostw-kola-04-05-2013"},{"label":"Indeks 2011–2021","url":"https://pzw7.ompzw.pl/artykul/wyniki-zawodow-i-klasyfikacje-grand-prix-2011-2021"}];
-              const read=async(url,type)=>{
-                console.log('OPEN',url);
-                let r;
-                try{r=await page.goto(url,{waitUntil:'domcontentloaded',timeout:12000});}catch(e){console.log('HTTPS_ERROR',e.message);r=await page.goto(url.replace(/^https:/,'http:'),{waitUntil:'domcontentloaded',timeout:12000});}
-                if(!r?.ok())throw Error('HTTP '+r?.status());
-                console.log('STATUS',r?.status(),page.url(),await page.title());
-                const data=await page.evaluate(()=>({
-                  text:document.body.textContent.replace(/\s+/g,' ').slice(0,20000),
-                  links:[...document.querySelectorAll('a[href]')].map(e=>({label:e.textContent.trim().replace(/\s+/g,' '),url:e.href})).filter(x=>x.url.startsWith('http')),
-                  media:[...document.querySelectorAll('img, a[href], iframe[src], object[data], embed[src]')].map(e=>({tag:e.tagName,src:e.currentSrc||e.src||e.href||e.data||'',alt:e.alt||e.textContent?.trim().slice(0,120)||'',width:e.naturalWidth||0,height:e.naturalHeight||0})).filter(x=>x.src&&(/\.(?:png|jpe?g|webp|pdf|xlsx?|docx?)(?:[?#]|$)|\/uploads\/|\/files\//i.test(x.src))),
-                  tables:[...document.querySelectorAll('table')].map(t=>[...t.rows].map(r=>[...r.cells].map(c=>c.textContent.trim())))
-                }));
-                console.log('TYPE',type);
-                console.log('TEXT',data.text);
-                for(const t of data.tables)console.log('TABLE',JSON.stringify(t));
-                for(const m of data.media)console.log('MEDIA',JSON.stringify(m));
-                for(const l of data.links)if(/\/artykul\/|\.pdf(?:\?|$)|\.xlsx?(?:\?|$)|\.docx?(?:\?|$)/i.test(l.url))console.log('LINK',JSON.stringify(l));
-                return data;
-              };
-              let success=0,failures=0;
-              const seen=new Set(targets.map(t=>t.url)),deadline=Date.now()+240000;
-              for(const t of targets){
-                if(Date.now()>deadline)break;
-                try{
-                  const d=await read(t.url,t.label);success++;failures=0;
-                  for(const link of d.links){
-                    if(/^https?:\/\/pzw7\.ompzw\.pl\/artykul\/[a-z0-9-]+$/.test(link.url)&&(/(?:2019|2021)/.test(link.url+' '+link.label))&&!/202[2-9]|2011-2021|2011–2021/.test(link.url+' '+link.label)&&!seen.has(link.url)&&targets.length<1){
-                      seen.add(link.url);targets.push(link);
-                    }
-                  }
-                }catch(e){failures++;console.log('OPEN_ERROR',e.message)}
-                await page.waitForTimeout(500);
-              }
-              try{
-                const url='https://pzw7.ompzw.pl/files/filesfile/1/file-2460.pdf';const res=await page.request.get(url,{timeout:20000});if(!res.ok())throw Error('HTTP '+res.status());
-                const buffer=await res.body();fs.writeFileSync('/tmp/mk2013.pdf',buffer);console.log('PDF_BYTES',buffer.length);
-                console.log('PDF_TEXT',execFileSync('pdftotext',['-layout','/tmp/mk2013.pdf','-'],{encoding:'utf8'}));
-                execFileSync('pdftoppm',['-r','350','-png','/tmp/mk2013.pdf','/tmp/mk2013-page']);
-                for(const name of fs.readdirSync('/tmp').filter(n=>/^mk2013-page.*\.png$/.test(n)).sort()){
-                  for(const psm of ['6','4'])console.log('OCR_PAGE',name,'PSM',psm,'\n'+execFileSync('tesseract',['/tmp/'+name,'stdout','-l','pol+eng','--psm',psm],{encoding:'utf8',maxBuffer:1048576}));
-                }
-              }catch(e){console.log('PDF_ERROR',e.message)}
-              console.log('READ_PAGES',success);
-              if(!success)throw Error('Brak dostępnych protokołów i galerii');
-            }finally{await browser.close()}
-          })().catch(e=>{console.error(e.message);process.exitCode=1});
-          JS
-          command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils)
-          command -v antiword || (sudo apt-get update -qq && sudo apt-get install -y antiword)
-          sudo apt-get update -qq && sudo apt-get install -y tesseract-ocr tesseract-ocr-pol
-          node inspect.cjs
+          mkdir -p scans
+          curl --fail --location --retry 2 'https://pzw7.ompzw.pl/files/filesfile/1/file-2460.pdf' -o /tmp/pzw7.pdf
+          command -v pdftoppm || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils)
+          pdftoppm -f 2 -l 2 -r 220 -png /tmp/pzw7.pdf scans/protokol
+          cp /tmp/pzw7.pdf scans/protokol.pdf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PZW7-Zegrze-2013-oryginal-strona-2
+          path: scans/
+          retention-days: 30
