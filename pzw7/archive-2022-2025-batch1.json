@@ -12661,6 +12661,1644 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-gp-2016-splawik-seniorzy",
+      "year": 2016,
+      "discipline": "Spławik",
+      "category": "Seniorzy",
+      "source_url": "https://pzw7.ompzw.pl/artykul/2016-splawikowe-grand-prix",
+      "headers": [
+        "Miejsce",
+        "Zawodnik",
+        "Punkty Grand Prix",
+        "Waga GP",
+        "Punkty zdobyte"
+      ],
+      "note": "Zachowano wyniki opublikowane przez Koło 7, bez ponownego przeliczania.",
+      "placeLabel": "Miejsce",
+      "rows": [
+        {
+          "first_name": "Maciej",
+          "last_name": "Fabisiak",
+          "source": "Fabisiak Maciej",
+          "placing": 1,
+          "points": 112,
+          "cells": [
+            "1",
+            "Fabisiak Maciej",
+            "112",
+            "23230",
+            "112"
+          ]
+        },
+        {
+          "first_name": "Piotr",
+          "last_name": "Kozak",
+          "source": "Kozak Piotr",
+          "placing": 2,
+          "points": 104,
+          "cells": [
+            "2",
+            "Kozak Piotr",
+            "104",
+            "21620",
+            "104"
+          ]
+        },
+        {
+          "first_name": "Jacek",
+          "last_name": "Dorant",
+          "source": "Dorant Jacek",
+          "placing": 3,
+          "points": 90.5,
+          "cells": [
+            "3",
+            "Dorant Jacek",
+            "90,5",
+            "19920",
+            "90,5"
+          ]
+        },
+        {
+          "first_name": "Paweł",
+          "last_name": "Wilk",
+          "source": "Wilk Paweł",
+          "placing": 4,
+          "points": 89.5,
+          "cells": [
+            "4",
+            "Wilk Paweł",
+            "89,5",
+            "19060",
+            "89,5"
+          ]
+        },
+        {
+          "first_name": "Henryk",
+          "last_name": "Lipski",
+          "source": "Lipski Henryk",
+          "placing": 5,
+          "points": 82.5,
+          "cells": [
+            "5",
+            "Lipski Henryk",
+            "82,5",
+            "15640",
+            "82,5"
+          ]
+        },
+        {
+          "first_name": "Piotr",
+          "last_name": "Machalski",
+          "source": "Machalski Piotr",
+          "placing": 6,
+          "points": 79,
+          "cells": [
+            "6",
+            "Machalski Piotr",
+            "79",
+            "17530",
+            "79"
+          ]
+        },
+        {
+          "first_name": "Piotr",
+          "last_name": "Zimniewicz",
+          "source": "Zimniewicz Piotr",
+          "placing": 7,
+          "points": 71,
+          "cells": [
+            "7",
+            "Zimniewicz Piotr",
+            "71",
+            "14770",
+            "71"
+          ]
+        },
+        {
+          "first_name": "Marek",
+          "last_name": "Komar",
+          "source": "Komar Marek",
+          "placing": 8,
+          "points": 63.5,
+          "cells": [
+            "8",
+            "Komar Marek",
+            "63,5",
+            "15680",
+            "63,5"
+          ]
+        },
+        {
+          "first_name": "Marcin",
+          "last_name": "Lisowski",
+          "source": "Lisowski Marcin",
+          "placing": 9,
+          "points": 46,
+          "cells": [
+            "9",
+            "Lisowski Marcin",
+            "46",
+            "16260",
+            "46"
+          ]
+        },
+        {
+          "first_name": "Marcin",
+          "last_name": "Czarnocki",
+          "source": "Czarnocki Marcin",
+          "placing": 10,
+          "points": 45,
+          "cells": [
+            "10",
+            "Czarnocki Marcin",
+            "45",
+            "15570",
+            "45"
+          ]
+        },
+        {
+          "first_name": "Ryszard",
+          "last_name": "Rączka",
+          "source": "Rączka Ryszard",
+          "placing": 11,
+          "points": 35,
+          "cells": [
+            "11",
+            "Rączka Ryszard",
+            "35",
+            "2550",
+            "35"
+          ]
+        },
+        {
+          "first_name": "Tomasz",
+          "last_name": "Mackiewicz",
+          "source": "Mackiewicz Tomasz",
+          "placing": 12,
+          "points": 33,
+          "cells": [
+            "12",
+            "Mackiewicz Tomasz",
+            "33",
+            "2060",
+            "33"
+          ]
+        },
+        {
+          "first_name": "Sławomir",
+          "last_name": "Kuciński",
+          "source": "Kuciński Sławomir",
+          "placing": 13,
+          "points": 31,
+          "cells": [
+            "13",
+            "Kuciński Sławomir",
+            "31",
+            "11840",
+            "31"
+          ]
+        },
+        {
+          "first_name": "Andrzej",
+          "last_name": "Dorant",
+          "source": "Dorant Andrzej",
+          "placing": 14,
+          "points": 25,
+          "cells": [
+            "14",
+            "Dorant Andrzej",
+            "25",
+            "5830",
+            "25"
+          ]
+        },
+        {
+          "first_name": "Eryk",
+          "last_name": "Szmel",
+          "source": "Szmel Eryk",
+          "placing": 15,
+          "points": 19,
+          "cells": [
+            "15",
+            "Szmel Eryk",
+            "19",
+            "570",
+            "19"
+          ]
+        },
+        {
+          "first_name": "Marek",
+          "last_name": "Srebnik",
+          "source": "Srebnik Marek",
+          "placing": 16,
+          "points": 14,
+          "cells": [
+            "16",
+            "Srebnik Marek",
+            "14",
+            "330",
+            "14"
+          ]
+        },
+        {
+          "first_name": "Wiesław",
+          "last_name": "Maluchnik",
+          "source": "Maluchnik Wiesław",
+          "placing": 17,
+          "points": 13,
+          "cells": [
+            "17",
+            "Maluchnik Wiesław",
+            "13",
+            "10",
+            "13"
+          ]
+        },
+        {
+          "first_name": "Eryk",
+          "last_name": "Szczęsny",
+          "source": "Szczęsny Eryk",
+          "placing": 18,
+          "points": 10,
+          "cells": [
+            "18",
+            "Szczęsny Eryk",
+            "10",
+            "110",
+            "10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-gp-2016-splawik-amatorzy",
+      "year": 2016,
+      "discipline": "Spławik",
+      "category": "Amatorzy",
+      "source_url": "https://pzw7.ompzw.pl/artykul/2016-splawikowe-grand-prix",
+      "headers": [
+        "Miejsce",
+        "Zawodnik",
+        "Grand Prix",
+        "Waga GP",
+        "Punkty zdobyte (puste w źródle)"
+      ],
+      "note": "Zachowano wyniki opublikowane przez Koło 7, bez ponownego przeliczania.",
+      "placeLabel": "Miejsce",
+      "rows": [
+        {
+          "first_name": "Jerzy",
+          "last_name": "Tokarski",
+          "source": "Tokarski Jerzy",
+          "placing": 1,
+          "points": 95,
+          "cells": [
+            "1",
+            "Tokarski Jerzy",
+            "95",
+            "13180",
+            ""
+          ]
+        },
+        {
+          "first_name": "Mariusz",
+          "last_name": "Merkler",
+          "source": "Merkler Mariusz",
+          "placing": 2,
+          "points": 87,
+          "cells": [
+            "2",
+            "Merkler Mariusz",
+            "87",
+            "8250",
+            ""
+          ]
+        },
+        {
+          "first_name": "Marek",
+          "last_name": "Koper",
+          "source": "Koper Marek",
+          "placing": 3,
+          "points": 83,
+          "cells": [
+            "3",
+            "Koper Marek",
+            "83",
+            "9010",
+            ""
+          ]
+        },
+        {
+          "first_name": "Sylwia",
+          "last_name": "Murasicka",
+          "source": "Murasicka Sylwia",
+          "placing": 4,
+          "points": 65,
+          "cells": [
+            "4",
+            "Murasicka Sylwia",
+            "65",
+            "7620",
+            ""
+          ]
+        },
+        {
+          "first_name": "Zbigniew",
+          "last_name": "Rentz",
+          "source": "Rentz Zbigniew",
+          "placing": 5,
+          "points": 57,
+          "cells": [
+            "5",
+            "Rentz Zbigniew",
+            "57",
+            "11500",
+            ""
+          ]
+        },
+        {
+          "first_name": "Paweł",
+          "last_name": "Kabzia",
+          "source": "Kabzia Paweł",
+          "placing": 6,
+          "points": 54,
+          "cells": [
+            "6",
+            "Kabzia Paweł",
+            "54",
+            "11310",
+            ""
+          ]
+        },
+        {
+          "first_name": "Justyna",
+          "last_name": "Merkler",
+          "source": "Merkler Justyna",
+          "placing": 7,
+          "points": 54,
+          "cells": [
+            "7",
+            "Merkler Justyna",
+            "54",
+            "4240",
+            ""
+          ]
+        },
+        {
+          "first_name": "Patryk",
+          "last_name": "Rajewski",
+          "source": "Rajewski Patryk",
+          "placing": 8,
+          "points": 42,
+          "cells": [
+            "8",
+            "Rajewski Patryk",
+            "42",
+            "6070",
+            ""
+          ]
+        },
+        {
+          "first_name": "Marcin",
+          "last_name": "Chudziej",
+          "source": "Chudziej Marcin",
+          "placing": 9,
+          "points": 40,
+          "cells": [
+            "9",
+            "Chudziej Marcin",
+            "40",
+            "3390",
+            ""
+          ]
+        },
+        {
+          "first_name": "Wiktor",
+          "last_name": "Korniluk",
+          "source": "Korniluk Wiktor",
+          "placing": 10,
+          "points": 32,
+          "cells": [
+            "10",
+            "Korniluk Wiktor",
+            "32",
+            "290",
+            ""
+          ]
+        },
+        {
+          "first_name": "Artur",
+          "last_name": "Kaliszewski",
+          "source": "Kaliszewski Artur",
+          "placing": 11,
+          "points": 20,
+          "cells": [
+            "11",
+            "Kaliszewski Artur",
+            "20",
+            "4250",
+            ""
+          ]
+        },
+        {
+          "first_name": "Adam",
+          "last_name": "Prażnowski",
+          "source": "Prażnowski Adam",
+          "placing": 12,
+          "points": 20,
+          "cells": [
+            "12",
+            "Prażnowski Adam",
+            "20",
+            "1525",
+            ""
+          ]
+        },
+        {
+          "first_name": "Jacek",
+          "last_name": "Kiraszczuk",
+          "source": "Kiraszczuk Jacek",
+          "placing": 13,
+          "points": 19,
+          "cells": [
+            "13",
+            "Kiraszczuk Jacek",
+            "19",
+            "1280",
+            ""
+          ]
+        },
+        {
+          "first_name": "Jerzy",
+          "last_name": "Adamkiewicz",
+          "source": "Adamkiewicz Jerzy",
+          "placing": 14,
+          "points": 19,
+          "cells": [
+            "14",
+            "Adamkiewicz Jerzy",
+            "19",
+            "10",
+            ""
+          ]
+        },
+        {
+          "first_name": "Marcin",
+          "last_name": "Prażnowski",
+          "source": "Prażnowski Marcin",
+          "placing": 15,
+          "points": 18,
+          "cells": [
+            "15",
+            "Prażnowski Marcin",
+            "18",
+            "280",
+            ""
+          ]
+        },
+        {
+          "first_name": "Janusz",
+          "last_name": "Kołaczek",
+          "source": "Kołaczek Janusz",
+          "placing": 16,
+          "points": 17,
+          "cells": [
+            "16",
+            "Kołaczek Janusz",
+            "17",
+            "720",
+            ""
+          ]
+        },
+        {
+          "first_name": "Hubert",
+          "last_name": "Bieńkowski",
+          "source": "Bieńkowski Hubert",
+          "placing": 17,
+          "points": 16,
+          "cells": [
+            "17",
+            "Bieńkowski Hubert",
+            "16",
+            "560",
+            ""
+          ]
+        },
+        {
+          "first_name": "Jacek",
+          "last_name": "Roguś",
+          "source": "Roguś Jacek",
+          "placing": 18,
+          "points": 16,
+          "cells": [
+            "18",
+            "Roguś Jacek",
+            "16",
+            "60",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-gp-2016-spinning",
+      "year": 2016,
+      "discipline": "Spinning",
+      "category": "Klasyfikacja",
+      "source_url": "https://pzw7.ompzw.pl/artykul/2016-grand-prix-spinning",
+      "headers": [
+        "Miejsce",
+        "Zawodnik",
+        "Punkty Grand Prix",
+        "Waga GP",
+        "Punkty zdobyte"
+      ],
+      "note": "Zachowano wyniki opublikowane przez Koło 7, bez ponownego przeliczania.",
+      "placeLabel": "Miejsce",
+      "rows": [
+        {
+          "first_name": "Daniel",
+          "last_name": "Sobczak",
+          "source": "Sobczak Daniel",
+          "placing": 1,
+          "points": 190,
+          "cells": [
+            "1",
+            "Sobczak Daniel",
+            "190",
+            "5150",
+            "232"
+          ]
+        },
+        {
+          "first_name": "Adam",
+          "last_name": "Jankowski",
+          "source": "Jankowski Adam",
+          "placing": 2,
+          "points": 188,
+          "cells": [
+            "2",
+            "Jankowski Adam",
+            "188",
+            "3510",
+            "226"
+          ]
+        },
+        {
+          "first_name": "Piotr",
+          "last_name": "Kozak",
+          "source": "Kozak Piotr",
+          "placing": 3,
+          "points": 187,
+          "cells": [
+            "3",
+            "Kozak Piotr",
+            "187",
+            "4611",
+            "187"
+          ]
+        },
+        {
+          "first_name": "Marcin",
+          "last_name": "Lisowski",
+          "source": "Lisowski Marcin",
+          "placing": 4,
+          "points": 179,
+          "cells": [
+            "4",
+            "Lisowski Marcin",
+            "179",
+            "1890",
+            "210"
+          ]
+        },
+        {
+          "first_name": "Paweł",
+          "last_name": "Wilk",
+          "source": "Wilk Paweł",
+          "placing": 5,
+          "points": 173,
+          "cells": [
+            "5",
+            "Wilk Paweł",
+            "173",
+            "2060",
+            "213"
+          ]
+        },
+        {
+          "first_name": "Michał",
+          "last_name": "Fijałkowski",
+          "source": "Fijałkowski Michał",
+          "placing": 6,
+          "points": 170,
+          "cells": [
+            "6",
+            "Fijałkowski Michał",
+            "170",
+            "1521",
+            "170"
+          ]
+        },
+        {
+          "first_name": "Jerzy",
+          "last_name": "Tokarski",
+          "source": "Tokarski Jerzy",
+          "placing": 7,
+          "points": 162,
+          "cells": [
+            "7",
+            "Tokarski Jerzy",
+            "162",
+            "2900",
+            "162"
+          ]
+        },
+        {
+          "first_name": "Janusz",
+          "last_name": "Kołaczek",
+          "source": "Kołaczek Janusz",
+          "placing": 8,
+          "points": 161,
+          "cells": [
+            "8",
+            "Kołaczek Janusz",
+            "161",
+            "1600",
+            "191"
+          ]
+        },
+        {
+          "first_name": "Ernest",
+          "last_name": "Domagała",
+          "source": "Domagała Ernest",
+          "placing": 9,
+          "points": 159,
+          "cells": [
+            "9",
+            "Domagała Ernest",
+            "159",
+            "1540",
+            "159"
+          ]
+        },
+        {
+          "first_name": "Artur",
+          "last_name": "Kaliszewski",
+          "source": "Kaliszewski Artur",
+          "placing": 10,
+          "points": 149,
+          "cells": [
+            "10",
+            "Kaliszewski Artur",
+            "149",
+            "1601",
+            "149"
+          ]
+        },
+        {
+          "first_name": "Paweł",
+          "last_name": "Kucharczuk",
+          "source": "Kucharczuk Paweł",
+          "placing": 11,
+          "points": 143,
+          "cells": [
+            "11",
+            "Kucharczuk Paweł",
+            "143",
+            "661",
+            "143"
+          ]
+        },
+        {
+          "first_name": "Wiktor",
+          "last_name": "Korniluk",
+          "source": "Korniluk Wiktor",
+          "placing": 12,
+          "points": 141,
+          "cells": [
+            "12",
+            "Korniluk Wiktor",
+            "141",
+            "1500",
+            "141"
+          ]
+        },
+        {
+          "first_name": "Jerzy",
+          "last_name": "Adamkiewicz",
+          "source": "Adamkiewicz Jerzy",
+          "placing": 13,
+          "points": 126,
+          "cells": [
+            "13",
+            "Adamkiewicz Jerzy",
+            "126",
+            "2430",
+            "126"
+          ]
+        },
+        {
+          "first_name": "Jan",
+          "last_name": "Frąckiewicz",
+          "source": "Frąckiewicz Jan",
+          "placing": 14,
+          "points": 119,
+          "cells": [
+            "14",
+            "Frąckiewicz Jan",
+            "119",
+            "820",
+            "119"
+          ]
+        },
+        {
+          "first_name": "Jacek",
+          "last_name": "Dorant",
+          "source": "Dorant Jacek",
+          "placing": 15,
+          "points": 118,
+          "cells": [
+            "15",
+            "Dorant Jacek",
+            "118",
+            "1611",
+            "118"
+          ]
+        },
+        {
+          "first_name": "Adam",
+          "last_name": "Dąbrowski",
+          "source": "Dąbrowski Adam",
+          "placing": 16,
+          "points": 111,
+          "cells": [
+            "16",
+            "Dąbrowski Adam",
+            "111",
+            "790",
+            "111"
+          ]
+        },
+        {
+          "first_name": "Sylwia",
+          "last_name": "Murasicka",
+          "source": "Murasicka Sylwia",
+          "placing": 17,
+          "points": 108,
+          "cells": [
+            "17",
+            "Murasicka Sylwia",
+            "108",
+            "620",
+            "108"
+          ]
+        },
+        {
+          "first_name": "Sławomir",
+          "last_name": "Królikowski",
+          "source": "Królikowski Sławomir",
+          "placing": 18,
+          "points": 107,
+          "cells": [
+            "18",
+            "Królikowski Sławomir",
+            "107",
+            "2131",
+            "107"
+          ]
+        },
+        {
+          "first_name": "Marek",
+          "last_name": "Komar",
+          "source": "Komar Marek",
+          "placing": 19,
+          "points": 107,
+          "cells": [
+            "19",
+            "Komar Marek",
+            "107",
+            "2061",
+            "107"
+          ]
+        },
+        {
+          "first_name": "Henryk",
+          "last_name": "Lipski",
+          "source": "Lipski Henryk",
+          "placing": 20,
+          "points": 105,
+          "cells": [
+            "20",
+            "Lipski Henryk",
+            "105",
+            "570",
+            "105"
+          ]
+        },
+        {
+          "first_name": "Witold",
+          "last_name": "Janiak",
+          "source": "Janiak Witold",
+          "placing": 21,
+          "points": 102,
+          "cells": [
+            "21",
+            "Janiak Witold",
+            "102",
+            "1440",
+            "102"
+          ]
+        },
+        {
+          "first_name": "Sebastian",
+          "last_name": "Skwarski",
+          "source": "Skwarski Sebastian",
+          "placing": 22,
+          "points": 90,
+          "cells": [
+            "22",
+            "Skwarski Sebastian",
+            "90",
+            "1470",
+            "90"
+          ]
+        },
+        {
+          "first_name": "Tomasz",
+          "last_name": "Sadowski",
+          "source": "Sadowski Tomasz",
+          "placing": 23,
+          "points": 83,
+          "cells": [
+            "23",
+            "Sadowski Tomasz",
+            "83",
+            "810",
+            "83"
+          ]
+        },
+        {
+          "first_name": "Maciej",
+          "last_name": "Fabisiak",
+          "source": "Fabisiak Maciej",
+          "placing": 24,
+          "points": 79,
+          "cells": [
+            "24",
+            "Fabisiak Maciej",
+            "79",
+            "720",
+            "79"
+          ]
+        },
+        {
+          "first_name": "Waldemar",
+          "last_name": "Kukuła",
+          "source": "Kukuła Waldemar",
+          "placing": 25,
+          "points": 78,
+          "cells": [
+            "25",
+            "Kukuła Waldemar",
+            "78",
+            "740",
+            "78"
+          ]
+        },
+        {
+          "first_name": "Rafał",
+          "last_name": "Czyż",
+          "source": "Czyż Rafał",
+          "placing": 26,
+          "points": 72,
+          "cells": [
+            "26",
+            "Czyż Rafał",
+            "72",
+            "360",
+            "72"
+          ]
+        },
+        {
+          "first_name": "Ireneusz",
+          "last_name": "Salonek",
+          "source": "Salonek Ireneusz",
+          "placing": 27,
+          "points": 69,
+          "cells": [
+            "27",
+            "Salonek Ireneusz",
+            "69",
+            "540",
+            "69"
+          ]
+        },
+        {
+          "first_name": "Piotr",
+          "last_name": "Nowakowski",
+          "source": "Nowakowski Piotr",
+          "placing": 28,
+          "points": 64,
+          "cells": [
+            "28",
+            "Nowakowski Piotr",
+            "64",
+            "380",
+            "64"
+          ]
+        },
+        {
+          "first_name": "Marcin",
+          "last_name": "Błażejewski",
+          "source": "Błażejewski Marcinek",
+          "placing": 29,
+          "points": 61,
+          "cells": [
+            "29",
+            "Błażejewski Marcinek",
+            "61",
+            "550",
+            "61"
+          ]
+        },
+        {
+          "first_name": "Marek",
+          "last_name": "Srebnik",
+          "source": "Srebrnik Marek",
+          "placing": 30,
+          "points": 49,
+          "cells": [
+            "30",
+            "Srebrnik Marek",
+            "49",
+            "141",
+            "49"
+          ]
+        },
+        {
+          "first_name": "Marcin",
+          "last_name": "Seń",
+          "source": "Seń Marcin",
+          "placing": 31,
+          "points": 45,
+          "cells": [
+            "31",
+            "Seń Marcin",
+            "45",
+            "1700",
+            "45"
+          ]
+        },
+        {
+          "first_name": "Andrzej",
+          "last_name": "Dorant",
+          "source": "Dorant Andrzej",
+          "placing": 32,
+          "points": 40,
+          "cells": [
+            "32",
+            "Dorant Andrzej",
+            "40",
+            "310",
+            "40"
+          ]
+        },
+        {
+          "first_name": "Artur",
+          "last_name": "Czyż",
+          "source": "Czyż Artur",
+          "placing": 33,
+          "points": 39,
+          "cells": [
+            "33",
+            "Czyż Artur",
+            "39",
+            "110",
+            "39"
+          ]
+        },
+        {
+          "first_name": "Jan",
+          "last_name": "Nowicki",
+          "source": "Nowicki Jan",
+          "placing": 34,
+          "points": 36,
+          "cells": [
+            "34",
+            "Nowicki Jan",
+            "36",
+            "250",
+            "36"
+          ]
+        },
+        {
+          "first_name": "Piotr",
+          "last_name": "Anasik",
+          "source": "Anasik Piotr",
+          "placing": 35,
+          "points": 32,
+          "cells": [
+            "35",
+            "Anasik Piotr",
+            "32",
+            "290",
+            "32"
+          ]
+        },
+        {
+          "first_name": "Piotr",
+          "last_name": "Zimniewicz",
+          "source": "Zimniewicz Piotr",
+          "placing": 36,
+          "points": 32,
+          "cells": [
+            "36",
+            "Zimniewicz Piotr",
+            "32",
+            "180",
+            "32"
+          ]
+        },
+        {
+          "first_name": "Jarosław",
+          "last_name": "Matuszewski",
+          "source": "Matuszewski Jarosław",
+          "placing": 37,
+          "points": 24,
+          "cells": [
+            "37",
+            "Matuszewski Jarosław",
+            "24",
+            "130",
+            "24"
+          ]
+        },
+        {
+          "first_name": "Halina",
+          "last_name": "Michalska",
+          "source": "Michalska Halina",
+          "placing": 38,
+          "points": 21,
+          "cells": [
+            "38",
+            "Michalska Halina",
+            "21",
+            "110",
+            "21"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-gp-2016-gruntowe",
+      "year": 2016,
+      "discipline": "Gruntowe",
+      "category": "Picker",
+      "source_url": "https://pzw7.ompzw.pl/artykul/2016-grand-prix-picker",
+      "headers": [
+        "Lp.",
+        "Zawodnik",
+        "Kania",
+        "Halinów",
+        "Suma Wag",
+        "Suma punktów",
+        "Miejsce"
+      ],
+      "note": "Zachowano wyniki opublikowane przez Koło 7, bez ponownego przeliczania.",
+      "placeLabel": "Miejsce",
+      "rows": [
+        {
+          "first_name": "Maciej",
+          "last_name": "Fabisiak",
+          "source": "Fabisiak Maciej",
+          "placing": 1,
+          "points": 2,
+          "cells": [
+            "1",
+            "Fabisiak Maciej",
+            "1",
+            "1",
+            "48830",
+            "2",
+            "1"
+          ]
+        },
+        {
+          "first_name": "Marcin",
+          "last_name": "Czarnocki",
+          "source": "Czarnocki Marcin",
+          "placing": 2,
+          "points": 4,
+          "cells": [
+            "2",
+            "Czarnocki Marcin",
+            "2",
+            "2",
+            "40923",
+            "4",
+            "2"
+          ]
+        },
+        {
+          "first_name": "Paweł",
+          "last_name": "Wilk",
+          "source": "Wilk Paweł",
+          "placing": 3,
+          "points": 10,
+          "cells": [
+            "3",
+            "Wilk Paweł",
+            "3",
+            "7",
+            "19961",
+            "10",
+            "3"
+          ]
+        },
+        {
+          "first_name": "Piotr",
+          "last_name": "Kozak",
+          "source": "Kozak Piotr",
+          "placing": 4,
+          "points": 11,
+          "cells": [
+            "4",
+            "Kozak Piotr",
+            "7",
+            "4",
+            "26148",
+            "11",
+            "4"
+          ]
+        },
+        {
+          "first_name": "Henryk",
+          "last_name": "Lipski",
+          "source": "Lipski Henryk",
+          "placing": 5,
+          "points": 14,
+          "cells": [
+            "5",
+            "Lipski Henryk",
+            "9",
+            "5",
+            "21158",
+            "14",
+            "5"
+          ]
+        },
+        {
+          "first_name": "Piotr",
+          "last_name": "Machalski",
+          "source": "Machalski Piotr",
+          "placing": 6,
+          "points": 17,
+          "cells": [
+            "6",
+            "Machalski Piotr",
+            "4",
+            "13",
+            "6939",
+            "17",
+            "6"
+          ]
+        },
+        {
+          "first_name": "Michał",
+          "last_name": "Sulej",
+          "source": "Michał Sulej",
+          "placing": 7,
+          "points": 18,
+          "cells": [
+            "7",
+            "Michał Sulej",
+            "5",
+            "13",
+            "6639",
+            "18",
+            "7"
+          ]
+        },
+        {
+          "first_name": "Tomasz",
+          "last_name": "Mackiewicz",
+          "source": "Mackiewicz Tomasz",
+          "placing": 8,
+          "points": 19,
+          "cells": [
+            "8",
+            "Mackiewicz Tomasz",
+            "6",
+            "13",
+            "6113",
+            "19",
+            "8"
+          ]
+        },
+        {
+          "first_name": "Jacek",
+          "last_name": "Kiraszczuk",
+          "source": "Kiraszczuk Jacek",
+          "placing": 9,
+          "points": 20,
+          "cells": [
+            "9",
+            "Kiraszczuk Jacek",
+            "17",
+            "3",
+            "24985",
+            "20",
+            "9"
+          ]
+        },
+        {
+          "first_name": "Dariusz",
+          "last_name": "Łuzdowski",
+          "source": "Łuzdowski Dariusz",
+          "placing": 10,
+          "points": 21,
+          "cells": [
+            "10",
+            "Łuzdowski Dariusz",
+            "8",
+            "13",
+            "4970",
+            "21",
+            "10"
+          ]
+        },
+        {
+          "first_name": "Adam",
+          "last_name": "Prażmowski",
+          "source": "Adam Prażmowski",
+          "placing": 11,
+          "points": 23,
+          "cells": [
+            "11",
+            "Adam Prażmowski",
+            "10",
+            "13",
+            "4843",
+            "23",
+            "11"
+          ]
+        },
+        {
+          "first_name": "Piotr",
+          "last_name": "Zimniewicz",
+          "source": "Zimniewicz Piotr",
+          "placing": 12,
+          "points": 24,
+          "cells": [
+            "12",
+            "Zimniewicz Piotr",
+            "11",
+            "13",
+            "3991",
+            "24",
+            "12"
+          ]
+        },
+        {
+          "first_name": "Jacek",
+          "last_name": "Roguś",
+          "source": "Jacek Roguś",
+          "placing": 13,
+          "points": 25,
+          "cells": [
+            "13",
+            "Jacek Roguś",
+            "12",
+            "13",
+            "3991",
+            "25",
+            "13"
+          ]
+        },
+        {
+          "first_name": "Marek",
+          "last_name": "Koper",
+          "source": "Koper Marek",
+          "placing": 14,
+          "points": 26,
+          "cells": [
+            "14",
+            "Koper Marek",
+            "13",
+            "13",
+            "3964",
+            "26",
+            "14"
+          ]
+        },
+        {
+          "first_name": "Marek",
+          "last_name": "Srebnik",
+          "source": "Srebnik Marek",
+          "placing": 15,
+          "points": 27,
+          "cells": [
+            "15",
+            "Srebnik Marek",
+            "14",
+            "13",
+            "3419",
+            "27",
+            "15"
+          ]
+        },
+        {
+          "first_name": "Marek",
+          "last_name": "Komar",
+          "source": "Komar Marek",
+          "placing": 16,
+          "points": 28,
+          "cells": [
+            "16",
+            "Komar Marek",
+            "15",
+            "13",
+            "3401",
+            "28",
+            "16"
+          ]
+        },
+        {
+          "first_name": "Patryk",
+          "last_name": "Rajewski",
+          "source": "Rajewski Patryk",
+          "placing": 17,
+          "points": 29,
+          "cells": [
+            "17",
+            "Rajewski Patryk",
+            "16",
+            "13",
+            "3229",
+            "29",
+            "17"
+          ]
+        },
+        {
+          "first_name": "Władysław",
+          "last_name": "Janas",
+          "source": "Janas Władysław",
+          "placing": 18,
+          "points": 31,
+          "cells": [
+            "18",
+            "Janas Władysław",
+            "18",
+            "13",
+            "3029",
+            "31",
+            "18"
+          ]
+        },
+        {
+          "first_name": "Jerzy",
+          "last_name": "Tokarski",
+          "source": "Tokarski Jerzy",
+          "placing": 19,
+          "points": 32,
+          "cells": [
+            "19",
+            "Tokarski Jerzy",
+            "19",
+            "13",
+            "2812",
+            "32",
+            "19"
+          ]
+        },
+        {
+          "first_name": "Mirosław",
+          "last_name": "Bystrzyjewski",
+          "source": "Bystrzyjewski Mirosław",
+          "placing": 20,
+          "points": 33,
+          "cells": [
+            "20",
+            "Bystrzyjewski Mirosław",
+            "20",
+            "13",
+            "2394",
+            "33",
+            "20"
+          ]
+        },
+        {
+          "first_name": "Paweł",
+          "last_name": "Kabzia",
+          "source": "Kabzia Paweł",
+          "placing": 21,
+          "points": 34,
+          "cells": [
+            "21",
+            "Kabzia Paweł",
+            "21",
+            "13",
+            "2195",
+            "34",
+            "21"
+          ]
+        },
+        {
+          "first_name": "Witold",
+          "last_name": "Turkiewicz",
+          "source": "Turkiewicz Witold",
+          "placing": 22,
+          "points": 35,
+          "cells": [
+            "22",
+            "Turkiewicz Witold",
+            "25",
+            "10",
+            "6344",
+            "35",
+            "22"
+          ]
+        },
+        {
+          "first_name": "Andrzej",
+          "last_name": "Soszka",
+          "source": "Soszka Andrzej",
+          "placing": 23,
+          "points": 35,
+          "cells": [
+            "23",
+            "Soszka Andrzej",
+            "22",
+            "13",
+            "1796",
+            "35",
+            "23"
+          ]
+        },
+        {
+          "first_name": "Jacek",
+          "last_name": "Dorant",
+          "source": "Dorant Jacek",
+          "placing": 24,
+          "points": 36,
+          "cells": [
+            "24",
+            "Dorant Jacek",
+            "30",
+            "6",
+            "15800",
+            "36",
+            "24"
+          ]
+        },
+        {
+          "first_name": "Stefan",
+          "last_name": "Jaszczołt",
+          "source": "Jaszczołt Stefan",
+          "placing": 25,
+          "points": 36,
+          "cells": [
+            "25",
+            "Jaszczołt Stefan",
+            "23",
+            "13",
+            "1515",
+            "36",
+            "25"
+          ]
+        },
+        {
+          "first_name": "Piotr",
+          "last_name": "Berczyński",
+          "source": "Berczyński Piotr",
+          "placing": 26,
+          "points": 37,
+          "cells": [
+            "26",
+            "Berczyński Piotr",
+            "29",
+            "8",
+            "6300",
+            "37",
+            "26"
+          ]
+        },
+        {
+          "first_name": "Chudziej",
+          "last_name": "Marcin",
+          "source": "Marcin Chudziej",
+          "placing": 27,
+          "points": 37,
+          "cells": [
+            "27",
+            "Marcin Chudziej",
+            "24",
+            "13",
+            "1415",
+            "37",
+            "27"
+          ]
+        },
+        {
+          "first_name": "Andrzej",
+          "last_name": "Dorant",
+          "source": "Dorant Andrzej",
+          "placing": 28,
+          "points": 39,
+          "cells": [
+            "28",
+            "Dorant Andrzej",
+            "30",
+            "9",
+            "5390",
+            "39",
+            "28"
+          ]
+        },
+        {
+          "first_name": "Monika",
+          "last_name": "Urbańska",
+          "source": "Urbańska Monika",
+          "placing": 29,
+          "points": 39,
+          "cells": [
+            "29",
+            "Urbańska Monika",
+            "26",
+            "13",
+            "689",
+            "39",
+            "29"
+          ]
+        },
+        {
+          "first_name": "Sławomir",
+          "last_name": "Mendza",
+          "source": "Mendza Sławomir",
+          "placing": 30,
+          "points": 40,
+          "cells": [
+            "30",
+            "Mendza Sławomir",
+            "29",
+            "11",
+            "3190",
+            "40",
+            "30"
+          ]
+        },
+        {
+          "first_name": "Jarosław",
+          "last_name": "Zegarek",
+          "source": "Jarosław Zegarek",
+          "placing": 31,
+          "points": 40,
+          "cells": [
+            "31",
+            "Jarosław Zegarek",
+            "27",
+            "13",
+            "463",
+            "40",
+            "31"
+          ]
+        },
+        {
+          "first_name": "Dariusz",
+          "last_name": "Mróz",
+          "source": "Mróz Dariusz",
+          "placing": 32,
+          "points": 41,
+          "cells": [
+            "32",
+            "Mróz Dariusz",
+            "29",
+            "12",
+            "2540",
+            "41",
+            "32"
+          ]
+        },
+        {
+          "first_name": "Sylwia",
+          "last_name": "Murasicka",
+          "source": "Murasicka Sylwia",
+          "placing": 33,
+          "points": 41,
+          "cells": [
+            "33",
+            "Murasicka Sylwia",
+            "28",
+            "13",
+            "381",
+            "41",
+            "33"
+          ]
+        }
+      ]
     }
   ]
 }
