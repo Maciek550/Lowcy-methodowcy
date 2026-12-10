@@ -72,6 +72,7 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
   const partialGPStatus=importPartialGP&&gruntGPStatus==='installed'?archiveNext.applyPartialGP(db,store):null;
   const wieliszewStatus=importWieliszew?archiveNext.applyWieliszew(db,store):null;
   const modernArchiveStatus=import2022to2025?archiveNext.apply2022to2025(db,store):null;
+  const zimniewiczStatus=historicalEvents.correctZimniewicz(db);
   // One-time classification of legacy archive-only cards whose active status was imported implicitly.
   // Preserve linked accounts, explicit inactive status, current registrations and non-archive starts.
   db.exec('BEGIN IMMEDIATE');
@@ -203,7 +204,7 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
       const url=new URL(req.url,'http://localhost'),p=url.pathname,m=req.method;
       if(m==='GET'&&staticFiles[p]){const [file,type]=staticFiles[p];res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-cache'});res.end(fs.readFileSync(path.join(__dirname,file)));return;}
       if(p==='/favicon.ico'){res.writeHead(204);res.end();return;}
-      if(m==='GET'&&p==='/health')return send(200,{ok:true,version:VERSION,adminConfigured:!!adminHash,namedAdminsConfigured:!!namedAdminHash,archiveStatus,historicalStatus,historicalEventsStatus,merklerStatus,archiveNextStatus,marineStatus,gruntGPStatus,partialGPStatus,wieliszewStatus,modernArchiveStatus});
+      if(m==='GET'&&p==='/health')return send(200,{ok:true,version:VERSION,adminConfigured:!!adminHash,namedAdminsConfigured:!!namedAdminHash,archiveStatus,historicalStatus,historicalEventsStatus,merklerStatus,archiveNextStatus,marineStatus,gruntGPStatus,partialGPStatus,wieliszewStatus,modernArchiveStatus,zimniewiczStatus});
       const s=session(req);
       const admin=()=>{if(s?.role!=='admin')fail('Brak uprawnień administratora.',403)};
       if(m==='GET'&&p==='/api/session'){
