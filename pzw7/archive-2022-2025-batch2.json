@@ -60024,6 +60024,741 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2013-05-04-zegrze-mk",
+      "title": "Spinningowe Mistrzostwa Koła – Zalew Zegrzyński",
+      "event_date": "2013-05-04",
+      "venue": "Zalew Zegrzyński",
+      "discipline": "Spinning",
+      "source_url": "https://pzw7.ompzw.pl/artykul/2013-wyniki-spinningowych-mistrzostw-kola-04-05-2013",
+      "gp": false,
+      "note": "Wstępny odczyt klasyfikacji końcowej z dwustronicowego rękopisu (https://pzw7.ompzw.pl/files/filesfile/1/file-2460.pdf). Nazwiska dopasowano do archiwum; miejsca 19 i 39 seniorów wymagają identyfikacji. Punktacja i wyniki tur wymagają weryfikacji, nie uzupełniano ich zgadywanymi wartościami. Przynależność do GP niezweryfikowana.",
+      "sections": [
+        {
+          "label": "Seniorzy – odczyt miejsc (niepełny protokół)",
+          "headers": [
+            "Miejsce",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Mirosław",
+              "last_name": "Skoczek",
+              "source": "Skoczek Mirosław",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Odczyt miejsca z rękopisu, nazwisko dopasowane do archiwum; punktacja niezweryfikowana.",
+              "cells": [
+                "1",
+                "Skoczek Mirosław"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "Skwarski Sebastian",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Odczyt miejsca z rękopisu, nazwisko dopasowane do archiwum; punktacja niezweryfikowana.",
+              "cells": [
+                "2",
+                "Skwarski Sebastian"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Zaborowski",
+              "source": "Zaborowski Piotr",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Odczyt miejsca z rękopisu, nazwisko dopasowane do archiwum; punktacja niezweryfikowana.",
+              "cells": [
+                "3",
+                "Zaborowski Piotr"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "Kujanek Michejasz",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Odczyt miejsca z rękopisu, nazwisko dopasowane do archiwum; punktacja niezweryfikowana.",
+              "cells": [
+                "4",
+                "Kujanek Michejasz"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Frąckiewicz Jan",
+              "round_key": "overall",
+              "placing": 5,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Odczyt miejsca z rękopisu, nazwisko dopasowane do archiwum; punktacja niezweryfikowana.",
+              "cells": [
+                "5",
+                "Frąckiewicz Jan"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Dąbrowski Adam",
+              "round_key": "overall",
+              "placing": 6,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Odczyt miejsca z rękopisu, nazwisko dopasowane do archiwum; punktacja niezweryfikowana.",
+              "cells": [
+                "6",
+                "Dąbrowski Adam"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Sobczak Daniel",
+              "round_key": "overall",
+              "placing": 7,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Odczyt miejsca z rękopisu, nazwisko dopasowane do archiwum; punktacja niezweryfikowana.",
+              "cells": [
+                "7",
+                "Sobczak Daniel"
+              ]
+            },
+            {
+              "first_name": "Waldemar",
+              "last_name": "Kukuła",
+              "source": "Kukuła Waldemar",
+              "round_key": "overall",
+              "placing": 8,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Odczyt miejsca z rękopisu, nazwisko dopasowane do archiwum; punktacja niezweryfikowana.",
+              "cells": [
+                "8",
+                "Kukuła Waldemar"
+              ]
+            },
+            {
+              "first_name": "Jerzy",
+              "last_name": "Adamkiewicz",
+              "source": "Adamkiewicz Jerzy",
+              "round_key": "overall",
+              "placing": 9,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Odczyt miejsca z rękopisu, nazwisko dopasowane do archiwum; punktacja niezweryfikowana.",
+              "cells": [
+                "9",
+                "Adamkiewicz Jerzy"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Tyszkiewicz Remigiusz",
+              "round_key": "overall",
+              "placing": 10,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Odczyt miejsca z rękopisu, nazwisko dopasowane do archiwum; punktacja niezweryfikowana.",
+              "cells": [
+                "10",
+                "Tyszkiewicz Remigiusz"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Gałaj",
+              "source": "Gałaj Paweł",
+              "round_key": "overall",
+              "placing": 11,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Odczyt miejsca z rękopisu, nazwisko dopasowane do archiwum; punktacja niezweryfikowana.",
+              "cells": [
+                "11",
+                "Gałaj Paweł"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "Zimniewicz Piotr",
+              "round_key": "overall",
+              "placing": 12,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Odczyt miejsca z rękopisu, nazwisko dopasowane do archiwum; punktacja niezweryfikowana.",
+              "cells": [
+                "12",
+                "Zimniewicz Piotr"
+              ]
+            },
+            {
+              "first_name": "Tomasz",
+              "last_name": "Sadowski",
+              "source": "Sadowski Tomasz",
+              "round_key": "overall",
+              "placing": 13,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Odczyt miejsca z rękopisu, nazwisko dopasowane do archiwum; punktacja niezweryfikowana.",
+              "cells": [
+                "13",
+                "Sadowski Tomasz"
+              ]
+            },
+            {
+              "first_name": "Mariusz",
+              "last_name": "Merkler",
+              "source": "Merkler Mariusz",
+              "round_key": "overall",
+              "placing": 14,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Odczyt miejsca z rękopisu, nazwisko dopasowane do archiwum; punktacja niezweryfikowana.",
+              "cells": [
+                "14",
+                "Merkler Mariusz"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Dorant Jacek",
+              "round_key": "overall",
+              "placing": 15,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Odczyt miejsca z rękopisu, nazwisko dopasowane do archiwum; punktacja niezweryfikowana.",
+              "cells": [
+                "15",
+                "Dorant Jacek"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Wilk",
+              "source": "Wilk Paweł",
+              "round_key": "overall",
+              "placing": 16,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Odczyt miejsca z rękopisu, nazwisko dopasowane do archiwum; punktacja niezweryfikowana.",
+              "cells": [
+                "16",
+                "Wilk Paweł"
+              ]
+            },
+            {
+              "first_name": "Artur",
+              "last_name": "Kaliszewski",
+              "source": "Kaliszewski Artur",
+              "round_key": "overall",
+              "placing": 17,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Odczyt miejsca z rękopisu, nazwisko dopasowane do archiwum; punktacja niezweryfikowana.",
+              "cells": [
+                "17",
+                "Kaliszewski Artur"
+              ]
+            },
+            {
+              "first_name": "Artur",
+              "last_name": "Gurtat",
+              "source": "Gurtat Artur",
+              "round_key": "overall",
+              "placing": 18,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Odczyt miejsca z rękopisu, nazwisko dopasowane do archiwum; punktacja niezweryfikowana.",
+              "cells": [
+                "18",
+                "Gurtat Artur"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Nowicki",
+              "source": "Nowicki Jan",
+              "round_key": "overall",
+              "placing": 20,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Odczyt miejsca z rękopisu, nazwisko dopasowane do archiwum; punktacja niezweryfikowana.",
+              "cells": [
+                "20",
+                "Nowicki Jan"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Błażejewski",
+              "source": "Błażejewski Marcin",
+              "round_key": "overall",
+              "placing": 21,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Odczyt miejsca z rękopisu, nazwisko dopasowane do archiwum; punktacja niezweryfikowana.",
+              "cells": [
+                "21",
+                "Błażejewski Marcin"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Lisowski",
+              "source": "Lisowski Marcin",
+              "round_key": "overall",
+              "placing": 22,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Odczyt miejsca z rękopisu, nazwisko dopasowane do archiwum; punktacja niezweryfikowana.",
+              "cells": [
+                "22",
+                "Lisowski Marcin"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "overall",
+              "placing": 23,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Odczyt miejsca z rękopisu, nazwisko dopasowane do archiwum; punktacja niezweryfikowana.",
+              "cells": [
+                "23",
+                "Kozak Piotr"
+              ]
+            },
+            {
+              "first_name": "Ireneusz",
+              "last_name": "Salonek",
+              "source": "Salonek Ireneusz",
+              "round_key": "overall",
+              "placing": 24,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Odczyt miejsca z rękopisu, nazwisko dopasowane do archiwum; punktacja niezweryfikowana.",
+              "cells": [
+                "24",
+                "Salonek Ireneusz"
+              ]
+            },
+            {
+              "first_name": "Grzegorz",
+              "last_name": "Tkacz",
+              "source": "Tkacz Grzegorz",
+              "round_key": "overall",
+              "placing": 25,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Odczyt miejsca z rękopisu, nazwisko dopasowane do archiwum; punktacja niezweryfikowana.",
+              "cells": [
+                "25",
+                "Tkacz Grzegorz"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Fabisiak Maciej",
+              "round_key": "overall",
+              "placing": 26,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Odczyt miejsca z rękopisu, nazwisko dopasowane do archiwum; punktacja niezweryfikowana.",
+              "cells": [
+                "26",
+                "Fabisiak Maciej"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "Urbańska Monika",
+              "round_key": "overall",
+              "placing": 27,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Odczyt miejsca z rękopisu, nazwisko dopasowane do archiwum; punktacja niezweryfikowana.",
+              "cells": [
+                "27",
+                "Urbańska Monika"
+              ]
+            },
+            {
+              "first_name": "Mateusz",
+              "last_name": "Gontarczyk",
+              "source": "Gontarczyk Mateusz",
+              "round_key": "overall",
+              "placing": 28,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Odczyt miejsca z rękopisu, nazwisko dopasowane do archiwum; punktacja niezweryfikowana.",
+              "cells": [
+                "28",
+                "Gontarczyk Mateusz"
+              ]
+            },
+            {
+              "first_name": "Michał",
+              "last_name": "Fijałkowski",
+              "source": "Fijałkowski Michał",
+              "round_key": "overall",
+              "placing": 29,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Odczyt miejsca z rękopisu, nazwisko dopasowane do archiwum; punktacja niezweryfikowana.",
+              "cells": [
+                "29",
+                "Fijałkowski Michał"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "Kucharczuk Paweł",
+              "round_key": "overall",
+              "placing": 30,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Odczyt miejsca z rękopisu, nazwisko dopasowane do archiwum; punktacja niezweryfikowana.",
+              "cells": [
+                "30",
+                "Kucharczuk Paweł"
+              ]
+            },
+            {
+              "first_name": "Mariusz",
+              "last_name": "Cykała",
+              "source": "Cykała Mariusz",
+              "round_key": "overall",
+              "placing": 31,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Odczyt miejsca z rękopisu, nazwisko dopasowane do archiwum; punktacja niezweryfikowana.",
+              "cells": [
+                "31",
+                "Cykała Mariusz"
+              ]
+            },
+            {
+              "first_name": "Sylwia",
+              "last_name": "Murasicka",
+              "source": "Murasicka Sylwia",
+              "round_key": "overall",
+              "placing": 32,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Odczyt miejsca z rękopisu, nazwisko dopasowane do archiwum; punktacja niezweryfikowana.",
+              "cells": [
+                "32",
+                "Murasicka Sylwia"
+              ]
+            },
+            {
+              "first_name": "Wiktor",
+              "last_name": "Korniluk",
+              "source": "Korniluk Wiktor",
+              "round_key": "overall",
+              "placing": 33,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Odczyt miejsca z rękopisu, nazwisko dopasowane do archiwum; punktacja niezweryfikowana.",
+              "cells": [
+                "33",
+                "Korniluk Wiktor"
+              ]
+            },
+            {
+              "first_name": "Mateusz",
+              "last_name": "Szabelski",
+              "source": "Szabelski Mateusz",
+              "round_key": "overall",
+              "placing": 34,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Odczyt miejsca z rękopisu, nazwisko dopasowane do archiwum; punktacja niezweryfikowana.",
+              "cells": [
+                "34",
+                "Szabelski Mateusz"
+              ]
+            },
+            {
+              "first_name": "Robert",
+              "last_name": "Balikowski",
+              "source": "Balikowski Robert",
+              "round_key": "overall",
+              "placing": 35,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Odczyt miejsca z rękopisu, nazwisko dopasowane do archiwum; punktacja niezweryfikowana.",
+              "cells": [
+                "35",
+                "Balikowski Robert"
+              ]
+            },
+            {
+              "first_name": "Janusz",
+              "last_name": "Kołaczek",
+              "source": "Kołaczek Janusz",
+              "round_key": "overall",
+              "placing": 36,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Odczyt miejsca z rękopisu, nazwisko dopasowane do archiwum; punktacja niezweryfikowana.",
+              "cells": [
+                "36",
+                "Kołaczek Janusz"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Dorant",
+              "source": "Dorant Andrzej",
+              "round_key": "overall",
+              "placing": 37,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Odczyt miejsca z rękopisu, nazwisko dopasowane do archiwum; punktacja niezweryfikowana.",
+              "cells": [
+                "37",
+                "Dorant Andrzej"
+              ]
+            },
+            {
+              "first_name": "Robert",
+              "last_name": "Szymczuk",
+              "source": "Szymczuk Robert",
+              "round_key": "overall",
+              "placing": 38,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Odczyt miejsca z rękopisu, nazwisko dopasowane do archiwum; punktacja niezweryfikowana.",
+              "cells": [
+                "38",
+                "Szymczuk Robert"
+              ]
+            },
+            {
+              "first_name": "Bartłomiej",
+              "last_name": "Szostakiewicz",
+              "source": "Szostakiewicz Bartłomiej",
+              "round_key": "overall",
+              "placing": 40,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Odczyt miejsca z rękopisu, nazwisko dopasowane do archiwum; punktacja niezweryfikowana.",
+              "cells": [
+                "40",
+                "Szostakiewicz Bartłomiej"
+              ]
+            },
+            {
+              "first_name": "Halina",
+              "last_name": "Michalska",
+              "source": "Michalska Halina",
+              "round_key": "overall",
+              "placing": 41,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Odczyt miejsca z rękopisu, nazwisko dopasowane do archiwum; punktacja niezweryfikowana.",
+              "cells": [
+                "41",
+                "Michalska Halina"
+              ]
+            },
+            {
+              "first_name": "Wiesław",
+              "last_name": "Kozicki",
+              "source": "Kozicki Wiesław",
+              "round_key": "overall",
+              "placing": 42,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Odczyt miejsca z rękopisu, nazwisko dopasowane do archiwum; punktacja niezweryfikowana.",
+              "cells": [
+                "42",
+                "Kozicki Wiesław"
+              ]
+            },
+            {
+              "first_name": "Sławomir",
+              "last_name": "Królikowski",
+              "source": "Królikowski Sławomir",
+              "round_key": "overall",
+              "placing": 43,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Odczyt miejsca z rękopisu, nazwisko dopasowane do archiwum; punktacja niezweryfikowana.",
+              "cells": [
+                "43",
+                "Królikowski Sławomir"
+              ]
+            },
+            {
+              "first_name": "Filip",
+              "last_name": "Gajewski",
+              "source": "Gajewski Filip",
+              "round_key": "overall",
+              "placing": 44,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Odczyt miejsca z rękopisu, nazwisko dopasowane do archiwum; punktacja niezweryfikowana.",
+              "cells": [
+                "44",
+                "Gajewski Filip"
+              ]
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Napiórkowski",
+              "source": "Napiórkowski Rafał",
+              "round_key": "overall",
+              "placing": 45,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Odczyt miejsca z rękopisu, nazwisko dopasowane do archiwum; punktacja niezweryfikowana.",
+              "cells": [
+                "45",
+                "Napiórkowski Rafał"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Srebnik",
+              "source": "Srebnik Marek",
+              "round_key": "overall",
+              "placing": 46,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Odczyt miejsca z rękopisu, nazwisko dopasowane do archiwum; punktacja niezweryfikowana.",
+              "cells": [
+                "46",
+                "Srebnik Marek"
+              ]
+            },
+            {
+              "first_name": "Leszek",
+              "last_name": "Tarasow",
+              "source": "Tarasow Leszek",
+              "round_key": "overall",
+              "placing": 47,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Odczyt miejsca z rękopisu, nazwisko dopasowane do archiwum; punktacja niezweryfikowana.",
+              "cells": [
+                "47",
+                "Tarasow Leszek"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy – odczyt miejsc",
+          "headers": [
+            "Miejsce",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Artur",
+              "last_name": "Prokopowicz",
+              "source": "Prokopowicz Artur",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Odczyt miejsca z rękopisu, nazwisko dopasowane do archiwum; punktacja niezweryfikowana.",
+              "cells": [
+                "1",
+                "Prokopowicz Artur"
+              ]
+            },
+            {
+              "first_name": "Eryk",
+              "last_name": "Szczęsny",
+              "source": "Szczęsny Eryk",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Odczyt miejsca z rękopisu, nazwisko dopasowane do archiwum; punktacja niezweryfikowana.",
+              "cells": [
+                "2",
+                "Szczęsny Eryk"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "classifications": []
