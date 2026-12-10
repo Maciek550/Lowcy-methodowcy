@@ -4,7 +4,7 @@ const {chromium}=require('playwright'),{createApp,VERSION}=require('./server.cjs
 (async()=>{const dir=fs.mkdtempSync(path.join(os.tmpdir(),'pzw7-modern-')),dbFile=path.join(dir,'db');let app,browser;
 const opts={dbFile,adminPassword:'test-modern-123',secure:false,importArchive:true,importNext:true,importMarine:true,importGruntGP:true,importPartialGP:true,importWieliszew:true,import2022to2025:true};
 try{
-app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,4994);
+app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,5017);
 assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rank_only_rows').get().n,46);
 assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results WHERE placing=20.5').get().n,4);
 assert.equal(app.db.prepare('PRAGMA foreign_key_check').all().length,0);
@@ -159,7 +159,7 @@ app.db.prepare('UPDATE pzw7_players SET active=0,historical=1 WHERE id=?').run(a
 assert.equal(fix(app.db),'corrected');assert.equal(fix(app.db),'corrected');
 assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_players WHERE id=?').get(alias).n,0);
 assert.equal(app.db.prepare('SELECT weight_g FROM pzw7_player_results WHERE player_id=? AND event_id=?').get(zid,ze).weight_g,750);
-assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,4994);
+assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,5017);
 assert.equal(app.db.prepare('PRAGMA foreign_key_check').all().length,0);
 // Administrator-approved identity pairs, no loss of results or source evidence.
 const names=require('./historical-events.cjs'),pairs=names.approvedNames;
@@ -189,7 +189,7 @@ app.db.prepare('DELETE FROM pzw7_player_results WHERE player_id=? AND event_id=?
 assert(names.correctApprovedNames(app.db).some(s=>s.alias==='Marek Srebrnik'&&s.status==='merged'));
 assert(!app.db.prepare('SELECT 1 FROM pzw7_players WHERE id=?').get(alt));
 assert.equal(app.db.prepare('SELECT source_name FROM pzw7_historical_result WHERE player_id=? AND event_id=? AND round_key=?').get(g,old.event_id,old.round_key).source_name,old.source_name);
-assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,4994);
+assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,5017);
 assert.equal(app.db.prepare('PRAGMA foreign_key_check').all().length,0);
 // 2014 GP from the official club archive; preserve missing positions and source values.
 for(const [disc,count] of [['Spławik',36],['Spinning',53],['Podlodowe',29],['Gruntowe',28]]){
@@ -275,5 +275,10 @@ await page.goto(base);await page.getByRole('button',{name:'Wyniki',exact:true}).
 await page.getByRole('heading',{name:'Pełna klasyfikacja teamów – 30 zawodników',exact:true}).waitFor();assert.equal(await page.locator('main tbody tr').count(),20);assert.equal(await page.locator('main .place-medal').count(),6);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.deepEqual(errors,[]);
 
 const ice19=await get('/api/results?event=archive-2019-02-02-brajnickie-mk');for(const k of ['overall','T1','T2'])assert.equal(ice19.rows.filter(r=>r.round_key===k).length,14);assert.equal(ice19.rows.filter(r=>r.placing===null).length,3);const fal19=await get('/api/results?event=archive-2019-03-23-falbet');assert.equal(fal19.rows.length,16);assert.equal(fal19.sections.length,2);const g19=await get('/api/gp?year=2019&discipline=Spinning');assert.equal(g19.archive.reduce((s,c)=>s+c.rows.length,0),39);const carp19=await get('/api/results?event=archive-2019-08-02-calowanie');assert.equal(carp19.rows.length,12);assert(carp19.event.notes.includes('Lipski (wnuczek)'));const v19=await get('/api/results?event=archive-2019-06-22-wisla');assert.equal(v19.rows.filter(r=>r.placing===null).length,6);assert(v19.rows.every(r=>r.weight_g===null));
-await browser.close();browser=null;await new Promise(r=>app.server.close(r));app.db.close();app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,4994);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rank_only_rows').get().n,46);console.log('PASS archive 4409 results, 937 GP rows, fractional ties, rank-only, Chromium and reimport');
+const grebow19=await get('/api/results?event=archive-2019-06-29-grebow');assert.deepEqual(grebow19.rows.map(r=>r.placing),[1,2,3,4]);assert(grebow19.rows.every(r=>r.weight_g===null));
+const serock21=await get('/api/results?event=archive-2021-05-29-serock');assert.deepEqual(serock21.rows.map(r=>r.placing),[1,2,3]);assert(serock21.rows.every(r=>r.weight_g===null));
+const grebow21=await get('/api/results?event=archive-2021-06-25-grebow');assert.deepEqual(grebow21.rows.map(r=>r.placing),[1,3]);
+const bel21=await get('/api/results?event=archive-2021-05-22-belchatow');assert.equal(bel21.rows.length,14);assert.equal(bel21.rows.filter(r=>r.placing===1).length,2);assert.equal(bel21.rows.filter(r=>r.placing===null).length,7);assert.equal(bel21.rows.find(r=>r.first_name==='Marek'&&r.last_name==='Lisowski').weight_g,31280);
+await page.goto(base);await page.getByRole('button',{name:'Wyniki',exact:true}).click();await page.locator('select[name=year]').selectOption('2021');await page.locator('select[name=discipline]').selectOption('Spinning');await page.getByRole('button',{name:'Spinningowe Mistrzostwa Koła – Serock',exact:true}).click();await page.getByRole('heading',{name:'Potwierdzone podium',exact:true}).waitFor();assert.equal(await page.locator('main .place-medal').count(),3);assert.deepEqual(errors,[]);
+await browser.close();browser=null;await new Promise(r=>app.server.close(r));app.db.close();app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,5017);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rank_only_rows').get().n,46);console.log('PASS archive 4432 results, 937 GP rows, fractional ties, rank-only, Chromium and reimport');
 }finally{if(browser)await browser.close();if(app){if(app.server.listening)await new Promise(r=>app.server.close(r));try{app.db.close()}catch{}}fs.rmSync(dir,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exitCode=1});

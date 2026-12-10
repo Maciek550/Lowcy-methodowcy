@@ -4372,6 +4372,500 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2019-06-29-grebow",
+      "title": "Towarzyskie zawody karpiowe – Przystanek Stawy, Grębów (29–30.06.2019)",
+      "event_date": "2019-06-29",
+      "venue": "Przystanek Stawy – Grębów",
+      "discipline": "Karpiowe",
+      "source_url": "https://pzw7.ompzw.pl/artykul/29-30-06-2019-przystanek-stawy-grebow",
+      "gp": false,
+      "note": "Częściowa klasyfikacja na podstawie opisu koła: miejsca 1–4. Wagi podano opisowo w kilogramach, bez pełnego protokołu; zachowano je jako uwagi, bez przypisywania dokładnej wagi w gramach.",
+      "sections": [
+        {
+          "label": "Potwierdzone miejsca – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Waga [g]",
+            "Uwagi"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej Fabisiak",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Ponad 101 kg",
+              "cells": [
+                "1",
+                "Maciej Fabisiak",
+                "",
+                "Ponad 101 kg"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Czarnocki",
+              "source": "Marcin Czarnocki",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "42 kg według opisu",
+              "cells": [
+                "2",
+                "Marcin Czarnocki",
+                "",
+                "42 kg według opisu"
+              ]
+            },
+            {
+              "first_name": "Ireneusz",
+              "last_name": "Grunke",
+              "source": "Ireneusz Grunke",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "37 kg według opisu",
+              "cells": [
+                "3",
+                "Ireneusz Grunke",
+                "",
+                "37 kg według opisu"
+              ]
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał Pykało",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "66 kg według opisu",
+              "cells": [
+                "4",
+                "Rafał Pykało",
+                "",
+                "66 kg według opisu"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2021-05-29-serock",
+      "title": "Spinningowe Mistrzostwa Koła – Serock",
+      "event_date": "2021-05-29",
+      "venue": "Serock",
+      "discipline": "Spinning",
+      "source_url": "https://pzw7.ompzw.pl/artykul/2021-05-29-spinningowe-mistrzostwa-kola-nr-7-serock",
+      "gp": false,
+      "note": "Opis koła potwierdza podium; brak pełnego protokołu i dokładnych wyników wagowych/punktowych. Nie przypisano miejsc pozostałym zawodnikom ani punktów GPx.",
+      "sections": [
+        {
+          "label": "Potwierdzone podium",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Waga [g]",
+            "Uwagi"
+          ],
+          "rows": [
+            {
+              "first_name": "Ernest",
+              "last_name": "Domagała",
+              "source": "Ernest Domagała",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Mistrz Koła",
+              "cells": [
+                "1",
+                "Ernest Domagała",
+                "",
+                "Mistrz Koła"
+              ]
+            },
+            {
+              "first_name": "Waldemar",
+              "last_name": "Kukuła",
+              "source": "Waldemar Kukuła",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "2",
+                "Waldemar Kukuła",
+                "",
+                ""
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr Kozak",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "3",
+                "Piotr Kozak",
+                "",
+                ""
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2021-06-25-grebow",
+      "title": "Towarzyskie zawody karpiowe – Przystanek Stawy, Grębów (25–27.06.2021)",
+      "event_date": "2021-06-25",
+      "venue": "Przystanek Stawy – Grębów",
+      "discipline": "Karpiowe",
+      "source_url": "https://pzw7.ompzw.pl/artykul/25-27-06-2021-przystanek-stawy-grebow",
+      "gp": false,
+      "note": "Częściowy wynik: w opisie podano pełne nazwiska zwycięzcy i trzeciego zawodnika. Drugie miejsce opisano tylko jako «Maciek», bez nazwiska. Nie przypisano go do karty zawodnika; dokładne wyniki wymagają protokołu.",
+      "sections": [
+        {
+          "label": "Potwierdzone miejsca – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Waga [g]",
+            "Uwagi"
+          ],
+          "rows": [
+            {
+              "first_name": "Michał",
+              "last_name": "Wilk",
+              "source": "Michał Wilk",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "1",
+                "Michał Wilk",
+                "",
+                ""
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Wilk",
+              "source": "Paweł Wilk",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "3",
+                "Paweł Wilk",
+                "",
+                ""
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2021-05-22-belchatow",
+      "title": "Zawody – Poligon Wędkarski, Bełchatów",
+      "event_date": "2021-05-22",
+      "venue": "Poligon Wędkarski – Bełchatów",
+      "discipline": "Karpiowe",
+      "source_url": "https://pzw7.ompzw.pl/artykul/22-05-2021r-poligon-wedkarski-belchatow",
+      "gp": false,
+      "note": "Źródło dwukrotnie podaje nagłówek «Sektor A». Zachowano obie odrębne grupy bez przypisywania drugiej litery sektora. W drugiej grupie podano wagi, lecz nie podano wprost miejsc. Miejsce 1 w pierwszej grupie ex aequo po decyzji organizatora. Dyscyplina według archiwum zawodów gruntowych i karpiowych; opis dotyczy zawodów z sektorem i połowem karpi.",
+      "sections": [
+        {
+          "label": "Sektor A – wyniki ostateczne",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Waga [g]",
+            "Uwagi"
+          ],
+          "rows": [
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Jacek Dorant",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": 38100,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "1",
+                "Jacek Dorant",
+                "38100",
+                ""
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Lisowski",
+              "source": "Marek Lisowski",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": 31280,
+              "points": null,
+              "point_label": null,
+              "note": "Wspólne 1. miejsce według decyzji organizatora; waga przed korektą 62,57 kg, stanowisko 0.",
+              "cells": [
+                "1",
+                "Marek Lisowski",
+                "31280",
+                "Wspólne 1. miejsce według decyzji organizatora; waga przed korektą 62,57 kg, stanowisko 0."
+              ]
+            },
+            {
+              "first_name": "Henryk",
+              "last_name": "Lipski",
+              "source": "Henryk Lipski",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": 28100,
+              "points": null,
+              "point_label": null,
+              "note": "Stan. 6",
+              "cells": [
+                "3",
+                "Henryk Lipski",
+                "28100",
+                "Stan. 6"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Wilk",
+              "source": "Paweł Wilk",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": 26930,
+              "points": null,
+              "point_label": null,
+              "note": "Stan. 3",
+              "cells": [
+                "4",
+                "Paweł Wilk",
+                "26930",
+                "Stan. 3"
+              ]
+            },
+            {
+              "first_name": "Krystian",
+              "last_name": "Rączka",
+              "source": "Krystian Rączka",
+              "round_key": "overall",
+              "placing": 5,
+              "weight_g": 25700,
+              "points": null,
+              "point_label": null,
+              "note": "Stan. 4",
+              "cells": [
+                "5",
+                "Krystian Rączka",
+                "25700",
+                "Stan. 4"
+              ]
+            },
+            {
+              "first_name": "Eryk",
+              "last_name": "Szmel",
+              "source": "Eryk Szmel",
+              "round_key": "overall",
+              "placing": 6,
+              "weight_g": 16100,
+              "points": null,
+              "point_label": null,
+              "note": "Stan. 7; w źródle także pseudonim Aleksander Jf",
+              "cells": [
+                "6",
+                "Eryk Szmel",
+                "16100",
+                "Stan. 7; w źródle także pseudonim Aleksander Jf"
+              ]
+            },
+            {
+              "first_name": "Krystian",
+              "last_name": "Wacławek",
+              "source": "Krystian Wacławek",
+              "round_key": "overall",
+              "placing": 7,
+              "weight_g": 3660,
+              "points": null,
+              "point_label": null,
+              "note": "Stan. 5",
+              "cells": [
+                "7",
+                "Krystian Wacławek",
+                "3660",
+                "Stan. 5"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Druga grupa – w źródle również Sektor A",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Waga [g]",
+            "Uwagi"
+          ],
+          "rows": [
+            {
+              "first_name": "Marcin",
+              "last_name": "Czarnocki",
+              "source": "Marcin Czarnocki",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": 66200,
+              "points": null,
+              "point_label": null,
+              "note": "Stan. 10",
+              "cells": [
+                "",
+                "Marcin Czarnocki",
+                "66200",
+                "Stan. 10"
+              ]
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Bieńczak",
+              "source": "Kamil Bieńczak",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": 45150,
+              "points": null,
+              "point_label": null,
+              "note": "Stan. 8",
+              "cells": [
+                "",
+                "Kamil Bieńczak",
+                "45150",
+                "Stan. 8"
+              ]
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał Pykało",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": 34020,
+              "points": null,
+              "point_label": null,
+              "note": "Stan. 12",
+              "cells": [
+                "",
+                "Rafał Pykało",
+                "34020",
+                "Stan. 12"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej Fabisiak",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": 31020,
+              "points": null,
+              "point_label": null,
+              "note": "Stan. 11",
+              "cells": [
+                "",
+                "Maciej Fabisiak",
+                "31020",
+                "Stan. 11"
+              ]
+            },
+            {
+              "first_name": "Ryszard",
+              "last_name": "Rączka",
+              "source": "Ryszard Rączka",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": 19820,
+              "points": null,
+              "point_label": null,
+              "note": "Stan. 9",
+              "cells": [
+                "",
+                "Ryszard Rączka",
+                "19820",
+                "Stan. 9"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr Kozak",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": 18990,
+              "points": null,
+              "point_label": null,
+              "note": "Stan. 18",
+              "cells": [
+                "",
+                "Piotr Kozak",
+                "18990",
+                "Stan. 18"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Dorant",
+              "source": "Andrzej Dorant",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": 10660,
+              "points": null,
+              "point_label": null,
+              "note": "Stan. 17",
+              "cells": [
+                "",
+                "Andrzej Dorant",
+                "10660",
+                "Stan. 17"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "classifications": [
