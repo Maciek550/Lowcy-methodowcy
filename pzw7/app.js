@@ -202,6 +202,7 @@ async function resultsView(selected,seq){
       title.textContent=detailTitle(r.event);
       resultBody.replaceChildren(info(r.event.discipline+(r.event.venue?' · '+r.event.venue:'')));
       if(r.event.notes)resultBody.append(info(r.event.notes));
+      if(r.interclub_sections)resultBody.append(info('Pełny protokół wszystkich kół. Do historii zawodników Koła 7 powiązano potwierdzone osoby; pozostałe nazwiska zachowano zgodnie ze źródłem.'));
       let roundGroup=null;
       function appendSection(label,grid,isRound){
         const section=box('result-section',heading(label,'h3'),grid);

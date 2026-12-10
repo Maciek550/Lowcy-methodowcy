@@ -96,8 +96,8 @@ jobs:
           d=pzw7.lowcymethodowcy.smallhost.pl
           ok=0
           for i in $(seq 1 12); do
-            if curl -fsSL --max-time 12 "http://$d/health" -o /tmp/pzw7-health.json && node -e 'let j=require("/tmp/pzw7-health.json");process.exit(j.ok&&j.version==="PZW7 0.1.29"&&j.adminConfigured?0:1)'; then ok=1;break;fi
-            if curl -fsS --max-time 12 "https://$d/health" -o /tmp/pzw7-health.json && node -e 'let j=require("/tmp/pzw7-health.json");process.exit(j.ok&&j.version==="PZW7 0.1.29"&&j.adminConfigured?0:1)'; then ok=1;break;fi
+            if curl -fsSL --max-time 12 "http://$d/health" -o /tmp/pzw7-health.json && node -e 'let j=require("/tmp/pzw7-health.json");process.exit(j.ok&&j.version==="PZW7 0.1.30"&&j.adminConfigured?0:1)'; then ok=1;break;fi
+            if curl -fsS --max-time 12 "https://$d/health" -o /tmp/pzw7-health.json && node -e 'let j=require("/tmp/pzw7-health.json");process.exit(j.ok&&j.version==="PZW7 0.1.30"&&j.adminConfigured?0:1)'; then ok=1;break;fi
             sleep 3
           done
           test "$ok" = 1
@@ -106,12 +106,12 @@ jobs:
           fi
           ok=0
           for i in $(seq 1 12); do
-            if curl -fsS --max-time 12 "https://$d/health" -o /tmp/pzw7-tls.json && node -e 'let j=require("/tmp/pzw7-tls.json");process.exit(j.ok&&j.version==="PZW7 0.1.29"&&j.adminConfigured?0:1)'; then ok=1;break;fi
+            if curl -fsS --max-time 12 "https://$d/health" -o /tmp/pzw7-tls.json && node -e 'let j=require("/tmp/pzw7-tls.json");process.exit(j.ok&&j.version==="PZW7 0.1.30"&&j.adminConfigured?0:1)'; then ok=1;break;fi
             sleep 4
           done
           test "$ok" = 1
           curl -fsS --max-time 20 "https://$d/" -o /tmp/pzw7.html
-          grep -Fq '<title>PZW7 0.1.29</title>' /tmp/pzw7.html
+          grep -Fq '<title>PZW7 0.1.30</title>' /tmp/pzw7.html
           curl -fsS --max-time 20 "https://$d/api/events" -o /tmp/pzw7-events.json
           node -e 'if(!Array.isArray(require("/tmp/pzw7-events.json")))process.exit(1)'
           test "$(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 "https://$d/api/admin/players")" = 403
@@ -153,6 +153,7 @@ jobs:
           if [ -n "$PZW7_NAMED_ADMIN_PASSWORD" ]; then
             node -e 'const base="https://pzw7.lowcymethodowcy.smallhost.pl";(async()=>{for(let i=1;i<=4;i++){const r=await fetch(base+"/api/login",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({login:"Admin"+i,password:process.env.PZW7_NAMED_ADMIN_PASSWORD})});if(!r.ok||(await r.json()).role!=="admin")throw Error("Named administrator login failed");const c=r.headers.get("set-cookie").split(";")[0];const a=await fetch(base+"/api/session",{headers:{cookie:c}});if((await a.json()).role!=="admin")throw Error("Named administrator session failed");await fetch(base+"/api/logout",{method:"POST",headers:{cookie:c}})}})().catch(e=>{console.error(e.message);process.exitCode=1})'
           fi
+          node -e 'const assert=require("node:assert/strict");(async()=>{const base="https://pzw7.lowcymethodowcy.smallhost.pl";for(const [id,teams,rows,local,club7] of [["archive-2013-02-16-miedzykolowe",6,30,5,3],["archive-2017-03-25-krolewski-miedzykolowe",6,36,6,2],["archive-2018-08-26-serock-miedzykolowe",5,15,6,4]]){const r=await fetch(base+"/api/results?event="+id);assert(r.ok,id);const v=await r.json(),[a,b]=v.interclub_sections;assert.equal(a.rows.length,teams);assert.equal(b.rows.length,rows);assert.equal(b.rows.flatMap(x=>x.player_id||[]).length,local);assert.equal(a.rows.find(x=>/\b7\b/.test(x.cells[1])).placing,club7);}console.log("PZW7_INTERCLUB_FULL_PROTOCOLS_VERIFIED")})().catch(e=>{console.error(e);process.exitCode=1})'
           echo PZW7_HTTPS_HEALTH_PUBLIC_DATA_AND_ADMIN_ACCESS_CONTROL_OK
 
 
