@@ -89,7 +89,8 @@ function correctZimniewicz(db){
  db.exec('BEGIN IMMEDIATE');
  try{
   const good=all("SELECT * FROM pzw7_players WHERE first_name='Piotr' AND last_name='Zimniewicz'"),bad=all("SELECT * FROM pzw7_players WHERE first_name='Piotr' AND last_name='Zimiewicz'");
-  if(!bad.length){db.exec('COMMIT');return 'corrected';}
+  const updateNote=()=>run("UPDATE pzw7_event_meta SET notes=replace(notes,?,?) WHERE event_id=?",'Pisownia Mekler, Zimiewicz i Henio zgodna ze źródłem; bez niepotwierdzonego scalania.','Pisownia Mekler i Henio zgodna ze źródłem; Piotr Zimniewicz – tożsamość potwierdzona przez administratora. Oryginał zachowany.',event);
+  if(!bad.length){updateNote();db.exec('COMMIT');return 'corrected';}
   if(good.length!==1||bad.length!==1)throw Error('ZIMNIEWICZ_IDENTITY_CONFLICT');
   const target=good[0],source=bad[0];
   const r=get('SELECT * FROM pzw7_player_results WHERE player_id=? AND event_id=? AND round_key=?',source.id,event,round);
@@ -103,7 +104,7 @@ function correctZimniewicz(db){
   run('DELETE FROM pzw7_players WHERE id=?',source.id);
   assert.equal(get('SELECT count(*) n FROM pzw7_player_results WHERE player_id=? AND event_id=? AND round_key=?',target.id,event,round).n,1);
   assert.equal(all('PRAGMA foreign_key_check').length,0);
-  db.exec('COMMIT');return 'corrected';
+  updateNote();db.exec('COMMIT');return 'corrected';
  }catch(e){db.exec('ROLLBACK');if(/^ZIMNIEWICZ_/.test(e.message))return e.message;throw e;}
 }
 module.exports={schema,apply,sections,correctMerkler,correctZimniewicz,zimCells};
