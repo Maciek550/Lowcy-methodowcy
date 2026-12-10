@@ -205,7 +205,7 @@ async function resultsView(selected,seq){
         }else if(items.some(x=>x.historical_points!=null||x.historical_note)){
           const hasPoints=items.some(x=>x.historical_points!=null),hasNote=items.some(x=>x.historical_note);
           headers=['Miejsce','Zawodnik',...(hasPoints?[items.find(x=>x.point_label)?.point_label||'Punkty']:[]),'Waga',...(hasNote?['Uwagi']:[])];
-          rows=items.map(x=>[x.placing,x.source_name||x.first_name+' '+x.last_name,...(hasPoints?[x.historical_points]:[]),weight(x.weight_g),...(hasNote?[x.historical_note||'']:[]),x.player_id]);
+          rows=items.map(x=>[x.placing,x.first_name==='Piotr'&&x.last_name==='Zimniewicz'?'Piotr Zimniewicz':x.source_name||x.first_name+' '+x.last_name,...(hasPoints?[x.historical_points]:[]),weight(x.weight_g),...(hasNote?[x.historical_note||'']:[]),x.player_id]);
         }else rows=items.map(x=>[x.placing,x.first_name+' '+x.last_name,weight(x.weight_g),x.player_id]);
         resultBody.append(heading(round==='overall'?'Klasyfikacja końcowa':roundLabel(round),'h3'),table(headers,rows,headers.length));
       }
@@ -225,7 +225,7 @@ async function gpView(seq){
     detail.replaceChildren(heading('Sezon '+r.year+' · '+r.discipline,'h3'),info(r.rounds.length+' zakończonych zawodów zaliczanych do GP'));
     if(r.archive?.length){
       detail.replaceChildren(heading('Sezon '+r.year+' · '+r.discipline,'h3'),info('Archiwalna klasyfikacja opublikowana przez koło.'));
-      for(const c of r.archive){if(c.category)detail.append(heading(c.category,'h4'));detail.append(table(c.headers,c.rows.map(x=>[...x.cells,x.player_id]),c.headers.length),info(c.note));}
+      for(const c of r.archive){if(c.category)detail.append(heading(c.category,'h4'));detail.append(table(c.headers,c.rows.map(x=>[...(x.display_cells||x.cells),x.player_id]),c.headers.length),info(c.note));}
       return;
     }
     if(!r.rule)detail.append(n('p','Nie ustalono zasad kolejności punktowej – tabela nie jest klasyfikacją końcową.',{class:'notice'}));
