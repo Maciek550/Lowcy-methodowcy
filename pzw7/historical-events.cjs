@@ -44,7 +44,7 @@ function apply(db,store,batch=data,batchId=migration,expectedEvents=12,expectedR
  }catch(e){try{db.exec('ROLLBACK')}catch{}throw e;}
 }
 function sections(db,id){
- return db.prepare('SELECT seq,label,headers_json FROM pzw7_archive_sections WHERE event_id=? ORDER BY seq').all(id).map(t=>({label:t.label,headers:JSON.parse(t.headers_json),rows:db.prepare('SELECT r.player_id,r.cells_json,p.first_name,p.last_name FROM pzw7_archive_section_rows r JOIN pzw7_players p ON p.id=r.player_id WHERE r.event_id=? AND r.section_seq=? ORDER BY r.seq').all(id,t.seq).map(r=>{const cells=JSON.parse(r.cells_json),zim=zimCells(cells,r.first_name,r.last_name);return {player_id:r.player_id,cells,...(zim?{display_cells:zim}:{}),...(id==='archive-2011-szczesliwice'&&cells[1]==='Mekler Mariusz'&&r.first_name==='Mariusz'&&r.last_name==='Merkler'?{display_cells:cells.map((c,i)=>i===1?'Merkler Mariusz':c)}:{})}})}));
+ return db.prepare('SELECT seq,label,headers_json FROM pzw7_archive_sections WHERE event_id=? ORDER BY seq').all(id).map(t=>({label:t.label,headers:JSON.parse(t.headers_json),rows:db.prepare('SELECT r.player_id,r.cells_json,p.first_name,p.last_name FROM pzw7_archive_section_rows r JOIN pzw7_players p ON p.id=r.player_id WHERE r.event_id=? AND r.section_seq=? ORDER BY r.seq').all(id,t.seq).map(r=>{const cells=JSON.parse(r.cells_json),zim=approvedDisplay(cells,r.first_name,r.last_name);return {player_id:r.player_id,cells,...(zim?{display_cells:zim}:{}),...(id==='archive-2011-szczesliwice'&&cells[1]==='Mekler Mariusz'&&r.first_name==='Mariusz'&&r.last_name==='Merkler'?{display_cells:cells.map((c,i)=>i===1?'Merkler Mariusz':c)}:{})}})}));
 }
 
 function correctMerkler(db){
@@ -107,4 +107,401 @@ function correctZimniewicz(db){
   updateNote();db.exec('COMMIT');return 'corrected';
  }catch(e){db.exec('ROLLBACK');if(/^ZIMNIEWICZ_/.test(e.message))return e.message;throw e;}
 }
-module.exports={schema,apply,sections,correctMerkler,correctZimniewicz,zimCells};
+// Explicit administrator decisions of 2026-12-10; no fuzzy matching or unrelated merges.
+const approvedNames=[
+ [
+  [
+   "Adam",
+   "Dąbrowski"
+  ],
+  [
+   "Adam",
+   "Dabrowski"
+  ]
+ ],
+ [
+  [
+   "Cezary",
+   "Kwaśny"
+  ],
+  [
+   "Cezary",
+   "Kwasny"
+  ]
+ ],
+ [
+  [
+   "Ryszard",
+   "Rączka"
+  ],
+  [
+   "Ryszard",
+   "Raczka"
+  ]
+ ],
+ [
+  [
+   "Michał",
+   "Żołnierczyk"
+  ],
+  [
+   "Michał",
+   "Zołnierczyk"
+  ]
+ ],
+ [
+  [
+   "Mariusz",
+   "Merkler"
+  ],
+  [
+   "Mariusz",
+   "Mekler"
+  ]
+ ],
+ [
+  [
+   "Jacek",
+   "Dorant"
+  ],
+  [
+   "Jacek",
+   "Dorand"
+  ]
+ ],
+ [
+  [
+   "Marek",
+   "Srebnik"
+  ],
+  [
+   "Marek",
+   "Srebrnik"
+  ]
+ ],
+ [
+  [
+   "Mariusz",
+   "Cykała"
+  ],
+  [
+   "Mariusz",
+   "Cykła"
+  ]
+ ],
+ [
+  [
+   "Konrad",
+   "Kwaśnik"
+  ],
+  [
+   "Konra",
+   "Kwaśnik"
+  ]
+ ],
+ [
+  [
+   "Sebastian",
+   "Skwarski"
+  ],
+  [
+   "Sebastian",
+   "Swarski"
+  ]
+ ],
+ [
+  [
+   "Leszek",
+   "Tarasow"
+  ],
+  [
+   "Leszel",
+   "Tarasow"
+  ]
+ ],
+ [
+  [
+   "Zbigniew",
+   "Rentz"
+  ],
+  [
+   "Zbigniew",
+   "Renz"
+  ]
+ ],
+ [
+  [
+   "Sylwia",
+   "Murasicka"
+  ],
+  [
+   "Sylwia",
+   "Morasicka"
+  ]
+ ],
+ [
+  [
+   "Jan",
+   "Frąckiewicz"
+  ],
+  [
+   "Jan",
+   "Frąckiewcz"
+  ]
+ ],
+ [
+  [
+   "Maciej",
+   "Piotrowski"
+  ],
+  [
+   "Maciej",
+   "Piotrkowski"
+  ]
+ ],
+ [
+  [
+   "Karol",
+   "Traczewski"
+  ],
+  [
+   "Karol",
+   "Treczewski"
+  ]
+ ],
+ [
+  [
+   "Paweł",
+   "Szulbiński"
+  ],
+  [
+   "Paweł",
+   "Szubiński"
+  ]
+ ],
+ [
+  [
+   "Alicja",
+   "Bartosiak"
+  ],
+  [
+   "Alicja",
+   "Batrtosiak"
+  ]
+ ],
+ [
+  [
+   "Krystian",
+   "Pruszczyński"
+  ],
+  [
+   "Krystian",
+   "Prószczyński"
+  ]
+ ],
+ [
+  [
+   "Artur",
+   "Gurtat"
+  ],
+  [
+   "Atrur",
+   "Gurtat"
+  ]
+ ],
+ [
+  [
+   "Robert",
+   "Balikowski"
+  ],
+  [
+   "Rbrt",
+   "Balikowski"
+  ]
+ ],
+ [
+  [
+   "Artur",
+   "Prokopowicz"
+  ],
+  [
+   "Artur",
+   "Propokowicz"
+  ]
+ ],
+ [
+  [
+   "Maciej",
+   "Fabisiak"
+  ],
+  [
+   "Maciek",
+   "Fabisiak"
+  ]
+ ],
+ [
+  [
+   "Henryk",
+   "Lipski"
+  ],
+  [
+   "Henio",
+   "Lipski"
+  ]
+ ],
+ [
+  [
+   "Marcin",
+   "Błażejewski"
+  ],
+  [
+   "Marcinek",
+   "Błażejewski"
+  ]
+ ],
+ [
+  [
+   "Grzegorz",
+   "Kochan"
+  ],
+  [
+   "Grzesiek",
+   "Kochan"
+  ]
+ ],
+ [
+  [
+   "Antonina",
+   "Sztyma"
+  ],
+  [
+   "Tosia",
+   "Sztyma"
+  ]
+ ],
+ [
+  [
+   "Aleksandra",
+   "Lipska"
+  ],
+  [
+   "Ola",
+   "Lipska"
+  ]
+ ],
+ [
+  [
+   "Dariusz",
+   "Łuzdowski"
+  ],
+  [
+   "Mariusz",
+   "Łuzdowski"
+  ]
+ ],
+ [
+  [
+   "Paweł",
+   "Kucharczuk"
+  ],
+  [
+   "Paweł",
+   "Kucharczyk"
+  ]
+ ],
+ [
+  [
+   "Piotr",
+   "Apanasewicz"
+  ],
+  [
+   "Piotr",
+   "Apanasiewicz"
+  ]
+ ],
+ [
+  [
+   "Maciej",
+   "Kruszewski"
+  ],
+  [
+   "Maciej",
+   "Kraszewski"
+  ]
+ ],
+ [
+  [
+   "Mieczysław",
+   "Kaźmierczak"
+  ],
+  [
+   "Mieczysław",
+   "Kazimierczak"
+  ]
+ ],
+ [
+  [
+   "Tomasz",
+   "Kosiński"
+  ],
+  [
+   "Tomasz",
+   "Kociński"
+  ]
+ ],
+ [
+  [
+   "Michejasz",
+   "Kujanek"
+  ],
+  [
+   "Michał",
+   "Kujanek"
+  ]
+ ]
+];
+const nameNorm=s=>String(s).normalize('NFC').trim().replace(/\s+/g,' ').toLocaleLowerCase('pl');
+function approvedDisplay(cells,first,last){
+ const z=zimCells(cells,first,last);if(z)return z;
+ const pair=approvedNames.find(([a])=>nameNorm(a.join(' '))===nameNorm(first+' '+last));if(!pair)return null;
+ const [good,bad]=pair,forward=nameNorm(bad.join(' ')),reverse=nameNorm(bad.slice().reverse().join(' '));
+ let changed=false;
+ const out=cells.map(c=>{if(typeof c!=='string')return c;const n=nameNorm(c);if(n===forward){changed=true;return good.join(' ')}if(n===reverse){changed=true;return good.slice().reverse().join(' ')}return c});
+ return changed?out:null;
+}
+function correctApprovedNames(db){
+ const get=(q,...a)=>db.prepare(q).get(...a),all=(q,...a)=>db.prepare(q).all(...a),run=(q,...a)=>db.prepare(q).run(...a);
+ const refs=[['pzw7_player_results',['event_id','round_key']],['pzw7_player_registrations',['event_id']],['pzw7_gp_points',['event_id']],['pzw7_historical_gp_rows',['gp_id']],['pzw7_historical_gp_rank_only_rows',['gp_id']],['pzw7_historical_result',['event_id','round_key']],['pzw7_archive_section_rows',[]],['pzw7_result_detail',['event_id','round_key']],['pzw7_signup_requests',[]]];
+ // Only these known tables may reference a card. FK validation additionally fails closed.
+ const status=[];
+ for(const [good,bad] of approvedNames){
+  const [first,last]=good,[bf,bl]=bad;
+  const entry={canonical:good.join(' '),alias:bad.join(' ')};
+  db.exec('BEGIN IMMEDIATE');
+  try{
+   const players=all('SELECT * FROM pzw7_players');
+   const find=parts=>players.filter(p=>nameNorm(p.first_name)===nameNorm(parts[0])&&nameNorm(p.last_name)===nameNorm(parts[1]));
+   const target=find(good),source=find(bad);
+   if(!source.length){db.exec('COMMIT');status.push({...entry,status:target.length?'already-canonical':'not-present'});continue;}
+   if(source.length!==1||target.length>1)throw Error('multiple-cards');
+   const s=source[0],t=target[0];
+   if(!t){run('UPDATE pzw7_players SET first_name=?,last_name=? WHERE id=?',first,last,s.id);db.exec('COMMIT');status.push({...entry,status:'renamed'});continue;}
+   if(s.account_id&&t.account_id)throw Error('two-accounts');
+   if(!s.historical&&!t.historical&&s.active!==t.active)throw Error('different-explicit-status');
+   for(const [table,keys] of refs)if(keys.length&&get('SELECT 1 FROM '+table+' a JOIN '+table+' b ON '+keys.map(k=>'a.'+k+'=b.'+k).join(' AND ')+' WHERE a.player_id=? AND b.player_id=?',s.id,t.id))throw Error('overlap:'+table);
+   for(const [a,b] of [['pzw7_historical_gp_rows','pzw7_historical_gp_rank_only_rows'],['pzw7_historical_gp_rank_only_rows','pzw7_historical_gp_rows']])if(get('SELECT 1 FROM '+a+' a JOIN '+b+' b ON a.gp_id=b.gp_id WHERE a.player_id=? AND b.player_id=?',s.id,t.id))throw Error('overlap:gp-cross-table');
+   const before=refs.map(([table])=>get('SELECT count(*) n FROM '+table).n);
+   db.exec('PRAGMA defer_foreign_keys=ON');
+   for(const [table] of refs)run('UPDATE '+table+' SET player_id=? WHERE player_id=?',t.id,s.id);
+   if(s.account_id){run('UPDATE pzw7_players SET account_id=NULL WHERE id=?',s.id);run('UPDATE pzw7_players SET account_id=? WHERE id=?',s.account_id,t.id);}
+   if(t.historical&&!s.historical)run('UPDATE pzw7_players SET active=?,historical=0 WHERE id=?',s.active,t.id);
+   run('UPDATE pzw7_players SET first_name=?,last_name=? WHERE id=?',first,last,t.id);
+   run('DELETE FROM pzw7_players WHERE id=?',s.id);
+   assert.deepEqual(refs.map(([table])=>get('SELECT count(*) n FROM '+table).n),before);
+   assert.equal(all('PRAGMA foreign_key_check').length,0);
+   db.exec('COMMIT');status.push({...entry,status:'merged'});
+  }catch(e){db.exec('ROLLBACK');if(!/^(multiple-cards|two-accounts|different-explicit-status|overlap:)/.test(e.message))throw e;status.push({...entry,status:'conflict',reason:e.message});}
+ }
+ return status;
+}
+module.exports={schema,apply,sections,correctMerkler,correctZimniewicz,zimCells,approvedNames,approvedDisplay,correctApprovedNames};
