@@ -243,6 +243,17 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
  await page.getByRole('heading',{name:'Klasyfikacja końcowa',exact:true}).waitFor();
  assert.equal(await page.locator('.result-detail .card > p.muted').first().textContent(),'Podlodowe · Nie podano w protokole');
  assert.equal(await page.locator('.result-detail tbody tr').count(),51);
+ const geometry=await page.locator('.result-rounds > .result-section').evaluateAll(sections=>sections.map(s=>{
+   const h=s.querySelector('h3').getBoundingClientRect(),t=s.querySelector('.scroll').getBoundingClientRect();
+   return {title:s.querySelector('h3').textContent,x:t.x,y:t.y,right:t.right,bottom:t.bottom,headingCenter:h.x+h.width/2,tableCenter:t.x+t.width/2,headingBottom:h.bottom,tableWidth:t.width};
+ }));
+ assert.equal(geometry.length,2);assert.deepEqual(geometry.map(g=>g.title),['I tura','II tura']);
+ for(const g of geometry){assert(Math.abs(g.headingCenter-g.tableCenter)<2);assert(g.headingBottom<=g.y);assert(g.x>=0&&g.right<=viewport.width+1);}
+ if(viewport.width===1440){assert(Math.abs(geometry[0].y-geometry[1].y)<2);assert(geometry[0].right<geometry[1].x);assert(geometry[0].tableWidth<600);}
+ else{assert(geometry[1].y>geometry[0].bottom);}
+ const overall=page.locator('.result-detail .result-section').first();assert.equal(await overall.locator('tbody tr').count(),17);
+ const overflow=await overall.locator('.scroll').evaluate(el=>({client:el.clientWidth,scroll:el.scrollWidth}));if(viewport.width===390){assert(overflow.scroll>overflow.client);await overall.locator('.scroll').evaluate(el=>el.scrollLeft=el.scrollWidth);assert(await overall.locator('.scroll').evaluate(el=>el.scrollLeft>0));}
+
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  assert.equal(await page.title(),VERSION);assert.equal(await page.locator('footer span').last().textContent(),VERSION);
  await page.getByRole('button',{name:'← Powrót do listy zawodów',exact:true}).click();await page.getByRole('heading',{name:'Wyniki',exact:true}).waitFor();

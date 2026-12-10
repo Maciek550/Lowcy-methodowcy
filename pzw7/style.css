@@ -55,3 +55,11 @@ tr.mine>td{background:#f6e8c6!important;color:#163a30;font-weight:700}tr.mine>td
 #app-back{margin:12px max(24px,calc((100vw - 1200px)/2)) 0;min-height:44px}
 #app-back:not([hidden])+main{padding-top:12px}
 @media(max-width:600px){#app-back{margin:10px 12px 0;min-height:44px}}
+
+/* Result detail: compact headings attached to their own tables, rounds wrap naturally. */
+.result-detail .result-section{width:max-content;max-width:100%;min-width:0;margin:16px auto 0}
+.result-detail .result-section>h3{margin:0 0 8px;text-align:center;color:#123f37;font-size:19px;overflow-wrap:anywhere}
+.result-detail .result-section>.scroll{margin:0 auto 0;max-width:100%}
+.result-detail .result-rounds{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:20px 24px;margin:20px 0 0;min-width:0}
+.result-detail .result-rounds>.result-section{margin:0;flex:0 1 auto}
+@media(max-width:600px){.result-detail .result-rounds{gap:16px;flex-direction:column;align-items:center}.result-detail .result-section>h3{font-size:17px}}

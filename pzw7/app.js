@@ -190,7 +190,18 @@ async function resultsView(selected,seq){
       title.textContent=detailTitle(r.event);
       resultBody.replaceChildren(info(r.event.discipline+(r.event.venue?' · '+r.event.venue:'')));
       if(r.event.notes)resultBody.append(info(r.event.notes));
-      if(r.sections?.length){for(const t of r.sections)resultBody.append(heading(t.label,'h3'),table(t.headers,t.rows.map(x=>[...(x.display_cells||x.cells),x.player_id]),t.headers.length));return;}
+      let roundGroup=null;
+      function appendSection(label,grid,isRound){
+        const section=box('result-section',heading(label,'h3'),grid);
+        if(isRound){
+          if(!roundGroup){roundGroup=box('result-rounds');resultBody.append(roundGroup);}
+          roundGroup.append(section);
+        }else{roundGroup=null;resultBody.append(section);}
+      }
+      if(r.sections?.length){
+        for(const t of r.sections)appendSection(t.label,table(t.headers,t.rows.map(x=>[...(x.display_cells||x.cells),x.player_id]),t.headers.length),/(?:^|\s)(?:I{1,3}|IV|V|\d+)\s+tura\b|\btura\s+(?:I{1,3}|IV|V|\d+)\b/i.test(t.label));
+        return;
+      }
       const byRound=new Map();
       for(const item of r.rows){if(!byRound.has(item.round_key))byRound.set(item.round_key,[]);byRound.get(item.round_key).push(item);}
       const rich=r.rows.some(x=>x.sector_points!=null);
@@ -208,7 +219,7 @@ async function resultsView(selected,seq){
           headers=['Miejsce','Zawodnik',...(hasPoints?[items.find(x=>x.point_label)?.point_label||'Punkty']:[]),'Waga',...(hasNote?['Uwagi']:[])];
           rows=items.map(x=>[x.placing,x.display_name||x.source_name||x.first_name+' '+x.last_name,...(hasPoints?[x.historical_points]:[]),weight(x.weight_g),...(hasNote?[x.historical_note||'']:[]),x.player_id]);
         }else rows=items.map(x=>[x.placing,x.first_name+' '+x.last_name,weight(x.weight_g),x.player_id]);
-        resultBody.append(heading(round==='overall'?'Klasyfikacja końcowa':roundLabel(round),'h3'),table(headers,rows,headers.length));
+        appendSection(round==='overall'?'Klasyfikacja końcowa':roundLabel(round),table(headers,rows,headers.length),/^T\d+$/.test(round));
       }
       if(!r.rows.length)resultBody.append(empty('Brak opublikowanych pozycji.'));
     }catch(e){if(seq===sequence&&token===generation)resultBody.replaceChildren(n('p',e.message,{class:'error'}))}
