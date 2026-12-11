@@ -45,8 +45,15 @@ const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
     assert.equal(await logo.evaluate(el=>el.getBoundingClientRect().width),110);
     assert(await page.locator('.calendar-empty').evaluate(el=>el.getBoundingClientRect().height<=115));
     assert.equal(await page.locator('.home-shortcuts button').count(),3);
+    const scopeLogin=await post('/api/login',{login:'Admin1',password:namedAdminPassword});const scopeCookie=scopeLogin.cookie.split(';')[0];
+    const scopeIds=[];for(const [scope,title] of [['club','Test zakres kołowy'],['district','Test zakres okręgowy'],['national','Test zakres krajowy']]){const r=await post('/api/admin/event',{title,event_date:'2026-01-02',discipline:'Test zakresu',status:'finished',gp:false,scope},scopeCookie);assert.equal(r.status,200);assert.equal(r.body.scope,scope);scopeIds.push(r.body.id);}
+    const scopeEvents=(await get('/api/events')).body;for(const [i,scope] of ['club','district','national'].entries())assert.equal(scopeEvents.find(e=>e.id===scopeIds[i]).scope,scope);
     await page.locator('.home-shortcuts button').filter({hasText:'Wyniki zawodów'}).click();
     await page.getByRole('heading',{name:'Wyniki',exact:true}).waitFor();
+    for(const [scope,title] of [['club','Test zakres kołowy'],['district','Test zakres okręgowy'],['national','Test zakres krajowy']]){await page.locator('select[name=scope]').selectOption(scope);assert.equal(await page.locator('.result-title').count(),1);assert.equal(await page.locator('.result-title').innerText(),title);}
+    await page.locator('select[name=scope]').selectOption('');
+    // Remove temporary fixture events to preserve original test assumptions.
+    const scopeDb=new (require('node:sqlite').DatabaseSync)(dbFile);for(const id of scopeIds){scopeDb.prepare('DELETE FROM pzw7_event_scope WHERE event_id=?').run(id);scopeDb.prepare('DELETE FROM pzw7_event_meta WHERE event_id=?').run(id);scopeDb.prepare('DELETE FROM pzw7_player_events WHERE id=?').run(id);}scopeDb.close();
     await page.getByRole('button',{name:'Wydarzenia',exact:true}).click();
     await page.locator('.hero').waitFor();
     assert.equal(await page.locator('#app-back').isVisible(),false);

@@ -8,7 +8,14 @@ const archiveImport=require('./archive-import.cjs');
 const historical=require('./historical.cjs');
 const historicalEvents=require('./historical-events.cjs');
 const archiveNext=require('./archive-next.cjs');
-const VERSION='PZW7 0.1.37';
+const VERSION='PZW7 0.1.38';
+const eventScopes=new Set(['club','district','national']);
+function inferScope(e){
+  const id=String(e.id||''),title=String(e.title||'');
+  if(/(?:^|[-_])(?:okreg|district)(?:[-_]|$)/i.test(id)||/\b(?:mistrzostw\S*|gpx?|puchar\S*|zawod\S*|eliminacj\S*)\s+(?:okręgu|OM\b)/i.test(title))return 'district';
+  if(/(?:^|[-_])national(?:[-_]|$)/i.test(id)||/ogólnopolsk\S*|\b(?:mistrzostw\S*|gpx?|grand prix|puchar\S*)\s+polski\b/i.test(title))return 'national';
+  return 'club';
+}
 const hash=v=>createHash('sha256').update(v).digest('hex');
 const fail=(message,status=400)=>{throw Object.assign(new Error(message),{status})};
 const str=(v,max=200,required=true)=>{
@@ -33,6 +40,10 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
     event_id TEXT PRIMARY KEY REFERENCES pzw7_player_events(id),
     venue TEXT NOT NULL DEFAULT '', gp INTEGER NOT NULL DEFAULT 0 CHECK(gp IN(0,1)),
     source_url TEXT NOT NULL DEFAULT '', notes TEXT NOT NULL DEFAULT ''
+  );
+  CREATE TABLE IF NOT EXISTS pzw7_event_scope (
+    event_id TEXT PRIMARY KEY REFERENCES pzw7_player_events(id),
+    scope TEXT NOT NULL CHECK(scope IN('club','district','national'))
   );
   CREATE TABLE IF NOT EXISTS pzw7_gp_rules(
     year INTEGER NOT NULL, discipline TEXT NOT NULL, direction TEXT NOT NULL CHECK(direction IN('asc','desc')),
@@ -92,8 +103,9 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
   }catch(e){db.exec('ROLLBACK');throw e;}
   const playerCard=id=>({...store.card(id),historical_gp:historical.history(db,id)});
   const transaction=fn=>{db.exec('BEGIN IMMEDIATE');try{const v=fn();db.exec('COMMIT');return v}catch(e){db.exec('ROLLBACK');throw e}};
-  const event=(id)=>{const e=get('SELECT e.*,m.venue,m.gp,m.source_url,m.notes FROM pzw7_player_events e LEFT JOIN pzw7_event_meta m ON m.event_id=e.id WHERE e.id=?',id);if(!e)fail('Nie znaleziono zawodów.',404);return e;};
-  const events=()=>all('SELECT e.*,COALESCE(m.venue,\'\') venue,COALESCE(m.gp,0) gp,COALESCE(m.source_url,\'\') source_url,COALESCE(m.notes,\'\') notes FROM pzw7_player_events e LEFT JOIN pzw7_event_meta m ON m.event_id=e.id ORDER BY event_date DESC,e.id');
+  const withScope=e=>({...e,scope:get('SELECT scope FROM pzw7_event_scope WHERE event_id=?',e.id)?.scope||inferScope(e)});
+  const event=(id)=>{const e=get('SELECT e.*,m.venue,m.gp,m.source_url,m.notes FROM pzw7_player_events e LEFT JOIN pzw7_event_meta m ON m.event_id=e.id WHERE e.id=?',id);if(!e)fail('Nie znaleziono zawodów.',404);return withScope(e);};
+  const events=()=>all('SELECT e.*,COALESCE(m.venue,\'\') venue,COALESCE(m.gp,0) gp,COALESCE(m.source_url,\'\') source_url,COALESCE(m.notes,\'\') notes FROM pzw7_player_events e LEFT JOIN pzw7_event_meta m ON m.event_id=e.id ORDER BY event_date DESC,e.id').map(withScope);
   const players=()=>store.list();
   // Authenticated, transactional result import. No name-based automatic linking.
   const importKey=(first,last)=>JSON.stringify([first.normalize('NFC').trim().replace(/\s+/g,' ').toLocaleLowerCase('pl'),last.normalize('NFC').trim().replace(/\s+/g,' ').toLocaleLowerCase('pl')]);
@@ -328,8 +340,11 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
             const id=b.id?str(b.id,100):randomUUID(),status=str(b.status,20),date=str(b.event_date,10),title=str(b.title),discipline=str(b.discipline,100),venue=str(b.venue??'',150,false),source=str(b.source_url??'',500,false),notes=str(b.notes??'',1000,false);
             if(source){let u;try{u=new URL(source)}catch{fail('Nieprawidłowy adres źródła.')}if(u.protocol!=='https:'&&u.protocol!=='http:')fail('Nieprawidłowy adres źródła.');}
             if(typeof b.gp!=='boolean')fail('Wskaż, czy zawody są do GP.');
+            const scope=b.scope??get('SELECT scope FROM pzw7_event_scope WHERE event_id=?',id)?.scope??inferScope({id,title});
+            if(!eventScopes.has(scope))fail('Nieprawidłowy poziom zawodów.');
+            if(scope!=='club'&&b.gp)fail('Do GPx Koła można zaliczać tylko zawody PZW7.');
             transaction(()=>{store.upsertEvent({id,title,event_date:date,discipline,status,allowYearOnly:!!get('SELECT id FROM pzw7_player_events WHERE id=? AND event_date=? AND length(event_date)=4',id,date)});run(`INSERT INTO pzw7_event_meta VALUES(?,?,?,?,?)
-              ON CONFLICT(event_id) DO UPDATE SET venue=excluded.venue,gp=excluded.gp,source_url=excluded.source_url,notes=excluded.notes`,id,venue,Number(b.gp),source,notes);});
+              ON CONFLICT(event_id) DO UPDATE SET venue=excluded.venue,gp=excluded.gp,source_url=excluded.source_url,notes=excluded.notes`,id,venue,Number(b.gp),source,notes);run('INSERT INTO pzw7_event_scope(event_id,scope) VALUES(?,?) ON CONFLICT(event_id) DO UPDATE SET scope=excluded.scope',id,scope);});
             return send(200,event(id));
           }
           if(p==='/api/admin/registration'){store.setRegistration({player_id:str(b.player_id,100),event_id:str(b.event_id,100),status:str(b.status,20)});return send(200,{ok:true});}
