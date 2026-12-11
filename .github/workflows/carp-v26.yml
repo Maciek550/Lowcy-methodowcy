@@ -1812,6 +1812,7 @@ jobs:
               expect(page.locator("#headerNetWeight")).to_have_text("15 kg")
               expect(page.locator('#net-grand-count')).to_have_text("3 szt.")
               total=page.evaluate("state.catches.length")
+              left=page.evaluate("netWeight(netFish('left'))")
               right=page.evaluate("netWeight(netFish('right'))")
               expect(page.locator('.net-reset[data-net=left]')).to_have_text('RESET')
               expect(page.locator('.net-reset[data-net=right]')).to_have_text('RESET')
