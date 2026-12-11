@@ -17254,6 +17254,295 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2022-04-02-wykrot-okreg-feeder",
+      "title": "Feederowe Mistrzostwa Okręgu Mazowieckiego – Wykrot (02–03.04.2022) – reprezentanci Koła 7",
+      "event_date": "2022-04-02",
+      "venue": "Zalew Wykrot, Myszyniec",
+      "discipline": "Feeder",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-6772.pdf",
+      "gp": false,
+      "note": "Wyłącznie reprezentanci Koła 7 Warszawa Ochota. Miejsca w turach według klasyfikacji indywidualnej, nie według podsektora. NK i puste pole wagi zachowano zgodnie z protokołem. Punkty sektorowe OM nie są punktami GPx Koła.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – reprezentanci Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "T1 stan.",
+            "T1 waga [g]",
+            "T1 pkt sekt.",
+            "T2 stan.",
+            "T2 waga [g]",
+            "T2 pkt sekt.",
+            "Razem [g]",
+            "Suma pkt sekt."
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Fabisiak Maciej",
+              "round_key": "overall",
+              "placing": 7,
+              "weight_g": 1060,
+              "points": 5,
+              "point_label": "Punkty sektorowe",
+              "note": "Wyłącznie reprezentanci Koła 7 Warszawa Ochota. Miejsca w turach według klasyfikacji indywidualnej, nie według podsektora. NK i puste pole wagi zachowano zgodnie z protokołem. Punkty sektorowe OM nie są punktami GPx Koła.",
+              "cells": [
+                "7",
+                "Fabisiak Maciej",
+                "B 21",
+                "390",
+                "4,0",
+                "A 2",
+                "670",
+                "1,0",
+                "1060",
+                "5,0"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Grzegorczyk",
+              "source": "Grzegorczyk Paweł",
+              "round_key": "overall",
+              "placing": 37,
+              "weight_g": 410,
+              "points": 14,
+              "point_label": "Punkty sektorowe",
+              "note": "Wyłącznie reprezentanci Koła 7 Warszawa Ochota. Miejsca w turach według klasyfikacji indywidualnej, nie według podsektora. NK i puste pole wagi zachowano zgodnie z protokołem. Punkty sektorowe OM nie są punktami GPx Koła.",
+              "cells": [
+                "37",
+                "Grzegorczyk Paweł",
+                "C 4",
+                "410",
+                "4,0",
+                "C 20",
+                "",
+                "10,0",
+                "410",
+                "14,0"
+              ]
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Bieńczak",
+              "source": "Bieńczak Kamil",
+              "round_key": "overall",
+              "placing": 60,
+              "weight_g": 120,
+              "points": 20.5,
+              "point_label": "Punkty sektorowe",
+              "note": "Wyłącznie reprezentanci Koła 7 Warszawa Ochota. Miejsca w turach według klasyfikacji indywidualnej, nie według podsektora. NK i puste pole wagi zachowano zgodnie z protokołem. Punkty sektorowe OM nie są punktami GPx Koła.",
+              "cells": [
+                "60",
+                "Bieńczak Kamil",
+                "A 15",
+                "120",
+                "9,0",
+                "B 11",
+                "",
+                "11,5",
+                "120",
+                "20,5"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Czarnocki",
+              "source": "Czarnocki Marcin",
+              "round_key": "overall",
+              "placing": 62,
+              "weight_g": 20,
+              "points": 22.5,
+              "point_label": "Punkty sektorowe",
+              "note": "Wyłącznie reprezentanci Koła 7 Warszawa Ochota. Miejsca w turach według klasyfikacji indywidualnej, nie według podsektora. NK i puste pole wagi zachowano zgodnie z protokołem. Punkty sektorowe OM nie są punktami GPx Koła.",
+              "cells": [
+                "62",
+                "Czarnocki Marcin",
+                "A 26",
+                "20",
+                "11,0",
+                "B 12",
+                "",
+                "11,5",
+                "20",
+                "22,5"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – reprezentanci Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Sektor / stan.",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Paweł",
+              "last_name": "Grzegorczyk",
+              "source": "Grzegorczyk Paweł",
+              "round_key": "T1",
+              "placing": 20,
+              "weight_g": 410,
+              "points": 4,
+              "point_label": "Punkty sektorowe",
+              "note": "Wyłącznie reprezentanci Koła 7 Warszawa Ochota. Miejsca w turach według klasyfikacji indywidualnej, nie według podsektora. NK i puste pole wagi zachowano zgodnie z protokołem. Punkty sektorowe OM nie są punktami GPx Koła.",
+              "cells": [
+                "20",
+                "Grzegorczyk Paweł",
+                "C 4",
+                "410",
+                "4,0"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Fabisiak Maciej",
+              "round_key": "T1",
+              "placing": 21,
+              "weight_g": 390,
+              "points": 4,
+              "point_label": "Punkty sektorowe",
+              "note": "Wyłącznie reprezentanci Koła 7 Warszawa Ochota. Miejsca w turach według klasyfikacji indywidualnej, nie według podsektora. NK i puste pole wagi zachowano zgodnie z protokołem. Punkty sektorowe OM nie są punktami GPx Koła.",
+              "cells": [
+                "21",
+                "Fabisiak Maciej",
+                "B 21",
+                "390",
+                "4,0"
+              ]
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Bieńczak",
+              "source": "Bieńczak Kamil",
+              "round_key": "T1",
+              "placing": 46,
+              "weight_g": 120,
+              "points": 9,
+              "point_label": "Punkty sektorowe",
+              "note": "Wyłącznie reprezentanci Koła 7 Warszawa Ochota. Miejsca w turach według klasyfikacji indywidualnej, nie według podsektora. NK i puste pole wagi zachowano zgodnie z protokołem. Punkty sektorowe OM nie są punktami GPx Koła.",
+              "cells": [
+                "46",
+                "Bieńczak Kamil",
+                "A 15",
+                "120",
+                "9,0"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Czarnocki",
+              "source": "Czarnocki Marcin",
+              "round_key": "T1",
+              "placing": 51,
+              "weight_g": 20,
+              "points": 11,
+              "point_label": "Punkty sektorowe",
+              "note": "Wyłącznie reprezentanci Koła 7 Warszawa Ochota. Miejsca w turach według klasyfikacji indywidualnej, nie według podsektora. NK i puste pole wagi zachowano zgodnie z protokołem. Punkty sektorowe OM nie są punktami GPx Koła.",
+              "cells": [
+                "51",
+                "Czarnocki Marcin",
+                "A 26",
+                "20",
+                "11,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – reprezentanci Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Sektor / stan.",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Fabisiak Maciej",
+              "round_key": "T2",
+              "placing": 6,
+              "weight_g": 670,
+              "points": 1,
+              "point_label": "Punkty sektorowe",
+              "note": "Wyłącznie reprezentanci Koła 7 Warszawa Ochota. Miejsca w turach według klasyfikacji indywidualnej, nie według podsektora. NK i puste pole wagi zachowano zgodnie z protokołem. Punkty sektorowe OM nie są punktami GPx Koła.",
+              "cells": [
+                "6",
+                "Fabisiak Maciej",
+                "A 2",
+                "670",
+                "1,0"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Grzegorczyk",
+              "source": "Grzegorczyk Paweł",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 10,
+              "point_label": "Punkty sektorowe",
+              "note": "Wyłącznie reprezentanci Koła 7 Warszawa Ochota. Miejsca w turach według klasyfikacji indywidualnej, nie według podsektora. NK i puste pole wagi zachowano zgodnie z protokołem. Punkty sektorowe OM nie są punktami GPx Koła.",
+              "cells": [
+                "NK",
+                "Grzegorczyk Paweł",
+                "C 20",
+                "",
+                "10,0"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Czarnocki",
+              "source": "Czarnocki Marcin",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 11.5,
+              "point_label": "Punkty sektorowe",
+              "note": "Wyłącznie reprezentanci Koła 7 Warszawa Ochota. Miejsca w turach według klasyfikacji indywidualnej, nie według podsektora. NK i puste pole wagi zachowano zgodnie z protokołem. Punkty sektorowe OM nie są punktami GPx Koła.",
+              "cells": [
+                "NK",
+                "Czarnocki Marcin",
+                "B 12",
+                "",
+                "11,5"
+              ]
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Bieńczak",
+              "source": "Bieńczak Kamil",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 11.5,
+              "point_label": "Punkty sektorowe",
+              "note": "Wyłącznie reprezentanci Koła 7 Warszawa Ochota. Miejsca w turach według klasyfikacji indywidualnej, nie według podsektora. NK i puste pole wagi zachowano zgodnie z protokołem. Punkty sektorowe OM nie są punktami GPx Koła.",
+              "cells": [
+                "NK",
+                "Bieńczak Kamil",
+                "B 11",
+                "",
+                "11,5"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "classifications": [
