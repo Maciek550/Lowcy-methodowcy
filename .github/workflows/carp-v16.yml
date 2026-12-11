@@ -1,0 +1,1194 @@
+name: Carp V16 compact sound toggle
+on:
+  push:
+    branches: [carp-oclock-small2]
+    paths: ['.github/workflows/carp-v16.yml']
+permissions:
+  contents: read
+concurrency: carp-oclock-production
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and verify ringtone in Chrome
+        run: |
+          set -euo pipefail
+          unzip -q carp-release/Carp-OCLOCK-V1.02.zip
+          cd Carp-OCLOCK-1.02
+          patch -p1 < ../carp-release/V1.03-rolka.patch
+          mkdir ../legacy && cp public/{app.js,index.html,sw.js} ../legacy/
+          patch -p1 < ../carp-release/V1.04-card.patch
+          patch -p1 < ../carp-release/V1.05-calendar.patch
+          patch -p1 < ../carp-release/V1.06-refresh.patch
+          (cd public && sha256sum app.js index.html sw.js) > ../old.sha
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('public/app.js')
+          s=p.read_text()
+          def replace(a,b):
+              global s
+              assert s.count(a)==1, (a,s.count(a))
+              s=s.replace(a,b,1)
+          replace("const VERSION='1.06'","const VERSION='1.07'")
+          replace("async function unlock(){try{audio??=new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')await audio.resume()}catch{}}", """function refreshAudioStatus(){
+            const b=document.getElementById('audioStatus');
+            if(!b)return;
+            b.hidden=!user||user.mustChange;
+            const muted=Number(state?.settings.volume??70)<=0;
+            b.textContent=muted?'Głośność 0% — ustaw w Profilu':audio?.state==='running'?'Dźwięk aktywny · test':'Dźwięk nieaktywny — włącz i przetestuj';
+          }
+          async function unlock(){
+            try{
+              if(!audio||audio.state==='closed'){
+                audio=new (window.AudioContext||window.webkitAudioContext)();
+                audio.addEventListener('statechange',refreshAudioStatus);
+              }
+              if(audio.state!=='running')await Promise.race([audio.resume(),new Promise(resolve=>setTimeout(resolve,700))]);
+              return audio.state==='running';
+            }catch(e){console.warn('Carp audio:',e);return false}
+            finally{refreshAudioStatus()}
+          }""")
+          replace("function sound(kind=state?.settings.sound||'beep',label='',volume=state?.settings.volume??70){if(kind==='silent')return;try{", "async function sound(kind=state?.settings.sound||'beep',label='',volume=state?.settings.volume??70){if(kind==='silent')return true;volume=Math.max(0,Math.min(100,Number(volume)||0));if(!volume)return false;try{")
+          replace("speechSynthesis.speak(u);return}if(!audio||audio.state!=='running')return;if(kind==='rolka'){playReelDrag(volume);return}","speechSynthesis.speak(u);return true}if(!await unlock())return false;if(kind==='rolka'){playReelDrag(volume);return true}")
+          replace("t+=d+.09}}catch{}}","t+=d+.09}return true}catch(e){console.warn('Carp sound:',e);return false}}")
+          replace("function signal(label,kind,vol){sound(kind,label,vol);if(state?.settings.vibrate)navigator.vibrate?.([120,70,120]);toast(label)}","function signal(label,kind,vol){if(state?.settings.vibrate)navigator.vibrate?.([120,70,120]);toast(label);void sound(kind,label,vol).then(ok=>{if(!ok)toast(label+' • '+(Number(vol??state?.settings.volume??70)<=0?'Głośność 0% — zmień w Profilu':'Brak dźwięku — kliknij Włącz dźwięk i sprawdź głośność urządzenia.'))})}")
+          replace("if(locked&&b.dataset.action!=='lock'){return}","if(locked&&!['lock','audioenable'].includes(b.dataset.action)){return}")
+          replace("case'test':signal('Test alarmu',state.settings.sound);break;","case'audioenable':signal('Test dźwięku',state.timers.find(x=>x.sound&&x.sound!=='silent')?.sound||(state.settings.sound==='silent'?'rolka':state.settings.sound));break;case'testtimer':if(t)signal('Test dzwonka • '+t.name,t.sound);break;case'test':signal('Test alarmu',state.settings.sound);break;")
+          replace("</select></label></div><button data-action=\"edittimer\"","</select><button type=\"button\" data-action=\"testtimer\" data-id=\"${esc(t.id)}\" aria-label=\"Test dzwonka – ${esc(t.name)}\" style=\"padding:4px 8px;min-height:0\" ${locked?'disabled':''}>▶ Test</button></label></div><button data-action=\"edittimer\"")
+          replace("timer.sound = selector.value;\n  save();","timer.sound = selector.value;\n  save();\n  if(timer.sound!=='silent')signal('Test dzwonka • '+timer.name,timer.sound);")
+          replace("document.addEventListener('change', event => {","document.addEventListener('pointerdown',()=>{if(user)void unlock()},{capture:true,passive:true});\ndocument.addEventListener('keydown',()=>{if(user)void unlock()},{capture:true});\ndocument.addEventListener('change', event => {")
+          replace("setInterval(()=>{updateTimers();updateAlarms();updateCompetition()},200)","setInterval(()=>{updateTimers();updateAlarms();updateCompetition();refreshAudioStatus()},200)")
+          p.write_text(s)
+          p=Path('public/index.html')
+          s=p.read_text()
+          assert s.count('1.06')==3
+          s=s.replace('1.06','1.07')
+          assert s.count('</header><main')==1
+          s=s.replace('</header><main','<button id="audioStatus" hidden data-action="audioenable" style="width:100%;margin-top:5px;font-size:12px;padding:5px 8px">Włącz dźwięk</button></header><main')
+          p.write_text(s)
+          p=Path('public/sw.js')
+          s=p.read_text()
+          assert 'carp-minutnik-1.06' in s
+          p.write_text(s.replace('1.06','1.07'))
+          PY
+          (cd public && sha256sum app.js index.html sw.js style.css) > ../old.sha
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('public/app.js')
+          s=p.read_text()
+          def replace(a,b):
+              global s
+              assert s.count(a)==1,(a,s.count(a))
+              s=s.replace(a,b,1)
+          replace("const VERSION='1.07'","const VERSION='1.09'")
+          replace("volume:70,sound:'rolka'","volume:100,sound:'rolka'")
+          replace("selectedEvent=state.eventId}tab=", "if(!state.settings.louderV109){if(state.settings.volume===70)state.settings.volume=100;if(state.settings.theme==='carp')state.settings.theme='girls';state.settings.louderV109=true;save()}selectedEvent=state.eventId}tab=")
+          replace("gain.gain.value = volume / 100;", """let peak=0;
+            for(const sample of samples)peak=Math.max(peak,Math.abs(sample));
+            if(peak>0)for(let i=0;i<samples.length;i++)samples[i]*=.95/peak;
+            gain.gain.value = volume / 100;""")
+          replace("volume/100*.24","volume/100*.78")
+          replace("u.lang='pl-PL';u.volume=volume/100;speechSynthesis.speak(u);", """u.lang='pl-PL';u.volume=volume/100;u.rate=.92;u.pitch=.95;
+            const voices=polishVoices();
+            const preferred=voices.find(v=>v.voiceURI===state?.settings.voiceURI)||voices.find(v=>/zofia|agnieszka|ewa|paulina|magda|maja|female|polish.*woman/i.test(v.name))||voices[0];
+            if(preferred)u.voice=preferred;
+            speechSynthesis.speak(u);""")
+          replace("function signal(label,kind,vol){","const TIMER_VOICE='Nie śpij, robak się utopił, trzeba przerzucić.';\nfunction signal(label,kind,vol,spokenText=label){")
+          replace("void sound(kind,label,vol).then","void sound(kind,spokenText,vol).then")
+          replace("signal(t.name+' • '+(t.running?'kolejny cykl':'koniec'),t.sound)","signal(t.name+' • '+(t.running?'kolejny cykl':'koniec'),t.sound,undefined,TIMER_VOICE)")
+          replace("signal('Test dzwonka • '+t.name,t.sound)","signal('Test dzwonka • '+t.name,t.sound,undefined,TIMER_VOICE)")
+          replace("signal('Test dzwonka • '+timer.name,timer.sound)","signal('Test dzwonka • '+timer.name,timer.sound,undefined,TIMER_VOICE)")
+          replace("signal('Test alarmu',state.settings.sound)","signal('Test alarmu',state.settings.sound,undefined,TIMER_VOICE)")
+          replace("signal('Test dźwięku',state.timers.find(x=>x.sound&&x.sound!=='silent')?.sound||(state.settings.sound==='silent'?'rolka':state.settings.sound))","signal('Test dźwięku',state.timers.find(x=>x.sound&&x.sound!=='silent')?.sound||(state.settings.sound==='silent'?'rolka':state.settings.sound),undefined,TIMER_VOICE)")
+          replace("$('#wallpaper').style.backgroundImage=", "document.body.classList.toggle('photo-theme',/girl|vip-sunset/.test(th));$('#wallpaper').style.backgroundImage=")
+          replace("function timerView(){return "+chr(96)+"<div class=\"hero\">","function timerView(){return wallpaperView()+netsShortcut()+"+chr(96)+"<div class=\"hero\">")
+          replace("function catchStats(){", """function polishVoices(){return typeof speechSynthesis==='undefined'?[]:speechSynthesis.getVoices().filter(v=>/^pl(?:-|_)/i.test(v.lang)||v.lang==='pl')}
+          function voiceOptions(){
+            return '<option value="">Automatyczny polski głos</option>'+polishVoices().map(v=>'<option value="'+esc(v.voiceURI)+'" '+(state.settings.voiceURI===v.voiceURI?'selected':'')+'>'+esc(v.name)+'</option>').join('');
+          }
+          function wallpaperView(){
+            const theme=themes.find(x=>x[0]===state.settings.theme)||themes[0];
+            return '<section class="wall-card" aria-label="Tapeta"><img src="assets/'+theme[0]+'.webp" alt="'+esc(theme[1])+'"><div class="wall-controls"><button data-action="wallprev" aria-label="Poprzednia tapeta">‹</button><span>'+esc(theme[1])+'</span><button data-action="wallnext" aria-label="Następna tapeta">›</button></div></section>';
+          }
+          function netFish(net){return state.catches.filter(c=>(c.caught??c.weight>0)&&c.net===net)}
+          function netWeight(fish){return fish.reduce((sum,c)=>sum+Number(c.weight||0),0)}
+          function kgLabel(grams){return (grams/1000).toLocaleString('pl-PL',{maximumFractionDigits:3})+' kg'}
+          function netsShortcut(){
+            const left=netFish('left'),right=netFish('right');
+            return '<button class="nets-shortcut" data-action="opennets"><span>LEWA · '+kgLabel(netWeight(left))+' / '+left.length+' szt.</span><strong>＋ Siatki</strong><span>PRAWA · '+kgLabel(netWeight(right))+' / '+right.length+' szt.</span></button>';
+          }
+          function netsView(){
+            const left=netFish('left'),right=netFish('right'),all=[...left,...right];
+            const column=(id,name,fish)=>'<div class="net-column" data-net="'+id+'"><h3>'+name+'</h3><div class="net-total" data-net-total="'+id+'">'+kgLabel(netWeight(fish))+'</div><div class="net-count" data-net-count="'+id+'">'+fish.length+' szt.</div><small class="net-last">Ostatnia: '+(fish.length?new Date(fish[0].at).toLocaleTimeString('pl-PL'):'—')+'</small><div class="net-weights">'+Array.from({length:10},(_,i)=>'<button data-action="netcatch" data-net="'+id+'" data-kg="'+(i+1)+'" aria-label="'+name+', dodaj '+(i+1)+' kg"><strong>＋ '+(i+1)+' kg</strong><small>'+fish.filter(c=>c.weight===(i+1)*1000).length+' szt.</small></button>').join('')+'</div></div>';
+            return '<section class="panel nets-panel"><div class="kicker">REJESTR RYB</div><div class="net-grand"><h2>Obie siatki</h2><strong id="net-grand-weight">'+kgLabel(netWeight(all))+'</strong><span id="net-grand-count">'+all.length+' szt.</span></div><div class="net-columns">'+column('left','SIATKA LEWA',left)+column('right','SIATKA PRAWA',right)+'</div><p class="net-hint">Jedno kliknięcie = jedna ryba. Waga i godzina zapisują się automatycznie.</p></section>';
+          }
+          function catchStats(){""")
+          replace("return "+chr(96)+"<section class=\"panel\"><div class=\"kicker\">DZISIAJ I HISTORIA","return netsView()+"+chr(96)+"<section class=\"panel\"><div class=\"kicker\">DZISIAJ I HISTORIA")
+          replace("esc(c.rod)} · ","esc(c.net==='left'?'Siatka lewa':c.net==='right'?'Siatka prawa':c.rod||'Bez siatki')} · ")
+          replace("<label>Głośność aplikacji</label>","<label>Głos komunikatu (polski)</label><select id=\"voiceURI\">"+chr(36)+"{voiceOptions()}</select><small>Dostępne głosy zależą od telefonu lub przeglądarki.</small><label>Głośność aplikacji</label>")
+          replace("case'catch':modal(", """case'opennets':tab='stats';render();break;case'wallprev':case'wallnext':{let i=themes.findIndex(x=>x[0]===state.settings.theme);state.settings.theme=themes[(i+(a==='wallprev'?-1:1)+themes.length)%themes.length][0];save();applyTheme();render();break}case'netcatch':{const net=b.dataset.net,kg=Number(b.dataset.kg);if(!['left','right'].includes(net)||!Number.isInteger(kg)||kg<1||kg>10)break;state.catches.unshift({id:uid(),at:Date.now(),rod:net==='left'?'Siatka lewa':'Siatka prawa',net,caught:true,weight:kg*1000,bait:''});save();render();toast((net==='left'?'Lewa':'Prawa')+' siatka • +'+kg+' kg');break}case'catch':modal(""")
+          replace("+field('Waga ryby (g; 0 = nieznana)'", "+'<label>Siatka</label><select name=\"net\"><option value=\"left\">Lewa</option><option value=\"right\">Prawa</option></select>'+field('Waga ryby (g; 0 = nieznana)'")
+          replace("caught,weight,bait:f.get('bait')","caught,weight,net:caught?f.get('net'):null,bait:f.get('bait')")
+          replace("else if(id==='vibrate')","else if(id==='voiceURI')s.voiceURI=e.target.value;else if(id==='vibrate')")
+          replace("document.addEventListener('pointerdown',","if(typeof speechSynthesis!=='undefined')speechSynthesis.addEventListener('voiceschanged',()=>{const el=$('#voiceURI');if(el&&state)el.innerHTML=voiceOptions()});\ndocument.addEventListener('pointerdown',")
+          p.write_text(s)
+          p=Path('public/index.html')
+          s=p.read_text().replace('1.07','1.09').replace('href="style.css"','href="style.css?v=1.09"')
+          assert s.count('>Dziennik<')==1
+          p.write_text(s.replace('>Dziennik<','>Siatki<'))
+          p=Path('public/sw.js')
+          s=p.read_text().replace('1.07','1.09')
+          assert s.count("'./style.css'")==1
+          p.write_text(s.replace("'./style.css'","'./style.css?v=1.09'"))
+          p=Path('public/style.css')
+          with p.open('a') as f:
+              f.write("""
+          /* V1.09: visible photo themes and two independent keepnets. */
+          .photo-theme{--glass:rgba(9,24,26,.73)}
+          .photo-theme .panel{backdrop-filter:none}
+          .photo-theme .hero{background:linear-gradient(140deg,#12312ebd,#071d20c7)}
+          .wall-card{position:relative;margin:0 0 10px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#071819b3}
+          .wall-card img{display:block;width:100%;height:clamp(125px,25vh,220px);object-fit:contain;object-position:center}
+          .wall-controls{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:3px 6px;background:#081b1ee8}
+          .wall-controls button{min-height:34px;padding:0 15px;font-size:23px}
+          .wall-controls span{font-size:12px;font-weight:650;color:var(--gold)}
+          .nets-shortcut{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:7px;width:100%;margin-bottom:10px;padding:8px 6px}
+          .nets-shortcut span{font-size:11px;line-height:1.3}
+          .nets-shortcut strong{color:var(--gold);font-size:13px}
+          .net-grand{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+          .net-grand h2{flex:1;margin:0;font-size:18px}
+          .net-grand strong{color:var(--gold);font-size:23px;font-variant-numeric:tabular-nums}
+          .net-grand span{font-size:13px}
+          .net-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+          .net-column{padding:9px 6px;border:1px solid #78c9b380;border-radius:12px;min-width:0;background:#0b3028d9;text-align:center}
+          .net-column[data-net=right]{background:#263044d9;border-color:#96b9e980}
+          .net-column h3{margin:0 0 5px;font-size:12px;letter-spacing:.04em}
+          .net-total{font-weight:800;font-size:clamp(21px,5.5vw,32px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+          .net-count{font-size:14px;font-weight:700;margin:3px 0}
+          .net-last{display:block;font-size:10px;min-height:27px}
+          .net-weights{display:grid;grid-template-columns:1fr;gap:4px}
+          .net-weights button{display:flex;justify-content:space-between;align-items:center;gap:4px;min-height:44px;padding:5px 8px;background:#1f5142;border-color:#78c9b350;white-space:nowrap}
+          .net-column[data-net=right] .net-weights button{background:#324a6e;border-color:#96b9e950}
+          .net-weights button strong{font-size:15px}
+          .net-weights button small{font-size:11px}
+          .net-hint{margin:10px 0 0;font-size:11px;text-align:center}
+          .locked .wall-controls button,.locked .nets-shortcut{pointer-events:none;opacity:.5}
+          @media(min-width:700px){.wall-card img{height:220px}.net-column{padding:12px}.net-weights button{padding:7px 16px}.nets-shortcut span{font-size:13px}}
+          """)
+          PY
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('public/app.js')
+          s=p.read_text()
+          def replace(a,b):
+              global s
+              assert s.count(a)==1,(a,s.count(a))
+              s=s.replace(a,b,1)
+          replace("const VERSION='1.09'","const VERSION='1.10'")
+          replace('data-action="opennets"','data-tab="stats" data-action="opennets"')
+          replace("let b=e.target.closest('button');if(!b)return;await unlock();","let b=e.target.closest('button');if(!b)return;void unlock();")
+          replace("document.addEventListener('pointerdown',()=>{if(user)void unlock()},{capture:true,passive:true});","document.addEventListener('pointerdown',e=>{if(user&&e.target.closest('select'))void unlock()},{capture:true,passive:true});")
+          replace("function netFish(net){", """const BAITS=Object.freeze(['Kryl','Kałamarnica','Halibut','Mączka rybna','Wątroba','Rak','Krewetka','Mleczne białko','Kukurydza','Orzech tygrysi'].flatMap(base=>['czosnek','chili','pieprz','ananas','truskawka','śliwka','banan','wanilia','miód','tutti frutti'].map(aroma=>base+' + '+aroma)));
+          let baitBubbleTimer=null;
+          function baitSuggestion(learned=false){
+            if(learned){
+              const counts=new Map();
+              for(const c of state.catches)if(c.caught&&BAITS.includes(c.baitPick))counts.set(c.baitPick,(counts.get(c.baitPick)||0)+1);
+              if(counts.size){const max=Math.max(...counts.values()),best=[...counts].filter(x=>x[1]===max).map(x=>x[0]);return {name:best[Math.floor(Math.random()*best.length)],count:max}}
+            }
+            return {name:BAITS[Math.floor(Math.random()*BAITS.length)],count:0};
+          }
+          function baitButton(){return '<button class="primary bait-button" data-action="baitrandom">KULKA ZA DYCHĘ 🎣</button>'}
+          function showBaitCongrats(id){
+            const el=$('#baitBubble');
+            clearTimeout(baitBubbleTimer);
+            el.innerHTML='<strong>BRAWO!</strong> <button class="primary" data-action="baitpick" data-id="'+esc(id)+'">Wybierz kulkę</button>';
+            el.hidden=false;
+            baitBubbleTimer=setTimeout(()=>{el.hidden=true;el.innerHTML=''},10000);
+          }
+          function pickBait(c){
+            if(!c||!c.caught)return;
+            $('#baitBubble').hidden=true;
+            clearTimeout(baitBubbleTimer);
+            const suggested=baitSuggestion(true),selected=c.baitPick||suggested.name;
+            modal('BRAWO! Wybierz kulkę','<p>'+ (suggested.count?'Najczęściej wybierana po złowieniu ryby ('+suggested.count+' szt.): ':'Losowa propozycja: ')+'<strong>'+esc(suggested.name)+'</strong></p><label>Przynęta użyta do złowienia ryby</label><select name="baitPick" required>'+BAITS.map(name=>'<option value="'+esc(name)+'" '+(name===selected?'selected':'')+'>'+esc(name)+'</option>').join('')+'</select>',f=>{const name=f.get('baitPick');if(!BAITS.includes(name))throw Error('Wybierz kulkę z listy.');c.baitPick=name;save()});
+          }
+          function netFish(net){""")
+          replace("return wallpaperView()+netsShortcut()+","return wallpaperView()+baitButton()+netsShortcut()+")
+          replace("return netsView()+","return baitButton()+netsView()+")
+          replace("case'netcatch':{","case'baitrandom':{const pick=baitSuggestion(false);modal('KULKA ZA DYCHĘ','<p class=\"bait-result\">'+esc(pick.name)+'</p><p>Losowa propozycja z 100 kombinacji aromatów. Nie jest to zapis złowionej ryby.</p>',()=>{});break}case'baitpick':pickBait(state.catches.find(c=>c.id===id));break;case'netcatch':{")
+          replace("save();render();toast((net==='left'?'Lewa':'Prawa')+' siatka • +'+kg+' kg');break}","save();render();showBaitCongrats(state.catches[0].id);break}")
+          replace("esc(c.bait)}","esc(c.baitPick||c.bait||'')}")
+          replace("<button data-action=\"delcatch\" data-id=\"", "<div class=\"catch-actions\">"+chr(36)+"{c.caught?"+chr(96)+"<button data-action=\"baitpick\" data-id=\""+chr(36)+"{c.id}\">Kulka</button>"+chr(96)+":''}<button data-action=\"delcatch\" data-id=\"")
+          replace("Usuń</button></div>"+chr(96)+").join('')}</section><section class=\"panel\"><h2>Historia odliczania","Usuń</button></div></div>"+chr(96)+").join('')}</section><section class=\"panel\"><h2>Historia odliczania")
+          p.write_text(s)
+          for file in ['public/index.html','public/sw.js']:
+              p=Path(file)
+              s=p.read_text().replace('1.09','1.10')
+              if file.endswith('index.html'):
+                  assert '</body>' in s
+                  s=s.replace('</body>','<div id="baitBubble" hidden role="status" aria-live="polite"></div></body>')
+              p.write_text(s)
+          p=Path('public/style.css')
+          with p.open('a') as f:
+              f.write("""
+          #audioStatus{height:44px;min-height:44px;max-height:44px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+          .bait-button{width:100%;margin-bottom:10px;letter-spacing:.045em}
+          #baitBubble{position:fixed;bottom:calc(68px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:11;width:min(92vw,460px);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border:1px solid var(--gold);border-radius:14px;background:#102e27;box-shadow:0 6px 24px #0008;color:var(--gold)}
+          #baitBubble[hidden]{display:none}
+          #baitBubble strong{font-size:19px}
+          #baitBubble button{min-height:40px}
+          .bait-result{font-weight:800;font-size:26px;color:var(--gold)}
+          .catch-actions{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+          .catch-actions button{font-size:12px;padding:5px 8px}
+          """)
+          PY
+          (cd public && sha256sum app.js index.html sw.js style.css) > ../old.sha
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('public/app.js')
+          s=p.read_text()
+          def replace(a,b):
+              global s
+              assert s.count(a)==1,(a,s.count(a))
+              s=s.replace(a,b,1)
+          replace("const VERSION='1.10'","const VERSION='1.11'")
+          replace("let baitBubbleTimer=null;", """const BAIT_COLORS=['Biały','Żółty','Pomarańczowy','Różowy','Czerwony','Fioletowy','Zielony','Brązowy','Czarny','Kremowy'];
+          function baitColor(name){const i=BAITS.indexOf(name);return i<0?'':BAIT_COLORS[(Math.floor(i/10)+i%10)%BAIT_COLORS.length]}
+          function baitLabel(name){return 'Smak: '+name+(baitColor(name)?' · Kolor: '+baitColor(name):'')}
+          let baitBubbleTimer=null;""")
+          replace("esc(suggested.name)+'</strong>","esc(baitLabel(suggested.name))+'</strong>")
+          replace("+'>'+esc(name)+'</option>'","+'>'+esc(baitLabel(name))+'</option>'")
+          replace("esc(pick.name)+'</p>","esc(baitLabel(pick.name))+'</p>")
+          replace("esc(c.baitPick||c.bait||'')","esc(c.baitPick?baitLabel(c.baitPick):c.bait||'')")
+          a=s.index("function netsView(){")
+          b=s.index("\nfunction catchStats(){",a)
+          old=s[a:b]
+          line=next(x for x in old.splitlines() if "const column=" in x)
+          column=line.strip().replace("const column=(id,name,fish)=>","const netColumn=(id,name,fish)=>",1)
+          new=old.replace(line,"").replace("column('left'","netColumn('left'").replace("column('right'","netColumn('right'")
+          s=s[:a]+column+"\n"+new+s[b:]
+          replace("function timerView(){return wallpaperView()+baitButton()+netsShortcut()+","function timerContent(){return wallpaperView()+baitButton()+")
+          replace("function timerContent(){","""function timerView(){
+            return '<div class="home-layout">'+netColumn('left','SIATKA LEWA',netFish('left'))+'<div class="home-center">'+timerContent()+'</div>'+netColumn('right','SIATKA PRAWA',netFish('right'))+'</div>';
+          }
+          function timerContent(){""")
+          a=s.index('<section class="panel"><h2>Historia odliczania')
+          end=s.index("\n",a)
+          line=s[a:end]
+          assert "state.history" in line and line.endswith(chr(96)+"}")
+          s=s[:a]+chr(96)+"}"+s[end:]
+          # Remove the foreground image preview only, leaving the wallpaper and its arrows.
+          a=s.index("function wallpaperView(){")
+          b=s.index("\n}",a)+2
+          old=s[a:b]
+          assert "wall-card" in old and "wall-controls" in old
+          s=s[:a]+"""function wallpaperView(){
+            const theme=themes.find(x=>x[0]===state.settings.theme)||themes[0];
+            return '<div class="wall-controls compact-wall" aria-label="Zmiana tapety"><button data-action="wallprev" aria-label="Poprzednia tapeta">‹</button><span>'+esc(theme[1])+'</span><button data-action="wallnext" aria-label="Następna tapeta">›</button></div>';
+          }"""+s[b:]
+          p.write_text(s)
+          for file in ['public/index.html','public/sw.js']:
+              p=Path(file)
+              s=p.read_text()
+              assert '1.10' in s
+              p.write_text(s.replace('1.10','1.11'))
+          p=Path('public/style.css')
+          with p.open('a') as f:
+              f.write("""
+          /* V1.11: compact wallpaper controls and keepnets on the main screen. */
+          main:has(.home-layout){max-width:1180px;padding-inline:8px;padding-top:8px}
+          .home-layout{display:grid;grid-template-columns:clamp(64px,16vw,144px) minmax(0,1fr) clamp(64px,16vw,144px);gap:8px;align-items:start}
+          .home-center{min-width:0}
+          .compact-wall{margin:0 0 5px;padding:0 3px;border-radius:8px;background:#081b1e80}
+          .compact-wall button{min-height:28px;padding:0 10px;font-size:20px;line-height:1}
+          .home-layout>.net-column{min-width:0;padding:7px 4px}
+          .home-layout>.net-column h3{line-height:1.2;font-size:clamp(10px,2.7vw,13px)}
+          .home-layout .net-weights button{min-width:0;min-height:40px;padding:4px 2px;gap:2px;flex-direction:column;justify-content:center;line-height:1.1}
+          .home-layout .net-weights button strong{font-size:clamp(11px,3.2vw,16px)}
+          .home-layout .net-weights button small{font-size:10px}
+          .home-layout .net-total{font-size:clamp(15px,4vw,25px)}
+          .home-layout .net-count{font-size:12px}
+          .home-layout .net-last{overflow-wrap:anywhere;line-height:1.2;min-height:28px}
+          .home-center>.bait-button{font-size:clamp(12px,3.4vw,17px);padding:6px 3px;margin-bottom:5px}
+          @media(max-width:600px){
+           .home-layout{gap:4px;grid-template-columns:clamp(57px,17vw,80px) minmax(0,1fr) clamp(57px,17vw,80px)}
+           main:has(.home-layout){padding-inline:4px}
+           .home-center .panel,.home-center .hero{padding:7px}
+           .home-center .timer .digits,.big .home-center .timer .digits{font-size:clamp(26px,8.2vw,46px);letter-spacing:-.045em}
+           .home-center .quick{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+           .home-center .row{gap:3px}
+           .home-center .row button{padding:5px 3px;font-size:11px;min-height:38px;overflow-wrap:anywhere}
+           .home-center .timer .between{align-items:flex-start;gap:3px}
+           .home-center .timer .between>div{flex:1;min-width:0}
+           .home-center .timer .between>button{padding:4px;min-width:28px;min-height:35px}
+           .home-center .timer label{flex-wrap:wrap}
+           .home-center .timer select{max-width:100%;font-size:11px}
+           .home-center .timer .meta{font-size:10px}
+           .home-center .wall-controls button{padding:0 6px}
+           .home-center .wall-controls span{font-size:10px}
+           .home-center .panel>.between{flex-wrap:wrap}
+          }
+          """)
+          PY
+          (cd public && sha256sum app.js index.html sw.js style.css) > ../old.sha
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('public/app.js')
+          s=p.read_text()
+          def replace(a,b):
+              global s
+              assert s.count(a)==1,(a,s.count(a))
+              s=s.replace(a,b,1)
+          replace("const VERSION='1.11'","const VERSION='1.12'")
+          replace("let baitBubbleTimer=null;", """const BAIT_SLOGANS=Object.freeze(['Gięcie gwarantowane!','Na to ma chęć...','Ale będzie zabiórka!','Uważaj na rolkę!','To pachnie odjazdem!','Hamulec już się poci!','Szykuj podbierak!','Karp nie przejdzie obojętnie!','Będzie grubo!','Nie śpij, bo odjedzie!','Rolka będzie śpiewać!','Robak dziś ma wolne!','Kulka za dychę, emocje bezcenne!','Zaraz zrobi się gorąco!','Trzymaj wędkę, nie telefon!','Cicho, ma chęć...','Karp już nakrywa do stołu!','Niech się kij wygina!','Będzie terkot na całe łowisko!','Na to nawet teściowa by się skusiła!','Nie zdążysz dopić kawy!','Podbierak w gotowości!','Karp ma dziś słabość do kulek!','Rolka, nie zawiedź!','Z takim kąskiem nie ma żartów!','Zarzuć i trzymaj fason!','Kulka ma moc!','Szykuje się odjazd bez biletu!','Niech żyłka zatańczy!','Dzisiaj ryby mają apetyt!']);
+          let lastBaitSlogan='';
+          function nextBaitSlogan(){const choices=BAIT_SLOGANS.filter(x=>x!==lastBaitSlogan);lastBaitSlogan=choices[Math.floor(Math.random()*choices.length)];return lastBaitSlogan}
+          let baitBubbleTimer=null;""")
+          replace("<p>Losowa propozycja z 100 kombinacji aromatów. Nie jest to zapis złowionej ryby.</p>","<p class=\"bait-slogan\">'+esc(nextBaitSlogan())+'</p>")
+          # Reduce markup-only gaps within the timer screen, leaving timer logic untouched.
+          a=s.index("function timerContent(){")
+          b=s.index("\n",a)
+          line=s[a:b]
+          # The timer content function is one line in the original source.
+          assert "SZYBKI START" in line
+          line=line.replace('<div style="height:12px"></div>','').replace('style="margin-top:8px"','style="margin-top:4px"')
+          s=s[:a]+line+s[b:]
+          p.write_text(s)
+          for file in ['public/index.html','public/sw.js']:
+              p=Path(file)
+              s=p.read_text()
+              assert '1.11' in s
+              p.write_text(s.replace('1.11','1.12'))
+          p=Path('public/style.css')
+          with p.open('a') as f:
+              f.write("""
+          /* V1.12: high density, without changing timer or catch logic. */
+          main:has(.home-layout){padding-top:5px;padding-bottom:72px}
+          .home-layout{gap:6px;grid-template-columns:clamp(64px,12vw,126px) minmax(0,1fr) clamp(64px,12vw,126px)}
+          .home-center .compact-wall{margin:0 0 3px;padding:0 3px;min-height:26px}
+          .home-center .compact-wall button{min-height:26px;height:26px;padding:0 9px;border-radius:6px}
+          .home-center>.bait-button{min-height:34px;padding:4px;margin:0 0 5px;border-radius:9px}
+          .home-center .hero,.home-center .panel{padding:8px 10px;margin-bottom:6px;border-radius:12px}
+          .home-center .hero .kicker{margin:0 0 3px;font-size:10px;letter-spacing:.1em}
+          .home-center .quick{gap:4px;margin:3px 0 5px}
+          .home-center .quick button{min-height:34px;padding:3px 0;font-size:15px;line-height:1.05;border-radius:8px}
+          .home-center .quick small{font-size:9px;line-height:1.1;margin-top:1px}
+          .home-center .row{gap:4px}
+          .home-center .row button{min-height:34px;padding:5px 6px;border-radius:8px;font-size:13px;line-height:1.15}
+          .home-center .timer .between{gap:5px;align-items:center}
+          .home-center .timer .between>div{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;min-width:0;flex:1}
+          .home-center .timer .label{font-size:14px;line-height:1.1}
+          .home-center .timer .between>div>small{font-size:11px}
+          .home-center .timer .between>button{padding:4px 9px;min-height:32px;border-radius:8px}
+          .home-center .timer label{margin:0!important;gap:4px!important;flex-wrap:wrap}
+          .home-center .timer select{min-height:30px;padding:3px 6px!important;font-size:12px}
+          .home-center .timer label button{min-height:30px!important;padding:3px 7px!important;border-radius:7px;font-size:11px}
+          .home-center .timer .digits{font-size:clamp(32px,7vw,72px);line-height:1.02;margin:3px 0 1px}
+          .home-center .timer .meta{margin:0 0 3px;font-size:10px;line-height:1.2}
+          .home-center .timer .progress{height:4px;margin:3px 0 6px}
+          .home-center .timer .row+.row{margin-top:4px!important}
+          .home-center .spacer{display:none}
+          .home-layout>.net-column{padding:5px 3px}
+          .home-layout .net-weights{gap:3px}
+          .home-layout .net-weights button{min-height:35px;padding:3px 2px}
+          .home-layout .net-last{min-height:22px;font-size:10px;margin-bottom:2px}
+          .home-layout .net-count{margin:1px 0}
+          .home-layout .net-column h3{margin-bottom:3px}
+          .bait-slogan{font-size:18px;font-weight:700;color:var(--gold);line-height:1.25}
+          @media(min-width:901px){
+           .home-layout .net-weights button{flex-direction:row;justify-content:space-between;padding:4px 6px}
+           .home-center .timer .between>div{flex-wrap:nowrap}
+           .home-center .timer .between>div label{margin-left:auto!important}
+           .home-center .timer .between>div>small{white-space:nowrap}
+           .big .home-center .timer .digits{font-size:clamp(56px,12vw,120px)}
+          }
+          @media(min-width:601px) and (max-width:900px){
+           .home-center .timer .between>div{flex-wrap:wrap}
+           .home-center .timer label{max-width:100%;flex-wrap:wrap}
+           .home-center .timer select{max-width:100%;min-width:0}
+           .home-layout .net-weights button{flex-direction:column;justify-content:center;padding:3px 2px}
+           .home-center .row button{min-width:0;overflow-wrap:anywhere}
+           .home-center .quick button{min-width:0}
+          }
+          @media(max-width:600px){
+           main:has(.home-layout){padding-inline:3px}
+           .home-layout{grid-template-columns:clamp(57px,16vw,76px) minmax(0,1fr) clamp(57px,16vw,76px);gap:3px}
+           .home-center .hero,.home-center .panel{padding:6px 5px}
+           .home-center .quick{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+           .home-center .quick button{min-height:34px}
+           .home-center .row button{min-height:38px;padding:4px 2px;font-size:10px;overflow-wrap:anywhere}
+           .home-center .timer .digits{font-size:clamp(25px,8vw,46px)}
+           .big .home-center .timer .digits{font-size:clamp(28px,8.5vw,49px)}
+           .home-center .timer .between>div{gap:2px 5px}
+           .home-center .timer label{width:100%;font-size:10px!important}
+           .home-center .timer select{max-width:100%;font-size:11px}
+           .home-center .timer .between>button{min-height:30px;padding:3px 5px}
+           .home-layout .net-weights button{min-height:40px}
+          }
+          """)
+          PY
+          (cd public && sha256sum app.js index.html sw.js style.css) > ../old.sha
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('public/app.js')
+          s=p.read_text()
+          assert s.count("const VERSION='1.12'")==1
+          p.write_text(s.replace("const VERSION='1.12'","const VERSION='13'"))
+          p=Path('public/index.html')
+          s=p.read_text()
+          assert s.count('1.12')==4
+          s=s.replace('1.12','13')
+          old='<div><strong>Carp O<span>'+chr(39)+'</span>CLOCK</strong><small>Cicho, ma chęć... / V13</small></div>'
+          new='<div class="brand-copy"><strong>Carp O<span>'+chr(39)+'</span>CLOCK</strong><small>Cicho, ma chęć...</small><span class="brand-version">V13</span></div>'
+          assert s.count(old)==1,old
+          s=s.replace(old,new)
+          old='<button id="install" hidden>↓ Instaluj</button>'
+          new='<button id="install" hidden aria-label="Instaluj aplikację" title="Instaluj aplikację"><span aria-hidden="true">↓</span></button>'
+          assert s.count(old)==1
+          p.write_text(s.replace(old,new))
+          p=Path('public/sw.js')
+          s=p.read_text()
+          assert 'carp-minutnik-1.12' in s
+          p.write_text(s.replace('1.12','13'))
+          p=Path('public/style.css')
+          with p.open('a') as f:
+              f.write("""
+          /* V13: single-row branding with compact install control. */
+          .brand{display:flex;align-items:center;gap:6px;max-width:1180px;min-width:0}
+          .brand>img{width:34px;height:34px;flex:0 0 34px;border-radius:8px;object-fit:contain}
+          .brand-copy{display:flex;align-items:baseline;gap:7px;min-width:0;white-space:nowrap;flex:1}
+          .brand-copy strong{font-size:clamp(12px,3.8vw,17px);letter-spacing:.025em;white-space:nowrap;flex:none}
+          .brand-copy small{display:inline;font-size:clamp(9px,2.4vw,12px);letter-spacing:0;white-space:nowrap;flex:none}
+          .brand-copy .brand-version{font-size:10px;font-weight:700;flex:none}
+          .brand #install{padding:0 6px;min-width:25px;min-height:28px;height:28px;flex:none;font-size:18px;line-height:1}
+          @media(max-width:360px){.brand{gap:4px}.brand>img{width:30px;height:30px;flex-basis:30px}.brand-copy{gap:4px}.brand-copy strong{font-size:12px}.brand-copy small{font-size:9px}.brand-copy .brand-version{font-size:9px}}
+          """)
+          PY
+          (cd public && sha256sum app.js index.html sw.js style.css manifest.json) > ../old.sha
+          python - <<'PY'
+          from pathlib import Path
+          import json,re,shutil,hashlib,struct
+          p=Path('public/app.js')
+          s=p.read_text()
+          assert s.count("const VERSION='13'")==1
+          p.write_text(s.replace("const VERSION='13'","const VERSION='14'"))
+          for n,sha in [(192,'1ff84d85b7a4f0160dd9f52243ad51129152e4ea7748ed10feb350bb08d4c948'),(512,'1b65b35dca856da66f6ac04d9aeef9b2530941e58bd7a79db3d1856e82cfe500')]:
+              name=f'icon-v14-{n}.png'
+              src=Path('../carp-release')/name
+              data=src.read_bytes()
+              assert hashlib.sha256(data).hexdigest()==sha
+              assert data[:8]==b'\x89PNG\r\n\x1a\n' and struct.unpack('>II',data[16:24])==(n,n)
+              shutil.copyfile(src,Path('public/assets')/name)
+          p=Path('public/index.html')
+          s=p.read_text()
+          assert s.count('V13')>=2
+          s=s.replace('V13','V14').replace('?v=13','?v=14')
+          s=re.sub(r'icon-(192|512)\.png(?:\?v=\d+)?',r'icon-v14-\1.png',s)
+          assert 'icon-v14-192.png' in s
+          s=re.sub(r'manifest\.json(?:\?v=\d+)?','manifest.json?v=14',s)
+          p.write_text(s)
+          p=Path('public/manifest.json')
+          old=json.loads(p.read_text())
+          assert len(old['icons'])>=2
+          for icon in old['icons']:
+              icon['src']=re.sub(r'icon-(192|512)\.png',r'icon-v14-\1.png',icon['src'])
+          assert {i['src'].rsplit('/',1)[-1] for i in old['icons']}=={'icon-v14-192.png','icon-v14-512.png'}
+          p.write_text(json.dumps(old,ensure_ascii=False,indent=2)+'\n')
+          p=Path('public/sw.js')
+          s=p.read_text()
+          assert 'carp-minutnik-13' in s
+          s=s.replace('carp-minutnik-13','carp-minutnik-14').replace('?v=13','?v=14')
+          s=re.sub(r'icon-(192|512)\.png(?:\?v=\d+)?',r'icon-v14-\1.png',s)
+          s=re.sub(r'manifest\.json(?:\?v=\d+)?','manifest.json?v=14',s)
+          # Ensure both new icon files are cached, including if older shell did not list icons.
+          for n in (192,512):
+              path=f'./assets/icon-v14-{n}.png'
+              if path not in s:
+                  marker="'./manifest.json?v=14'"
+                  assert marker in s
+                  s=s.replace(marker,marker+",'"+path+"'",1)
+          p.write_text(s)
+          p=Path('public/style.css')
+          with p.open('a') as f:
+              f.write("\n/* V14: chosen icon, readable at a glance without increasing header height. */\n.brand>img{width:36px;height:36px;flex-basis:36px;border-radius:8px;object-fit:contain}@media(max-width:360px){.brand>img{width:32px;height:32px;flex-basis:32px}}\n")
+          PY
+          (cd public && sha256sum app.js index.html sw.js style.css manifest.json assets/icon-v14-192.png assets/icon-v14-512.png) > ../old.sha
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('public/app.js')
+          s=p.read_text()
+          def replace(a,b):
+              global s
+              assert s.count(a)==1,(a,s.count(a))
+              s=s.replace(a,b,1)
+          replace("const VERSION='14'","const VERSION='15'")
+          replace("const BAITS=Object.freeze(","const LEGACY_BAITS=Object.freeze(")
+          replace("const BAIT_COLORS=['Biały','Żółty','Pomarańczowy','Różowy','Czerwony','Fioletowy','Zielony','Brązowy','Czarny','Kremowy'];","""const LEGACY_COLORS=['Biały','Żółty','Pomarańczowy','Różowy','Czerwony','Fioletowy','Zielony','Brązowy','Czarny','Kremowy'];
+          const BAIT_COLORS=Object.freeze(['Żółty','Czerwony','Różowy','Szop-Pracz','Zielony','Orange','DUO','Biały']);
+          const BAIT_TASTES=Object.freeze(['Czeko','Mango','Krewetka','Truskawka','Halibut','Morwa','Masełko','Kuku']);
+          const BAIT_SWATCHES=['#f5d529','#e63136','#fa77bc','repeating-linear-gradient(45deg,#e9e9dc 0 5px,#3e403d 5px 10px)','#58b85f','#fa861a','linear-gradient(90deg,#fbd527 50%,#fa77bc 50%)','#ffffff'];
+          const BAITS=Object.freeze(BAIT_COLORS.flatMap(c=>BAIT_TASTES.map(t=>c+' | '+t)));
+          function baitParts(name){return BAITS.includes(name)?name.split(' | '):['','']}
+          """)
+          replace("function baitColor(name){const i=BAITS.indexOf(name);return i<0?'':BAIT_COLORS[(Math.floor(i/10)+i%10)%BAIT_COLORS.length]}","function baitColor(name){if(BAITS.includes(name))return baitParts(name)[0];const i=LEGACY_BAITS.indexOf(name);return i<0?'':LEGACY_COLORS[(Math.floor(i/10)+i%10)%LEGACY_COLORS.length]}")
+          replace("function baitLabel(name){return 'Smak: '+name+(baitColor(name)?' · Kolor: '+baitColor(name):'')}","function baitLabel(name){return 'Smak: '+(BAITS.includes(name)?baitParts(name)[1]:name)+(baitColor(name)?' · Kolor: '+baitColor(name):'')}")
+          a=s.index('function baitSuggestion(')
+          b=s.index('function baitButton()',a)
+          s=s[:a]+"""function baitSuggestion(learned=false){
+            if(learned){
+              const today=new Date().toDateString(),counts=new Map();
+              for(const c of state.catches){
+                if(!(c.caught??c.weight>0)||!BAITS.includes(c.baitPick)||new Date(c.at).toDateString()!==today)continue;
+                const x=counts.get(c.baitPick)||{name:c.baitPick,count:0,weight:0};
+                x.count++;x.weight+=Number(c.weight)||0;counts.set(c.baitPick,x);
+              }
+              const sorted=[...counts.values()].sort((a,b)=>b.count-a.count||b.weight-a.weight);
+              if(sorted.length){const top=sorted[0],best=sorted.filter(x=>x.count===top.count&&x.weight===top.weight);return {...best[Math.floor(Math.random()*best.length)],daily:true}}
+            }
+            return {name:BAITS[Math.floor(Math.random()*BAITS.length)],count:0,weight:0,daily:false};
+          }
+          """+s[b:]
+          a=s.index('function pickBait(c){')
+          b=s.index('function netFish(net){',a)
+          s=s[:a]+"""function baitPickerHTML(){
+            const column=(type,title,items)=>'<section class="bait-choice-column"><h3>'+title+'</h3>'+items.map((item,i)=>'<button type="button" class="bait-choice" data-bait-type="'+type+'" data-bait-value="'+esc(item)+'" aria-pressed="false">'+(type==='color'?'<i class="bait-swatch" style="background:'+BAIT_SWATCHES[i]+'"></i>':'')+'<span>'+esc(item)+'</span></button>').join('')+'</section>';
+            return '<div class="bait-picker"><div class="bait-modes"><button type="button" data-bait-mode="daily">Najlepsza dnia</button><button type="button" data-bait-mode="random">Los</button></div><div class="bait-choice-grid">'+column('color','KOLOR',BAIT_COLORS)+column('taste','SMAK',BAIT_TASTES)+'</div><input type="hidden" name="baitPick" value=""><div class="bait-status" role="status" aria-live="polite"><strong class="bait-result">Wybierz kolor i smak</strong><small class="bait-slogan"></small></div></div>';
+          }
+          function openBaitPicker(c=null){
+            if(c&&!(c.caught??c.weight>0))return;
+            $('#baitBubble').hidden=true;clearTimeout(baitBubbleTimer);
+            const old=c?.baitPick||'';
+            modal(c?'BRAWO! Wybierz kulkę':'KULKA ZA DYCHĘ',baitPickerHTML(),f=>{
+              if(!c)return;
+              const name=f.get('baitPick');
+              if(!BAITS.includes(name))throw Error('Wybierz kolor i smak.');
+              c.baitPick=name;const [color,taste]=baitParts(name);c.baitColor=color;c.baitTaste=taste;save();
+            });
+            const d=$('#modal'),form=$('#modalForm'),root=form.querySelector('.bait-picker'),submit=form.querySelector('[type=submit]');
+            if(!c){submit.textContent='Zamknij';form.querySelector('.row button[data-action=closemodal]').hidden=true}
+            let color='',taste='',serial=0;
+            const input=root.querySelector('input[name=baitPick]'),result=root.querySelector('.bait-result'),slogan=root.querySelector('.bait-slogan');
+            function highlight(cc,tt){for(const btn of root.querySelectorAll('.bait-choice')){const on=btn.dataset.baitValue===(btn.dataset.baitType==='color'?cc:tt);btn.classList.toggle('chosen',on);btn.setAttribute('aria-pressed',String(on))}}
+            function select(cc,tt,heading='',message=''){
+              color=cc;taste=tt;highlight(cc,tt);
+              input.value=BAITS.includes(cc+' | '+tt)?cc+' | '+tt:'';
+              result.textContent=input.value?(heading?heading+' · ':'')+baitLabel(input.value):'Wybierz kolor i smak';
+              slogan.textContent=message;
+              if(c)submit.disabled=!input.value;
+            }
+            function animate(daily){
+              const pick=baitSuggestion(daily),[cc,tt]=baitParts(pick.name),token=++serial;
+              root.classList.add('rolling');input.value='';if(c)submit.disabled=true;
+              result.textContent='Kręcimy kulką…';slogan.textContent='';
+              let step=0;
+              const finish=()=>{if(token!==serial||!root.isConnected||!d.open)return;root.classList.remove('rolling');select(cc,tt,pick.daily?'Najlepsza kulka dnia':'Los',nextBaitSlogan())};
+              if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return}
+              const interval=setInterval(()=>{
+                if(token!==serial||!root.isConnected||!d.open){clearInterval(interval);return}
+                if(++step>=14){clearInterval(interval);finish();return}
+                highlight(BAIT_COLORS[(step*3)%8],BAIT_TASTES[(step*5+2)%8]);
+              },85);
+            }
+            root.addEventListener('click',e=>{
+              const choice=e.target.closest('button[data-bait-type]'),mode=e.target.closest('button[data-bait-mode]');
+              if(mode){animate(mode.dataset.baitMode==='daily');return}
+              if(choice){serial++;root.classList.remove('rolling');select(choice.dataset.baitType==='color'?choice.dataset.baitValue:color,choice.dataset.baitType==='taste'?choice.dataset.baitValue:taste)}
+            });
+            if(BAITS.includes(old))select(...baitParts(old));else select('','');
+            if(!c)animate(true);
+          }
+          function pickBait(c){if(c)openBaitPicker(c)}
+          """+s[b:]
+          a=s.index("case'baitrandom':{")
+          b=s.index("case'baitpick':",a)
+          s=s[:a]+"case'baitrandom':openBaitPicker();break;"+s[b:]
+          # Recalculate viewport space whenever header or nav changes, including competition mode.
+          replace("updateTimers();updateCompetition()}","updateTimers();updateCompetition();fitKeepnets()}")
+          replace("function timerView(){","""function fitKeepnets(){
+            if(typeof window==='undefined'||!document.documentElement?.style)return;
+            const header=document.querySelector('header'),nav=document.querySelector('nav');
+            if(!header||!nav)return;
+            const top=Math.ceil(header.getBoundingClientRect().height)+5,bottom=Math.ceil(nav.getBoundingClientRect().height)+5;
+            document.documentElement.style.setProperty('--net-top',top+'px');
+            document.documentElement.style.setProperty('--net-bottom',bottom+'px');
+          }
+          if(typeof window!=='undefined')window.addEventListener('resize',fitKeepnets);
+          if(typeof ResizeObserver!=='undefined'){
+            const observer=new ResizeObserver(fitKeepnets);
+            observer.observe(document.querySelector('header'));observer.observe(document.querySelector('nav'));
+          }
+          function timerView(){""")
+          p.write_text(s)
+          for file in ['public/index.html','public/sw.js']:
+              p=Path(file);s=p.read_text()
+              s=s.replace('V14','V15').replace('?v=14','?v=15').replace('carp-minutnik-14','carp-minutnik-15')
+              p.write_text(s)
+          p=Path('public/style.css')
+          with p.open('a') as f:
+              f.write("""
+          /* V15: daily bait picker; viewport-fit keepnets with sticky sides. */
+          .bait-picker{min-width:0}
+          .bait-modes{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:0 0 7px}
+          .bait-modes button{min-height:34px;padding:4px 5px;font-size:12px}
+          .bait-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+          .bait-choice-column{display:grid;grid-template-columns:minmax(0,1fr);gap:3px}
+          .bait-choice-column h3{margin:0;text-align:center;color:var(--gold);font-size:11px;letter-spacing:.08em}
+          .bait-choice{display:flex;align-items:center;justify-content:center;gap:6px;min-height:33px;padding:3px 4px;font-size:13px;border-radius:7px;line-height:1.15}
+          .bait-choice.chosen{border-color:var(--gold);background:#d6b66e;color:#122326;box-shadow:inset 0 0 0 1px #ffefbd}
+          .bait-swatch{flex:0 0 17px;width:17px;height:17px;border-radius:50%;border:1px solid #999}
+          .bait-status{display:grid;gap:3px;margin:7px 0 0;text-align:center;min-height:40px}
+          .bait-status .bait-result{font-size:14px;line-height:1.2}
+          .bait-status .bait-slogan{font-size:13px;line-height:1.2}
+          #modal:has(.bait-picker){padding:11px;max-height:calc(100dvh - 16px)}
+          #modal:has(.bait-picker) h2{font-size:17px;margin:0}
+          #modal:has(.bait-picker) .between{margin-bottom:6px}
+          #modal:has(.bait-picker) .between button{min-height:29px;padding:2px 9px}
+          #modal:has(.bait-picker) .row{margin-top:7px!important;gap:5px}
+          #modal:has(.bait-picker) .row button{min-height:35px;padding:5px;font-size:13px}
+          .home-layout>.net-column{position:sticky;top:var(--net-top,70px)}
+          @media(max-width:600px){
+           header{padding:3px max(5px,env(safe-area-inset-left));padding-top:max(3px,env(safe-area-inset-top))}
+           #audioStatus{height:27px;min-height:27px;max-height:27px;padding:2px 4px!important;margin-top:2px!important;font-size:10px!important}
+           header .competition{margin-top:3px;padding:3px;border-radius:8px}
+           header .competition #eventClock{font-size:clamp(20px,5vw,28px)}
+           nav{padding-top:2px;padding-bottom:max(2px,env(safe-area-inset-bottom))}
+           nav button{min-height:38px;padding:2px 1px;font-size:19px;line-height:1.1}
+           nav button small{font-size:9px}
+           main:has(.home-layout){padding-top:3px;padding-bottom:calc(var(--net-bottom,50px) + 8px)}
+           .home-layout>.net-column{height:min(505px,calc(100dvh - var(--net-top,70px) - var(--net-bottom,50px) - 4px));min-height:0;display:grid;grid-template-rows:auto auto auto auto minmax(0,1fr);padding:3px 2px;gap:2px}
+           .home-layout>.net-column h3{margin:0;font-size:10px;line-height:1}
+           .home-layout .net-total{font-size:15px;line-height:1.1}
+           .home-layout .net-count{font-size:10px;margin:0;line-height:1.1}
+           .home-layout .net-last{font-size:9px;min-height:0;margin:0;line-height:1.1}
+           .home-layout .net-weights{display:grid;grid-template-rows:repeat(10,minmax(0,1fr));gap:2px;min-height:0}
+           .home-layout .net-weights button{min-height:0;height:100%;padding:1px 2px;flex-direction:column;justify-content:center;gap:0;line-height:1.05;border-radius:6px}
+           .home-layout .net-weights button strong{font-size:12px}
+           .home-layout .net-weights button small{font-size:9px}
+          }
+          @media(max-width:600px) and (max-height:650px){
+           .home-layout>.net-column{height:calc(100dvh - var(--net-top,70px) - var(--net-bottom,50px) - 4px)}
+           .home-layout .net-weights button{flex-direction:row;justify-content:space-between}
+           .home-layout .net-weights button strong{font-size:10px;white-space:nowrap}
+           .home-layout .net-weights button small{font-size:8px}
+           .home-layout .net-last{font-size:8px}
+          }
+          @media(max-height:500px){
+           .bait-choice{min-height:23px;font-size:11px}
+           .bait-status{min-height:24px}
+           .bait-modes button{min-height:26px}
+          }
+          @media (orientation:landscape) and (max-height:550px){
+           .home-layout>.net-column{height:auto;position:static}
+           .home-layout .net-weights{grid-template-rows:repeat(10,minmax(24px,1fr))}
+          }
+          """)
+          PY
+          (cd public && sha256sum app.js index.html sw.js style.css manifest.json assets/icon-v14-192.png assets/icon-v14-512.png) > ../old.sha
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('public/app.js')
+          s=p.read_text()
+          def replace(a,b):
+              global s
+              assert s.count(a)==1,(a,s.count(a))
+              s=s.replace(a,b,1)
+          replace("const VERSION='15'","const VERSION='16'")
+          replace("volume:100,sound:'rolka'","volume:100,audioMuted:false,sound:'rolka'")
+          a=s.index('function refreshAudioStatus(){')
+          b=s.index('async function unlock(){',a)
+          s=s[:a]+"""function refreshAudioStatus(){
+            const b=document.getElementById('audioStatus');
+            if(!b)return;
+            b.hidden=!user||user.mustChange;
+            const muted=state?.settings.audioMuted===true||Number(state?.settings.volume??100)<=0;
+            b.classList.toggle('muted',muted);
+            b.dataset.state=muted?'muted':audio?.state==='running'?'active':'ready';
+            b.setAttribute('aria-pressed',String(!muted));
+            b.title=muted?'Włącz dźwięk':audio?.state==='running'?'Wycisz dźwięk':'Dźwięk włączony · przeglądarka może wymagać dotknięcia ekranu';
+            b.setAttribute('aria-label',muted?'Włącz dźwięk':'Wycisz dźwięk');
+          }
+          """+s[b:]
+          replace("async function unlock(){\n  try{","async function unlock(){\n  if(state?.settings.audioMuted===true)return false;\n  try{")
+          replace("if(kind==='silent')return true;volume=","if(kind==='silent'||state?.settings.audioMuted===true)return true;volume=")
+          replace("if(!await unlock())return false;if(kind==='rolka')","if(!await unlock())return state?.settings.audioMuted===true;if(state?.settings.audioMuted===true)return true;if(kind==='rolka')")
+          replace("Brak dźwięku — kliknij Włącz dźwięk i sprawdź głośność urządzenia.","Brak dźwięku — dotknij ekranu i sprawdź głośność urządzenia.")
+          a=s.index("case'audioenable':")
+          b=s.index("case'testtimer':",a)
+          s=s[:a]+"""case'audioenable':{
+            if(!state)break;
+            const wasMuted=state.settings.audioMuted===true||Number(state.settings.volume??100)<=0;
+            state.settings.audioMuted=!wasMuted;
+            if(wasMuted&&Number(state.settings.volume??100)<=0)state.settings.volume=100;
+            save();
+            if(!wasMuted){
+              if(typeof speechSynthesis!=='undefined')speechSynthesis.cancel();
+              const previous=audio;audio=null;
+              if(previous&&previous.state!=='closed')void previous.close().catch(()=>{});
+            }else void unlock();
+            refreshAudioStatus();break;
+          }"""+s[b:]
+          replace("document.addEventListener('pointerdown',e=>{if(user&&e.target.closest('select'))void unlock()},{capture:true,passive:true});","document.addEventListener('pointerup',e=>{if(user&&!user.mustChange&&state?.settings.audioMuted!==true&&!e.target.closest?.('#audioStatus'))void unlock()},{capture:true,passive:true});")
+          replace("tab='timers';locked=false;big=false}applyTheme()}","tab='timers';locked=false;big=false}applyTheme();if(typeof window!=='undefined'&&user&&!user.mustChange&&!state?.settings.audioMuted)void unlock()}")
+          p.write_text(s)
+          p=Path('public/index.html')
+          s=p.read_text().replace('V15','V16').replace('?v=15','?v=16')
+          old='<button id="audioStatus" hidden data-action="audioenable" style="width:100%;margin-top:5px;font-size:12px;padding:5px 8px">Włącz dźwięk</button>'
+          assert s.count(old)==1
+          s=s.replace(old,'')
+          old='<small>Cicho, ma chęć...</small><span class="brand-version">V16</span></div>'
+          new='<small>Cii, ma chęć…</small><span class="brand-version">V16</span></div><button id="audioStatus" hidden type="button" data-action="audioenable" aria-label="Wycisz dźwięk" aria-pressed="true" title="Wycisz dźwięk"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/><path class="bell-slash" d="M3 3l18 18"/></svg></button>'
+          assert s.count(old)==1
+          p.write_text(s.replace(old,new))
+          p=Path('public/sw.js')
+          s=p.read_text()
+          assert 'carp-minutnik-15' in s
+          p.write_text(s.replace('carp-minutnik-15','carp-minutnik-16').replace('?v=15','?v=16'))
+          p=Path('public/style.css')
+          with p.open('a') as f:
+              f.write("""
+          /* V16: functional sound control inline, no extra header row. */
+          .brand-copy small{font-size:clamp(12px,3vw,16px);font-weight:750;color:var(--gold);letter-spacing:0}
+          .brand #audioStatus{display:inline-flex;align-items:center;justify-content:center;flex:0 0 34px;width:34px;height:34px;min-height:34px;max-height:34px;margin:0!important;padding:4px!important;border-radius:8px;color:var(--gold);background:#26382d;border:1px solid #e6c27a88}
+          .brand #audioStatus[hidden]{display:none!important}
+          .brand #audioStatus svg{display:block;width:24px;height:24px;flex:none}
+          .brand #audioStatus .bell-slash{display:none}
+          .brand #audioStatus.muted{color:#ffacac;background:#492c30;border-color:#ef9c9c}
+          .brand #audioStatus.muted .bell-slash{display:block}
+          .brand #audioStatus[data-state=ready]{border-style:dashed}
+          @media(max-width:600px){
+           .brand-copy small{font-size:clamp(11px,3.2vw,15px)}
+           .brand #audioStatus{width:30px;height:30px;min-height:30px;max-height:30px;flex-basis:30px}
+           .brand #audioStatus svg{width:22px;height:22px}
+          }
+          @media(max-width:360px){
+           .brand-copy small{font-size:11px}
+           .brand-copy strong{font-size:12px}
+           .brand-copy{gap:4px}
+           .brand #audioStatus{width:27px;height:30px;min-height:30px;max-height:30px;flex-basis:27px}
+           .brand #audioStatus svg{width:21px;height:21px}
+          }
+          """)
+          PY
+          node --check public/app.js
+          node tests/timer_test.cjs
+          python -m pip install -q playwright
+          export CARP_DATA_DIR="$(mktemp -d)"
+          php setup.php > "$CARP_DATA_DIR/initial"
+          php -S localhost:8765 -t public >/dev/null 2>&1 &
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright,expect
+          import os,shutil
+          from pathlib import Path
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(executable_path=shutil.which("google-chrome"),args=["--no-sandbox"])
+              page=browser.new_page(viewport={"width":360,"height":800})
+              errors=[]
+              page.on("pageerror",lambda e:errors.append(str(e)))
+              root="http://localhost:8765/"
+              api=root+"api.php?a="
+              creds=dict(x.split(": ",1) for x in (Path(os.environ["CARP_DATA_DIR"])/"initial").read_text().splitlines())
+              csrf=page.request.get(api+"state").json()["csrf"]
+              for action,payload in [("login",{"name":"Admin1","password":creds["Admin1"]}),("password",{"old":creds["Admin1"],"password":"LocalTestCalendar"})]:
+                  assert page.request.post(api+action,data=payload,headers={"X-CSRF-Token":csrf}).ok
+              page.goto(root)
+              page.locator('[data-tab=events]').click()
+              page.locator('[data-action=addevent]').click()
+              modal=page.locator('#modal')
+              modal.locator('[name=name]').fill('Kalendarz')
+              for name,date in [('start','2027-05-01T08:00'),('end','2027-05-01T14:00'),('signalAt','2027-05-01T07:50')]:
+                  modal.locator('[name='+name+']').fill(date)
+              modal.locator('[name=signalLabel]').fill('Nęcenie')
+              modal.locator('[data-action=addsignal]').click()
+              expect(modal.locator('[name=signalAt]')).to_have_count(2)
+              modal.locator('[data-action=removesignal]').last.click()
+              modal.locator('[type=submit]').click()
+              expect(modal).not_to_be_visible()
+              page.reload()
+              page.locator('[data-tab=events]').click()
+              page.locator('[data-action=editevent]').click()
+              expect(modal.locator('[name=signalAt]').first).to_have_value('2027-05-01T07:50')
+              expect(modal.locator('[name=signalLabel]').first).to_have_value('Nęcenie')
+              expect(modal.locator('[name=signalAt]')).to_have_count(4)
+              assert not errors,errors
+              browser.close()
+          PY
+      - name: Audio waveform regression in Chrome
+        run: |
+          set -euo pipefail
+          cd Carp-OCLOCK-1.02
+          export CARP_DATA_DIR="$(mktemp -d)"
+          php setup.php > "$CARP_DATA_DIR/initial"
+          php -S localhost:8767 -t public >/dev/null 2>&1 &
+          python - <<'PY'
+          import os,shutil
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright,expect
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(executable_path=shutil.which("google-chrome"),args=["--no-sandbox","--autoplay-policy=user-gesture-required"])
+              ctx=browser.new_context(viewport={"width":360,"height":800})
+              ctx.add_init_script("""(() => {
+                window.audioPeaks=[];
+                const connect=AudioNode.prototype.connect;
+                AudioNode.prototype.connect=function(target,...args){
+                  const result=connect.call(this,target,...args);
+                  if(target===this.context.destination){
+                    const a=this.context.createAnalyser();
+                    a.fftSize=1024;
+                    connect.call(this,a);
+                    const data=new Float32Array(a.fftSize);
+                    const id=setInterval(()=>{
+                      a.getFloatTimeDomainData(data);
+                      const peak=Math.max(...data.map(Math.abs));
+                      if(peak>.005)window.audioPeaks.push(peak);
+                    },20);
+                    setTimeout(()=>{clearInterval(id);try{this.disconnect(a)}catch{}},3000);
+                  }
+                  return result;
+                };
+              })()""")
+              page=ctx.new_page()
+              errors=[]
+              page.on("pageerror",lambda e: errors.append(str(e)))
+              root="http://localhost:8767/"
+              api=root+"api.php?a="
+              creds=dict(x.split(": ",1) for x in (Path(os.environ["CARP_DATA_DIR"])/"initial").read_text().splitlines())
+              csrf=page.request.get(api+"state").json()["csrf"]
+              for action,payload in [("login",{"name":"Admin1","password":creds["Admin1"]}),("password",{"old":creds["Admin1"],"password":"LocalTestAudio"})]:
+                  assert page.request.post(api+action,data=payload,headers={"X-CSRF-Token":csrf}).ok
+              page.goto(root)
+              expect(page).to_have_title("Carp O'CLOCK V16")
+              expect(page.locator("header")).to_contain_text("V16")
+              expect(page.locator(".brand>img")).to_have_attribute("src","assets/icon-v14-192.png")
+              page.wait_for_function("document.querySelector('.brand>img').naturalWidth===192")
+              assert page.evaluate("""async() => {
+                const link=document.querySelector('link[rel=manifest]');
+                const manifest=await (await fetch(link.href)).json();
+                const results=await Promise.all(manifest.icons.map(icon=>new Promise((resolve,reject)=>{
+                  const img=new Image();
+                  img.onload=()=>resolve(img.naturalWidth===Number(icon.sizes.split('x')[0])&&img.naturalHeight===img.naturalWidth&&img.src.includes('icon-v14-'));
+                  img.onerror=reject;img.src=icon.src;
+                })));
+                return results.length>=2&&results.every(Boolean);
+              }""")
+              print("PASS selected icon loads in header and both installation sizes load from manifest")
+              expect(page.locator("#audioStatus")).to_have_attribute("aria-pressed","true")
+              page.locator('[data-action=quick][data-min="1"]').click()
+              sel=page.locator("select[data-timer-sound]")
+              expect(sel).to_have_value("rolka")
+              expect(page.locator("#audioStatus")).to_have_attribute("data-state","active")
+              page.locator("[data-action=testtimer]").click()
+              page.wait_for_function("window.audioPeaks.length>0")
+              print("Rolka real audio waveform peak",page.evaluate("Math.max(...window.audioPeaks)"))
+              page.wait_for_timeout(1900)
+              page.evaluate("window.audioPeaks=[];state.timers[0].end=Date.now()+1000;save()")
+              page.wait_for_function("state.timers[0].cycles===1")
+              page.wait_for_function("window.audioPeaks.length>0")
+              print("Automatic cycle actual signal peak",page.evaluate("Math.max(...window.audioPeaks)"))
+              page.wait_for_timeout(1900)
+              end=page.evaluate("state.timers[0].end")
+              page.reload()
+              expect(sel).to_have_value("rolka")
+              assert page.evaluate("state.timers[0].cycles")==1
+              assert page.evaluate("state.timers[0].end")==end
+              expect(page.locator("#audioStatus")).to_have_attribute("aria-pressed","true")
+              page.locator("[data-action=testtimer]").click()
+              page.wait_for_function("window.audioPeaks.length>0")
+              expect(page.locator("#audioStatus")).to_have_attribute("data-state","active")
+              page.wait_for_timeout(1900)
+              page.evaluate("window.audioPeaks=[];state.timers[0].end=Date.now()+1000;save()")
+              page.wait_for_function("state.timers[0].cycles===2")
+              page.wait_for_function("window.audioPeaks.length>0")
+              print("Restored timer actual signal peak",page.evaluate("Math.max(...window.audioPeaks)"))
+              page.wait_for_timeout(1900)
+              page.evaluate("window.audioPeaks=[]")
+              sel.select_option("gong")
+              page.wait_for_function("window.audioPeaks.length>0")
+              assert page.evaluate("JSON.parse(localStorage['carp:user:Admin1']).timers[0].sound")=="gong"
+              page.wait_for_timeout(1500)
+              page.evaluate("window.audioPeaks=[]")
+              sel.select_option("silent")
+              page.locator("[data-action=testtimer]").click()
+              page.wait_for_timeout(400)
+              assert page.evaluate("window.audioPeaks.length")==0
+              page.evaluate("""() => {
+                  window.spoken=[];
+                  speechSynthesis.speak=u=>window.spoken.push({text:u.text,lang:u.lang,volume:u.volume,rate:u.rate,pitch:u.pitch});
+              }""")
+              phrase="Nie śpij, robak się utopił, trzeba przerzucić."
+              sel.select_option("voice")
+              page.wait_for_function("window.spoken.length===1")
+              assert page.evaluate("window.spoken[0].text")==phrase
+              assert page.evaluate("window.spoken[0].volume")==1
+              assert page.evaluate("window.spoken[0].lang")=="pl-PL"
+              page.locator("[data-action=testtimer]").click()
+              page.wait_for_function("window.spoken.length===2")
+              page.evaluate("state.timers[0].end=Date.now()+1000;save()")
+              page.wait_for_function("state.timers[0].cycles===3")
+              page.wait_for_function("window.spoken.length===3")
+              assert page.evaluate("window.spoken[2].text")==phrase
+              page.evaluate("signal('Start zawodów','voice')")
+              page.wait_for_function("window.spoken.length===4")
+              assert page.evaluate("window.spoken[3].text")=="Start zawodów"
+              page.reload()
+              expect(sel).to_have_value("voice")
+              page.evaluate("""() => {
+                  window.spoken=[];
+                  speechSynthesis.speak=u=>window.spoken.push(u.text);
+              }""")
+              page.locator("[data-action=testtimer]").click()
+              expect(page.locator("#audioStatus")).to_have_attribute("data-state","active")
+              page.wait_for_function("window.spoken.includes("+repr(phrase)+")",timeout=5000)
+              print("PASS voice: text, volume, preview, cycle, event isolation and reload")
+              bell=page.locator('#audioStatus')
+              expect(bell).to_have_attribute('aria-pressed','true')
+              expect(page.locator('.brand-copy small')).to_have_text('Cii, ma chęć…')
+              assert page.evaluate("parseFloat(getComputedStyle(document.querySelector('.brand-copy small')).fontSize)>=11")
+              page.locator('#audioStatus').click()
+              expect(bell).to_have_attribute('aria-pressed','false')
+              expect(bell.locator('.bell-slash')).to_be_visible()
+              page.evaluate("window.spoken=[]")
+              page.locator('[data-action=testtimer]').click()
+              page.wait_for_timeout(250)
+              assert page.evaluate('window.spoken.length')==0
+              page.reload()
+              expect(bell).to_have_attribute('aria-pressed','false')
+              page.evaluate("""() => {window.spoken=[];speechSynthesis.speak=u=>window.spoken.push(u.text)}""")
+              page.locator('[data-action=testtimer]').click()
+              assert page.evaluate('window.spoken.length')==0
+              bell.click()
+              expect(bell).to_have_attribute('aria-pressed','true')
+              expect(bell.locator('.bell-slash')).not_to_be_visible()
+              page.locator('[data-action=testtimer]').click()
+              page.wait_for_function("window.spoken.includes("+repr(phrase)+")",timeout=5000)
+              sel.select_option("rolka")
+              page.wait_for_timeout(1900)
+              bell.click()
+              page.evaluate("window.audioPeaks=[];state.timers[0].end=Date.now()+1000;save()")
+              page.wait_for_timeout(1400)
+              assert page.evaluate('window.audioPeaks.length')==0
+              assert page.evaluate('state.settings.audioMuted===true')
+              bell.click()
+              page.locator('[data-action=testtimer]').click()
+              page.wait_for_function('window.audioPeaks.length>0')
+              print("PASS global sound toggle, muted voice and automatic cycle, persisted mute, reactivation and single-row header")
+              expect(page.locator(".wall-card")).to_have_count(0)
+              expect(page.locator(".compact-wall")).to_be_visible()
+              seen=set()
+              for _ in range(9):
+                  seen.add(page.evaluate("state.settings.theme"))
+                  page.locator("[data-action=wallnext]").click()
+              assert len(seen)==9,seen
+              page.locator("[data-action=wallnext]").click()
+              theme=page.evaluate("state.settings.theme")
+              page.reload()
+              expect(page.locator(".compact-wall")).to_be_visible()
+              assert page.evaluate("state.settings.theme")==theme
+              expect(page.locator(".home-layout")).to_be_visible()
+              expect(page.locator(".home-center [data-action=baitrandom]")).to_be_visible()
+              assert page.evaluate("tab==='timers'")
+              assert page.evaluate("""() => {
+                  const l=document.querySelector('.home-layout>[data-net=left]').getBoundingClientRect();
+                  const c=document.querySelector('.home-center').getBoundingClientRect();
+                  const r=document.querySelector('.home-layout>[data-net=right]').getBoundingClientRect();
+                  return l.right<=c.left && c.right<=r.left && r.right<=innerWidth && document.documentElement.scrollWidth<=innerWidth;
+              }""")
+              expect(page.locator('.net-column[data-net=left] button[data-action=netcatch]')).to_have_count(10)
+              expect(page.locator('.net-column[data-net=right] button[data-action=netcatch]')).to_have_count(10)
+              for net,kg in [('left',1),('left',10),('right',4),('right',4)]:
+                  page.locator(f'button[data-net={net}][data-kg="{kg}"]').click()
+              expect(page.locator('[data-net-total=left]')).to_have_text("11 kg")
+              expect(page.locator('[data-net-total=right]')).to_have_text("8 kg")
+              expect(page.locator('[data-net-count=left]')).to_have_text("2 szt.")
+              expect(page.locator('[data-net-count=right]')).to_have_text("2 szt.")
+              assert page.evaluate("tab==='timers'")
+              expect(page.locator('#baitBubble')).to_be_visible()
+              page.locator('#baitBubble button').click()
+              modal=page.locator('#modal')
+              expect(modal.locator('[data-bait-type=color]')).to_have_count(8)
+              expect(modal.locator('[data-bait-type=taste]')).to_have_count(8)
+              assert modal.locator('select[name=baitPick]').count()==0
+              expect(modal.locator('[type=submit]')).to_be_disabled()
+              modal.locator('[data-bait-type=color]').nth(2).click()
+              modal.locator('[data-bait-type=taste]').nth(1).click()
+              chosen="Różowy | Mango"
+              expect(modal.locator('input[name=baitPick]')).to_have_value(chosen)
+              modal.locator('[type=submit]').click()
+              expect(modal).not_to_be_visible()
+              assert page.evaluate('state.catches[0].baitPick')==chosen
+              assert page.evaluate('state.catches[0].baitColor')=="Różowy"
+              assert page.evaluate('state.catches[0].baitTaste')=="Mango"
+              page.locator('button[data-net=right][data-kg="5"]').click()
+              expect(page.locator('#baitBubble')).to_be_visible()
+              page.locator('#baitBubble button').click()
+              modal.locator('[data-bait-mode=daily]').click()
+              expect(modal.locator('.bait-picker')).to_have_class('bait-picker rolling')
+              expect(modal.locator('input[name=baitPick]')).to_have_value(chosen,timeout=4000)
+              expect(modal.locator('.bait-result')).to_contain_text('Najlepsza kulka dnia')
+              modal.locator('[type=submit]').click()
+              before=page.evaluate('state.catches.length')
+              page.locator('[data-action=baitrandom]').click()
+              expect(modal.locator('.bait-result')).to_contain_text('Najlepsza kulka dnia',timeout=4000)
+              expect(modal.locator('.bait-result')).to_contain_text('Smak: Mango')
+              expect(modal.locator('.bait-result')).to_contain_text('Kolor: Różowy')
+              expect(modal.locator('.bait-slogan')).not_to_have_text('')
+              first=modal.locator('.bait-slogan').inner_text()
+              modal.locator('[data-bait-mode=random]').click()
+              expect(modal.locator('.bait-picker')).to_have_class('bait-picker rolling')
+              expect(modal.locator('.bait-result')).to_contain_text('Los',timeout=4000)
+              assert modal.locator('.bait-slogan').inner_text()!=first
+              assert page.evaluate('BAITS.length===64&&new Set(BAITS).size===64')
+              modal.locator('[type=submit]').click()
+              assert page.evaluate('state.catches.length')==before
+              assert page.evaluate("""() => {
+                const saved=state.catches;try{
+                  state.catches=[{caught:true,at:Date.now()-86400000*2,baitPick:'Żółty | Czeko',weight:999999}];
+                  if(baitSuggestion(true).daily)return false;
+                  state.catches=[{caught:true,at:Date.now(),baitPick:'Żółty | Czeko',weight:1000},{caught:true,at:Date.now(),baitPick:'Biały | Kuku',weight:2000}];
+                  return baitSuggestion(true).name==='Biały | Kuku';
+                }finally{state.catches=saved}
+              }""")
+              page.locator('nav [data-tab=stats]').click()
+              expect(page.get_by_text('Historia odliczania',exact=True)).to_have_count(0)
+              page.locator('[data-action=delcatch]').first.click()
+              expect(page.locator('#net-grand-count')).to_have_text("4 szt.")
+              assert page.evaluate("state.catches.every(c=>Number.isFinite(c.at)&&c.at>0)")
+              assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+              page.reload()
+              page.locator("nav [data-tab=stats]").click()
+              expect(page.locator('#net-grand-weight')).to_have_text("19 kg")
+              expect(page.locator('[data-net-count=left]')).to_have_text("2 szt.")
+              expect(page.locator('[data-net-count=right]')).to_have_text("2 szt.")
+              page.locator("[data-action=delcatch]").first.click()
+              expect(page.locator('#net-grand-weight')).to_have_text("15 kg")
+              expect(page.locator('#net-grand-count')).to_have_text("3 szt.")
+              page.locator('nav [data-tab=timers]').click()
+              for width in [320,360,768,1280]:
+                  page.set_viewport_size({"width":width,"height":800})
+                  page.evaluate("document.querySelector('#install').hidden=false")
+                  assert page.evaluate("""() => {
+                      const brand=document.querySelector('.brand'), parts=[...brand.querySelectorAll('img,.brand-copy strong,.brand-copy small,.brand-version,#audioStatus,#install')];
+                      const rects=parts.map(e=>e.getBoundingClientRect());
+                      const box=brand.getBoundingClientRect();
+                      return rects.every(r=>r.left>=box.left-1&&r.right<=box.right+1&&r.top>=box.top-1&&r.bottom<=box.bottom+1)&&rects.every((r,i)=>i===0||r.left>=rects[i-1].right-1);
+                  }"""),width
+                  page.evaluate("document.querySelector('#install').hidden=true")
+                  assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),(width,page.evaluate("""() => [...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1&&getComputedStyle(e).display!=='none').map(e=>[e.tagName,e.className,e.getBoundingClientRect().right]).slice(0,20)"""))
+                  assert page.evaluate("document.querySelector('.home-center .hero').getBoundingClientRect().height<170"),width
+                  assert page.evaluate("document.querySelector('.home-center .timer').getBoundingClientRect().height<260"),width
+                  assert page.evaluate("document.querySelector('.home-center .timer .digits').scrollWidth<=document.querySelector('.home-center .timer .digits').clientWidth"),width
+                  assert page.evaluate("""() => {
+                      const l=document.querySelector('.home-layout>[data-net=left]').getBoundingClientRect();
+                      const c=document.querySelector('.home-center').getBoundingClientRect();
+                      const r=document.querySelector('.home-layout>[data-net=right]').getBoundingClientRect();
+                      return l.right<=c.left && c.right<=r.left && r.right<=innerWidth;
+                  }"""),width
+              for width,height in [(320,568),(360,640),(390,844),(430,932),(360,568)]:
+                  page.set_viewport_size({"width":width,"height":height})
+                  page.evaluate("window.scrollTo(0,0);fitKeepnets()")
+                  page.wait_for_timeout(120)
+                  assert page.evaluate("""() => {
+                    const nav=document.querySelector('nav').getBoundingClientRect(),header=document.querySelector('header').getBoundingClientRect();
+                    const buttons=[...document.querySelectorAll('.home-layout>.net-column .net-weights button')];
+                    return buttons.length===20&&buttons.every(b=>{const r=b.getBoundingClientRect();return r.top>=header.bottom-1&&r.bottom<=nav.top+1&&r.width>0&&r.height>=18&&r.left>=0&&r.right<=innerWidth});
+                  }"""),(width,height,page.evaluate("[...document.querySelectorAll('.home-layout>.net-column button')].map(b=>[b.dataset.kg,b.getBoundingClientRect().top,b.getBoundingClientRect().bottom])"))
+              print("PASS 64 bait combinations, daily tie break, random animation, historical isolation, and all 20 keepnet buttons in portrait viewports")
+              assert not errors,errors
+              browser.close()
+          PY
+      - name: Upgrade a cached V1.03 running timer in Chrome
+        run: |
+          set -euo pipefail
+          cd Carp-OCLOCK-1.02
+          mkdir ../current && cp public/{app.js,index.html,sw.js} ../current/
+          cp ../legacy/* public/
+          export CARP_DATA_DIR="$(mktemp -d)"
+          php setup.php > "$CARP_DATA_DIR/initial"
+          php -S localhost:8766 -t public >/dev/null 2>&1 &
+          python - <<'PY'
+          import os,shutil
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright,expect
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(executable_path=shutil.which("google-chrome"),args=["--no-sandbox"])
+              ctx=browser.new_context()
+              page=ctx.new_page()
+              errors=[]
+              page.on("pageerror",lambda e: errors.append(str(e)))
+              root="http://localhost:8766/"
+              api=root+"api.php?a="
+              creds=dict(x.split(": ",1) for x in (Path(os.environ["CARP_DATA_DIR"])/"initial").read_text().splitlines())
+              csrf=page.request.get(api+"state").json()["csrf"]
+              for action,payload in [("login",{"name":"Admin1","password":creds["Admin1"]}),("password",{"old":creds["Admin1"],"password":"LocalTestCalendar"})]:
+                  assert page.request.post(api+action,data=payload,headers={"X-CSRF-Token":csrf}).ok
+              page.goto(root)
+              page.wait_for_function('navigator.serviceWorker.controller !== null')
+              page.locator('[data-action=quick][data-min="3"]').click()
+              end=page.evaluate("JSON.parse(localStorage['carp:user:Admin1']).timers[0].end")
+              assert end and page.locator('select[data-timer-sound]').count()==0
+              for name in ['index.html','app.js']:
+                  shutil.copy('../current/'+name,'public/'+name)
+              page.reload()
+              sel=page.locator('select[data-timer-sound]')
+              expect(sel).to_be_visible()
+              expect(sel).to_have_value('rolka')
+              sel.select_option('gong')
+              shutil.copy('../current/sw.js','public/sw.js')
+              page.evaluate("window.upgradeControlled=false; navigator.serviceWorker.addEventListener('controllerchange',()=>window.upgradeControlled=true,{once:true})")
+              page.evaluate("navigator.serviceWorker.ready.then(r=>r.update()).then(()=>true)")
+              page.wait_for_function("window.upgradeControlled")
+              page.wait_for_function("navigator.serviceWorker.controller.state === 'activated'")
+              print("Cached shell",page.evaluate("""async()=>{const cache=await caches.open('carp-minutnik-16');const resp=await cache.match('./index.html?v=16');return resp ? (await resp.text()).match(/<title>(.*?)<\\/title>/)[1] : 'missing'}"""))
+              page.wait_for_function("caches.keys().then(keys=>keys.includes('carp-minutnik-16')&&!keys.includes('carp-minutnik-1.03'))")
+              ctx.set_offline(True)
+              page.reload()
+              expect(sel).to_have_value('gong')
+              assert page.evaluate("JSON.parse(localStorage['carp:user:Admin1']).timers[0].end")==end
+              assert not errors,errors
+              browser.close()
+          PY
+      - name: Publish verified files to SMALL2
+        env:
+          SSHPASS: ${{ secrets.SMALL2_SSH_PASSWORD }}
+        run: |
+          set -euo pipefail
+          command -v sshpass || sudo apt-get -qq install -y sshpass
+          mkdir -p ~/.ssh
+          ssh-keyscan -T 15 -t ed25519 s3.small.pl > ~/.ssh/known_hosts 2>/dev/null
+          echo 'Sprawdzam klucz serwera SSH'
+          ssh-keygen -lf ~/.ssh/known_hosts -E sha256
+          test "$(ssh-keygen -lf ~/.ssh/known_hosts -E sha256 | awk '{print $2}')" = 'SHA256:mr4Xcr1WrWoINIWGI2KwI3c/KI94+L2hL4FVeCsphh8'
+          peer=lowcymethodowcy@s3.small.pl
+          temp=$(sshpass -e ssh "$peer" 'mktemp -d "$HOME/.carp-rolka.XXXXXXXX"')
+          [[ "$temp" =~ ^/(usr/)?home/lowcymethodowcy/\.carp-rolka\.[[:alnum:]]+$ ]]
+          cd Carp-OCLOCK-1.02/public
+          sha256sum app.js index.html sw.js style.css manifest.json assets/icon-v14-192.png assets/icon-v14-512.png > ../../new.sha
+          sshpass -e scp app.js index.html sw.js style.css manifest.json assets/icon-v14-192.png assets/icon-v14-512.png ../../old.sha ../../new.sha "$peer:$temp/"
+          sshpass -e ssh "$peer" "sh -s -- '$temp'" <<'REMOTE'
+          set -eu
+          tmp=$1
+          cd "$HOME/domains/carp-oclock.lowcymethodowcy.smallhost.pl/public_html"
+          verify() {
+            while read -r hash file; do
+              [ "$(sha256 -q "$file")" = "$hash" ] || return 1
+            done < "$1"
+          }
+          if verify "$tmp/new.sha"; then exit 0; fi
+          verify "$tmp/old.sha"
+          mkdir "$tmp/backup"
+          cp -p app.js index.html sw.js style.css manifest.json "$tmp/backup/"
+          for icon in icon-v14-192.png icon-v14-512.png; do
+            chmod 644 "$tmp/$icon"
+            mv "$tmp/$icon" "assets/$icon"
+          done
+          for file in app.js index.html sw.js style.css manifest.json; do
+            chmod 644 "$tmp/$file"
+            mv "$tmp/$file" "$file" || { cp -p "$tmp/backup/"* .; exit 1; }
+          done
+          verify "$tmp/new.sha" || { cp -p "$tmp/backup/"* .; exit 1; }
+          REMOTE
+          base=https://carp-oclock.lowcymethodowcy.smallhost.pl
+          while read -r sum file; do
+            curl -fsS "$base/$file?v=16" | sha256sum | grep -q "$sum"
+          done < ../../new.sha
