@@ -17543,6 +17543,200 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2026-04-25-kobialka-okreg-splawik",
+      "title": "Spławikowe Mistrzostwa Okręgu Mazowieckiego 2026 – reprezentanci Koła 7",
+      "event_date": "2026-04-25",
+      "venue": "Kobiałka",
+      "discipline": "Spławik",
+      "source_url": "https://om.pzw.pl/brepo/panel_repo/2026/05/18/w26jhr/protokol-z-zawodow-indywidualnie-2-tury-kat-senior.pdf",
+      "gp": false,
+      "note": "Wyłącznie reprezentanci Koła 7. Protokoły podają 25–26.04.2026, wykaz wyników OM podaje I turę 25.04 i II turę 17.05.2026. Data zawodów w bazie to dzień I tury. Jednostka źródłowa: punkty za ryby; nie przeliczano na gramy. Nie naliczać GPx Koła. U15: https://om.pzw.pl/brepo/panel_repo/2026/05/18/hgtghq/protokol-z-zawodow-indywidualnie-2-tury-u-15.pdf",
+      "sections": [
+        {
+          "label": "Seniorzy – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "T1 sektor",
+            "T1 stan.",
+            "T1 pkt za ryby",
+            "T1 pkt sekt.",
+            "T2 sektor",
+            "T2 stan.",
+            "T2 pkt za ryby",
+            "T2 pkt sekt.",
+            "Max pkt",
+            "Razem pkt za ryby",
+            "Suma pkt sekt."
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Fabisiak Maciej",
+              "round_key": "overall",
+              "placing": 7,
+              "weight_g": null,
+              "points": 3650,
+              "point_label": "Punkty za ryby",
+              "note": "Wyłącznie reprezentanci Koła 7. Protokoły podają 25–26.04.2026, wykaz wyników OM podaje I turę 25.04 i II turę 17.05.2026. Data zawodów w bazie to dzień I tury. Jednostka źródłowa: punkty za ryby; nie przeliczano na gramy. Nie naliczać GPx Koła. U15: https://om.pzw.pl/brepo/panel_repo/2026/05/18/hgtghq/protokol-z-zawodow-indywidualnie-2-tury-u-15.pdf ",
+              "cells": [
+                "7",
+                "Fabisiak Maciej",
+                "D1",
+                "1",
+                "1090",
+                "2,0",
+                "E2",
+                "13",
+                "2560",
+                "3,0",
+                "2560",
+                "3650",
+                "5,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Kadeci U15 – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "T1 sektor",
+            "T1 stan.",
+            "T1 pkt za ryby",
+            "T1 pkt sekt.",
+            "T2 sektor",
+            "T2 stan.",
+            "T2 pkt za ryby",
+            "T2 pkt sekt.",
+            "Max pkt",
+            "Razem pkt za ryby",
+            "Suma pkt sekt."
+          ],
+          "rows": [
+            {
+              "first_name": "Szymon",
+              "last_name": "Bielecki",
+              "source": "Bielecki Szymon",
+              "round_key": "overall",
+              "placing": 25,
+              "weight_g": null,
+              "points": 430,
+              "point_label": "Punkty za ryby",
+              "note": "Wyłącznie reprezentanci Koła 7. Protokoły podają 25–26.04.2026, wykaz wyników OM podaje I turę 25.04 i II turę 17.05.2026. Data zawodów w bazie to dzień I tury. Jednostka źródłowa: punkty za ryby; nie przeliczano na gramy. Nie naliczać GPx Koła. U15: https://om.pzw.pl/brepo/panel_repo/2026/05/18/hgtghq/protokol-z-zawodow-indywidualnie-2-tury-u-15.pdf Brak stanowiska II tury; nie zapisano odrębnego startu.",
+              "cells": [
+                "25",
+                "Bielecki Szymon",
+                "I2",
+                "25",
+                "430",
+                "10,0",
+                "",
+                "0",
+                "0",
+                "15,0",
+                "430",
+                "430",
+                "25,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – Tura 1",
+          "headers": [
+            "Zawodnik",
+            "Sektor",
+            "Stanowisko",
+            "Pkt za ryby",
+            "Miejsce w sektorze"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Fabisiak Maciej",
+              "round_key": "T1",
+              "placing": 2,
+              "weight_g": null,
+              "points": 1090,
+              "point_label": "Punkty za ryby",
+              "note": "Wyłącznie reprezentanci Koła 7. Protokoły podają 25–26.04.2026, wykaz wyników OM podaje I turę 25.04 i II turę 17.05.2026. Data zawodów w bazie to dzień I tury. Jednostka źródłowa: punkty za ryby; nie przeliczano na gramy. Nie naliczać GPx Koła. U15: https://om.pzw.pl/brepo/panel_repo/2026/05/18/hgtghq/protokol-z-zawodow-indywidualnie-2-tury-u-15.pdf ",
+              "cells": [
+                "Fabisiak Maciej",
+                "D1",
+                "1",
+                "1090",
+                "2,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – Tura 2",
+          "headers": [
+            "Zawodnik",
+            "Sektor",
+            "Stanowisko",
+            "Pkt za ryby",
+            "Miejsce w sektorze"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Fabisiak Maciej",
+              "round_key": "T2",
+              "placing": 3,
+              "weight_g": null,
+              "points": 2560,
+              "point_label": "Punkty za ryby",
+              "note": "Wyłącznie reprezentanci Koła 7. Protokoły podają 25–26.04.2026, wykaz wyników OM podaje I turę 25.04 i II turę 17.05.2026. Data zawodów w bazie to dzień I tury. Jednostka źródłowa: punkty za ryby; nie przeliczano na gramy. Nie naliczać GPx Koła. U15: https://om.pzw.pl/brepo/panel_repo/2026/05/18/hgtghq/protokol-z-zawodow-indywidualnie-2-tury-u-15.pdf ",
+              "cells": [
+                "Fabisiak Maciej",
+                "E2",
+                "13",
+                "2560",
+                "3,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Kadeci U15 – Tura 1",
+          "headers": [
+            "Zawodnik",
+            "Sektor",
+            "Stanowisko",
+            "Pkt za ryby",
+            "Miejsce w sektorze"
+          ],
+          "rows": [
+            {
+              "first_name": "Szymon",
+              "last_name": "Bielecki",
+              "source": "Bielecki Szymon",
+              "round_key": "T1",
+              "placing": 10,
+              "weight_g": null,
+              "points": 430,
+              "point_label": "Punkty za ryby",
+              "note": "Wyłącznie reprezentanci Koła 7. Protokoły podają 25–26.04.2026, wykaz wyników OM podaje I turę 25.04 i II turę 17.05.2026. Data zawodów w bazie to dzień I tury. Jednostka źródłowa: punkty za ryby; nie przeliczano na gramy. Nie naliczać GPx Koła. U15: https://om.pzw.pl/brepo/panel_repo/2026/05/18/hgtghq/protokol-z-zawodow-indywidualnie-2-tury-u-15.pdf ",
+              "cells": [
+                "Bielecki Szymon",
+                "I2",
+                "25",
+                "430",
+                "10,0"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "classifications": [
