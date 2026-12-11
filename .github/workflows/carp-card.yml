@@ -1,0 +1,111 @@
+name: Carp V1.04 timer ringtone
+on:
+  push:
+    branches: [carp-oclock-small2]
+    paths: ['carp-release/V1.04-card.patch', '.github/workflows/carp-card.yml']
+permissions:
+  contents: read
+concurrency: carp-oclock-production
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and verify ringtone in Chrome
+        run: |
+          set -euo pipefail
+          unzip -q carp-release/Carp-OCLOCK-V1.02.zip
+          cd Carp-OCLOCK-1.02
+          patch -p1 < ../carp-release/V1.03-rolka.patch
+          (cd public && sha256sum app.js index.html sw.js) > ../old.sha
+          patch -p1 < ../carp-release/V1.04-card.patch
+          node tests/timer_test.cjs
+          python -m pip install -q playwright
+          python -m http.server 8765 -d public >/dev/null 2>&1 &
+          python - <<'PY'
+          import time, shutil
+          from playwright.sync_api import sync_playwright, expect
+          with sync_playwright() as pw:
+              browser = pw.chromium.launch(executable_path=shutil.which("google-chrome"), args=["--no-sandbox"])
+              page = browser.new_page(service_workers="block")
+              errors = []
+              page.on("pageerror", lambda e: errors.append(str(e)))
+              page.route("**/api.php?*", lambda r:r.fulfill(json={"csrf":"test","now":int(time.time()*1000),"user":{"name":"Test","role":"user","status":"approved"},"events":{},"notice":""}))
+              page.add_init_script("""const start=AudioBufferSourceNode.prototype.start;
+              AudioBufferSourceNode.prototype.start=function(...args){
+                window.ringtonePlayed=this.buffer.duration>1.5 && this.buffer.getChannelData(0).some(x=>Math.abs(x)>0.1);
+                return start.apply(this,args);
+              }""")
+              page.goto("http://localhost:8765")
+              page.locator('[data-tab=settings]').click()
+              sound=page.locator('#sound')
+              expect(sound).to_have_value('rolka')
+              sound.select_option('beep')
+              sound.select_option('rolka')
+              page.locator('[data-action=test]').click()
+              page.wait_for_function('window.ringtonePlayed === true')
+              page.reload()
+              page.locator('[data-tab=settings]').click()
+              expect(sound).to_have_value('rolka')
+              for tab,action in [('timers','addtimer'),('alarms','addalarm')]:
+                  page.locator('[data-tab='+tab+']').click()
+                  page.locator('[data-action='+action+']').click()
+                  expect(page.locator('select[name=sound]')).to_have_value('rolka')
+                  page.keyboard.press('Escape')
+              page.set_viewport_size({"width":360,"height":780})
+              page.locator('[data-tab=timers]').click()
+              for minutes in (3,5): page.locator(f'[data-action=quick][data-min="{minutes}"]').click()
+              controls=page.locator('select[data-timer-sound]')
+              expect(controls).to_have_count(2)
+              before=page.evaluate("JSON.parse(localStorage['carp:user:Test']).timers[0].end")
+              controls.first.select_option('gong')
+              expect(controls.last).to_have_value('rolka')
+              page.reload()
+              expect(controls.first).to_have_value('gong')
+              timer=page.evaluate("JSON.parse(localStorage['carp:user:Test']).timers[0]")
+              assert timer['running'] and before==timer['end']
+              page.locator('[data-action=lock]').click()
+              expect(controls.first).to_be_disabled()
+              assert not errors, errors
+              browser.close()
+          PY
+      - name: Publish verified files to SMALL2
+        env:
+          SSHPASS: ${{ secrets.SMALL2_SSH_PASSWORD }}
+        run: |
+          set -euo pipefail
+          command -v sshpass || sudo apt-get -qq install -y sshpass
+          mkdir -p ~/.ssh
+          ssh-keyscan -T 15 -t ed25519 s3.small.pl > ~/.ssh/known_hosts 2>/dev/null
+          echo 'Sprawdzam klucz serwera SSH'
+          ssh-keygen -lf ~/.ssh/known_hosts -E sha256
+          test "$(ssh-keygen -lf ~/.ssh/known_hosts -E sha256 | awk '{print $2}')" = 'SHA256:mr4Xcr1WrWoINIWGI2KwI3c/KI94+L2hL4FVeCsphh8'
+          peer=lowcymethodowcy@s3.small.pl
+          temp=$(sshpass -e ssh "$peer" 'mktemp -d "$HOME/.carp-rolka.XXXXXXXX"')
+          [[ "$temp" =~ ^/(usr/)?home/lowcymethodowcy/\.carp-rolka\.[[:alnum:]]+$ ]]
+          cd Carp-OCLOCK-1.02/public
+          sha256sum app.js index.html sw.js > ../../new.sha
+          sshpass -e scp app.js index.html sw.js ../../old.sha ../../new.sha "$peer:$temp/"
+          sshpass -e ssh "$peer" "sh -s -- '$temp'" <<'REMOTE'
+          set -eu
+          tmp=$1
+          cd "$HOME/domains/carp-oclock.lowcymethodowcy.smallhost.pl/public_html"
+          verify() {
+            while read -r hash file; do
+              [ "$(sha256 -q "$file")" = "$hash" ] || return 1
+            done < "$1"
+          }
+          if verify "$tmp/new.sha"; then exit 0; fi
+          verify "$tmp/old.sha"
+          mkdir "$tmp/backup"
+          cp -p app.js index.html sw.js "$tmp/backup/"
+          for file in app.js index.html sw.js; do
+            chmod 644 "$tmp/$file"
+            mv "$tmp/$file" "$file" || { cp -p "$tmp/backup/"* .; exit 1; }
+          done
+          verify "$tmp/new.sha"
+          REMOTE
+          base=https://carp-oclock.lowcymethodowcy.smallhost.pl
+          while read -r sum file; do
+            curl -fsS "$base/$file?v=1.04" | sha256sum | grep -q "$sum"
+          done < ../../new.sha
