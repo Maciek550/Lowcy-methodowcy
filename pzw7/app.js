@@ -24,7 +24,7 @@ window.addEventListener('popstate',e=>{const state=readRoute(e.state);if(state)r
 backControl.addEventListener('click',()=>goBack());
 const statuses={planned:'Planowane',open:'Zapisy otwarte',closed:'Zapisy zamknięte',finished:'Zakończone',cancelled:'Odwołane',pending:'Oczekuje',confirmed:'Potwierdzony',withdrawn:'Wycofany',reserve:'Rezerwa',approved:'Zaakceptowane',rejected:'Odrzucone'};
 const label=s=>statuses[s]||s||'—';
-const date=s=>s?.split('-').reverse().join('.')||'—';
+const date=s=>/^\d{4}$/.test(s||'')?s+' (data dzienna nieznana)':s?.split('-').reverse().join('.')||'—';
 const weight=v=>v==null?'—':new Intl.NumberFormat('pl-PL').format(v)+' g';
 const n=(tag,text,attrs={})=>{const el=document.createElement(tag);if(text!=null)el.textContent=String(text);for(const [k,v] of Object.entries(attrs))if(v!=null)el.setAttribute(k,String(v));return el};
 const box=(cls,...children)=>{const a=n('div',null,{class:cls});a.append(...children);return a};
@@ -399,7 +399,7 @@ async function adminView(tab,seq,eventId){
       const ed=id?await api('/api/admin/event?event='+encodeURIComponent(id)):{event:{}};
       if(seq!==sequence||token!==load)return;
       const e=ed.event;
-      const fields=[field('Nazwa zawodów',input('title',e.title,'text',true)),field('Data',input('event_date',e.event_date,'date',true)),field('Dyscyplina',input('discipline',e.discipline,'text',true)),field('Łowisko',input('venue',e.venue)),field('Status',select('status',Object.entries(statuses).filter(([k])=>['planned','open','closed','finished','cancelled'].includes(k)),e.status||'planned')),checkbox('gp','Zaliczane do Grand Prix Koła',!!e.gp),field('Źródło historycznych wyników',input('source_url',e.source_url,'url')),field('Informacje',input('notes',e.notes))];
+      const fields=[field('Nazwa zawodów',input('title',e.title,'text',true)),field('Data',input('event_date',e.event_date,/^\d{4}$/.test(e.event_date||'')?'text':'date',true)),field('Dyscyplina',input('discipline',e.discipline,'text',true)),field('Łowisko',input('venue',e.venue)),field('Status',select('status',Object.entries(statuses).filter(([k])=>['planned','open','closed','finished','cancelled'].includes(k)),e.status||'planned')),checkbox('gp','Zaliczane do Grand Prix Koła',!!e.gp),field('Źródło historycznych wyników',input('source_url',e.source_url,'url')),field('Informacje',input('notes',e.notes))];
       content.replaceChildren(box('card',heading(id?'Edycja zawodów':'Nowe zawody','h3'),form(fields,'Zapisz zawody',async(b,f)=>{const r=await api('/api/admin/event',{...b,id:id||undefined,gp:f.elements.gp.checked});await render('admin',{tab:'events',event:r.id})})));
       if(!id)return;
       const reload=()=>edit(id);

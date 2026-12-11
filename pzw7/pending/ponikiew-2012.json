@@ -1,5 +1,5 @@
 {
-  "status": "pending_exact_date",
+  "status": "imported_year_only",
   "id": "archive-2012-ponikiew-puchar-prezesa",
   "year": 2012,
   "event_date": null,
@@ -9,7 +9,7 @@
   "gp": null,
   "source_url": "https://pzw7.ompzw.pl/artykul/2012-ponikiew-wyniki-splawikowych-zawodow-o-puchar-prezesa",
   "source_capture": "GitHub Actions 48549415991: official article HTTP 200, text and table captured 2026-12-10",
-  "note": "Dokładna data dzienna i zaliczenie do GPx niepotwierdzone. Wszystkie 14 nazwisk występuje w dotychczasowym archiwum. Tabela źródłowa nie ma nagłówka jednostki dla liczby; wyniki pozostają źródłowymi wartościami do potwierdzenia jednostki. Nie włączać do automatycznego importu przed rozstrzygnięciem daty.",
+  "note": "Dokładna data dzienna i zaliczenie do GPx niepotwierdzone. Wszystkie 14 nazwisk występuje w dotychczasowym archiwum. Tabela źródłowa nie ma nagłówka jednostki dla liczby; wyniki pozostają źródłowymi wartościami do potwierdzenia jednostki. Nie włączać do automatycznego importu przed rozstrzygnięciem daty. Dane przeniesiono do aktywnego archiwum z datą w postaci samego roku, bez zgadywania daty dziennej.",
   "sections": [
     {
       "label": "Seniorzy",

@@ -24,8 +24,8 @@ function apply(db,store,batch=data,batchId=migration,expectedEvents=12,expectedR
    index.set(k,[p.id]);return p.id;
   }
   for(const e of batch.events){
-   if(get('SELECT id FROM pzw7_player_events WHERE id=? OR (event_date=? AND discipline=?)',e.id,e.event_date,e.discipline))throw Error('Konflikt zawodów archiwalnych');
-   store.upsertEvent({id:e.id,title:e.title,event_date:e.event_date,discipline:e.discipline,status:'finished'});
+   if(get('SELECT id FROM pzw7_player_events WHERE id=? OR (length(?)=10 AND event_date=? AND discipline=?)',e.id,e.event_date,e.event_date,e.discipline))throw Error('Konflikt zawodów archiwalnych');
+   store.upsertEvent({id:e.id,title:e.title,event_date:e.event_date,discipline:e.discipline,status:'finished',allowYearOnly:true});
    run('INSERT INTO pzw7_event_meta(event_id,venue,gp,source_url,notes) VALUES(?,?,?,?,?)',e.id,e.venue,Number(e.gp),e.source_url,e.note||'');
    for(const [i,t] of e.sections.entries()){
     run('INSERT INTO pzw7_archive_sections VALUES(?,?,?,?)',e.id,i,t.label,JSON.stringify(t.headers));

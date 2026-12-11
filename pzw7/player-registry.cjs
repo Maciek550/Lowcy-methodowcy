@@ -81,8 +81,9 @@ function registry(db) {
       return rows.filter(r=>!term || fold(r.first_name+' '+r.last_name+' '+r.last_name+' '+r.first_name).includes(term))
         .sort((a,b)=>a.last_name.localeCompare(b.last_name,'pl')||a.first_name.localeCompare(b.first_name,'pl')||a.id.localeCompare(b.id));
     },
-    upsertEvent({id,title,event_date,discipline,status}) {
-      if(!/^\d{4}-\d{2}-\d{2}$/.test(event_date)||Number.isNaN(Date.parse(event_date))||new Date(event_date).toISOString().slice(0,10)!==event_date) throw new Error('Nieprawidłowa data');
+    upsertEvent({id,title,event_date,discipline,status,allowYearOnly=false}) {
+      const historicalYear=allowYearOnly===true&&status==='finished'&&/^archive-/.test(id)&&/^\d{4}$/.test(event_date)&&Number(event_date)>=1900&&Number(event_date)<2027;
+      if(!historicalYear&&(!/^\d{4}-\d{2}-\d{2}$/.test(event_date)||Number.isNaN(Date.parse(event_date))||new Date(event_date).toISOString().slice(0,10)!==event_date)) throw new Error('Nieprawidłowa data');
       run(`INSERT INTO pzw7_player_events VALUES(?,?,?,?,?)
         ON CONFLICT(id) DO UPDATE SET title=excluded.title,event_date=excluded.event_date,discipline=excluded.discipline,status=excluded.status`,
         cleanId(id),required(title,'nazwa'),event_date,required(discipline,'dyscyplina'),status);

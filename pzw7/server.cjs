@@ -8,7 +8,7 @@ const archiveImport=require('./archive-import.cjs');
 const historical=require('./historical.cjs');
 const historicalEvents=require('./historical-events.cjs');
 const archiveNext=require('./archive-next.cjs');
-const VERSION='PZW7 0.1.35';
+const VERSION='PZW7 0.1.36';
 const hash=v=>createHash('sha256').update(v).digest('hex');
 const fail=(message,status=400)=>{throw Object.assign(new Error(message),{status})};
 const str=(v,max=200,required=true)=>{
@@ -318,7 +318,7 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
             const id=b.id?str(b.id,100):randomUUID(),status=str(b.status,20),date=str(b.event_date,10),title=str(b.title),discipline=str(b.discipline,100),venue=str(b.venue??'',150,false),source=str(b.source_url??'',500,false),notes=str(b.notes??'',1000,false);
             if(source){let u;try{u=new URL(source)}catch{fail('Nieprawidłowy adres źródła.')}if(u.protocol!=='https:'&&u.protocol!=='http:')fail('Nieprawidłowy adres źródła.');}
             if(typeof b.gp!=='boolean')fail('Wskaż, czy zawody są do GP.');
-            transaction(()=>{store.upsertEvent({id,title,event_date:date,discipline,status});run(`INSERT INTO pzw7_event_meta VALUES(?,?,?,?,?)
+            transaction(()=>{store.upsertEvent({id,title,event_date:date,discipline,status,allowYearOnly:!!get('SELECT id FROM pzw7_player_events WHERE id=? AND event_date=? AND length(event_date)=4',id,date)});run(`INSERT INTO pzw7_event_meta VALUES(?,?,?,?,?)
               ON CONFLICT(event_id) DO UPDATE SET venue=excluded.venue,gp=excluded.gp,source_url=excluded.source_url,notes=excluded.notes`,id,venue,Number(b.gp),source,notes);});
             return send(200,event(id));
           }

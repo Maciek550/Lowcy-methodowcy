@@ -62371,6 +62371,282 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2012-ponikiew-puchar-prezesa",
+      "title": "Spławikowy Puchar Prezesa – Ponikiew",
+      "event_date": "2012",
+      "venue": "Narew, Ponikiew",
+      "discipline": "Spławik",
+      "gp": false,
+      "source_url": "https://pzw7.ompzw.pl/artykul/2012-ponikiew-wyniki-splawikowych-zawodow-o-puchar-prezesa",
+      "note": "Rok 2012 potwierdzony przez oficjalne archiwum Koła nr 7. Data dzienna nieznana. Wszystkie 14 nazwisk dopasowano do istniejącej bazy. Jednostki wyniku nie podano w tabeli źródłowej; nie przeliczano na gramy ani punkty GPx. Zachowano rzeczywiste miejsca, w tym trzy ex aequo na miejscu 6.",
+      "sections": [
+        {
+          "label": "Seniorzy",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Wynik źródłowy"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Fabisiak Maciej",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": 900,
+              "point_label": "Wynik źródłowy",
+              "cells": [
+                "1.",
+                "Fabisiak Maciej",
+                "900"
+              ],
+              "note": "Jednostka niepodana w tabeli źródłowej."
+            },
+            {
+              "first_name": "Mateusz",
+              "last_name": "Szabelski",
+              "source": "Szabelski Mateusz",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": 250,
+              "point_label": "Wynik źródłowy",
+              "cells": [
+                "2.",
+                "Szabelski Mateusz",
+                "250"
+              ],
+              "note": "Jednostka niepodana w tabeli źródłowej."
+            },
+            {
+              "first_name": "Krzysztof",
+              "last_name": "Wroniewicz",
+              "source": "Wroniewicz Krzysztof",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": 150,
+              "point_label": "Wynik źródłowy",
+              "cells": [
+                "3.",
+                "Wroniewicz Krzysztof",
+                "150"
+              ],
+              "note": "Jednostka niepodana w tabeli źródłowej."
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Lisowski",
+              "source": "Lisowski Marcin",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": null,
+              "points": 110,
+              "point_label": "Wynik źródłowy",
+              "cells": [
+                "4.",
+                "Lisowski Marcin",
+                "110"
+              ],
+              "note": "Jednostka niepodana w tabeli źródłowej."
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Wilk",
+              "source": "Wilk Paweł",
+              "round_key": "overall",
+              "placing": 5,
+              "weight_g": null,
+              "points": 50,
+              "point_label": "Wynik źródłowy",
+              "cells": [
+                "5.",
+                "Wilk Paweł",
+                "50"
+              ],
+              "note": "Jednostka niepodana w tabeli źródłowej."
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Dorant Jacek",
+              "round_key": "overall",
+              "placing": 6,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Wynik źródłowy",
+              "cells": [
+                "6.",
+                "Dorant Jacek",
+                "0"
+              ],
+              "note": "Jednostka niepodana w tabeli źródłowej."
+            },
+            {
+              "first_name": "Tomasz",
+              "last_name": "Mackiewicz",
+              "source": "Mackiewicz Tomasz",
+              "round_key": "overall",
+              "placing": 6,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Wynik źródłowy",
+              "cells": [
+                "6.",
+                "Mackiewicz Tomasz",
+                "0"
+              ],
+              "note": "Jednostka niepodana w tabeli źródłowej."
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Dorant",
+              "source": "Dorant Andrzej",
+              "round_key": "overall",
+              "placing": 6,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Wynik źródłowy",
+              "cells": [
+                "6.",
+                "Dorant Andrzej",
+                "0"
+              ],
+              "note": "Jednostka niepodana w tabeli źródłowej."
+            }
+          ]
+        },
+        {
+          "label": "Amatorzy",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Wynik źródłowy"
+          ],
+          "rows": [
+            {
+              "first_name": "Robert",
+              "last_name": "Balikowski",
+              "source": "Balikowski Robert",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": 460,
+              "point_label": "Wynik źródłowy",
+              "cells": [
+                "1.",
+                "Balikowski Robert",
+                "460"
+              ],
+              "note": "Jednostka niepodana w tabeli źródłowej."
+            },
+            {
+              "first_name": "Wiesław",
+              "last_name": "Kozicki",
+              "source": "Kozicki Wiesław",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": 150,
+              "point_label": "Wynik źródłowy",
+              "cells": [
+                "2.",
+                "Kozicki Wiesław",
+                "150"
+              ],
+              "note": "Jednostka niepodana w tabeli źródłowej."
+            },
+            {
+              "first_name": "Krzysztof",
+              "last_name": "Sikorski",
+              "source": "Sikorski Krzysztof",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Wynik źródłowy",
+              "cells": [
+                "3.",
+                "Sikorski Krzysztof",
+                "0"
+              ],
+              "note": "Jednostka niepodana w tabeli źródłowej."
+            }
+          ]
+        },
+        {
+          "label": "Kadeci",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Wynik źródłowy"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Śliwiński",
+              "source": "Śliwiński Jakub",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": 150,
+              "point_label": "Wynik źródłowy",
+              "cells": [
+                "1.",
+                "Śliwiński Jakub",
+                "150"
+              ],
+              "note": "Jednostka niepodana w tabeli źródłowej."
+            },
+            {
+              "first_name": "Kacper",
+              "last_name": "Nowak",
+              "source": "Nowak Kacper",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": 15,
+              "point_label": "Wynik źródłowy",
+              "cells": [
+                "2.",
+                "Nowak Kacper",
+                "15"
+              ],
+              "note": "Jednostka niepodana w tabeli źródłowej."
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Wynik źródłowy"
+          ],
+          "rows": [
+            {
+              "first_name": "Mariusz",
+              "last_name": "Cykała",
+              "source": "Cykała Mariusz",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": 160,
+              "point_label": "Wynik źródłowy",
+              "cells": [
+                "1.",
+                "Cykała Mariusz",
+                "160"
+              ],
+              "note": "Jednostka niepodana w tabeli źródłowej."
+            }
+          ]
+        }
+      ]
     }
   ],
   "classifications": []
