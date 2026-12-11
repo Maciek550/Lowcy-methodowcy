@@ -38,6 +38,9 @@ jobs:
           web="$HOME/domains/$domain/public_html"
           echo "Katalog domeny: $web -> $(realpath "$web")"
           test "$(realpath "$web")" = "$(realpath "$HOME")/domains/$domain/public_html"
+          if [[ -f "$web/index.html" ]] && cmp -s Carp-OCLOCK-1.02/public/index.html "$web/index.html" && [[ -f "$HOME/carp-oclock-private/store.php" ]]; then
+            echo 'Sprawdzam istniejącą instalację'
+          else
           if [[ -f "$web/index.html" && ! -L "$web/index.html" ]] && grep -Fq "<title>$domain - strona hostowana na SMALL.PL" "$web/index.html" && [[ -z "$(find "$web" -mindepth 1 -maxdepth 1 ! -name index.html -print -quit)" ]]; then
             cp -p "$web/index.html" default-index.html
             mv "$web/index.html" original-index.html
@@ -46,5 +49,15 @@ jobs:
           find "$web" -mindepth 1 -maxdepth 1 -print
           sed -e 's@^web="\$HOME/@web="$(realpath "$HOME")/@' -e 's@^private="\$HOME/@private="$(realpath "$HOME")/@' -e 's@mv -T -- @mv -- @' Carp-OCLOCK-1.02/install-small.sh > Carp-OCLOCK-1.02/install-host.sh
           bash Carp-OCLOCK-1.02/install-host.sh
+          fi
+          for file in $(cd Carp-OCLOCK-1.02/public && find . -type f); do
+            test ! -L "$web/$file"
+            chmod 644 "$web/$file"
+          done
+          chmod 755 "$web/assets"
+          ls -ld "$web" "$web/index.html" "$web/api.php" "$web/assets"
           devil www options "$domain" sslonly on
           REMOTE
+          base=https://carp-oclock.lowcymethodowcy.smallhost.pl
+          curl -fsS --retry 3 "$base/index.html" | grep -q "Carp O'CLOCK V1.02"
+          curl -fsS "$base/api.php?a=state" | jq -e 'has("csrf") and has("user")' >/dev/null
