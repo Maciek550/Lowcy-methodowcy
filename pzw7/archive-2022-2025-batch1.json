@@ -17737,6 +17737,156 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2022-04-09-kobialka-okreg-splawik",
+      "title": "Spławikowe Mistrzostwa Okręgu Mazowieckiego – Kobiałka (09–10.04.2022) – reprezentanci Koła 7",
+      "event_date": "2022-04-09",
+      "venue": "Kanał Żerański, Kobiałka",
+      "discipline": "Spławik",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-6470.pdf",
+      "gp": false,
+      "note": "Wyłącznie potwierdzony wynik reprezentanta Koła nr 7, nie naliczać GPx Koła. Miejsca w turach są miejscami w podsektorze. Źródło podaje gramy. Odrębne zawody od GPx Koła nr 7 z 09.04.2022.",
+      "sections": [
+        {
+          "label": "Seniorzy – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "T1 podsektor / stan.",
+            "T1 waga [g]",
+            "T1 pkt sekt.",
+            "T2 podsektor / stan.",
+            "T2 waga [g]",
+            "T2 pkt sekt.",
+            "Razem [g]",
+            "Suma pkt sekt."
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": 6805,
+              "points": 4,
+              "point_label": "Punkty sektorowe",
+              "note": "Wyłącznie potwierdzony wynik reprezentanta Koła nr 7, nie naliczać GPx Koła. Miejsca w turach są miejscami w podsektorze. Źródło podaje gramy.",
+              "cells": [
+                "4",
+                "FABISIAK Maciej",
+                "C1 6",
+                "3880",
+                "2,0",
+                "D1 14",
+                "2925",
+                "2,0",
+                "6805",
+                "4,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – Tura 1",
+          "headers": [
+            "Zawodnik",
+            "Podsektor / stan.",
+            "Waga [g]",
+            "Miejsce w podsektorze"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "T1",
+              "placing": 2,
+              "weight_g": 3880,
+              "points": 2,
+              "point_label": "Punkty sektorowe",
+              "note": "Wyłącznie potwierdzony wynik reprezentanta Koła nr 7, nie naliczać GPx Koła. Miejsca w turach są miejscami w podsektorze. Źródło podaje gramy.",
+              "cells": [
+                "FABISIAK Maciej",
+                "C1 6",
+                "3880",
+                "2,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – Tura 2",
+          "headers": [
+            "Zawodnik",
+            "Podsektor / stan.",
+            "Waga [g]",
+            "Miejsce w podsektorze"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "T2",
+              "placing": 2,
+              "weight_g": 2925,
+              "points": 2,
+              "point_label": "Punkty sektorowe",
+              "note": "Wyłącznie potwierdzony wynik reprezentanta Koła nr 7, nie naliczać GPx Koła. Miejsca w turach są miejscami w podsektorze. Źródło podaje gramy.",
+              "cells": [
+                "FABISIAK Maciej",
+                "D1 14",
+                "2925",
+                "2,0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2026-09-20-wykrot-okreg-splawik",
+      "title": "I Spławikowe GPx Okręgu Mazowieckiego – Wykrot – reprezentanci Koła 7",
+      "event_date": "2026-09-20",
+      "venue": "Wykrot koło Myszyńca",
+      "discipline": "Spławik",
+      "source_url": "https://om.pzw.pl/brepo/panel_repo/2026/09/21/haawix/wyniki-sektor-a-tura1.pdf",
+      "gp": false,
+      "note": "Wynik sektorowy seniorów, bez klasyfikacji generalnej. Nie naliczać GPx Koła.",
+      "sections": [
+        {
+          "label": "Seniorzy – Tura 1 – sektor A",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Stanowisko",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "T1",
+              "placing": 6,
+              "weight_g": 1930,
+              "points": 6,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w sektorze A, nie miejsce ogólne.",
+              "cells": [
+                "6",
+                "FABISIAK Maciej",
+                "A-4",
+                "1930",
+                "6"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "classifications": [
