@@ -1,0 +1,296 @@
+name: Carp V1.07 audio regression and deploy
+on:
+  push:
+    branches: [carp-oclock-small2]
+    paths: ['.github/workflows/carp-audio.yml']
+permissions:
+  contents: read
+concurrency: carp-oclock-production
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and verify ringtone in Chrome
+        run: |
+          set -euo pipefail
+          unzip -q carp-release/Carp-OCLOCK-V1.02.zip
+          cd Carp-OCLOCK-1.02
+          patch -p1 < ../carp-release/V1.03-rolka.patch
+          mkdir ../legacy && cp public/{app.js,index.html,sw.js} ../legacy/
+          patch -p1 < ../carp-release/V1.04-card.patch
+          patch -p1 < ../carp-release/V1.05-calendar.patch
+          patch -p1 < ../carp-release/V1.06-refresh.patch
+          (cd public && sha256sum app.js index.html sw.js) > ../old.sha
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('public/app.js')
+          s=p.read_text()
+          def replace(a,b):
+              global s
+              assert s.count(a)==1, (a,s.count(a))
+              s=s.replace(a,b,1)
+          replace("const VERSION='1.06'","const VERSION='1.07'")
+          replace("async function unlock(){try{audio??=new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')await audio.resume()}catch{}}", """function refreshAudioStatus(){
+            const b=document.getElementById('audioStatus');
+            if(!b)return;
+            b.hidden=!user||user.mustChange;
+            const muted=Number(state?.settings.volume??70)<=0;
+            b.textContent=muted?'Głośność 0% — ustaw w Profilu':audio?.state==='running'?'Dźwięk aktywny · test':'Dźwięk nieaktywny — włącz i przetestuj';
+          }
+          async function unlock(){
+            try{
+              if(!audio||audio.state==='closed'){
+                audio=new (window.AudioContext||window.webkitAudioContext)();
+                audio.addEventListener('statechange',refreshAudioStatus);
+              }
+              if(audio.state!=='running')await Promise.race([audio.resume(),new Promise(resolve=>setTimeout(resolve,700))]);
+              return audio.state==='running';
+            }catch(e){console.warn('Carp audio:',e);return false}
+            finally{refreshAudioStatus()}
+          }""")
+          replace("function sound(kind=state?.settings.sound||'beep',label='',volume=state?.settings.volume??70){if(kind==='silent')return;try{", "async function sound(kind=state?.settings.sound||'beep',label='',volume=state?.settings.volume??70){if(kind==='silent')return true;volume=Math.max(0,Math.min(100,Number(volume)||0));if(!volume)return false;try{")
+          replace("speechSynthesis.speak(u);return}if(!audio||audio.state!=='running')return;if(kind==='rolka'){playReelDrag(volume);return}","speechSynthesis.speak(u);return true}if(!await unlock())return false;if(kind==='rolka'){playReelDrag(volume);return true}")
+          replace("t+=d+.09}}catch{}}","t+=d+.09}return true}catch(e){console.warn('Carp sound:',e);return false}}")
+          replace("function signal(label,kind,vol){sound(kind,label,vol);if(state?.settings.vibrate)navigator.vibrate?.([120,70,120]);toast(label)}","function signal(label,kind,vol){if(state?.settings.vibrate)navigator.vibrate?.([120,70,120]);toast(label);void sound(kind,label,vol).then(ok=>{if(!ok)toast(label+' • '+(Number(vol??state?.settings.volume??70)<=0?'Głośność 0% — zmień w Profilu':'Brak dźwięku — kliknij Włącz dźwięk i sprawdź głośność urządzenia.'))})}")
+          replace("if(locked&&b.dataset.action!=='lock'){return}","if(locked&&!['lock','audioenable'].includes(b.dataset.action)){return}")
+          replace("case'test':signal('Test alarmu',state.settings.sound);break;","case'audioenable':signal('Test dźwięku',state.timers.find(x=>x.sound&&x.sound!=='silent')?.sound||(state.settings.sound==='silent'?'rolka':state.settings.sound));break;case'testtimer':if(t)signal('Test dzwonka • '+t.name,t.sound);break;case'test':signal('Test alarmu',state.settings.sound);break;")
+          replace("</select></label></div><button data-action=\"edittimer\"","</select><button type=\"button\" data-action=\"testtimer\" data-id=\"${esc(t.id)}\" aria-label=\"Test dzwonka – ${esc(t.name)}\" style=\"padding:4px 8px;min-height:0\" ${locked?'disabled':''}>▶ Test</button></label></div><button data-action=\"edittimer\"")
+          replace("timer.sound = selector.value;\n  save();","timer.sound = selector.value;\n  save();\n  if(timer.sound!=='silent')signal('Test dzwonka • '+timer.name,timer.sound);")
+          replace("document.addEventListener('change', event => {","document.addEventListener('pointerdown',()=>{if(user)void unlock()},{capture:true,passive:true});\ndocument.addEventListener('keydown',()=>{if(user)void unlock()},{capture:true});\ndocument.addEventListener('change', event => {")
+          replace("setInterval(()=>{updateTimers();updateAlarms();updateCompetition()},200)","setInterval(()=>{updateTimers();updateAlarms();updateCompetition();refreshAudioStatus()},200)")
+          p.write_text(s)
+          p=Path('public/index.html')
+          s=p.read_text()
+          assert s.count('1.06')==3
+          s=s.replace('1.06','1.07')
+          assert s.count('</header><main')==1
+          s=s.replace('</header><main','<button id="audioStatus" hidden data-action="audioenable" style="width:100%;margin-top:5px;font-size:12px;padding:5px 8px">Włącz dźwięk</button></header><main')
+          p.write_text(s)
+          p=Path('public/sw.js')
+          s=p.read_text()
+          assert 'carp-minutnik-1.06' in s
+          p.write_text(s.replace('1.06','1.07'))
+          PY
+          node --check public/app.js
+          node tests/timer_test.cjs
+          python -m pip install -q playwright
+          export CARP_DATA_DIR="$(mktemp -d)"
+          php setup.php > "$CARP_DATA_DIR/initial"
+          php -S localhost:8765 -t public >/dev/null 2>&1 &
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright,expect
+          import os,shutil
+          from pathlib import Path
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(executable_path=shutil.which("google-chrome"),args=["--no-sandbox"])
+              page=browser.new_page(viewport={"width":360,"height":800})
+              errors=[]
+              page.on("pageerror",lambda e:errors.append(str(e)))
+              root="http://localhost:8765/"
+              api=root+"api.php?a="
+              creds=dict(x.split(": ",1) for x in (Path(os.environ["CARP_DATA_DIR"])/"initial").read_text().splitlines())
+              csrf=page.request.get(api+"state").json()["csrf"]
+              for action,payload in [("login",{"name":"Admin1","password":creds["Admin1"]}),("password",{"old":creds["Admin1"],"password":"LocalTestCalendar"})]:
+                  assert page.request.post(api+action,data=payload,headers={"X-CSRF-Token":csrf}).ok
+              page.goto(root)
+              page.locator('[data-tab=events]').click()
+              page.locator('[data-action=addevent]').click()
+              modal=page.locator('#modal')
+              modal.locator('[name=name]').fill('Kalendarz')
+              for name,date in [('start','2027-05-01T08:00'),('end','2027-05-01T14:00'),('signalAt','2027-05-01T07:50')]:
+                  modal.locator('[name='+name+']').fill(date)
+              modal.locator('[name=signalLabel]').fill('Nęcenie')
+              modal.locator('[data-action=addsignal]').click()
+              expect(modal.locator('[name=signalAt]')).to_have_count(2)
+              modal.locator('[data-action=removesignal]').last.click()
+              modal.locator('[type=submit]').click()
+              expect(modal).not_to_be_visible()
+              page.reload()
+              page.locator('[data-tab=events]').click()
+              page.locator('[data-action=editevent]').click()
+              expect(modal.locator('[name=signalAt]').first).to_have_value('2027-05-01T07:50')
+              expect(modal.locator('[name=signalLabel]').first).to_have_value('Nęcenie')
+              expect(modal.locator('[name=signalAt]')).to_have_count(4)
+              assert not errors,errors
+              browser.close()
+          PY
+      - name: Audio waveform regression in Chrome
+        run: |
+          set -euo pipefail
+          cd Carp-OCLOCK-1.02
+          export CARP_DATA_DIR="$(mktemp -d)"
+          php setup.php > "$CARP_DATA_DIR/initial"
+          php -S localhost:8767 -t public >/dev/null 2>&1 &
+          python - <<'PY'
+          import os,shutil
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright,expect
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(executable_path=shutil.which("google-chrome"),args=["--no-sandbox","--autoplay-policy=user-gesture-required"])
+              ctx=browser.new_context(viewport={"width":360,"height":800})
+              ctx.add_init_script("""(() => {
+                window.audioPeaks=[];
+                const connect=AudioNode.prototype.connect;
+                AudioNode.prototype.connect=function(target,...args){
+                  const result=connect.call(this,target,...args);
+                  if(target===this.context.destination){
+                    const a=this.context.createAnalyser();
+                    a.fftSize=1024;
+                    connect.call(this,a);
+                    const data=new Float32Array(a.fftSize);
+                    const id=setInterval(()=>{
+                      a.getFloatTimeDomainData(data);
+                      const peak=Math.max(...data.map(Math.abs));
+                      if(peak>.005)window.audioPeaks.push(peak);
+                    },20);
+                    setTimeout(()=>{clearInterval(id);try{this.disconnect(a)}catch{}},3000);
+                  }
+                  return result;
+                };
+              })()""")
+              page=ctx.new_page()
+              errors=[]
+              page.on("pageerror",lambda e: errors.append(str(e)))
+              root="http://localhost:8767/"
+              api=root+"api.php?a="
+              creds=dict(x.split(": ",1) for x in (Path(os.environ["CARP_DATA_DIR"])/"initial").read_text().splitlines())
+              csrf=page.request.get(api+"state").json()["csrf"]
+              for action,payload in [("login",{"name":"Admin1","password":creds["Admin1"]}),("password",{"old":creds["Admin1"],"password":"LocalTestAudio"})]:
+                  assert page.request.post(api+action,data=payload,headers={"X-CSRF-Token":csrf}).ok
+              page.goto(root)
+              expect(page).to_have_title("Carp O'CLOCK V1.07")
+              expect(page.locator("header")).to_contain_text("V1.07")
+              expect(page.locator("#audioStatus")).to_contain_text("nieaktywny")
+              page.locator('[data-action=quick][data-min="1"]').click()
+              sel=page.locator("select[data-timer-sound]")
+              expect(sel).to_have_value("rolka")
+              expect(page.locator("#audioStatus")).to_contain_text("aktywny")
+              page.locator("[data-action=testtimer]").click()
+              page.wait_for_function("window.audioPeaks.length>0")
+              print("Rolka real audio waveform peak",page.evaluate("Math.max(...window.audioPeaks)"))
+              page.wait_for_timeout(1900)
+              page.evaluate("window.audioPeaks=[];state.timers[0].end=Date.now()+1000;save()")
+              page.wait_for_function("state.timers[0].cycles===1")
+              page.wait_for_function("window.audioPeaks.length>0")
+              print("Automatic cycle actual signal peak",page.evaluate("Math.max(...window.audioPeaks)"))
+              page.wait_for_timeout(1900)
+              end=page.evaluate("state.timers[0].end")
+              page.reload()
+              expect(sel).to_have_value("rolka")
+              assert page.evaluate("state.timers[0].cycles")==1
+              assert page.evaluate("state.timers[0].end")==end
+              expect(page.locator("#audioStatus")).to_contain_text("nieaktywny")
+              page.locator("#audioStatus").click()
+              page.wait_for_function("window.audioPeaks.length>0")
+              expect(page.locator("#audioStatus")).to_contain_text("Dźwięk aktywny")
+              page.wait_for_timeout(1900)
+              page.evaluate("window.audioPeaks=[];state.timers[0].end=Date.now()+1000;save()")
+              page.wait_for_function("state.timers[0].cycles===2")
+              page.wait_for_function("window.audioPeaks.length>0")
+              print("Restored timer actual signal peak",page.evaluate("Math.max(...window.audioPeaks)"))
+              page.wait_for_timeout(1900)
+              page.evaluate("window.audioPeaks=[]")
+              sel.select_option("gong")
+              page.wait_for_function("window.audioPeaks.length>0")
+              assert page.evaluate("JSON.parse(localStorage['carp:user:Admin1']).timers[0].sound")=="gong"
+              page.wait_for_timeout(1500)
+              page.evaluate("window.audioPeaks=[]")
+              sel.select_option("silent")
+              page.locator("[data-action=testtimer]").click()
+              page.wait_for_timeout(400)
+              assert page.evaluate("window.audioPeaks.length")==0
+              assert not errors,errors
+              browser.close()
+          PY
+      - name: Upgrade a cached V1.03 running timer in Chrome
+        run: |
+          set -euo pipefail
+          cd Carp-OCLOCK-1.02
+          mkdir ../current && cp public/{app.js,index.html,sw.js} ../current/
+          cp ../legacy/* public/
+          export CARP_DATA_DIR="$(mktemp -d)"
+          php setup.php > "$CARP_DATA_DIR/initial"
+          php -S localhost:8766 -t public >/dev/null 2>&1 &
+          python - <<'PY'
+          import os,shutil
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright,expect
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(executable_path=shutil.which("google-chrome"),args=["--no-sandbox"])
+              ctx=browser.new_context()
+              page=ctx.new_page()
+              errors=[]
+              page.on("pageerror",lambda e: errors.append(str(e)))
+              root="http://localhost:8766/"
+              api=root+"api.php?a="
+              creds=dict(x.split(": ",1) for x in (Path(os.environ["CARP_DATA_DIR"])/"initial").read_text().splitlines())
+              csrf=page.request.get(api+"state").json()["csrf"]
+              for action,payload in [("login",{"name":"Admin1","password":creds["Admin1"]}),("password",{"old":creds["Admin1"],"password":"LocalTestCalendar"})]:
+                  assert page.request.post(api+action,data=payload,headers={"X-CSRF-Token":csrf}).ok
+              page.goto(root)
+              page.wait_for_function('navigator.serviceWorker.controller !== null')
+              page.locator('[data-action=quick][data-min="3"]').click()
+              end=page.evaluate("JSON.parse(localStorage['carp:user:Admin1']).timers[0].end")
+              assert end and page.locator('select[data-timer-sound]').count()==0
+              for name in ['index.html','app.js']:
+                  shutil.copy('../current/'+name,'public/'+name)
+              page.reload()
+              sel=page.locator('select[data-timer-sound]')
+              expect(sel).to_be_visible()
+              expect(sel).to_have_value('rolka')
+              sel.select_option('gong')
+              shutil.copy('../current/sw.js','public/sw.js')
+              page.evaluate("window.upgradeControlled=false; navigator.serviceWorker.addEventListener('controllerchange',()=>window.upgradeControlled=true,{once:true})")
+              page.evaluate("navigator.serviceWorker.ready.then(r=>r.update()).then(()=>true)")
+              page.wait_for_function("window.upgradeControlled")
+              page.wait_for_function("navigator.serviceWorker.controller.state === 'activated'")
+              print("Cached shell",page.evaluate("""async()=>{const cache=await caches.open('carp-minutnik-1.07');const resp=await cache.match('./index.html?v=1.07');return resp ? (await resp.text()).match(/<title>(.*?)<\\/title>/)[1] : 'missing'}"""))
+              page.wait_for_function("caches.keys().then(keys=>keys.includes('carp-minutnik-1.07')&&!keys.includes('carp-minutnik-1.03'))")
+              ctx.set_offline(True)
+              page.reload()
+              expect(sel).to_have_value('gong')
+              assert page.evaluate("JSON.parse(localStorage['carp:user:Admin1']).timers[0].end")==end
+              assert not errors,errors
+              browser.close()
+          PY
+      - name: Publish verified files to SMALL2
+        env:
+          SSHPASS: ${{ secrets.SMALL2_SSH_PASSWORD }}
+        run: |
+          set -euo pipefail
+          command -v sshpass || sudo apt-get -qq install -y sshpass
+          mkdir -p ~/.ssh
+          ssh-keyscan -T 15 -t ed25519 s3.small.pl > ~/.ssh/known_hosts 2>/dev/null
+          echo 'Sprawdzam klucz serwera SSH'
+          ssh-keygen -lf ~/.ssh/known_hosts -E sha256
+          test "$(ssh-keygen -lf ~/.ssh/known_hosts -E sha256 | awk '{print $2}')" = 'SHA256:mr4Xcr1WrWoINIWGI2KwI3c/KI94+L2hL4FVeCsphh8'
+          peer=lowcymethodowcy@s3.small.pl
+          temp=$(sshpass -e ssh "$peer" 'mktemp -d "$HOME/.carp-rolka.XXXXXXXX"')
+          [[ "$temp" =~ ^/(usr/)?home/lowcymethodowcy/\.carp-rolka\.[[:alnum:]]+$ ]]
+          cd Carp-OCLOCK-1.02/public
+          sha256sum app.js index.html sw.js > ../../new.sha
+          sshpass -e scp app.js index.html sw.js ../../old.sha ../../new.sha "$peer:$temp/"
+          sshpass -e ssh "$peer" "sh -s -- '$temp'" <<'REMOTE'
+          set -eu
+          tmp=$1
+          cd "$HOME/domains/carp-oclock.lowcymethodowcy.smallhost.pl/public_html"
+          verify() {
+            while read -r hash file; do
+              [ "$(sha256 -q "$file")" = "$hash" ] || return 1
+            done < "$1"
+          }
+          if verify "$tmp/new.sha"; then exit 0; fi
+          verify "$tmp/old.sha"
+          mkdir "$tmp/backup"
+          cp -p app.js index.html sw.js "$tmp/backup/"
+          for file in app.js index.html sw.js; do
+            chmod 644 "$tmp/$file"
+            mv "$tmp/$file" "$file" || { cp -p "$tmp/backup/"* .; exit 1; }
+          done
+          verify "$tmp/new.sha"
+          REMOTE
+          base=https://carp-oclock.lowcymethodowcy.smallhost.pl
+          while read -r sum file; do
+            curl -fsS "$base/$file?v=1.07" | sha256sum | grep -q "$sum"
+          done < ../../new.sha
