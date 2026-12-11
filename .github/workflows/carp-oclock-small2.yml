@@ -43,6 +43,8 @@ jobs:
             mv "$web/index.html" original-index.html
           fi
           trap 'if [[ -f original-index.html && ! -e "$web/index.html" ]]; then cp -p original-index.html "$web/index.html"; fi' EXIT
-          bash Carp-OCLOCK-1.02/install-small.sh
+          find "$web" -mindepth 1 -maxdepth 1 -print
+          sed -e 's@^web="\$HOME/@web="$(realpath "$HOME")/@' -e 's@^private="\$HOME/@private="$(realpath "$HOME")/@' -e 's@mv -T -- @mv -- @' Carp-OCLOCK-1.02/install-small.sh > Carp-OCLOCK-1.02/install-host.sh
+          bash Carp-OCLOCK-1.02/install-host.sh
           devil www options "$domain" sslonly on
           REMOTE
