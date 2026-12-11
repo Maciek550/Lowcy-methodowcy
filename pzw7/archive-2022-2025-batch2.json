@@ -62087,6 +62087,290 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2026-03-01-skrzyneckie-okreg",
+      "title": "XIV Podlodowe Mistrzostwa Okręgu Mazowieckiego – reprezentanci Koła 7",
+      "event_date": "2026-03-01",
+      "venue": "Jezioro Skrzyneckie",
+      "discipline": "Podlodowe",
+      "source_url": "https://om.pzw.pl/brepo/panel_repo/2026/03/03/tfykjp/wyniki-koncowe.pdf",
+      "gp": false,
+      "note": "Protokół końcowy seniorów, 60 uczestników; wszystkie cztery osoby z Koła 7. Zawody OM, nie zaliczać do GPx Koła. Miejsca końcowe na 60 zawodników, w turach miejsca sektorowe. Protokół podaje punkty za ryby, bez oznaczenia jednostki masy; nie przeliczano na gramy. Pole stanowiska 0 w protokole pozostawiono jako nieustalone.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – reprezentanci Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "T1 sektor",
+            "T1 pkt za ryby",
+            "T1 pkt sekt.",
+            "T2 sektor",
+            "T2 pkt za ryby",
+            "T2 pkt sekt.",
+            "Max pkt",
+            "Razem pkt za ryby",
+            "Suma pkt sekt."
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Fabisiak Maciej",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": 3120,
+              "point_label": "Punkty za ryby",
+              "note": "Zawody OM, nie zaliczać do GPx Koła. Miejsca końcowe na 60 zawodników, w turach miejsca sektorowe. Protokół podaje punkty za ryby, bez oznaczenia jednostki masy; nie przeliczano na gramy. Pole stanowiska 0 w protokole pozostawiono jako nieustalone.",
+              "cells": [
+                "1",
+                "Fabisiak Maciej",
+                "B",
+                "1440",
+                "1,0",
+                "C",
+                "1680",
+                "1,0",
+                "1680",
+                "3120",
+                "2,0"
+              ]
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "Miłoński Kamil",
+              "round_key": "overall",
+              "placing": 10,
+              "weight_g": null,
+              "points": 1350,
+              "point_label": "Punkty za ryby",
+              "note": "Zawody OM, nie zaliczać do GPx Koła. Miejsca końcowe na 60 zawodników, w turach miejsca sektorowe. Protokół podaje punkty za ryby, bez oznaczenia jednostki masy; nie przeliczano na gramy. Pole stanowiska 0 w protokole pozostawiono jako nieustalone.",
+              "cells": [
+                "10",
+                "Miłoński Kamil",
+                "B",
+                "485",
+                "6,0",
+                "A",
+                "865",
+                "4,0",
+                "865",
+                "1350",
+                "10,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "overall",
+              "placing": 16,
+              "weight_g": null,
+              "points": 1715,
+              "point_label": "Punkty za ryby",
+              "note": "Zawody OM, nie zaliczać do GPx Koła. Miejsca końcowe na 60 zawodników, w turach miejsca sektorowe. Protokół podaje punkty za ryby, bez oznaczenia jednostki masy; nie przeliczano na gramy. Pole stanowiska 0 w protokole pozostawiono jako nieustalone.",
+              "cells": [
+                "16",
+                "Kozak Piotr",
+                "C",
+                "1050",
+                "9,0",
+                "A",
+                "665",
+                "7,0",
+                "1050",
+                "1715",
+                "16,0"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "Skwarski Sebastian",
+              "round_key": "overall",
+              "placing": 60,
+              "weight_g": null,
+              "points": 280,
+              "point_label": "Punkty za ryby",
+              "note": "Zawody OM, nie zaliczać do GPx Koła. Miejsca końcowe na 60 zawodników, w turach miejsca sektorowe. Protokół podaje punkty za ryby, bez oznaczenia jednostki masy; nie przeliczano na gramy. Pole stanowiska 0 w protokole pozostawiono jako nieustalone.",
+              "cells": [
+                "60",
+                "Skwarski Sebastian",
+                "A",
+                "125",
+                "19,0",
+                "B",
+                "155",
+                "19,0",
+                "155",
+                "280",
+                "38,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – reprezentanci Koła 7",
+          "headers": [
+            "Zawodnik",
+            "Sektor",
+            "Pkt za ryby",
+            "Miejsce w sektorze"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Fabisiak Maciej",
+              "round_key": "T1",
+              "placing": 1,
+              "weight_g": null,
+              "points": 1440,
+              "point_label": "Punkty za ryby",
+              "note": "Zawody OM, nie zaliczać do GPx Koła. Miejsca końcowe na 60 zawodników, w turach miejsca sektorowe. Protokół podaje punkty za ryby, bez oznaczenia jednostki masy; nie przeliczano na gramy. Pole stanowiska 0 w protokole pozostawiono jako nieustalone.",
+              "cells": [
+                "Fabisiak Maciej",
+                "B",
+                "1440",
+                "1,0"
+              ]
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "Miłoński Kamil",
+              "round_key": "T1",
+              "placing": 6,
+              "weight_g": null,
+              "points": 485,
+              "point_label": "Punkty za ryby",
+              "note": "Zawody OM, nie zaliczać do GPx Koła. Miejsca końcowe na 60 zawodników, w turach miejsca sektorowe. Protokół podaje punkty za ryby, bez oznaczenia jednostki masy; nie przeliczano na gramy. Pole stanowiska 0 w protokole pozostawiono jako nieustalone.",
+              "cells": [
+                "Miłoński Kamil",
+                "B",
+                "485",
+                "6,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "T1",
+              "placing": 9,
+              "weight_g": null,
+              "points": 1050,
+              "point_label": "Punkty za ryby",
+              "note": "Zawody OM, nie zaliczać do GPx Koła. Miejsca końcowe na 60 zawodników, w turach miejsca sektorowe. Protokół podaje punkty za ryby, bez oznaczenia jednostki masy; nie przeliczano na gramy. Pole stanowiska 0 w protokole pozostawiono jako nieustalone.",
+              "cells": [
+                "Kozak Piotr",
+                "C",
+                "1050",
+                "9,0"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "Skwarski Sebastian",
+              "round_key": "T1",
+              "placing": 19,
+              "weight_g": null,
+              "points": 125,
+              "point_label": "Punkty za ryby",
+              "note": "Zawody OM, nie zaliczać do GPx Koła. Miejsca końcowe na 60 zawodników, w turach miejsca sektorowe. Protokół podaje punkty za ryby, bez oznaczenia jednostki masy; nie przeliczano na gramy. Pole stanowiska 0 w protokole pozostawiono jako nieustalone.",
+              "cells": [
+                "Skwarski Sebastian",
+                "A",
+                "125",
+                "19,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – reprezentanci Koła 7",
+          "headers": [
+            "Zawodnik",
+            "Sektor",
+            "Pkt za ryby",
+            "Miejsce w sektorze"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Fabisiak Maciej",
+              "round_key": "T2",
+              "placing": 1,
+              "weight_g": null,
+              "points": 1680,
+              "point_label": "Punkty za ryby",
+              "note": "Zawody OM, nie zaliczać do GPx Koła. Miejsca końcowe na 60 zawodników, w turach miejsca sektorowe. Protokół podaje punkty za ryby, bez oznaczenia jednostki masy; nie przeliczano na gramy. Pole stanowiska 0 w protokole pozostawiono jako nieustalone.",
+              "cells": [
+                "Fabisiak Maciej",
+                "C",
+                "1680",
+                "1,0"
+              ]
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "Miłoński Kamil",
+              "round_key": "T2",
+              "placing": 4,
+              "weight_g": null,
+              "points": 865,
+              "point_label": "Punkty za ryby",
+              "note": "Zawody OM, nie zaliczać do GPx Koła. Miejsca końcowe na 60 zawodników, w turach miejsca sektorowe. Protokół podaje punkty za ryby, bez oznaczenia jednostki masy; nie przeliczano na gramy. Pole stanowiska 0 w protokole pozostawiono jako nieustalone.",
+              "cells": [
+                "Miłoński Kamil",
+                "A",
+                "865",
+                "4,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "T2",
+              "placing": 7,
+              "weight_g": null,
+              "points": 665,
+              "point_label": "Punkty za ryby",
+              "note": "Zawody OM, nie zaliczać do GPx Koła. Miejsca końcowe na 60 zawodników, w turach miejsca sektorowe. Protokół podaje punkty za ryby, bez oznaczenia jednostki masy; nie przeliczano na gramy. Pole stanowiska 0 w protokole pozostawiono jako nieustalone.",
+              "cells": [
+                "Kozak Piotr",
+                "A",
+                "665",
+                "7,0"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "Skwarski Sebastian",
+              "round_key": "T2",
+              "placing": 19,
+              "weight_g": null,
+              "points": 155,
+              "point_label": "Punkty za ryby",
+              "note": "Zawody OM, nie zaliczać do GPx Koła. Miejsca końcowe na 60 zawodników, w turach miejsca sektorowe. Protokół podaje punkty za ryby, bez oznaczenia jednostki masy; nie przeliczano na gramy. Pole stanowiska 0 w protokole pozostawiono jako nieustalone.",
+              "cells": [
+                "Skwarski Sebastian",
+                "B",
+                "155",
+                "19,0"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "classifications": []
