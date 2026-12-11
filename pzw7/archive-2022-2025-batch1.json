@@ -17887,6 +17887,442 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2023-04-01-kobialka-okreg-splawik",
+      "title": "I Spławikowe GPx OM – Kobiałka – reprezentant Koła 7",
+      "event_date": "2023-04-01",
+      "venue": "Kanał Żerański, Kobiałka",
+      "discipline": "Spławik",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-7094.pdf",
+      "gp": false,
+      "note": "Potwierdzony wynik seniora Koła nr 7 Warszawa Ochota; miejsce z pełnej klasyfikacji seniorów, nie naliczać GPx Koła. ",
+      "sections": [
+        {
+          "label": "Seniorzy – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Podsektor",
+            "Stanowisko",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "overall",
+              "placing": 42,
+              "weight_g": 3040,
+              "points": 8,
+              "point_label": "Punkty sektorowe",
+              "note": "Potwierdzony wynik seniora Koła nr 7 Warszawa Ochota; miejsce z pełnej klasyfikacji seniorów, nie naliczać GPx Koła. ",
+              "cells": [
+                "42",
+                "FABISIAK Maciej",
+                "E2",
+                "20",
+                "3040",
+                "8,0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2023-04-15-kobialka-okreg-splawik",
+      "title": "Spławikowe Mistrzostwa OM – Kobiałka (15–16.04.2023) – reprezentant Koła 7",
+      "event_date": "2023-04-15",
+      "venue": "Kanał Żerański, Kobiałka",
+      "discipline": "Spławik",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-7114.pdf",
+      "gp": false,
+      "note": "Potwierdzony wynik seniora Koła nr 7 Warszawa Ochota; miejsce z pełnej klasyfikacji seniorów, nie naliczać GPx Koła. Nagłówek protokołu końcowego błędnie podaje datę 09–10.04.2022; obie tury potwierdzono w protokołach https://ompzw.pl/files/filesfile/1/file-7102.pdf i https://ompzw.pl/files/filesfile/1/file-7103.pdf.",
+      "sections": [
+        {
+          "label": "Seniorzy – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "T1 podsektor / stan.",
+            "T1 waga [g]",
+            "T1 pkt sekt.",
+            "T2 podsektor / stan.",
+            "T2 waga [g]",
+            "T2 pkt sekt.",
+            "Razem [g]",
+            "Suma pkt sekt."
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "overall",
+              "placing": 15,
+              "weight_g": 6695,
+              "points": 7,
+              "point_label": "Punkty sektorowe",
+              "note": "Potwierdzony wynik seniora Koła nr 7 Warszawa Ochota; miejsce z pełnej klasyfikacji seniorów, nie naliczać GPx Koła. Nagłówek protokołu końcowego błędnie podaje datę 09–10.04.2022; obie tury potwierdzono w protokołach https://ompzw.pl/files/filesfile/1/file-7102.pdf i https://ompzw.pl/files/filesfile/1/file-7103.pdf.",
+              "cells": [
+                "15",
+                "FABISIAK Maciej",
+                "E2 15",
+                "2665",
+                "2,0",
+                "D1 8",
+                "4030",
+                "5,0",
+                "6695",
+                "7,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – Tura 1",
+          "headers": [
+            "Zawodnik",
+            "Podsektor / stan.",
+            "Waga [g]",
+            "Miejsce w podsektorze"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "T1",
+              "placing": 2,
+              "weight_g": 2665,
+              "points": 2,
+              "point_label": "Punkty sektorowe",
+              "note": "Potwierdzony wynik seniora Koła nr 7 Warszawa Ochota; miejsce z pełnej klasyfikacji seniorów, nie naliczać GPx Koła. Miejsce w podsektorze. Nagłówek protokołu końcowego błędnie podaje datę 09–10.04.2022; obie tury potwierdzono w protokołach https://ompzw.pl/files/filesfile/1/file-7102.pdf i https://ompzw.pl/files/filesfile/1/file-7103.pdf.",
+              "cells": [
+                "FABISIAK Maciej",
+                "E2 15",
+                "2665",
+                "2,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – Tura 2",
+          "headers": [
+            "Zawodnik",
+            "Podsektor / stan.",
+            "Waga [g]",
+            "Miejsce w podsektorze"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "T2",
+              "placing": 5,
+              "weight_g": 4030,
+              "points": 5,
+              "point_label": "Punkty sektorowe",
+              "note": "Potwierdzony wynik seniora Koła nr 7 Warszawa Ochota; miejsce z pełnej klasyfikacji seniorów, nie naliczać GPx Koła. Miejsce w podsektorze. Nagłówek protokołu końcowego błędnie podaje datę 09–10.04.2022; obie tury potwierdzono w protokołach https://ompzw.pl/files/filesfile/1/file-7102.pdf i https://ompzw.pl/files/filesfile/1/file-7103.pdf.",
+              "cells": [
+                "FABISIAK Maciej",
+                "D1 8",
+                "4030",
+                "5,0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2023-09-02-kobialka-okreg-splawik",
+      "title": "II Spławikowe GPx OM – Kobiałka – reprezentant Koła 7",
+      "event_date": "2023-09-02",
+      "venue": "Kanał Żerański, Kobiałka",
+      "discipline": "Spławik",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-7364.pdf",
+      "gp": false,
+      "note": "Potwierdzony wynik seniora Koła nr 7 Warszawa Ochota; miejsce z pełnej klasyfikacji seniorów, nie naliczać GPx Koła. ",
+      "sections": [
+        {
+          "label": "Seniorzy – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Podsektor",
+            "Stanowisko",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "overall",
+              "placing": 29,
+              "weight_g": 535,
+              "points": 5,
+              "point_label": "Punkty sektorowe",
+              "note": "Potwierdzony wynik seniora Koła nr 7 Warszawa Ochota; miejsce z pełnej klasyfikacji seniorów, nie naliczać GPx Koła. ",
+              "cells": [
+                "29",
+                "FABISIAK Maciej",
+                "G1",
+                "7",
+                "535",
+                "5,0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2024-04-06-kobialka-okreg-splawik",
+      "title": "I Spławikowe GPx OM – Kobiałka – reprezentant Koła 7",
+      "event_date": "2024-04-06",
+      "venue": "Kanał Żerański, Kobiałka",
+      "discipline": "Spławik",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-7836.pdf",
+      "gp": false,
+      "note": "Potwierdzony wynik seniora Koła nr 7 Warszawa Ochota; miejsce z pełnej klasyfikacji seniorów, nie naliczać GPx Koła. ",
+      "sections": [
+        {
+          "label": "Seniorzy – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Podsektor",
+            "Stanowisko",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "overall",
+              "placing": 22,
+              "weight_g": 1340,
+              "points": 4,
+              "point_label": "Punkty sektorowe",
+              "note": "Potwierdzony wynik seniora Koła nr 7 Warszawa Ochota; miejsce z pełnej klasyfikacji seniorów, nie naliczać GPx Koła. ",
+              "cells": [
+                "22",
+                "FABISIAK Maciej",
+                "G1",
+                "8",
+                "1340",
+                "4,0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2024-04-27-kobialka-okreg-splawik",
+      "title": "Spławikowe Mistrzostwa OM – Kobiałka (27–28.04.2024) – reprezentant Koła 7",
+      "event_date": "2024-04-27",
+      "venue": "Kanał Żerański, Kobiałka",
+      "discipline": "Spławik",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-7895.pdf",
+      "gp": false,
+      "note": "Potwierdzony wynik seniora Koła nr 7 Warszawa Ochota; miejsce z pełnej klasyfikacji seniorów, nie naliczać GPx Koła. ",
+      "sections": [
+        {
+          "label": "Seniorzy – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "T1 podsektor / stan.",
+            "T1 waga [g]",
+            "T1 pkt sekt.",
+            "T2 podsektor / stan.",
+            "T2 waga [g]",
+            "T2 pkt sekt.",
+            "Razem [g]",
+            "Suma pkt sekt."
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "overall",
+              "placing": 25,
+              "weight_g": 2420,
+              "points": 9,
+              "point_label": "Punkty sektorowe",
+              "note": "Potwierdzony wynik seniora Koła nr 7 Warszawa Ochota; miejsce z pełnej klasyfikacji seniorów, nie naliczać GPx Koła. ",
+              "cells": [
+                "25",
+                "FABISIAK Maciej",
+                "A1 10",
+                "1400",
+                "4,0",
+                "C2 17",
+                "1020",
+                "5,0",
+                "2420",
+                "9,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – Tura 1",
+          "headers": [
+            "Zawodnik",
+            "Podsektor / stan.",
+            "Waga [g]",
+            "Miejsce w podsektorze"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "T1",
+              "placing": 4,
+              "weight_g": 1400,
+              "points": 4,
+              "point_label": "Punkty sektorowe",
+              "note": "Potwierdzony wynik seniora Koła nr 7 Warszawa Ochota; miejsce z pełnej klasyfikacji seniorów, nie naliczać GPx Koła. Miejsce w podsektorze. ",
+              "cells": [
+                "FABISIAK Maciej",
+                "A1 10",
+                "1400",
+                "4,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – Tura 2",
+          "headers": [
+            "Zawodnik",
+            "Podsektor / stan.",
+            "Waga [g]",
+            "Miejsce w podsektorze"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "T2",
+              "placing": 5,
+              "weight_g": 1020,
+              "points": 5,
+              "point_label": "Punkty sektorowe",
+              "note": "Potwierdzony wynik seniora Koła nr 7 Warszawa Ochota; miejsce z pełnej klasyfikacji seniorów, nie naliczać GPx Koła. Miejsce w podsektorze. ",
+              "cells": [
+                "FABISIAK Maciej",
+                "C2 17",
+                "1020",
+                "5,0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2024-09-14-kobialka-okreg-splawik",
+      "title": "II Spławikowe GPx OM – Kanał Żerański – reprezentant Koła 7",
+      "event_date": "2024-09-14",
+      "venue": "Kanał Żerański, Warszawa",
+      "discipline": "Spławik",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-8112.pdf",
+      "gp": false,
+      "note": "Potwierdzony wynik seniora Koła nr 7 Warszawa Ochota; miejsce z pełnej klasyfikacji seniorów, nie naliczać GPx Koła. ",
+      "sections": [
+        {
+          "label": "Seniorzy – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Podsektor",
+            "Stanowisko",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "overall",
+              "placing": 24,
+              "weight_g": 1600,
+              "points": 5,
+              "point_label": "Punkty sektorowe",
+              "note": "Potwierdzony wynik seniora Koła nr 7 Warszawa Ochota; miejsce z pełnej klasyfikacji seniorów, nie naliczać GPx Koła. ",
+              "cells": [
+                "24",
+                "FABISIAK Maciej",
+                "D2",
+                "10",
+                "1600",
+                "5,0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2025-10-04-kobialka-okreg-splawik",
+      "title": "II Spławikowe GPx OM – Kobiałka – reprezentant Koła 7",
+      "event_date": "2025-10-04",
+      "venue": "Kanał Żerański, Kobiałka",
+      "discipline": "Spławik",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-8731.pdf",
+      "gp": false,
+      "note": "Potwierdzony wynik seniora Koła nr 7 Warszawa Ochota; miejsce z pełnej klasyfikacji seniorów, nie naliczać GPx Koła. Protokół podaje punkty za ryby bez jednostki masy. Termin według wykazu OM; nagłówek pliku zawiera zakres całego cyklu.",
+      "sections": [
+        {
+          "label": "Seniorzy – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Podsektor",
+            "Stanowisko",
+            "Pkt za ryby",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "overall",
+              "placing": 7,
+              "weight_g": null,
+              "points": 4990,
+              "point_label": "Punkty za ryby",
+              "note": "Potwierdzony wynik seniora Koła nr 7 Warszawa Ochota; miejsce z pełnej klasyfikacji seniorów, nie naliczać GPx Koła. Protokół podaje punkty za ryby bez jednostki masy. Termin według wykazu OM; nagłówek pliku zawiera zakres całego cyklu.",
+              "cells": [
+                "7",
+                "FABISIAK Maciej",
+                "D1",
+                "2",
+                "4990",
+                "2,0"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "classifications": [
