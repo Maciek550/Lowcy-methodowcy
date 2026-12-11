@@ -870,8 +870,8 @@ jobs:
           /* V18: keepnet sum beside the dominant clock, without another header row. */
           header .competition .clock-row{display:flex;align-items:center;gap:6px;min-width:0}
           header .competition .clock-main{flex:1;min-width:0;container-type:inline-size}
-          header .competition .clock-main #eventClock{font-size:clamp(40px,22cqw,100px)}
-          .header-net-sum{flex:0 0 clamp(62px,19vw,124px);min-width:0;display:grid;align-content:center;justify-items:center;gap:2px;align-self:stretch;border-left:1px solid #e6c27a4d;padding-left:4px;color:var(--gold);line-height:1.05;font-variant-numeric:tabular-nums}
+          header .competition .clock-main #eventClock{font-size:clamp(48px,20cqw,100px);letter-spacing:-.06em}
+          .header-net-sum{flex:0 0 clamp(57px,18vw,124px);min-width:0;display:grid;align-content:center;justify-items:center;gap:2px;align-self:stretch;border-left:1px solid #e6c27a4d;padding-left:4px;color:var(--gold);line-height:1.05;font-variant-numeric:tabular-nums}
           .header-net-sum[hidden]{display:none}
           .header-net-sum span{font-size:10px;font-weight:800;letter-spacing:.07em}
           .header-net-sum strong{font-size:clamp(15px,4.2vw,30px);max-width:100%;font-weight:850;overflow-wrap:anywhere}
@@ -1210,7 +1210,7 @@ jobs:
                   page.set_viewport_size({"width":width,"height":height})
                   page.evaluate("window.scrollTo(0,0);fitKeepnets()")
                   page.wait_for_timeout(120)
-                  assert page.evaluate("""() => {const e=document.querySelector("#eventClock"),sum=document.querySelector(".header-net-sum"),a=e.getBoundingClientRect(),b=sum.getBoundingClientRect();return parseFloat(getComputedStyle(e).fontSize)>=48&&e.scrollWidth<=e.clientWidth&&a.right<=b.left&&b.right<=innerWidth&&b.top<=a.bottom&&b.bottom>=a.top}"""),(width,height)
+                  assert page.evaluate("""() => {const e=document.querySelector("#eventClock"),sum=document.querySelector(".header-net-sum"),a=e.getBoundingClientRect(),b=sum.getBoundingClientRect();return parseFloat(getComputedStyle(e).fontSize)>=48&&e.scrollWidth<=e.clientWidth&&a.right<=b.left&&b.right<=innerWidth&&b.top<=a.bottom&&b.bottom>=a.top}"""),(width,height,page.evaluate("""() => {const e=document.querySelector("#eventClock"),s=document.querySelector(".header-net-sum");return {font:getComputedStyle(e).fontSize,scroll:e.scrollWidth,client:e.clientWidth,clock:e.getBoundingClientRect().toJSON(),sum:s.getBoundingClientRect().toJSON(),text:e.textContent}}"""))
                   assert page.evaluate("""() => {
                     const nav=document.querySelector('nav').getBoundingClientRect(),header=document.querySelector('header').getBoundingClientRect();
                     const buttons=[...document.querySelectorAll('.home-layout>.net-column .net-weights button')];
