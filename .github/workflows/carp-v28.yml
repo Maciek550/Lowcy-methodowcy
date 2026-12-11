@@ -1589,7 +1589,12 @@ jobs:
           replace("<h2>Siatki + BF</h2>","<h2>Siatki + jesiotry + BF</h2>")
           replace("all.length+' szt.</span>","(all.length+sturgeonCount())+' szt.</span>")
           replace("modal('Jesiotry · '+sturgeonCount()+' szt. w siatkach',","modal('Jesiotry · '+sturgeonCount()+' szt. wypuszczonych',")
-          replace("'<label>Siatka</label><select name=\"net\"><option value=\"left\">Lewa</option><option value=\"right\">Prawa</option></select>'+","'<p>Jesiotry są wypuszczane od razu. Ich szacowana waga trafia tylko do wyniku ogólnego.</p>'+")
+          start=s.index('function editSturgeon(){')
+          end=s.index('function editBigFish(){',start)
+          segment=s[start:end]
+          old='<label>Siatka</label><select name="net"><option value="left">Lewa</option><option value="right">Prawa</option></select>'
+          assert segment.count(old)==1
+          s=s[:start]+segment.replace(old,'<p>Jesiotry są wypuszczane od razu. Ich szacowana waga trafia tylko do wyniku ogólnego.</p>')+s[end:]
           replace("const net=f.get('net'),count=Number(f.get('count')),kg=Number(f.get('kg')),grams=Math.round(kg*1000);","const count=Number(f.get('count')),kg=Number(f.get('kg')),grams=Math.round(kg*1000);")
           replace("if(!['left','right'].includes(net)||!Number.isInteger(count)","if(!Number.isInteger(count)")
           replace("for(let i=0;i<count;i++)state.catches.unshift({id:uid(),at:Date.now(),rod:net==='left'?'Siatka lewa':'Siatka prawa',net,caught:true,weight:grams,bait:'',species:'sturgeon'});","for(let i=0;i<count;i++){const at=Date.now();state.catches.unshift({id:uid(),at,rod:'Jesiotr – wypuszczony',caught:true,weight:grams,bait:'',species:'sturgeon',releasedAt:at})}")
@@ -1597,6 +1602,42 @@ jobs:
           # Display legacy catches as released sturgeon rather than the old net name.
           replace("esc(c.rod)","esc(c.species==='sturgeon'?'Jesiotr – wypuszczony':c.rod)") if s.count("esc(c.rod)")==1 else None
           replace("BF jest dodatkową wagą doliczaną do sumy obu siatek.","BF jest dodatkową wagą doliczaną do wyniku ogólnego.")
+          replace("function bigFishGrams(){return Math.max(0,Number(state?.settings.bigFishGrams)||0)}","""function bigFishEntries(){
+            const settings=state?.settings;
+            if(Array.isArray(settings?.bigFishEntries))return settings.bigFishEntries.filter(g=>Number.isInteger(g)&&g>0);
+            const old=Number(settings?.bigFishGrams)||0;
+            return old>0?[Math.round(old)]:[];
+          }
+          function bigFishGrams(){return bigFishEntries().reduce((sum,g)=>sum+g,0)}
+          function storeBigFishEntries(entries){
+            state.settings.bigFishEntries=entries;
+            state.settings.bigFishGrams=entries.reduce((sum,g)=>sum+g,0);
+            save();
+          }""")
+          replace("'<strong>BF · '", "'<strong>BF · '") if False else None
+          replace("(bigFishGrams()?kgLabel(bigFishGrams()):'—')+'</strong><small>Wpisz wagę</small>","(bigFishGrams()?kgLabel(bigFishGrams()):'—')+'</strong><small>'+bigFishEntries().length+' szt. · ＋ Dodaj</small>")
+          start=s.index('function editBigFish(){')
+          end=s.index('function netFish(net){',start)
+          s=s[:start]+"""function editBigFish(){
+            const entries=bigFishEntries();
+            modal('BF · '+entries.length+' szt. · '+kgLabel(bigFishGrams()),
+              '<p>Dodaj wagę kolejnej dużej ryby. Każda pozycja jest doliczana do wyniku ogólnego.</p>'+
+              '<label>Waga nowego BF (kg)</label><input name="kg" type="number" inputmode="decimal" min="0.001" max="100" step="0.001" required placeholder="np. 12,5">'+
+              (entries.length?'<div class="bf-history">'+entries.map((g,i)=>'<div class="listitem between"><strong>BF '+(i+1)+' · '+kgLabel(g)+'</strong><button type="button" class="danger" data-action="bfremove" data-id="'+i+'">Usuń</button></div>').join('')+'</div><button type="button" class="danger" data-action="bfreset">Reset BF</button>':''),
+              f=>{
+                const kg=Number(f.get('kg')),grams=Math.round(kg*1000);
+                if(!Number.isFinite(kg)||grams<1||grams>100000)throw Error('Podaj dodatnią wagę.');
+                storeBigFishEntries([...bigFishEntries(),grams]);
+              });
+            $('#modalForm [type=submit]').textContent='Dodaj BF';
+          }
+          function resetBigFish(){
+            modal('Reset BF','<p>Wyzerować wszystkie wpisy BF? Siatki i jesiotry pozostaną bez zmian.</p>',()=>storeBigFishEntries([]));
+            $('#modalForm [type=submit]').textContent='Wyzeruj';
+          }
+          """+s[end:]
+          replace("case'bigfish':editBigFish();break;","case'bigfish':editBigFish();break;case'bfremove':{const entries=bigFishEntries(),i=Number(id);if(Number.isInteger(i)&&i>=0&&i<entries.length){entries.splice(i,1);storeBigFishEntries(entries);render();editBigFish()}break}case'bfreset':resetBigFish();break;")
+          replace("(all.length+sturgeonCount())+' szt.</span>","(all.length+sturgeonCount()+bigFishEntries().length)+' szt.</span>")
           p.write_text(s)
           for file in ['public/index.html','public/sw.js']:
               p=Path(file);s=p.read_text()
@@ -2093,6 +2134,28 @@ jobs:
               expect(page.locator('#headerNetWeight')).to_have_text(expected)
               expect(page.locator('[data-action=sturgeon] small')).to_contain_text('2,25')
               expect(page.locator('[data-action=bigfish] strong')).to_contain_text('7,125')
+              # Simulate V27 single-value BF migration and add two further fish via UI.
+              page.evaluate("delete state.settings.bigFishEntries;state.settings.bigFishGrams=7125;save();render()")
+              page.locator('[data-action=bigfish]').click()
+              expect(page.locator('#modal .bf-history .listitem')).to_have_count(1)
+              page.locator('#modal [name=kg]').fill('8.5')
+              page.locator('#modal [type=submit]').click()
+              expect(page.locator('[data-action=bigfish] small')).to_contain_text('2 szt.')
+              expect(page.locator('#headerNetWeight')).to_have_text(page.evaluate('kgLabel('+str(base+5250+7125+8500)+')'))
+              page.reload()
+              expect(page.locator('[data-action=bigfish] small')).to_contain_text('2 szt.')
+              page.locator('[data-action=bigfish]').click()
+              page.locator('#modal [name=kg]').fill('10.25')
+              page.locator('#modal [type=submit]').click()
+              expect(page.locator('[data-action=bigfish] small')).to_contain_text('3 szt.')
+              assert page.evaluate('bigFishGrams()===25875')
+              page.locator('[data-action=bigfish]').click()
+              page.locator('#modal [data-action=bfremove]').last.click()
+              page.locator('#modal [data-action=bfremove]').last.click()
+              expect(page.locator('#modal .bf-history .listitem')).to_have_count(1)
+              page.locator('#modal button[data-action=closemodal]').last.click()
+              assert page.evaluate('bigFishGrams()===7125')
+              print("PASS multiple BF addition, legacy migration, deletion and reload")
               page.locator('button[data-net=left][data-kg="2"]').click()
               page.locator('#modal button[data-action=closemodal]').last.click()
               page.locator('.net-reset[data-net=left]').click()
@@ -2100,7 +2163,7 @@ jobs:
               expect(page.locator('[data-action=sturgeon] strong')).to_have_text('JESIOTR · 3 szt.')
               expect(page.locator('#headerNetWeight')).to_have_text(page.evaluate("kgLabel(netWeight(netFish('right'))+5250+7125)"))
               page.locator('[data-action=bigfish]').click()
-              page.locator('#modal [name=kg]').fill('0')
+              page.locator('#modal [data-action=bfreset]').click()
               page.locator('#modal [type=submit]').click()
               expect(page.locator('#headerNetWeight')).to_have_text(page.evaluate("kgLabel(netWeight(netFish('right'))+5250)"))
               # Reset the other net as well: released sturgeon are not removed.
