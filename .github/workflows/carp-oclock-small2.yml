@@ -1,0 +1,43 @@
+name: Carp O'CLOCK SMALL2
+on:
+  push:
+    branches: [carp-oclock-small2]
+    paths: ['carp-release/Carp-OCLOCK-V1.02.zip']
+permissions:
+  contents: read
+concurrency: carp-oclock-production
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install verified release in the dedicated domain
+        env:
+          SSHPASS: ${{ secrets.SMALL2_SSH_PASSWORD }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo '4b264c145b2291be906e42427f72142ef930c6a1eec4c7bdd1c00d5e5262e3a3  carp-release/Carp-OCLOCK-V1.02.zip' | sha256sum -c
+          command -v sshpass || sudo apt-get -qq install -y sshpass
+          mkdir -p ~/.ssh
+          ssh-keyscan -T 15 -t ed25519 s3.small.pl > ~/.ssh/known_hosts 2>/dev/null
+          test "$(ssh-keygen -lf ~/.ssh/known_hosts -E sha256 | awk '{print $2}')" = 'SHA256:mr4Xcr1WrWoINIWGI2KwI3c/KI94+L2hL4FVeCsphh8'
+          peer=lowcymethodowcy@s3.small.pl
+          tmp=$(sshpass -e ssh "$peer" 'mktemp -d "$HOME/.carp-release.XXXXXXXX"')
+          [[ "$tmp" =~ ^/usr/home/lowcymethodowcy/\.carp-release\.[[:alnum:]]+$ ]]
+          sshpass -e scp carp-release/Carp-OCLOCK-V1.02.zip "$peer:$tmp/release.zip"
+          sshpass -e ssh "$peer" "bash -s -- '$tmp'" <<'REMOTE'
+          set -euo pipefail
+          cd "$1"
+          unzip -qo release.zip
+          domain=carp-oclock.lowcymethodowcy.smallhost.pl
+          web="$HOME/domains/$domain/public_html"
+          test "$(realpath "$web")" = "$web"
+          if [[ -f "$web/index.html" && ! -L "$web/index.html" ]] && grep -Fq "<title>$domain - strona hostowana na SMALL.PL" "$web/index.html" && [[ -z "$(find "$web" -mindepth 1 -maxdepth 1 ! -name index.html -print -quit)" ]]; then
+            cp -p "$web/index.html" default-index.html
+            mv "$web/index.html" original-index.html
+          fi
+          trap 'if [[ -f original-index.html && ! -e "$web/index.html" ]]; then cp -p original-index.html "$web/index.html"; fi' EXIT
+          bash Carp-OCLOCK-1.02/install-small.sh
+          devil www options "$domain" sslonly on
+          REMOTE
