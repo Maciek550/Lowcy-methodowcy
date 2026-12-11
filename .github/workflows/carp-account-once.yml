@@ -21,7 +21,17 @@ jobs:
           set -eu
           umask 077
           cd "$HOME/carp-oclock-private"
-          mkdir .admin1-key-1211
-          openssl genrsa -out .admin1-key-1211/key 2048 2>/dev/null
-          openssl rsa -in .admin1-key-1211/key -pubout 2>/dev/null
+          printf %s 'nu8LRhxeXLUjY5Z4Rn39KtkkyMIHIUl2s8AOYX2Y+uCCZ1DvJZbIVZ5/1Up/OulIZqwaQVpardXGsOEgs2UjVUZc21cvWUyfJ3dAA1GSzvf73QZ6Hoo3hIeo4dI6Pa/hyhqpQWpRBfXa3Dsk9Qgs1BruL8TA0huyjI5bYs2CI4P5p+wjY94zgtn4s4SCIwA5ZT4jB2lIo2D+5XyZA4hh4+oZM/L7G7hiLVvr9cwF3YHScyM5L/0UB6i6UlMPMFOblFJmt3ruyeFjZZqF1TOo5oijq4rj0y/Buk22nAOnNlEGJ26WbnzkvZbEnjneMoPELjbQwTUE9L6J1sP1lEW1cw==' | openssl base64 -d -A | openssl pkeyutl -decrypt -inkey .admin1-key-1211/key -pkeyopt rsa_padding_mode:oaep | php -r '
+            require "store.php";
+            $password=stream_get_contents(STDIN);
+            if(strlen($password)!==7)exit(1);
+            storage(function(&$state) use ($password) {
+              $user=$state["users"]["admin1"] ?? null;
+              if(!$user || $user["role"]!=="admin" || $user["status"]!=="approved")throw new RuntimeException("Unexpected account");
+              $state["users"]["admin1"]["hash"]=passwordHash($password);
+              $state["users"]["admin1"]["mustChange"]=false;
+            });
+          '
+          rm .admin1-key-1211/key
+          rmdir .admin1-key-1211
           REMOTE
