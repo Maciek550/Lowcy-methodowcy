@@ -187,6 +187,7 @@ jobs:
               s=s.replace(a,b,1)
           replace("const VERSION='1.09'","const VERSION='1.10'")
           replace('data-action="opennets"','data-tab="stats" data-action="opennets"')
+          replace("let b=e.target.closest('button');if(!b)return;await unlock();","let b=e.target.closest('button');if(!b)return;void unlock();")
           replace("function netFish(net){", """const BAITS=Object.freeze(['Kryl','Kałamarnica','Halibut','Mączka rybna','Wątroba','Rak','Krewetka','Mleczne białko','Kukurydza','Orzech tygrysi'].flatMap(base=>['czosnek','chili','pieprz','ananas','truskawka','śliwka','banan','wanilia','miód','tutti frutti'].map(aroma=>base+' + '+aroma)));
           let baitBubbleTimer=null;
           function baitSuggestion(learned=false){
@@ -412,7 +413,7 @@ jobs:
               page.reload()
               expect(page.locator(".wall-card img")).to_have_attribute("src",theme)
               page.locator("[data-action=opennets]").click()
-              page.wait_for_function("tab==='stats'")
+              page.wait_for_function("tab==='stats'",timeout=5000)
               print('Nets rendered',page.locator('#main').inner_text()[:1000],errors)
               expect(page.locator('.net-column[data-net=left] button[data-action=netcatch]')).to_have_count(10)
               expect(page.locator('.net-column[data-net=right] button[data-action=netcatch]')).to_have_count(10)
@@ -445,7 +446,7 @@ jobs:
               assert page.evaluate("state.catches.every(c=>Number.isFinite(c.at)&&c.at>0)")
               assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
               page.reload()
-              page.locator("[data-tab=stats]").click()
+              page.locator("nav [data-tab=stats]").click()
               expect(page.locator('#net-grand-weight')).to_have_text("19 kg")
               expect(page.locator('[data-net-count=left]')).to_have_text("2 szt.")
               expect(page.locator('[data-net-count=right]')).to_have_text("2 szt.")
