@@ -56,8 +56,13 @@ jobs:
           done
           chmod 755 "$web/assets"
           ls -ld "$web" "$web/index.html" "$web/api.php" "$web/assets"
+          devil www options "$domain" php_openbasedir "$(realpath "$HOME/carp-oclock-private")"
           devil www options "$domain" sslonly on
           REMOTE
           base=https://carp-oclock.lowcymethodowcy.smallhost.pl
           curl -fsS --retry 3 "$base/index.html" | grep -q "Carp O'CLOCK V1.02"
-          curl -fsS "$base/api.php?a=state" | jq -e 'has("csrf") and has("user")' >/dev/null
+          for attempt in {1..20}; do
+            if curl -fsS "$base/api.php?a=state" | jq -e 'has("csrf") and has("user")' >/dev/null; then exit 0; fi
+            sleep 3
+          done
+          exit 1
