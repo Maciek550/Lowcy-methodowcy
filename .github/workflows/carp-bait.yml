@@ -188,6 +188,7 @@ jobs:
           replace("const VERSION='1.09'","const VERSION='1.10'")
           replace('data-action="opennets"','data-tab="stats" data-action="opennets"')
           replace("let b=e.target.closest('button');if(!b)return;await unlock();","let b=e.target.closest('button');if(!b)return;void unlock();")
+          replace("document.addEventListener('pointerdown',()=>{if(user)void unlock()},{capture:true,passive:true});","document.addEventListener('pointerdown',e=>{if(user&&e.target.closest('select'))void unlock()},{capture:true,passive:true});")
           replace("function netFish(net){", """const BAITS=Object.freeze(['Kryl','Kałamarnica','Halibut','Mączka rybna','Wątroba','Rak','Krewetka','Mleczne białko','Kukurydza','Orzech tygrysi'].flatMap(base=>['czosnek','chili','pieprz','ananas','truskawka','śliwka','banan','wanilia','miód','tutti frutti'].map(aroma=>base+' + '+aroma)));
           let baitBubbleTimer=null;
           function baitSuggestion(learned=false){
@@ -232,6 +233,7 @@ jobs:
           p=Path('public/style.css')
           with p.open('a') as f:
               f.write("""
+          #audioStatus{height:44px;min-height:44px;max-height:44px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
           .bait-button{width:100%;margin-bottom:10px;letter-spacing:.045em}
           #baitBubble{position:fixed;bottom:calc(68px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:11;width:min(92vw,460px);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border:1px solid var(--gold);border-radius:14px;background:#102e27;box-shadow:0 6px 24px #0008;color:var(--gold)}
           #baitBubble[hidden]{display:none}
@@ -412,8 +414,16 @@ jobs:
               theme=page.locator(".wall-card img").get_attribute("src")
               page.reload()
               expect(page.locator(".wall-card img")).to_have_attribute("src",theme)
+              page.evaluate("""() => {
+                  window.netClicks=[];
+                  document.addEventListener('click',e=>window.netClicks.push({action:e.target.closest('button')?.dataset.action,tab:e.target.closest('button')?.dataset.tab}),true);
+              }""")
               page.locator("[data-action=opennets]").click()
-              page.wait_for_function("tab==='stats'",timeout=5000)
+              try:
+                  page.wait_for_function("tab==='stats'",timeout=5000)
+              except Exception:
+                  print("Shortcut diagnostics",page.evaluate("({tab,locked,clicks:window.netClicks,toast:document.querySelector('#toast').textContent,html:document.querySelector('.nets-shortcut')?.outerHTML})"),errors)
+                  raise
               print('Nets rendered',page.locator('#main').inner_text()[:1000],errors)
               expect(page.locator('.net-column[data-net=left] button[data-action=netcatch]')).to_have_count(10)
               expect(page.locator('.net-column[data-net=right] button[data-action=netcatch]')).to_have_count(10)
