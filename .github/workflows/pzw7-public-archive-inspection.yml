@@ -8,7 +8,7 @@ permissions:
 jobs:
   inspect:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - name: Read club archive catalogue and recent result notice
         run: |
@@ -19,9 +19,13 @@ jobs:
           const {chromium}=require('playwright');
           const fs=require('fs');
           const urls=[
-            'https://pzw7.ompzw.pl/artykul/wyniki-zawodow-i-klasyfikacje-grand-prix-2011-2021',
-            'https://pzw7.ompzw.pl/artykul/wyniki-zawodow-i-klasyfikacja-grand-prix-2022-2031',
-            'https://pzw7.pzw.pl/szczegoly-artykulu/wyniki-zawodow-gpx-kola-nr-7-method-feeder_G2FHmL17fnYqiiC1eakb?parent_way=137'
+            'https://pzw7.ompzw.pl/artykul/2024-zawody-muchowe',
+            'https://pzw7.ompzw.pl/artykul/2024-zawody-splawikowe',
+            'https://pzw7.ompzw.pl/artykul/2024-zawody-karp-i-feeder',
+            'https://pzw7.ompzw.pl/artykul/2022-wyniki-zawodow-splawikowych',
+            'https://pzw7.ompzw.pl/artykul/2022-wyniki-zawodow-spinningowych',
+            'https://pzw7.ompzw.pl/artykul/2023-wyniki-zawodow-spinningowych',
+            'https://pzw7.ompzw.pl/artykul/2013-wyniki-zawodow-spinningowych'
           ];
           (async()=>{const b=await chromium.launch();for(const [i,url] of urls.entries()){const p=await b.newPage();try{const r=await p.goto(url,{waitUntil:'domcontentloaded',timeout:30000});await p.waitForTimeout(1000);const data=await p.evaluate(()=>({title:document.title,text:document.body.innerText,links:[...document.querySelectorAll('a[href]')].map(a=>[a.innerText.trim(),a.href]).filter(x=>x[0]||/pdf|file/i.test(x[1])),images:[...document.querySelectorAll('img')].map(a=>[a.alt,a.src])}));fs.writeFileSync('scans/source-'+i+'.json',JSON.stringify(data,null,2));console.log('SOURCE',i,r.status(),JSON.stringify(data).slice(0,60000));}catch(e){console.error('SOURCE',i,String(e));}await p.close();}await b.close();})().catch(e=>{console.error(e);process.exitCode=1;});
           NODE
