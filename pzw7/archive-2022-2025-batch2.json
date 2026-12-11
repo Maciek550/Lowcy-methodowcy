@@ -62023,6 +62023,70 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2009-09-19-szczesliwice-piknik",
+      "title": "VII Rodzinny Piknik Integracyjny – zawody wędkarskie",
+      "event_date": "2009-09-19",
+      "venue": "Park Szczęśliwicki",
+      "discipline": "Spławik",
+      "source_url": "https://pzw7.pl.tl/Archiwum.htm",
+      "gp": false,
+      "note": "Relacja z pikniku potwierdza udział 18 zawodników i podaje wyłącznie zwycięzców dwóch kategorii oraz ich punkty. Brak pełnego protokołu, pozostałych miejsc i wag; dyscyplinę przypisano według charakteru zawodów dziecięcych, nie podano jej wprost. Zapis Karol Treczewski dopasowano do istniejącego Karola Traczewskiego — weryfikacja pisowni pozostaje otwarta.",
+      "sections": [
+        {
+          "label": "Juniorzy",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty"
+          ],
+          "rows": [
+            {
+              "first_name": "Patrycja",
+              "last_name": "Cholewińska",
+              "source": "Patrycja Cholewińska",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": 5600,
+              "point_label": "Punkty",
+              "note": "Potwierdzony zwycięzca kategorii; pozostałych wyników nie opublikowano.",
+              "cells": [
+                "1",
+                "Patrycja Cholewińska",
+                "5600"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Kadeci",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty"
+          ],
+          "rows": [
+            {
+              "first_name": "Karol",
+              "last_name": "Traczewski",
+              "source": "Karol Treczewski",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": 2400,
+              "point_label": "Punkty",
+              "note": "Potwierdzony zwycięzca kategorii; pozostałych wyników nie opublikowano.",
+              "cells": [
+                "1",
+                "Karol Treczewski",
+                "2400"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "classifications": []
