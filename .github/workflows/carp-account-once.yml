@@ -1,0 +1,27 @@
+name: Carp account maintenance
+on:
+  push:
+    branches: [carp-oclock-small2]
+    paths: ['.github/workflows/carp-account-once.yml']
+permissions: {}
+jobs:
+  account:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Apply requested account operation
+        env:
+          SSHPASS: ${{ secrets.SMALL2_SSH_PASSWORD }}
+        run: |
+          set -eu
+          command -v sshpass || sudo apt-get -qq install -y sshpass
+          mkdir -p ~/.ssh
+          ssh-keyscan -T 15 -t ed25519 s3.small.pl > ~/.ssh/known_hosts 2>/dev/null
+          test "$(ssh-keygen -lf ~/.ssh/known_hosts -E sha256 | awk '{print $2}')" = 'SHA256:mr4Xcr1WrWoINIWGI2KwI3c/KI94+L2hL4FVeCsphh8'
+          sshpass -e ssh -o StrictHostKeyChecking=yes lowcymethodowcy@s3.small.pl 'sh -s' <<'REMOTE'
+          set -eu
+          umask 077
+          cd "$HOME/carp-oclock-private"
+          mkdir .admin1-key-1211
+          openssl genrsa -out .admin1-key-1211/key 2048 2>/dev/null
+          openssl rsa -in .admin1-key-1211/key -pubout 2>/dev/null
+          REMOTE
