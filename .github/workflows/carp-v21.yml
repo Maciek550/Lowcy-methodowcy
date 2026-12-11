@@ -1196,6 +1196,16 @@ jobs:
            header .competition .brand #install{min-width:20px;padding:0 2px}
            header .competition .brand #audioStatus{flex-basis:24px;width:24px}
           }
+          @media(max-width:340px){
+           header .competition .brand{gap:2px}
+           header .competition .brand>img{width:24px;height:24px;flex-basis:24px}
+           header .competition .brand-copy{gap:3px;flex:1;min-width:0}
+           header .competition .brand-copy strong{font-size:10px;letter-spacing:-.03em}
+           header .competition .brand-copy small{font-size:10px;letter-spacing:-.045em}
+           header .competition .brand-copy .brand-version{font-size:9px}
+           header .competition .brand #install{width:20px;min-width:20px;flex:0 0 20px;margin-left:0;padding:0 2px}
+           header .competition .brand #audioStatus{flex:0 0 24px;width:24px;margin:0!important}
+          }
           """)
           PY
           node --check public/app.js
@@ -1557,7 +1567,7 @@ jobs:
                       const rects=parts.map(e=>e.getBoundingClientRect());
                       const box=brand.getBoundingClientRect();
                       return rects.every(r=>r.left>=box.left-1&&r.right<=box.right+1&&r.top>=box.top-1&&r.bottom<=box.bottom+1)&&rects.every((r,i)=>i===0||r.left>=rects[i-1].right-1);
-                  }"""),width
+                  }"""),(width,page.evaluate("""() => [...document.querySelectorAll('.brand,.brand img,.brand-copy strong,.brand-copy small,.brand-version,#audioStatus,#install')].map(e=>[e.id||e.className||e.tagName,e.getBoundingClientRect().toJSON()])"""))
                   page.evaluate("document.querySelector('#install').hidden=true")
                   assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),(width,page.evaluate("""() => [...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1&&getComputedStyle(e).display!=='none').map(e=>[e.tagName,e.className,e.getBoundingClientRect().right]).slice(0,20)"""))
                   assert page.evaluate("document.querySelector('.home-center .hero').getBoundingClientRect().height<170"),width
