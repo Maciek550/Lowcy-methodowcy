@@ -16864,6 +16864,396 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2026-05-23-halinow-okreg-method",
+      "title": "GPx Okręgu Mazowieckiego Method Feeder – Halinów – reprezentanci Koła 7",
+      "event_date": "2026-05-23",
+      "venue": "Halinów",
+      "discipline": "Method feeder",
+      "source_url": "https://om.pzw.pl/brepo/panel_repo/2026/05/25/or5fxs/wyniki-merged-13.pdf",
+      "gp": false,
+      "note": "Wyłącznie reprezentanci Koła nr 7, miejsca z pełnego protokołu OM. Nie wliczać do GPx Koła. Źródło podaje punkty za ryby bez jednostki masy; zachowano oryginalną jednostkę.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – reprezentanci Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Sektor",
+            "Stanowisko",
+            "Pkt za ryby",
+            "Pkt karne",
+            "Pkt sekt."
+          ],
+          "rows": [
+            {
+              "first_name": "Paweł",
+              "last_name": "Wilk",
+              "source": "Wilk Paweł",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": 36485,
+              "point_label": "Punkty za ryby",
+              "note": "Wyłącznie reprezentanci Koła nr 7, miejsca z pełnego protokołu OM. Nie wliczać do GPx Koła. Źródło podaje punkty za ryby bez jednostki masy; zachowano oryginalną jednostkę.",
+              "cells": [
+                "3",
+                "Wilk Paweł",
+                "C",
+                "9",
+                "36485",
+                "0",
+                "1,0"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Fabisiak Maciej",
+              "round_key": "overall",
+              "placing": 32,
+              "weight_g": null,
+              "points": 8500,
+              "point_label": "Punkty za ryby",
+              "note": "Wyłącznie reprezentanci Koła nr 7, miejsca z pełnego protokołu OM. Nie wliczać do GPx Koła. Źródło podaje punkty za ryby bez jednostki masy; zachowano oryginalną jednostkę.",
+              "cells": [
+                "32",
+                "Fabisiak Maciej",
+                "D",
+                "1",
+                "8500",
+                "0",
+                "5,0"
+              ]
+            },
+            {
+              "first_name": "Henryk",
+              "last_name": "Lipski",
+              "source": "Lipski Henryk",
+              "round_key": "overall",
+              "placing": 50,
+              "weight_g": null,
+              "points": 11935,
+              "point_label": "Punkty za ryby",
+              "note": "Wyłącznie reprezentanci Koła nr 7, miejsca z pełnego protokołu OM. Nie wliczać do GPx Koła. Źródło podaje punkty za ryby bez jednostki masy; zachowano oryginalną jednostkę.",
+              "cells": [
+                "50",
+                "Lipski Henryk",
+                "B",
+                "4",
+                "11935",
+                "0",
+                "8,0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2026-06-27-halinow-okreg-method",
+      "title": "Mistrzostwa Okręgu Mazowieckiego Method Feeder – Halinów (27.06 i 29.08.2026) – reprezentanci Koła 7",
+      "event_date": "2026-06-27",
+      "venue": "Halinów",
+      "discipline": "Method feeder",
+      "source_url": "https://om.pzw.pl/brepo/panel_repo/2026/08/31/taysdq/protokol-z-zawodow-1-i-2-tura.pdf",
+      "gp": false,
+      "note": "Wyłącznie reprezentanci Koła nr 7, miejsca z pełnego protokołu OM. Nie wliczać do GPx Koła. Źródło podaje punkty za ryby bez jednostki masy; zachowano oryginalną jednostkę. Protokoły tur: https://om.pzw.pl/brepo/panel_repo/2026/06/29/zbyuag/protokol-tury-indywidualnie.pdf ; https://om.pzw.pl/brepo/panel_repo/2026/08/30/a1zhob/protokol-2-tury.pdf. Nieobecności w II turze nie zapisano jako odrębnego startu.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – reprezentanci Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "T1 sektor",
+            "T1 stan.",
+            "T1 pkt za ryby",
+            "T1 pkt sekt.",
+            "T2 sektor",
+            "T2 stan.",
+            "T2 pkt za ryby",
+            "T2 pkt sekt.",
+            "Max pkt",
+            "Razem pkt za ryby",
+            "Suma pkt sekt."
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Fabisiak Maciej",
+              "round_key": "overall",
+              "placing": 7,
+              "weight_g": null,
+              "points": 54705,
+              "point_label": "Punkty za ryby",
+              "note": "Wyłącznie reprezentanci Koła nr 7, miejsca z pełnego protokołu OM. Nie wliczać do GPx Koła. Źródło podaje punkty za ryby bez jednostki masy; zachowano oryginalną jednostkę.",
+              "cells": [
+                "7",
+                "Fabisiak Maciej",
+                "G",
+                "10",
+                "22710",
+                "3,0",
+                "D",
+                "3",
+                "31995",
+                "2,0",
+                "31995",
+                "54705",
+                "5,0"
+              ]
+            },
+            {
+              "first_name": "Henryk",
+              "last_name": "Lipski",
+              "source": "Lipski Henryk",
+              "round_key": "overall",
+              "placing": 28,
+              "weight_g": null,
+              "points": 29600,
+              "point_label": "Punkty za ryby",
+              "note": "Wyłącznie reprezentanci Koła nr 7, miejsca z pełnego protokołu OM. Nie wliczać do GPx Koła. Źródło podaje punkty za ryby bez jednostki masy; zachowano oryginalną jednostkę.",
+              "cells": [
+                "28",
+                "Lipski Henryk",
+                "A",
+                "8",
+                "16460",
+                "3,0",
+                "C",
+                "9",
+                "13140",
+                "6,0",
+                "16460",
+                "29600",
+                "9,0"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Wilk",
+              "source": "Wilk Paweł",
+              "round_key": "overall",
+              "placing": 53,
+              "weight_g": null,
+              "points": 23985,
+              "point_label": "Punkty za ryby",
+              "note": "Wyłącznie reprezentanci Koła nr 7, miejsca z pełnego protokołu OM. Nie wliczać do GPx Koła. Źródło podaje punkty za ryby bez jednostki masy; zachowano oryginalną jednostkę.",
+              "cells": [
+                "53",
+                "Wilk Paweł",
+                "D",
+                "7",
+                "14740",
+                "9,0",
+                "C",
+                "10",
+                "9245",
+                "7,0",
+                "14740",
+                "23985",
+                "16,0"
+              ]
+            },
+            {
+              "first_name": "Grzegorz",
+              "last_name": "Lech",
+              "source": "Lech Grzegorz",
+              "round_key": "overall",
+              "placing": 62,
+              "weight_g": null,
+              "points": 18195,
+              "point_label": "Punkty za ryby",
+              "note": "Wyłącznie reprezentanci Koła nr 7, miejsca z pełnego protokołu OM. Nie wliczać do GPx Koła. Źródło podaje punkty za ryby bez jednostki masy; zachowano oryginalną jednostkę. Brak startu II tury; 11 punktów sektorowych zgodnie z klasyfikacją końcową.",
+              "cells": [
+                "62",
+                "Lech Grzegorz",
+                "C",
+                "11",
+                "18195",
+                "6,0",
+                "—",
+                "—",
+                "—",
+                "11,0",
+                "18195",
+                "18195",
+                "17,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – reprezentanci Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Sektor",
+            "Stanowisko",
+            "Pkt za ryby",
+            "Pkt karne",
+            "Pkt sekt."
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Fabisiak Maciej",
+              "round_key": "T1",
+              "placing": 18,
+              "weight_g": null,
+              "points": 22710,
+              "point_label": "Punkty za ryby",
+              "note": "Wyłącznie reprezentanci Koła nr 7, miejsca z pełnego protokołu OM. Nie wliczać do GPx Koła. Źródło podaje punkty za ryby bez jednostki masy; zachowano oryginalną jednostkę.",
+              "cells": [
+                "18",
+                "Fabisiak Maciej",
+                "G",
+                "10",
+                "22710",
+                "0",
+                "3,0"
+              ]
+            },
+            {
+              "first_name": "Henryk",
+              "last_name": "Lipski",
+              "source": "Lipski Henryk",
+              "round_key": "T1",
+              "placing": 20,
+              "weight_g": null,
+              "points": 16460,
+              "point_label": "Punkty za ryby",
+              "note": "Wyłącznie reprezentanci Koła nr 7, miejsca z pełnego protokołu OM. Nie wliczać do GPx Koła. Źródło podaje punkty za ryby bez jednostki masy; zachowano oryginalną jednostkę.",
+              "cells": [
+                "20",
+                "Lipski Henryk",
+                "A",
+                "8",
+                "16460",
+                "0",
+                "3,0"
+              ]
+            },
+            {
+              "first_name": "Grzegorz",
+              "last_name": "Lech",
+              "source": "Lech Grzegorz",
+              "round_key": "T1",
+              "placing": 38,
+              "weight_g": null,
+              "points": 18195,
+              "point_label": "Punkty za ryby",
+              "note": "Wyłącznie reprezentanci Koła nr 7, miejsca z pełnego protokołu OM. Nie wliczać do GPx Koła. Źródło podaje punkty za ryby bez jednostki masy; zachowano oryginalną jednostkę.",
+              "cells": [
+                "38",
+                "Lech Grzegorz",
+                "C",
+                "11",
+                "18195",
+                "0",
+                "6,0"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Wilk",
+              "source": "Wilk Paweł",
+              "round_key": "T1",
+              "placing": 58,
+              "weight_g": null,
+              "points": 14740,
+              "point_label": "Punkty za ryby",
+              "note": "Wyłącznie reprezentanci Koła nr 7, miejsca z pełnego protokołu OM. Nie wliczać do GPx Koła. Źródło podaje punkty za ryby bez jednostki masy; zachowano oryginalną jednostkę.",
+              "cells": [
+                "58",
+                "Wilk Paweł",
+                "D",
+                "7",
+                "14740",
+                "0",
+                "9,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – reprezentanci Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Sektor",
+            "Stanowisko",
+            "Pkt za ryby",
+            "Pkt karne",
+            "Pkt sekt."
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Fabisiak Maciej",
+              "round_key": "T2",
+              "placing": 8,
+              "weight_g": null,
+              "points": 31995,
+              "point_label": "Punkty za ryby",
+              "note": "Wyłącznie reprezentanci Koła nr 7, miejsca z pełnego protokołu OM. Nie wliczać do GPx Koła. Źródło podaje punkty za ryby bez jednostki masy; zachowano oryginalną jednostkę.",
+              "cells": [
+                "8",
+                "Fabisiak Maciej",
+                "D",
+                "3",
+                "31995",
+                "0",
+                "2,0"
+              ]
+            },
+            {
+              "first_name": "Henryk",
+              "last_name": "Lipski",
+              "source": "Lipski Henryk",
+              "round_key": "T2",
+              "placing": 39,
+              "weight_g": null,
+              "points": 13140,
+              "point_label": "Punkty za ryby",
+              "note": "Wyłącznie reprezentanci Koła nr 7, miejsca z pełnego protokołu OM. Nie wliczać do GPx Koła. Źródło podaje punkty za ryby bez jednostki masy; zachowano oryginalną jednostkę.",
+              "cells": [
+                "39",
+                "Lipski Henryk",
+                "C",
+                "9",
+                "13140",
+                "0",
+                "6,0"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Wilk",
+              "source": "Wilk Paweł",
+              "round_key": "T2",
+              "placing": 48,
+              "weight_g": null,
+              "points": 9245,
+              "point_label": "Punkty za ryby",
+              "note": "Wyłącznie reprezentanci Koła nr 7, miejsca z pełnego protokołu OM. Nie wliczać do GPx Koła. Źródło podaje punkty za ryby bez jednostki masy; zachowano oryginalną jednostkę.",
+              "cells": [
+                "48",
+                "Wilk Paweł",
+                "C",
+                "10",
+                "9245",
+                "0",
+                "7,0"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "classifications": [
