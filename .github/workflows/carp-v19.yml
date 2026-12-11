@@ -893,6 +893,7 @@ jobs:
               assert s.count(a)==1,(a,s.count(a))
               s=s.replace(a,b,1)
           replace("const VERSION='18'","const VERSION='19'")
+          replace("case'deltimer':if(confirm('Usunąć minutnik?')){state.timers=state.timers.filter(x=>x.id!==id);save();render()}break;","case'deltimer':state.timers=state.timers.filter(x=>x.id!==id);save();render();break;")
           replace('data-bait-mode="daily">Najlepsza dnia</button>','data-bait-mode="daily" class="primary">KULKA DNIA!</button>')
           replace('data-bait-mode="random">Los</button>','data-bait-mode="random">NA FARTA!</button>')
           # Use a genuine CC0 recording, trimmed to its loudest continuous 1.65s.
@@ -910,12 +911,14 @@ jobs:
           peak=max(abs(x) for x in clip)
           assert peak>100
           scale=31000/peak
+          initial_rms=math.sqrt(sum((x*scale)**2 for x in clip)/len(clip))/32768
+          drive=max(1,min(12,.20/max(initial_rms,.001)))
           for i,x in enumerate(clip):
               # Short fades avoid clicks at the beginning/end, but retain the mechanical attack.
               env=min(1,(i+1)/120,(len(clip)-i)/240)
-              clip[i]=round(x*scale*env)
+              clip[i]=round(31000*math.tanh(x*scale*drive/31000)*env)
           rms=math.sqrt(sum(x*x for x in clip)/len(clip))/32768
-          assert rms>.025,rms
+          assert rms>.10,rms
           if sys.byteorder!='little':clip.byteswap()
           encoded=base64.b64encode(clip.tobytes()).decode()
           a=s.index('function playReelDrag(volume) {')
@@ -1101,7 +1104,7 @@ jobs:
               page.locator("[data-action=testtimer]").click()
               page.wait_for_function("window.audioPeaks.length>0")
               assert page.evaluate('REEL_RECORDING_PCM.length>100000&&reelRecordingBuffer.buffer.sampleRate===24000&&reelRecordingBuffer.buffer.length===39600')
-              assert page.evaluate('Math.max(...window.audioPeaks)')>.1
+              page.wait_for_function('Math.max(...window.audioPeaks)>.1',timeout=4000)
               print("Rolka recorded audio waveform peak",page.evaluate("Math.max(...window.audioPeaks)"))
               page.wait_for_timeout(1900)
               page.evaluate("window.audioPeaks=[];state.timers[0].end=Date.now()+1000;save()")
@@ -1340,6 +1343,21 @@ jobs:
                     const r=b.getBoundingClientRect(),s=b.querySelector('strong'),t=b.querySelector('small'),a=s.getBoundingClientRect(),z=t.getBoundingClientRect();
                     return a.left>=r.left-1&&a.right<=r.right+1&&a.top>=r.top-1&&z.bottom<=r.bottom+1&&parseFloat(getComputedStyle(s).fontSize)>=12;
                   })"""),(width,height)
+              page.set_viewport_size({"width":390,"height":844})
+              dialogs=[]
+              def unexpected_dialog(d):
+                  dialogs.append(d.message)
+                  d.dismiss()
+              page.on("dialog",unexpected_dialog)
+              timer_count=page.evaluate("state.timers.length")
+              assert timer_count>0
+              page.locator('[data-action=deltimer]').first.click()
+              page.wait_for_function("state.timers.length==="+str(timer_count-1))
+              assert not dialogs,dialogs
+              page.reload()
+              expect(page.locator('[data-action=deltimer]')).to_have_count(timer_count-1)
+              assert not dialogs,dialogs
+              print("PASS delete timer directly without system dialog, persisted after reload")
               print("PASS V19 integrated clock with active event and all 20 keepnet buttons in portrait viewports")
               assert not errors,errors
               browser.close()
