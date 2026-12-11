@@ -173,7 +173,7 @@ function home(){
 function eventView(){main.append(calendarView(events))}
 async function pointsView(seq){
   main.append(heading('Punktacja Grand Prix Koła'));
-  const pairs=[...new Map(events.filter(e=>e.gp).map(e=>[e.event_date.slice(0,4)+'|'+e.discipline,{year:e.event_date.slice(0,4),discipline:e.discipline}])).values()].sort((a,b)=>b.year.localeCompare(a.year)||a.discipline.localeCompare(b.discipline,'pl'));
+  const pairs=[...new Map(events.filter(e=>e.gp&&Number(e.event_date.slice(0,4))>=2027).map(e=>[e.event_date.slice(0,4)+'|'+e.discipline,{year:e.event_date.slice(0,4),discipline:e.discipline}])).values()].sort((a,b)=>b.year.localeCompare(a.year)||a.discipline.localeCompare(b.discipline,'pl'));
   if(!pairs.length){main.append(empty('Zasady punktacji zostaną udostępnione po ich zatwierdzeniu przez koło.'));return;}
   const rows=await Promise.all(pairs.map(async e=>{const r=await api('/api/gp?year='+e.year+'&discipline='+encodeURIComponent(e.discipline));return [e.year,e.discipline,r.rule?.direction==='asc'?'Mniej punktów = lepsze miejsce':r.rule?.direction==='desc'?'Więcej punktów = lepsze miejsce':'Nie ustalono zasad']}));if(seq!==sequence)return;
   main.append(table(['Sezon','Dyscyplina','Kolejność punktacji'],rows),info('Tabela pokazuje zapisane zasady kolejności. Szczegółowe regulaminy i sposób przyznawania punktów wymagają zatwierdzenia przez koło.'));
@@ -264,6 +264,7 @@ async function gpView(seq){
       for(const c of r.archive){if(c.category)detail.append(heading(c.category,'h4'));detail.append(table(c.headers,c.rows.map(x=>[...(x.display_cells||x.cells),x.player_id]),c.headers.length,c.rows.map(x=>x.placing)),info(c.note));}
       return;
     }
+    if(Number(r.year)<2027){detail.append(info('Brak opublikowanej klasyfikacji archiwalnej. Automatyczne podliczanie GPx od sezonu 2027.'),heading('Zawody cyklu','h4'),...r.rounds.map(e=>box('actions',n('span',eventName(e)),button('Wyniki',()=>showResults(e.id)))));return;}
     if(!r.rule)detail.append(n('p','Nie ustalono zasad kolejności punktowej – tabela nie jest klasyfikacją końcową.',{class:'notice'}));
     detail.append(table(['Miejsce','Zawodnik','Punkty','Starty'],r.rows.map(x=>[x.placing,x.first_name+' '+x.last_name,x.points,x.starts,x.player_id]),4),heading('Zawody cyklu','h4'),...r.rounds.map(e=>box('actions',n('span',eventName(e)),button('Wyniki',()=>showResults(e.id)))));
   }catch(e){if(t===ticket)detail.replaceChildren(n('p',e.message,{class:'error'}))}}
@@ -386,7 +387,7 @@ async function adminView(tab,seq,eventId){
     })):empty('Brak oczekujących zgłoszeń.')));
     root.append(box('card',heading('Powiązane konta','h3'),table(['Zawodnik','Status konta'],roster.filter(p=>p.account_id).map(p=>[p.first_name+' '+p.last_name,p.active?'Aktywne':'Nieaktywne'])),button('Zarządzaj kontami w bazie zawodników',()=>render('admin',{tab:'players'}))));
   }else if(tab==='gp'){
-    root.append(box('card',heading('Zasady klasyfikacji rocznej','h3'),n('p','Punkty są wprowadzane przy klasyfikacji końcowej. Ustal kierunek dopiero po potwierdzeniu zasad danej dyscypliny i sezonu.',{class:'notice'}),form([field('Rok',input('year',new Date().getFullYear(),'number',true)),field('Dyscyplina',input('discipline','','text',true)),field('Kolejność',select('direction',[['asc','Mniej punktów = lepsze miejsce'],['desc','Więcej punktów = lepsze miejsce']]))],'Zapisz',async b=>{await api('/api/admin/gp-rule',{...b,year:Number(b.year)})})));
+    root.append(box('card',heading('Zasady klasyfikacji rocznej','h3'),n('p','Do 2026 r. wyłącznie opublikowane klasyfikacje archiwalne. Od sezonu 2027 punkty są sumowane po ustaleniu zasad danej dyscypliny.',{class:'notice'}),form([field('Rok',input('year',Math.max(2027,new Date().getFullYear()),'number',true)),field('Dyscyplina',input('discipline','','text',true)),field('Kolejność',select('direction',[['asc','Mniej punktów = lepsze miejsce'],['desc','Więcej punktów = lepsze miejsce']]))],'Zapisz',async b=>{await api('/api/admin/gp-rule',{...b,year:Number(b.year)})})));
   }else{
     const rows=await api('/api/admin/events');if(seq!==sequence)return;
     const es=select('event_id',[['','Nowe zawody'],...rows.map(e=>[e.id,eventName(e)])],eventId||'');

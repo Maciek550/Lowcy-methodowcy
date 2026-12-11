@@ -8,7 +8,7 @@ const archiveImport=require('./archive-import.cjs');
 const historical=require('./historical.cjs');
 const historicalEvents=require('./historical-events.cjs');
 const archiveNext=require('./archive-next.cjs');
-const VERSION='PZW7 0.1.34';
+const VERSION='PZW7 0.1.35';
 const hash=v=>createHash('sha256').update(v).digest('hex');
 const fail=(message,status=400)=>{throw Object.assign(new Error(message),{status})};
 const str=(v,max=200,required=true)=>{
@@ -187,15 +187,18 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
       ORDER BY CASE WHEN r.round_key='overall' THEN 0 ELSE 1 END,r.round_key,r.placing IS NULL,r.placing,p.last_name,p.first_name`,id).map(r=>({...r,display_name:r.source_name?historicalEvents.approvedDisplay([r.source_name],r.first_name,r.last_name)?.[0]:null}))};
   }
   function gp(year,discipline){
+    const rounds=all(`SELECT e.id,e.title,e.event_date FROM pzw7_player_events e JOIN pzw7_event_meta m ON m.event_id=e.id
+      WHERE m.gp=1 AND e.status='finished' AND substr(e.event_date,1,4)=? AND e.discipline=? ORDER BY e.event_date`,String(year),discipline);
+    const archive=historical.classifications(db,year,discipline);
+    if(year<2027)return {year,discipline,rule:null,rounds,rows:[],archive};
     const rule=get('SELECT direction FROM pzw7_gp_rules WHERE year=? AND discipline=?',year,discipline)||null;
     const rows=all(`SELECT p.id AS player_id,p.first_name,p.last_name,SUM(g.points) points,COUNT(*) starts
        FROM pzw7_gp_points g JOIN pzw7_players p ON p.id=g.player_id JOIN pzw7_player_events e ON e.id=g.event_id
        JOIN pzw7_event_meta m ON m.event_id=e.id WHERE m.gp=1 AND e.status='finished' AND substr(e.event_date,1,4)=? AND e.discipline=?
        GROUP BY p.id,p.first_name,p.last_name ORDER BY p.last_name,p.first_name`,String(year),discipline);
-    const rounds=all(`SELECT e.id,e.title,e.event_date FROM pzw7_player_events e JOIN pzw7_event_meta m ON m.event_id=e.id
-      WHERE m.gp=1 AND e.status='finished' AND substr(e.event_date,1,4)=? AND e.discipline=? ORDER BY e.event_date`,String(year),discipline);
+
     if(rule){rows.sort((a,b)=>(rule.direction==='asc'?1:-1)*(a.points-b.points)||a.last_name.localeCompare(b.last_name,'pl'));let last=null,place=0;rows.forEach((r,i)=>{if(last!==r.points){place=i+1;last=r.points}r.placing=place})}
-    return {year,discipline,rule,rounds,rows,archive:historical.classifications(db,year,discipline)};
+    return {year,discipline,rule,rounds,rows,archive};
   }
   const staticFiles={'/':['index.html','text/html; charset=utf-8'],'/app.js':['app.js','text/javascript; charset=utf-8'],'/style.css':['style.css','text/css; charset=utf-8'],'/admin-players.js':['admin-players.js','text/javascript; charset=utf-8'],'/icon.svg':['icon.svg','image/svg+xml'],'/logo.avif':['logo.avif','image/avif'],'/favicon.ico':['logo.avif','image/avif'],'/manifest.webmanifest':['manifest.webmanifest','application/manifest+json; charset=utf-8'],'/pwa-192.png':['pwa-192.png','image/png'],'/pwa-512.png':['pwa-512.png','image/png'],'/pwa-maskable-512.png':['pwa-maskable-512.png','image/png'],'/sw.js':['sw.js','text/javascript; charset=utf-8'],'/pwa-install.js':['pwa-install.js','text/javascript; charset=utf-8']};
   const handler=async(req,res)=>{
@@ -336,7 +339,7 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
             return send(200,{ok:true});
           }
           if(p==='/api/admin/gp-rule'){
-            const year=num(b.year,1900),discipline=str(b.discipline,100),direction=str(b.direction,4);
+            const year=num(b.year,2027),discipline=str(b.discipline,100),direction=str(b.direction,4);
             if(!['asc','desc'].includes(direction))fail('Wybierz kierunek punktacji.');
             run('INSERT INTO pzw7_gp_rules VALUES(?,?,?) ON CONFLICT(year,discipline) DO UPDATE SET direction=excluded.direction',year,discipline,direction);return send(200,{ok:true});
           }
