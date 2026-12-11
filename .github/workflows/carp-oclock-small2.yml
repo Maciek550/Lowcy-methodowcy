@@ -2,7 +2,7 @@ name: Carp O'CLOCK SMALL2
 on:
   push:
     branches: [carp-oclock-small2]
-    paths: ['carp-release/Carp-OCLOCK-V1.02.zip']
+    paths: ['carp-release/Carp-OCLOCK-V1.02.zip', '.github/workflows/carp-oclock-small2.yml']
 permissions:
   contents: read
 concurrency: carp-oclock-production
@@ -21,10 +21,14 @@ jobs:
           command -v sshpass || sudo apt-get -qq install -y sshpass
           mkdir -p ~/.ssh
           ssh-keyscan -T 15 -t ed25519 s3.small.pl > ~/.ssh/known_hosts 2>/dev/null
+          echo 'Sprawdzam klucz serwera SSH'
+          ssh-keygen -lf ~/.ssh/known_hosts -E sha256
           test "$(ssh-keygen -lf ~/.ssh/known_hosts -E sha256 | awk '{print $2}')" = 'SHA256:mr4Xcr1WrWoINIWGI2KwI3c/KI94+L2hL4FVeCsphh8'
           peer=lowcymethodowcy@s3.small.pl
+          echo 'Łączę się z SMALL2'
           tmp=$(sshpass -e ssh "$peer" 'mktemp -d "$HOME/.carp-release.XXXXXXXX"')
-          [[ "$tmp" =~ ^/usr/home/lowcymethodowcy/\.carp-release\.[[:alnum:]]+$ ]]
+          echo "Katalog instalacyjny: $tmp"
+          [[ "$tmp" =~ ^/(usr/)?home/lowcymethodowcy/\.carp-release\.[[:alnum:]]+$ ]]
           sshpass -e scp carp-release/Carp-OCLOCK-V1.02.zip "$peer:$tmp/release.zip"
           sshpass -e ssh "$peer" "bash -s -- '$tmp'" <<'REMOTE'
           set -euo pipefail
@@ -32,7 +36,8 @@ jobs:
           unzip -qo release.zip
           domain=carp-oclock.lowcymethodowcy.smallhost.pl
           web="$HOME/domains/$domain/public_html"
-          test "$(realpath "$web")" = "$web"
+          echo "Katalog domeny: $web -> $(realpath "$web")"
+          test "$(realpath "$web")" = "$(realpath "$HOME")/domains/$domain/public_html"
           if [[ -f "$web/index.html" && ! -L "$web/index.html" ]] && grep -Fq "<title>$domain - strona hostowana na SMALL.PL" "$web/index.html" && [[ -z "$(find "$web" -mindepth 1 -maxdepth 1 ! -name index.html -print -quit)" ]]; then
             cp -p "$web/index.html" default-index.html
             mv "$web/index.html" original-index.html
