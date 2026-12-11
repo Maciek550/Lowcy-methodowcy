@@ -243,7 +243,13 @@ async function resultsView(selected,seq){
           headers=['Miejsce','Zawodnik',...(hasPoints?[items.find(x=>x.point_label)?.point_label||'Punkty']:[]),'Waga',...(hasNote?['Uwagi']:[])];
           rows=items.map(x=>[x.placing,x.display_name||x.source_name||x.first_name+' '+x.last_name,...(hasPoints?[x.historical_points]:[]),weight(x.weight_g),...(hasNote?[x.historical_note||'']:[]),x.player_id]);
         }else rows=items.map(x=>[x.placing,x.first_name+' '+x.last_name,weight(x.weight_g),x.player_id]);
-        appendSection(round==='overall'?'Klasyfikacja końcowa':roundLabel(round),table(headers,rows,headers.length),/^T\d+$/.test(round));
+        appendSection(round==='overall'?(r.club_classification?'Klasyfikacja końcowa – otwarta':'Klasyfikacja końcowa'):roundLabel(round),table(headers,rows,headers.length),/^T\d+$/.test(round));
+        if(round==='overall'&&r.club_classification){
+          const club=r.club_classification,headers=['Miejsce','Zawodnik','Miejsce open','Suma waga'];
+          appendSection('Klasyfikacja Koła nr 7',table(headers,club.rows.map(x=>[x.placing,x.first_name+' '+x.last_name,x.open_placing,weight(x.weight_g),x.player_id]),headers.length,club.rows.map(x=>x.placing)),false);
+          if(!club.complete)resultBody.append(info('Klasyfikacja niepełna – potwierdzone miejsca 1–3. Pozostałe miejsca oczekują na protokół kołowy. Waga i miejsce open pochodzą z pełnego protokołu zawodów.'));
+          resultBody.append(n('a','Źródło klasyfikacji kołowej',{href:club.source_url,target:'_blank',rel:'noopener noreferrer'}));
+        }
       }
       if(!r.rows.length)resultBody.append(empty('Brak opublikowanych pozycji.'));
     }catch(e){if(seq===sequence&&token===generation)resultBody.replaceChildren(n('p',e.message,{class:'error'}))}
