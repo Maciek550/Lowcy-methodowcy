@@ -17254,6 +17254,72 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2025-06-28-halinow-okreg-method",
+      "title": "II Zawody Towarzyskie OM Method Feeder – Halinów – reprezentanci Koła 7",
+      "event_date": "2025-06-28",
+      "venue": "Halinów",
+      "discipline": "Method feeder",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-8535.pdf",
+      "gp": false,
+      "note": "Wyłącznie reprezentanci Koła nr 7 Warszawa Ochota; zachowano rzeczywiste miejsca z pełnego protokołu OM. Jednostka źródłowa: punkty za ryby, bez oznaczenia gramów. Nie naliczać GPx Koła.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – reprezentanci Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Sektor",
+            "Stanowisko",
+            "Pkt za ryby",
+            "Pkt karne",
+            "Pkt sekt."
+          ],
+          "rows": [
+            {
+              "first_name": "Henryk",
+              "last_name": "Lipski",
+              "source": "Lipski Henryk",
+              "round_key": "overall",
+              "placing": 8,
+              "weight_g": null,
+              "points": 12560,
+              "point_label": "Punkty za ryby",
+              "note": "Wyłącznie reprezentanci Koła nr 7 Warszawa Ochota; zachowano rzeczywiste miejsca z pełnego protokołu OM. Jednostka źródłowa: punkty za ryby, bez oznaczenia gramów. Nie naliczać GPx Koła.",
+              "cells": [
+                "8",
+                "Lipski Henryk",
+                "E",
+                "5",
+                "12560",
+                "0",
+                "2,0"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Fabisiak Maciej",
+              "round_key": "overall",
+              "placing": 10,
+              "weight_g": null,
+              "points": 8540,
+              "point_label": "Punkty za ryby",
+              "note": "Wyłącznie reprezentanci Koła nr 7 Warszawa Ochota; zachowano rzeczywiste miejsca z pełnego protokołu OM. Jednostka źródłowa: punkty za ryby, bez oznaczenia gramów. Nie naliczać GPx Koła.",
+              "cells": [
+                "10",
+                "Fabisiak Maciej",
+                "C",
+                "7",
+                "8540",
+                "0",
+                "2,0"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "classifications": [
