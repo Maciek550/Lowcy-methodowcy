@@ -1,0 +1,661 @@
+name: Carp V1.11 home keepnets and bait colours
+on:
+  push:
+    branches: [carp-oclock-small2]
+    paths: ['.github/workflows/carp-home.yml']
+permissions:
+  contents: read
+concurrency: carp-oclock-production
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and verify ringtone in Chrome
+        run: |
+          set -euo pipefail
+          unzip -q carp-release/Carp-OCLOCK-V1.02.zip
+          cd Carp-OCLOCK-1.02
+          patch -p1 < ../carp-release/V1.03-rolka.patch
+          mkdir ../legacy && cp public/{app.js,index.html,sw.js} ../legacy/
+          patch -p1 < ../carp-release/V1.04-card.patch
+          patch -p1 < ../carp-release/V1.05-calendar.patch
+          patch -p1 < ../carp-release/V1.06-refresh.patch
+          (cd public && sha256sum app.js index.html sw.js) > ../old.sha
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('public/app.js')
+          s=p.read_text()
+          def replace(a,b):
+              global s
+              assert s.count(a)==1, (a,s.count(a))
+              s=s.replace(a,b,1)
+          replace("const VERSION='1.06'","const VERSION='1.07'")
+          replace("async function unlock(){try{audio??=new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')await audio.resume()}catch{}}", """function refreshAudioStatus(){
+            const b=document.getElementById('audioStatus');
+            if(!b)return;
+            b.hidden=!user||user.mustChange;
+            const muted=Number(state?.settings.volume??70)<=0;
+            b.textContent=muted?'Głośność 0% — ustaw w Profilu':audio?.state==='running'?'Dźwięk aktywny · test':'Dźwięk nieaktywny — włącz i przetestuj';
+          }
+          async function unlock(){
+            try{
+              if(!audio||audio.state==='closed'){
+                audio=new (window.AudioContext||window.webkitAudioContext)();
+                audio.addEventListener('statechange',refreshAudioStatus);
+              }
+              if(audio.state!=='running')await Promise.race([audio.resume(),new Promise(resolve=>setTimeout(resolve,700))]);
+              return audio.state==='running';
+            }catch(e){console.warn('Carp audio:',e);return false}
+            finally{refreshAudioStatus()}
+          }""")
+          replace("function sound(kind=state?.settings.sound||'beep',label='',volume=state?.settings.volume??70){if(kind==='silent')return;try{", "async function sound(kind=state?.settings.sound||'beep',label='',volume=state?.settings.volume??70){if(kind==='silent')return true;volume=Math.max(0,Math.min(100,Number(volume)||0));if(!volume)return false;try{")
+          replace("speechSynthesis.speak(u);return}if(!audio||audio.state!=='running')return;if(kind==='rolka'){playReelDrag(volume);return}","speechSynthesis.speak(u);return true}if(!await unlock())return false;if(kind==='rolka'){playReelDrag(volume);return true}")
+          replace("t+=d+.09}}catch{}}","t+=d+.09}return true}catch(e){console.warn('Carp sound:',e);return false}}")
+          replace("function signal(label,kind,vol){sound(kind,label,vol);if(state?.settings.vibrate)navigator.vibrate?.([120,70,120]);toast(label)}","function signal(label,kind,vol){if(state?.settings.vibrate)navigator.vibrate?.([120,70,120]);toast(label);void sound(kind,label,vol).then(ok=>{if(!ok)toast(label+' • '+(Number(vol??state?.settings.volume??70)<=0?'Głośność 0% — zmień w Profilu':'Brak dźwięku — kliknij Włącz dźwięk i sprawdź głośność urządzenia.'))})}")
+          replace("if(locked&&b.dataset.action!=='lock'){return}","if(locked&&!['lock','audioenable'].includes(b.dataset.action)){return}")
+          replace("case'test':signal('Test alarmu',state.settings.sound);break;","case'audioenable':signal('Test dźwięku',state.timers.find(x=>x.sound&&x.sound!=='silent')?.sound||(state.settings.sound==='silent'?'rolka':state.settings.sound));break;case'testtimer':if(t)signal('Test dzwonka • '+t.name,t.sound);break;case'test':signal('Test alarmu',state.settings.sound);break;")
+          replace("</select></label></div><button data-action=\"edittimer\"","</select><button type=\"button\" data-action=\"testtimer\" data-id=\"${esc(t.id)}\" aria-label=\"Test dzwonka – ${esc(t.name)}\" style=\"padding:4px 8px;min-height:0\" ${locked?'disabled':''}>▶ Test</button></label></div><button data-action=\"edittimer\"")
+          replace("timer.sound = selector.value;\n  save();","timer.sound = selector.value;\n  save();\n  if(timer.sound!=='silent')signal('Test dzwonka • '+timer.name,timer.sound);")
+          replace("document.addEventListener('change', event => {","document.addEventListener('pointerdown',()=>{if(user)void unlock()},{capture:true,passive:true});\ndocument.addEventListener('keydown',()=>{if(user)void unlock()},{capture:true});\ndocument.addEventListener('change', event => {")
+          replace("setInterval(()=>{updateTimers();updateAlarms();updateCompetition()},200)","setInterval(()=>{updateTimers();updateAlarms();updateCompetition();refreshAudioStatus()},200)")
+          p.write_text(s)
+          p=Path('public/index.html')
+          s=p.read_text()
+          assert s.count('1.06')==3
+          s=s.replace('1.06','1.07')
+          assert s.count('</header><main')==1
+          s=s.replace('</header><main','<button id="audioStatus" hidden data-action="audioenable" style="width:100%;margin-top:5px;font-size:12px;padding:5px 8px">Włącz dźwięk</button></header><main')
+          p.write_text(s)
+          p=Path('public/sw.js')
+          s=p.read_text()
+          assert 'carp-minutnik-1.06' in s
+          p.write_text(s.replace('1.06','1.07'))
+          PY
+          (cd public && sha256sum app.js index.html sw.js style.css) > ../old.sha
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('public/app.js')
+          s=p.read_text()
+          def replace(a,b):
+              global s
+              assert s.count(a)==1,(a,s.count(a))
+              s=s.replace(a,b,1)
+          replace("const VERSION='1.07'","const VERSION='1.09'")
+          replace("volume:70,sound:'rolka'","volume:100,sound:'rolka'")
+          replace("selectedEvent=state.eventId}tab=", "if(!state.settings.louderV109){if(state.settings.volume===70)state.settings.volume=100;if(state.settings.theme==='carp')state.settings.theme='girls';state.settings.louderV109=true;save()}selectedEvent=state.eventId}tab=")
+          replace("gain.gain.value = volume / 100;", """let peak=0;
+            for(const sample of samples)peak=Math.max(peak,Math.abs(sample));
+            if(peak>0)for(let i=0;i<samples.length;i++)samples[i]*=.95/peak;
+            gain.gain.value = volume / 100;""")
+          replace("volume/100*.24","volume/100*.78")
+          replace("u.lang='pl-PL';u.volume=volume/100;speechSynthesis.speak(u);", """u.lang='pl-PL';u.volume=volume/100;u.rate=.92;u.pitch=.95;
+            const voices=polishVoices();
+            const preferred=voices.find(v=>v.voiceURI===state?.settings.voiceURI)||voices.find(v=>/zofia|agnieszka|ewa|paulina|magda|maja|female|polish.*woman/i.test(v.name))||voices[0];
+            if(preferred)u.voice=preferred;
+            speechSynthesis.speak(u);""")
+          replace("function signal(label,kind,vol){","const TIMER_VOICE='Nie śpij, robak się utopił, trzeba przerzucić.';\nfunction signal(label,kind,vol,spokenText=label){")
+          replace("void sound(kind,label,vol).then","void sound(kind,spokenText,vol).then")
+          replace("signal(t.name+' • '+(t.running?'kolejny cykl':'koniec'),t.sound)","signal(t.name+' • '+(t.running?'kolejny cykl':'koniec'),t.sound,undefined,TIMER_VOICE)")
+          replace("signal('Test dzwonka • '+t.name,t.sound)","signal('Test dzwonka • '+t.name,t.sound,undefined,TIMER_VOICE)")
+          replace("signal('Test dzwonka • '+timer.name,timer.sound)","signal('Test dzwonka • '+timer.name,timer.sound,undefined,TIMER_VOICE)")
+          replace("signal('Test alarmu',state.settings.sound)","signal('Test alarmu',state.settings.sound,undefined,TIMER_VOICE)")
+          replace("signal('Test dźwięku',state.timers.find(x=>x.sound&&x.sound!=='silent')?.sound||(state.settings.sound==='silent'?'rolka':state.settings.sound))","signal('Test dźwięku',state.timers.find(x=>x.sound&&x.sound!=='silent')?.sound||(state.settings.sound==='silent'?'rolka':state.settings.sound),undefined,TIMER_VOICE)")
+          replace("$('#wallpaper').style.backgroundImage=", "document.body.classList.toggle('photo-theme',/girl|vip-sunset/.test(th));$('#wallpaper').style.backgroundImage=")
+          replace("function timerView(){return "+chr(96)+"<div class=\"hero\">","function timerView(){return wallpaperView()+netsShortcut()+"+chr(96)+"<div class=\"hero\">")
+          replace("function catchStats(){", """function polishVoices(){return typeof speechSynthesis==='undefined'?[]:speechSynthesis.getVoices().filter(v=>/^pl(?:-|_)/i.test(v.lang)||v.lang==='pl')}
+          function voiceOptions(){
+            return '<option value="">Automatyczny polski głos</option>'+polishVoices().map(v=>'<option value="'+esc(v.voiceURI)+'" '+(state.settings.voiceURI===v.voiceURI?'selected':'')+'>'+esc(v.name)+'</option>').join('');
+          }
+          function wallpaperView(){
+            const theme=themes.find(x=>x[0]===state.settings.theme)||themes[0];
+            return '<section class="wall-card" aria-label="Tapeta"><img src="assets/'+theme[0]+'.webp" alt="'+esc(theme[1])+'"><div class="wall-controls"><button data-action="wallprev" aria-label="Poprzednia tapeta">‹</button><span>'+esc(theme[1])+'</span><button data-action="wallnext" aria-label="Następna tapeta">›</button></div></section>';
+          }
+          function netFish(net){return state.catches.filter(c=>(c.caught??c.weight>0)&&c.net===net)}
+          function netWeight(fish){return fish.reduce((sum,c)=>sum+Number(c.weight||0),0)}
+          function kgLabel(grams){return (grams/1000).toLocaleString('pl-PL',{maximumFractionDigits:3})+' kg'}
+          function netsShortcut(){
+            const left=netFish('left'),right=netFish('right');
+            return '<button class="nets-shortcut" data-action="opennets"><span>LEWA · '+kgLabel(netWeight(left))+' / '+left.length+' szt.</span><strong>＋ Siatki</strong><span>PRAWA · '+kgLabel(netWeight(right))+' / '+right.length+' szt.</span></button>';
+          }
+          function netsView(){
+            const left=netFish('left'),right=netFish('right'),all=[...left,...right];
+            const column=(id,name,fish)=>'<div class="net-column" data-net="'+id+'"><h3>'+name+'</h3><div class="net-total" data-net-total="'+id+'">'+kgLabel(netWeight(fish))+'</div><div class="net-count" data-net-count="'+id+'">'+fish.length+' szt.</div><small class="net-last">Ostatnia: '+(fish.length?new Date(fish[0].at).toLocaleTimeString('pl-PL'):'—')+'</small><div class="net-weights">'+Array.from({length:10},(_,i)=>'<button data-action="netcatch" data-net="'+id+'" data-kg="'+(i+1)+'" aria-label="'+name+', dodaj '+(i+1)+' kg"><strong>＋ '+(i+1)+' kg</strong><small>'+fish.filter(c=>c.weight===(i+1)*1000).length+' szt.</small></button>').join('')+'</div></div>';
+            return '<section class="panel nets-panel"><div class="kicker">REJESTR RYB</div><div class="net-grand"><h2>Obie siatki</h2><strong id="net-grand-weight">'+kgLabel(netWeight(all))+'</strong><span id="net-grand-count">'+all.length+' szt.</span></div><div class="net-columns">'+column('left','SIATKA LEWA',left)+column('right','SIATKA PRAWA',right)+'</div><p class="net-hint">Jedno kliknięcie = jedna ryba. Waga i godzina zapisują się automatycznie.</p></section>';
+          }
+          function catchStats(){""")
+          replace("return "+chr(96)+"<section class=\"panel\"><div class=\"kicker\">DZISIAJ I HISTORIA","return netsView()+"+chr(96)+"<section class=\"panel\"><div class=\"kicker\">DZISIAJ I HISTORIA")
+          replace("esc(c.rod)} · ","esc(c.net==='left'?'Siatka lewa':c.net==='right'?'Siatka prawa':c.rod||'Bez siatki')} · ")
+          replace("<label>Głośność aplikacji</label>","<label>Głos komunikatu (polski)</label><select id=\"voiceURI\">"+chr(36)+"{voiceOptions()}</select><small>Dostępne głosy zależą od telefonu lub przeglądarki.</small><label>Głośność aplikacji</label>")
+          replace("case'catch':modal(", """case'opennets':tab='stats';render();break;case'wallprev':case'wallnext':{let i=themes.findIndex(x=>x[0]===state.settings.theme);state.settings.theme=themes[(i+(a==='wallprev'?-1:1)+themes.length)%themes.length][0];save();applyTheme();render();break}case'netcatch':{const net=b.dataset.net,kg=Number(b.dataset.kg);if(!['left','right'].includes(net)||!Number.isInteger(kg)||kg<1||kg>10)break;state.catches.unshift({id:uid(),at:Date.now(),rod:net==='left'?'Siatka lewa':'Siatka prawa',net,caught:true,weight:kg*1000,bait:''});save();render();toast((net==='left'?'Lewa':'Prawa')+' siatka • +'+kg+' kg');break}case'catch':modal(""")
+          replace("+field('Waga ryby (g; 0 = nieznana)'", "+'<label>Siatka</label><select name=\"net\"><option value=\"left\">Lewa</option><option value=\"right\">Prawa</option></select>'+field('Waga ryby (g; 0 = nieznana)'")
+          replace("caught,weight,bait:f.get('bait')","caught,weight,net:caught?f.get('net'):null,bait:f.get('bait')")
+          replace("else if(id==='vibrate')","else if(id==='voiceURI')s.voiceURI=e.target.value;else if(id==='vibrate')")
+          replace("document.addEventListener('pointerdown',","if(typeof speechSynthesis!=='undefined')speechSynthesis.addEventListener('voiceschanged',()=>{const el=$('#voiceURI');if(el&&state)el.innerHTML=voiceOptions()});\ndocument.addEventListener('pointerdown',")
+          p.write_text(s)
+          p=Path('public/index.html')
+          s=p.read_text().replace('1.07','1.09').replace('href="style.css"','href="style.css?v=1.09"')
+          assert s.count('>Dziennik<')==1
+          p.write_text(s.replace('>Dziennik<','>Siatki<'))
+          p=Path('public/sw.js')
+          s=p.read_text().replace('1.07','1.09')
+          assert s.count("'./style.css'")==1
+          p.write_text(s.replace("'./style.css'","'./style.css?v=1.09'"))
+          p=Path('public/style.css')
+          with p.open('a') as f:
+              f.write("""
+          /* V1.09: visible photo themes and two independent keepnets. */
+          .photo-theme{--glass:rgba(9,24,26,.73)}
+          .photo-theme .panel{backdrop-filter:none}
+          .photo-theme .hero{background:linear-gradient(140deg,#12312ebd,#071d20c7)}
+          .wall-card{position:relative;margin:0 0 10px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#071819b3}
+          .wall-card img{display:block;width:100%;height:clamp(125px,25vh,220px);object-fit:contain;object-position:center}
+          .wall-controls{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:3px 6px;background:#081b1ee8}
+          .wall-controls button{min-height:34px;padding:0 15px;font-size:23px}
+          .wall-controls span{font-size:12px;font-weight:650;color:var(--gold)}
+          .nets-shortcut{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:7px;width:100%;margin-bottom:10px;padding:8px 6px}
+          .nets-shortcut span{font-size:11px;line-height:1.3}
+          .nets-shortcut strong{color:var(--gold);font-size:13px}
+          .net-grand{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+          .net-grand h2{flex:1;margin:0;font-size:18px}
+          .net-grand strong{color:var(--gold);font-size:23px;font-variant-numeric:tabular-nums}
+          .net-grand span{font-size:13px}
+          .net-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+          .net-column{padding:9px 6px;border:1px solid #78c9b380;border-radius:12px;min-width:0;background:#0b3028d9;text-align:center}
+          .net-column[data-net=right]{background:#263044d9;border-color:#96b9e980}
+          .net-column h3{margin:0 0 5px;font-size:12px;letter-spacing:.04em}
+          .net-total{font-weight:800;font-size:clamp(21px,5.5vw,32px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+          .net-count{font-size:14px;font-weight:700;margin:3px 0}
+          .net-last{display:block;font-size:10px;min-height:27px}
+          .net-weights{display:grid;grid-template-columns:1fr;gap:4px}
+          .net-weights button{display:flex;justify-content:space-between;align-items:center;gap:4px;min-height:44px;padding:5px 8px;background:#1f5142;border-color:#78c9b350;white-space:nowrap}
+          .net-column[data-net=right] .net-weights button{background:#324a6e;border-color:#96b9e950}
+          .net-weights button strong{font-size:15px}
+          .net-weights button small{font-size:11px}
+          .net-hint{margin:10px 0 0;font-size:11px;text-align:center}
+          .locked .wall-controls button,.locked .nets-shortcut{pointer-events:none;opacity:.5}
+          @media(min-width:700px){.wall-card img{height:220px}.net-column{padding:12px}.net-weights button{padding:7px 16px}.nets-shortcut span{font-size:13px}}
+          """)
+          PY
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('public/app.js')
+          s=p.read_text()
+          def replace(a,b):
+              global s
+              assert s.count(a)==1,(a,s.count(a))
+              s=s.replace(a,b,1)
+          replace("const VERSION='1.09'","const VERSION='1.10'")
+          replace('data-action="opennets"','data-tab="stats" data-action="opennets"')
+          replace("let b=e.target.closest('button');if(!b)return;await unlock();","let b=e.target.closest('button');if(!b)return;void unlock();")
+          replace("document.addEventListener('pointerdown',()=>{if(user)void unlock()},{capture:true,passive:true});","document.addEventListener('pointerdown',e=>{if(user&&e.target.closest('select'))void unlock()},{capture:true,passive:true});")
+          replace("function netFish(net){", """const BAITS=Object.freeze(['Kryl','Kałamarnica','Halibut','Mączka rybna','Wątroba','Rak','Krewetka','Mleczne białko','Kukurydza','Orzech tygrysi'].flatMap(base=>['czosnek','chili','pieprz','ananas','truskawka','śliwka','banan','wanilia','miód','tutti frutti'].map(aroma=>base+' + '+aroma)));
+          let baitBubbleTimer=null;
+          function baitSuggestion(learned=false){
+            if(learned){
+              const counts=new Map();
+              for(const c of state.catches)if(c.caught&&BAITS.includes(c.baitPick))counts.set(c.baitPick,(counts.get(c.baitPick)||0)+1);
+              if(counts.size){const max=Math.max(...counts.values()),best=[...counts].filter(x=>x[1]===max).map(x=>x[0]);return {name:best[Math.floor(Math.random()*best.length)],count:max}}
+            }
+            return {name:BAITS[Math.floor(Math.random()*BAITS.length)],count:0};
+          }
+          function baitButton(){return '<button class="primary bait-button" data-action="baitrandom">KULKA ZA DYCHĘ 🎣</button>'}
+          function showBaitCongrats(id){
+            const el=$('#baitBubble');
+            clearTimeout(baitBubbleTimer);
+            el.innerHTML='<strong>BRAWO!</strong> <button class="primary" data-action="baitpick" data-id="'+esc(id)+'">Wybierz kulkę</button>';
+            el.hidden=false;
+            baitBubbleTimer=setTimeout(()=>{el.hidden=true;el.innerHTML=''},10000);
+          }
+          function pickBait(c){
+            if(!c||!c.caught)return;
+            $('#baitBubble').hidden=true;
+            clearTimeout(baitBubbleTimer);
+            const suggested=baitSuggestion(true),selected=c.baitPick||suggested.name;
+            modal('BRAWO! Wybierz kulkę','<p>'+ (suggested.count?'Najczęściej wybierana po złowieniu ryby ('+suggested.count+' szt.): ':'Losowa propozycja: ')+'<strong>'+esc(suggested.name)+'</strong></p><label>Przynęta użyta do złowienia ryby</label><select name="baitPick" required>'+BAITS.map(name=>'<option value="'+esc(name)+'" '+(name===selected?'selected':'')+'>'+esc(name)+'</option>').join('')+'</select>',f=>{const name=f.get('baitPick');if(!BAITS.includes(name))throw Error('Wybierz kulkę z listy.');c.baitPick=name;save()});
+          }
+          function netFish(net){""")
+          replace("return wallpaperView()+netsShortcut()+","return wallpaperView()+baitButton()+netsShortcut()+")
+          replace("return netsView()+","return baitButton()+netsView()+")
+          replace("case'netcatch':{","case'baitrandom':{const pick=baitSuggestion(false);modal('KULKA ZA DYCHĘ','<p class=\"bait-result\">'+esc(pick.name)+'</p><p>Losowa propozycja z 100 kombinacji aromatów. Nie jest to zapis złowionej ryby.</p>',()=>{});break}case'baitpick':pickBait(state.catches.find(c=>c.id===id));break;case'netcatch':{")
+          replace("save();render();toast((net==='left'?'Lewa':'Prawa')+' siatka • +'+kg+' kg');break}","save();render();showBaitCongrats(state.catches[0].id);break}")
+          replace("esc(c.bait)}","esc(c.baitPick||c.bait||'')}")
+          replace("<button data-action=\"delcatch\" data-id=\"", "<div class=\"catch-actions\">"+chr(36)+"{c.caught?"+chr(96)+"<button data-action=\"baitpick\" data-id=\""+chr(36)+"{c.id}\">Kulka</button>"+chr(96)+":''}<button data-action=\"delcatch\" data-id=\"")
+          replace("Usuń</button></div>"+chr(96)+").join('')}</section><section class=\"panel\"><h2>Historia odliczania","Usuń</button></div></div>"+chr(96)+").join('')}</section><section class=\"panel\"><h2>Historia odliczania")
+          p.write_text(s)
+          for file in ['public/index.html','public/sw.js']:
+              p=Path(file)
+              s=p.read_text().replace('1.09','1.10')
+              if file.endswith('index.html'):
+                  assert '</body>' in s
+                  s=s.replace('</body>','<div id="baitBubble" hidden role="status" aria-live="polite"></div></body>')
+              p.write_text(s)
+          p=Path('public/style.css')
+          with p.open('a') as f:
+              f.write("""
+          #audioStatus{height:44px;min-height:44px;max-height:44px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+          .bait-button{width:100%;margin-bottom:10px;letter-spacing:.045em}
+          #baitBubble{position:fixed;bottom:calc(68px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:11;width:min(92vw,460px);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border:1px solid var(--gold);border-radius:14px;background:#102e27;box-shadow:0 6px 24px #0008;color:var(--gold)}
+          #baitBubble[hidden]{display:none}
+          #baitBubble strong{font-size:19px}
+          #baitBubble button{min-height:40px}
+          .bait-result{font-weight:800;font-size:26px;color:var(--gold)}
+          .catch-actions{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+          .catch-actions button{font-size:12px;padding:5px 8px}
+          """)
+          PY
+          (cd public && sha256sum app.js index.html sw.js style.css) > ../old.sha
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('public/app.js')
+          s=p.read_text()
+          def replace(a,b):
+              global s
+              assert s.count(a)==1,(a,s.count(a))
+              s=s.replace(a,b,1)
+          replace("const VERSION='1.10'","const VERSION='1.11'")
+          replace("let baitBubbleTimer=null;", """const BAIT_COLORS=['Biały','Żółty','Pomarańczowy','Różowy','Czerwony','Fioletowy','Zielony','Brązowy','Czarny','Kremowy'];
+          function baitColor(name){const i=BAITS.indexOf(name);return i<0?'':BAIT_COLORS[(Math.floor(i/10)+i%10)%BAIT_COLORS.length]}
+          function baitLabel(name){return 'Smak: '+name+(baitColor(name)?' · Kolor: '+baitColor(name):'')}
+          let baitBubbleTimer=null;""")
+          replace("esc(suggested.name)+'</strong>","esc(baitLabel(suggested.name))+'</strong>")
+          replace("+'>'+esc(name)+'</option>'","+'>'+esc(baitLabel(name))+'</option>'")
+          replace("esc(pick.name)+'</p>","esc(baitLabel(pick.name))+'</p>")
+          replace("esc(c.baitPick||c.bait||'')","esc(c.baitPick?baitLabel(c.baitPick):c.bait||'')")
+          a=s.index("function netsView(){")
+          b=s.index("\nfunction catchStats(){",a)
+          old=s[a:b]
+          line=next(x for x in old.splitlines() if "const column=" in x)
+          column=line.strip().replace("const column=(id,name,fish)=>","const netColumn=(id,name,fish)=>",1)
+          new=old.replace(line,"").replace("column('left'","netColumn('left'").replace("column('right'","netColumn('right'")
+          s=s[:a]+column+"\n"+new+s[b:]
+          replace("function timerView(){return wallpaperView()+baitButton()+netsShortcut()+","function timerContent(){return wallpaperView()+baitButton()+")
+          replace("function timerContent(){","""function timerView(){
+            return '<div class="home-layout">'+netColumn('left','SIATKA LEWA',netFish('left'))+'<div class="home-center">'+timerContent()+'</div>'+netColumn('right','SIATKA PRAWA',netFish('right'))+'</div>';
+          }
+          function timerContent(){""")
+          a=s.index('<section class="panel"><h2>Historia odliczania')
+          end=s.index("\n",a)
+          line=s[a:end]
+          assert "state.history" in line and line.endswith(chr(96)+"}")
+          s=s[:a]+chr(96)+"}"+s[end:]
+          # Remove the foreground image preview only, leaving the wallpaper and its arrows.
+          a=s.index("function wallpaperView(){")
+          b=s.index("\n}",a)+2
+          old=s[a:b]
+          assert "wall-card" in old and "wall-controls" in old
+          s=s[:a]+"""function wallpaperView(){
+            const theme=themes.find(x=>x[0]===state.settings.theme)||themes[0];
+            return '<div class="wall-controls compact-wall" aria-label="Zmiana tapety"><button data-action="wallprev" aria-label="Poprzednia tapeta">‹</button><span>'+esc(theme[1])+'</span><button data-action="wallnext" aria-label="Następna tapeta">›</button></div>';
+          }"""+s[b:]
+          p.write_text(s)
+          for file in ['public/index.html','public/sw.js']:
+              p=Path(file)
+              s=p.read_text()
+              assert '1.10' in s
+              p.write_text(s.replace('1.10','1.11'))
+          p=Path('public/style.css')
+          with p.open('a') as f:
+              f.write("""
+          /* V1.11: compact wallpaper controls and keepnets on the main screen. */
+          main:has(.home-layout){max-width:1180px;padding-inline:8px;padding-top:8px}
+          .home-layout{display:grid;grid-template-columns:clamp(64px,16vw,144px) minmax(0,1fr) clamp(64px,16vw,144px);gap:8px;align-items:start}
+          .home-center{min-width:0}
+          .compact-wall{margin:0 0 5px;padding:0 3px;border-radius:8px;background:#081b1e80}
+          .compact-wall button{min-height:28px;padding:0 10px;font-size:20px;line-height:1}
+          .home-layout>.net-column{min-width:0;padding:7px 4px}
+          .home-layout>.net-column h3{line-height:1.2;font-size:clamp(10px,2.7vw,13px)}
+          .home-layout .net-weights button{min-width:0;min-height:40px;padding:4px 2px;gap:2px;flex-direction:column;justify-content:center;line-height:1.1}
+          .home-layout .net-weights button strong{font-size:clamp(11px,3.2vw,16px)}
+          .home-layout .net-weights button small{font-size:10px}
+          .home-layout .net-total{font-size:clamp(15px,4vw,25px)}
+          .home-layout .net-count{font-size:12px}
+          .home-layout .net-last{overflow-wrap:anywhere;line-height:1.2;min-height:28px}
+          .home-center>.bait-button{font-size:clamp(12px,3.4vw,17px);padding:6px 3px;margin-bottom:5px}
+          @media(max-width:600px){
+           .home-layout{gap:4px;grid-template-columns:clamp(57px,17vw,80px) minmax(0,1fr) clamp(57px,17vw,80px)}
+           main:has(.home-layout){padding-inline:4px}
+           .home-center .panel,.home-center .hero{padding:7px}
+           .home-center .timer .digits,.big .home-center .timer .digits{font-size:clamp(26px,8.2vw,46px);letter-spacing:-.045em}
+           .home-center .quick{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+           .home-center .row{gap:3px}
+           .home-center .row button{padding:5px 3px;font-size:11px;min-height:38px;overflow-wrap:anywhere}
+           .home-center .timer .between{align-items:flex-start;gap:3px}
+           .home-center .timer .between>div{flex:1;min-width:0}
+           .home-center .timer .between>button{padding:4px;min-width:28px;min-height:35px}
+           .home-center .timer label{flex-wrap:wrap}
+           .home-center .timer select{max-width:100%;font-size:11px}
+           .home-center .timer .meta{font-size:10px}
+           .home-center .wall-controls button{padding:0 6px}
+           .home-center .wall-controls span{font-size:10px}
+           .home-center .panel>.between{flex-wrap:wrap}
+          }
+          """)
+          PY
+          node --check public/app.js
+          node tests/timer_test.cjs
+          python -m pip install -q playwright
+          export CARP_DATA_DIR="$(mktemp -d)"
+          php setup.php > "$CARP_DATA_DIR/initial"
+          php -S localhost:8765 -t public >/dev/null 2>&1 &
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright,expect
+          import os,shutil
+          from pathlib import Path
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(executable_path=shutil.which("google-chrome"),args=["--no-sandbox"])
+              page=browser.new_page(viewport={"width":360,"height":800})
+              errors=[]
+              page.on("pageerror",lambda e:errors.append(str(e)))
+              root="http://localhost:8765/"
+              api=root+"api.php?a="
+              creds=dict(x.split(": ",1) for x in (Path(os.environ["CARP_DATA_DIR"])/"initial").read_text().splitlines())
+              csrf=page.request.get(api+"state").json()["csrf"]
+              for action,payload in [("login",{"name":"Admin1","password":creds["Admin1"]}),("password",{"old":creds["Admin1"],"password":"LocalTestCalendar"})]:
+                  assert page.request.post(api+action,data=payload,headers={"X-CSRF-Token":csrf}).ok
+              page.goto(root)
+              page.locator('[data-tab=events]').click()
+              page.locator('[data-action=addevent]').click()
+              modal=page.locator('#modal')
+              modal.locator('[name=name]').fill('Kalendarz')
+              for name,date in [('start','2027-05-01T08:00'),('end','2027-05-01T14:00'),('signalAt','2027-05-01T07:50')]:
+                  modal.locator('[name='+name+']').fill(date)
+              modal.locator('[name=signalLabel]').fill('Nęcenie')
+              modal.locator('[data-action=addsignal]').click()
+              expect(modal.locator('[name=signalAt]')).to_have_count(2)
+              modal.locator('[data-action=removesignal]').last.click()
+              modal.locator('[type=submit]').click()
+              expect(modal).not_to_be_visible()
+              page.reload()
+              page.locator('[data-tab=events]').click()
+              page.locator('[data-action=editevent]').click()
+              expect(modal.locator('[name=signalAt]').first).to_have_value('2027-05-01T07:50')
+              expect(modal.locator('[name=signalLabel]').first).to_have_value('Nęcenie')
+              expect(modal.locator('[name=signalAt]')).to_have_count(4)
+              assert not errors,errors
+              browser.close()
+          PY
+      - name: Audio waveform regression in Chrome
+        run: |
+          set -euo pipefail
+          cd Carp-OCLOCK-1.02
+          export CARP_DATA_DIR="$(mktemp -d)"
+          php setup.php > "$CARP_DATA_DIR/initial"
+          php -S localhost:8767 -t public >/dev/null 2>&1 &
+          python - <<'PY'
+          import os,shutil
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright,expect
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(executable_path=shutil.which("google-chrome"),args=["--no-sandbox","--autoplay-policy=user-gesture-required"])
+              ctx=browser.new_context(viewport={"width":360,"height":800})
+              ctx.add_init_script("""(() => {
+                window.audioPeaks=[];
+                const connect=AudioNode.prototype.connect;
+                AudioNode.prototype.connect=function(target,...args){
+                  const result=connect.call(this,target,...args);
+                  if(target===this.context.destination){
+                    const a=this.context.createAnalyser();
+                    a.fftSize=1024;
+                    connect.call(this,a);
+                    const data=new Float32Array(a.fftSize);
+                    const id=setInterval(()=>{
+                      a.getFloatTimeDomainData(data);
+                      const peak=Math.max(...data.map(Math.abs));
+                      if(peak>.005)window.audioPeaks.push(peak);
+                    },20);
+                    setTimeout(()=>{clearInterval(id);try{this.disconnect(a)}catch{}},3000);
+                  }
+                  return result;
+                };
+              })()""")
+              page=ctx.new_page()
+              errors=[]
+              page.on("pageerror",lambda e: errors.append(str(e)))
+              root="http://localhost:8767/"
+              api=root+"api.php?a="
+              creds=dict(x.split(": ",1) for x in (Path(os.environ["CARP_DATA_DIR"])/"initial").read_text().splitlines())
+              csrf=page.request.get(api+"state").json()["csrf"]
+              for action,payload in [("login",{"name":"Admin1","password":creds["Admin1"]}),("password",{"old":creds["Admin1"],"password":"LocalTestAudio"})]:
+                  assert page.request.post(api+action,data=payload,headers={"X-CSRF-Token":csrf}).ok
+              page.goto(root)
+              expect(page).to_have_title("Carp O'CLOCK V1.11")
+              expect(page.locator("header")).to_contain_text("V1.11")
+              expect(page.locator("#audioStatus")).to_contain_text("nieaktywny")
+              page.locator('[data-action=quick][data-min="1"]').click()
+              sel=page.locator("select[data-timer-sound]")
+              expect(sel).to_have_value("rolka")
+              expect(page.locator("#audioStatus")).to_contain_text("aktywny")
+              page.locator("[data-action=testtimer]").click()
+              page.wait_for_function("window.audioPeaks.length>0")
+              print("Rolka real audio waveform peak",page.evaluate("Math.max(...window.audioPeaks)"))
+              page.wait_for_timeout(1900)
+              page.evaluate("window.audioPeaks=[];state.timers[0].end=Date.now()+1000;save()")
+              page.wait_for_function("state.timers[0].cycles===1")
+              page.wait_for_function("window.audioPeaks.length>0")
+              print("Automatic cycle actual signal peak",page.evaluate("Math.max(...window.audioPeaks)"))
+              page.wait_for_timeout(1900)
+              end=page.evaluate("state.timers[0].end")
+              page.reload()
+              expect(sel).to_have_value("rolka")
+              assert page.evaluate("state.timers[0].cycles")==1
+              assert page.evaluate("state.timers[0].end")==end
+              expect(page.locator("#audioStatus")).to_contain_text("nieaktywny")
+              page.locator("#audioStatus").click()
+              page.wait_for_function("window.audioPeaks.length>0")
+              expect(page.locator("#audioStatus")).to_contain_text("Dźwięk aktywny")
+              page.wait_for_timeout(1900)
+              page.evaluate("window.audioPeaks=[];state.timers[0].end=Date.now()+1000;save()")
+              page.wait_for_function("state.timers[0].cycles===2")
+              page.wait_for_function("window.audioPeaks.length>0")
+              print("Restored timer actual signal peak",page.evaluate("Math.max(...window.audioPeaks)"))
+              page.wait_for_timeout(1900)
+              page.evaluate("window.audioPeaks=[]")
+              sel.select_option("gong")
+              page.wait_for_function("window.audioPeaks.length>0")
+              assert page.evaluate("JSON.parse(localStorage['carp:user:Admin1']).timers[0].sound")=="gong"
+              page.wait_for_timeout(1500)
+              page.evaluate("window.audioPeaks=[]")
+              sel.select_option("silent")
+              page.locator("[data-action=testtimer]").click()
+              page.wait_for_timeout(400)
+              assert page.evaluate("window.audioPeaks.length")==0
+              page.evaluate("""() => {
+                  window.spoken=[];
+                  speechSynthesis.speak=u=>window.spoken.push({text:u.text,lang:u.lang,volume:u.volume,rate:u.rate,pitch:u.pitch});
+              }""")
+              phrase="Nie śpij, robak się utopił, trzeba przerzucić."
+              sel.select_option("voice")
+              page.wait_for_function("window.spoken.length===1")
+              assert page.evaluate("window.spoken[0].text")==phrase
+              assert page.evaluate("window.spoken[0].volume")==1
+              assert page.evaluate("window.spoken[0].lang")=="pl-PL"
+              page.locator("[data-action=testtimer]").click()
+              page.wait_for_function("window.spoken.length===2")
+              page.evaluate("state.timers[0].end=Date.now()+1000;save()")
+              page.wait_for_function("state.timers[0].cycles===3")
+              page.wait_for_function("window.spoken.length===3")
+              assert page.evaluate("window.spoken[2].text")==phrase
+              page.evaluate("signal('Start zawodów','voice')")
+              page.wait_for_function("window.spoken.length===4")
+              assert page.evaluate("window.spoken[3].text")=="Start zawodów"
+              page.reload()
+              expect(sel).to_have_value("voice")
+              page.evaluate("""() => {
+                  window.spoken=[];
+                  speechSynthesis.speak=u=>window.spoken.push(u.text);
+              }""")
+              page.locator("#audioStatus").click()
+              expect(page.locator("#audioStatus")).to_contain_text("Dźwięk aktywny")
+              page.wait_for_function("window.spoken.includes("+repr(phrase)+")",timeout=5000)
+              print("PASS voice: text, volume, preview, cycle, event isolation and reload")
+              expect(page.locator(".wall-card")).to_have_count(0)
+              expect(page.locator(".compact-wall")).to_be_visible()
+              seen=set()
+              for _ in range(9):
+                  seen.add(page.evaluate("state.settings.theme"))
+                  page.locator("[data-action=wallnext]").click()
+              assert len(seen)==9,seen
+              page.locator("[data-action=wallnext]").click()
+              theme=page.evaluate("state.settings.theme")
+              page.reload()
+              expect(page.locator(".compact-wall")).to_be_visible()
+              assert page.evaluate("state.settings.theme")==theme
+              expect(page.locator(".home-layout")).to_be_visible()
+              expect(page.locator(".home-center [data-action=baitrandom]")).to_be_visible()
+              assert page.evaluate("tab==='timers'")
+              assert page.evaluate("""() => {
+                  const l=document.querySelector('.home-layout>[data-net=left]').getBoundingClientRect();
+                  const c=document.querySelector('.home-center').getBoundingClientRect();
+                  const r=document.querySelector('.home-layout>[data-net=right]').getBoundingClientRect();
+                  return l.right<=c.left && c.right<=r.left && r.right<=innerWidth && document.documentElement.scrollWidth<=innerWidth;
+              }""")
+              expect(page.locator('.net-column[data-net=left] button[data-action=netcatch]')).to_have_count(10)
+              expect(page.locator('.net-column[data-net=right] button[data-action=netcatch]')).to_have_count(10)
+              for net,kg in [('left',1),('left',10),('right',4),('right',4)]:
+                  page.locator(f'button[data-net={net}][data-kg="{kg}"]').click()
+              expect(page.locator('[data-net-total=left]')).to_have_text("11 kg")
+              expect(page.locator('[data-net-total=right]')).to_have_text("8 kg")
+              expect(page.locator('[data-net-count=left]')).to_have_text("2 szt.")
+              expect(page.locator('[data-net-count=right]')).to_have_text("2 szt.")
+              assert page.evaluate("tab==='timers'")
+              expect(page.locator('#baitBubble')).to_be_visible()
+              page.locator('#baitBubble button').click()
+              modal=page.locator('#modal')
+              expect(modal.locator('select[name=baitPick] option')).to_have_count(100)
+              assert all('Smak:' in x and 'Kolor:' in x for x in modal.locator('select[name=baitPick] option').all_text_contents())
+              modal.locator('select[name=baitPick]').select_option(index=7)
+              chosen=modal.locator('select[name=baitPick]').input_value()
+              modal.locator('[type=submit]').click()
+              expect(modal).not_to_be_visible()
+              assert page.evaluate('state.catches[0].baitPick')==chosen
+              page.locator('button[data-net=right][data-kg="5"]').click()
+              expect(page.locator('#baitBubble')).to_be_visible()
+              page.locator('#baitBubble button').click()
+              expect(modal.locator('select[name=baitPick]')).to_have_value(chosen)
+              modal.locator('[type=submit]').click()
+              page.locator('[data-action=baitrandom]').click()
+              expect(modal.locator('.bait-result')).to_be_visible()
+              expect(modal.locator('.bait-result')).to_contain_text('Smak:')
+              expect(modal.locator('.bait-result')).to_contain_text('Kolor:')
+              modal.locator('[type=submit]').click()
+              assert page.evaluate('BAITS.length===100 && new Set(BAITS).size===100')
+              page.locator('nav [data-tab=stats]').click()
+              expect(page.get_by_text('Historia odliczania',exact=True)).to_have_count(0)
+              page.locator('[data-action=delcatch]').first.click()
+              expect(page.locator('#net-grand-count')).to_have_text("4 szt.")
+              assert page.evaluate("state.catches.every(c=>Number.isFinite(c.at)&&c.at>0)")
+              assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+              page.reload()
+              page.locator("nav [data-tab=stats]").click()
+              expect(page.locator('#net-grand-weight')).to_have_text("19 kg")
+              expect(page.locator('[data-net-count=left]')).to_have_text("2 szt.")
+              expect(page.locator('[data-net-count=right]')).to_have_text("2 szt.")
+              page.locator("[data-action=delcatch]").first.click()
+              expect(page.locator('#net-grand-weight')).to_have_text("15 kg")
+              expect(page.locator('#net-grand-count')).to_have_text("3 szt.")
+              page.locator('nav [data-tab=timers]').click()
+              for width in [320,360,768,1280]:
+                  page.set_viewport_size({"width":width,"height":800})
+                  assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),width
+                  assert page.evaluate("""() => {
+                      const l=document.querySelector('.home-layout>[data-net=left]').getBoundingClientRect();
+                      const c=document.querySelector('.home-center').getBoundingClientRect();
+                      const r=document.querySelector('.home-layout>[data-net=right]').getBoundingClientRect();
+                      return l.right<=c.left && c.right<=r.left && r.right<=innerWidth;
+                  }"""),width
+              print("PASS 9 wallpapers with real images, persistence; two keepnets, totals, timestamps, deletion and responsive viewport")
+              assert not errors,errors
+              browser.close()
+          PY
+      - name: Upgrade a cached V1.03 running timer in Chrome
+        run: |
+          set -euo pipefail
+          cd Carp-OCLOCK-1.02
+          mkdir ../current && cp public/{app.js,index.html,sw.js} ../current/
+          cp ../legacy/* public/
+          export CARP_DATA_DIR="$(mktemp -d)"
+          php setup.php > "$CARP_DATA_DIR/initial"
+          php -S localhost:8766 -t public >/dev/null 2>&1 &
+          python - <<'PY'
+          import os,shutil
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright,expect
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(executable_path=shutil.which("google-chrome"),args=["--no-sandbox"])
+              ctx=browser.new_context()
+              page=ctx.new_page()
+              errors=[]
+              page.on("pageerror",lambda e: errors.append(str(e)))
+              root="http://localhost:8766/"
+              api=root+"api.php?a="
+              creds=dict(x.split(": ",1) for x in (Path(os.environ["CARP_DATA_DIR"])/"initial").read_text().splitlines())
+              csrf=page.request.get(api+"state").json()["csrf"]
+              for action,payload in [("login",{"name":"Admin1","password":creds["Admin1"]}),("password",{"old":creds["Admin1"],"password":"LocalTestCalendar"})]:
+                  assert page.request.post(api+action,data=payload,headers={"X-CSRF-Token":csrf}).ok
+              page.goto(root)
+              page.wait_for_function('navigator.serviceWorker.controller !== null')
+              page.locator('[data-action=quick][data-min="3"]').click()
+              end=page.evaluate("JSON.parse(localStorage['carp:user:Admin1']).timers[0].end")
+              assert end and page.locator('select[data-timer-sound]').count()==0
+              for name in ['index.html','app.js']:
+                  shutil.copy('../current/'+name,'public/'+name)
+              page.reload()
+              sel=page.locator('select[data-timer-sound]')
+              expect(sel).to_be_visible()
+              expect(sel).to_have_value('rolka')
+              sel.select_option('gong')
+              shutil.copy('../current/sw.js','public/sw.js')
+              page.evaluate("window.upgradeControlled=false; navigator.serviceWorker.addEventListener('controllerchange',()=>window.upgradeControlled=true,{once:true})")
+              page.evaluate("navigator.serviceWorker.ready.then(r=>r.update()).then(()=>true)")
+              page.wait_for_function("window.upgradeControlled")
+              page.wait_for_function("navigator.serviceWorker.controller.state === 'activated'")
+              print("Cached shell",page.evaluate("""async()=>{const cache=await caches.open('carp-minutnik-1.11');const resp=await cache.match('./index.html?v=1.11');return resp ? (await resp.text()).match(/<title>(.*?)<\\/title>/)[1] : 'missing'}"""))
+              page.wait_for_function("caches.keys().then(keys=>keys.includes('carp-minutnik-1.11')&&!keys.includes('carp-minutnik-1.03'))")
+              ctx.set_offline(True)
+              page.reload()
+              expect(sel).to_have_value('gong')
+              assert page.evaluate("JSON.parse(localStorage['carp:user:Admin1']).timers[0].end")==end
+              assert not errors,errors
+              browser.close()
+          PY
+      - name: Publish verified files to SMALL2
+        env:
+          SSHPASS: ${{ secrets.SMALL2_SSH_PASSWORD }}
+        run: |
+          set -euo pipefail
+          command -v sshpass || sudo apt-get -qq install -y sshpass
+          mkdir -p ~/.ssh
+          ssh-keyscan -T 15 -t ed25519 s3.small.pl > ~/.ssh/known_hosts 2>/dev/null
+          echo 'Sprawdzam klucz serwera SSH'
+          ssh-keygen -lf ~/.ssh/known_hosts -E sha256
+          test "$(ssh-keygen -lf ~/.ssh/known_hosts -E sha256 | awk '{print $2}')" = 'SHA256:mr4Xcr1WrWoINIWGI2KwI3c/KI94+L2hL4FVeCsphh8'
+          peer=lowcymethodowcy@s3.small.pl
+          temp=$(sshpass -e ssh "$peer" 'mktemp -d "$HOME/.carp-rolka.XXXXXXXX"')
+          [[ "$temp" =~ ^/(usr/)?home/lowcymethodowcy/\.carp-rolka\.[[:alnum:]]+$ ]]
+          cd Carp-OCLOCK-1.02/public
+          sha256sum app.js index.html sw.js style.css > ../../new.sha
+          sshpass -e scp app.js index.html sw.js style.css ../../old.sha ../../new.sha "$peer:$temp/"
+          sshpass -e ssh "$peer" "sh -s -- '$temp'" <<'REMOTE'
+          set -eu
+          tmp=$1
+          cd "$HOME/domains/carp-oclock.lowcymethodowcy.smallhost.pl/public_html"
+          verify() {
+            while read -r hash file; do
+              [ "$(sha256 -q "$file")" = "$hash" ] || return 1
+            done < "$1"
+          }
+          if verify "$tmp/new.sha"; then exit 0; fi
+          verify "$tmp/old.sha"
+          mkdir "$tmp/backup"
+          cp -p app.js index.html sw.js style.css "$tmp/backup/"
+          for file in app.js index.html sw.js style.css; do
+            chmod 644 "$tmp/$file"
+            mv "$tmp/$file" "$file" || { cp -p "$tmp/backup/"* .; exit 1; }
+          done
+          verify "$tmp/new.sha"
+          REMOTE
+          base=https://carp-oclock.lowcymethodowcy.smallhost.pl
+          while read -r sum file; do
+            curl -fsS "$base/$file?v=1.11" | sha256sum | grep -q "$sum"
+          done < ../../new.sha
