@@ -196,7 +196,7 @@ function officialNotice(){
   return box('source-catalogue',heading('Ogłoszenie koła','h2'),box('card event',n('span','Ogłoszenie z oficjalnej strony',{class:'tag'}),heading(clubNotice.title,'h3'),info(date(clubNotice.event_date)+' · '+clubNotice.discipline),n('p','Termin według tytułu komunikatu. Szczegóły i zapisy u organizatora.'),sourceLink('Otwórz ogłoszenie',clubNotice.url)));
 }
 async function resultsView(selected,seq){
-  const rows=events.filter(e=>e.status==='finished'),target=rows.find(e=>e.id===selected),f=selectFilter(rows,target?.event_date.slice(0,4)||resultFilters.year,target?.discipline||resultFilters.discipline,target?.scope||resultFilters.scope||'');
+  const rows=events.filter(e=>e.status==='finished'),target=rows.find(e=>e.id===selected),f=selectFilter(rows,target?.event_date.slice(0,4)||resultFilters.year,target?.discipline||resultFilters.discipline,resultFilters.scope||'');
   const content=box('grid'),list=box('result-list',heading('Wyniki'),f.ui,content),detail=box('result-detail');
   main.append(list);
   let generation=0;
