@@ -240,18 +240,22 @@ jobs:
               page.wait_for_function("state.timers[0].cycles===3")
               page.wait_for_function("window.spoken.length===3")
               assert page.evaluate("window.spoken[2].text")==phrase
+              page.add_init_script("""() => {
+                  window.spoken=[];
+                  Object.defineProperty(speechSynthesis,'speak',{configurable:true,value:u=>window.spoken.push(u.text)});
+              }""")
               page.reload()
               expect(sel).to_have_value("voice")
-              page.evaluate("""() => {
-                  window.spoken=[];
-                  speechSynthesis.speak = u => window.spoken.push(u.text);
-              }""")
+              expect(page.locator("#audioStatus")).to_contain_text("nieaktywny")
+              page.locator("#audioStatus").click()
+              expect(page.locator("#audioStatus")).to_contain_text("Dźwięk aktywny")
+              page.wait_for_function("window.spoken.includes("+repr(phrase)+")",timeout=5000)
+              page.evaluate("window.spoken=[]")
               page.locator("[data-action=testtimer]").click()
-              page.wait_for_function("window.spoken.length===1")
-              assert page.evaluate("window.spoken[0]")==phrase
-              page.evaluate("signal('Start zawodów','voice')")
-              page.wait_for_function("window.spoken.length===2")
-              assert page.evaluate("window.spoken[1]")=="Start zawodów"
+              page.wait_for_function("window.spoken.includes("+repr(phrase)+")",timeout=5000)
+              page.evaluate("window.spoken=[];signal('Start zawodów','voice')")
+              page.wait_for_function("window.spoken.includes('Start zawodów')",timeout=5000)
+              assert page.evaluate("window.spoken")==["Start zawodów"]
               print("PASS voice: exact Polish message on selection, test, cycle and after reload; competition message unchanged. Speech engine intercepted for content verification.")
               assert not errors,errors
               browser.close()
