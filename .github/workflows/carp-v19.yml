@@ -881,7 +881,8 @@ jobs:
           PY
           (cd public && sha256sum app.js index.html sw.js style.css manifest.json assets/icon-v14-192.png assets/icon-v14-512.png) > ../old.sha
           curl --fail --location --retry 2 --max-time 40 --silent --show-error 'https://bigsoundbank.com/UPLOAD/mp3/1435.mp3' -o ../reel-original.mp3
-          ffmpeg -hide_banner -loglevel error -y -i ../reel-original.mp3 -af 'highpass=f=650,acompressor=threshold=0.1:ratio=3:attack=2:release=50' -ar 24000 -ac 1 -f s16le ../reel-source.pcm
+          python -m pip install -q imageio-ffmpeg==0.6.0
+          "$(python -c 'import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())')" -hide_banner -loglevel error -y -i ../reel-original.mp3 -af 'highpass=f=650,acompressor=threshold=0.1:ratio=3:attack=2:release=50' -ar 24000 -ac 1 -f s16le ../reel-source.pcm
           python - <<'PY'
           from pathlib import Path
           import array,base64,math,sys
