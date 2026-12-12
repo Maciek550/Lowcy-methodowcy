@@ -5,7 +5,9 @@ on:
     paths: ['.github/workflows/carp-v29.yml']
 permissions:
   contents: read
-concurrency: carp-oclock-production
+concurrency:
+  group: carp-oclock-production
+  cancel-in-progress: true
 jobs:
   release:
     runs-on: ubuntu-latest
