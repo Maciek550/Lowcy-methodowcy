@@ -2350,7 +2350,10 @@ jobs:
               expect(page.locator('#auth')).to_be_visible()
               page.locator('#auth [name=name]').fill('Admin1')
               page.locator('#auth [name=password]').fill(creds['Admin1'])
+              # Wait for the state request to supply the CSRF token before submitting.
+              page.wait_for_function("typeof csrf==='string'&&csrf.length>0&&online")
               page.locator('#auth button[type=submit],#auth button:not([type])').first.click()
+              expect(page.locator('[data-action=password]')).to_be_visible(timeout=15000)
               page.locator('[data-action=password]').click()
               page.locator('#modal [name=old]').fill(creds['Admin1'])
               page.locator('#modal [name=password]').fill('PersistentLoginTest29')
