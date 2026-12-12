@@ -1682,7 +1682,9 @@ jobs:
           $rk=rememberKey();$record=$s['remember'][$rk]??null;
           $ru=$record?$s['users'][$record['user']??'']??null:null;
           $valid=$record&&$ru&&$ru['status']==='approved'&&($record['expires']??0)>time()&&hash_equals(hash('sha256',$ru['hash']),(string)($record['credential']??''));
-          if($u&&($u['status']!=='approved'||(isset($_SESSION['credential'])&&!hash_equals($_SESSION['credential'],hash('sha256',$u['hash']))))){
+          $sessionRecord=isset($_SESSION['remember'])?($s['remember'][$_SESSION['remember']]??null):null;
+          $revoked=isset($_SESSION['remember'])&&(!$sessionRecord||($sessionRecord['expires']??0)<=time()||($sessionRecord['user']??'')!==$key);
+          if($u&&($revoked||$u['status']!=='approved'||(isset($_SESSION['credential'])&&!hash_equals($_SESSION['credential'],hash('sha256',$u['hash']))))){
            $u=null;unset($_SESSION['user'],$_SESSION['credential'],$_SESSION['remember']);
           }
           if(!$u&&$valid){
@@ -2389,6 +2391,18 @@ jobs:
               assert a.request.post(api+'password',data={'old':'PersistentLoginTest29','password':'PersistentLoginTest29b'},headers={'X-CSRF-Token':csrf}).ok
               assert b.request.get(api+'state').json()['user'] is None
               assert a.request.get(api+'state').json()['user']['name']=='Admin1'
+              # Block and reapprove an ordinary account: old tokens and PHP sessions stay revoked.
+              c=browser.new_context()
+              ccsrf=c.request.get(api+'state').json()['csrf']
+              assert c.request.post(api+'register',data={'name':'TestAngler','password':'TestAngler29'},headers={'X-CSRF-Token':ccsrf}).ok
+              def status(value):
+                  acsrf=a.request.get(api+'state').json()['csrf']
+                  assert a.request.post(api+'status',data={'name':'TestAngler','status':value},headers={'X-CSRF-Token':acsrf}).ok
+              status('approved')
+              assert c.request.post(api+'login',data={'name':'TestAngler','password':'TestAngler29'},headers={'X-CSRF-Token':ccsrf}).ok
+              assert c.request.get(api+'state').json()['user']['name']=='TestAngler'
+              status('blocked');status('approved')
+              assert c.request.get(api+'state').json()['user'] is None
               assert not errors,errors
               browser.close()
               print('PASS persistent 90-day token, browser restart, PHP session deletion, unchanged running timer, logout replay rejected, password revocation')
