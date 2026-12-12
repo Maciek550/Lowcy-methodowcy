@@ -1,0 +1,505 @@
+name: Carp Android TEST 2 real timer integration
+on:
+  push:
+    branches: [carp-oclock-small2]
+    paths: ['.github/workflows/carp-android-v2.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+      - name: Rebuild verified V28 web source and export original sounds
+        run: |
+          set -euo pipefail
+          python -m pip install -q pyyaml playwright
+          python - <<'PY'
+          from pathlib import Path
+          import yaml
+          w=yaml.safe_load(Path('.github/workflows/carp-v28.yml').read_text())
+          step=next(x for x in w['jobs']['release']['steps'] if x.get('name')=='Build and verify ringtone in Chrome')
+          script=step['run'].split('node --check public/app.js',1)[0]+'node --check public/app.js\n'
+          Path('/tmp/carp-v28-build.sh').write_text(script)
+          PY
+          bash /tmp/carp-v28-build.sh
+          mkdir -p android-carp/app/src/main/res/raw
+          export CARP_DATA_DIR="$RUNNER_TEMP/carp-native-fixture"
+          mkdir -p "$CARP_DATA_DIR"
+          php Carp-OCLOCK-1.02/setup.php > "$CARP_DATA_DIR/initial"
+          php -S 127.0.0.1:8767 -t Carp-OCLOCK-1.02/public > /tmp/carp-fixture.log 2>&1 &
+          python - <<'PY'
+          import math,shutil,wave,struct
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          out=Path('android-carp/app/src/main/res/raw')
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(executable_path=shutil.which('google-chrome'),args=['--no-sandbox'])
+              page=browser.new_page()
+              page.goto('http://127.0.0.1:8767/')
+              page.wait_for_function("typeof sound==='function'&&typeof defaults==='function'&&typeof csrf==='string'&&csrf.length>0")
+              assert page.evaluate('VERSION')=='28'
+              kinds=page.evaluate("sounds.filter(k=>!['voice','silent'].includes(k))")
+              for kind in kinds:
+                  samples=page.evaluate("""async kind=>{
+                    const previous=audio,oldUnlock=unlock,oldState=state;
+                    const ctx=new OfflineAudioContext(1,24000*5,24000);
+                    const proxy=new Proxy(ctx,{get(t,p){if(p==='state')return 'running';const v=Reflect.get(t,p,t);return typeof v==='function'?v.bind(t):v}});
+                    try{state=defaults();state.settings.audioMuted=false;audio=proxy;unlock=async()=>true;
+                      if(!await sound(kind,'Test',100))throw Error('Sound failed '+kind);
+                      const rendered=await ctx.startRendering();return Array.from(rendered.getChannelData(0));
+                    }finally{audio=previous;unlock=oldUnlock;state=oldState}
+                  }""",kind)
+                  peak=max(abs(x) for x in samples)
+                  assert peak>.02,(kind,peak)
+                  last=max(i for i,x in enumerate(samples) if abs(x)>.0005)
+                  pcm=[max(-32767,min(32767,round(x*32767))) for x in samples[:min(len(samples),last+1200)]]
+                  with wave.open(str(out/('carp_'+kind+'.wav')),'wb') as f:
+                      f.setnchannels(1);f.setsampwidth(2);f.setframerate(24000)
+                      f.writeframes(struct.pack('<'+'h'*len(pcm),*pcm))
+                  print('Original V28 audio',kind,'peak',round(peak,3),'duration',len(pcm)/24000)
+              assert len(kinds)==16,kinds
+              browser.close()
+          PY
+          echo "CARP_DATA_DIR=$CARP_DATA_DIR" >> "$GITHUB_ENV"
+      - name: Create Android test build
+        run: |
+          set -euo pipefail
+          mkdir -p android-carp/app/src/main/java/pl/lowcymethodowcy/carp android-carp/app/src/main/assets
+          cd android-carp
+          cat > settings.gradle <<'EOF'
+          pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+          dependencyResolutionManagement { repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS); repositories { google(); mavenCentral() } }
+          rootProject.name = 'CarpAndroid'
+          include ':app'
+          EOF
+          cat > app/build.gradle <<'EOF'
+          plugins { id 'com.android.application' version '8.8.2' }
+          android {
+              namespace 'pl.lowcymethodowcy.carp'
+              compileSdk 35
+              defaultConfig { applicationId 'pl.lowcymethodowcy.carp.test'; minSdk 26; targetSdk 35; versionCode 2; versionName '0.2-test' }
+          }
+          dependencies { implementation 'androidx.webkit:webkit:1.12.1' }
+          EOF
+          echo android.useAndroidX=true > gradle.properties
+          mkdir -p app/src/debug
+          cat > app/src/debug/AndroidManifest.xml <<'EOF'
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools"><application android:usesCleartextTraffic="true" tools:replace="android:usesCleartextTraffic"/></manifest>
+          EOF
+          cat > app/src/main/AndroidManifest.xml <<'EOF'
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+            <uses-permission android:name="android.permission.INTERNET"/>
+            <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
+            <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+            <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+            <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
+            <uses-permission android:name="android.permission.WAKE_LOCK"/>
+            <uses-permission android:name="android.permission.VIBRATE"/>
+            <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+            <application android:label="Carp O'CLOCK TEST 2" android:allowBackup="false" android:usesCleartextTraffic="false" android:theme="@android:style/Theme.Material.NoActionBar">
+              <activity android:name=".MainActivity" android:exported="true">
+                <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+              </activity>
+              <receiver android:name=".AlarmReceiver" android:exported="false"/>
+              <receiver android:name=".BootReceiver" android:exported="false"><intent-filter><action android:name="android.intent.action.BOOT_COMPLETED"/><action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED"/></intent-filter></receiver>
+              <service android:name=".AlarmAudio" android:exported="false" android:foregroundServiceType="mediaPlayback"/>
+            </application>
+          </manifest>
+          EOF
+          cat > app/src/main/java/pl/lowcymethodowcy/carp/MainActivity.java <<'EOF'
+          package pl.lowcymethodowcy.carp;
+          import android.app.*;
+          import android.os.*;
+          import android.content.*;
+          import android.net.Uri;
+          import android.provider.Settings;
+          import android.webkit.*;
+          import androidx.webkit.*;
+          import java.util.*;
+          import java.nio.charset.StandardCharsets;
+          public class MainActivity extends Activity {
+            static final String ORIGIN="https://carp-oclock.lowcymethodowcy.smallhost.pl";
+            WebView web;
+            String bridge, origin=ORIGIN;
+            @Override public void onCreate(Bundle b){
+              super.onCreate(b);
+              boolean debug=(getApplicationInfo().flags&android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE)!=0;
+              if(debug&&getIntent().getBooleanExtra("fixture",false)){origin="http://127.0.0.1:8767";WebView.setWebContentsDebuggingEnabled(true);}
+              if(android.os.Build.VERSION.SDK_INT>=33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)!=android.content.pm.PackageManager.PERMISSION_GRANTED)
+                requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS},1);
+              web=new WebView(this);setContentView(web);
+              web.getSettings().setJavaScriptEnabled(true);web.getSettings().setDomStorageEnabled(true);
+              web.getSettings().setAllowFileAccess(false);web.getSettings().setAllowContentAccess(false);
+              web.getSettings().setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+              CookieManager.getInstance().setAcceptCookie(true);
+              CookieManager.getInstance().setAcceptThirdPartyCookies(web,false);
+              try(java.io.InputStream in=getAssets().open("bridge.js")){bridge=new String(in.readAllBytes(),StandardCharsets.UTF_8);}catch(Exception e){throw new RuntimeException(e);}
+              if(WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)){
+                WebViewCompat.addWebMessageListener(web,"CarpNative",Collections.singleton(origin),(view,message,source,mainFrame,reply)->{
+                  if(!mainFrame||!sameOrigin(source))return;
+                  try{
+                    org.json.JSONObject msg=new org.json.JSONObject(message.getData());
+                    if("settings".equals(msg.optString("action"))){askExact();return;}
+                    if("sync".equals(msg.optString("action"))&&Alarms.allowed(this)){
+                      Alarms.replace(this,msg.getJSONArray("jobs"));
+                      reply.postMessage("ready");
+                    }else if("fire".equals(msg.optString("action"))&&Alarms.allowed(this)){
+                      Alarms.deliver(this);reply.postMessage("ready");
+                    }else reply.postMessage("unavailable");
+                  }catch(Exception e){reply.postMessage("unavailable");}
+                });
+              }
+              web.setWebViewClient(new WebViewClient(){
+                @Override public boolean shouldOverrideUrlLoading(WebView w,WebResourceRequest r){Uri u=r.getUrl();return !sameOrigin(u);}
+                @Override public void onPageFinished(WebView w,String url){if(sameOrigin(Uri.parse(url)))w.evaluateJavascript(bridge,null);CookieManager.getInstance().flush();}
+              });
+              if((getApplicationInfo().flags&android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE)!=0&&getIntent().hasExtra("testSeconds")){
+                try{org.json.JSONArray a=new org.json.JSONArray();a.put(new org.json.JSONObject().put("id","test").put("at",System.currentTimeMillis()+1000L*getIntent().getIntExtra("testSeconds",10)).put("label","Test przy wygaszonym ekranie").put("sound","rolka"));Alarms.replace(this,a);}catch(Exception e){throw new RuntimeException(e);}
+              }else web.loadUrl(origin+"/");
+            }
+            boolean sameOrigin(Uri u){
+              Uri base=Uri.parse(origin);int p=u.getPort(),q=base.getPort();
+              if(p==-1)p="https".equals(u.getScheme())?443:80;if(q==-1)q="https".equals(base.getScheme())?443:80;
+              return java.util.Objects.equals(base.getScheme(),u.getScheme())&&java.util.Objects.equals(base.getHost(),u.getHost())&&p==q;
+            }
+            void askExact(){if(android.os.Build.VERSION.SDK_INT>=31&&!Alarms.allowed(this))startActivity(new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,Uri.parse("package:"+getPackageName())));}
+            @Override protected void onPause(){super.onPause();CookieManager.getInstance().flush();}
+            @Override protected void onResume(){super.onResume();if(web!=null)web.evaluateJavascript("window.carpNativeRefresh?.()",null);}
+          }
+          EOF
+          cat > app/src/main/java/pl/lowcymethodowcy/carp/Alarms.java <<'EOF'
+          package pl.lowcymethodowcy.carp;
+          import android.app.*;
+          import android.content.*;
+          import android.os.Build;
+          import org.json.*;
+          import java.util.*;
+          final class Alarms {
+            static boolean allowed(Context c){return Build.VERSION.SDK_INT<31||c.getSystemService(AlarmManager.class).canScheduleExactAlarms();}
+            static SharedPreferences prefs(Context c){return c.getSharedPreferences("carp_alarms",Context.MODE_PRIVATE);}
+            static JSONArray read(Context c){try{return new JSONArray(prefs(c).getString("jobs","[]"));}catch(Exception e){return new JSONArray();}}
+            static PendingIntent pi(Context c){return PendingIntent.getBroadcast(c,1,new Intent(c,AlarmReceiver.class),PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);}
+            static synchronized void schedule(Context c){
+              AlarmManager am=c.getSystemService(AlarmManager.class);am.cancel(pi(c));
+              if(!allowed(c))return;
+              JSONArray jobs=read(c);long next=Long.MAX_VALUE;
+              for(int i=0;i<jobs.length();i++){JSONObject j=jobs.optJSONObject(i);if(j!=null)next=Math.min(next,j.optLong("at",Long.MAX_VALUE));}
+              if(next==Long.MAX_VALUE)return;
+              PendingIntent show=PendingIntent.getActivity(c,2,new Intent(c,MainActivity.class),PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
+              am.setAlarmClock(new AlarmManager.AlarmClockInfo(Math.max(System.currentTimeMillis()+100,next),show),pi(c));
+            }
+            static synchronized void replace(Context c,JSONArray in)throws JSONException{
+              if(in.length()>256)throw new JSONException("Too many alarms");
+              JSONArray out=new JSONArray();long now=System.currentTimeMillis();
+              Map<String,Long> previous=new HashMap<>();JSONArray old=read(c);
+              for(int i=0;i<old.length();i++){JSONObject j=old.optJSONObject(i);if(j!=null)previous.put(j.optString("id"),j.optLong("at"));}
+              for(int i=0;i<in.length();i++){
+                JSONObject j=in.getJSONObject(i);String id=j.getString("id");long at=j.getLong("at");
+                if(id.length()>200||at<=0||at>now+366L*86400000)continue;
+                long fired=prefs(c).getLong("fired:"+id,0);
+                if(at<=fired){
+                  long repeat=j.optLong("repeat",0);if(repeat<=0)continue;
+                  long steps=(fired-at)/repeat+1, left=j.optLong("left",0);
+                  if(left>0&&steps>=left)continue;
+                  at+=steps*repeat;j.put("at",at);if(left>0)j.put("left",left-steps);
+                }
+                out.put(j);
+              }
+              String raw=out.toString();
+              if(!raw.equals(prefs(c).getString("jobs","[]"))){prefs(c).edit().putString("jobs",raw).commit();schedule(c);}
+            }
+            static void deliver(Context c){
+              JSONArray jobs=due(c);
+              if(jobs.length()>0)c.startForegroundService(new Intent(c,AlarmAudio.class).putExtra("jobs",jobs.toString()));
+            }
+            static synchronized JSONArray due(Context c){
+              JSONArray jobs=read(c),remaining=new JSONArray(),due=new JSONArray();long now=System.currentTimeMillis();
+              SharedPreferences.Editor e=prefs(c).edit();
+              for(int i=0;i<jobs.length();i++){
+                JSONObject j=jobs.optJSONObject(i);if(j==null)continue;
+                long at=j.optLong("at"), repeat=j.optLong("repeat"),left=j.optLong("left");
+                if(at>now){remaining.put(j);continue;}
+                try{due.put(new JSONObject(j.toString()));}catch(JSONException ignored){} e.putLong("fired:"+j.optString("id"),at); e.putInt("deliveries:"+j.optString("id"),prefs(c).getInt("deliveries:"+j.optString("id"),0)+1);
+                if(repeat>0&&left!=1){try{
+                  long steps=Math.max(1,(now-at)/repeat+1);
+                  if(left==0||steps<left){j.put("at",at+steps*repeat);if(left>0)j.put("left",left-steps);remaining.put(j);}
+                }catch(JSONException ignored){}}
+              }
+              e.putString("jobs",remaining.toString()).putLong("lastFired",now).putString("lastDue",due.toString()).commit();
+              schedule(c);return due;
+            }
+          }
+          EOF
+          cat > app/src/main/java/pl/lowcymethodowcy/carp/AlarmReceiver.java <<'EOF'
+          package pl.lowcymethodowcy.carp;
+          import android.content.*;
+          import org.json.*;
+          public class AlarmReceiver extends BroadcastReceiver {
+            @Override public void onReceive(Context c,Intent intent){
+              Alarms.deliver(c);
+            }
+          }
+          EOF
+          cat > app/src/main/java/pl/lowcymethodowcy/carp/BootReceiver.java <<'EOF'
+          package pl.lowcymethodowcy.carp;
+          import android.content.*;
+          public class BootReceiver extends BroadcastReceiver {
+            @Override public void onReceive(Context c,Intent i){Alarms.schedule(c);}
+          }
+          EOF
+          cat > app/src/main/java/pl/lowcymethodowcy/carp/AlarmAudio.java <<'EOF'
+          package pl.lowcymethodowcy.carp;
+          import android.app.*;
+          import android.content.*;
+          import android.media.*;
+          import android.os.*;
+          import org.json.*;
+          public class AlarmAudio extends Service {
+            Handler handler=new Handler(Looper.getMainLooper());
+            MediaPlayer player;
+            @Override public IBinder onBind(Intent i){return null;}
+            @Override public int onStartCommand(Intent intent,int flags,int id){
+              NotificationManager nm=getSystemService(NotificationManager.class);
+              NotificationChannel channel=new NotificationChannel("carp_alarm","Alarmy Carp O'CLOCK",NotificationManager.IMPORTANCE_HIGH);
+              channel.setSound(null,null);nm.createNotificationChannel(channel);
+              JSONArray jobs;try{jobs=new JSONArray(intent.getStringExtra("jobs"));}catch(Exception e){jobs=new JSONArray();}
+              StringBuilder labels=new StringBuilder();boolean audible=false;int volume=0;boolean vibrate=false;String chosen="";
+              for(int i=0;i<jobs.length();i++){JSONObject j=jobs.optJSONObject(i);if(j==null)continue;if(labels.length()>0)labels.append(" · ");labels.append(j.optString("label","Alarm"));if(!j.optBoolean("mute")&&!"silent".equals(j.optString("sound"))){audible=true;if(j.optInt("volume",100)>=volume){volume=j.optInt("volume",100);chosen=j.optString("sound","rolka");}}vibrate|=j.optBoolean("vibrate");}
+              PendingIntent open=PendingIntent.getActivity(this,3,new Intent(this,MainActivity.class),PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT);
+              startForeground(29,new Notification.Builder(this,"carp_alarm").setSmallIcon(android.R.drawable.ic_lock_idle_alarm).setContentTitle("Carp O'CLOCK").setContentText(labels.toString()).setContentIntent(open).setCategory(Notification.CATEGORY_ALARM).setOngoing(true).build());
+              if(vibrate){Vibrator v=getSystemService(Vibrator.class);v.vibrate(VibrationEffect.createWaveform(new long[]{0,150,80,150},-1));}
+              if(audible){try{
+                if(player!=null)player.release();
+                player=new MediaPlayer();player.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build());
+                int raw=getResources().getIdentifier("carp_"+chosen,"raw",getPackageName());
+                if(raw!=0){try(android.content.res.AssetFileDescriptor fd=getResources().openRawResourceFd(raw)){player.setDataSource(fd.getFileDescriptor(),fd.getStartOffset(),fd.getLength());}}
+                else player.setDataSource(this,RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM));
+                player.setWakeMode(this,PowerManager.PARTIAL_WAKE_LOCK);float gain=Math.min(100,Math.max(0,volume))/100f;player.setVolume(gain,gain);
+                player.prepare();player.start();Alarms.prefs(this).edit().putLong("audioStarted",System.currentTimeMillis()).putString("audioSound",raw!=0?chosen:"system-fallback").commit();
+              }catch(Exception e){android.util.Log.e("CarpAlarm","Audio failed",e);}}
+              handler.removeCallbacksAndMessages(null);handler.postDelayed(()->stopSelf(),Math.max(4500,player!=null?player.getDuration()+300:0));
+              return START_NOT_STICKY;
+            }
+            @Override public void onDestroy(){handler.removeCallbacksAndMessages(null);if(player!=null){player.release();player=null;}super.onDestroy();}
+          }
+          EOF
+          cat > app/src/main/assets/bridge.js <<'EOF'
+          (() => {
+            if(window.carpNativeRefresh||!window.CarpNative)return;
+            let ready=false,last='',owner='',wrap=false,activeLabels=null;
+            const banner=document.createElement('button');
+            banner.type='button';banner.textContent='Włącz alarmy Android';
+            banner.style.cssText='position:fixed;bottom:72px;right:8px;z-index:100;padding:8px;background:#d7b46b;color:#102522;border-radius:8px';
+            banner.onclick=()=>CarpNative.postMessage(JSON.stringify({action:'settings'}));
+            document.body.append(banner);
+            CarpNative.onmessage=e=>{ready=e.data==='ready';window.carpNativeReady=ready;banner.hidden=ready;if(!ready)last='';};
+            function collect(){
+              if(typeof state==='undefined'||typeof user==='undefined')return null;
+              const jobs=[],settings=state?.settings||{};
+              const name=user&&!user.mustChange?user.name:'';
+              if(!name&&typeof online!=='undefined'&&!online)return null;
+              const prefix=name+':';
+              const add=(id,at,label,sound,repeat=0,left=0)=>{
+                if(!Number.isFinite(at)||at<=0)return;
+                jobs.push({id:prefix+id,at:Math.round(at),label,sound:sound||settings.sound||'rolka',repeat,left,mute:settings.audioMuted===true,volume:Number(settings.volume??100),vibrate:!!settings.vibrate});
+              };
+              if(name&&state){
+                for(const t of state.timers||[]){
+                  if(!t.running||!['once','cycle'].includes(t.mode))continue;
+                  const period=t.mode==='cycle'?Number(t.duration):0;
+                  const left=t.limit?Math.max(0,t.limit-t.cycles):0;
+                  add('timer:'+t.id,t.end,t.name+' • '+(t.mode==='once'||left===1?'koniec':'kolejny cykl'),t.sound,period,left);
+                  if(t.warn>0&&(!t.warned||(period>0&&left!==1))){
+                    const next=t.warned?period:0;
+                    add('warn:'+t.id,t.end+next-t.warn*1000,t.name+' • za chwilę koniec','double',period,left>0&&next?left-1:left);
+                  }
+                }
+                for(const a of state.alarms||[]){
+                  if(a.enabled)add('alarm:'+a.id,a.at,a.name,a.sound,a.repeat==='daily'?86400000:a.repeat==='weekly'?604800000:0);
+                  if(a.snoozeAt>0)add('snooze:'+a.id,a.snoozeAt,a.name,a.sound);
+                }
+                const m=settings.mainClock,shift=typeof offset==='number'?offset:0;
+                if(m?.mode==='manual'&&!m.fired)add('main:'+m.end,m.end-shift,'Koniec odliczania',settings.sound);
+                else if(m?.mode!=='manual'&&typeof activeEvent==='function'){
+                  const e=activeEvent();
+                  if(e)for(const sg of [{at:e.start,label:'Start zawodów'},{at:e.end,label:'Koniec zawodów'},...(e.signals||[])]){
+                    if(!state.signals?.[e.id+':'+sg.at+':'+sg.label]&&sg.at-shift>Date.now()-15000)add('event:'+e.id+':'+sg.at+':'+sg.label,sg.at-shift,sg.label,'voice');
+                  }
+                }
+              }
+              return {jobs,name};
+            }
+            function send(snapshot=collect()){
+              if(!snapshot)return;
+              const msg=JSON.stringify({action:'sync',jobs:snapshot.jobs});
+              if(msg!==last||owner!==snapshot.name){last=msg;owner=snapshot.name;CarpNative.postMessage(msg);}
+            }
+            function duringUpdate(fn,types,args,that){
+              const snapshot=collect(),before=activeLabels;
+              if(ready&&snapshot){
+                const due=snapshot.jobs.filter(j=>types.some(t=>j.id.startsWith(snapshot.name+':'+t+':'))&&j.at<=Date.now());
+                if(due.length){
+                  send(snapshot);
+                  CarpNative.postMessage(JSON.stringify({action:'fire'}));
+                  activeLabels=new Set(due.map(j=>j.label));
+                  // A finite cycle may catch up several missed intervals at once.
+                  for(const j of due)if(j.id.startsWith(snapshot.name+':timer:')){activeLabels.add(j.label.replace(/ • (koniec|kolejny cykl)$/,' • koniec'));activeLabels.add(j.label.replace(/ • (koniec|kolejny cykl)$/,' • kolejny cykl'))}
+                }
+              }
+              try{return fn.apply(that,args)}finally{activeLabels=before}
+            }
+            function setup(){
+              if(wrap||typeof save!=='function'||typeof signal!=='function'||typeof updateTimers!=='function')return;
+              wrap=true;
+              const oldSave=save,oldSignal=signal,oldTimers=updateTimers,oldAlarms=updateAlarms,oldClock=updateCompetition;
+              save=function(...args){const result=oldSave.apply(this,args);send();return result;};
+              signal=function(label,...args){
+                if(ready&&activeLabels?.has(label)){window.carpNativeSuppressed=(window.carpNativeSuppressed||0)+1;toast(label);return}
+                return oldSignal.call(this,label,...args);
+              };
+              updateTimers=function(...args){return duringUpdate(oldTimers,['timer','warn'],args,this)};
+              updateAlarms=function(...args){return duringUpdate(oldAlarms,['alarm','snooze'],args,this)};
+              updateCompetition=function(...args){return duringUpdate(oldClock,['main','event'],args,this)};
+            }
+            window.carpNativeRefresh=()=>{last='';setup();send();};
+            setInterval(()=>{setup();send();},250);
+            window.carpNativeRefresh();
+          })();
+          EOF
+          cat > ../native-timer-test.py <<'PY'
+          import json,os,subprocess,time,urllib.request,xml.etree.ElementTree as ET
+          from pathlib import Path
+          import websocket
+          pkg='pl.lowcymethodowcy.carp.test'
+          def adb(*args):return subprocess.check_output(['adb',*args],text=True).strip()
+          def until(fn,timeout=25):
+              deadline=time.monotonic()+timeout
+              while time.monotonic()<deadline:
+                  try:
+                      r=fn()
+                      if r:return r
+                  except Exception:pass
+                  time.sleep(.25)
+              raise AssertionError('condition timed out')
+          pid=until(lambda:adb('shell','pidof',pkg)).split()[0]
+          adb('forward','tcp:9222','localabstract:webview_devtools_remote_'+pid)
+          targets=until(lambda:json.load(urllib.request.urlopen('http://127.0.0.1:9222/json')))
+          ws=websocket.create_connection(targets[0]['webSocketDebuggerUrl'],suppress_origin=True,timeout=20)
+          seq=0
+          def js(expression):
+              global seq
+              seq+=1;ws.send(json.dumps({'id':seq,'method':'Runtime.evaluate','params':{'expression':expression,'returnByValue':True,'awaitPromise':True}}))
+              while True:
+                  r=json.loads(ws.recv())
+                  if r.get('id')!=seq:continue
+                  if 'error' in r or 'exceptionDetails' in r.get('result',{}):raise RuntimeError(r)
+                  return r.get('result',{}).get('result',{}).get('value')
+          def prefs():
+              root=ET.fromstring(adb('shell','run-as',pkg,'cat','shared_prefs/carp_alarms.xml'))
+              return {e.attrib['name']:e.attrib.get('value',e.text) for e in root}
+          def wait_ready():until(lambda:js("window.carpNativeReady===true&&typeof state!=='undefined'&&!!state"))
+          def click(sel):js("document.querySelector("+json.dumps(sel)+").click()")
+          until(lambda:js("typeof csrf==='string'&&csrf.length>0"))
+          creds=dict(x.split(': ',1) for x in Path(os.environ['CARP_DATA_DIR'],'initial').read_text().splitlines())
+          password=creds['Admin1']
+          js("""(async()=>{const r=await fetch('api.php?a=login',{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf},body:JSON.stringify({name:'Admin1',password:"""+json.dumps(password)+"""})});if(!r.ok)throw Error('login '+r.status);await sync(true);const p=await fetch('api.php?a=password',{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf},body:JSON.stringify({old:"""+json.dumps(password)+""",password:'LocalNativeTest28'})});if(!p.ok)throw Error('password '+p.status);await sync(true);return true})()""")
+          wait_ready()
+          assert js("VERSION==='28'&&user.name==='Admin1'")
+          js("state.settings.audioMuted=false;state.settings.volume=100;save()")
+          click('[data-action=quickmode][data-mode=once]')
+          click('[data-action=quick][data-min="1"]')
+          tid=until(lambda:js("state.timers.length&&state.timers.at(-1).id"))
+          js("state.timers.at(-1).sound='rolka';state.timers.at(-1).end=Date.now()+8000;save()")
+          key='Admin1:timer:'+tid
+          until(lambda:key in prefs().get('jobs',''))
+          adb('shell','input','keyevent','223')
+          time.sleep(11)
+          power=adb('shell','dumpsys','power')
+          assert 'mWakefulness=Asleep' in power or 'mWakefulness=Dozing' in power
+          p=prefs();assert p.get('deliveries:'+key)=='1',p
+          assert p.get('audioSound')=='rolka',p
+          adb('shell','input','keyevent','224')
+          adb('shell','wm','dismiss-keyguard')
+          until(lambda:js("state.timers.find(t=>t.id==="+json.dumps(tid)+").cycles===1&&!state.timers.find(t=>t.id==="+json.dumps(tid)+").running"))
+          assert prefs().get('deliveries:'+key)=='1'
+          print('PASS real V28 RAZ, original Rolka, sleeping display, no repeat')
+          click('[data-action=quickmode][data-mode=cycle]')
+          click('[data-action=quick][data-min="1"]')
+          tid2=until(lambda:js("state.timers.at(-1).id!=="+json.dumps(tid)+"&&state.timers.at(-1).id"))
+          js("Object.assign(state.timers.at(-1),{sound:'radar',duration:6000,remaining:6000,end:Date.now()+6000,limit:3});save()")
+          key2='Admin1:timer:'+tid2
+          until(lambda:key2 in prefs().get('jobs',''))
+          adb('shell','input','keyevent','223')
+          time.sleep(22)
+          p=prefs();assert p.get('deliveries:'+key2)=='3',p
+          assert p.get('audioSound')=='radar',p
+          adb('shell','input','keyevent','224')
+          adb('shell','wm','dismiss-keyguard')
+          until(lambda:js("state.timers.find(t=>t.id==="+json.dumps(tid2)+").cycles===3&&!state.timers.find(t=>t.id==="+json.dumps(tid2)+").running"))
+          assert prefs().get('deliveries:'+key2)=='3'
+          print('PASS real V28 CYKLE, three native alarms, original Radar')
+          click('[data-action=quickmode][data-mode=once]')
+          click('[data-action=quick][data-min="1"]')
+          tid3=until(lambda:js("state.timers.at(-1).id!=="+json.dumps(tid2)+"&&state.timers.at(-1).id"))
+          js("state.timers.at(-1).end=Date.now()+7000;save()")
+          key3='Admin1:timer:'+tid3
+          until(lambda:key3 in prefs().get('jobs',''))
+          click('[data-action=reset][data-id="'+tid3+'"]')
+          until(lambda:key3 not in prefs().get('jobs',''))
+          time.sleep(8)
+          assert 'deliveries:'+key3 not in prefs()
+          Path('alarm-result.xml').write_text(adb('shell','run-as',pkg,'cat','shared_prefs/carp_alarms.xml'))
+          print('PASS cancellation before deadline')
+          PY
+          gradle --no-daemon :app:assembleDebug
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Screen-off native alarm regression
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          disable-animations: true
+          script: |
+            adb install android-carp/app/build/outputs/apk/debug/app-debug.apk
+            adb shell pm grant pl.lowcymethodowcy.carp.test android.permission.POST_NOTIFICATIONS
+            adb shell appops set pl.lowcymethodowcy.carp.test SCHEDULE_EXACT_ALARM allow
+            adb shell am start -n pl.lowcymethodowcy.carp.test/pl.lowcymethodowcy.carp.MainActivity --ei testSeconds 15
+            adb shell input keyevent 223
+            sleep 22
+            adb shell dumpsys power | grep -E 'mWakefulness=Asleep|mWakefulness=Dozing'
+            adb shell run-as pl.lowcymethodowcy.carp.test cat shared_prefs/carp_alarms.xml | tee alarm-result.xml
+            grep -q 'name="fired:test"' alarm-result.xml
+            grep -q 'name="audioStarted"' alarm-result.xml
+      - name: Real V28 timers with display off
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          disable-animations: true
+          script: |
+            adb install android-carp/app/build/outputs/apk/debug/app-debug.apk
+            adb shell pm grant pl.lowcymethodowcy.carp.test android.permission.POST_NOTIFICATIONS
+            adb shell appops set pl.lowcymethodowcy.carp.test SCHEDULE_EXACT_ALARM allow
+            adb reverse tcp:8767 tcp:8767
+            adb shell input keyevent 224
+            adb shell am start -n pl.lowcymethodowcy.carp.test/pl.lowcymethodowcy.carp.MainActivity --ez fixture true
+            python -m pip install -q websocket-client
+            python native-timer-test.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Carp-Android-TEST-2
+          path: |
+            android-carp/app/build/outputs/apk/debug/app-debug.apk
+            alarm-result.xml
