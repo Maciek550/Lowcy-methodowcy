@@ -1999,7 +1999,7 @@ jobs:
           mkdir ../production-v39
           base=https://carp-oclock.lowcymethodowcy.smallhost.pl
           for file in app.js index.html sw.js style.css; do
-            curl --retry 2 -fsS "$base/$file?v=38" -o "../production-v39/$file"
+            curl --retry 2 -fsS "$base/$file?v=39" -o "../production-v39/$file"
             cp "../production-v39/$file" "public/$file"
           done
           grep -Fq "const VERSION='39'" public/app.js
@@ -2056,7 +2056,7 @@ jobs:
               p.write_text(s)
               for name in ['index.html','sw.js']:
                   p=Path('public')/name;s=p.read_text()
-                  p.write_text(s.replace('V39','V40').replace('?v=38','?v=39').replace('carp-minutnik-39','carp-minutnik-40'))
+                  p.write_text(s.replace('V39','V40').replace('?v=39','?v=40').replace('carp-minutnik-39','carp-minutnik-40'))
               with Path('public/style.css').open('a') as f:
                   f.write("""
           /* V40: non-editable timer cards, including SVG number and button captions. */
@@ -2120,6 +2120,8 @@ jobs:
           PY
           node --check public/app.js
           grep -Fq "carp-minutnik-40" public/sw.js
+          grep -Fq 'app.js?v=40' public/index.html
+          grep -Fq 'style.css?v=40' public/index.html
       - name: Publish only verified V40 frontend files to SMALL2
         env:
           SSHPASS: ${{ secrets.SMALL2_SSH_PASSWORD }}
@@ -2164,7 +2166,7 @@ jobs:
           REMOTE
           base=https://carp-oclock.lowcymethodowcy.smallhost.pl
           while read -r sum file; do
-            actual=$(curl --retry 2 -fsS "$base/$file?v=39" | sha256sum | awk '{print $1}')
+            actual=$(curl --retry 2 -fsS "$base/$file?v=40" | sha256sum | awk '{print $1}')
             test "$actual" = "$sum"
             echo "HTTPS verified: $file"
           done < ../../new.sha
