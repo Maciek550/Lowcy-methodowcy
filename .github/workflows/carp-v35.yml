@@ -12,6 +12,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build and verify ringtone in Chrome
+        env:
+          SSHPASS: ${{ secrets.SMALL2_SSH_PASSWORD }}
         run: |
           set -euo pipefail
           unzip -q carp-release/Carp-OCLOCK-V1.02.zip
@@ -1854,6 +1856,7 @@ jobs:
               p.write_text(s.replace('V31','V32').replace('?v=31','?v=32').replace('carp-minutnik-31','carp-minutnik-32'))
           PY
           (cd public && sha256sum api.php app.js index.html sw.js style.css manifest.json assets/icon-v30-192.png assets/icon-v30-512.png assets/gallery-v23-*.webp assets/gallery-v24-*.webp) > ../old.sha
+          cp public/api.php ../api-v32-base.php
           python - <<'PY'
           from pathlib import Path
           p=Path('public/api.php')
@@ -1994,6 +1997,40 @@ jobs:
           #modal:has(.sturgeon-saved) p{font-size:13px;margin:5px 0 8px}
           """)
           PY
+          # Preserve the production-only API delta rather than bypassing the baseline check.
+          # The live file is read privately into this ephemeral runner, never printed or committed.
+          command -v sshpass || sudo apt-get -qq install -y sshpass
+          mkdir -p ~/.ssh
+          ssh-keyscan -T 15 -t ed25519 s3.small.pl > ~/.ssh/known_hosts 2>/dev/null
+          test "$(ssh-keygen -lf ~/.ssh/known_hosts -E sha256 | awk '{print $2}')" = 'SHA256:mr4Xcr1WrWoINIWGI2KwI3c/KI94+L2hL4FVeCsphh8'
+          peer=lowcymethodowcy@s3.small.pl
+          umask 077
+          sshpass -e ssh -o ConnectTimeout=20 "$peer" 'cat "$HOME/domains/carp-oclock.lowcymethodowcy.smallhost.pl/public_html/api.php"' > ../api-production.php
+          actual=$(sha256sum ../api-production.php | awk '{print $1}')
+          expected=$(awk '$2=="api.php"{print $1}' ../old.sha)
+          candidate=$(sha256sum public/api.php | awk '{print $1}')
+          if [ "$actual" = "$expected" ] || [ "$actual" = "$candidate" ]; then
+            echo "Production API matches known release"
+          elif [ "$actual" = 'd7619145ba23c83884920d2039647335ba3e6de26cd8648b13b720734ebba733' ]; then
+            if ! git merge-file -p ../api-production.php ../api-v32-base.php public/api.php > ../api-merged.php; then
+              echo "API three-way merge conflict; refusing publication"
+              exit 1
+            fi
+            cp ../api-merged.php public/api.php
+            echo "Production API delta merged; all browser tests will run on merged file"
+          else
+            echo "Unrecognized production API baseline; refusing publication"
+            exit 1
+          fi
+          python - "$actual" <<'PY'
+          import sys
+          from pathlib import Path
+          p=Path('../old.sha')
+          lines=p.read_text().splitlines()
+          assert sum(x.split()[-1]=='api.php' for x in lines)==1
+          p.write_text('\n'.join(sys.argv[1]+'  api.php' if x.split()[-1]=='api.php' else x for x in lines)+'\n')
+          PY
+          umask 022
           php -l public/api.php
           node --check public/app.js
           node tests/timer_test.cjs
