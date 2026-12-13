@@ -2996,6 +2996,7 @@ jobs:
               end=page.evaluate('state.timers[0].end')
               ids=page.evaluate('state.timers.map(t=>t.id)')
               page.reload()
+              page.wait_for_function("state!==null && !!user && state.timers.length>=2")
               expect(cards).to_have_count(2)
               assert page.evaluate('state.timers.map(t=>t.id)')==ids
               assert page.evaluate('state.timers[0].end')==end
@@ -3038,6 +3039,8 @@ jobs:
               page.screenshot(path='../carp-v38-mobile.png')
               first.locator('[data-action=v38toggle]').click()
               page.reload()
+              page.wait_for_function("state!==null && !!user && state.timers.length>=2")
+              expect(cards).to_have_count(2)
               assert page.evaluate("!state.timers[0].running && state.timers[1].sound==='gong'")
               assert not errors,errors
               print('PASS V38: independent two timers, repeated minute setting, running extension, red STOP, once/cycle completion, stopwatch, sound persistence, 25 gallery slides, responsive layout')
