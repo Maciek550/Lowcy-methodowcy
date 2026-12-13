@@ -2017,7 +2017,30 @@ jobs:
               exit 1
             fi
             cp ../api-merged.php public/api.php
-            echo "Production API delta merged; all browser tests will run on merged file"
+            # The installer may bind the API to a private absolute store path on SMALL2.
+            # Only a proven store include-path delta may be adapted for isolated tests.
+            python - <<'PY'
+          import re,difflib
+          from pathlib import Path
+          base=Path('../api-v32-base.php').read_text()
+          live=Path('../api-production.php').read_text()
+          merged=Path('public/api.php').read_text()
+          pattern=re.compile(r"\b(?:require|include)(?:_once)?\s*[^;\n]+;")
+          def stores(s): return [m.group() for m in pattern.finditer(s) if 'store.php' in m.group()]
+          b,l,m=stores(base),stores(live),stores(merged)
+          if len(b)==len(l)==len(m)==1 and b[0]!=l[0] and m[0]==l[0] and live.replace(l[0],b[0],1)==base:
+              assert merged.count(l[0])==1
+              Path('../api-v35-production.php').write_text(merged)
+              Path('public/api.php').write_text(merged.replace(l[0],b[0],1))
+              print('Verified production-only store include path; testing identical API with repository store path')
+          else:
+              print('Production API delta is not exclusively a store include path')
+              # Print a structural diagnostic without exposing live source or values.
+              for tag,a,z,c,d in difflib.SequenceMatcher(a=base.splitlines(),b=live.splitlines(),autojunk=False).get_opcodes():
+                  if tag!='equal':
+                      print('Delta',tag,'base lines',a+1,z,'live lines',c+1,d,'store path change',any('store.php' in line for line in live.splitlines()[c:d]))
+          PY
+            echo "Production API delta merged; testing isolated API"
           else
             echo "Unrecognized production API baseline; refusing publication"
             exit 1
@@ -2037,7 +2060,21 @@ jobs:
           python -m pip install -q playwright
           export CARP_DATA_DIR="$(mktemp -d)"
           php setup.php > "$CARP_DATA_DIR/initial"
-          php -S localhost:8765 -t public >/dev/null 2>&1 &
+          php -S localhost:8765 -t public >/tmp/carp-v35-api-test.log 2>&1 &
+          for i in $(seq 1 20); do
+            if curl -fsS 'http://localhost:8765/api.php?a=state' -o /tmp/carp-v35-state.json 2>/dev/null && python -c 'import json; d=json.load(open("/tmp/carp-v35-state.json")); assert "csrf" in d and "user" in d' 2>/dev/null; then break; fi
+            sleep 1
+          done
+          if ! python -c 'import json; d=json.load(open("/tmp/carp-v35-state.json")); assert "csrf" in d and "user" in d' 2>/dev/null; then
+            echo "Isolated API startup failed"
+            python - <<'PY'
+          from pathlib import Path
+          s=Path('/tmp/carp-v35-api-test.log').read_text()
+          for term in ['Failed opening required','Failed to open stream','Permission denied','Undefined function','Uncaught','Fatal error','Address already in use']:
+              if term.lower() in s.lower(): print('PHP diagnostic:',term)
+          PY
+            exit 1
+          fi
           python - <<'PY'
           from playwright.sync_api import sync_playwright,expect
           import os,shutil
@@ -2821,6 +2858,10 @@ jobs:
           echo "Staging directory created"
           [[ "$temp" =~ ^/(usr/)?home/lowcymethodowcy/\.carp-rolka\.[[:alnum:]]+$ ]]
           cd Carp-OCLOCK-1.02/public
+          if [ -f ../../api-v35-production.php ]; then
+            cp ../../api-v35-production.php api.php
+            php -l api.php
+          fi
           sha256sum api.php app.js index.html sw.js style.css manifest.json assets/icon-v30-192.png assets/icon-v30-512.png assets/gallery-v23-*.webp assets/gallery-v24-*.webp > ../../new.sha
           echo "Uploading staged files"
           sshpass -e scp api.php app.js index.html sw.js style.css manifest.json assets/icon-v30-192.png assets/icon-v30-512.png assets/gallery-v23-*.webp assets/gallery-v24-*.webp ../../old.sha ../../new.sha "$peer:$temp/"
