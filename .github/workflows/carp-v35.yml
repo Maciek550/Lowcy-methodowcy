@@ -2779,11 +2779,15 @@ jobs:
           ssh-keygen -lf ~/.ssh/known_hosts -E sha256
           test "$(ssh-keygen -lf ~/.ssh/known_hosts -E sha256 | awk '{print $2}')" = 'SHA256:mr4Xcr1WrWoINIWGI2KwI3c/KI94+L2hL4FVeCsphh8'
           peer=lowcymethodowcy@s3.small.pl
-          temp=$(sshpass -e ssh "$peer" 'mktemp -d "$HOME/.carp-rolka.XXXXXXXX"')
+          echo "Connecting to SMALL2"
+          temp=$(sshpass -e ssh -o ConnectTimeout=20 "$peer" 'mktemp -d "$HOME/.carp-rolka.XXXXXXXX"')
+          echo "Staging directory created"
           [[ "$temp" =~ ^/(usr/)?home/lowcymethodowcy/\.carp-rolka\.[[:alnum:]]+$ ]]
           cd Carp-OCLOCK-1.02/public
           sha256sum api.php app.js index.html sw.js style.css manifest.json assets/icon-v30-192.png assets/icon-v30-512.png assets/gallery-v23-*.webp assets/gallery-v24-*.webp > ../../new.sha
+          echo "Uploading staged files"
           sshpass -e scp api.php app.js index.html sw.js style.css manifest.json assets/icon-v30-192.png assets/icon-v30-512.png assets/gallery-v23-*.webp assets/gallery-v24-*.webp ../../old.sha ../../new.sha "$peer:$temp/"
+          echo "Checking production baseline"
           sshpass -e ssh "$peer" "sh -s -- '$temp'" <<'REMOTE'
           set -eu
           tmp=$1
@@ -2793,8 +2797,16 @@ jobs:
               [ "$(sha256 -q "$file")" = "$hash" ] || return 1
             done < "$1"
           }
-          if verify "$tmp/new.sha"; then exit 0; fi
-          verify "$tmp/old.sha"
+          if verify "$tmp/new.sha"; then echo "V35 already installed"; exit 0; fi
+          if ! verify "$tmp/old.sha"; then
+            echo "Production baseline differs; refusing overwrite"
+            while read -r hash file; do
+              actual=$(sha256 -q "$file" 2>/dev/null || echo MISSING)
+              if [ "$actual" != "$hash" ]; then printf 'MISMATCH %s expected=%s actual=%s\n' "$file" "$hash" "$actual"; fi
+            done < "$tmp/old.sha"
+            exit 1
+          fi
+          echo "V32 baseline verified; backing up and publishing V35"
           mkdir "$tmp/backup"
           cp -p api.php app.js index.html sw.js style.css manifest.json "$tmp/backup/"
           for icon in icon-v30-192.png icon-v30-512.png gallery-v23-01.webp gallery-v23-02.webp gallery-v23-03.webp gallery-v23-04.webp gallery-v23-05.webp gallery-v23-06.webp gallery-v23-07.webp gallery-v23-08.webp gallery-v23-09.webp gallery-v23-10.webp gallery-v23-11.webp gallery-v23-12.webp gallery-v23-13.webp gallery-v23-14.webp gallery-v23-15.webp gallery-v24-01.webp gallery-v24-02.webp gallery-v24-03.webp gallery-v24-04.webp; do
@@ -2807,9 +2819,12 @@ jobs:
           done
           verify "$tmp/new.sha" || { cp -p "$tmp/backup/"* .; exit 1; }
           REMOTE
+          echo "Server-side verification passed; checking HTTPS"
           base=https://carp-oclock.lowcymethodowcy.smallhost.pl
           while read -r sum file; do
             [ "$file" = api.php ] && continue
-            curl -fsS "$base/$file?v=35" | sha256sum | grep -q "$sum"
+            actual=$(curl --retry 2 -fsS "$base/$file?v=35" | sha256sum | awk '{print $1}')
+            if [ "$actual" != "$sum" ]; then echo "HTTPS hash mismatch: $file expected=$sum actual=$actual"; exit 1; fi
+            echo "HTTPS verified: $file"
           done < ../../new.sha
           curl -fsS "$base/api.php?a=state" | python -c 'import json,sys; d=json.load(sys.stdin); assert d["user"] is None and d["csrf"]'
