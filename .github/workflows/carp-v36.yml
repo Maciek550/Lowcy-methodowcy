@@ -2135,7 +2135,7 @@ jobs:
               for action,payload in [("login",{"name":"Admin1","password":creds["Admin1"]}),("password",{"old":creds["Admin1"],"password":"LocalTestAudio"})]:
                   assert page.request.post(api+action,data=payload,headers={"X-CSRF-Token":csrf}).ok
               page.goto(root)
-              expect(page).to_have_title("Carp O'CLOCK V35")
+              expect(page).to_have_title("Carp O'CLOCK V36")
               expect(page.locator("header")).to_contain_text("V36")
               expect(page.locator("#headerNetWeight")).to_have_text("0 kg")
               expect(page.locator(".brand>img")).to_have_attribute("src","assets/icon-v30-192.png")
