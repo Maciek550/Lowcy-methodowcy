@@ -1995,6 +1995,31 @@ jobs:
           #modal:has(.sturgeon-saved) p{font-size:13px;margin:5px 0 8px}
           """)
           PY
+          # Use the actual published V35 frontend as the source, preserving all production changes.
+          mkdir ../production-v35
+          base=https://carp-oclock.lowcymethodowcy.smallhost.pl
+          for file in app.js index.html sw.js style.css; do
+            curl --retry 2 -fsS "$base/$file?v=35" -o "../production-v35/$file"
+          done
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib
+          src=Path('../production-v35')
+          app=(src/'app.js').read_text()
+          index=(src/'index.html').read_text()
+          sw=(src/'sw.js').read_text()
+          css=(src/'style.css').read_text()
+          assert app.count("const VERSION='35'")==1,'Unexpected live application version'
+          assert "Carp O'CLOCK V35" in index,'Unexpected live document version'
+          assert 'carp-minutnik-35' in sw,'Unexpected live cache version'
+          assert 'one-touch-net-picker' in app and 'net-pick-weight' in app
+          assert '.net-picker-grid' in css and '.sturgeon-saved' in css
+          for name in ['app.js','index.html','sw.js','style.css']:
+              live=(src/name).read_bytes()
+              p=Path('public')/name
+              print(name,'matches reconstructed V35:',p.read_bytes()==live,'live SHA256:',hashlib.sha256(live).hexdigest())
+              p.write_bytes(live)
+          PY
           (cd public && sha256sum app.js index.html sw.js style.css) > ../old.sha
           python - <<'PY'
           from pathlib import Path
@@ -2846,7 +2871,14 @@ jobs:
             done < "$1"
           }
           if verify "$tmp/new.sha"; then echo "V36 already installed"; exit 0; fi
-          verify "$tmp/old.sha" || { echo "V35 frontend baseline differs; refusing overwrite"; exit 1; }
+          if ! verify "$tmp/old.sha"; then
+            echo "V35 frontend baseline differs; refusing overwrite"
+            while read -r hash file; do
+              actual=$(sha256 -q "$file" 2>/dev/null || echo MISSING)
+              if [ "$actual" != "$hash" ]; then printf 'MISMATCH %s expected=%s actual=%s\n' "$file" "$hash" "$actual"; fi
+            done < "$tmp/old.sha"
+            exit 1
+          fi
           mkdir "$tmp/backup"
           cp -p app.js index.html sw.js style.css "$tmp/backup/"
           for file in app.js style.css index.html sw.js; do
