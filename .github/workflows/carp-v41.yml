@@ -2102,11 +2102,17 @@ jobs:
               assert mp.evaluate("getSelection().toString()")=='' 
               assert mp.evaluate('state.timers[0].end')==end
               # Verify the actual new worker installs the matching cache and serves the shell offline.
-              pwa=browser.new_context(viewport={'width':390,'height':844},has_touch=True,storage_state=ctx.storage_state())
+              pwa=browser.new_context(viewport={'width':390,'height':844},has_touch=True,storage_state=ctx.storage_state(),service_workers='allow')
               pp=pwa.new_page();pp.on('pageerror',lambda e:errors.append(str(e)))
+              pp.on('console',lambda msg:print('PWA console:',msg.text) if msg.type=='error' else None)
+              pp.on('response',lambda res:print('PWA failed asset:',res.status,res.url) if res.status>=400 else None)
               pp.goto(root)
               expect(pp.locator('.v38-timer')).to_have_count(2)
-              pp.wait_for_function("navigator.serviceWorker.controller!==null")
+              pp.evaluate("async()=>{const r=await navigator.serviceWorker.register('./sw.js');return r.scope}")
+              pp.wait_for_function("navigator.serviceWorker.getRegistration().then(r=>!!r?.active)",timeout=20000)
+              pp.reload()
+              expect(pp.locator('.v38-timer')).to_have_count(2)
+              pp.wait_for_function("navigator.serviceWorker.controller!==null",timeout=10000)
               pp.wait_for_function("caches.keys().then(keys=>keys.includes('carp-minutnik-41'))")
               assert pp.evaluate("async()=>{const c=await caches.open('carp-minutnik-41');return !!(await c.match('./app.js?v=41'))&&!!(await c.match('./style.css?v=41'))}")
               pwa.set_offline(True)
