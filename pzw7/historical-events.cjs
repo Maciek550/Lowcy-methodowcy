@@ -28,6 +28,7 @@ function apply(db,store,batch=data,batchId=migration,expectedEvents=12,expectedR
    // Only documented pairs on the same day and discipline may coexist.
    const documentedSeparateEvents={
     '2022-04-09|Spławik':new Set(['archive-2022-04-09-zeranski','archive-2022-04-09-kobialka-okreg-splawik']),
+    '2024-05-30|Mucha':new Set(['archive-2024-05-30-san-mk','archive-2024-05-30-okreg-mucha']),
     '2014-06-21|Mucha':new Set(['archive-2014-06-21-muchowe-mk','archive-2014-06-21-muchowe-okreg-mo']),
     '2016-09-03|Spławik':new Set(['archive-2016-09-03-plock-puchar','archive-2016-09-03-szczesliwickie-dzieci']),
     '2012-02-05|Podlodowe':new Set(['archive-2012-02-05-puchaly','archive-2012-02-05-brajniki-okreg-gpx']),

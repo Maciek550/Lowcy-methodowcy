@@ -15709,6 +15709,4819 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2021-10-09-okreg-spinning",
+      "event_date": "2021-10-09",
+      "title": "Eliminacyjne zawody spinningowe Okręgu Mazowieckiego – Warszawa",
+      "discipline": "Spinning",
+      "venue": "Wisła – Warszawa",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-6170.pdf",
+      "note": "Wyciąg Koła nr 7 z klasyfikacji indywidualnej. W indeksie Okręgu zawody wymieniono jako pierwsze; w protokole widnieje inna numeracja. Zachowano datę i miejsce wspólne dla obu źródeł.",
+      "sections": [
+        {
+          "label": "Seniorzy – klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Koło lub drużyna",
+            "Sektor",
+            "Ryby [szt.]",
+            "Najdłuższa [cm]",
+            "Punkty za ryby",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "KUCHARCZUK Paweł",
+              "round_key": "overall",
+              "placing": 10,
+              "weight_g": null,
+              "points": 240,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "10",
+                "Paweł Kucharczuk",
+                "Koło 7 Warszawa Ochota",
+                "B",
+                "3",
+                "18,9",
+                "240",
+                "4,0"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "SKWARSKI Sebastian",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": null,
+              "point_label": "Punkty za ryby",
+              "note": "Nieklasyfikowany",
+              "cells": [
+                "NK",
+                "Sebastian Skwarski",
+                "Koło 7 Warszawa Ochota",
+                "A",
+                "—",
+                "—",
+                "—",
+                "17,0"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "TYSZKIEWICZ Remigiusz",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": null,
+              "point_label": "Punkty za ryby",
+              "note": "Nieklasyfikowany",
+              "cells": [
+                "NK",
+                "Remigiusz Tyszkiewicz",
+                "Koło 7 Warszawa Ochota",
+                "A",
+                "—",
+                "—",
+                "—",
+                "17,0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2021-10-23-okreg-spinning",
+      "event_date": "2021-10-23",
+      "title": "II eliminacyjne zawody spinningowe Okręgu Mazowieckiego",
+      "discipline": "Spinning",
+      "venue": "Zalew Zegrzyński",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-6203.pdf",
+      "note": "Wyciąg Koła nr 7 z klasyfikacji indywidualnej. Koło nr 7 zajęło 3. miejsce drużynowo.",
+      "sections": [
+        {
+          "label": "Seniorzy – klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Koło lub drużyna",
+            "Sektor",
+            "Ryby [szt.]",
+            "Najdłuższa [cm]",
+            "Punkty za ryby",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": 3680,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "1",
+                "Daniel Sobczak",
+                "Koło 7 Warszawa Ochota",
+                "B",
+                "6",
+                "55,6",
+                "3 680",
+                "1,0"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "SKWARSKI Sebastian",
+              "round_key": "overall",
+              "placing": 9,
+              "weight_g": null,
+              "points": 740,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "9",
+                "Sebastian Skwarski",
+                "Koło 7 Warszawa Ochota",
+                "C",
+                "7",
+                "23,6",
+                "740",
+                "3,0"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "KUCHARCZUK Paweł",
+              "round_key": "overall",
+              "placing": 18,
+              "weight_g": null,
+              "points": 540,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "18",
+                "Paweł Kucharczuk",
+                "Koło 7 Warszawa Ochota",
+                "C",
+                "7",
+                "18,7",
+                "540",
+                "6,0"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "TYSZKIEWICZ Remigiusz",
+              "round_key": "overall",
+              "placing": 34,
+              "weight_g": null,
+              "points": 760,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "34",
+                "Remigiusz Tyszkiewicz",
+                "Koło 7 Warszawa Ochota",
+                "A",
+                "6",
+                "22,4",
+                "760",
+                "12,0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2022-09-03-okreg-spinning",
+      "event_date": "2022-09-03",
+      "title": "I zawody spinningowe GPx Okręgu Mazowieckiego",
+      "discipline": "Spinning",
+      "venue": "Wisła – Warszawa",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-6670.pdf",
+      "note": "Wyciąg Koła nr 7 z klasyfikacji indywidualnej. Drużyny II i I Koła nr 7 zajęły 8. i 16. miejsce.",
+      "sections": [
+        {
+          "label": "Seniorzy – klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Koło lub drużyna",
+            "Sektor",
+            "Ryby [szt.]",
+            "Najdłuższa [cm]",
+            "Punkty za ryby",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "URBAŃSKA Monika",
+              "round_key": "overall",
+              "placing": 7,
+              "weight_g": null,
+              "points": 1500,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "7",
+                "Monika Urbańska",
+                "Koło nr 7 Warszawa Ochota IId",
+                "C",
+                "1",
+                "62,0",
+                "1 500",
+                "3,0"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "KUCHARCZUK Paweł",
+              "round_key": "overall",
+              "placing": 28,
+              "weight_g": null,
+              "points": 400,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "28",
+                "Paweł Kucharczuk",
+                "Koło nr 7 Warszawa Ochota Id",
+                "B",
+                "1",
+                "29,5",
+                "400",
+                "10,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "overall",
+              "placing": 31,
+              "weight_g": null,
+              "points": 300,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "31",
+                "Piotr Kozak",
+                "Koło nr 7 Warszawa Ochota IId",
+                "A",
+                "2",
+                "23,6",
+                "300",
+                "11,0"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "SKWARSKI Sebastian",
+              "round_key": "overall",
+              "placing": 39,
+              "weight_g": null,
+              "points": 80,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "39",
+                "Sebastian Skwarski",
+                "Koło nr 7 Warszawa Ochota",
+                "A",
+                "1",
+                "18,7",
+                "80",
+                "15,0"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": null,
+              "point_label": "Punkty za ryby",
+              "note": "Nieklasyfikowany",
+              "cells": [
+                "NK",
+                "Adam Dąbrowski",
+                "Koło nr 7 Warszawa Ochota Id",
+                "A",
+                "—",
+                "—",
+                "—",
+                "24,0"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "TYSZKIEWICZ Remigiusz",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": null,
+              "point_label": "Punkty za ryby",
+              "note": "Nieklasyfikowany",
+              "cells": [
+                "NK",
+                "Remigiusz Tyszkiewicz",
+                "Koło nr 7 Warszawa Ochota IId",
+                "B",
+                "—",
+                "—",
+                "—",
+                "24,0"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": null,
+              "point_label": "Punkty za ryby",
+              "note": "Nieklasyfikowany",
+              "cells": [
+                "NK",
+                "Daniel Sobczak",
+                "Koło nr 7 Warszawa Ochota Id",
+                "C",
+                "—",
+                "—",
+                "—",
+                "24,0"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": null,
+              "point_label": "Punkty za ryby",
+              "note": "Nieklasyfikowany",
+              "cells": [
+                "NK",
+                "Jan Frąckiewicz",
+                "Koło nr 7 Warszawa Ochota",
+                "C",
+                "—",
+                "—",
+                "—",
+                "24,0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2022-06-11-okreg-spinning-lodzie",
+      "event_date": "2022-06-11",
+      "title": "Spinningowe Mistrzostwa Okręgu Mazowieckiego z łodzi (11–12.06.2022)",
+      "discipline": "Spinning",
+      "venue": "Jezioro Zegrzyńskie",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-6622.pdf",
+      "note": "Wyniki ośmiu zawodników Koła nr 7: wszystkie trzy tury i klasyfikacja końcowa. Datę i łowisko potwierdza wykaz wyników Okręgu.",
+      "sections": [
+        {
+          "label": "Seniorzy – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Drużyna",
+            "Najdłuższa [cm]",
+            "Punkty za ryby",
+            "Suma pkt sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": 3180,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "2",
+                "Adam Dąbrowski",
+                "Koło nr 7 Warszawa Ochota Id",
+                "28,2",
+                "3 180",
+                "9,0"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "KUCHARCZUK Paweł",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": 2780,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "3",
+                "Paweł Kucharczuk",
+                "Koło nr 7 Warszawa Ochota Id",
+                "25,6",
+                "2 780",
+                "9,0"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "overall",
+              "placing": 17,
+              "weight_g": null,
+              "points": 3520,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "17",
+                "Daniel Sobczak",
+                "Koło nr 7 Warszawa Ochota Id",
+                "29,6",
+                "3 520",
+                "26,0"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "overall",
+              "placing": 26,
+              "weight_g": null,
+              "points": 1320,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "26",
+                "Jan Frąckiewicz",
+                "Koło nr 7 Warszawa Ochota",
+                "26,6",
+                "1 320",
+                "34,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "overall",
+              "placing": 28,
+              "weight_g": null,
+              "points": 1240,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "28",
+                "Piotr Kozak",
+                "Koło nr 7 Warszawa Ochota IId",
+                "25,2",
+                "1 240",
+                "34,0"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "TYSZKIEWICZ Remigiusz",
+              "round_key": "overall",
+              "placing": 43,
+              "weight_g": null,
+              "points": 1600,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "43",
+                "Remigiusz Tyszkiewicz",
+                "Koło nr 7 Warszawa Ochota IId",
+                "23,7",
+                "1 600",
+                "44,0"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "URBAŃSKA Monika",
+              "round_key": "overall",
+              "placing": 63,
+              "weight_g": null,
+              "points": 920,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "63",
+                "Monika Urbańska",
+                "Koło nr 7 Warszawa Ochota IId",
+                "22,6",
+                "920",
+                "59,0"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "SKWARSKI Sebastian",
+              "round_key": "overall",
+              "placing": 72,
+              "weight_g": null,
+              "points": 480,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "72",
+                "Sebastian Skwarski",
+                "Koło nr 7 Warszawa Ochota",
+                "22,5",
+                "480",
+                "68,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Koło lub drużyna",
+            "Sektor",
+            "Ryby [szt.]",
+            "Najdłuższa [cm]",
+            "Punkty za ryby",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "T1",
+              "placing": 3,
+              "weight_g": null,
+              "points": 740,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "3",
+                "Adam Dąbrowski",
+                "Koło nr 7 Warszawa Ochota Id",
+                "C",
+                "6",
+                "24,2",
+                "740",
+                "1,0"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "KUCHARCZUK Paweł",
+              "round_key": "T1",
+              "placing": 8,
+              "weight_g": null,
+              "points": 700,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "8",
+                "Paweł Kucharczuk",
+                "Koło nr 7 Warszawa Ochota Id",
+                "A",
+                "5",
+                "23,1",
+                "700",
+                "3,0"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "T1",
+              "placing": 10,
+              "weight_g": null,
+              "points": 1440,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "10",
+                "Daniel Sobczak",
+                "Koło nr 7 Warszawa Ochota Id",
+                "B",
+                "13",
+                "24,5",
+                "1 440",
+                "4,0"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "T1",
+              "placing": 20,
+              "weight_g": null,
+              "points": 560,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "20",
+                "Jan Frąckiewicz",
+                "Koło nr 7 Warszawa Ochota",
+                "A",
+                "3",
+                "26,6",
+                "560",
+                "7,0"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "URBAŃSKA Monika",
+              "round_key": "T1",
+              "placing": 46,
+              "weight_g": null,
+              "points": 540,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "46",
+                "Monika Urbańska",
+                "Koło nr 7 Warszawa Ochota IId",
+                "B",
+                "5",
+                "22,6",
+                "540",
+                "16,0"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "TYSZKIEWICZ Remigiusz",
+              "round_key": "T1",
+              "placing": 52,
+              "weight_g": null,
+              "points": 360,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "52",
+                "Remigiusz Tyszkiewicz",
+                "Koło nr 7 Warszawa Ochota IId",
+                "A",
+                "3",
+                "21,5",
+                "360",
+                "18,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "T1",
+              "placing": 53,
+              "weight_g": null,
+              "points": 80,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "53",
+                "Piotr Kozak",
+                "Koło nr 7 Warszawa Ochota IId",
+                "C",
+                "1",
+                "18,1",
+                "80",
+                "18,0"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "SKWARSKI Sebastian",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": null,
+              "point_label": "Punkty za ryby",
+              "note": "Nieklasyfikowany",
+              "cells": [
+                "NK",
+                "Sebastian Skwarski",
+                "Koło nr 7 Warszawa Ochota",
+                "C",
+                "—",
+                "—",
+                "—",
+                "28,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Koło lub drużyna",
+            "Sektor",
+            "Ryby [szt.]",
+            "Najdłuższa [cm]",
+            "Punkty za ryby",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "T2",
+              "placing": 1,
+              "weight_g": null,
+              "points": 1940,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "1",
+                "Daniel Sobczak",
+                "Koło nr 7 Warszawa Ochota Id",
+                "C",
+                "11",
+                "29,6",
+                "1 940",
+                "1,0"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "KUCHARCZUK Paweł",
+              "round_key": "T2",
+              "placing": 6,
+              "weight_g": null,
+              "points": 1240,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "6",
+                "Paweł Kucharczuk",
+                "Koło nr 7 Warszawa Ochota Id",
+                "B",
+                "9",
+                "25,6",
+                "1 240",
+                "2,0"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "T2",
+              "placing": 8,
+              "weight_g": null,
+              "points": 1280,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "8",
+                "Adam Dąbrowski",
+                "Koło nr 7 Warszawa Ochota Id",
+                "A",
+                "10",
+                "28,2",
+                "1 280",
+                "3,0"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "T2",
+              "placing": 18,
+              "weight_g": null,
+              "points": 600,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "18",
+                "Jan Frąckiewicz",
+                "Koło nr 7 Warszawa Ochota",
+                "B",
+                "5",
+                "21,9",
+                "600",
+                "6,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "T2",
+              "placing": 33,
+              "weight_g": null,
+              "points": 520,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "33",
+                "Piotr Kozak",
+                "Koło nr 7 Warszawa Ochota IId",
+                "B",
+                "5",
+                "24,3",
+                "520",
+                "11,0"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "SKWARSKI Sebastian",
+              "round_key": "T2",
+              "placing": 35,
+              "weight_g": null,
+              "points": 480,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "35",
+                "Sebastian Skwarski",
+                "Koło nr 7 Warszawa Ochota",
+                "A",
+                "4",
+                "22,5",
+                "480",
+                "12,0"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "URBAŃSKA Monika",
+              "round_key": "T2",
+              "placing": 61,
+              "weight_g": null,
+              "points": 260,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "61",
+                "Monika Urbańska",
+                "Koło nr 7 Warszawa Ochota IId",
+                "A",
+                "3",
+                "19,6",
+                "260",
+                "21,0"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "TYSZKIEWICZ Remigiusz",
+              "round_key": "T2",
+              "placing": 66,
+              "weight_g": null,
+              "points": 80,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "66",
+                "Remigiusz Tyszkiewicz",
+                "Koło nr 7 Warszawa Ochota IId",
+                "C",
+                "1",
+                "19,0",
+                "80",
+                "22,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 3 – klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Koło lub drużyna",
+            "Sektor",
+            "Ryby [szt.]",
+            "Najdłuższa [cm]",
+            "Punkty za ryby",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "TYSZKIEWICZ Remigiusz",
+              "round_key": "T3",
+              "placing": 10,
+              "weight_g": null,
+              "points": 1160,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "10",
+                "Remigiusz Tyszkiewicz",
+                "Koło nr 7 Warszawa Ochota IId",
+                "B",
+                "10",
+                "23,7",
+                "1 160",
+                "4,0"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "KUCHARCZUK Paweł",
+              "round_key": "T3",
+              "placing": 11,
+              "weight_g": null,
+              "points": 840,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "11",
+                "Paweł Kucharczuk",
+                "Koło nr 7 Warszawa Ochota Id",
+                "C",
+                "9",
+                "20,8",
+                "840",
+                "4,0"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "T3",
+              "placing": 13,
+              "weight_g": null,
+              "points": 1160,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "13",
+                "Adam Dąbrowski",
+                "Koło nr 7 Warszawa Ochota Id",
+                "B",
+                "10",
+                "21,5",
+                "1 160",
+                "5,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "T3",
+              "placing": 15,
+              "weight_g": null,
+              "points": 640,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "15",
+                "Piotr Kozak",
+                "Koło nr 7 Warszawa Ochota IId",
+                "A",
+                "4",
+                "25,2",
+                "640",
+                "5,0"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "T3",
+              "placing": 62,
+              "weight_g": null,
+              "points": 160,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "62",
+                "Jan Frąckiewicz",
+                "Koło nr 7 Warszawa Ochota",
+                "C",
+                "2",
+                "19,0",
+                "160",
+                "21,0"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "T3",
+              "placing": 63,
+              "weight_g": null,
+              "points": 140,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "63",
+                "Daniel Sobczak",
+                "Koło nr 7 Warszawa Ochota Id",
+                "A",
+                "1",
+                "21,6",
+                "140",
+                "21,0"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "URBAŃSKA Monika",
+              "round_key": "T3",
+              "placing": 66,
+              "weight_g": null,
+              "points": 120,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "66",
+                "Monika Urbańska",
+                "Koło nr 7 Warszawa Ochota IId",
+                "C",
+                "1",
+                "20,5",
+                "120",
+                "22,0"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "SKWARSKI Sebastian",
+              "round_key": "T3",
+              "placing": null,
+              "weight_g": null,
+              "points": null,
+              "point_label": "Punkty za ryby",
+              "note": "Nieklasyfikowany",
+              "cells": [
+                "NK",
+                "Sebastian Skwarski",
+                "Koło nr 7 Warszawa Ochota",
+                "B",
+                "—",
+                "—",
+                "—",
+                "28,0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2022-03-27-okreg-splawik",
+      "event_date": "2022-03-27",
+      "title": "I zawody spławikowe GPx Okręgu Mazowieckiego – Kobiałka",
+      "discipline": "Spławik",
+      "venue": "Kanał Żerański – Kobiałka",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-6469.pdf",
+      "note": "Wynik zawodnika wpisanego w protokole jako Koło 7 Warszawa Ochota.",
+      "sections": [
+        {
+          "label": "Seniorzy – klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Podsektor",
+            "Stanowisko",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "overall",
+              "placing": 5,
+              "weight_g": 5935,
+              "points": 1.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "5",
+                "Maciej Fabisiak",
+                "D2",
+                "27",
+                "5935",
+                "1,0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2022-09-11-okreg-splawik",
+      "event_date": "2022-09-11",
+      "title": "II zawody spławikowe GPx Okręgu Mazowieckiego – Kobiałka",
+      "discipline": "Spławik",
+      "venue": "Kanał Żerański – Kobiałka",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-6683.pdf",
+      "note": "Wynik zawodnika wpisanego w protokole jako Koło 7 Warszawa Ochota.",
+      "sections": [
+        {
+          "label": "Seniorzy – klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Podsektor",
+            "Stanowisko",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": 1360,
+              "points": 1.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "3",
+                "Maciej Fabisiak",
+                "D1",
+                "11",
+                "1360",
+                "1,0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2024-09-07-okreg-splawik",
+      "event_date": "2024-09-07",
+      "title": "Spławikowe Mistrzostwa Szkółek Wędkarskich Okręgu Mazowieckiego",
+      "discipline": "Spławik",
+      "venue": "Kanał Żerański – Warszawa",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-8096.pdf",
+      "note": "Wynik zawodnika wpisanego w protokole jako Koło 7 Warszawa Ochota.",
+      "sections": [
+        {
+          "label": "Kadeci U12 – klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Podsektor",
+            "Stanowisko",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Śpiewak",
+              "source": "ŚPIEWAK Jakub",
+              "round_key": "overall",
+              "placing": 31,
+              "weight_g": 100,
+              "points": 16.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "31",
+                "Jakub Śpiewak",
+                "2",
+                "44",
+                "100",
+                "16,0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2022-05-20-okreg-mucha",
+      "event_date": "2022-05-20",
+      "title": "Muchowe zawody Okręgu Mazowieckiego (20–22.05.2022)",
+      "discipline": "Mucha",
+      "venue": "Raba – Gdów",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-6584.pdf",
+      "note": "Wyciąg z opublikowanego protokołu, tylko reprezentanci Koła 7. Zachowano remisy i status NK.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – reprezentanci Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Drużyna",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Łukasz",
+              "last_name": "Lawrence",
+              "source": "Lawrence Łukasz",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": 3390,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "2",
+                "Łukasz Lawrence",
+                "koło 7",
+                "3",
+                "35,9",
+                "3390,0",
+                "10"
+              ]
+            },
+            {
+              "first_name": "Przemysław",
+              "last_name": "Bednarski",
+              "source": "Bednarski Przemysław",
+              "round_key": "overall",
+              "placing": 6,
+              "weight_g": null,
+              "points": 1180,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "6",
+                "Przemysław Bednarski",
+                "koło 7",
+                "1",
+                "35,5",
+                "1180,0",
+                "11"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Krawiecki Marek",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "Nieklasyfikowany",
+              "cells": [
+                "NK",
+                "Marek Krawiecki",
+                "WTP",
+                "0",
+                "0,0",
+                "0,0",
+                "18"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Drużyna",
+            "Sektor",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Łukasz",
+              "last_name": "Lawrence",
+              "source": "Lawrence Łukasz",
+              "round_key": "T1",
+              "placing": 9,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "9",
+                "Łukasz Lawrence",
+                "koło 7",
+                "B",
+                "0",
+                "0",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Przemysław",
+              "last_name": "Bednarski",
+              "source": "Bednarski Przemysław",
+              "round_key": "T1",
+              "placing": 2,
+              "weight_g": null,
+              "points": 1180,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "2",
+                "Przemysław Bednarski",
+                "koło 7",
+                "A",
+                "1",
+                "35,5",
+                "1180"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Krawiecki Marek",
+              "round_key": "T1",
+              "placing": 9,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "9",
+                "Marek Krawiecki",
+                "WTP",
+                "A",
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Drużyna",
+            "Sektor",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Łukasz",
+              "last_name": "Lawrence",
+              "source": "Lawrence Łukasz",
+              "round_key": "T2",
+              "placing": 1,
+              "weight_g": null,
+              "points": 3390,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "1",
+                "Łukasz Lawrence",
+                "koło 7",
+                "A",
+                "3",
+                "35,9",
+                "3390"
+              ]
+            },
+            {
+              "first_name": "Przemysław",
+              "last_name": "Bednarski",
+              "source": "Bednarski Przemysław",
+              "round_key": "T2",
+              "placing": 9,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "9",
+                "Przemysław Bednarski",
+                "koło 7",
+                "B",
+                "0",
+                "0",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Krawiecki Marek",
+              "round_key": "T2",
+              "placing": 9,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "9",
+                "Marek Krawiecki",
+                "WTP",
+                "B",
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2023-06-07-okreg-mucha",
+      "event_date": "2023-06-07",
+      "title": "Muchowe Mistrzostwa Okręgu Mazowieckiego (7–11.06.2023)",
+      "discipline": "Mucha",
+      "venue": "San – Weremień",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-7434.pdf",
+      "note": "Wyciąg z opublikowanego protokołu, tylko reprezentanci Koła 7. Zachowano remisy i status NK.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – reprezentanci Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Drużyna",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Ludwiniak Jakub",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": null,
+              "points": 9790,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "4",
+                "Jakub Ludwiniak",
+                "K-7 /1",
+                "10",
+                "35,6",
+                "9 790",
+                "6"
+              ]
+            },
+            {
+              "first_name": "Uladzimir",
+              "last_name": "Leuchyk",
+              "source": "Leuchyk Uladzimir",
+              "round_key": "overall",
+              "placing": 5,
+              "weight_g": null,
+              "points": 8720,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "5",
+                "Uladzimir Leuchyk",
+                "K-7 /1",
+                "8",
+                "40,0",
+                "8 720",
+                "6"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Ołubiec",
+              "source": "Ołubiec Andrzej",
+              "round_key": "overall",
+              "placing": 8,
+              "weight_g": null,
+              "points": 3450,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "8",
+                "Andrzej Ołubiec",
+                "ind",
+                "3",
+                "40,0",
+                "3 450",
+                "10"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Krawiecki Marek",
+              "round_key": "overall",
+              "placing": 10,
+              "weight_g": null,
+              "points": 1000,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "10",
+                "Marek Krawiecki",
+                "K-7 /2",
+                "1",
+                "29,1",
+                "1 000",
+                "12"
+              ]
+            },
+            {
+              "first_name": "Przemysław",
+              "last_name": "Bednarski",
+              "source": "Bednarski Przemysław",
+              "round_key": "overall",
+              "placing": 11,
+              "weight_g": null,
+              "points": 3240,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "11",
+                "Przemysław Bednarski",
+                "K-7 /2",
+                "3",
+                "37,5",
+                "3 240",
+                "13"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Drużyna",
+            "Sektor",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Ludwiniak Jakub",
+              "round_key": "T1",
+              "placing": 3,
+              "weight_g": null,
+              "points": 940,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "3",
+                "Jakub Ludwiniak",
+                "K-7 /1",
+                "A",
+                "1",
+                "27,7",
+                "940"
+              ]
+            },
+            {
+              "first_name": "Uladzimir",
+              "last_name": "Leuchyk",
+              "source": "Leuchyk Uladzimir",
+              "round_key": "T1",
+              "placing": 3,
+              "weight_g": null,
+              "points": 880,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "3",
+                "Uladzimir Leuchyk",
+                "K-7 /1",
+                "C",
+                "1",
+                "25,2",
+                "880"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Ołubiec",
+              "source": "Ołubiec Andrzej",
+              "round_key": "T1",
+              "placing": 3,
+              "weight_g": null,
+              "points": 1150,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "3",
+                "Andrzej Ołubiec",
+                "ind",
+                "B",
+                "1",
+                "34,1",
+                "1 150"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Krawiecki Marek",
+              "round_key": "T1",
+              "placing": 2,
+              "weight_g": null,
+              "points": 1000,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "2",
+                "Marek Krawiecki",
+                "K-7 /2",
+                "C",
+                "1",
+                "29,1",
+                "1 000"
+              ]
+            },
+            {
+              "first_name": "Przemysław",
+              "last_name": "Bednarski",
+              "source": "Bednarski Przemysław",
+              "round_key": "T1",
+              "placing": 5,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "5",
+                "Przemysław Bednarski",
+                "K-7 /2",
+                "A",
+                "0",
+                "0,0",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Drużyna",
+            "Sektor",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Ludwiniak Jakub",
+              "round_key": "T2",
+              "placing": 1,
+              "weight_g": null,
+              "points": 7000,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "1",
+                "Jakub Ludwiniak",
+                "K-7 /1",
+                "B",
+                "7",
+                "35,6",
+                "7 000"
+              ]
+            },
+            {
+              "first_name": "Uladzimir",
+              "last_name": "Leuchyk",
+              "source": "Leuchyk Uladzimir",
+              "round_key": "T2",
+              "placing": 1,
+              "weight_g": null,
+              "points": 5840,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "1",
+                "Uladzimir Leuchyk",
+                "K-7 /1",
+                "A",
+                "5",
+                "40,0",
+                "5 840"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Ołubiec",
+              "source": "Ołubiec Andrzej",
+              "round_key": "T2",
+              "placing": 5,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "5",
+                "Andrzej Ołubiec",
+                "ind",
+                "C",
+                "0",
+                "0,0",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Krawiecki Marek",
+              "round_key": "T2",
+              "placing": 5,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "5",
+                "Marek Krawiecki",
+                "K-7 /2",
+                "A",
+                "0",
+                "0,0",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Przemysław",
+              "last_name": "Bednarski",
+              "source": "Bednarski Przemysław",
+              "round_key": "T2",
+              "placing": 3,
+              "weight_g": null,
+              "points": 3240,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "3",
+                "Przemysław Bednarski",
+                "K-7 /2",
+                "B",
+                "3",
+                "37,5",
+                "3 240"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 3 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Drużyna",
+            "Sektor",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Ludwiniak Jakub",
+              "round_key": "T3",
+              "placing": 2,
+              "weight_g": null,
+              "points": 1850,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "2",
+                "Jakub Ludwiniak",
+                "K-7 /1",
+                "C",
+                "2",
+                "27,2",
+                "1850"
+              ]
+            },
+            {
+              "first_name": "Uladzimir",
+              "last_name": "Leuchyk",
+              "source": "Leuchyk Uladzimir",
+              "round_key": "T3",
+              "placing": 2,
+              "weight_g": null,
+              "points": 2000,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "2",
+                "Uladzimir Leuchyk",
+                "K-7 /1",
+                "B",
+                "2",
+                "32,6",
+                "2000"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Ołubiec",
+              "source": "Ołubiec Andrzej",
+              "round_key": "T3",
+              "placing": 2,
+              "weight_g": null,
+              "points": 2300,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "2",
+                "Andrzej Ołubiec",
+                "ind",
+                "A",
+                "2",
+                "40,0",
+                "2300"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Krawiecki Marek",
+              "round_key": "T3",
+              "placing": 5,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "5",
+                "Marek Krawiecki",
+                "K-7 /2",
+                "B",
+                "0",
+                "0,0",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Przemysław",
+              "last_name": "Bednarski",
+              "source": "Bednarski Przemysław",
+              "round_key": "T3",
+              "placing": 5,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "5",
+                "Przemysław Bednarski",
+                "K-7 /2",
+                "C",
+                "0",
+                "0,0",
+                "0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2023-06-17-okreg-mucha",
+      "event_date": "2023-06-17",
+      "title": "I nizinne zawody muchowe GPx Okręgu Mazowieckiego",
+      "discipline": "Mucha",
+      "venue": "Orzyc – Szelków",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-7435.pdf",
+      "note": "Wyciąg z opublikowanego protokołu, tylko reprezentanci Koła 7. Zachowano remisy i status NK.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – reprezentanci Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Drużyna",
+            "Sektor",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Uladzimir",
+              "last_name": "Leuchyk",
+              "source": "Leuchyk Uladzimir",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": 450,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "3",
+                "Uladzimir Leuchyk",
+                "—",
+                "A",
+                "1",
+                "34,5",
+                "450",
+                "3"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Krawiecki Marek",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "Nieklasyfikowany",
+              "cells": [
+                "NK",
+                "Marek Krawiecki",
+                "—",
+                "A",
+                "0",
+                "0,0",
+                "0",
+                "11"
+              ]
+            },
+            {
+              "first_name": "Jarosław",
+              "last_name": "Wierzbowski",
+              "source": "Wierzbowski Jarosław",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "Nieklasyfikowany",
+              "cells": [
+                "NK",
+                "Jarosław Wierzbowski",
+                "—",
+                "A",
+                "0",
+                "0,0",
+                "0",
+                "11"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2023-09-09-okreg-mucha",
+      "event_date": "2023-09-09",
+      "title": "II nizinne zawody muchowe GPx Okręgu Mazowieckiego",
+      "discipline": "Mucha",
+      "venue": "Orzyc – Szelków",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-7436.pdf",
+      "note": "Wyciąg z opublikowanego protokołu, tylko reprezentanci Koła 7. Zachowano remisy i status NK.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – reprezentanci Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Drużyna",
+            "Sektor",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Łukasz",
+              "last_name": "Lawrence",
+              "source": "Lawrence Łukasz",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": 1310,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "1",
+                "Łukasz Lawrence",
+                "ind",
+                "A",
+                "3",
+                "38,7",
+                "1 310",
+                "1"
+              ]
+            },
+            {
+              "first_name": "Uladimir",
+              "last_name": "Levchik",
+              "source": "Levchik Uladimir",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": 870,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "2",
+                "Uladimir Levchik",
+                "ind",
+                "A",
+                "5",
+                "21,1",
+                "870",
+                "2"
+              ]
+            },
+            {
+              "first_name": "Mieszko",
+              "last_name": "Łabędziewski",
+              "source": "Łabędziewski Mieszko",
+              "round_key": "overall",
+              "placing": 7,
+              "weight_g": null,
+              "points": 360,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "7",
+                "Mieszko Łabędziewski",
+                "ind",
+                "A",
+                "1",
+                "25,5",
+                "360",
+                "7"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Krawiecki Marek",
+              "round_key": "overall",
+              "placing": 10,
+              "weight_g": null,
+              "points": 50,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "10",
+                "Marek Krawiecki",
+                "ind",
+                "A",
+                "5",
+                "5,0",
+                "50",
+                "10"
+              ]
+            },
+            {
+              "first_name": "Sławomir",
+              "last_name": "Tomiak",
+              "source": "Tomiak Sławomir",
+              "round_key": "overall",
+              "placing": 11,
+              "weight_g": null,
+              "points": 40,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "11",
+                "Sławomir Tomiak",
+                "ind",
+                "A",
+                "4",
+                "4,0",
+                "40",
+                "11"
+              ]
+            },
+            {
+              "first_name": "Przemysław",
+              "last_name": "Bednarski",
+              "source": "Bednarski Przemysław",
+              "round_key": "overall",
+              "placing": 12,
+              "weight_g": null,
+              "points": 30,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "12",
+                "Przemysław Bednarski",
+                "ind",
+                "A",
+                "3",
+                "3,0",
+                "30",
+                "12"
+              ]
+            },
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Ludwiniak Jakub",
+              "round_key": "overall",
+              "placing": 12,
+              "weight_g": null,
+              "points": 30,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "12",
+                "Jakub Ludwiniak",
+                "ind",
+                "A",
+                "3",
+                "3,0",
+                "30",
+                "12"
+              ]
+            },
+            {
+              "first_name": "Jarosław",
+              "last_name": "Wierzbowski",
+              "source": "Wierzbowski Jarosław",
+              "round_key": "overall",
+              "placing": 14,
+              "weight_g": null,
+              "points": 10,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "14",
+                "Jarosław Wierzbowski",
+                "ind",
+                "A",
+                "1",
+                "1,0",
+                "10",
+                "14"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2023-09-15-okreg-mucha",
+      "event_date": "2023-09-15",
+      "title": "II zawody muchowe GPx Okręgu Mazowieckiego (15–17.09.2023)",
+      "discipline": "Mucha",
+      "venue": "San – Weremień",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-7437.pdf",
+      "note": "Wyciąg z opublikowanego protokołu, tylko reprezentanci Koła 7. Zachowano remisy i status NK.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – reprezentanci Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Drużyna",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Łukasz",
+              "last_name": "Lawrence",
+              "source": "Lawrence Łukasz",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": 1030,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "2",
+                "Łukasz Lawrence",
+                "K-7_2",
+                "1",
+                "30,2",
+                "1 030",
+                "6"
+              ]
+            },
+            {
+              "first_name": "Uladzimir",
+              "last_name": "Leuchyk",
+              "source": "Leuchyk Uladzimir",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": 1450,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "3",
+                "Uladzimir Leuchyk",
+                "K-7_1",
+                "1",
+                "44,4",
+                "1 450",
+                "7"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Krawiecki Marek",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "Nieklasyfikowany",
+              "cells": [
+                "NK",
+                "Marek Krawiecki",
+                "K-7_2",
+                "0",
+                "0,0",
+                "0",
+                "10"
+              ]
+            },
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Ludwiniak Jakub",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "Nieklasyfikowany",
+              "cells": [
+                "NK",
+                "Jakub Ludwiniak",
+                "K-7_1",
+                "0",
+                "0,0",
+                "0",
+                "10"
+              ]
+            },
+            {
+              "first_name": "Mieszko",
+              "last_name": "Łabędziewski",
+              "source": "Łabędziewski Mieszko",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "Nieklasyfikowany",
+              "cells": [
+                "NK",
+                "Mieszko Łabędziewski",
+                "ind",
+                "0",
+                "0,0",
+                "0",
+                "10"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Drużyna",
+            "Sektor",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Łukasz",
+              "last_name": "Lawrence",
+              "source": "Lawrence Łukasz",
+              "round_key": "T1",
+              "placing": 5,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "5",
+                "Łukasz Lawrence",
+                "K-7_2",
+                "B",
+                "0",
+                "0,0",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Uladzimir",
+              "last_name": "Leuchyk",
+              "source": "Leuchyk Uladzimir",
+              "round_key": "T1",
+              "placing": 2,
+              "weight_g": null,
+              "points": 1450,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "2",
+                "Uladzimir Leuchyk",
+                "K-7_1",
+                "A",
+                "1",
+                "44,4",
+                "1 450"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Krawiecki Marek",
+              "round_key": "T1",
+              "placing": 5,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "5",
+                "Marek Krawiecki",
+                "K-7_2",
+                "A",
+                "0",
+                "0,0",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Ludwiniak Jakub",
+              "round_key": "T1",
+              "placing": 5,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "5",
+                "Jakub Ludwiniak",
+                "K-7_1",
+                "B",
+                "0",
+                "0,0",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Mieszko",
+              "last_name": "Łabędziewski",
+              "source": "Łabędziewski Mieszko",
+              "round_key": "T1",
+              "placing": 5,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "5",
+                "Mieszko Łabędziewski",
+                "ind",
+                "B",
+                "0",
+                "0,0",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Drużyna",
+            "Sektor",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Łukasz",
+              "last_name": "Lawrence",
+              "source": "Lawrence Łukasz",
+              "round_key": "T2",
+              "placing": 1,
+              "weight_g": null,
+              "points": 1030,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "1",
+                "Łukasz Lawrence",
+                "K-7_2",
+                "B",
+                "1",
+                "30,2",
+                "1 030"
+              ]
+            },
+            {
+              "first_name": "Uladzimir",
+              "last_name": "Leuchyk",
+              "source": "Leuchyk Uladzimir",
+              "round_key": "T2",
+              "placing": 5,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "5",
+                "Uladzimir Leuchyk",
+                "K-7_1",
+                "A",
+                "0",
+                "0,0",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Krawiecki Marek",
+              "round_key": "T2",
+              "placing": 5,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "5",
+                "Marek Krawiecki",
+                "K-7_2",
+                "A",
+                "0",
+                "0,0",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Ludwiniak Jakub",
+              "round_key": "T2",
+              "placing": 5,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "5",
+                "Jakub Ludwiniak",
+                "K-7_1",
+                "B",
+                "0",
+                "0,0",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Mieszko",
+              "last_name": "Łabędziewski",
+              "source": "Łabędziewski Mieszko",
+              "round_key": "T2",
+              "placing": 5,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "5",
+                "Mieszko Łabędziewski",
+                "ind",
+                "A",
+                "0",
+                "0,0",
+                "0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2023-10-15-okreg-mucha",
+      "event_date": "2023-10-15",
+      "title": "III zawody muchowe GPx Okręgu Mazowieckiego",
+      "discipline": "Mucha",
+      "venue": "Łupawa",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-7520.pdf",
+      "note": "Wyciąg z opublikowanego protokołu, tylko reprezentanci Koła 7. Zachowano remisy i status NK. Jeden wariant nazwiska pozostawiono do weryfikacji.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – reprezentanci Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Drużyna",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Ludwiniak Jakub",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": 12780,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "1",
+                "Jakub Ludwiniak",
+                "K-7/1",
+                "12",
+                "36,3",
+                "12 780",
+                "2"
+              ]
+            },
+            {
+              "first_name": "Łukasz",
+              "last_name": "Lawrence",
+              "source": "Lawrence Łukasz",
+              "round_key": "overall",
+              "placing": 6,
+              "weight_g": null,
+              "points": 1090,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "6",
+                "Łukasz Lawrence",
+                "K-7/2",
+                "1",
+                "32,4",
+                "1 090",
+                "10,5"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Krawiecki Marek",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "Nieklasyfikowany",
+              "cells": [
+                "NK",
+                "Marek Krawiecki",
+                "K-7/2",
+                "0",
+                "0,0",
+                "0",
+                "12"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Drużyna",
+            "Sektor",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Ludwiniak Jakub",
+              "round_key": "T1",
+              "placing": 1,
+              "weight_g": null,
+              "points": 6210,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "1",
+                "Jakub Ludwiniak",
+                "K-7/1",
+                "A",
+                "6",
+                "32,0",
+                "6 210"
+              ]
+            },
+            {
+              "first_name": "Łukasz",
+              "last_name": "Lawrence",
+              "source": "Lawrence Łukasz",
+              "round_key": "T1",
+              "placing": 4.5,
+              "weight_g": null,
+              "points": 1090,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "4,5",
+                "Łukasz Lawrence",
+                "K-7/2",
+                "B",
+                "1",
+                "32,4",
+                "1 090"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Krawiecki Marek",
+              "round_key": "T1",
+              "placing": 6,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "6",
+                "Marek Krawiecki",
+                "K-7/2",
+                "A",
+                "0",
+                "0,0",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Drużyna",
+            "Sektor",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Ludwiniak Jakub",
+              "round_key": "T2",
+              "placing": 1,
+              "weight_g": null,
+              "points": 6570,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "1",
+                "Jakub Ludwiniak",
+                "K-7/1",
+                "B",
+                "6",
+                "36,3",
+                "6 570"
+              ]
+            },
+            {
+              "first_name": "Łukasz",
+              "last_name": "Lawrence",
+              "source": "Lawrence Łukasz",
+              "round_key": "T2",
+              "placing": 6,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "6",
+                "Łukasz Lawrence",
+                "K-7/2",
+                "A",
+                "0",
+                "0,0",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Krawiecki Marek",
+              "round_key": "T2",
+              "placing": 6,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "6",
+                "Marek Krawiecki",
+                "K-7/2",
+                "B",
+                "0",
+                "0,0",
+                "0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2023-11-10-okreg-mucha",
+      "event_date": "2023-11-10",
+      "title": "IV zawody muchowe GPx Okręgu Mazowieckiego (10–12.11.2023)",
+      "discipline": "Mucha",
+      "venue": "Wda – Szteklin",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-7561.pdf",
+      "note": "Wyciąg z opublikowanego protokołu, tylko reprezentanci Koła 7. Zachowano remisy i status NK. Jeden wariant nazwiska pozostawiono do weryfikacji.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – reprezentanci Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Drużyna",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Ludwiniak Jakub",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": 19100,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "3",
+                "Jakub Ludwiniak",
+                "K-7/1",
+                "17",
+                "37,5",
+                "19 100",
+                "4"
+              ]
+            },
+            {
+              "first_name": "Robert",
+              "last_name": "Mularczyk",
+              "source": "Mularczyk Robert",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": null,
+              "points": 12930,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "4",
+                "Robert Mularczyk",
+                "K-7/2",
+                "12",
+                "38,1",
+                "12 930",
+                "6"
+              ]
+            },
+            {
+              "first_name": "Mieszko",
+              "last_name": "Łabędziewski",
+              "source": "Łabędziewski Mieszko",
+              "round_key": "overall",
+              "placing": 5,
+              "weight_g": null,
+              "points": 9750,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "5",
+                "Mieszko Łabędziewski",
+                "ind",
+                "9",
+                "36,9",
+                "9 750",
+                "7"
+              ]
+            },
+            {
+              "first_name": "Sławomir",
+              "last_name": "Tomiak",
+              "source": "Tomiak Sławomir",
+              "round_key": "overall",
+              "placing": 13,
+              "weight_g": null,
+              "points": 2300,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "13",
+                "Sławomir Tomiak",
+                "ind",
+                "2",
+                "35,3",
+                "2 300",
+                "13"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Krawiecki Marek",
+              "round_key": "overall",
+              "placing": 14,
+              "weight_g": null,
+              "points": 1090,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "14",
+                "Marek Krawiecki",
+                "K-7/2",
+                "2",
+                "32,9",
+                "1 090",
+                "16"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Drużyna",
+            "Sektor",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Ludwiniak Jakub",
+              "round_key": "T1",
+              "placing": 1,
+              "weight_g": null,
+              "points": 13530,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "1",
+                "Jakub Ludwiniak",
+                "K-7/1",
+                "B",
+                "12",
+                "37,5",
+                "13 530"
+              ]
+            },
+            {
+              "first_name": "Robert",
+              "last_name": "Mularczyk",
+              "source": "Mularczyk Robert",
+              "round_key": "T1",
+              "placing": 5,
+              "weight_g": null,
+              "points": 1120,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "5",
+                "Robert Mularczyk",
+                "K-7/2",
+                "B",
+                "1",
+                "33,8",
+                "1 120"
+              ]
+            },
+            {
+              "first_name": "Mieszko",
+              "last_name": "Łabędziewski",
+              "source": "Łabędziewski Mieszko",
+              "round_key": "T1",
+              "placing": 4,
+              "weight_g": null,
+              "points": 4360,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "4",
+                "Mieszko Łabędziewski",
+                "ind",
+                "A",
+                "4",
+                "36,9",
+                "4 360"
+              ]
+            },
+            {
+              "first_name": "Sławomir",
+              "last_name": "Tomiak",
+              "source": "Tomiak Sławomir",
+              "round_key": "T1",
+              "placing": 9,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "9",
+                "Sławomir Tomiak",
+                "ind",
+                "B",
+                "0",
+                "0,0",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Krawiecki Marek",
+              "round_key": "T1",
+              "placing": 7,
+              "weight_g": null,
+              "points": 1090,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "7",
+                "Marek Krawiecki",
+                "K-7/2",
+                "A",
+                "1",
+                "32,9",
+                "1 090"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Drużyna",
+            "Sektor",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Ludwiniak Jakub",
+              "round_key": "T2",
+              "placing": 3,
+              "weight_g": null,
+              "points": 5570,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "3",
+                "Jakub Ludwiniak",
+                "K-7/1",
+                "A",
+                "5",
+                "37,0",
+                "5 570"
+              ]
+            },
+            {
+              "first_name": "Robert",
+              "last_name": "Mularczyk",
+              "source": "Mularczyk Robert",
+              "round_key": "T2",
+              "placing": 1,
+              "weight_g": null,
+              "points": 11810,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "1",
+                "Robert Mularczyk",
+                "K-7/2",
+                "A",
+                "11",
+                "38,1",
+                "11 810"
+              ]
+            },
+            {
+              "first_name": "Mieszko",
+              "last_name": "Łabędziewski",
+              "source": "Łabędziewski Mieszko",
+              "round_key": "T2",
+              "placing": 3,
+              "weight_g": null,
+              "points": 5390,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "3",
+                "Mieszko Łabędziewski",
+                "ind",
+                "B",
+                "5",
+                "33,8",
+                "5 390"
+              ]
+            },
+            {
+              "first_name": "Sławomir",
+              "last_name": "Tomiak",
+              "source": "Tomiak Sławomir",
+              "round_key": "T2",
+              "placing": 4,
+              "weight_g": null,
+              "points": 2300,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "4",
+                "Sławomir Tomiak",
+                "ind",
+                "A",
+                "2",
+                "35,3",
+                "2 300"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Krawiecki Marek",
+              "round_key": "T2",
+              "placing": 9,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "9",
+                "Marek Krawiecki",
+                "K-7/2",
+                "B",
+                "1",
+                "0,0",
+                "0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2024-05-30-okreg-mucha",
+      "event_date": "2024-05-30",
+      "title": "Muchowe Mistrzostwa Okręgu Mazowieckiego (30.05–2.06.2024)",
+      "discipline": "Mucha",
+      "venue": "San – Łączki",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-7974.pdf",
+      "note": "Wyciąg z opublikowanego protokołu, tylko reprezentanci Koła 7. Zachowano remisy i status NK. To odrębna klasyfikacja okręgowa, nie podium mistrzostw Koła.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – reprezentanci Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Drużyna",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Ludwiniak Jakub",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": 23170,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "1",
+                "Jakub Ludwiniak",
+                "K-7/1",
+                "22",
+                "38,0",
+                "23 170",
+                "14"
+              ]
+            },
+            {
+              "first_name": "Przemysław",
+              "last_name": "Bednarski",
+              "source": "Bednarski Przemysław",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": 6750,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "3",
+                "Przemysław Bednarski",
+                "K-7/3",
+                "6",
+                "39,0",
+                "6 750",
+                "19"
+              ]
+            },
+            {
+              "first_name": "Uladzimir",
+              "last_name": "Leuchyk",
+              "source": "Leuchyk Uladzimir",
+              "round_key": "overall",
+              "placing": 5,
+              "weight_g": null,
+              "points": 4270,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "5",
+                "Uladzimir Leuchyk",
+                "K-7/1",
+                "4",
+                "38,5",
+                "4 270",
+                "26"
+              ]
+            },
+            {
+              "first_name": "Sławomir",
+              "last_name": "Tomiak",
+              "source": "Tomiak Sławomir",
+              "round_key": "overall",
+              "placing": 9,
+              "weight_g": null,
+              "points": 1390,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "9",
+                "Sławomir Tomiak",
+                "K-7/3",
+                "1",
+                "43,0",
+                "1 390",
+                "35"
+              ]
+            },
+            {
+              "first_name": "Andrei",
+              "last_name": "Anppilau",
+              "source": "Andrei Anppilau",
+              "round_key": "overall",
+              "placing": 13,
+              "weight_g": null,
+              "points": 1030,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "13",
+                "Andrei Anppilau",
+                "ind",
+                "1",
+                "30,4",
+                "1 030",
+                "38"
+              ]
+            },
+            {
+              "first_name": "Jarosław",
+              "last_name": "Wierzbowski",
+              "source": "Wierzbowski Jarosław",
+              "round_key": "overall",
+              "placing": 16,
+              "weight_g": null,
+              "points": 910,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "16",
+                "Jarosław Wierzbowski",
+                "ind",
+                "1",
+                "26,7",
+                "910",
+                "39"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Krawiecki Marek",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "Nieklasyfikowany",
+              "cells": [
+                "NK",
+                "Marek Krawiecki",
+                "K-7/2",
+                "0",
+                "0,0",
+                "0",
+                "44"
+              ]
+            },
+            {
+              "first_name": "Mieszko",
+              "last_name": "Łabędziewski",
+              "source": "Łabędziewski Mieszko",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "Nieklasyfikowany",
+              "cells": [
+                "NK",
+                "Mieszko Łabędziewski",
+                "K-7/2",
+                "0",
+                "0,0",
+                "0",
+                "44"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Ołubiec",
+              "source": "Ołubiec Andrzej",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "Nieklasyfikowany",
+              "cells": [
+                "NK",
+                "Andrzej Ołubiec",
+                "ind",
+                "0",
+                "0,0",
+                "0",
+                "44"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Drużyna",
+            "Sektor",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Ludwiniak Jakub",
+              "round_key": "T1",
+              "placing": 11,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "11",
+                "Jakub Ludwiniak",
+                "K-7/1",
+                "B",
+                "0",
+                "0,0",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Przemysław",
+              "last_name": "Bednarski",
+              "source": "Bednarski Przemysław",
+              "round_key": "T1",
+              "placing": 2,
+              "weight_g": null,
+              "points": 1060,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "2",
+                "Przemysław Bednarski",
+                "K-7/3",
+                "A",
+                "1",
+                "32,0",
+                "1 060"
+              ]
+            },
+            {
+              "first_name": "Uladzimir",
+              "last_name": "Leuchyk",
+              "source": "Leuchyk Uladzimir",
+              "round_key": "T1",
+              "placing": 11,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "11",
+                "Uladzimir Leuchyk",
+                "K-7/1",
+                "A",
+                "0",
+                "0,0",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Sławomir",
+              "last_name": "Tomiak",
+              "source": "Tomiak Sławomir",
+              "round_key": "T1",
+              "placing": 11,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "11",
+                "Sławomir Tomiak",
+                "K-7/3",
+                "B",
+                "0",
+                "0,0",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Andrei",
+              "last_name": "Anppilau",
+              "source": "Andrei Anppilau",
+              "round_key": "T1",
+              "placing": 11,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "11",
+                "Andrei Anppilau",
+                "ind",
+                "A",
+                "0",
+                "0,0",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Jarosław",
+              "last_name": "Wierzbowski",
+              "source": "Wierzbowski Jarosław",
+              "round_key": "T1",
+              "placing": 11,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "11",
+                "Jarosław Wierzbowski",
+                "ind",
+                "A",
+                "0",
+                "0,0",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Krawiecki Marek",
+              "round_key": "T1",
+              "placing": 11,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "11",
+                "Marek Krawiecki",
+                "K-7/2",
+                "B",
+                "0",
+                "0,0",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Mieszko",
+              "last_name": "Łabędziewski",
+              "source": "Łabędziewski Mieszko",
+              "round_key": "T1",
+              "placing": 11,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "11",
+                "Mieszko Łabędziewski",
+                "K-7/2",
+                "A",
+                "0",
+                "0,0",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Ołubiec",
+              "source": "Ołubiec Andrzej",
+              "round_key": "T1",
+              "placing": 11,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "11",
+                "Andrzej Ołubiec",
+                "ind",
+                "B",
+                "0",
+                "0,0",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Drużyna",
+            "Sektor",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Ludwiniak Jakub",
+              "round_key": "T2",
+              "placing": 1,
+              "weight_g": null,
+              "points": 6240,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "1",
+                "Jakub Ludwiniak",
+                "K-7/1",
+                "A",
+                "6",
+                "34,9",
+                "6 240"
+              ]
+            },
+            {
+              "first_name": "Przemysław",
+              "last_name": "Bednarski",
+              "source": "Bednarski Przemysław",
+              "round_key": "T2",
+              "placing": 11,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "11",
+                "Przemysław Bednarski",
+                "K-7/3",
+                "B",
+                "0",
+                "0,0",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Uladzimir",
+              "last_name": "Leuchyk",
+              "source": "Leuchyk Uladzimir",
+              "round_key": "T2",
+              "placing": 11,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "11",
+                "Uladzimir Leuchyk",
+                "K-7/1",
+                "B",
+                "0",
+                "0,0",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Sławomir",
+              "last_name": "Tomiak",
+              "source": "Tomiak Sławomir",
+              "round_key": "T2",
+              "placing": 2,
+              "weight_g": null,
+              "points": 1390,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "2",
+                "Sławomir Tomiak",
+                "K-7/3",
+                "A",
+                "1",
+                "43,0",
+                "1 390"
+              ]
+            },
+            {
+              "first_name": "Andrei",
+              "last_name": "Anppilau",
+              "source": "Andrei Anppilau",
+              "round_key": "T2",
+              "placing": 11,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "11",
+                "Andrei Anppilau",
+                "ind",
+                "B",
+                "0",
+                "0,0",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Jarosław",
+              "last_name": "Wierzbowski",
+              "source": "Wierzbowski Jarosław",
+              "round_key": "T2",
+              "placing": 11,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "11",
+                "Jarosław Wierzbowski",
+                "ind",
+                "B",
+                "0",
+                "0,0",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Krawiecki Marek",
+              "round_key": "T2",
+              "placing": 11,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "11",
+                "Marek Krawiecki",
+                "K-7/2",
+                "A",
+                "0",
+                "0,0",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Mieszko",
+              "last_name": "Łabędziewski",
+              "source": "Łabędziewski Mieszko",
+              "round_key": "T2",
+              "placing": 11,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "11",
+                "Mieszko Łabędziewski",
+                "K-7/2",
+                "B",
+                "0",
+                "0,0",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Ołubiec",
+              "source": "Ołubiec Andrzej",
+              "round_key": "T2",
+              "placing": 11,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "11",
+                "Andrzej Ołubiec",
+                "ind",
+                "A",
+                "0",
+                "0,0",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 3 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Drużyna",
+            "Sektor",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Ludwiniak Jakub",
+              "round_key": "T3",
+              "placing": 1,
+              "weight_g": null,
+              "points": 12330,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "1",
+                "Jakub Ludwiniak",
+                "K-7/1",
+                "Bz",
+                "12",
+                "34,0",
+                "12330"
+              ]
+            },
+            {
+              "first_name": "Przemysław",
+              "last_name": "Bednarski",
+              "source": "Bednarski Przemysław",
+              "round_key": "T3",
+              "placing": 2,
+              "weight_g": null,
+              "points": 4660,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "2",
+                "Przemysław Bednarski",
+                "K-7/3",
+                "Az",
+                "4",
+                "39,0",
+                "4660"
+              ]
+            },
+            {
+              "first_name": "Uladzimir",
+              "last_name": "Leuchyk",
+              "source": "Leuchyk Uladzimir",
+              "round_key": "T3",
+              "placing": 3,
+              "weight_g": null,
+              "points": 1970,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "3",
+                "Uladzimir Leuchyk",
+                "K-7/1",
+                "Az",
+                "2",
+                "31,0",
+                "1970"
+              ]
+            },
+            {
+              "first_name": "Sławomir",
+              "last_name": "Tomiak",
+              "source": "Tomiak Sławomir",
+              "round_key": "T3",
+              "placing": 11,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "11",
+                "Sławomir Tomiak",
+                "K-7/3",
+                "Bz",
+                "0",
+                "0,0",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Andrei",
+              "last_name": "Anppilau",
+              "source": "Andrei Anppilau",
+              "round_key": "T3",
+              "placing": 11,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "11",
+                "Andrei Anppilau",
+                "ind",
+                "Az",
+                "0",
+                "0,0",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Jarosław",
+              "last_name": "Wierzbowski",
+              "source": "Wierzbowski Jarosław",
+              "round_key": "T3",
+              "placing": 11,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "11",
+                "Jarosław Wierzbowski",
+                "ind",
+                "Az",
+                "0",
+                "0,0",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Krawiecki Marek",
+              "round_key": "T3",
+              "placing": 11,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "11",
+                "Marek Krawiecki",
+                "K-7/2",
+                "Bz",
+                "0",
+                "0,0",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Mieszko",
+              "last_name": "Łabędziewski",
+              "source": "Łabędziewski Mieszko",
+              "round_key": "T3",
+              "placing": 11,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "11",
+                "Mieszko Łabędziewski",
+                "K-7/2",
+                "Az",
+                "0",
+                "0,0",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Ołubiec",
+              "source": "Ołubiec Andrzej",
+              "round_key": "T3",
+              "placing": 11,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "11",
+                "Andrzej Ołubiec",
+                "ind",
+                "Bz",
+                "0",
+                "0,0",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 4 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Drużyna",
+            "Sektor",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Ludwiniak Jakub",
+              "round_key": "T4",
+              "placing": 1,
+              "weight_g": null,
+              "points": 4600,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "1",
+                "Jakub Ludwiniak",
+                "K-7/1",
+                "Az",
+                "4",
+                "38,0",
+                "4600"
+              ]
+            },
+            {
+              "first_name": "Przemysław",
+              "last_name": "Bednarski",
+              "source": "Bednarski Przemysław",
+              "round_key": "T4",
+              "placing": 4,
+              "weight_g": null,
+              "points": 1030,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "4",
+                "Przemysław Bednarski",
+                "K-7/3",
+                "Bz",
+                "1",
+                "30,7",
+                "1030"
+              ]
+            },
+            {
+              "first_name": "Uladzimir",
+              "last_name": "Leuchyk",
+              "source": "Leuchyk Uladzimir",
+              "round_key": "T4",
+              "placing": 1,
+              "weight_g": null,
+              "points": 2300,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "1",
+                "Uladzimir Leuchyk",
+                "K-7/1",
+                "Bz",
+                "2",
+                "38,5",
+                "2300"
+              ]
+            },
+            {
+              "first_name": "Sławomir",
+              "last_name": "Tomiak",
+              "source": "Tomiak Sławomir",
+              "round_key": "T4",
+              "placing": 11,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "11",
+                "Sławomir Tomiak",
+                "K-7/3",
+                "Az",
+                "0",
+                "0,0",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Andrei",
+              "last_name": "Anppilau",
+              "source": "Andrei Anppilau",
+              "round_key": "T4",
+              "placing": 5,
+              "weight_g": null,
+              "points": 1030,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "5",
+                "Andrei Anppilau",
+                "ind",
+                "Bz",
+                "1",
+                "30,4",
+                "1030"
+              ]
+            },
+            {
+              "first_name": "Jarosław",
+              "last_name": "Wierzbowski",
+              "source": "Wierzbowski Jarosław",
+              "round_key": "T4",
+              "placing": 6,
+              "weight_g": null,
+              "points": 910,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "6",
+                "Jarosław Wierzbowski",
+                "ind",
+                "Bz",
+                "1",
+                "26,7",
+                "910"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Krawiecki Marek",
+              "round_key": "T4",
+              "placing": 11,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "11",
+                "Marek Krawiecki",
+                "K-7/2",
+                "Az",
+                "0",
+                "0,0",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Mieszko",
+              "last_name": "Łabędziewski",
+              "source": "Łabędziewski Mieszko",
+              "round_key": "T4",
+              "placing": 11,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "11",
+                "Mieszko Łabędziewski",
+                "K-7/2",
+                "Bz",
+                "0",
+                "0,0",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Ołubiec",
+              "source": "Ołubiec Andrzej",
+              "round_key": "T4",
+              "placing": 11,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "11",
+                "Andrzej Ołubiec",
+                "ind",
+                "Az",
+                "0",
+                "0,0",
+                "0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2024-06-23-okreg-mucha",
+      "event_date": "2024-06-23",
+      "title": "II nizinne zawody muchowe GPx Okręgu Mazowieckiego",
+      "discipline": "Mucha",
+      "venue": "Orzyc – Szelków",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-8008.pdf",
+      "note": "Wyciąg z opublikowanego protokołu, tylko reprezentanci Koła 7. Zachowano remisy i status NK. Data według protokołu, mimo literówki w indeksie wyników.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – reprezentanci Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Drużyna",
+            "Sektor",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Uladzimir",
+              "last_name": "Leuchyk",
+              "source": "Leuchyk Uladzimir",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": 1920,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "2",
+                "Uladzimir Leuchyk",
+                "K-7/1",
+                "A",
+                "4",
+                "43,5",
+                "1 920",
+                "2"
+              ]
+            },
+            {
+              "first_name": "Mieszko",
+              "last_name": "Łabędziewski",
+              "source": "Łabędziewski Mieszko",
+              "round_key": "overall",
+              "placing": 5,
+              "weight_g": null,
+              "points": 930,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "5",
+                "Mieszko Łabędziewski",
+                "K-7/2",
+                "A",
+                "2",
+                "37,5",
+                "930",
+                "5"
+              ]
+            },
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Ludwiniak Jakub",
+              "round_key": "overall",
+              "placing": 6,
+              "weight_g": null,
+              "points": 820,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "6",
+                "Jakub Ludwiniak",
+                "K-7/1",
+                "A",
+                "2",
+                "34,5",
+                "820",
+                "6"
+              ]
+            },
+            {
+              "first_name": "Andrei",
+              "last_name": "Anppilau",
+              "source": "Andrei Anppilau",
+              "round_key": "overall",
+              "placing": 8,
+              "weight_g": null,
+              "points": 320,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "8",
+                "Andrei Anppilau",
+                "K-7/2",
+                "A",
+                "2",
+                "20,6",
+                "320",
+                "8"
+              ]
+            },
+            {
+              "first_name": "Przemysław",
+              "last_name": "Bednarski",
+              "source": "Bednarski Przemysław",
+              "round_key": "overall",
+              "placing": 9,
+              "weight_g": null,
+              "points": 40,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "9",
+                "Przemysław Bednarski",
+                "K-7/3",
+                "A",
+                "4",
+                "0,0",
+                "40",
+                "9"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Krawiecki Marek",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "Nieklasyfikowany",
+              "cells": [
+                "NK",
+                "Marek Krawiecki",
+                "K-7/3",
+                "A",
+                "0",
+                "0,0",
+                "0",
+                "13"
+              ]
+            },
+            {
+              "first_name": "Radek",
+              "last_name": "Zakrzewski",
+              "source": "Zakrzewski Radek",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "Nieklasyfikowany",
+              "cells": [
+                "NK",
+                "Radek Zakrzewski",
+                "ind",
+                "A",
+                "0",
+                "0,0",
+                "0",
+                "13"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2024-11-08-okreg-mucha",
+      "event_date": "2024-11-08",
+      "title": "Otwarte Muchowe Mistrzostwa Warszawy GPx Okręgu Mazowieckiego (8–11.11.2024)",
+      "discipline": "Mucha",
+      "venue": "Wda – Szteklin",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-8246.pdf",
+      "note": "Wyciąg z opublikowanego protokołu, tylko reprezentanci Koła 7. Zachowano remisy i status NK.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – reprezentanci Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Drużyna",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Robert",
+              "last_name": "Mularczyk",
+              "source": "Mularczyk Robert",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": 27060,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "1",
+                "Robert Mularczyk",
+                "K-7/2",
+                "24",
+                "39,0",
+                "27060",
+                "3"
+              ]
+            },
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Ludwiniak Jakub",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": 19070,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "3",
+                "Jakub Ludwiniak",
+                "K-7/1",
+                "17",
+                "40,1",
+                "19 070",
+                "3"
+              ]
+            },
+            {
+              "first_name": "Uladzimir",
+              "last_name": "Leuchyk",
+              "source": "Leuchyk Uladzimir",
+              "round_key": "overall",
+              "placing": 6,
+              "weight_g": null,
+              "points": 24660,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "6",
+                "Uladzimir Leuchyk",
+                "K-7/1",
+                "21",
+                "41,6",
+                "24 660",
+                "8"
+              ]
+            },
+            {
+              "first_name": "Leszek",
+              "last_name": "Mularczyk",
+              "source": "Mularczyk Leszek",
+              "round_key": "overall",
+              "placing": 8,
+              "weight_g": null,
+              "points": 10260,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "8",
+                "Leszek Mularczyk",
+                "K-7/3",
+                "9",
+                "38,0",
+                "10 260",
+                "9"
+              ]
+            },
+            {
+              "first_name": "Mieszko",
+              "last_name": "Łabędziewski",
+              "source": "Łabędziewski Mieszko",
+              "round_key": "overall",
+              "placing": 9,
+              "weight_g": null,
+              "points": 5750,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "9",
+                "Mieszko Łabędziewski",
+                "K-7/3",
+                "5",
+                "39,2",
+                "5 750",
+                "10"
+              ]
+            },
+            {
+              "first_name": "Andrei",
+              "last_name": "Anppilau",
+              "source": "Andrei Anppilau",
+              "round_key": "overall",
+              "placing": 11,
+              "weight_g": null,
+              "points": 4330,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "11",
+                "Andrei Anppilau",
+                "ind",
+                "4",
+                "36,2",
+                "4 330",
+                "11"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Krawiecki Marek",
+              "round_key": "overall",
+              "placing": 16,
+              "weight_g": null,
+              "points": 1120,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "16",
+                "Marek Krawiecki",
+                "K-7/2",
+                "1",
+                "33,8",
+                "1 120",
+                "20"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Drużyna",
+            "Sektor",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Robert",
+              "last_name": "Mularczyk",
+              "source": "Mularczyk Robert",
+              "round_key": "T1",
+              "placing": 1,
+              "weight_g": null,
+              "points": 16770,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "1",
+                "Robert Mularczyk",
+                "K-7/2",
+                "A",
+                "15",
+                "37,3",
+                "16770"
+              ]
+            },
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Ludwiniak Jakub",
+              "round_key": "T1",
+              "placing": 2,
+              "weight_g": null,
+              "points": 8720,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "2",
+                "Jakub Ludwiniak",
+                "K-7/1",
+                "A",
+                "8",
+                "36,5",
+                "8 720"
+              ]
+            },
+            {
+              "first_name": "Uladzimir",
+              "last_name": "Leuchyk",
+              "source": "Leuchyk Uladzimir",
+              "round_key": "T1",
+              "placing": 1,
+              "weight_g": null,
+              "points": 21090,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "1",
+                "Uladzimir Leuchyk",
+                "K-7/1",
+                "B",
+                "18",
+                "41,6",
+                "21 090"
+              ]
+            },
+            {
+              "first_name": "Leszek",
+              "last_name": "Mularczyk",
+              "source": "Mularczyk Leszek",
+              "round_key": "T1",
+              "placing": 5,
+              "weight_g": null,
+              "points": 2360,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "5",
+                "Leszek Mularczyk",
+                "K-7/3",
+                "B",
+                "2",
+                "38,0",
+                "2 360"
+              ]
+            },
+            {
+              "first_name": "Mieszko",
+              "last_name": "Łabędziewski",
+              "source": "Łabędziewski Mieszko",
+              "round_key": "T1",
+              "placing": 4,
+              "weight_g": null,
+              "points": 3300,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "4",
+                "Mieszko Łabędziewski",
+                "K-7/3",
+                "A",
+                "3",
+                "34,1",
+                "3 300"
+              ]
+            },
+            {
+              "first_name": "Andrei",
+              "last_name": "Anppilau",
+              "source": "Andrei Anppilau",
+              "round_key": "T1",
+              "placing": 3,
+              "weight_g": null,
+              "points": 3270,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "3",
+                "Andrei Anppilau",
+                "ind",
+                "B",
+                "3",
+                "36,2",
+                "3 270"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Krawiecki Marek",
+              "round_key": "T1",
+              "placing": 8,
+              "weight_g": null,
+              "points": 1120,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "8",
+                "Marek Krawiecki",
+                "K-7/2",
+                "B",
+                "1",
+                "33,8",
+                "1 120"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Drużyna",
+            "Sektor",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Robert",
+              "last_name": "Mularczyk",
+              "source": "Mularczyk Robert",
+              "round_key": "T2",
+              "placing": 2,
+              "weight_g": null,
+              "points": 10290,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "2",
+                "Robert Mularczyk",
+                "K-7/2",
+                "B",
+                "9",
+                "39,0",
+                "10290"
+              ]
+            },
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Ludwiniak Jakub",
+              "round_key": "T2",
+              "placing": 1,
+              "weight_g": null,
+              "points": 10350,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "1",
+                "Jakub Ludwiniak",
+                "K-7/1",
+                "B",
+                "9",
+                "40,1",
+                "10 350"
+              ]
+            },
+            {
+              "first_name": "Uladzimir",
+              "last_name": "Leuchyk",
+              "source": "Leuchyk Uladzimir",
+              "round_key": "T2",
+              "placing": 7,
+              "weight_g": null,
+              "points": 3570,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "7",
+                "Uladzimir Leuchyk",
+                "K-7/1",
+                "A",
+                "3",
+                "39,6",
+                "3 570"
+              ]
+            },
+            {
+              "first_name": "Leszek",
+              "last_name": "Mularczyk",
+              "source": "Mularczyk Leszek",
+              "round_key": "T2",
+              "placing": 4,
+              "weight_g": null,
+              "points": 7900,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "4",
+                "Leszek Mularczyk",
+                "K-7/3",
+                "A",
+                "7",
+                "37,5",
+                "7 900"
+              ]
+            },
+            {
+              "first_name": "Mieszko",
+              "last_name": "Łabędziewski",
+              "source": "Łabędziewski Mieszko",
+              "round_key": "T2",
+              "placing": 6,
+              "weight_g": null,
+              "points": 2450,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "6",
+                "Mieszko Łabędziewski",
+                "K-7/3",
+                "B",
+                "2",
+                "39,2",
+                "2 450"
+              ]
+            },
+            {
+              "first_name": "Andrei",
+              "last_name": "Anppilau",
+              "source": "Andrei Anppilau",
+              "round_key": "T2",
+              "placing": 8,
+              "weight_g": null,
+              "points": 1060,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "8",
+                "Andrei Anppilau",
+                "ind",
+                "A",
+                "1",
+                "32,0",
+                "1 060"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Krawiecki Marek",
+              "round_key": "T2",
+              "placing": 12,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "12",
+                "Marek Krawiecki",
+                "K-7/2",
+                "A",
+                "0",
+                "0,0",
+                "0"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
