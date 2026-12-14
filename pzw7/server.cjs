@@ -205,13 +205,28 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
       FROM pzw7_player_results r JOIN pzw7_players p ON p.id=r.player_id LEFT JOIN pzw7_result_detail d ON d.player_id=r.player_id AND d.event_id=r.event_id AND d.round_key=r.round_key LEFT JOIN pzw7_historical_result h ON h.player_id=r.player_id AND h.event_id=r.event_id AND h.round_key=r.round_key WHERE r.event_id=?
       ORDER BY CASE WHEN r.round_key='overall' THEN 0 ELSE 1 END,r.round_key,r.placing IS NULL,r.placing,p.last_name,p.first_name`,id).map(r=>({...r,display_name:r.source_name?historicalEvents.approvedDisplay([r.source_name],r.first_name,r.last_name)?.[0]:null}))};
     if(id===archiveImport.data.id){
-      // Published club podium only. No inferred membership, no extra starts or GP points.
-      const published=[['Henryk','Lipski'],['Przemysław','Kuligowski'],['Kamil','Bieńczak']];
-      const podium=published.map(([first,last],i)=>{
-        const r=result.rows.find(x=>x.round_key==='overall'&&x.first_name===first&&x.last_name===last);
-        return r?{player_id:r.player_id,first_name:r.first_name,last_name:r.last_name,placing:i+1,open_placing:r.placing,weight_g:r.weight_g}:null;
-      }).filter(Boolean);
-      result.club_classification={complete:false,source_url:'https://pzw7.pzw.pl/szczegoly-artykulu/wyniki-zawodow-gpx-kola-nr-7-method-feeder_G2FHmL17fnYqiiC1eakb',rows:podium};
+      // The club's published ten-person table for 05.09.2026 only.
+      // Reuse the open result rows; do not attach new starts, change profiles, or award GPx.
+      const published=[
+        ['Henryk','Lipski'],['Przemysław','Kuligowski'],['Kamil','Bieńczak'],
+        ['Marcin','Czarnocki'],['Jacek','Zabielski'],['Maciej','Fabisiak'],
+        ['Stanisław','Styczek'],['Jacek','Dorant'],['Kamil','Burczyński'],['Franek','Śliwiński']
+      ];
+      const selected=published.map(([first,last])=>{
+        const matches=result.rows.filter(x=>x.first_name===first&&x.last_name===last);
+        if(matches.length!==3||new Set(matches.map(x=>x.player_id)).size!==1)return null;
+        const [r,t1,t2]=['overall','T1','T2'].map(round=>matches.find(x=>x.round_key===round));
+        if(!r||!t1||!t2||!Number.isInteger(r.placing))return null;
+        if(![r,t1,t2].every(x=>Number.isFinite(x.sector_points)&&Number.isFinite(x.weight_g)))return null;
+        if(t1.sector_points+t2.sector_points!==r.sector_points||t1.weight_g+t2.weight_g!==r.weight_g)return null;
+        return {player_id:r.player_id,first_name:r.first_name,last_name:r.last_name,open_placing:r.placing,
+          round1_points:t1.sector_points,round2_points:t2.sector_points,sector_points:r.sector_points,weight_g:r.weight_g};
+      });
+      const ranked=selected.filter(Boolean).sort((a,b)=>a.sector_points-b.sector_points||b.weight_g-a.weight_g);
+      const complete=ranked.length===published.length&&ranked.every((r,i)=>r.first_name===published[i][0]&&r.last_name===published[i][1]);
+      // Do not publish a renumbered partial classification if any underlying result disagrees.
+      const rows=(complete?ranked:selected.slice(0,3)).flatMap((r,i)=>r?[{...r,placing:i+1}]:[]);
+      result.club_classification={complete,source_url:'https://pzw7.pzw.pl/szczegoly-artykulu/wyniki-zawodow-gpx-kola-nr-7-method-feeder_G2FHmL17fnYqiiC1eakb',rows};
     }
     return result;
   }

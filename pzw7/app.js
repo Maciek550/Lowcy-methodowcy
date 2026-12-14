@@ -247,9 +247,10 @@ async function resultsView(selected,seq){
         }else rows=items.map(x=>[x.placing,x.first_name+' '+x.last_name,weight(x.weight_g),x.player_id]);
         appendSection(round==='overall'?(r.club_classification?'Klasyfikacja końcowa – otwarta':'Klasyfikacja końcowa'):roundLabel(round),table(headers,rows,headers.length),/^T\d+$/.test(round));
         if(round==='overall'&&r.club_classification){
-          const club=r.club_classification,headers=['Miejsce','Zawodnik','Miejsce open','Suma waga'];
-          appendSection('Klasyfikacja Koła nr 7',table(headers,club.rows.map(x=>[x.placing,x.first_name+' '+x.last_name,x.open_placing,weight(x.weight_g),x.player_id]),headers.length,club.rows.map(x=>x.placing)),false);
-          if(!club.complete)resultBody.append(info('Klasyfikacja niepełna – potwierdzone miejsca 1–3. Pozostałe miejsca oczekują na protokół kołowy. Waga i miejsce open pochodzą z pełnego protokołu zawodów.'));
+          const club=r.club_classification,hasRoundPoints=club.rows.some(x=>x.sector_points!=null);
+          const headers=['Miejsce','Zawodnik','Miejsce open',...(hasRoundPoints?['T1 pkt','T2 pkt','Suma pkt']:[]),'Suma waga'];
+          appendSection('Klasyfikacja Koła nr 7',table(headers,club.rows.map(x=>[x.placing,x.first_name+' '+x.last_name,x.open_placing,...(hasRoundPoints?[x.round1_points,x.round2_points,x.sector_points]:[]),weight(x.weight_g),x.player_id]),headers.length,club.rows.map(x=>x.placing)),false);
+          if(!club.complete)resultBody.append(info('Klasyfikacja niepełna. Pokazano tylko pozycje podium, które można potwierdzić w wynikach otwartych.'));
           resultBody.append(n('a','Źródło klasyfikacji kołowej',{href:club.source_url,target:'_blank',rel:'noopener noreferrer'}));
         }
       }
