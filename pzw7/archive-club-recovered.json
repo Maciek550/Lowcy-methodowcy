@@ -23788,6 +23788,2512 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2015-04-25-okreg-wykrot-splawik",
+      "event_date": "2015-04-25",
+      "title": "II Spławikowe Grand Prix Okręgu Mazowieckiego – Wykrot (25.04.2015)",
+      "discipline": "Spławik",
+      "venue": "Zalew Wykrot – Myszyniec",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-1320.pdf",
+      "note": "Wyciąg z opublikowanego protokołu, tylko Koło 7. Zachowano końcową lokatę z ostatniej kolumny, nie numer porządkowy. Wyniki w jednej turze, nie liczone do Grand Prix Koła.",
+      "sections": [
+        {
+          "label": "Seniorzy – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Sektor",
+            "Stanowisko",
+            "Waga [g]",
+            "Miejsce w podsektorze"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "overall",
+              "placing": 60,
+              "weight_g": 2440,
+              "points": 10.5,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "60",
+                "Maciej Fabisiak",
+                "B1",
+                "3",
+                "2440",
+                "10,5"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – wyniki sektorowe",
+          "headers": [
+            "Miejsce w podsektorze",
+            "Zawodnik",
+            "Sektor",
+            "Stanowisko",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "T1",
+              "placing": 10.5,
+              "weight_g": 2440,
+              "points": 10.5,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "10,5",
+                "Maciej Fabisiak",
+                "B1",
+                "3",
+                "2440"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Kobiety – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Sektor",
+            "Stanowisko",
+            "Waga [g]",
+            "Miejsce w podsektorze"
+          ],
+          "rows": [
+            {
+              "first_name": "Sylwia",
+              "last_name": "Murasicka",
+              "source": "Sylwia MURASICKA",
+              "round_key": "overall",
+              "placing": 14,
+              "weight_g": 430,
+              "points": 7,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "14",
+                "Sylwia Murasicka",
+                "A2",
+                "15",
+                "430",
+                "7"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Kobiety – wyniki sektorowe",
+          "headers": [
+            "Miejsce w podsektorze",
+            "Zawodnik",
+            "Sektor",
+            "Stanowisko",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Sylwia",
+              "last_name": "Murasicka",
+              "source": "Sylwia MURASICKA",
+              "round_key": "T1",
+              "placing": 7,
+              "weight_g": 430,
+              "points": 7,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "7",
+                "Sylwia Murasicka",
+                "A2",
+                "15",
+                "430"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy U18 – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Sektor",
+            "Stanowisko",
+            "Waga [g]",
+            "Miejsce w podsektorze"
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szczęsny",
+              "source": "Eryk SZCZĘSNY",
+              "round_key": "overall",
+              "placing": 24,
+              "weight_g": 1275,
+              "points": 12,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "24",
+                "Eryk Szczęsny",
+                "G2",
+                "31",
+                "1275",
+                "12"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Pułtorak",
+              "source": "Jan PUŁTORAK",
+              "round_key": "overall",
+              "placing": 27,
+              "weight_g": 1215,
+              "points": 14,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "27",
+                "Jan Pułtorak",
+                "G1",
+                "12",
+                "1215",
+                "14"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy U18 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w podsektorze",
+            "Zawodnik",
+            "Sektor",
+            "Stanowisko",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szczęsny",
+              "source": "Eryk SZCZĘSNY",
+              "round_key": "T1",
+              "placing": 12,
+              "weight_g": 1275,
+              "points": 12,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "12",
+                "Eryk Szczęsny",
+                "G2",
+                "31",
+                "1275"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Pułtorak",
+              "source": "Jan PUŁTORAK",
+              "round_key": "T1",
+              "placing": 14,
+              "weight_g": 1215,
+              "points": 14,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "14",
+                "Jan Pułtorak",
+                "G1",
+                "12",
+                "1215"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Kadeci U14 – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Sektor",
+            "Stanowisko",
+            "Waga [g]",
+            "Miejsce w podsektorze"
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szmel",
+              "source": "Eryk SZMEL",
+              "round_key": "overall",
+              "placing": 11,
+              "weight_g": 1080,
+              "points": 6,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "11",
+                "Eryk Szmel",
+                "E1",
+                "9",
+                "1080",
+                "6"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Kadeci U14 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w podsektorze",
+            "Zawodnik",
+            "Sektor",
+            "Stanowisko",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szmel",
+              "source": "Eryk SZMEL",
+              "round_key": "T1",
+              "placing": 6,
+              "weight_g": 1080,
+              "points": 6,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "6",
+                "Eryk Szmel",
+                "E1",
+                "9",
+                "1080"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2016-04-03-okreg-kobialka-splawik",
+      "event_date": "2016-04-03",
+      "title": "I Spławikowe Grand Prix Okręgu Mazowieckiego – Kobiałka (3.04.2016)",
+      "discipline": "Spławik",
+      "venue": "Kanał Żerański – Białołęka-Kobiałka",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-1330.pdf",
+      "note": "Wyciąg z opublikowanego protokołu, tylko Koło 7. Zachowano końcową lokatę z ostatniej kolumny, nie numer porządkowy. Wyniki w jednej turze, nie liczone do Grand Prix Koła.",
+      "sections": [
+        {
+          "label": "Seniorzy – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Sektor",
+            "Stanowisko",
+            "Waga [g]",
+            "Miejsce w podsektorze"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "overall",
+              "placing": 27,
+              "weight_g": 1145,
+              "points": 5,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "27",
+                "Maciej Fabisiak",
+                "F2",
+                "34",
+                "1145",
+                "5"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – wyniki sektorowe",
+          "headers": [
+            "Miejsce w podsektorze",
+            "Zawodnik",
+            "Sektor",
+            "Stanowisko",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "T1",
+              "placing": 5,
+              "weight_g": 1145,
+              "points": 5,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "5",
+                "Maciej Fabisiak",
+                "F2",
+                "34",
+                "1145"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Kobiety – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Sektor",
+            "Stanowisko",
+            "Waga [g]",
+            "Miejsce w podsektorze"
+          ],
+          "rows": [
+            {
+              "first_name": "Sylwia",
+              "last_name": "Murasicka",
+              "source": "Sylwia MURASICKA",
+              "round_key": "overall",
+              "placing": 13,
+              "weight_g": 1510,
+              "points": 7,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "13",
+                "Sylwia Murasicka",
+                "B1",
+                "5",
+                "1510",
+                "7"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Kobiety – wyniki sektorowe",
+          "headers": [
+            "Miejsce w podsektorze",
+            "Zawodnik",
+            "Sektor",
+            "Stanowisko",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Sylwia",
+              "last_name": "Murasicka",
+              "source": "Sylwia MURASICKA",
+              "round_key": "T1",
+              "placing": 7,
+              "weight_g": 1510,
+              "points": 7,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "7",
+                "Sylwia Murasicka",
+                "B1",
+                "5",
+                "1510"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy U18 – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Sektor",
+            "Stanowisko",
+            "Waga [g]",
+            "Miejsce w podsektorze"
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szczęsny",
+              "source": "Eryk SZCZĘSNY",
+              "round_key": "overall",
+              "placing": 10,
+              "weight_g": 1645,
+              "points": 5,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "10",
+                "Eryk Szczęsny",
+                "A1",
+                "13",
+                "1645",
+                "5"
+              ]
+            },
+            {
+              "first_name": "Eryk",
+              "last_name": "Szmel",
+              "source": "Eryk SZMEL",
+              "round_key": "overall",
+              "placing": 25,
+              "weight_g": 835,
+              "points": 13,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "25",
+                "Eryk Szmel",
+                "A2",
+                "30",
+                "835",
+                "13"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy U18 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w podsektorze",
+            "Zawodnik",
+            "Sektor",
+            "Stanowisko",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szczęsny",
+              "source": "Eryk SZCZĘSNY",
+              "round_key": "T1",
+              "placing": 5,
+              "weight_g": 1645,
+              "points": 5,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "5",
+                "Eryk Szczęsny",
+                "A1",
+                "13",
+                "1645"
+              ]
+            },
+            {
+              "first_name": "Eryk",
+              "last_name": "Szmel",
+              "source": "Eryk SZMEL",
+              "round_key": "T1",
+              "placing": 13,
+              "weight_g": 835,
+              "points": 13,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "13",
+                "Eryk Szmel",
+                "A2",
+                "30",
+                "835"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2016-04-16-okreg-wykrot-splawik",
+      "event_date": "2016-04-16",
+      "title": "II Spławikowe Grand Prix Okręgu Mazowieckiego – Wykrot (16.04.2016)",
+      "discipline": "Spławik",
+      "venue": "Zalew Wykrot – Myszyniec",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-1331.pdf",
+      "note": "Wyciąg z opublikowanego protokołu, tylko Koło 7. Zachowano końcową lokatę z ostatniej kolumny, nie numer porządkowy. Wyniki w jednej turze, nie liczone do Grand Prix Koła.",
+      "sections": [
+        {
+          "label": "Seniorzy – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Sektor",
+            "Stanowisko",
+            "Waga [g]",
+            "Miejsce w podsektorze"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "overall",
+              "placing": 6,
+              "weight_g": 4970,
+              "points": 1,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "6",
+                "Maciej Fabisiak",
+                "A1",
+                "1",
+                "4970",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – wyniki sektorowe",
+          "headers": [
+            "Miejsce w podsektorze",
+            "Zawodnik",
+            "Sektor",
+            "Stanowisko",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "T1",
+              "placing": 1,
+              "weight_g": 4970,
+              "points": 1,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "1",
+                "Maciej Fabisiak",
+                "A1",
+                "1",
+                "4970"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy U18 – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Sektor",
+            "Stanowisko",
+            "Waga [g]",
+            "Miejsce w podsektorze"
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szczęsny",
+              "source": "Eryk SZCZĘSNY",
+              "round_key": "overall",
+              "placing": 7,
+              "weight_g": 2945,
+              "points": 4,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "7",
+                "Eryk Szczęsny",
+                "G1",
+                "13",
+                "2945",
+                "4"
+              ]
+            },
+            {
+              "first_name": "Eryk",
+              "last_name": "Szmel",
+              "source": "Eryk SZMEL",
+              "round_key": "overall",
+              "placing": 9,
+              "weight_g": 2430,
+              "points": 5,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "9",
+                "Eryk Szmel",
+                "G2",
+                "18",
+                "2430",
+                "5"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy U18 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w podsektorze",
+            "Zawodnik",
+            "Sektor",
+            "Stanowisko",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szczęsny",
+              "source": "Eryk SZCZĘSNY",
+              "round_key": "T1",
+              "placing": 4,
+              "weight_g": 2945,
+              "points": 4,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "4",
+                "Eryk Szczęsny",
+                "G1",
+                "13",
+                "2945"
+              ]
+            },
+            {
+              "first_name": "Eryk",
+              "last_name": "Szmel",
+              "source": "Eryk SZMEL",
+              "round_key": "T1",
+              "placing": 5,
+              "weight_g": 2430,
+              "points": 5,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "5",
+                "Eryk Szmel",
+                "G2",
+                "18",
+                "2430"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2016-06-12-okreg-kobialka-splawik",
+      "event_date": "2016-06-12",
+      "title": "III Spławikowe Grand Prix Okręgu Mazowieckiego – Kobiałka (12.06.2016)",
+      "discipline": "Spławik",
+      "venue": "Kanał Żerański – Białołęka-Kobiałka",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-1332.pdf",
+      "note": "Wyciąg z opublikowanego protokołu, tylko Koło 7. Zachowano końcową lokatę z ostatniej kolumny, nie numer porządkowy. Wyniki w jednej turze, nie liczone do Grand Prix Koła.",
+      "sections": [
+        {
+          "label": "Seniorzy – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Sektor",
+            "Stanowisko",
+            "Waga [g]",
+            "Miejsce w podsektorze"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "overall",
+              "placing": 48,
+              "weight_g": 670,
+              "points": 9,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "48",
+                "Maciej Fabisiak",
+                "G2",
+                "18",
+                "670",
+                "9"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – wyniki sektorowe",
+          "headers": [
+            "Miejsce w podsektorze",
+            "Zawodnik",
+            "Sektor",
+            "Stanowisko",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "T1",
+              "placing": 9,
+              "weight_g": 670,
+              "points": 9,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "9",
+                "Maciej Fabisiak",
+                "G2",
+                "18",
+                "670"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy U18 – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Sektor",
+            "Stanowisko",
+            "Waga [g]",
+            "Miejsce w podsektorze"
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szczęsny",
+              "source": "Eryk SZCZĘSNY",
+              "round_key": "overall",
+              "placing": 22,
+              "weight_g": 100,
+              "points": 11,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "22",
+                "Eryk Szczęsny",
+                "A2",
+                "25",
+                "100",
+                "11"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy U18 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w podsektorze",
+            "Zawodnik",
+            "Sektor",
+            "Stanowisko",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szczęsny",
+              "source": "Eryk SZCZĘSNY",
+              "round_key": "T1",
+              "placing": 11,
+              "weight_g": 100,
+              "points": 11,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "11",
+                "Eryk Szczęsny",
+                "A2",
+                "25",
+                "100"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2016-10-23-okreg-kobialka-splawik",
+      "event_date": "2016-10-23",
+      "title": "IV Spławikowe Grand Prix Okręgu Mazowieckiego – Kobiałka (23.10.2016)",
+      "discipline": "Spławik",
+      "venue": "Kanał Żerański – Białołęka-Kobiałka",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-1335.pdf",
+      "note": "Wyciąg z opublikowanego protokołu, tylko Koło 7. Zachowano końcową lokatę z ostatniej kolumny, nie numer porządkowy. Wyniki w jednej turze, nie liczone do Grand Prix Koła.",
+      "sections": [
+        {
+          "label": "Seniorzy – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Sektor",
+            "Stanowisko",
+            "Waga [g]",
+            "Miejsce w podsektorze"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "overall",
+              "placing": 6,
+              "weight_g": 1155,
+              "points": 1,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "6",
+                "Maciej Fabisiak",
+                "G1",
+                "2",
+                "1155",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – wyniki sektorowe",
+          "headers": [
+            "Miejsce w podsektorze",
+            "Zawodnik",
+            "Sektor",
+            "Stanowisko",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "T1",
+              "placing": 1,
+              "weight_g": 1155,
+              "points": 1,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "1",
+                "Maciej Fabisiak",
+                "G1",
+                "2",
+                "1155"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2015-okreg-splawik-mo-lacznie",
+      "event_date": "2015",
+      "title": "Spławikowe Mistrzostwa Okręgu Mazowieckiego 2015 – klasyfikacja łączna",
+      "discipline": "Spławik",
+      "venue": "Cykl trzech tur",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-1323.pdf",
+      "note": "Wyciąg z opublikowanego zestawienia OMPZW. Oficjalna waga i suma punktów z klasyfikacji, bez dopisywania startów za tury bez wyniku.",
+      "sections": [
+        {
+          "label": "Seniorzy – klasyfikacja mistrzostw",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Łączna waga [g]",
+            "Suma punktów sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "overall",
+              "placing": 23,
+              "weight_g": 4695,
+              "points": 18.5,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "23",
+                "Maciej Fabisiak",
+                "4695",
+                "18,5"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Kobiety – klasyfikacja mistrzostw",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Łączna waga [g]",
+            "Suma punktów sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Sylwia",
+              "last_name": "Murasicka",
+              "source": "Sylwia MURASICKA",
+              "round_key": "overall",
+              "placing": 14,
+              "weight_g": 735,
+              "points": 21.5,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "14",
+                "Sylwia Murasicka",
+                "735",
+                "21,5"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy U18 – klasyfikacja mistrzostw",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Łączna waga [g]",
+            "Suma punktów sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szczęsny",
+              "source": "Eryk SZCZĘSNY",
+              "round_key": "overall",
+              "placing": 13,
+              "weight_g": 5850,
+              "points": 24,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "13",
+                "Eryk Szczęsny",
+                "5850",
+                "24"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Pułtorak",
+              "source": "Jan PUŁTORAK",
+              "round_key": "overall",
+              "placing": 26,
+              "weight_g": 2545,
+              "points": 37,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "26",
+                "Jan Pułtorak",
+                "2545",
+                "37"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Kadeci U14 – klasyfikacja mistrzostw",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Łączna waga [g]",
+            "Suma punktów sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szmel",
+              "source": "Eryk SZMEL",
+              "round_key": "overall",
+              "placing": 12,
+              "weight_g": 2185,
+              "points": 24,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "12",
+                "Eryk Szmel",
+                "2185",
+                "24"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2016-okreg-splawik-mo-lacznie",
+      "event_date": "2016",
+      "title": "Spławikowe Mistrzostwa Okręgu Mazowieckiego 2016 – klasyfikacja łączna",
+      "discipline": "Spławik",
+      "venue": "Cykl trzech tur",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-1333.pdf",
+      "note": "Wyciąg z opublikowanego zestawienia OMPZW. Oficjalna waga i suma punktów z klasyfikacji, bez dopisywania startów za tury bez wyniku.",
+      "sections": [
+        {
+          "label": "Seniorzy – klasyfikacja mistrzostw",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Łączna waga [g]",
+            "Suma punktów sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "overall",
+              "placing": 12,
+              "weight_g": 6785,
+              "points": 15,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "12",
+                "Maciej Fabisiak",
+                "6785",
+                "15"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Kobiety – klasyfikacja mistrzostw",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Łączna waga [g]",
+            "Suma punktów sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Sylwia",
+              "last_name": "Murasicka",
+              "source": "Sylwia MURASICKA",
+              "round_key": "overall",
+              "placing": 17,
+              "weight_g": 1510,
+              "points": 24,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "17",
+                "Sylwia Murasicka",
+                "1510",
+                "24"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy U18 – klasyfikacja mistrzostw",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Łączna waga [g]",
+            "Suma punktów sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szczęsny",
+              "source": "Eryk SZCZĘSNY",
+              "round_key": "overall",
+              "placing": 9,
+              "weight_g": 4690,
+              "points": 20,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "9",
+                "Eryk Szczęsny",
+                "4690",
+                "20"
+              ]
+            },
+            {
+              "first_name": "Eryk",
+              "last_name": "Szmel",
+              "source": "Eryk SZMEL",
+              "round_key": "overall",
+              "placing": 21,
+              "weight_g": 3265,
+              "points": 33,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "21",
+                "Eryk Szmel",
+                "3265",
+                "33"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2016-06-25-okreg-halinow-splawik",
+      "event_date": "2016-06-25",
+      "title": "Puchar Prezesa Zarządu Okręgu Mazowieckiego – Halinów (25.06.2016)",
+      "discipline": "Spławik",
+      "venue": "Łowisko specjalne Halinów",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-1334.pdf",
+      "note": "Wyciąg z oficjalnej tabeli: miejsce 26 ex aequo; źródło nie podaje wagi w tym wierszu.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Stanowisko",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Jerzy",
+              "last_name": "Adamkiewicz",
+              "source": "Jerzy ADAMKIEWICZ",
+              "round_key": "overall",
+              "placing": 26,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "26",
+                "Jerzy Adamkiewicz",
+                "24",
+                "—"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2013-10-26-okreg-kobialka-splawik",
+      "event_date": "2013-10-26",
+      "title": "III Spławikowe Grand Prix Okręgu Mazowieckiego – Kobiałka (26.10.2013)",
+      "discipline": "Spławik",
+      "venue": "Kanał Żerański – Białołęka-Kobiałka",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-1305.pdf",
+      "note": "Wyciąg z opublikowanego protokołu, tylko Koło 7. Zachowano końcową lokatę, a nie numer porządkowy. ",
+      "sections": [
+        {
+          "label": "Seniorzy – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Podsektor",
+            "Stanowisko",
+            "Waga [g]",
+            "Miejsce w podsektorze"
+          ],
+          "rows": [
+            {
+              "first_name": "Kacper",
+              "last_name": "Górecki",
+              "source": "Kacper GÓRECKI",
+              "round_key": "overall",
+              "placing": 19,
+              "weight_g": 4940,
+              "points": 4,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "19",
+                "Kacper Górecki",
+                "B2",
+                "26",
+                "4940",
+                "4"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "overall",
+              "placing": 20,
+              "weight_g": 4745,
+              "points": 4,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "20",
+                "Maciej Fabisiak",
+                "C1",
+                "8",
+                "4745",
+                "4"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "Piotr ZIMNIEWICZ",
+              "round_key": "overall",
+              "placing": 38,
+              "weight_g": 3285,
+              "points": 7,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "38",
+                "Piotr Zimniewicz",
+                "D2",
+                "15",
+                "3285",
+                "7"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – wyniki sektorowe",
+          "headers": [
+            "Miejsce w podsektorze",
+            "Zawodnik",
+            "Podsektor",
+            "Stanowisko",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Kacper",
+              "last_name": "Górecki",
+              "source": "Kacper GÓRECKI",
+              "round_key": "T1",
+              "placing": 4,
+              "weight_g": 4940,
+              "points": 4,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "4",
+                "Kacper Górecki",
+                "B2",
+                "26",
+                "4940"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "T1",
+              "placing": 4,
+              "weight_g": 4745,
+              "points": 4,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "4",
+                "Maciej Fabisiak",
+                "C1",
+                "8",
+                "4745"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "Piotr ZIMNIEWICZ",
+              "round_key": "T1",
+              "placing": 7,
+              "weight_g": 3285,
+              "points": 7,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "7",
+                "Piotr Zimniewicz",
+                "D2",
+                "15",
+                "3285"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Kobiety – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Podsektor",
+            "Stanowisko",
+            "Waga [g]",
+            "Miejsce w podsektorze"
+          ],
+          "rows": [
+            {
+              "first_name": "Sylwia",
+              "last_name": "Murasicka",
+              "source": "Sylwia MURASICKA",
+              "round_key": "overall",
+              "placing": 14,
+              "weight_g": 1330,
+              "points": 8,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "14",
+                "Sylwia Murasicka",
+                "A1",
+                "8",
+                "1330",
+                "8"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Kobiety – wyniki sektorowe",
+          "headers": [
+            "Miejsce w podsektorze",
+            "Zawodnik",
+            "Podsektor",
+            "Stanowisko",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Sylwia",
+              "last_name": "Murasicka",
+              "source": "Sylwia MURASICKA",
+              "round_key": "T1",
+              "placing": 8,
+              "weight_g": 1330,
+              "points": 8,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "8",
+                "Sylwia Murasicka",
+                "A1",
+                "8",
+                "1330"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Młodzież U23 – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Podsektor",
+            "Stanowisko",
+            "Waga [g]",
+            "Miejsce w podsektorze"
+          ],
+          "rows": [
+            {
+              "first_name": "Mariusz",
+              "last_name": "Strzelczyk",
+              "source": "Mariusz STRZELCZYK",
+              "round_key": "overall",
+              "placing": 11,
+              "weight_g": 1455,
+              "points": 6,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "11",
+                "Mariusz Strzelczyk",
+                "E1",
+                "4",
+                "1455",
+                "6"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Młodzież U23 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w podsektorze",
+            "Zawodnik",
+            "Podsektor",
+            "Stanowisko",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Mariusz",
+              "last_name": "Strzelczyk",
+              "source": "Mariusz STRZELCZYK",
+              "round_key": "T1",
+              "placing": 6,
+              "weight_g": 1455,
+              "points": 6,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "6",
+                "Mariusz Strzelczyk",
+                "E1",
+                "4",
+                "1455"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy U18 – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Podsektor",
+            "Stanowisko",
+            "Waga [g]",
+            "Miejsce w podsektorze"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Piotrowski",
+              "source": "Maciej PIOTROWSKI",
+              "round_key": "overall",
+              "placing": 14,
+              "weight_g": 1715,
+              "points": 8,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "14",
+                "Maciej Piotrowski",
+                "F1",
+                "6",
+                "1715",
+                "8"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy U18 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w podsektorze",
+            "Zawodnik",
+            "Podsektor",
+            "Stanowisko",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Piotrowski",
+              "source": "Maciej PIOTROWSKI",
+              "round_key": "T1",
+              "placing": 8,
+              "weight_g": 1715,
+              "points": 8,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "8",
+                "Maciej Piotrowski",
+                "F1",
+                "6",
+                "1715"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Kadeci U14 – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Podsektor",
+            "Stanowisko",
+            "Waga [g]",
+            "Miejsce w podsektorze"
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szczęsny",
+              "source": "Eryk SZCZĘSNY",
+              "round_key": "overall",
+              "placing": 14,
+              "weight_g": 1310,
+              "points": 7,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "14",
+                "Eryk Szczęsny",
+                "G1",
+                "3",
+                "1310",
+                "7"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Kadeci U14 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w podsektorze",
+            "Zawodnik",
+            "Podsektor",
+            "Stanowisko",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szczęsny",
+              "source": "Eryk SZCZĘSNY",
+              "round_key": "T1",
+              "placing": 7,
+              "weight_g": 1310,
+              "points": 7,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "7",
+                "Eryk Szczęsny",
+                "G1",
+                "3",
+                "1310"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2014-06-15-okreg-kobialka-splawik",
+      "event_date": "2014-06-15",
+      "title": "III Spławikowe Grand Prix Okręgu Mazowieckiego – Kobiałka (15.06.2014)",
+      "discipline": "Spławik",
+      "venue": "Kanał Żerański – Białołęka-Kobiałka",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-1309.pdf",
+      "note": "Wyciąg z opublikowanego protokołu, tylko Koło 7. Zachowano końcową lokatę, a nie numer porządkowy. Podium i wyniki niesklasyfikowanych zachowano zgodnie z ostatnią kolumną. Nie dopisywano wagi w pustym wierszu.",
+      "sections": [
+        {
+          "label": "Seniorzy – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Podsektor",
+            "Stanowisko",
+            "Waga [g]",
+            "Miejsce w podsektorze"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "overall",
+              "placing": 24,
+              "weight_g": 935,
+              "points": 4,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "24",
+                "Maciej Fabisiak",
+                "C2",
+                "25",
+                "935",
+                "4"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "Piotr ZIMNIEWICZ",
+              "round_key": "overall",
+              "placing": 72,
+              "weight_g": 690,
+              "points": 12.5,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "72",
+                "Piotr Zimniewicz",
+                "A2",
+                "24",
+                "690",
+                "12,5"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Lisowski",
+              "source": "Marcin LISOWSKI",
+              "round_key": "overall",
+              "placing": 80,
+              "weight_g": 640,
+              "points": 14,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "80",
+                "Marcin Lisowski",
+                "B1",
+                "2",
+                "640",
+                "14"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – wyniki sektorowe",
+          "headers": [
+            "Miejsce w podsektorze",
+            "Zawodnik",
+            "Podsektor",
+            "Stanowisko",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "T1",
+              "placing": 4,
+              "weight_g": 935,
+              "points": 4,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "4",
+                "Maciej Fabisiak",
+                "C2",
+                "25",
+                "935"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "Piotr ZIMNIEWICZ",
+              "round_key": "T1",
+              "placing": 12.5,
+              "weight_g": 690,
+              "points": 12.5,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "12,5",
+                "Piotr Zimniewicz",
+                "A2",
+                "24",
+                "690"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Lisowski",
+              "source": "Marcin LISOWSKI",
+              "round_key": "T1",
+              "placing": 14,
+              "weight_g": 640,
+              "points": 14,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "14",
+                "Marcin Lisowski",
+                "B1",
+                "2",
+                "640"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Kobiety – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Podsektor",
+            "Stanowisko",
+            "Waga [g]",
+            "Miejsce w podsektorze"
+          ],
+          "rows": [
+            {
+              "first_name": "Sylwia",
+              "last_name": "Murasicka",
+              "source": "Sylwia MURASICKA",
+              "round_key": "overall",
+              "placing": 14,
+              "weight_g": 115,
+              "points": 7,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "14",
+                "Sylwia Murasicka",
+                "E2",
+                "13",
+                "115",
+                "7"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Kobiety – wyniki sektorowe",
+          "headers": [
+            "Miejsce w podsektorze",
+            "Zawodnik",
+            "Podsektor",
+            "Stanowisko",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Sylwia",
+              "last_name": "Murasicka",
+              "source": "Sylwia MURASICKA",
+              "round_key": "T1",
+              "placing": 7,
+              "weight_g": 115,
+              "points": 7,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "7",
+                "Sylwia Murasicka",
+                "E2",
+                "13",
+                "115"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Młodzież U23 – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Podsektor",
+            "Stanowisko",
+            "Waga [g]",
+            "Miejsce w podsektorze"
+          ],
+          "rows": [
+            {
+              "first_name": "Mariusz",
+              "last_name": "Cykała",
+              "source": "Mariusz CYKAŁA",
+              "round_key": "overall",
+              "placing": 18,
+              "weight_g": 45,
+              "points": 9,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "18",
+                "Mariusz Cykała",
+                "D2",
+                "16",
+                "45",
+                "9"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Młodzież U23 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w podsektorze",
+            "Zawodnik",
+            "Podsektor",
+            "Stanowisko",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Mariusz",
+              "last_name": "Cykała",
+              "source": "Mariusz CYKAŁA",
+              "round_key": "T1",
+              "placing": 9,
+              "weight_g": 45,
+              "points": 9,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "9",
+                "Mariusz Cykała",
+                "D2",
+                "16",
+                "45"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy U18 – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Podsektor",
+            "Stanowisko",
+            "Waga [g]",
+            "Miejsce w podsektorze"
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szczęsny",
+              "source": "Eryk SZCZĘSNY",
+              "round_key": "overall",
+              "placing": 15,
+              "weight_g": 115,
+              "points": 8,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "15",
+                "Eryk Szczęsny",
+                "F1",
+                "7",
+                "115",
+                "8"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy U18 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w podsektorze",
+            "Zawodnik",
+            "Podsektor",
+            "Stanowisko",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szczęsny",
+              "source": "Eryk SZCZĘSNY",
+              "round_key": "T1",
+              "placing": 8,
+              "weight_g": 115,
+              "points": 8,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "8",
+                "Eryk Szczęsny",
+                "F1",
+                "7",
+                "115"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Kadeci U14 – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Podsektor",
+            "Stanowisko",
+            "Waga [g]",
+            "Miejsce w podsektorze"
+          ],
+          "rows": [
+            {
+              "first_name": "Jan",
+              "last_name": "Pułtorak",
+              "source": "Jan PUŁTORAK",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 10,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "NK",
+                "Jan Pułtorak",
+                "G2",
+                "15",
+                "—",
+                "10"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Kadeci U14 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w podsektorze",
+            "Zawodnik",
+            "Podsektor",
+            "Stanowisko",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Jan",
+              "last_name": "Pułtorak",
+              "source": "Jan PUŁTORAK",
+              "round_key": "T1",
+              "placing": 10,
+              "weight_g": null,
+              "points": 10,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "10",
+                "Jan Pułtorak",
+                "G2",
+                "15",
+                "—"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2014-10-18-okreg-kobialka-splawik",
+      "event_date": "2014-10-18",
+      "title": "II Spławikowe Grand Prix Okręgu Mazowieckiego – Kobiałka (18.10.2014)",
+      "discipline": "Spławik",
+      "venue": "Kanał Żerański – Białołęka-Kobiałka",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-1318.pdf",
+      "note": "Wyciąg z opublikowanego protokołu, tylko Koło 7. Zachowano końcową lokatę, a nie numer porządkowy. Dla Sylwii Murasickiej odczytano wyłącznie pewne miejsce i wynik sektorowy z protokołu; nie przypisano końcowej lokaty kobiet.",
+      "sections": [
+        {
+          "label": "Seniorzy – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Podsektor",
+            "Stanowisko",
+            "Waga [g]",
+            "Miejsce w podsektorze"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "overall",
+              "placing": 22,
+              "weight_g": 1780,
+              "points": 4,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "22",
+                "Maciej Fabisiak",
+                "E1",
+                "13",
+                "1780",
+                "4"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – wyniki sektorowe",
+          "headers": [
+            "Miejsce w podsektorze",
+            "Zawodnik",
+            "Podsektor",
+            "Stanowisko",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "T1",
+              "placing": 4,
+              "weight_g": 1780,
+              "points": 4,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "4",
+                "Maciej Fabisiak",
+                "E1",
+                "13",
+                "1780"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Kobiety – wyniki sektorowe",
+          "headers": [
+            "Miejsce w podsektorze",
+            "Zawodnik",
+            "Podsektor",
+            "Stanowisko",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Sylwia",
+              "last_name": "Murasicka",
+              "source": "Sylwia MURASICKA",
+              "round_key": "T1",
+              "placing": 7,
+              "weight_g": 420,
+              "points": 7,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "7",
+                "Sylwia Murasicka",
+                "A1",
+                "2",
+                "420"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy U18 – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Podsektor",
+            "Stanowisko",
+            "Waga [g]",
+            "Miejsce w podsektorze"
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szczęsny",
+              "source": "Eryk SZCZĘSNY",
+              "round_key": "overall",
+              "placing": 8,
+              "weight_g": 1275,
+              "points": 4,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "8",
+                "Eryk Szczęsny",
+                "F2",
+                "21",
+                "1275",
+                "4"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy U18 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w podsektorze",
+            "Zawodnik",
+            "Podsektor",
+            "Stanowisko",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szczęsny",
+              "source": "Eryk SZCZĘSNY",
+              "round_key": "T1",
+              "placing": 4,
+              "weight_g": 1275,
+              "points": 4,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "4",
+                "Eryk Szczęsny",
+                "F2",
+                "21",
+                "1275"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Kadeci U14 – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Podsektor",
+            "Stanowisko",
+            "Waga [g]",
+            "Miejsce w podsektorze"
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szmel",
+              "source": "Eryk SZMEL",
+              "round_key": "overall",
+              "placing": 8,
+              "weight_g": 1960,
+              "points": 5,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "8",
+                "Eryk Szmel",
+                "G2",
+                "16",
+                "1960",
+                "5"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Kadeci U14 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w podsektorze",
+            "Zawodnik",
+            "Podsektor",
+            "Stanowisko",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szmel",
+              "source": "Eryk SZMEL",
+              "round_key": "T1",
+              "placing": 5,
+              "weight_g": 1960,
+              "points": 5,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "5",
+                "Eryk Szmel",
+                "G2",
+                "16",
+                "1960"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2014-05-11-okreg-halinow-splawik",
+      "event_date": "2014-05-11",
+      "title": "Puchar Prezesa Zarządu Okręgu Mazowieckiego – Halinów (11.05.2014)",
+      "discipline": "Spławik",
+      "venue": "Łowisko specjalne Halinów",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-1308.pdf",
+      "note": "Protokół podaje miejsce 16 ex aequo i wynik 0 g. Zachowano rzeczywiste miejsce, a nie numer porządkowy.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Stanowisko",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Marcin",
+              "last_name": "Lisowski",
+              "source": "Marcin LISOWSKI",
+              "round_key": "overall",
+              "placing": 16,
+              "weight_g": 0,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "16",
+                "Marcin Lisowski",
+                "26",
+                "0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2014-okreg-splawik-mo-lacznie",
+      "event_date": "2014",
+      "title": "Spławikowe Mistrzostwa Okręgu Mazowieckiego 2014 – klasyfikacja łączna",
+      "discipline": "Spławik",
+      "venue": "Cykl trzech tur",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-1310.pdf",
+      "note": "Wyciąg z oficjalnej klasyfikacji OMPZW. Zachowano opublikowane sumy i miejsca ex aequo. NK oznacza niesklasyfikowanie.",
+      "sections": [
+        {
+          "label": "Seniorzy – klasyfikacja mistrzostw",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Łączna waga [g]",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "overall",
+              "placing": 8,
+              "weight_g": 11220,
+              "points": 9,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "8",
+                "Maciej Fabisiak",
+                "11220",
+                "9"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "Piotr ZIMNIEWICZ",
+              "round_key": "overall",
+              "placing": 50,
+              "weight_g": 5720,
+              "points": 31.5,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "50",
+                "Piotr Zimniewicz",
+                "5720",
+                "31,5"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Lisowski",
+              "source": "Marcin LISOWSKI",
+              "round_key": "overall",
+              "placing": 101,
+              "weight_g": 4525,
+              "points": 46,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "101",
+                "Marcin Lisowski",
+                "4525",
+                "46"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Kobiety – klasyfikacja mistrzostw",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Łączna waga [g]",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Sylwia",
+              "last_name": "Murasicka",
+              "source": "Sylwia MURASICKA",
+              "round_key": "overall",
+              "placing": 15,
+              "weight_g": 1015,
+              "points": 22,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "15",
+                "Sylwia Murasicka",
+                "1015",
+                "22"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Młodzież U23 – klasyfikacja mistrzostw",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Łączna waga [g]",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Mariusz",
+              "last_name": "Cykała",
+              "source": "Mariusz CYKAŁA",
+              "round_key": "overall",
+              "placing": 16,
+              "weight_g": 2515,
+              "points": 26,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "16",
+                "Mariusz Cykała",
+                "2515",
+                "26"
+              ]
+            },
+            {
+              "first_name": "Mariusz",
+              "last_name": "Strzelczyk",
+              "source": "Mariusz STRZELCZYK",
+              "round_key": "overall",
+              "placing": 19,
+              "weight_g": 1555,
+              "points": 27,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "19",
+                "Mariusz Strzelczyk",
+                "1555",
+                "27"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy U18 – klasyfikacja mistrzostw",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Łączna waga [g]",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szczęsny",
+              "source": "Eryk SZCZĘSNY",
+              "round_key": "overall",
+              "placing": 19,
+              "weight_g": 3010,
+              "points": 27,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "19",
+                "Eryk Szczęsny",
+                "3010",
+                "27"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Kadeci U14 – klasyfikacja mistrzostw",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Łączna waga [g]",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szmel",
+              "source": "Eryk SZMEL",
+              "round_key": "overall",
+              "placing": 23,
+              "weight_g": 870,
+              "points": 32,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "23",
+                "Eryk Szmel",
+                "870",
+                "32"
+              ]
+            },
+            {
+              "first_name": "Michał",
+              "last_name": "Piekarski",
+              "source": "Michał PIEKARSKI",
+              "round_key": "overall",
+              "placing": 31,
+              "weight_g": 35,
+              "points": 36,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "31",
+                "Michał Piekarski",
+                "35",
+                "36"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Pułtorak",
+              "source": "Jan PUŁTORAK",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 37,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "NK",
+                "Jan Pułtorak",
+                "—",
+                "37"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
