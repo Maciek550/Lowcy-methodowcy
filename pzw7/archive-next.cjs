@@ -272,6 +272,54 @@ function addConfirmedNameResults(db,store,e){
  }
 }
 
+const marine2013=require('./archive-2026-om-team.json').wladyslawowo2013;
+const marine2013Migration='archive-2013-marine-wladyslawowo-protocol-v1';
+function expectedArchiveEvent(e){
+ return e.id===marine2013.id?{...e,sections:marine2013.sections,open_sections:marine2013.open_sections}:e;
+}
+function completeWladyslawowo2013(db,store,e){
+ const assert=require('node:assert/strict');
+ const get=(q,...a)=>db.prepare(q).get(...a),all=(q,...a)=>db.prepare(q).all(...a),run=(q,...a)=>db.prepare(q).run(...a);
+ const id=marine2013.id,legacy=e.sections[0];
+ db.exec('BEGIN IMMEDIATE');
+ try{
+  if(get('SELECT 1 FROM pzw7_archive_migrations WHERE id=?',marine2013Migration)){db.exec('COMMIT');return 'installed';}
+  const meta=get('SELECT * FROM pzw7_event_meta WHERE event_id=?',id);
+  if(!meta||meta.source_url!==e.source_url||meta.notes!==e.note||meta.gp!==0)throw Error('wladyslawowo-2013-source-conflict');
+  const sections=all('SELECT * FROM pzw7_archive_sections WHERE event_id=?',id);
+  const old=all(`SELECT s.player_id,s.round_key,s.section_seq,s.seq,s.cells_json,p.first_name,p.last_name,r.placing,r.weight_g,h.points
+   FROM pzw7_archive_section_rows s JOIN pzw7_players p ON p.id=s.player_id
+   JOIN pzw7_player_results r USING(player_id,event_id,round_key)
+   JOIN pzw7_historical_result h USING(player_id,event_id,round_key) WHERE s.event_id=?`,id);
+  if(sections.length!==1||sections[0].seq!==0||sections[0].label!==legacy.label||sections[0].headers_json!==JSON.stringify(legacy.headers)||
+     old.length!==1||old[0].section_seq!==0||old[0].seq!==0||old[0].cells_json!==JSON.stringify(legacy.rows[0].cells)||old[0].round_key!=='overall'||
+     old[0].first_name!=='Piotr'||old[0].last_name!=='Nowakowski'||old[0].placing!==2||old[0].weight_g!==null||old[0].points!==null||
+     get('SELECT count(*) n FROM pzw7_player_results WHERE event_id=?',id).n!==1)throw Error('wladyslawowo-2013-result-conflict');
+  for(const [i,t] of marine2013.sections.entries()){
+   if(i===0)run('UPDATE pzw7_archive_sections SET label=?,headers_json=? WHERE event_id=? AND seq=0',t.label,JSON.stringify(t.headers),id);
+   else run('INSERT INTO pzw7_archive_sections VALUES(?,?,?,?)',id,i,t.label,JSON.stringify(t.headers));
+   for(const [j,r] of t.rows.entries()){
+    const players=all('SELECT id FROM pzw7_players WHERE first_name=? AND last_name=?',r.first_name,r.last_name);
+    if(players.length!==1||r.cells.length!==t.headers.length)throw Error('wladyslawowo-2013-player-conflict');
+    const pid=players[0].id;
+    if(i===0&&j===0){
+     if(pid!==old[0].player_id||r.placing!==2||r.round_key!=='overall'||r.weight_g!==null)throw Error('wladyslawowo-2013-player-conflict');
+     run('UPDATE pzw7_historical_result SET points=?,point_label=? WHERE player_id=? AND event_id=? AND round_key=?',r.points,r.point_label,pid,id,r.round_key);
+     run('UPDATE pzw7_archive_section_rows SET cells_json=? WHERE event_id=? AND section_seq=0 AND seq=0',JSON.stringify(r.cells),id);
+    }else{
+     store.setResult({player_id:pid,event_id:id,round_key:r.round_key,placing:r.placing,weight_g:r.weight_g,source_ref:marine2013.source_url});
+     run('INSERT INTO pzw7_historical_result VALUES(?,?,?,?,?,?,?)',pid,id,r.round_key,r.source,r.points,r.point_label,r.note);
+     run('INSERT INTO pzw7_archive_section_rows VALUES(?,?,?,?,?,?)',id,i,j,pid,r.round_key,JSON.stringify(r.cells));
+    }
+   }
+  }
+  assert.equal(get('SELECT count(*) n FROM pzw7_player_results WHERE event_id=?',id).n,18);
+  run('UPDATE pzw7_event_meta SET source_url=?,notes=? WHERE event_id=?',marine2013.source_url,marine2013.note,id);
+  run('INSERT INTO pzw7_archive_migrations(id) VALUES(?)',marine2013Migration);
+  db.exec('COMMIT');return 'installed';
+ }catch(err){db.exec('ROLLBACK');if(/^wladyslawowo-2013-/.test(err.message))return err.message;throw err;}
+}
+
 function apply2022to2025(db,store){
  const first=require('./archive-2022-2025-batch1.json'),second=require('./archive-2022-2025-batch2.json'),next=require('./archive-2017-2018.json'),last=require('./archive-2019-2021.json');
  const a={events:[...first.events,...second.events,...next.events,...last.events,...require('./archive-2012-club.json').events,...require('./archive-2026-om-team.json').events,...require('./archive-2026-club.json').events,...require('./archive-club-recovered.json').events,...require('./archive-national.json').events,...require('./archive-national-2026-team-aggregates.json').events],classifications:[...first.classifications,...second.classifications,...next.classifications,...last.classifications]};
@@ -285,6 +333,7 @@ function apply2022to2025(db,store){
  addMatuszewski2013(db,store);
  addSzolucha2013(db,store);
  const marine2019=completeDarlowo2019(db,store,a.events.find(e=>e.id==='archive-2019-05-09-national-morskie-mp'));
- return {results,gp,...(marine2019?{marine2019}:{})};
+ const wladyslawowo2013=completeWladyslawowo2013(db,store,a.events.find(e=>e.id===marine2013.id));
+ return {results,gp,wladyslawowo2013,...(marine2019?{marine2019}:{})};
 }
-module.exports={confirmedRows,sectionsWithConfirmedNames,addConfirmedNameResults,apply,applyMarine,applyGruntGP,applyPartialGP,applyWieliszew,apply2022to2025};
+module.exports={marine2013,expectedArchiveEvent,completeWladyslawowo2013,confirmedRows,sectionsWithConfirmedNames,addConfirmedNameResults,apply,applyMarine,applyGruntGP,applyPartialGP,applyWieliszew,apply2022to2025};

@@ -9131,5 +9131,507 @@
         }
       ]
     }
-  ]
+  ],
+  "wladyslawowo2013": {
+    "id": "archive-2013-03-16-okreg-wladyslawowo-morskie-mo",
+    "source_url": "https://ompzw.pl/files/filesfile/1/file-874.pdf#page=13",
+    "note": "Pełny protokół Okręgu potwierdza relację Koła: Piotr Nowakowski był drugi, a drużyny Koła zajęły 1. i 5. miejsce. Data jest rozbieżna: protokół podaje 23–24.03.2013, relacja Koła 16.03.2013 (https://pzw7.ompzw.pl/artykul/2013-morskie-mo-16-03-2013). Do wyjaśnienia zachowano datę widniejącą dotąd w archiwum. W turach pokazano miejsca w sektorach.",
+    "sections": [
+      {
+        "label": "Klasyfikacja końcowa – reprezentanci Koła nr 7",
+        "headers": [
+          "Miejsce",
+          "Zawodnik",
+          "Drużyna",
+          "Ryby [szt.]",
+          "Długość łączna [cm]",
+          "Najdłuższa [cm]",
+          "Punkty za ryby",
+          "Suma miejsc sektorowych"
+        ],
+        "rows": [
+          {
+            "first_name": "Piotr",
+            "last_name": "Nowakowski",
+            "placing": 2,
+            "source": "NOWAKOWSKI Piotr",
+            "round_key": "overall",
+            "weight_g": null,
+            "points": 1287,
+            "point_label": "Punkty za ryby",
+            "note": "",
+            "cells": [
+              "2",
+              "Piotr Nowakowski",
+              "Koło 7 W-wa Ochota II",
+              "24",
+              "1047",
+              "53,2",
+              "1287",
+              "3"
+            ]
+          },
+          {
+            "first_name": "Bartłomiej",
+            "last_name": "Szostakiewicz",
+            "placing": 12,
+            "source": "SZOSTAKIEWICZ Bartłomiej",
+            "round_key": "overall",
+            "weight_g": null,
+            "points": 1542,
+            "point_label": "Punkty za ryby",
+            "note": "",
+            "cells": [
+              "12",
+              "Bartłomiej Szostakiewicz",
+              "Koło 7 W-wa Ochota II",
+              "28",
+              "1262",
+              "58,2",
+              "1542",
+              "12"
+            ]
+          },
+          {
+            "first_name": "Jacek",
+            "last_name": "Dorant",
+            "placing": 15,
+            "source": "DORANT Jacek",
+            "round_key": "overall",
+            "weight_g": null,
+            "points": 1289,
+            "point_label": "Punkty za ryby",
+            "note": "",
+            "cells": [
+              "15",
+              "Jacek Dorant",
+              "Koło 7 W-wa Ochota I",
+              "24",
+              "1049",
+              "51,7",
+              "1289",
+              "13"
+            ]
+          },
+          {
+            "first_name": "Michejasz",
+            "last_name": "Kujanek",
+            "placing": 18,
+            "source": "KUJANEK Michejsza",
+            "round_key": "overall",
+            "weight_g": null,
+            "points": 2210,
+            "point_label": "Punkty za ryby",
+            "note": "",
+            "cells": [
+              "18",
+              "Michejasz Kujanek",
+              "Koło 7 W-wa Ochota I",
+              "41",
+              "1800",
+              "54,3",
+              "2210",
+              "14"
+            ]
+          },
+          {
+            "first_name": "Paweł",
+            "last_name": "Zdanewicz",
+            "placing": 21,
+            "source": "ZDANEWICZ Paweł",
+            "round_key": "overall",
+            "weight_g": null,
+            "points": 1773,
+            "point_label": "Punkty za ryby",
+            "note": "",
+            "cells": [
+              "21",
+              "Paweł Zdanewicz",
+              "Koło 7 W-wa Ochota II",
+              "33",
+              "1443",
+              "50,2",
+              "1773",
+              "15"
+            ]
+          },
+          {
+            "first_name": "Piotr",
+            "last_name": "Kozak",
+            "placing": 26,
+            "source": "KOZAK Piotr",
+            "round_key": "overall",
+            "weight_g": null,
+            "points": 907,
+            "point_label": "Punkty za ryby",
+            "note": "",
+            "cells": [
+              "26",
+              "Piotr Kozak",
+              "Koło 7 W-wa Ochota I",
+              "17",
+              "737",
+              "54,2",
+              "907",
+              "17"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Tura 1 – wyniki sektorowe",
+        "headers": [
+          "Miejsce w sektorze",
+          "Zawodnik",
+          "Drużyna",
+          "Sektor",
+          "Ryby [szt.]",
+          "Długość łączna [cm]",
+          "Najdłuższa [cm]",
+          "Punkty za ryby"
+        ],
+        "rows": [
+          {
+            "first_name": "Bartłomiej",
+            "last_name": "Szostakiewicz",
+            "placing": 6,
+            "source": "SZOSTAKIEWICZ Bartłomiej",
+            "round_key": "T1",
+            "weight_g": null,
+            "points": 287,
+            "point_label": "Punkty za ryby",
+            "note": "",
+            "cells": [
+              "6",
+              "Bartłomiej Szostakiewicz",
+              "Koło 7 W-wa Ochota II",
+              "A",
+              "5",
+              "237",
+              "58,2",
+              "287"
+            ]
+          },
+          {
+            "first_name": "Jacek",
+            "last_name": "Dorant",
+            "placing": 10,
+            "source": "DORANT Jacek",
+            "round_key": "T1",
+            "weight_g": null,
+            "points": 210,
+            "point_label": "Punkty za ryby",
+            "note": "",
+            "cells": [
+              "10",
+              "Jacek Dorant",
+              "Koło 7 W-wa Ochota I",
+              "A",
+              "4",
+              "170",
+              "44,0",
+              "210"
+            ]
+          },
+          {
+            "first_name": "Piotr",
+            "last_name": "Nowakowski",
+            "placing": 2,
+            "source": "NOWAKOWSKI Piotr",
+            "round_key": "T1",
+            "weight_g": null,
+            "points": 847,
+            "point_label": "Punkty za ryby",
+            "note": "",
+            "cells": [
+              "2",
+              "Piotr Nowakowski",
+              "Koło 7 W-wa Ochota II",
+              "B",
+              "16",
+              "687",
+              "53,2",
+              "847"
+            ]
+          },
+          {
+            "first_name": "Piotr",
+            "last_name": "Kozak",
+            "placing": 12,
+            "source": "KOZAK Piotr",
+            "round_key": "T1",
+            "weight_g": null,
+            "points": 585,
+            "point_label": "Punkty za ryby",
+            "note": "",
+            "cells": [
+              "12",
+              "Piotr Kozak",
+              "Koło 7 W-wa Ochota I",
+              "B",
+              "11",
+              "475",
+              "54,2",
+              "585"
+            ]
+          },
+          {
+            "first_name": "Michejasz",
+            "last_name": "Kujanek",
+            "placing": 3,
+            "source": "KUJANEK Michejsza",
+            "round_key": "T1",
+            "weight_g": null,
+            "points": 1069,
+            "point_label": "Punkty za ryby",
+            "note": "",
+            "cells": [
+              "3",
+              "Michejasz Kujanek",
+              "Koło 7 W-wa Ochota I",
+              "C",
+              "20",
+              "869",
+              "49,4",
+              "1069"
+            ]
+          },
+          {
+            "first_name": "Paweł",
+            "last_name": "Zdanewicz",
+            "placing": 7,
+            "source": "ZDANEWICZ Paweł",
+            "round_key": "T1",
+            "weight_g": null,
+            "points": 958,
+            "point_label": "Punkty za ryby",
+            "note": "",
+            "cells": [
+              "7",
+              "Paweł Zdanewicz",
+              "Koło 7 W-wa Ochota II",
+              "C",
+              "18",
+              "778",
+              "50,2",
+              "958"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Tura 2 – wyniki sektorowe",
+        "headers": [
+          "Miejsce w sektorze",
+          "Zawodnik",
+          "Drużyna",
+          "Sektor",
+          "Ryby [szt.]",
+          "Długość łączna [cm]",
+          "Najdłuższa [cm]",
+          "Punkty za ryby"
+        ],
+        "rows": [
+          {
+            "first_name": "Piotr",
+            "last_name": "Nowakowski",
+            "placing": 1,
+            "source": "NOWAKOWSKI Piotr",
+            "round_key": "T2",
+            "weight_g": null,
+            "points": 440,
+            "point_label": "Punkty za ryby",
+            "note": "",
+            "cells": [
+              "1",
+              "Piotr Nowakowski",
+              "Koło 7 W-wa Ochota II",
+              "A",
+              "8",
+              "360",
+              "49,0",
+              "440"
+            ]
+          },
+          {
+            "first_name": "Piotr",
+            "last_name": "Kozak",
+            "placing": 5,
+            "source": "KOZAK Piotr",
+            "round_key": "T2",
+            "weight_g": null,
+            "points": 322,
+            "point_label": "Punkty za ryby",
+            "note": "",
+            "cells": [
+              "5",
+              "Piotr Kozak",
+              "Koło 7 W-wa Ochota I",
+              "A",
+              "6",
+              "262",
+              "52,0",
+              "322"
+            ]
+          },
+          {
+            "first_name": "Bartłomiej",
+            "last_name": "Szostakiewicz",
+            "placing": 6,
+            "source": "SZOSTAKIEWICZ Bartłomiej",
+            "round_key": "T2",
+            "weight_g": null,
+            "points": 1255,
+            "point_label": "Punkty za ryby",
+            "note": "",
+            "cells": [
+              "6",
+              "Bartłomiej Szostakiewicz",
+              "Koło 7 W-wa Ochota II",
+              "B",
+              "23",
+              "1025",
+              "52,7",
+              "1255"
+            ]
+          },
+          {
+            "first_name": "Michejasz",
+            "last_name": "Kujanek",
+            "placing": 11,
+            "source": "KUJANEK Michejsza",
+            "round_key": "T2",
+            "weight_g": null,
+            "points": 1141,
+            "point_label": "Punkty za ryby",
+            "note": "",
+            "cells": [
+              "11",
+              "Michejasz Kujanek",
+              "Koło 7 W-wa Ochota I",
+              "B",
+              "21",
+              "931",
+              "54,3",
+              "1141"
+            ]
+          },
+          {
+            "first_name": "Jacek",
+            "last_name": "Dorant",
+            "placing": 3,
+            "source": "DORANT Jacek",
+            "round_key": "T2",
+            "weight_g": null,
+            "points": 1079,
+            "point_label": "Punkty za ryby",
+            "note": "",
+            "cells": [
+              "3",
+              "Jacek Dorant",
+              "Koło 7 W-wa Ochota I",
+              "C",
+              "20",
+              "879",
+              "51,7",
+              "1079"
+            ]
+          },
+          {
+            "first_name": "Paweł",
+            "last_name": "Zdanewicz",
+            "placing": 8,
+            "source": "ZDANEWICZ Paweł",
+            "round_key": "T2",
+            "weight_g": null,
+            "points": 815,
+            "point_label": "Punkty za ryby",
+            "note": "",
+            "cells": [
+              "8",
+              "Paweł Zdanewicz",
+              "Koło 7 W-wa Ochota II",
+              "C",
+              "15",
+              "665",
+              "49,0",
+              "815"
+            ]
+          }
+        ]
+      }
+    ],
+    "open_sections": [
+      {
+        "label": "Klasyfikacja drużynowa – Koło nr 7",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "T1 ryby [szt.]",
+          "T1 długość [cm]",
+          "T1 najdłuższa [cm]",
+          "T1 pkt za ryby",
+          "T1 pkt sekt.",
+          "T2 ryby [szt.]",
+          "T2 długość [cm]",
+          "T2 najdłuższa [cm]",
+          "T2 pkt za ryby",
+          "T2 pkt sekt.",
+          "Razem ryby [szt.]",
+          "Razem długość [cm]",
+          "Razem najdłuższa [cm]",
+          "Razem pkt za ryby",
+          "Razem pkt sekt."
+        ],
+        "rows": [
+          {
+            "cells": [
+              "1",
+              "Koło 7 W-wa Ochota II",
+              "39",
+              "1702",
+              "58,2",
+              "2092",
+              "15",
+              "46",
+              "2050",
+              "52,7",
+              "2510",
+              "15",
+              "85",
+              "3752",
+              "58,2",
+              "4602",
+              "30"
+            ],
+            "placing": 1,
+            "player_id": null
+          },
+          {
+            "cells": [
+              "5",
+              "Koło 7 W-wa Ochota I",
+              "35",
+              "1514",
+              "54,2",
+              "1864",
+              "25",
+              "47",
+              "2072",
+              "54,3",
+              "2542",
+              "19",
+              "82",
+              "3586",
+              "54,3",
+              "4406",
+              "44"
+            ],
+            "placing": 5,
+            "player_id": null
+          }
+        ]
+      }
+    ]
+  }
 }
