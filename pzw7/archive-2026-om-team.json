@@ -7042,6 +7042,1303 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2014-okreg-splawik-roczna",
+      "event_date": "2014",
+      "title": "Spławikowe Grand Prix Okręgu Mazowieckiego 2014 – klasyfikacja końcowa",
+      "discipline": "Spławik",
+      "venue": "Okręg Mazowiecki PZW",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-545.pdf",
+      "gp": false,
+      "note": "Wyciąg ze źródłowej klasyfikacji rocznej Okręgu. Opublikowane sumy i miejsca bez przeliczania, także gdy suma z wydruku różni się od zsumowania tur.",
+      "sections": [
+        {
+          "label": "Seniorzy – reprezentanci Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "MO T1 [g]",
+            "MO T1 pkt sekt.",
+            "MO T2 [g]",
+            "MO T2 pkt sekt.",
+            "MO T3 [g]",
+            "MO T3 pkt sekt.",
+            "II eliminacje [g]",
+            "II eliminacje pkt sekt.",
+            "Razem [g]",
+            "Razem pkt sekt."
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "overall",
+              "placing": 8,
+              "weight_g": 13000,
+              "points": 13.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "8",
+                "Maciej Fabisiak",
+                "4890",
+                "1,0",
+                "5395",
+                "4,0",
+                "935",
+                "4,0",
+                "1780",
+                "4,0",
+                "13000",
+                "13,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "ZIMNIEWICZ Piotr",
+              "round_key": "overall",
+              "placing": 64,
+              "weight_g": 5720,
+              "points": 47.5,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "64",
+                "Piotr Zimniewicz",
+                "895",
+                "14,0",
+                "4135",
+                "5,0",
+                "690",
+                "12,5",
+                "",
+                "16,0",
+                "5720",
+                "47,5"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Lisowski",
+              "source": "LISOWSKI Marcin",
+              "round_key": "overall",
+              "placing": 105,
+              "weight_g": 4525,
+              "points": 62.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "105",
+                "Marcin Lisowski",
+                "600",
+                "20,0",
+                "3285",
+                "12,0",
+                "640",
+                "14,0",
+                "",
+                "16,0",
+                "4525",
+                "62,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Kobiety – reprezentanci Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "MO T1 [g]",
+            "MO T1 pkt sekt.",
+            "MO T2 [g]",
+            "MO T2 pkt sekt.",
+            "MO T3 [g]",
+            "MO T3 pkt sekt.",
+            "II eliminacje [g]",
+            "II eliminacje pkt sekt.",
+            "Razem [g]",
+            "Razem pkt sekt."
+          ],
+          "rows": [
+            {
+              "first_name": "Sylwia",
+              "last_name": "Murasicka",
+              "source": "MURASICKA Sylwia",
+              "round_key": "overall",
+              "placing": 15,
+              "weight_g": 1435,
+              "points": 29.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "15",
+                "Sylwia Murasicka",
+                "300",
+                "9,0",
+                "600",
+                "6,0",
+                "115",
+                "7,0",
+                "420",
+                "7,0",
+                "1435",
+                "29,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Młodzież U-23 – reprezentanci Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "MO T1 [g]",
+            "MO T1 pkt sekt.",
+            "MO T2 [g]",
+            "MO T2 pkt sekt.",
+            "MO T3 [g]",
+            "MO T3 pkt sekt.",
+            "II eliminacje [g]",
+            "II eliminacje pkt sekt.",
+            "Razem [g]",
+            "Razem pkt sekt."
+          ],
+          "rows": [
+            {
+              "first_name": "Mariusz",
+              "last_name": "Cykała",
+              "source": "CYKAŁA Mariusz",
+              "round_key": "overall",
+              "placing": 18,
+              "weight_g": 2515,
+              "points": 35.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "18",
+                "Mariusz Cykała",
+                "",
+                "12,0",
+                "2470",
+                "5,0",
+                "45",
+                "9,0",
+                "",
+                "9,0",
+                "2515",
+                "35,0"
+              ]
+            },
+            {
+              "first_name": "Mariusz",
+              "last_name": "Strzelczyk",
+              "source": "STRZELCZYK Mariusz",
+              "round_key": "overall",
+              "placing": 20,
+              "weight_g": 1555,
+              "points": 36.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "20",
+                "Mariusz Strzelczyk",
+                "1555",
+                "6,0",
+                "",
+                "11,0",
+                "",
+                "10,0",
+                "",
+                "9,0",
+                "1555",
+                "36,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy U-18 – reprezentanci Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "MO T1 [g]",
+            "MO T1 pkt sekt.",
+            "MO T2 [g]",
+            "MO T2 pkt sekt.",
+            "MO T3 [g]",
+            "MO T3 pkt sekt.",
+            "II eliminacje [g]",
+            "II eliminacje pkt sekt.",
+            "Razem [g]",
+            "Razem pkt sekt."
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szczęsny",
+              "source": "SZCZĘSNY Eryk",
+              "round_key": "overall",
+              "placing": 14,
+              "weight_g": 4285,
+              "points": 31.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "14",
+                "Eryk Szczęsny",
+                "2230",
+                "4,0",
+                "665",
+                "15,0",
+                "115",
+                "8,0",
+                "1275",
+                "4,0",
+                "4285",
+                "31,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Kadeci – reprezentanci Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "MO T1 [g]",
+            "MO T1 pkt sekt.",
+            "MO T2 [g]",
+            "MO T2 pkt sekt.",
+            "MO T3 [g]",
+            "MO T3 pkt sekt.",
+            "II eliminacje [g]",
+            "II eliminacje pkt sekt.",
+            "Razem [g]",
+            "Razem pkt sekt."
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szmel",
+              "source": "SZMEL Eryk",
+              "round_key": "overall",
+              "placing": 18,
+              "weight_g": 4790,
+              "points": 37.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "18",
+                "Eryk Szmel",
+                "135",
+                "14,0",
+                "735",
+                "7,0",
+                "",
+                "11,0",
+                "1960",
+                "5,0",
+                "4790",
+                "37,0"
+              ]
+            },
+            {
+              "first_name": "Michał",
+              "last_name": "Piekarski",
+              "source": "PIEKARSKI Michał",
+              "round_key": "overall",
+              "placing": 33,
+              "weight_g": 35,
+              "points": 46.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "33",
+                "Michał Piekarski",
+                "35",
+                "14,0",
+                "",
+                "11,0",
+                "",
+                "11,0",
+                "",
+                "10,0",
+                "35",
+                "46,0"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Pułtorak",
+              "source": "PUŁTORAK Jan",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 47.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "NK",
+                "Jan Pułtorak",
+                "",
+                "16,0",
+                "",
+                "11,0",
+                "",
+                "10,0",
+                "",
+                "10,0",
+                "",
+                "47,0"
+              ]
+            }
+          ]
+        }
+      ],
+      "open_sections": [
+        {
+          "label": "Klasyfikacja drużynowa – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "MO T1 [g]",
+            "MO T1 pkt sekt.",
+            "MO T1 pkt GPx",
+            "MO T2 [g]",
+            "MO T2 pkt sekt.",
+            "MO T2 pkt GPx",
+            "MO T3 [g]",
+            "MO T3 pkt sekt.",
+            "MO T3 pkt GPx",
+            "II eliminacje [g]",
+            "II eliminacje pkt sekt.",
+            "II eliminacje pkt GPx",
+            "Razem [g]",
+            "Razem pkt sekt.",
+            "Razem pkt GPx"
+          ],
+          "rows": [
+            {
+              "placing": 13,
+              "player_id": null,
+              "cells": [
+                "13",
+                "K 7 Sensas Warszawa Ochota",
+                "10605",
+                "68,0",
+                "11,0",
+                "17285",
+                "54,0",
+                "10,0",
+                "2540",
+                "64,5",
+                "13,0",
+                "",
+                "76,0",
+                "14,0",
+                "30430",
+                "262,5",
+                "48,0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2015-okreg-splawik-roczna",
+      "event_date": "2015",
+      "title": "Spławikowe Grand Prix Okręgu Mazowieckiego 2015 – klasyfikacja końcowa",
+      "discipline": "Spławik",
+      "venue": "Okręg Mazowiecki PZW",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-548.pdf",
+      "gp": false,
+      "note": "Wyciąg ze źródłowej klasyfikacji rocznej Okręgu. Opublikowane sumy i miejsca bez przeliczania, także gdy suma z wydruku różni się od zsumowania tur.",
+      "sections": [
+        {
+          "label": "Seniorzy – reprezentanci Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "MO T1 [g]",
+            "MO T1 pkt sekt.",
+            "MO T2 [g]",
+            "MO T2 pkt sekt.",
+            "MO T3 [g]",
+            "MO T3 pkt sekt.",
+            "IV spławikowe [g]",
+            "IV spławikowe pkt sekt.",
+            "Razem [g]",
+            "Razem pkt sekt."
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "overall",
+              "placing": 19,
+              "weight_g": 7610,
+              "points": 22.5,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "19",
+                "Maciej Fabisiak",
+                "570",
+                "6,0",
+                "2440",
+                "10,5",
+                "1685",
+                "2,0",
+                "2915",
+                "4,0",
+                "7610",
+                "22,5"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Kobiety – reprezentanci Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "MO T1 [g]",
+            "MO T1 pkt sekt.",
+            "MO T2 [g]",
+            "MO T2 pkt sekt.",
+            "MO T3 [g]",
+            "MO T3 pkt sekt.",
+            "IV spławikowe [g]",
+            "IV spławikowe pkt sekt.",
+            "Razem [g]",
+            "Razem pkt sekt."
+          ],
+          "rows": [
+            {
+              "first_name": "Sylwia",
+              "last_name": "Murasicka",
+              "source": "MURASICKA Sylwia",
+              "round_key": "overall",
+              "placing": 13,
+              "weight_g": 1430,
+              "points": 27.5,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "13",
+                "Sylwia Murasicka",
+                "305",
+                "6,5",
+                "430",
+                "7,0",
+                "",
+                "8,0",
+                "695",
+                "6,0",
+                "1430",
+                "27,5"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy U-18 – reprezentanci Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "MO T1 [g]",
+            "MO T1 pkt sekt.",
+            "MO T2 [g]",
+            "MO T2 pkt sekt.",
+            "MO T3 [g]",
+            "MO T3 pkt sekt.",
+            "IV spławikowe [g]",
+            "IV spławikowe pkt sekt.",
+            "Razem [g]",
+            "Razem pkt sekt."
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szczęsny",
+              "source": "SZCZĘSNY Eryk",
+              "round_key": "overall",
+              "placing": 16,
+              "weight_g": 5850,
+              "points": 38.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "16",
+                "Eryk Szczęsny",
+                "545",
+                "13,0",
+                "1275",
+                "12,0",
+                "4030",
+                "1,0",
+                "",
+                "12,0",
+                "5850",
+                "38,0"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Pułtorak",
+              "source": "PUŁTORAK Jan",
+              "round_key": "overall",
+              "placing": 27,
+              "weight_g": 3910,
+              "points": 46.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "27",
+                "Jan Pułtorak",
+                "1330",
+                "10,0",
+                "1215",
+                "14,0",
+                "",
+                "13,0",
+                "1365",
+                "9,0",
+                "3910",
+                "46,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Kadeci – reprezentanci Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "MO T1 [g]",
+            "MO T1 pkt sekt.",
+            "MO T2 [g]",
+            "MO T2 pkt sekt.",
+            "MO T3 [g]",
+            "MO T3 pkt sekt.",
+            "IV spławikowe [g]",
+            "IV spławikowe pkt sekt.",
+            "Razem [g]",
+            "Razem pkt sekt."
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szmel",
+              "source": "SZMEL Eryk",
+              "round_key": "overall",
+              "placing": 17,
+              "weight_g": 2185,
+              "points": 35.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "17",
+                "Eryk Szmel",
+                "1105",
+                "7,0",
+                "1080",
+                "6,0",
+                "",
+                "11,0",
+                "",
+                "11,0",
+                "2185",
+                "35,0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2016-okreg-splawik-roczna",
+      "event_date": "2016",
+      "title": "Spławikowe Grand Prix Okręgu Mazowieckiego 2016 – klasyfikacja końcowa",
+      "discipline": "Spławik",
+      "venue": "Okręg Mazowiecki PZW",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-551.pdf",
+      "gp": false,
+      "note": "Wyciąg ze źródłowej klasyfikacji rocznej Okręgu. Opublikowane sumy i miejsca bez przeliczania, także gdy suma z wydruku różni się od zsumowania tur.",
+      "sections": [
+        {
+          "label": "Seniorzy – reprezentanci Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "MO T1 [g]",
+            "MO T1 pkt sekt.",
+            "MO T2 [g]",
+            "MO T2 pkt sekt.",
+            "MO T3 [g]",
+            "MO T3 pkt sekt.",
+            "IV eliminacje [g]",
+            "IV eliminacje pkt sekt.",
+            "Razem [g]",
+            "Razem pkt sekt."
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "overall",
+              "placing": 7,
+              "weight_g": 7940,
+              "points": 16.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "7",
+                "Maciej Fabisiak",
+                "1145",
+                "5,0",
+                "4970",
+                "1,0",
+                "670",
+                "9,0",
+                "1155",
+                "1,0",
+                "7940",
+                "16,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Kobiety – reprezentanci Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "MO T1 [g]",
+            "MO T1 pkt sekt.",
+            "MO T2 [g]",
+            "MO T2 pkt sekt.",
+            "MO T3 [g]",
+            "MO T3 pkt sekt.",
+            "IV eliminacje [g]",
+            "IV eliminacje pkt sekt.",
+            "Razem [g]",
+            "Razem pkt sekt."
+          ],
+          "rows": [
+            {
+              "first_name": "Sylwia",
+              "last_name": "Murasicka",
+              "source": "MURASICKA Sylwia",
+              "round_key": "overall",
+              "placing": 17,
+              "weight_g": 1510,
+              "points": 30.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "17",
+                "Sylwia Murasicka",
+                "1510",
+                "7,0",
+                "",
+                "9,0",
+                "",
+                "8,0",
+                "",
+                "6,0",
+                "1510",
+                "30,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy U-18 – reprezentanci Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "MO T1 [g]",
+            "MO T1 pkt sekt.",
+            "MO T2 [g]",
+            "MO T2 pkt sekt.",
+            "MO T3 [g]",
+            "MO T3 pkt sekt.",
+            "IV eliminacje [g]",
+            "IV eliminacje pkt sekt.",
+            "Razem [g]",
+            "Razem pkt sekt."
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szczęsny",
+              "source": "SZCZĘSNY Eryk",
+              "round_key": "overall",
+              "placing": 13,
+              "weight_g": 4690,
+              "points": 30.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "13",
+                "Eryk Szczęsny",
+                "1645",
+                "5,0",
+                "2945",
+                "4,0",
+                "100",
+                "11,0",
+                "",
+                "10,0",
+                "4690",
+                "30,0"
+              ]
+            },
+            {
+              "first_name": "Eryk",
+              "last_name": "Szmel",
+              "source": "SZMEL Eryk",
+              "round_key": "overall",
+              "placing": 22,
+              "weight_g": 3265,
+              "points": 43.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "22",
+                "Eryk Szmel",
+                "835",
+                "13,0",
+                "2430",
+                "5,0",
+                "",
+                "15,0",
+                "",
+                "10,0",
+                "3265",
+                "43,0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2017-okreg-splawik-roczna",
+      "event_date": "2017",
+      "title": "Spławikowe Grand Prix Okręgu Mazowieckiego 2017 – klasyfikacja końcowa",
+      "discipline": "Spławik",
+      "venue": "Okręg Mazowiecki PZW",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-3780.pdf",
+      "gp": false,
+      "note": "Wyciąg ze źródłowej klasyfikacji rocznej Okręgu. Opublikowane sumy i miejsca bez przeliczania, także gdy suma z wydruku różni się od zsumowania tur.",
+      "sections": [
+        {
+          "label": "Seniorzy – reprezentanci Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "MO T1 [g]",
+            "MO T1 pkt sekt.",
+            "MO T2 [g]",
+            "MO T2 pkt sekt.",
+            "MO T3 [g]",
+            "MO T3 pkt sekt.",
+            "IV eliminacje [g]",
+            "IV eliminacje pkt sekt.",
+            "Razem [g]",
+            "Razem pkt sekt."
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "overall",
+              "placing": 5,
+              "weight_g": 12485,
+              "points": 12.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "5",
+                "Maciej Fabisiak",
+                "6890",
+                "2,0",
+                "2800",
+                "6,0",
+                "1330",
+                "2,0",
+                "1465",
+                "2,0",
+                "12485",
+                "12,0"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Komar",
+              "source": "KOMAR Marek",
+              "round_key": "overall",
+              "placing": 67,
+              "weight_g": 7885,
+              "points": 47.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "67",
+                "Marek Komar",
+                "4790",
+                "13,0",
+                "1770",
+                "10,0",
+                "570",
+                "12,0",
+                "755",
+                "12,0",
+                "7885",
+                "47,0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2018-okreg-splawik-roczna",
+      "event_date": "2018",
+      "title": "Spławikowe Grand Prix Okręgu Mazowieckiego 2018 – klasyfikacja końcowa",
+      "discipline": "Spławik",
+      "venue": "Okręg Mazowiecki PZW",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-4520.pdf",
+      "gp": false,
+      "note": "Wyciąg ze źródłowej klasyfikacji rocznej Okręgu. Opublikowane sumy i miejsca bez przeliczania, także gdy suma z wydruku różni się od zsumowania tur.",
+      "sections": [
+        {
+          "label": "Seniorzy – reprezentanci Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "MO T1 [g]",
+            "MO T1 pkt sekt.",
+            "MO T2 [g]",
+            "MO T2 pkt sekt.",
+            "MO T3 [g]",
+            "MO T3 pkt sekt.",
+            "IV eliminacje [g]",
+            "IV eliminacje pkt sekt.",
+            "Razem [g]",
+            "Razem pkt sekt."
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "overall",
+              "placing": 7,
+              "weight_g": 13365,
+              "points": 15.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "7",
+                "Maciej Fabisiak",
+                "3570",
+                "2,0",
+                "6030",
+                "4,0",
+                "2130",
+                "6,0",
+                "1635",
+                "3,0",
+                "13365",
+                "15,0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2019-okreg-splawik-roczna",
+      "event_date": "2019",
+      "title": "Spławikowe Grand Prix Okręgu Mazowieckiego 2019 – klasyfikacja końcowa",
+      "discipline": "Spławik",
+      "venue": "Okręg Mazowiecki PZW",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-5203.pdf",
+      "gp": false,
+      "note": "Wyciąg ze źródłowej klasyfikacji rocznej Okręgu. Opublikowane sumy i miejsca bez przeliczania, także gdy suma z wydruku różni się od zsumowania tur.",
+      "sections": [
+        {
+          "label": "Juniorzy – reprezentanci Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "MO T1 [g]",
+            "MO T1 pkt sekt.",
+            "MO T2 [g]",
+            "MO T2 pkt sekt.",
+            "MO T3 [g]",
+            "MO T3 pkt sekt.",
+            "IV eliminacje [g]",
+            "IV eliminacje pkt sekt.",
+            "Razem [g]",
+            "Razem pkt sekt."
+          ],
+          "rows": [
+            {
+              "first_name": "Łukasz",
+              "last_name": "Pacholski",
+              "source": "PACHOLSKI Łukasz",
+              "round_key": "overall",
+              "placing": 7,
+              "weight_g": 3520,
+              "points": 16.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "7",
+                "Łukasz Pacholski",
+                "1535",
+                "2,0",
+                "780",
+                "3,0",
+                "300",
+                "7,0",
+                "905",
+                "4,0",
+                "3520",
+                "16,0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2022-okreg-splawik-roczna",
+      "event_date": "2022",
+      "title": "Spławikowe Grand Prix Okręgu Mazowieckiego 2022 – klasyfikacja końcowa",
+      "discipline": "Spławik",
+      "venue": "Okręg Mazowiecki PZW",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-6685.pdf",
+      "gp": false,
+      "note": "Wyciąg ze źródłowej klasyfikacji rocznej Okręgu. Opublikowane sumy i miejsca bez przeliczania, także gdy suma z wydruku różni się od zsumowania tur.",
+      "sections": [
+        {
+          "label": "Seniorzy – reprezentanci Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "I zawody [g]",
+            "I zawody pkt sekt.",
+            "MO T1 [g]",
+            "MO T1 pkt sekt.",
+            "MO T2 [g]",
+            "MO T2 pkt sekt.",
+            "II zawody [g]",
+            "II zawody pkt sekt.",
+            "Razem [g]",
+            "Razem pkt sekt."
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": 14100,
+              "points": 6.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "1",
+                "Maciej Fabisiak",
+                "5935",
+                "1,0",
+                "3880",
+                "2,0",
+                "2925",
+                "2,0",
+                "1360",
+                "1,0",
+                "14100",
+                "6,0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2023-okreg-splawik-roczna",
+      "event_date": "2023",
+      "title": "Spławikowe Grand Prix Okręgu Mazowieckiego 2023 – klasyfikacja końcowa",
+      "discipline": "Spławik",
+      "venue": "Okręg Mazowiecki PZW",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-7365.pdf",
+      "gp": false,
+      "note": "Wyciąg ze źródłowej klasyfikacji rocznej Okręgu. Opublikowane sumy i miejsca bez przeliczania, także gdy suma z wydruku różni się od zsumowania tur.",
+      "sections": [
+        {
+          "label": "Seniorzy – reprezentanci Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "I zawody [g]",
+            "I zawody pkt sekt.",
+            "MO T1 [g]",
+            "MO T1 pkt sekt.",
+            "MO T2 [g]",
+            "MO T2 pkt sekt.",
+            "II zawody [g]",
+            "II zawody pkt sekt.",
+            "Razem [g]",
+            "Razem pkt sekt."
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "overall",
+              "placing": 19,
+              "weight_g": 10270,
+              "points": 20.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "19",
+                "Maciej Fabisiak",
+                "3040",
+                "8,0",
+                "2665",
+                "2,0",
+                "4030",
+                "5,0",
+                "535",
+                "5,0",
+                "10270",
+                "20,0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2024-okreg-splawik-roczna",
+      "event_date": "2024",
+      "title": "Spławikowe Grand Prix Okręgu Mazowieckiego 2024 – klasyfikacja końcowa",
+      "discipline": "Spławik",
+      "venue": "Okręg Mazowiecki PZW",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-8113.pdf",
+      "gp": false,
+      "note": "Wyciąg ze źródłowej klasyfikacji rocznej Okręgu. Opublikowane sumy i miejsca bez przeliczania, także gdy suma z wydruku różni się od zsumowania tur.",
+      "sections": [
+        {
+          "label": "Seniorzy – reprezentanci Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "I zawody [g]",
+            "I zawody pkt sekt.",
+            "MO T1 [g]",
+            "MO T1 pkt sekt.",
+            "MO T2 [g]",
+            "MO T2 pkt sekt.",
+            "II zawody [g]",
+            "II zawody pkt sekt.",
+            "Razem [g]",
+            "Razem pkt sekt."
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK MACIEJ",
+              "round_key": "overall",
+              "placing": 22,
+              "weight_g": 5360,
+              "points": 18.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "22",
+                "Maciej Fabisiak",
+                "1340",
+                "4,0",
+                "1400",
+                "4,0",
+                "1020",
+                "5,0",
+                "1600",
+                "5,0",
+                "5360",
+                "18,0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2025-okreg-splawik-roczna-seniorzy",
+      "event_date": "2025",
+      "title": "Spławikowe Grand Prix Okręgu Mazowieckiego 2025 – klasyfikacja końcowa (Seniorzy)",
+      "discipline": "Spławik",
+      "venue": "Okręg Mazowiecki PZW",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-8738.pdf",
+      "gp": false,
+      "note": "Wyciąg ze źródłowej klasyfikacji rocznej Okręgu. Opublikowane sumy i miejsca bez przeliczania, także gdy suma z wydruku różni się od zsumowania tur.",
+      "sections": [
+        {
+          "label": "Seniorzy – reprezentanci Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "T1 sektor",
+            "T1 stan.",
+            "T1 waga [g]",
+            "T1 pkt sekt.",
+            "T2 sektor",
+            "T2 stan.",
+            "T2 waga [g]",
+            "T2 pkt sekt.",
+            "T3 sektor",
+            "T3 stan.",
+            "T3 waga [g]",
+            "T3 pkt sekt.",
+            "T4 sektor",
+            "T4 stan.",
+            "T4 waga [g]",
+            "T4 pkt sekt.",
+            "Max pkt",
+            "Razem [g]",
+            "Razem pkt sekt."
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK MACIEJ",
+              "round_key": "overall",
+              "placing": 8,
+              "weight_g": 13145,
+              "points": 10.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "8",
+                "Maciej Fabisiak",
+                "I1",
+                "10",
+                "3035",
+                "5,0",
+                "E2",
+                "19",
+                "1930",
+                "2,0",
+                "F1",
+                "8",
+                "3190",
+                "1,0",
+                "D1",
+                "2",
+                "4990",
+                "2,0",
+                "8180",
+                "13145",
+                "10,0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2025-okreg-splawik-roczna-u25",
+      "event_date": "2025",
+      "title": "Spławikowe Grand Prix Okręgu Mazowieckiego 2025 – klasyfikacja końcowa (Młodzież U-25)",
+      "discipline": "Spławik",
+      "venue": "Okręg Mazowiecki PZW",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-8741.pdf",
+      "gp": false,
+      "note": "Wyciąg ze źródłowej klasyfikacji rocznej Okręgu. Opublikowane sumy i miejsca bez przeliczania, także gdy suma z wydruku różni się od zsumowania tur.",
+      "sections": [
+        {
+          "label": "Młodzież U-25 – reprezentanci Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "T1 sektor",
+            "T1 stan.",
+            "T1 waga [g]",
+            "T1 pkt sekt.",
+            "T2 sektor",
+            "T2 stan.",
+            "T2 waga [g]",
+            "T2 pkt sekt.",
+            "T3 sektor",
+            "T3 stan.",
+            "T3 waga [g]",
+            "T3 pkt sekt.",
+            "T4 sektor",
+            "T4 stan.",
+            "T4 waga [g]",
+            "T4 pkt sekt.",
+            "Max pkt",
+            "Razem [g]",
+            "Razem pkt sekt."
+          ],
+          "rows": [
+            {
+              "first_name": "Łukasz",
+              "last_name": "Pacholski",
+              "source": "PACHOLSKI ŁUKASZ",
+              "round_key": "overall",
+              "placing": 6,
+              "weight_g": 3310,
+              "points": 33.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "6",
+                "Łukasz Pacholski",
+                "E",
+                "5",
+                "2625",
+                "8,0",
+                "H",
+                "1",
+                "385",
+                "6,0",
+                "H",
+                "3",
+                "300",
+                "6,0",
+                "",
+                "0",
+                "0",
+                "13,0",
+                "2625",
+                "3310",
+                "33,0"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
