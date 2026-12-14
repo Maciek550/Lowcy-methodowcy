@@ -5535,6 +5535,1540 @@
       ]
     },
     {
+      "id": "archive-2023-national-mucha-gpp",
+      "event_date": "2023",
+      "title": "Muchowe Grand Prix Polski Seniorów 2023 – klasyfikacja końcowa",
+      "discipline": "Mucha",
+      "venue": "Cykl 2023",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2024/01/31/b25crz/klasyfikacja-muchowa-gpp-seniorow.pdf",
+      "note": "Potwierdzenie przynależności do Koła 7: protokoły OMPZW https://ompzw.pl/files/filesfile/1/file-7434.pdf, https://ompzw.pl/files/filesfile/1/file-7974.pdf i https://ompzw.pl/files/filesfile/1/file-8783.pdf. Nie dopisywano osób oznaczonych jako niesklasyfikowane w oficjalnym finale.",
+      "sections": [
+        {
+          "label": "Klasyfikacja – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Punkty klasyfikacji"
+          ],
+          "rows": [
+            {
+              "first_name": "Andrzej",
+              "last_name": "Ołubiec",
+              "source": "Andrzej OŁUBIEC",
+              "round_key": "overall",
+              "placing": 116,
+              "weight_g": null,
+              "points": 443,
+              "point_label": "Punkty klasyfikacji",
+              "note": "",
+              "cells": [
+                "116",
+                "Andrzej Ołubiec",
+                "1240",
+                "443"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2023-national-mucha-kadra-2024",
+      "event_date": "2023",
+      "title": "Wędkarstwo muchowe seniorów – klasyfikacja do kadry 2024",
+      "discipline": "Mucha",
+      "venue": "Klasyfikacja z lat 2021–2023",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/11/03/5frwkx/mucha-klasyfikacja-do-kadry-2024.pdf",
+      "note": "Potwierdzenie przynależności do Koła 7: protokoły OMPZW https://ompzw.pl/files/filesfile/1/file-7434.pdf, https://ompzw.pl/files/filesfile/1/file-7974.pdf i https://ompzw.pl/files/filesfile/1/file-8783.pdf.",
+      "sections": [
+        {
+          "label": "Klasyfikacja – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Punkty klasyfikacji"
+          ],
+          "rows": [
+            {
+              "first_name": "Andrzej",
+              "last_name": "Ołubiec",
+              "source": "Andrzej OŁUBIEC",
+              "round_key": "overall",
+              "placing": 125,
+              "weight_g": null,
+              "points": 1015,
+              "point_label": "Punkty klasyfikacji",
+              "note": "",
+              "cells": [
+                "125",
+                "Andrzej Ołubiec",
+                "1240",
+                "1015"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Marek KRAWIECKI",
+              "round_key": "overall",
+              "placing": 132,
+              "weight_g": null,
+              "points": 1032,
+              "point_label": "Punkty klasyfikacji",
+              "note": "",
+              "cells": [
+                "132",
+                "Marek Krawiecki",
+                "940",
+                "1032"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2023-national-spinning-gpp-roczna",
+      "event_date": "2023",
+      "title": "Teamowe Spinningowe Grand Prix Polski 2023 – klasyfikacja końcowa",
+      "discipline": "Spinning",
+      "venue": "Cykl 2023",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/11/08/piroj0/klasyfikacja-grand-prix-polski-w-2023-roku.pdf",
+      "note": "Klasyfikacja teamowa z protokołu GKS. Wiersz zapisany przy obu osobach, aby wynik był widoczny na profilach. Zawodnicy potwierdzeni imiennie w protokołach Koła 7 OMPZW: https://ompzw.pl/files/filesfile/1/file-7467.pdf i https://ompzw.pl/files/filesfile/1/file-7534.pdf.",
+      "sections": [
+        {
+          "label": "Klasyfikacja – teamy z zawodnikami Koła 7",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "overall",
+              "placing": 20,
+              "weight_g": null,
+              "points": 26630,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "20",
+                "Robinson Team – Siódemka Warszawa",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "26630",
+                "238",
+                "75,6"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "overall",
+              "placing": 20,
+              "weight_g": null,
+              "points": 26630,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "20",
+                "Robinson Team – Siódemka Warszawa",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "26630",
+                "238",
+                "75,6"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "Paweł KUCHARCZUK",
+              "round_key": "overall",
+              "placing": 57,
+              "weight_g": null,
+              "points": 8960,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "57",
+                "WKS Siódemka Warszawa – II drużyna",
+                "Paweł Kucharczuk",
+                "Sebastian Skwarski",
+                "8960",
+                "415",
+                "61,2"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "Sebastian SKWARSKI",
+              "round_key": "overall",
+              "placing": 57,
+              "weight_g": null,
+              "points": 8960,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "57",
+                "WKS Siódemka Warszawa – II drużyna",
+                "Sebastian Skwarski",
+                "Paweł Kucharczuk",
+                "8960",
+                "415",
+                "61,2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2023-national-spinning-kadra-2024",
+      "event_date": "2023",
+      "title": "Spinning teamowy – klasyfikacja do kadry 2024",
+      "discipline": "Spinning",
+      "venue": "Cykle 2022 i 2023",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/12/12/cyn4zv/spinning-teamy-klasyfikacja-do-kadry-2024.pdf",
+      "note": "Klasyfikacja teamowa z protokołu GKS. Wiersz zapisany przy obu osobach, aby wynik był widoczny na profilach. Zawodnicy potwierdzeni imiennie w protokołach Koła 7 OMPZW: https://ompzw.pl/files/filesfile/1/file-7467.pdf i https://ompzw.pl/files/filesfile/1/file-7534.pdf.",
+      "sections": [
+        {
+          "label": "Klasyfikacja – teamy z zawodnikami Koła 7",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "overall",
+              "placing": 8,
+              "weight_g": null,
+              "points": 67020,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "8",
+                "Robinson Team – Siódemka Warszawa",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "67020",
+                "372",
+                "—"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "overall",
+              "placing": 8,
+              "weight_g": null,
+              "points": 67020,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "8",
+                "Robinson Team – Siódemka Warszawa",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "67020",
+                "372",
+                "—"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "Paweł KUCHARCZUK",
+              "round_key": "overall",
+              "placing": 59,
+              "weight_g": null,
+              "points": 8960,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "59",
+                "WKS Siódemka Warszawa – II drużyna",
+                "Paweł Kucharczuk",
+                "Sebastian Skwarski",
+                "8960",
+                "948",
+                "—"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "Sebastian SKWARSKI",
+              "round_key": "overall",
+              "placing": 59,
+              "weight_g": null,
+              "points": 8960,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "59",
+                "WKS Siódemka Warszawa – II drużyna",
+                "Sebastian Skwarski",
+                "Paweł Kucharczuk",
+                "8960",
+                "948",
+                "—"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2023-06-15-national-spinning-mp",
+      "event_date": "2023-06-15",
+      "title": "Spinningowe Teamowe Mistrzostwa Polski – Orzysz (15–18.06.2023)",
+      "discipline": "Spinning",
+      "venue": "Jezioro Orzysz",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/11/08/7ajmoq/spinnigowe-teamowe-mistrzostwa-polski-15-18062023-.pdf",
+      "note": "Klasyfikacja teamowa z protokołu GKS. Wiersz zapisany przy obu osobach, aby wynik był widoczny na profilach. Zawodnicy potwierdzeni imiennie w protokołach Koła 7 OMPZW: https://ompzw.pl/files/filesfile/1/file-7467.pdf i https://ompzw.pl/files/filesfile/1/file-7534.pdf. Datę przyjęto z tytułu protokołu. Samą klasyfikację zawodów należy odróżnić od zmienionej punktacji tych samych tur w rocznym GPP.",
+      "sections": [
+        {
+          "label": "Klasyfikacja – teamy z zawodnikami Koła 7",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "overall",
+              "placing": 37,
+              "weight_g": null,
+              "points": 8260,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "37",
+                "Robinson Team – Siódemka Warszawa",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "8260",
+                "116",
+                "63"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "overall",
+              "placing": 37,
+              "weight_g": null,
+              "points": 8260,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "37",
+                "Robinson Team – Siódemka Warszawa",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "8260",
+                "116",
+                "63"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "Paweł KUCHARCZUK",
+              "round_key": "overall",
+              "placing": 40,
+              "weight_g": null,
+              "points": 7560,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "40",
+                "WKS Siódemka Warszawa – II drużyna",
+                "Paweł Kucharczuk",
+                "Sebastian Skwarski",
+                "7560",
+                "119",
+                "61"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "Sebastian SKWARSKI",
+              "round_key": "overall",
+              "placing": 40,
+              "weight_g": null,
+              "points": 7560,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "40",
+                "WKS Siódemka Warszawa – II drużyna",
+                "Sebastian Skwarski",
+                "Paweł Kucharczuk",
+                "7560",
+                "119",
+                "61"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – teamy z zawodnikami Koła 7",
+          "headers": [
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 820,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "Robinson Team – Siódemka Warszawa",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "820",
+                "71",
+                "48"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 820,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "Robinson Team – Siódemka Warszawa",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "820",
+                "71",
+                "48"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "Paweł KUCHARCZUK",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 1700,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "WKS Siódemka Warszawa – II drużyna",
+                "Paweł Kucharczuk",
+                "Sebastian Skwarski",
+                "1700",
+                "48",
+                "58"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "Sebastian SKWARSKI",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 1700,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "WKS Siódemka Warszawa – II drużyna",
+                "Sebastian Skwarski",
+                "Paweł Kucharczuk",
+                "1700",
+                "48",
+                "58"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – teamy z zawodnikami Koła 7",
+          "headers": [
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 5230,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "Robinson Team – Siódemka Warszawa",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "5230",
+                "12",
+                "63"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 5230,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "Robinson Team – Siódemka Warszawa",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "5230",
+                "12",
+                "63"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "Paweł KUCHARCZUK",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 2540,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "WKS Siódemka Warszawa – II drużyna",
+                "Paweł Kucharczuk",
+                "Sebastian Skwarski",
+                "2540",
+                "49",
+                "53"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "Sebastian SKWARSKI",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 2540,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "WKS Siódemka Warszawa – II drużyna",
+                "Sebastian Skwarski",
+                "Paweł Kucharczuk",
+                "2540",
+                "49",
+                "53"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 3 – teamy z zawodnikami Koła 7",
+          "headers": [
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "T3",
+              "placing": null,
+              "weight_g": null,
+              "points": 2210,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "Robinson Team – Siódemka Warszawa",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "2210",
+                "33",
+                "49"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "T3",
+              "placing": null,
+              "weight_g": null,
+              "points": 2210,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "Robinson Team – Siódemka Warszawa",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "2210",
+                "33",
+                "49"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "Paweł KUCHARCZUK",
+              "round_key": "T3",
+              "placing": null,
+              "weight_g": null,
+              "points": 3320,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "WKS Siódemka Warszawa – II drużyna",
+                "Paweł Kucharczuk",
+                "Sebastian Skwarski",
+                "3320",
+                "22",
+                "61"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "Sebastian SKWARSKI",
+              "round_key": "T3",
+              "placing": null,
+              "weight_g": null,
+              "points": 3320,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "WKS Siódemka Warszawa – II drużyna",
+                "Sebastian Skwarski",
+                "Paweł Kucharczuk",
+                "3320",
+                "22",
+                "61"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2023-09-01-national-spinning-gpp",
+      "event_date": "2023-09-01",
+      "title": "I Teamowe Spinningowe Grand Prix Polski – Puchar Firmy Konger (1–3.09.2023)",
+      "discipline": "Spinning",
+      "venue": "Jezioro Myśliborskie",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/11/08/f4l4x5/gp-polski-jez-mysliborz-01-03092023-wyniki.pdf",
+      "note": "Klasyfikacja teamowa z protokołu GKS. Wiersz zapisany przy obu osobach, aby wynik był widoczny na profilach. Zawodnicy potwierdzeni imiennie w protokołach Koła 7 OMPZW: https://ompzw.pl/files/filesfile/1/file-7467.pdf i https://ompzw.pl/files/filesfile/1/file-7534.pdf.",
+      "sections": [
+        {
+          "label": "Klasyfikacja – teamy z zawodnikami Koła 7",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "overall",
+              "placing": 22,
+              "weight_g": null,
+              "points": 5570,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "22",
+                "Robinson Team – Siódemka Warszawa",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "5570",
+                "50",
+                "54"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "overall",
+              "placing": 22,
+              "weight_g": null,
+              "points": 5570,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "22",
+                "Robinson Team – Siódemka Warszawa",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "5570",
+                "50",
+                "54"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "Paweł KUCHARCZUK",
+              "round_key": "overall",
+              "placing": 59,
+              "weight_g": null,
+              "points": 120,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "59",
+                "WKS Siódemka Warszawa – II drużyna",
+                "Paweł Kucharczuk",
+                "Sebastian Skwarski",
+                "120",
+                "118",
+                "20"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "Sebastian SKWARSKI",
+              "round_key": "overall",
+              "placing": 59,
+              "weight_g": null,
+              "points": 120,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "59",
+                "WKS Siódemka Warszawa – II drużyna",
+                "Sebastian Skwarski",
+                "Paweł Kucharczuk",
+                "120",
+                "118",
+                "20"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – teamy z zawodnikami Koła 7",
+          "headers": [
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 2740,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "Robinson Team – Siódemka Warszawa",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "2740",
+                "29",
+                "46"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 2740,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "Robinson Team – Siódemka Warszawa",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "2740",
+                "29",
+                "46"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "Paweł KUCHARCZUK",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 120,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "WKS Siódemka Warszawa – II drużyna",
+                "Paweł Kucharczuk",
+                "Sebastian Skwarski",
+                "120",
+                "59",
+                "20"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "Sebastian SKWARSKI",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 120,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "WKS Siódemka Warszawa – II drużyna",
+                "Sebastian Skwarski",
+                "Paweł Kucharczuk",
+                "120",
+                "59",
+                "20"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – teamy z zawodnikami Koła 7",
+          "headers": [
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 2830,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "Robinson Team – Siódemka Warszawa",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "2830",
+                "21",
+                "54"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 2830,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "Robinson Team – Siódemka Warszawa",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "2830",
+                "21",
+                "54"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "Paweł KUCHARCZUK",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": null,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "WKS Siódemka Warszawa – II drużyna",
+                "Paweł Kucharczuk",
+                "Sebastian Skwarski",
+                "—",
+                "59",
+                "—"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "Sebastian SKWARSKI",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": null,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "WKS Siódemka Warszawa – II drużyna",
+                "Sebastian Skwarski",
+                "Paweł Kucharczuk",
+                "—",
+                "59",
+                "—"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2023-09-15-national-spinning-gpp",
+      "event_date": "2023-09-15",
+      "title": "II Teamowe Spinningowe Grand Prix Polski – Riverfox Fishing Challenge (15–17.09.2023)",
+      "discipline": "Spinning",
+      "venue": "Wisła – Grudziądz",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/11/08/nidmxf/gp-polski-wisla-grudziadz-15-17092023-wyniki-podsu.pdf",
+      "note": "Klasyfikacja teamowa z protokołu GKS. Wiersz zapisany przy obu osobach, aby wynik był widoczny na profilach. Zawodnicy potwierdzeni imiennie w protokołach Koła 7 OMPZW: https://ompzw.pl/files/filesfile/1/file-7467.pdf i https://ompzw.pl/files/filesfile/1/file-7534.pdf.",
+      "sections": [
+        {
+          "label": "Klasyfikacja – teamy z zawodnikami Koła 7",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "overall",
+              "placing": 46,
+              "weight_g": null,
+              "points": 1690,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "46",
+                "Robinson Team – Siódemka Warszawa",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "1690",
+                "83",
+                "47"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "overall",
+              "placing": 46,
+              "weight_g": null,
+              "points": 1690,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "46",
+                "Robinson Team – Siódemka Warszawa",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "1690",
+                "83",
+                "47"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "Paweł KUCHARCZUK",
+              "round_key": "overall",
+              "placing": 55,
+              "weight_g": null,
+              "points": 400,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "55",
+                "WKS Siódemka Warszawa – II drużyna",
+                "Paweł Kucharczuk",
+                "Sebastian Skwarski",
+                "400",
+                "106",
+                "26"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "Sebastian SKWARSKI",
+              "round_key": "overall",
+              "placing": 55,
+              "weight_g": null,
+              "points": 400,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "55",
+                "WKS Siódemka Warszawa – II drużyna",
+                "Sebastian Skwarski",
+                "Paweł Kucharczuk",
+                "400",
+                "106",
+                "26"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – teamy z zawodnikami Koła 7",
+          "headers": [
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 1070,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "Robinson Team – Siódemka Warszawa",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "1070",
+                "38",
+                "47"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 1070,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "Robinson Team – Siódemka Warszawa",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "1070",
+                "38",
+                "47"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "Paweł KUCHARCZUK",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 400,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "WKS Siódemka Warszawa – II drużyna",
+                "Paweł Kucharczuk",
+                "Sebastian Skwarski",
+                "400",
+                "47",
+                "26"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "Sebastian SKWARSKI",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 400,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "WKS Siódemka Warszawa – II drużyna",
+                "Sebastian Skwarski",
+                "Paweł Kucharczuk",
+                "400",
+                "47",
+                "26"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – teamy z zawodnikami Koła 7",
+          "headers": [
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 620,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "Robinson Team – Siódemka Warszawa",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "620",
+                "45",
+                "27"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 620,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "Robinson Team – Siódemka Warszawa",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "620",
+                "45",
+                "27"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "Paweł KUCHARCZUK",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": null,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "WKS Siódemka Warszawa – II drużyna",
+                "Paweł Kucharczuk",
+                "Sebastian Skwarski",
+                "—",
+                "59",
+                "—"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "Sebastian SKWARSKI",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": null,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "WKS Siódemka Warszawa – II drużyna",
+                "Sebastian Skwarski",
+                "Paweł Kucharczuk",
+                "—",
+                "59",
+                "—"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2023-10-13-national-spinning-gpp",
+      "event_date": "2023-10-13",
+      "title": "III Teamowe Spinningowe Grand Prix Polski – Puchar Robinsona (13–15.10.2023)",
+      "discipline": "Spinning",
+      "venue": "Zalew Zegrzyński",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/11/08/smgubp/gp-polski-zalew-zegrzynski-13-15102023-wyniki.pdf",
+      "note": "Klasyfikacja teamowa z protokołu GKS. Wiersz zapisany przy obu osobach, aby wynik był widoczny na profilach. Zawodnicy potwierdzeni imiennie w protokołach Koła 7 OMPZW: https://ompzw.pl/files/filesfile/1/file-7467.pdf i https://ompzw.pl/files/filesfile/1/file-7534.pdf.",
+      "sections": [
+        {
+          "label": "Klasyfikacja – teamy z zawodnikami Koła 7",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": 11110,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "3",
+                "Robinson Team – Siódemka Warszawa",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "11110",
+                "13",
+                "76"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": 11110,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "3",
+                "Robinson Team – Siódemka Warszawa",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "11110",
+                "13",
+                "76"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "Paweł KUCHARCZUK",
+              "round_key": "overall",
+              "placing": 54,
+              "weight_g": null,
+              "points": 880,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "54",
+                "WKS Siódemka Warszawa – II drużyna",
+                "Paweł Kucharczuk",
+                "Sebastian Skwarski",
+                "880",
+                "97",
+                "25"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "Sebastian SKWARSKI",
+              "round_key": "overall",
+              "placing": 54,
+              "weight_g": null,
+              "points": 880,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "54",
+                "WKS Siódemka Warszawa – II drużyna",
+                "Sebastian Skwarski",
+                "Paweł Kucharczuk",
+                "880",
+                "97",
+                "25"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – teamy z zawodnikami Koła 7",
+          "headers": [
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 4590,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "Robinson Team – Siódemka Warszawa",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "4590",
+                "10",
+                "63"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 4590,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "Robinson Team – Siódemka Warszawa",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "4590",
+                "10",
+                "63"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "Paweł KUCHARCZUK",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 280,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "WKS Siódemka Warszawa – II drużyna",
+                "Paweł Kucharczuk",
+                "Sebastian Skwarski",
+                "280",
+                "54",
+                "22"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "Sebastian SKWARSKI",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 280,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "WKS Siódemka Warszawa – II drużyna",
+                "Sebastian Skwarski",
+                "Paweł Kucharczuk",
+                "280",
+                "54",
+                "22"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – teamy z zawodnikami Koła 7",
+          "headers": [
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 6520,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "Robinson Team – Siódemka Warszawa",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "6520",
+                "3",
+                "76"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 6520,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "Robinson Team – Siódemka Warszawa",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "6520",
+                "3",
+                "76"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "Paweł KUCHARCZUK",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 600,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "WKS Siódemka Warszawa – II drużyna",
+                "Paweł Kucharczuk",
+                "Sebastian Skwarski",
+                "600",
+                "43",
+                "25"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "Sebastian SKWARSKI",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 600,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "WKS Siódemka Warszawa – II drużyna",
+                "Sebastian Skwarski",
+                "Paweł Kucharczuk",
+                "600",
+                "43",
+                "25"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "archive-2024-national-spinning-gpp-roczna",
       "event_date": "2024",
       "title": "Teamowe Spinningowe Grand Prix Polski 2024 – klasyfikacja końcowa",
@@ -5594,6 +7128,260 @@
                 "36650",
                 "165",
                 "72,3"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2024-national-mucha-gpp",
+      "event_date": "2024",
+      "title": "Muchowe Grand Prix Polski Seniorów 2024 – klasyfikacja końcowa",
+      "discipline": "Mucha",
+      "venue": "Cykl 2024",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/uploaded_files/1731724972_1731657019klasyfikacja-gp-2024.pdf",
+      "note": "Potwierdzenie przynależności do Koła 7: protokoły OMPZW https://ompzw.pl/files/filesfile/1/file-7434.pdf, https://ompzw.pl/files/filesfile/1/file-7974.pdf i https://ompzw.pl/files/filesfile/1/file-8783.pdf.",
+      "sections": [
+        {
+          "label": "Klasyfikacja – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Punkty klasyfikacji"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Jakub LUDWINIAK",
+              "round_key": "overall",
+              "placing": 100,
+              "weight_g": null,
+              "points": 441,
+              "point_label": "Punkty klasyfikacji",
+              "note": "",
+              "cells": [
+                "100",
+                "Jakub Ludwiniak",
+                "13880",
+                "441"
+              ]
+            },
+            {
+              "first_name": "Uladzimir",
+              "last_name": "Leuchyk",
+              "source": "Uladzimir LEUCHYK",
+              "round_key": "overall",
+              "placing": 148,
+              "weight_g": null,
+              "points": 524,
+              "point_label": "Punkty klasyfikacji",
+              "note": "",
+              "cells": [
+                "148",
+                "Uladzimir Leuchyk",
+                "880",
+                "524"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2024-national-mucha-kadra-2025",
+      "event_date": "2024",
+      "title": "Wędkarstwo muchowe seniorów – klasyfikacja do kadry 2025",
+      "discipline": "Mucha",
+      "venue": "Cykl dwuletni",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/uploaded_files/1729857256_17297629052-letnia-seniorzy-2023-2024.pdf",
+      "note": "Potwierdzenie przynależności do Koła 7: protokoły OMPZW https://ompzw.pl/files/filesfile/1/file-7434.pdf, https://ompzw.pl/files/filesfile/1/file-7974.pdf i https://ompzw.pl/files/filesfile/1/file-8783.pdf. Marek Krawiecki widnieje w wyliczeniu rezerwowym bez udokumentowanej ryby i bez udokumentowanego startu w tym zestawieniu; nie dopisano nowego rekordu startu.",
+      "sections": [
+        {
+          "label": "Klasyfikacja – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Punkty klasyfikacji"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Jakub LUDWINIAK",
+              "round_key": "overall",
+              "placing": 120,
+              "weight_g": null,
+              "points": 909,
+              "point_label": "Punkty klasyfikacji",
+              "note": "",
+              "cells": [
+                "120",
+                "Jakub Ludwiniak",
+                "13880",
+                "909"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Ołubiec",
+              "source": "Andrzej OŁUBIEC",
+              "round_key": "overall",
+              "placing": 166,
+              "weight_g": null,
+              "points": 977,
+              "point_label": "Punkty klasyfikacji",
+              "note": "",
+              "cells": [
+                "166",
+                "Andrzej Ołubiec",
+                "1240",
+                "977"
+              ]
+            },
+            {
+              "first_name": "Uladzimir",
+              "last_name": "Leuchyk",
+              "source": "Uladzimir LEUCHYK",
+              "round_key": "overall",
+              "placing": 177,
+              "weight_g": null,
+              "points": 992,
+              "point_label": "Punkty klasyfikacji",
+              "note": "",
+              "cells": [
+                "177",
+                "Uladzimir Leuchyk",
+                "880",
+                "992"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2024-national-mucha-eliminacje-klasyfikacja",
+      "event_date": "2024",
+      "title": "Muchowe eliminacje do Grand Prix Polski 2025 – klasyfikacja łączna",
+      "discipline": "Mucha",
+      "venue": "Ropa / San",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/uploaded_files/1716821116_1716802961klasyfikacja-muchowa-eliminacji-gpp.pdf",
+      "note": "Potwierdzenie przynależności do Koła 7: protokoły OMPZW https://ompzw.pl/files/filesfile/1/file-7434.pdf, https://ompzw.pl/files/filesfile/1/file-7974.pdf i https://ompzw.pl/files/filesfile/1/file-8783.pdf.",
+      "sections": [
+        {
+          "label": "Klasyfikacja – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Punkty klasyfikacji"
+          ],
+          "rows": [
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Marek KRAWIECKI",
+              "round_key": "overall",
+              "placing": 36,
+              "weight_g": null,
+              "points": 78,
+              "point_label": "Punkty klasyfikacji",
+              "note": "",
+              "cells": [
+                "36",
+                "Marek Krawiecki",
+                "5270",
+                "78"
+              ]
+            },
+            {
+              "first_name": "Mieszko",
+              "last_name": "Łabędziewski",
+              "source": "Mieszko ŁABĘDZIEWSKI",
+              "round_key": "overall",
+              "placing": 49,
+              "weight_g": null,
+              "points": 93,
+              "point_label": "Punkty klasyfikacji",
+              "note": "",
+              "cells": [
+                "49",
+                "Mieszko Łabędziewski",
+                "2940",
+                "93"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2024-national-spinning-kadra-2025",
+      "event_date": "2024",
+      "title": "Spinning teamowy – klasyfikacja do kadry 2025",
+      "discipline": "Spinning",
+      "venue": "Cykle 2023 i 2024",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/uploaded_files/1734564566_17345116522-letnia-spinning-teamy-2023-2024-18122024.pdf",
+      "note": "Klasyfikacja teamowa z protokołu GKS. Wiersz zapisany przy obu osobach, aby wynik był widoczny na profilach. Zawodnicy potwierdzeni imiennie w protokołach Koła 7 OMPZW: https://ompzw.pl/files/filesfile/1/file-7467.pdf i https://ompzw.pl/files/filesfile/1/file-7534.pdf. Zestawienie do kadry. Wyciąg obejmuje potwierdzony wynik WKS Siódemka Warszawa II.",
+      "sections": [
+        {
+          "label": "Klasyfikacja – teamy z zawodnikami Koła 7",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "Paweł KUCHARCZUK",
+              "round_key": "overall",
+              "placing": 69,
+              "weight_g": null,
+              "points": 8960,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "69",
+                "WKS Siódemka Warszawa – II drużyna",
+                "Paweł Kucharczuk",
+                "Sebastian Skwarski",
+                "8960",
+                "951",
+                "—"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "Sebastian SKWARSKI",
+              "round_key": "overall",
+              "placing": 69,
+              "weight_g": null,
+              "points": 8960,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "69",
+                "WKS Siódemka Warszawa – II drużyna",
+                "Sebastian Skwarski",
+                "Paweł Kucharczuk",
+                "8960",
+                "951",
+                "—"
               ]
             }
           ]
@@ -5811,6 +7599,159 @@
       ]
     },
     {
+      "id": "archive-2024-05-10-national-mucha-ropa",
+      "event_date": "2024-05-10",
+      "title": "Muchowe eliminacje do Grand Prix Polski 2025 – Puchar Ropy (10–12.05.2024)",
+      "discipline": "Mucha",
+      "venue": "Ropa – Klimkówka",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/uploaded_files/1715706668_1715607738wyniki-eliminacyjne-zawody-muchowe-do-gpp-2025.pdf",
+      "note": "Potwierdzenie przynależności do Koła 7: protokoły OMPZW https://ompzw.pl/files/filesfile/1/file-7434.pdf, https://ompzw.pl/files/filesfile/1/file-7974.pdf i https://ompzw.pl/files/filesfile/1/file-8783.pdf. NK oznacza niesklasyfikowanego. Pozostawiono brak punktów za ryby tam, gdzie protokół nie podaje wartości.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Mieszko",
+              "last_name": "Łabędziewski",
+              "source": "Mieszko ŁABĘDZIEWSKI",
+              "round_key": "overall",
+              "placing": 34,
+              "weight_g": null,
+              "points": 28,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "34",
+                "Mieszko Łabędziewski",
+                "2940",
+                "28"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Marek KRAWIECKI",
+              "round_key": "overall",
+              "placing": 47,
+              "weight_g": null,
+              "points": 34,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "47",
+                "Marek Krawiecki",
+                "910",
+                "34"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Stanowisko",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Mieszko",
+              "last_name": "Łabędziewski",
+              "source": "Mieszko ŁABĘDZIEWSKI",
+              "round_key": "T1",
+              "placing": 8,
+              "weight_g": null,
+              "points": 8,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "8",
+                "Mieszko Łabędziewski",
+                "B 19",
+                "2940",
+                "8"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Marek KRAWIECKI",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 20,
+              "point_label": "Punkty sektorowe",
+              "note": "Niesklasyfikowany według protokołu.",
+              "cells": [
+                "NK",
+                "Marek Krawiecki",
+                "C 9",
+                "—",
+                "20"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Stanowisko",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Mieszko",
+              "last_name": "Łabędziewski",
+              "source": "Mieszko ŁABĘDZIEWSKI",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 20,
+              "point_label": "Punkty sektorowe",
+              "note": "Niesklasyfikowany według protokołu.",
+              "cells": [
+                "NK",
+                "Mieszko Łabędziewski",
+                "C 16",
+                "—",
+                "20"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Marek KRAWIECKI",
+              "round_key": "T2",
+              "placing": 14,
+              "weight_g": null,
+              "points": 14,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "14",
+                "Marek Krawiecki",
+                "A 11",
+                "910",
+                "14"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "archive-2024-05-24-national-spinning-gpp",
       "event_date": "2024-05-24",
       "title": "I Teamowe Spinningowe Grand Prix Polski – Orzysz (24–26.05.2024)",
@@ -5972,6 +7913,159 @@
                 "Daniel Sobczak",
                 "4540",
                 "51"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2024-05-24-national-mucha-san",
+      "event_date": "2024-05-24",
+      "title": "Muchowe eliminacje do Grand Prix Polski 2025 – Puchar Sanu (24–26.05.2024)",
+      "discipline": "Mucha",
+      "venue": "San – Dynów",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/uploaded_files/1716852153_1716802925eliminacyjne-zawody-muchowe-do-gpp-2025-r-puchar-s.pdf",
+      "note": "Potwierdzenie przynależności do Koła 7: protokoły OMPZW https://ompzw.pl/files/filesfile/1/file-7434.pdf, https://ompzw.pl/files/filesfile/1/file-7974.pdf i https://ompzw.pl/files/filesfile/1/file-8783.pdf. NK oznacza niesklasyfikowanego. Pozostawiono brak punktów za ryby tam, gdzie protokół nie podaje wartości.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Marek KRAWIECKI",
+              "round_key": "overall",
+              "placing": 21,
+              "weight_g": null,
+              "points": 19,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "21",
+                "Marek Krawiecki",
+                "1510",
+                "19"
+              ]
+            },
+            {
+              "first_name": "Mieszko",
+              "last_name": "Łabędziewski",
+              "source": "Mieszko ŁABĘDZIEWSKI",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 30,
+              "point_label": "Punkty sektorowe",
+              "note": "Niesklasyfikowany według protokołu.",
+              "cells": [
+                "NK",
+                "Mieszko Łabędziewski",
+                "—",
+                "30"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Stanowisko",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Marek KRAWIECKI",
+              "round_key": "T1",
+              "placing": 4,
+              "weight_g": null,
+              "points": 4,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "4",
+                "Marek Krawiecki",
+                "A 5",
+                "1510",
+                "4"
+              ]
+            },
+            {
+              "first_name": "Mieszko",
+              "last_name": "Łabędziewski",
+              "source": "Mieszko ŁABĘDZIEWSKI",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 15,
+              "point_label": "Punkty sektorowe",
+              "note": "Niesklasyfikowany według protokołu.",
+              "cells": [
+                "NK",
+                "Mieszko Łabędziewski",
+                "C 4",
+                "—",
+                "15"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Stanowisko",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Marek KRAWIECKI",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 15,
+              "point_label": "Punkty sektorowe",
+              "note": "Niesklasyfikowany według protokołu.",
+              "cells": [
+                "NK",
+                "Marek Krawiecki",
+                "B 11",
+                "—",
+                "15"
+              ]
+            },
+            {
+              "first_name": "Mieszko",
+              "last_name": "Łabędziewski",
+              "source": "Mieszko ŁABĘDZIEWSKI",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 15,
+              "point_label": "Punkty sektorowe",
+              "note": "Niesklasyfikowany według protokołu.",
+              "cells": [
+                "NK",
+                "Mieszko Łabędziewski",
+                "A 13",
+                "—",
+                "15"
               ]
             }
           ]
