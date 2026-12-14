@@ -25,8 +25,12 @@ function apply(db,store,batch=data,batchId=migration,expectedEvents=12,expectedR
   }
   for(const e of batch.events){
    const conflicts=db.prepare('SELECT id FROM pzw7_player_events WHERE id=? OR (length(?)=10 AND event_date=? AND discipline=?)').all(e.id,e.event_date,e.event_date,e.discipline);
-   const documentedSeparateEvents=new Set(['archive-2022-04-09-zeranski','archive-2022-04-09-kobialka-okreg-splawik']);
-   if(conflicts.some(x=>x.id===e.id||!(e.event_date==='2022-04-09'&&e.discipline==='Spławik'&&documentedSeparateEvents.has(e.id)&&documentedSeparateEvents.has(x.id))))throw Error('Konflikt zawodów archiwalnych');
+   // Only documented pairs on the same day and discipline may coexist.
+   const documentedSeparateEvents={
+    '2022-04-09':new Set(['archive-2022-04-09-zeranski','archive-2022-04-09-kobialka-okreg-splawik']),
+    '2016-09-03':new Set(['archive-2016-09-03-plock-puchar','archive-2016-09-03-szczesliwickie-dzieci'])
+   }[e.event_date];
+   if(conflicts.some(x=>x.id===e.id||!(e.discipline==='Spławik'&&documentedSeparateEvents?.has(e.id)&&documentedSeparateEvents.has(x.id))))throw Error('Konflikt zawodów archiwalnych');
    store.upsertEvent({id:e.id,title:e.title,event_date:e.event_date,discipline:e.discipline,status:'finished',allowYearOnly:true});
    run('INSERT INTO pzw7_event_meta(event_id,venue,gp,source_url,notes) VALUES(?,?,?,?,?)',e.id,e.venue,Number(e.gp),e.source_url,e.note||'');
    for(const [i,t] of e.sections.entries()){

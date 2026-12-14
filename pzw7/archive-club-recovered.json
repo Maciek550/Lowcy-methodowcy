@@ -4814,6 +4814,314 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2016-09-03-szczesliwickie-dzieci",
+      "event_date": "2016-09-03",
+      "title": "Złota Łuska Szczęśliwic – zawody dla dzieci",
+      "discipline": "Spławik",
+      "venue": "Jeziorko Szczęśliwickie",
+      "gp": false,
+      "source_url": "https://pzw7.ompzw.pl/artykul/2016-zawody-dla-dzieci-03-09-2016-r",
+      "note": "Zachowano osobne klasyfikacje trzech grup wiekowych, dzielone 4. miejsce w grupie A i opublikowane podium ogólne. Oficjalny tekst podaje 13 zawodników, nie publikuje pełnej klasyfikacji ogólnej poza podium.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – opublikowane podium",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Adrian",
+              "last_name": "Domański",
+              "source": "Domański Adrian",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": 1060,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "1",
+                "Adrian Domański",
+                "1060"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Koper",
+              "source": "Koper Jan",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": 920,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "2",
+                "Jan Koper",
+                "920"
+              ]
+            },
+            {
+              "first_name": "Aleksandra",
+              "last_name": "Lipska",
+              "source": "Lipska Aleksandra",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": 840,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "3",
+                "Aleksandra Lipska",
+                "840"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Grupa A – do 6 lat",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Jan",
+              "last_name": "Koper",
+              "source": "Koper Jan",
+              "round_key": "A",
+              "placing": 1,
+              "weight_g": 920,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "1",
+                "Jan Koper",
+                "920"
+              ]
+            },
+            {
+              "first_name": "Kacper",
+              "last_name": "Kabzia",
+              "source": "Kabzia Kacper",
+              "round_key": "A",
+              "placing": 2,
+              "weight_g": 630,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "2",
+                "Kacper Kabzia",
+                "630"
+              ]
+            },
+            {
+              "first_name": "Asia",
+              "last_name": "Lipska",
+              "source": "Lipska Asia",
+              "round_key": "A",
+              "placing": 3,
+              "weight_g": 540,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "3",
+                "Asia Lipska",
+                "540"
+              ]
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Kołakowski",
+              "source": "Kołakowski Rafał",
+              "round_key": "A",
+              "placing": 4,
+              "weight_g": 130,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "4",
+                "Rafał Kołakowski",
+                "130"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Chudziej",
+              "source": "Chudziej Adam",
+              "round_key": "A",
+              "placing": 4,
+              "weight_g": 130,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "4",
+                "Adam Chudziej",
+                "130"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Burzyński",
+              "source": "Burzyński Jan",
+              "round_key": "A",
+              "placing": 5,
+              "weight_g": 110,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "5",
+                "Jan Burzyński",
+                "110"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Grupa B – 7–12 lat",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Cyprian",
+              "last_name": "Sulej",
+              "source": "Sulej Cyprian",
+              "round_key": "B",
+              "placing": 1,
+              "weight_g": 370,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "1",
+                "Cyprian Sulej",
+                "370"
+              ]
+            },
+            {
+              "first_name": "Natalia",
+              "last_name": "Domańska",
+              "source": "Domańska Natalia",
+              "round_key": "B",
+              "placing": 2,
+              "weight_g": 270,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "2",
+                "Natalia Domańska",
+                "270"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Grupa C – powyżej 12 lat",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Adrian",
+              "last_name": "Domański",
+              "source": "Domański Adrian",
+              "round_key": "C",
+              "placing": 1,
+              "weight_g": 1060,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "1",
+                "Adrian Domański",
+                "1060"
+              ]
+            },
+            {
+              "first_name": "Aleksandra",
+              "last_name": "Lipska",
+              "source": "Lipska Aleksandra",
+              "round_key": "C",
+              "placing": 2,
+              "weight_g": 840,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "2",
+                "Aleksandra Lipska",
+                "840"
+              ]
+            },
+            {
+              "first_name": "Jakub",
+              "last_name": "Lipski",
+              "source": "Lipski Jakub",
+              "round_key": "C",
+              "placing": 3,
+              "weight_g": 790,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "3",
+                "Jakub Lipski",
+                "790"
+              ]
+            },
+            {
+              "first_name": "Konrad",
+              "last_name": "Domański",
+              "source": "Domański Konrad",
+              "round_key": "C",
+              "placing": 4,
+              "weight_g": 370,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "4",
+                "Konrad Domański",
+                "370"
+              ]
+            },
+            {
+              "first_name": "Krystian",
+              "last_name": "Rek",
+              "source": "Rek Krystian",
+              "round_key": "C",
+              "placing": 5,
+              "weight_g": 60,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "5",
+                "Krystian Rek",
+                "60"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
