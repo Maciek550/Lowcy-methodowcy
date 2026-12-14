@@ -305,6 +305,63 @@
       ]
     },
     {
+      "id": "archive-2013-02-03-national-podlodowe-gpp-dwuletnia",
+      "event_date": "2013",
+      "title": "Podlodowe Grand Prix Polski 2012–2013 – klasyfikacja dwuletnia",
+      "discipline": "Podlodowe",
+      "venue": "Cztery zawody",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/ovinlv/14978-pliki-dwuletnia-podlodowa-klasyfikacja-gpx-2.pdf",
+      "note": "Wyciąg z opublikowanej klasyfikacji GKS. Miejsca i punkty są przepisane ze źródła, nie liczone na nowo. ",
+      "sections": [
+        {
+          "label": "Klasyfikacja – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Łączna waga [g]",
+            "Łączne pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał PYKAŁO",
+              "round_key": "overall",
+              "placing": 49,
+              "weight_g": 17545,
+              "points": 144.5,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "49",
+                "Rafał Pykało",
+                "17545",
+                "144.5"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "overall",
+              "placing": 74,
+              "weight_g": 6905,
+              "points": 181.5,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "74",
+                "Maciej Fabisiak",
+                "6905",
+                "181.5"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "archive-2013-01-18-national-podlodowe",
       "event_date": "2013-01-18",
       "title": "Podlodowe Grand Prix Polski – Puchar Relax (18–20.01.2013)",
@@ -770,14 +827,52 @@
       ]
     },
     {
-      "id": "archive-2013-02-03-national-podlodowe-gpp-dwuletnia",
-      "event_date": "2013",
-      "title": "Podlodowe Grand Prix Polski 2012–2013 – klasyfikacja dwuletnia",
+      "id": "archive-2013-05-09-national-morskie",
+      "event_date": "2013-05-09",
+      "title": "XXXI Morskie Mistrzostwa Polski – Darłówko (9–12.05.2013)",
+      "discipline": "Morskie",
+      "venue": "Morze Bałtyckie – Darłówko",
+      "gp": false,
+      "source_url": "https://pzw7.ompzw.pl/artykul/2013-start-w-morskich-mp",
+      "note": "Relacja zawodnika opublikowana przez Koło 7 potwierdza drugie miejsce indywidualnie, zarówno w klasyfikacji krajowej, jak i międzynarodowej. Termin potwierdza organizator: https://pzw.slupsk.pl/2013/02/xxxi-mistrzostwa-polski-w-wedkarstwie-morskim-z-dryfujacych-lodzi-na-przynety-sztuczne/. Brak pełnego protokołu, więc nie dopisywano innych lokat.",
+      "sections": [
+        {
+          "label": "Klasyfikacja indywidualna – potwierdzony wynik Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Uwagi"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr KOZAK",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "2",
+                "Piotr Kozak",
+                "Wicemistrz Polski i wicemistrz klasyfikacji międzynarodowej"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2014-02-02-national-podlodowe-gpp-dwuletnia",
+      "event_date": "2014",
+      "title": "Podlodowe Grand Prix Polski 2013–2014 – klasyfikacja GKS",
       "discipline": "Podlodowe",
       "venue": "Cztery zawody",
       "gp": false,
-      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/ovinlv/14978-pliki-dwuletnia-podlodowa-klasyfikacja-gpx-2.pdf",
-      "note": "Wyciąg z opublikowanej klasyfikacji GKS. Miejsca i punkty są przepisane ze źródła, nie liczone na nowo. ",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/8s3dsb/17614-pliki-podlodowe-klasyfikacja-gpx-20132014.pdf",
+      "note": "Wyciąg z opublikowanej klasyfikacji GKS. Miejsca i punkty są przepisane ze źródła, nie liczone na nowo. Zgodnie z nagłówkiem protokołu dwuletniego; tabela uwzględnia zawody Olsztyn 2012, Szczytno 2013, Nowy Sącz 2013 i Dobre Miasto 2014.",
       "sections": [
         {
           "label": "Klasyfikacja – zawodnicy Koła 7",
@@ -793,16 +888,16 @@
               "last_name": "Pykało",
               "source": "Rafał PYKAŁO",
               "round_key": "overall",
-              "placing": 49,
-              "weight_g": 17545,
-              "points": 144.5,
+              "placing": 36,
+              "weight_g": 16890,
+              "points": 135,
               "point_label": "Suma punktów sektorowych",
               "note": "",
               "cells": [
-                "49",
+                "36",
                 "Rafał Pykało",
-                "17545",
-                "144.5"
+                "16890",
+                "135"
               ]
             },
             {
@@ -810,16 +905,50 @@
               "last_name": "Fabisiak",
               "source": "Maciej FABISIAK",
               "round_key": "overall",
-              "placing": 74,
-              "weight_g": 6905,
-              "points": 181.5,
+              "placing": 55,
+              "weight_g": 11725,
+              "points": 154.5,
               "point_label": "Suma punktów sektorowych",
               "note": "",
               "cells": [
-                "74",
+                "55",
                 "Maciej Fabisiak",
-                "6905",
-                "181.5"
+                "11725",
+                "154.5"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "Piotr ZIMNIEWICZ",
+              "round_key": "overall",
+              "placing": 130,
+              "weight_g": 4670,
+              "points": 240,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "130",
+                "Piotr Zimniewicz",
+                "4670",
+                "240"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr KOZAK",
+              "round_key": "overall",
+              "placing": 139,
+              "weight_g": 4895,
+              "points": 243,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "139",
+                "Piotr Kozak",
+                "4895",
+                "243"
               ]
             }
           ]
@@ -1175,73 +1304,50 @@
       ]
     },
     {
-      "id": "archive-2014-02-02-national-podlodowe-gpp-dwuletnia",
-      "event_date": "2014",
-      "title": "Podlodowe Grand Prix Polski 2013–2014 – klasyfikacja GKS",
-      "discipline": "Podlodowe",
-      "venue": "Cztery zawody",
+      "id": "archive-2015-national-morskie-gpp",
+      "event_date": "2015",
+      "title": "Morskie Grand Prix Polski 2015 – klasyfikacja końcowa",
+      "discipline": "Morskie",
+      "venue": "Cykl ogólnopolski",
       "gp": false,
-      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/8s3dsb/17614-pliki-podlodowe-klasyfikacja-gpx-20132014.pdf",
-      "note": "Wyciąg z opublikowanej klasyfikacji GKS. Miejsca i punkty są przepisane ze źródła, nie liczone na nowo. Zgodnie z nagłówkiem protokołu dwuletniego; tabela uwzględnia zawody Olsztyn 2012, Szczytno 2013, Nowy Sącz 2013 i Dobre Miasto 2014.",
+      "source_url": "https://pzw7.ompzw.pl/artykul/2015-morskie-gpp-darlowo-8-11-2015",
+      "note": "Roczna klasyfikacja końcowa wymieniona w relacji Koła po ostatnich zawodach. Nie mylić z wynikami Pucharu Darłowa ani z wcześniejszą tabelą GPP.",
       "sections": [
         {
-          "label": "Klasyfikacja – zawodnicy Koła 7",
+          "label": "Klasyfikacja roczna – zawodnicy Koła 7",
           "headers": [
             "Miejsce",
-            "Zawodnik",
-            "Łączna waga [g]",
-            "Łączne pkt sektorowe"
+            "Zawodnik"
           ],
           "rows": [
             {
-              "first_name": "Rafał",
-              "last_name": "Pykało",
-              "source": "Rafał PYKAŁO",
-              "round_key": "overall",
-              "placing": 36,
-              "weight_g": 16890,
-              "points": 135,
-              "point_label": "Suma punktów sektorowych",
-              "note": "",
-              "cells": [
-                "36",
-                "Rafał Pykało",
-                "16890",
-                "135"
-              ]
-            },
-            {
-              "first_name": "Maciej",
-              "last_name": "Fabisiak",
-              "source": "Maciej FABISIAK",
-              "round_key": "overall",
-              "placing": 55,
-              "weight_g": 11725,
-              "points": 154.5,
-              "point_label": "Suma punktów sektorowych",
-              "note": "",
-              "cells": [
-                "55",
-                "Maciej Fabisiak",
-                "11725",
-                "154.5"
-              ]
-            },
-            {
               "first_name": "Piotr",
-              "last_name": "Zimniewicz",
-              "source": "Piotr ZIMNIEWICZ",
+              "last_name": "Nowakowski",
+              "source": "Piotr NOWAKOWSKI",
               "round_key": "overall",
-              "placing": 130,
-              "weight_g": 4670,
-              "points": 240,
-              "point_label": "Suma punktów sektorowych",
+              "placing": 8,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
               "note": "",
               "cells": [
-                "130",
-                "Piotr Zimniewicz",
-                "4670",
-                "240"
+                "8",
+                "Piotr Nowakowski"
+              ]
+            },
+            {
+              "first_name": "Witold",
+              "last_name": "Janiak",
+              "source": "Witold JANIAK",
+              "round_key": "overall",
+              "placing": 15,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "15",
+                "Witold Janiak"
               ]
             },
             {
@@ -1249,16 +1355,59 @@
               "last_name": "Kozak",
               "source": "Piotr KOZAK",
               "round_key": "overall",
-              "placing": 139,
-              "weight_g": 4895,
-              "points": 243,
-              "point_label": "Suma punktów sektorowych",
+              "placing": 24,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
               "note": "",
               "cells": [
-                "139",
-                "Piotr Kozak",
-                "4895",
-                "243"
+                "24",
+                "Piotr Kozak"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Jacek DORANT",
+              "round_key": "overall",
+              "placing": 35,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "35",
+                "Jacek Dorant"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Seń",
+              "source": "Marcin SEŃ",
+              "round_key": "overall",
+              "placing": 51,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "51",
+                "Marcin Seń"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "Michejasz KUJANEK",
+              "round_key": "overall",
+              "placing": 57,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "57",
+                "Michejasz Kujanek"
               ]
             }
           ]
@@ -2199,6 +2348,480 @@
                 "3",
                 "43,1",
                 "159"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2015-09-11-national-morskie",
+      "event_date": "2015-09-11",
+      "title": "Morskie Grand Prix Polski – Puchar Okręgu Mazowieckiego, Władysławowo (11–13.09.2015)",
+      "discipline": "Morskie",
+      "venue": "Morze Bałtyckie – Władysławowo",
+      "gp": false,
+      "source_url": "https://pzw7.ompzw.pl/artykul/2-grand-prix-polski-w-wedkarstwie-morskim-11-13-09-2015-r-wladyslawowo",
+      "note": "Lokaty końcowe i liczba ryb z relacji Koła 7, punkty i kolejność tur z arkusza Okręgu Mazowieckiego: https://ompzw.pl/files/filesfile/1/file-889.pdf. Arkusz jest wcześniejszy niż finał sezonu, a jego kolumny „Razem” nie są końcową klasyfikacją roczną.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "Piotr NOWAKOWSKI",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "1",
+                "Piotr Nowakowski",
+                "29"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Jacek DORANT",
+              "round_key": "overall",
+              "placing": 7,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "7",
+                "Jacek Dorant",
+                "21"
+              ]
+            },
+            {
+              "first_name": "Witold",
+              "last_name": "Janiak",
+              "source": "Witold JANIAK",
+              "round_key": "overall",
+              "placing": 17,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "17",
+                "Witold Janiak",
+                "18"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "Michejasz KUJANEK",
+              "round_key": "overall",
+              "placing": 24,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "24",
+                "Michejasz Kujanek",
+                "26"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr KOZAK",
+              "round_key": "overall",
+              "placing": 29,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "29",
+                "Piotr Kozak",
+                "21"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Jacek DORANT",
+              "round_key": "T1",
+              "placing": 1,
+              "weight_g": null,
+              "points": 321,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "1",
+                "Jacek Dorant",
+                "321"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "Piotr NOWAKOWSKI",
+              "round_key": "T1",
+              "placing": 2,
+              "weight_g": null,
+              "points": 825,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "2",
+                "Piotr Nowakowski",
+                "825"
+              ]
+            },
+            {
+              "first_name": "Witold",
+              "last_name": "Janiak",
+              "source": "Witold JANIAK",
+              "round_key": "T1",
+              "placing": 6,
+              "weight_g": null,
+              "points": 211,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "6",
+                "Witold Janiak",
+                "211"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr KOZAK",
+              "round_key": "T1",
+              "placing": 7,
+              "weight_g": null,
+              "points": 804,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "7",
+                "Piotr Kozak",
+                "804"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "Michejasz KUJANEK",
+              "round_key": "T1",
+              "placing": 11,
+              "weight_g": null,
+              "points": 685,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "11",
+                "Michejasz Kujanek",
+                "685"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "Piotr NOWAKOWSKI",
+              "round_key": "T2",
+              "placing": 1,
+              "weight_g": null,
+              "points": 750,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "1",
+                "Piotr Nowakowski",
+                "750"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Jacek DORANT",
+              "round_key": "T2",
+              "placing": 6,
+              "weight_g": null,
+              "points": 790,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "6",
+                "Jacek Dorant",
+                "790"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "Michejasz KUJANEK",
+              "round_key": "T2",
+              "placing": 7,
+              "weight_g": null,
+              "points": 663,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "7",
+                "Michejasz Kujanek",
+                "663"
+              ]
+            },
+            {
+              "first_name": "Witold",
+              "last_name": "Janiak",
+              "source": "Witold JANIAK",
+              "round_key": "T2",
+              "placing": 10,
+              "weight_g": null,
+              "points": 738,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "10",
+                "Witold Janiak",
+                "738"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr KOZAK",
+              "round_key": "T2",
+              "placing": 13,
+              "weight_g": null,
+              "points": 323,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "13",
+                "Piotr Kozak",
+                "323"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2015-11-06-national-morskie",
+      "event_date": "2015-11-06",
+      "title": "Morskie Grand Prix Polski – Puchar Burmistrza Darłowa (6–8.11.2015)",
+      "discipline": "Morskie",
+      "venue": "Morze Bałtyckie – Darłowo",
+      "gp": false,
+      "source_url": "https://pzw7.ompzw.pl/artykul/2015-morskie-gpp-darlowo-8-11-2015",
+      "note": "Relacja Koła 7 potwierdza jedną rozegraną turę z powodu pogody. Relacja nie zawiera punktów za ryby; pozostawiono pola nieudokumentowane bez uzupełniania.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "first_name": "Witold",
+              "last_name": "Janiak",
+              "source": "Witold JANIAK",
+              "round_key": "overall",
+              "placing": 7,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "7",
+                "Witold Janiak",
+                "18"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Seń",
+              "source": "Marcin SEŃ",
+              "round_key": "overall",
+              "placing": 8,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "8",
+                "Marcin Seń",
+                "17"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "Piotr NOWAKOWSKI",
+              "round_key": "overall",
+              "placing": 19,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "19",
+                "Piotr Nowakowski",
+                "13"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr KOZAK",
+              "round_key": "overall",
+              "placing": 27,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "27",
+                "Piotr Kozak",
+                "12"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Jacek DORANT",
+              "round_key": "overall",
+              "placing": 30,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "30",
+                "Jacek Dorant",
+                "13"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "first_name": "Witold",
+              "last_name": "Janiak",
+              "source": "Witold JANIAK",
+              "round_key": "T1",
+              "placing": 2,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "2",
+                "Witold Janiak",
+                "18"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Seń",
+              "source": "Marcin SEŃ",
+              "round_key": "T1",
+              "placing": 2,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "2",
+                "Marcin Seń",
+                "17"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "Piotr NOWAKOWSKI",
+              "round_key": "T1",
+              "placing": 5,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "5",
+                "Piotr Nowakowski",
+                "13"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr KOZAK",
+              "round_key": "T1",
+              "placing": 8,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "8",
+                "Piotr Kozak",
+                "12"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Jacek DORANT",
+              "round_key": "T1",
+              "placing": 8,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "8",
+                "Jacek Dorant",
+                "13"
               ]
             }
           ]
@@ -3315,6 +3938,793 @@
       ]
     },
     {
+      "id": "archive-2017-01-26-national-podlodowe",
+      "event_date": "2017-01-26",
+      "title": "Podlodowe Mistrzostwa Polski – Zbiornik Rożnowski (26–29.01.2017)",
+      "discipline": "Podlodowe",
+      "venue": "Zbiornik Rożnowski",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/kfopzb/23390-pliki-i-zawody-podlodowe-w-cyklu-o-mistrzost.pdf",
+      "note": "Wyciąg dla zawodników Koła nr 7, miejsca i wyniki z protokołu organizatora. Potwierdzenie przynależności: https://pzw7.ompzw.pl/artykul/2016-lod-mistrzostwa-kola-23-01-2016 oraz protokoły Okręgu Mazowieckiego 2017/2018, opublikowane w archiwum OM.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Sektor",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "Kamil MIŁOŃSKI",
+              "round_key": "overall",
+              "placing": 18,
+              "weight_g": 4540,
+              "points": 19,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "18",
+                "Kamil Miłoński",
+                "D-2 / D-2 / C-2",
+                "4540",
+                "19"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "overall",
+              "placing": 30,
+              "weight_g": 3040,
+              "points": 23,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "30",
+                "Maciej Fabisiak",
+                "E-2 / E-2 / A-2",
+                "3040",
+                "23"
+              ]
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał PYKAŁO",
+              "round_key": "overall",
+              "placing": 56,
+              "weight_g": 2560,
+              "points": 31,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "56",
+                "Rafał Pykało",
+                "C-2 / C-2 / D-2",
+                "2560",
+                "31"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Komar",
+              "source": "Marek KOMAR",
+              "round_key": "overall",
+              "placing": 86,
+              "weight_g": 375,
+              "points": 47,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "86",
+                "Marek Komar",
+                "A-2 / B-2 / E-2",
+                "375",
+                "47"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Sektor",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "T1",
+              "placing": 11,
+              "weight_g": 555,
+              "points": 11,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "11",
+                "Maciej Fabisiak",
+                "E-2",
+                "555",
+                "11"
+              ]
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał PYKAŁO",
+              "round_key": "T1",
+              "placing": 14,
+              "weight_g": 110,
+              "points": 14,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "14",
+                "Rafał Pykało",
+                "C-2",
+                "110",
+                "14"
+              ]
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "Kamil MIŁOŃSKI",
+              "round_key": "T1",
+              "placing": 15,
+              "weight_g": 145,
+              "points": 15,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "15",
+                "Kamil Miłoński",
+                "D-2",
+                "145",
+                "15"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Komar",
+              "source": "Marek KOMAR",
+              "round_key": "T1",
+              "placing": 17,
+              "weight_g": 0,
+              "points": 17,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "17",
+                "Marek Komar",
+                "A-2",
+                "0",
+                "17"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Sektor",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "Kamil MIŁOŃSKI",
+              "round_key": "T2",
+              "placing": 2,
+              "weight_g": 2565,
+              "points": 2,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "2",
+                "Kamil Miłoński",
+                "D-2",
+                "2565",
+                "2"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "T2",
+              "placing": 7,
+              "weight_g": 1290,
+              "points": 7,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "7",
+                "Maciej Fabisiak",
+                "E-2",
+                "1290",
+                "7"
+              ]
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał PYKAŁO",
+              "round_key": "T2",
+              "placing": 11,
+              "weight_g": 1155,
+              "points": 11,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "11",
+                "Rafał Pykało",
+                "C-2",
+                "1155",
+                "11"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Komar",
+              "source": "Marek KOMAR",
+              "round_key": "T2",
+              "placing": 17,
+              "weight_g": 110,
+              "points": 17,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "17",
+                "Marek Komar",
+                "B-2",
+                "110",
+                "17"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 3 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Sektor",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "Kamil MIŁOŃSKI",
+              "round_key": "T3",
+              "placing": 2,
+              "weight_g": 1830,
+              "points": 2,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "2",
+                "Kamil Miłoński",
+                "C-2",
+                "1830",
+                "2"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "T3",
+              "placing": 5,
+              "weight_g": 1195,
+              "points": 5,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "5",
+                "Maciej Fabisiak",
+                "A-2",
+                "1195",
+                "5"
+              ]
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał PYKAŁO",
+              "round_key": "T3",
+              "placing": 6,
+              "weight_g": 1295,
+              "points": 6,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "6",
+                "Rafał Pykało",
+                "D-2",
+                "1295",
+                "6"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Komar",
+              "source": "Marek KOMAR",
+              "round_key": "T3",
+              "placing": 13,
+              "weight_g": 265,
+              "points": 13,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "13",
+                "Marek Komar",
+                "E-2",
+                "265",
+                "13"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2017-02-09-national-podlodowe",
+      "event_date": "2017-02-09",
+      "title": "Podlodowe Mistrzostwa Polski – Puchar Czorsztyna (9–12.02.2017)",
+      "discipline": "Podlodowe",
+      "venue": "Zbiornik Czorsztyński",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/09wwh3/23390-pliki-ii-zawody-podlodowe-w-cyklu-o-mistrzos.pdf",
+      "note": "Wyciąg dla zawodników Koła nr 7, miejsca i wyniki z protokołu organizatora. Potwierdzenie przynależności: https://pzw7.ompzw.pl/artykul/2016-lod-mistrzostwa-kola-23-01-2016 oraz protokoły Okręgu Mazowieckiego 2017/2018, opublikowane w archiwum OM.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Sektor",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "Kamil MIŁOŃSKI",
+              "round_key": "overall",
+              "placing": 30,
+              "weight_g": 1795,
+              "points": 21.5,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "30",
+                "Kamil Miłoński",
+                "B-10 / D-10 / A-10",
+                "1795",
+                "21.5"
+              ]
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał PYKAŁO",
+              "round_key": "overall",
+              "placing": 52,
+              "weight_g": 315,
+              "points": 27.5,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "52",
+                "Rafał Pykało",
+                "D-10 / A-10 / C-10",
+                "315",
+                "27.5"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "overall",
+              "placing": 55,
+              "weight_g": 145,
+              "points": 29.5,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "55",
+                "Maciej Fabisiak",
+                "E-10 / E-10 / E-10",
+                "145",
+                "29.5"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Komar",
+              "source": "Marek KOMAR",
+              "round_key": "overall",
+              "placing": 73,
+              "weight_g": 95,
+              "points": 40.5,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "73",
+                "Marek Komar",
+                "A-10 / B-10 / B-10",
+                "95",
+                "40.5"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Sektor",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "T1",
+              "placing": 6,
+              "weight_g": 40,
+              "points": 6,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "6",
+                "Maciej Fabisiak",
+                "E-10",
+                "40",
+                "6"
+              ]
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał PYKAŁO",
+              "round_key": "T1",
+              "placing": 7,
+              "weight_g": 250,
+              "points": 7,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "7",
+                "Rafał Pykało",
+                "D-10",
+                "250",
+                "7"
+              ]
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "Kamil MIŁOŃSKI",
+              "round_key": "T1",
+              "placing": 9.5,
+              "weight_g": 150,
+              "points": 9.5,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "9.5",
+                "Kamil Miłoński",
+                "B-10",
+                "150",
+                "9.5"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Komar",
+              "source": "Marek KOMAR",
+              "round_key": "T1",
+              "placing": 14,
+              "weight_g": 0,
+              "points": 14,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "14",
+                "Marek Komar",
+                "A-10",
+                "0",
+                "14"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Sektor",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał PYKAŁO",
+              "round_key": "T2",
+              "placing": 8,
+              "weight_g": 65,
+              "points": 8,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "8",
+                "Rafał Pykało",
+                "A-10",
+                "65",
+                "8"
+              ]
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "Kamil MIŁOŃSKI",
+              "round_key": "T2",
+              "placing": 10,
+              "weight_g": 90,
+              "points": 10,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "10",
+                "Kamil Miłoński",
+                "D-10",
+                "90",
+                "10"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Komar",
+              "source": "Marek KOMAR",
+              "round_key": "T2",
+              "placing": 12,
+              "weight_g": 95,
+              "points": 12,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "12",
+                "Marek Komar",
+                "B-10",
+                "95",
+                "12"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "T2",
+              "placing": 12.5,
+              "weight_g": 0,
+              "points": 12.5,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "12.5",
+                "Maciej Fabisiak",
+                "E-10",
+                "0",
+                "12.5"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 3 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Sektor",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "Kamil MIŁOŃSKI",
+              "round_key": "T3",
+              "placing": 2,
+              "weight_g": 1555,
+              "points": 2,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "2",
+                "Kamil Miłoński",
+                "A-10",
+                "1555",
+                "2"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "T3",
+              "placing": 11,
+              "weight_g": 105,
+              "points": 11,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "11",
+                "Maciej Fabisiak",
+                "E-10",
+                "105",
+                "11"
+              ]
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał PYKAŁO",
+              "round_key": "T3",
+              "placing": 12.5,
+              "weight_g": 0,
+              "points": 12.5,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "12.5",
+                "Rafał Pykało",
+                "C-10",
+                "0",
+                "12.5"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Komar",
+              "source": "Marek KOMAR",
+              "round_key": "T3",
+              "placing": 14.5,
+              "weight_g": 0,
+              "points": 14.5,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "14.5",
+                "Marek Komar",
+                "B-10",
+                "0",
+                "14.5"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2017-02-12-national-podlodowe-laczna",
+      "event_date": "2017-02-12",
+      "title": "Podlodowe Mistrzostwa Polski 2017 – klasyfikacja łączna",
+      "discipline": "Podlodowe",
+      "venue": "Rożnów / Czorsztyn",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/gfhl4x/23390-pliki-podlodowe-klasyfikacja-mp-2017.pdf",
+      "note": "Wyciąg z opublikowanej klasyfikacji GKS. Miejsca i punkty są przepisane ze źródła, nie liczone na nowo. ",
+      "sections": [
+        {
+          "label": "Klasyfikacja – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Łączna waga [g]",
+            "Łączne pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "Kamil MIŁOŃSKI",
+              "round_key": "overall",
+              "placing": 19,
+              "weight_g": 6335,
+              "points": 40.5,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "19",
+                "Kamil Miłoński",
+                "6335",
+                "40.5"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "overall",
+              "placing": 36,
+              "weight_g": 3185,
+              "points": 52.5,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "36",
+                "Maciej Fabisiak",
+                "3185",
+                "52.5"
+              ]
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał PYKAŁO",
+              "round_key": "overall",
+              "placing": 48,
+              "weight_g": 2875,
+              "points": 58.5,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "48",
+                "Rafał Pykało",
+                "2875",
+                "58.5"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Komar",
+              "source": "Marek KOMAR",
+              "round_key": "overall",
+              "placing": 87,
+              "weight_g": 470,
+              "points": 87.5,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "87",
+                "Marek Komar",
+                "470",
+                "87.5"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "archive-2019-02-07-national-podlodowe",
       "event_date": "2019-02-07",
       "title": "Podlodowe Mistrzostwa Polski – Puchar Graffa (7–10.02.2019)",
@@ -4328,6 +5738,80 @@
                 "A",
                 "875",
                 "12"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2025-national-podlodowe-kadra-2024-2025",
+      "event_date": "2025",
+      "title": "Podlodowa klasyfikacja do kadry PZW 2024–2025",
+      "discipline": "Podlodowe",
+      "venue": "Rospuda / Siemianówka",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/uploaded_files/1741233581_1741159425klasyfikacja-do-kadry-podlodowej-2024-2025rok.pdf",
+      "note": "Wyciąg z opublikowanej dwuletniej klasyfikacji GKS do kadry PZW; nie jest to klasyfikacja mistrzostw Polski ani Grand Prix Koła.",
+      "sections": [
+        {
+          "label": "Klasyfikacja dwuletnia – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Łączna waga [g]",
+            "Łączne pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "PYKAŁO Rafał",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": 10545,
+              "points": 19,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "4",
+                "Rafał Pykało",
+                "10545",
+                "19"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "overall",
+              "placing": 7,
+              "weight_g": 8400,
+              "points": 22,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "7",
+                "Maciej Fabisiak",
+                "8400",
+                "22"
+              ]
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "MIŁOŃSKI Kamil",
+              "round_key": "overall",
+              "placing": 10,
+              "weight_g": 7825,
+              "points": 31,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "10",
+                "Kamil Miłoński",
+                "7825",
+                "31"
               ]
             }
           ]
