@@ -2139,7 +2139,9 @@ jobs:
               q.locator('nav [data-tab=events]').tap();expect(q.locator('[data-action=addevent]')).to_have_count(0)
               assert not errors,errors
               assert call(admin,'status',{'name':'fabio35@wp.pl','status':'blocked'}).ok
-              assert call(owner,'event',event).status==403
+              denied=call(owner,'event',event);assert denied.status in (401,403),denied.status
+              assert owner.request.get(api+'state').json()['user'] is None
+              assert not any(e['name']==event['name'] for e in admin.request.get(api+'state').json()['events'].values())
               print('PASS V63: owner manages two-round events without account switch; ordinary user and owner denied other admin operations; block revokes access; catch data retained')
               browser.close()
           PY
