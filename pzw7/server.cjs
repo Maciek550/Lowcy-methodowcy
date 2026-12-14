@@ -194,7 +194,7 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
     let b;try{b=JSON.parse(Buffer.concat(chunks).toString('utf8'))}catch{fail('Nieprawidłowy JSON.')}
     if(!b||typeof b!=='object'||Array.isArray(b))fail('Nieprawidłowy JSON.');return b;
   }
-  const openClubResults=new Map([...require('./archive-2026-club.json').events,...require('./archive-club-recovered.json').events].filter(e=>e.open_sections).map(e=>[e.id,e.open_sections]));
+  const openClubResults=new Map([...require('./archive-2026-club.json').events,...require('./archive-club-recovered.json').events,...require('./archive-2026-om-team.json').events].filter(e=>e.open_sections).map(e=>[e.id,e.open_sections]));
   function publicResult(id){
     const e=event(id);if(e.status!=='finished')fail('Wyniki nie są opublikowane.',404);
     const linkedSections=historicalEvents.sections(db,id);
