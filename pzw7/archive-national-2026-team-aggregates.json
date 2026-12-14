@@ -1,0 +1,166 @@
+{
+  "events": [
+    {
+      "id": "archive-2026-national-spinning-gpp-roczna",
+      "title": "Teamowe Spinningowe Grand Prix Polski 2026 – klasyfikacja I ligi",
+      "source_url": "https://gks.pzw.pl/uploaded_files/1793365485_1793272041klasyfikacja-gpx.pdf",
+      "sections": [
+        {
+          "label": "Klasyfikacja – reprezentanci Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Mamry pkt",
+            "Mamry pkt sekt.",
+            "Myślibórz pkt",
+            "Myślibórz pkt sekt.",
+            "Orzysz pkt",
+            "Orzysz pkt sekt.",
+            "MP pkt",
+            "MP pkt sekt.",
+            "Razem pkt za ryby",
+            "Razem pkt sekt."
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Sobczak Daniel",
+              "round_key": "overall",
+              "placing": 21,
+              "weight_g": null,
+              "points": 32110,
+              "point_label": "Punkty teamu za ryby",
+              "note": "Wynik wspólny dla obu zawodników.",
+              "cells": [
+                "21",
+                "Robinson Team",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "6750",
+                "74",
+                "3800",
+                "44",
+                "3870",
+                "65",
+                "17690",
+                "48",
+                "32110",
+                "231"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Dąbrowski Adam",
+              "round_key": "overall",
+              "placing": 21,
+              "weight_g": null,
+              "points": 32110,
+              "point_label": "Punkty teamu za ryby",
+              "note": "Wynik wspólny dla obu zawodników.",
+              "cells": [
+                "21",
+                "Robinson Team",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "6750",
+                "74",
+                "3800",
+                "44",
+                "3870",
+                "65",
+                "17690",
+                "48",
+                "32110",
+                "231"
+              ]
+            }
+          ]
+        }
+      ],
+      "event_date": "2026",
+      "discipline": "Spinning teamowy",
+      "venue": "Grand Prix Polski",
+      "gp": false,
+      "note": "Klasyfikacja opublikowana przez GKS PZW. Wynik Robinson Team przypisany obu zawodnikom Koła nr 7, bez ponownego naliczania punktów GPx."
+    },
+    {
+      "id": "archive-2026-national-spinning-gpp-dwuletnia",
+      "title": "Teamowe Spinningowe Grand Prix Polski 2025–2026 – klasyfikacja dwuletnia",
+      "source_url": "https://gks.pzw.pl/uploaded_files/1792153506_1792130532klasyfikacja-gpx-mazowiecki-10.pdf",
+      "sections": [
+        {
+          "label": "Klasyfikacja – reprezentanci Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "2025 pkt za ryby",
+            "2025 pkt sekt.",
+            "2026 pkt za ryby",
+            "2026 pkt sekt.",
+            "Razem pkt za ryby",
+            "Razem pkt sekt."
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Sobczak Daniel",
+              "round_key": "overall",
+              "placing": 12,
+              "weight_g": null,
+              "points": 76880,
+              "point_label": "Punkty teamu za ryby",
+              "note": "Wynik wspólny dla obu zawodników.",
+              "cells": [
+                "12",
+                "Robinson Team",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "44770",
+                "197",
+                "32110",
+                "231",
+                "76880",
+                "428"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Dąbrowski Adam",
+              "round_key": "overall",
+              "placing": 12,
+              "weight_g": null,
+              "points": 76880,
+              "point_label": "Punkty teamu za ryby",
+              "note": "Wynik wspólny dla obu zawodników.",
+              "cells": [
+                "12",
+                "Robinson Team",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "44770",
+                "197",
+                "32110",
+                "231",
+                "76880",
+                "428"
+              ]
+            }
+          ]
+        }
+      ],
+      "event_date": "2026",
+      "discipline": "Spinning teamowy",
+      "venue": "Grand Prix Polski",
+      "gp": false,
+      "note": "Klasyfikacja opublikowana przez GKS PZW. Wynik Robinson Team przypisany obu zawodnikom Koła nr 7, bez ponownego naliczania punktów GPx."
+    }
+  ]
+}
