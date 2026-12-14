@@ -1533,6 +1533,1646 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2023-09-30-okreg-team",
+      "event_date": "2023-09-30",
+      "title": "I zawody spinningowe teamów GPx Okręgu Mazowieckiego (30.09–01.10.2023)",
+      "discipline": "Spinning teamowy",
+      "venue": "Zalew Zegrzyński – Serock",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-7467.pdf",
+      "note": "Wyciąg ze źródłowych protokołów końcowego i obu tur. Każdy wspólny wynik pokazano w historii obu zawodników drużyny; nie sumować podwójnie. Uwzględniono tylko teamy podpisane Koło 7 Warszawa Ochota.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – wyniki teamów Koła 7",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Pkt sektorowe",
+            "Najdłuższa ryba według tabeli końcowej [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Sobczak Daniel",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": 9830,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "2",
+                "Koło 7 Warszawa Ochota",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "9830",
+                "6",
+                "67"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Dąbrowski Adam",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": 9830,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "2",
+                "Koło 7 Warszawa Ochota",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "9830",
+                "6",
+                "67"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "overall",
+              "placing": 11,
+              "weight_g": null,
+              "points": 5040,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "11",
+                "Koło 7 Warszawa Ochota III",
+                "Piotr Kozak",
+                "Monika Urbańska",
+                "5040",
+                "26",
+                "57"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "Urbańska Monika",
+              "round_key": "overall",
+              "placing": 11,
+              "weight_g": null,
+              "points": 5040,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "11",
+                "Koło 7 Warszawa Ochota III",
+                "Monika Urbańska",
+                "Piotr Kozak",
+                "5040",
+                "26",
+                "57"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Frąckiewicz Jan",
+              "round_key": "overall",
+              "placing": 37,
+              "weight_g": null,
+              "points": 1810,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "37",
+                "Koło 7 Warszawa Ochota II",
+                "Jan Frąckiewicz",
+                "Remigiusz Tyszkiewicz",
+                "1810",
+                "71",
+                "48"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Tyszkiewicz Remigiusz",
+              "round_key": "overall",
+              "placing": 37,
+              "weight_g": null,
+              "points": 1810,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "37",
+                "Koło 7 Warszawa Ochota II",
+                "Remigiusz Tyszkiewicz",
+                "Jan Frąckiewicz",
+                "1810",
+                "71",
+                "48"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "Kucharczuk Paweł",
+              "round_key": "overall",
+              "placing": 46,
+              "weight_g": null,
+              "points": 780,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "46",
+                "Koło 7 Warszawa Ochota I",
+                "Paweł Kucharczuk",
+                "Sebastian Skwarski",
+                "780",
+                "88",
+                "27"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "Skwarski Sebastian",
+              "round_key": "overall",
+              "placing": 46,
+              "weight_g": null,
+              "points": 780,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "46",
+                "Koło 7 Warszawa Ochota I",
+                "Sebastian Skwarski",
+                "Paweł Kucharczuk",
+                "780",
+                "88",
+                "27"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki teamów Koła 7",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Sobczak Daniel",
+              "round_key": "T1",
+              "placing": 5,
+              "weight_g": null,
+              "points": 4150,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "5",
+                "Koło 7 Warszawa Ochota",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "4150",
+                "5"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Dąbrowski Adam",
+              "round_key": "T1",
+              "placing": 5,
+              "weight_g": null,
+              "points": 4150,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "5",
+                "Koło 7 Warszawa Ochota",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "4150",
+                "5"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "T1",
+              "placing": 7,
+              "weight_g": null,
+              "points": 3350,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "7",
+                "Koło 7 Warszawa Ochota III",
+                "Piotr Kozak",
+                "Monika Urbańska",
+                "3350",
+                "7"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "Urbańska Monika",
+              "round_key": "T1",
+              "placing": 7,
+              "weight_g": null,
+              "points": 3350,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "7",
+                "Koło 7 Warszawa Ochota III",
+                "Monika Urbańska",
+                "Piotr Kozak",
+                "3350",
+                "7"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Frąckiewicz Jan",
+              "round_key": "T1",
+              "placing": 33,
+              "weight_g": null,
+              "points": 970,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "33",
+                "Koło 7 Warszawa Ochota II",
+                "Jan Frąckiewicz",
+                "Remigiusz Tyszkiewicz",
+                "970",
+                "33"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Tyszkiewicz Remigiusz",
+              "round_key": "T1",
+              "placing": 33,
+              "weight_g": null,
+              "points": 970,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "33",
+                "Koło 7 Warszawa Ochota II",
+                "Remigiusz Tyszkiewicz",
+                "Jan Frąckiewicz",
+                "970",
+                "33"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "Kucharczuk Paweł",
+              "round_key": "T1",
+              "placing": 40,
+              "weight_g": null,
+              "points": 580,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "40",
+                "Koło 7 Warszawa Ochota I",
+                "Paweł Kucharczuk",
+                "Sebastian Skwarski",
+                "580",
+                "40"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "Skwarski Sebastian",
+              "round_key": "T1",
+              "placing": 40,
+              "weight_g": null,
+              "points": 580,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "40",
+                "Koło 7 Warszawa Ochota I",
+                "Sebastian Skwarski",
+                "Paweł Kucharczuk",
+                "580",
+                "40"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki teamów Koła 7",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Sobczak Daniel",
+              "round_key": "T2",
+              "placing": 1,
+              "weight_g": null,
+              "points": 5680,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "1",
+                "Koło 7 Warszawa Ochota",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "5680",
+                "1"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Dąbrowski Adam",
+              "round_key": "T2",
+              "placing": 1,
+              "weight_g": null,
+              "points": 5680,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "1",
+                "Koło 7 Warszawa Ochota",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "5680",
+                "1"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "T2",
+              "placing": 19,
+              "weight_g": null,
+              "points": 1690,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "19",
+                "Koło 7 Warszawa Ochota III",
+                "Piotr Kozak",
+                "Monika Urbańska",
+                "1690",
+                "19"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "Urbańska Monika",
+              "round_key": "T2",
+              "placing": 19,
+              "weight_g": null,
+              "points": 1690,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "19",
+                "Koło 7 Warszawa Ochota III",
+                "Monika Urbańska",
+                "Piotr Kozak",
+                "1690",
+                "19"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Frąckiewicz Jan",
+              "round_key": "T2",
+              "placing": 38,
+              "weight_g": null,
+              "points": 840,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "38",
+                "Koło 7 Warszawa Ochota II",
+                "Jan Frąckiewicz",
+                "Remigiusz Tyszkiewicz",
+                "840",
+                "38"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Tyszkiewicz Remigiusz",
+              "round_key": "T2",
+              "placing": 38,
+              "weight_g": null,
+              "points": 840,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "38",
+                "Koło 7 Warszawa Ochota II",
+                "Remigiusz Tyszkiewicz",
+                "Jan Frąckiewicz",
+                "840",
+                "38"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "Kucharczuk Paweł",
+              "round_key": "T2",
+              "placing": 48,
+              "weight_g": null,
+              "points": 200,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "48",
+                "Koło 7 Warszawa Ochota I",
+                "Paweł Kucharczuk",
+                "Sebastian Skwarski",
+                "200",
+                "48"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "Skwarski Sebastian",
+              "round_key": "T2",
+              "placing": 48,
+              "weight_g": null,
+              "points": 200,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "48",
+                "Koło 7 Warszawa Ochota I",
+                "Sebastian Skwarski",
+                "Paweł Kucharczuk",
+                "200",
+                "48"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2025-05-03-okreg-team",
+      "event_date": "2025-05-03",
+      "title": "Mistrzostwa Okręgu Mazowieckiego w wędkarstwie spinningowym teamów (3–4.05.2025)",
+      "discipline": "Spinning teamowy",
+      "venue": "Zalew Zegrzyński – Serock",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-8677.pdf",
+      "note": "Wyciąg ze źródłowych protokołów końcowego i obu tur. Każdy wspólny wynik pokazano w historii obu zawodników drużyny; nie sumować podwójnie. Uwzględniono tylko teamy podpisane Koło 7 Warszawa Ochota.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – wyniki teamów Koła 7",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Pkt sektorowe",
+            "Najdłuższa ryba według tabeli końcowej [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "overall",
+              "placing": 10,
+              "weight_g": null,
+              "points": 4750,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "10",
+                "Koło 7 Warszawa Ochota III",
+                "Piotr Kozak",
+                "Monika Urbańska",
+                "4750",
+                "31",
+                "45"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "Urbańska Monika",
+              "round_key": "overall",
+              "placing": 10,
+              "weight_g": null,
+              "points": 4750,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "10",
+                "Koło 7 Warszawa Ochota III",
+                "Monika Urbańska",
+                "Piotr Kozak",
+                "4750",
+                "31",
+                "45"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Sobczak Daniel",
+              "round_key": "overall",
+              "placing": 17,
+              "weight_g": null,
+              "points": 4840,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "17",
+                "Koło 7 Warszawa Ochota",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "4840",
+                "44",
+                "79"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Dąbrowski Adam",
+              "round_key": "overall",
+              "placing": 17,
+              "weight_g": null,
+              "points": 4840,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "17",
+                "Koło 7 Warszawa Ochota",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "4840",
+                "44",
+                "79"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Elert",
+              "source": "Elert Paweł",
+              "round_key": "overall",
+              "placing": 18,
+              "weight_g": null,
+              "points": 3450,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "18",
+                "Koło 7 Warszawa Ochota VI",
+                "Paweł Elert",
+                "Tomasz Kordys",
+                "3450",
+                "44",
+                "64"
+              ]
+            },
+            {
+              "first_name": "Tomasz",
+              "last_name": "Kordys",
+              "source": "Kordys Tomasz",
+              "round_key": "overall",
+              "placing": 18,
+              "weight_g": null,
+              "points": 3450,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "18",
+                "Koło 7 Warszawa Ochota VI",
+                "Tomasz Kordys",
+                "Paweł Elert",
+                "3450",
+                "44",
+                "64"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "Kucharczuk Paweł",
+              "round_key": "overall",
+              "placing": 21,
+              "weight_g": null,
+              "points": 3370,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "21",
+                "Koło 7 Warszawa Ochota I",
+                "Paweł Kucharczuk",
+                "Michał Kozłowski",
+                "3370",
+                "47",
+                "64"
+              ]
+            },
+            {
+              "first_name": "Michał",
+              "last_name": "Kozłowski",
+              "source": "Kozłowski Michał",
+              "round_key": "overall",
+              "placing": 21,
+              "weight_g": null,
+              "points": 3370,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "21",
+                "Koło 7 Warszawa Ochota I",
+                "Michał Kozłowski",
+                "Paweł Kucharczuk",
+                "3370",
+                "47",
+                "64"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Anasik",
+              "source": "Anasik Piotr",
+              "round_key": "overall",
+              "placing": 59,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "59",
+                "Koło 7 Warszawa Ochota V",
+                "Piotr Anasik",
+                "Jan Okolus",
+                "0",
+                "120",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Okolus",
+              "source": "Okolus Jan",
+              "round_key": "overall",
+              "placing": 59,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "59",
+                "Koło 7 Warszawa Ochota V",
+                "Jan Okolus",
+                "Piotr Anasik",
+                "0",
+                "120",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki teamów Koła 7",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "T1",
+              "placing": 12,
+              "weight_g": null,
+              "points": 2690,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "12",
+                "Koło 7 Warszawa Ochota III",
+                "Piotr Kozak",
+                "Monika Urbańska",
+                "2690",
+                "12"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "Urbańska Monika",
+              "round_key": "T1",
+              "placing": 12,
+              "weight_g": null,
+              "points": 2690,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "12",
+                "Koło 7 Warszawa Ochota III",
+                "Monika Urbańska",
+                "Piotr Kozak",
+                "2690",
+                "12"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Sobczak Daniel",
+              "round_key": "T1",
+              "placing": 4,
+              "weight_g": null,
+              "points": 4000,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "4",
+                "Koło 7 Warszawa Ochota",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "4000",
+                "4"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Dąbrowski Adam",
+              "round_key": "T1",
+              "placing": 4,
+              "weight_g": null,
+              "points": 4000,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "4",
+                "Koło 7 Warszawa Ochota",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "4000",
+                "4"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Elert",
+              "source": "Elert Paweł",
+              "round_key": "T1",
+              "placing": 24,
+              "weight_g": null,
+              "points": 1630,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "24",
+                "Koło 7 Warszawa Ochota VI",
+                "Paweł Elert",
+                "Tomasz Kordys",
+                "1630",
+                "24"
+              ]
+            },
+            {
+              "first_name": "Tomasz",
+              "last_name": "Kordys",
+              "source": "Kordys Tomasz",
+              "round_key": "T1",
+              "placing": 24,
+              "weight_g": null,
+              "points": 1630,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "24",
+                "Koło 7 Warszawa Ochota VI",
+                "Tomasz Kordys",
+                "Paweł Elert",
+                "1630",
+                "24"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "Kucharczuk Paweł",
+              "round_key": "T1",
+              "placing": 35,
+              "weight_g": null,
+              "points": 870,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "35",
+                "Koło 7 Warszawa Ochota I",
+                "Paweł Kucharczuk",
+                "Michał Kozłowski",
+                "870",
+                "35"
+              ]
+            },
+            {
+              "first_name": "Michał",
+              "last_name": "Kozłowski",
+              "source": "Kozłowski Michał",
+              "round_key": "T1",
+              "placing": 35,
+              "weight_g": null,
+              "points": 870,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "35",
+                "Koło 7 Warszawa Ochota I",
+                "Michał Kozłowski",
+                "Paweł Kucharczuk",
+                "870",
+                "35"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Anasik",
+              "source": "Anasik Piotr",
+              "round_key": "T1",
+              "placing": 53,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "53",
+                "Koło 7 Warszawa Ochota V",
+                "Piotr Anasik",
+                "Jan Okolus",
+                "0",
+                "60"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Okolus",
+              "source": "Okolus Jan",
+              "round_key": "T1",
+              "placing": 53,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "53",
+                "Koło 7 Warszawa Ochota V",
+                "Jan Okolus",
+                "Piotr Anasik",
+                "0",
+                "60"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki teamów Koła 7",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "T2",
+              "placing": 19,
+              "weight_g": null,
+              "points": 2060,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "19",
+                "Koło 7 Warszawa Ochota III",
+                "Piotr Kozak",
+                "Monika Urbańska",
+                "2060",
+                "19"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "Urbańska Monika",
+              "round_key": "T2",
+              "placing": 19,
+              "weight_g": null,
+              "points": 2060,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "19",
+                "Koło 7 Warszawa Ochota III",
+                "Monika Urbańska",
+                "Piotr Kozak",
+                "2060",
+                "19"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Sobczak Daniel",
+              "round_key": "T2",
+              "placing": 40,
+              "weight_g": null,
+              "points": 840,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "40",
+                "Koło 7 Warszawa Ochota",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "840",
+                "40"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Dąbrowski Adam",
+              "round_key": "T2",
+              "placing": 40,
+              "weight_g": null,
+              "points": 840,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "40",
+                "Koło 7 Warszawa Ochota",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "840",
+                "40"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Elert",
+              "source": "Elert Paweł",
+              "round_key": "T2",
+              "placing": 20,
+              "weight_g": null,
+              "points": 1820,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "20",
+                "Koło 7 Warszawa Ochota VI",
+                "Paweł Elert",
+                "Tomasz Kordys",
+                "1820",
+                "20"
+              ]
+            },
+            {
+              "first_name": "Tomasz",
+              "last_name": "Kordys",
+              "source": "Kordys Tomasz",
+              "round_key": "T2",
+              "placing": 20,
+              "weight_g": null,
+              "points": 1820,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "20",
+                "Koło 7 Warszawa Ochota VI",
+                "Tomasz Kordys",
+                "Paweł Elert",
+                "1820",
+                "20"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "Kucharczuk Paweł",
+              "round_key": "T2",
+              "placing": 12,
+              "weight_g": null,
+              "points": 2500,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "12",
+                "Koło 7 Warszawa Ochota I",
+                "Paweł Kucharczuk",
+                "Michał Kozłowski",
+                "2500",
+                "12"
+              ]
+            },
+            {
+              "first_name": "Michał",
+              "last_name": "Kozłowski",
+              "source": "Kozłowski Michał",
+              "round_key": "T2",
+              "placing": 12,
+              "weight_g": null,
+              "points": 2500,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "12",
+                "Koło 7 Warszawa Ochota I",
+                "Michał Kozłowski",
+                "Paweł Kucharczuk",
+                "2500",
+                "12"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Anasik",
+              "source": "Anasik Piotr",
+              "round_key": "T2",
+              "placing": 56,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "56",
+                "Koło 7 Warszawa Ochota V",
+                "Piotr Anasik",
+                "Jan Okolus",
+                "0",
+                "60"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Okolus",
+              "source": "Okolus Jan",
+              "round_key": "T2",
+              "placing": 56,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "56",
+                "Koło 7 Warszawa Ochota V",
+                "Jan Okolus",
+                "Piotr Anasik",
+                "0",
+                "60"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2023-06-03-okreg-spinning-lodzie",
+      "event_date": "2023-06-03",
+      "title": "Spinningowe Mistrzostwa Okręgu Mazowieckiego z łodzi (3–4.06.2023)",
+      "discipline": "Spinning",
+      "venue": "Zalew Zegrzyński",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-7254.xlsx",
+      "note": "Wyniki indywidualne sześciu reprezentantów Koła nr 7, potwierdzonych w oficjalnym protokole drużynowym https://ompzw.pl/files/filesfile/1/file-7255.pdf. Drużyny II i I odpowiednio 3. i 10. miejsce.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – reprezentanci Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "overall",
+              "placing": 14,
+              "weight_g": null,
+              "points": 3360,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "14",
+                "Piotr Kozak",
+                "33,8",
+                "3360",
+                "25"
+              ]
+            },
+            {
+              "first_name": "Ernest",
+              "last_name": "Domagała",
+              "source": "Domagała Ernest",
+              "round_key": "overall",
+              "placing": 20,
+              "weight_g": null,
+              "points": 1980,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "20",
+                "Ernest Domagała",
+                "23,4",
+                "1980",
+                "30"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Anasik",
+              "source": "Anasik Piotr",
+              "round_key": "overall",
+              "placing": 31,
+              "weight_g": null,
+              "points": 940,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "31",
+                "Piotr Anasik",
+                "22,5",
+                "940",
+                "38"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "Urbańska Monika",
+              "round_key": "overall",
+              "placing": 35,
+              "weight_g": null,
+              "points": 2840,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "35",
+                "Monika Urbańska",
+                "29,4",
+                "2840",
+                "40"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Sobczak Daniel",
+              "round_key": "overall",
+              "placing": 42,
+              "weight_g": null,
+              "points": 1400,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "42",
+                "Daniel Sobczak",
+                "26,4",
+                "1400",
+                "43"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Dąbrowski Adam",
+              "round_key": "overall",
+              "placing": 58,
+              "weight_g": null,
+              "points": 740,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "58",
+                "Adam Dąbrowski",
+                "22,8",
+                "740",
+                "52"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "T1",
+              "placing": 6,
+              "weight_g": null,
+              "points": 640,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "6",
+                "Piotr Kozak",
+                "22,3",
+                "640",
+                "6"
+              ]
+            },
+            {
+              "first_name": "Ernest",
+              "last_name": "Domagała",
+              "source": "Domagała Ernest",
+              "round_key": "T1",
+              "placing": 14,
+              "weight_g": null,
+              "points": 100,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "14",
+                "Ernest Domagała",
+                "19,4",
+                "100",
+                "14"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Anasik",
+              "source": "Anasik Piotr",
+              "round_key": "T1",
+              "placing": 5,
+              "weight_g": null,
+              "points": 700,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "5",
+                "Piotr Anasik",
+                "22,5",
+                "700",
+                "5"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "Urbańska Monika",
+              "round_key": "T1",
+              "placing": 1,
+              "weight_g": null,
+              "points": 2520,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "1",
+                "Monika Urbańska",
+                "29,4",
+                "2520",
+                "1"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Sobczak Daniel",
+              "round_key": "T1",
+              "placing": 11,
+              "weight_g": null,
+              "points": 960,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "11",
+                "Daniel Sobczak",
+                "26,4",
+                "960",
+                "11"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Dąbrowski Adam",
+              "round_key": "T1",
+              "placing": 25,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "25",
+                "Adam Dąbrowski",
+                "—",
+                "0",
+                "25"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "T2",
+              "placing": 18,
+              "weight_g": null,
+              "points": 60,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "18",
+                "Piotr Kozak",
+                "18",
+                "60",
+                "18"
+              ]
+            },
+            {
+              "first_name": "Ernest",
+              "last_name": "Domagała",
+              "source": "Domagała Ernest",
+              "round_key": "T2",
+              "placing": 4,
+              "weight_g": null,
+              "points": 1580,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "4",
+                "Ernest Domagała",
+                "23,4",
+                "1580",
+                "4"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Anasik",
+              "source": "Anasik Piotr",
+              "round_key": "T2",
+              "placing": 13,
+              "weight_g": null,
+              "points": 160,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "13",
+                "Piotr Anasik",
+                "22,5",
+                "160",
+                "13"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "Urbańska Monika",
+              "round_key": "T2",
+              "placing": 14,
+              "weight_g": null,
+              "points": 320,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "14",
+                "Monika Urbańska",
+                "25,2",
+                "320",
+                "14"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Sobczak Daniel",
+              "round_key": "T2",
+              "placing": 7,
+              "weight_g": null,
+              "points": 440,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "7",
+                "Daniel Sobczak",
+                "21,6",
+                "440",
+                "7"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Dąbrowski Adam",
+              "round_key": "T2",
+              "placing": 13,
+              "weight_g": null,
+              "points": 480,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "13",
+                "Adam Dąbrowski",
+                "22,8",
+                "480",
+                "13"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 3 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "T3",
+              "placing": 1,
+              "weight_g": null,
+              "points": 2660,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "1",
+                "Piotr Kozak",
+                "33,8",
+                "2660",
+                "1"
+              ]
+            },
+            {
+              "first_name": "Ernest",
+              "last_name": "Domagała",
+              "source": "Domagała Ernest",
+              "round_key": "T3",
+              "placing": 12,
+              "weight_g": null,
+              "points": 300,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "12",
+                "Ernest Domagała",
+                "21,9",
+                "300",
+                "12"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Anasik",
+              "source": "Anasik Piotr",
+              "round_key": "T3",
+              "placing": 20,
+              "weight_g": null,
+              "points": 80,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "20",
+                "Piotr Anasik",
+                "18,8",
+                "80",
+                "20"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "Urbańska Monika",
+              "round_key": "T3",
+              "placing": 25,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "25",
+                "Monika Urbańska",
+                "—",
+                "0",
+                "25"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Sobczak Daniel",
+              "round_key": "T3",
+              "placing": 25,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "25",
+                "Daniel Sobczak",
+                "—",
+                "0",
+                "25"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Dąbrowski Adam",
+              "round_key": "T3",
+              "placing": 14,
+              "weight_g": null,
+              "points": 260,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "14",
+                "Adam Dąbrowski",
+                "22,6",
+                "260",
+                "14"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
