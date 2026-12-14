@@ -191,10 +191,14 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
     let b;try{b=JSON.parse(Buffer.concat(chunks).toString('utf8'))}catch{fail('Nieprawidłowy JSON.')}
     if(!b||typeof b!=='object'||Array.isArray(b))fail('Nieprawidłowy JSON.');return b;
   }
+  const openClubResults=new Map(require('./archive-2026-club.json').events.filter(e=>e.open_sections).map(e=>[e.id,e.open_sections]));
   function publicResult(id){
     const e=event(id);if(e.status!=='finished')fail('Wyniki nie są opublikowane.',404);
-    const sections=historicalEvents.sections(db,id);
-    const result={event:e,sections,interclub_sections:historicalEvents.interclubSections(id,sections,db),rows:all(`SELECT p.id AS player_id,p.first_name,p.last_name,r.round_key,r.placing,r.weight_g,d.station,d.sector_points,h.points AS historical_points,h.point_label,h.note AS historical_note,h.source_name
+    const linkedSections=historicalEvents.sections(db,id);
+    // Keep source-only open standings visible without attaching them to member profiles.
+    const openSections=openClubResults.get(id);
+    const sections=openSections?[...openSections,...linkedSections]:linkedSections;
+    const result={event:e,sections,interclub_sections:historicalEvents.interclubSections(id,linkedSections,db),rows:all(`SELECT p.id AS player_id,p.first_name,p.last_name,r.round_key,r.placing,r.weight_g,d.station,d.sector_points,h.points AS historical_points,h.point_label,h.note AS historical_note,h.source_name
       FROM pzw7_player_results r JOIN pzw7_players p ON p.id=r.player_id LEFT JOIN pzw7_result_detail d ON d.player_id=r.player_id AND d.event_id=r.event_id AND d.round_key=r.round_key LEFT JOIN pzw7_historical_result h ON h.player_id=r.player_id AND h.event_id=r.event_id AND h.round_key=r.round_key WHERE r.event_id=?
       ORDER BY CASE WHEN r.round_key='overall' THEN 0 ELSE 1 END,r.round_key,r.placing IS NULL,r.placing,p.last_name,p.first_name`,id).map(r=>({...r,display_name:r.source_name?historicalEvents.approvedDisplay([r.source_name],r.first_name,r.last_name)?.[0]:null}))};
     if(id===archiveImport.data.id){
