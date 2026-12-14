@@ -8339,6 +8339,468 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2010-okreg-splawik-roczna",
+      "event_date": "2010",
+      "title": "Spławikowe Grand Prix Okręgu Mazowieckiego 2010 – klasyfikacja końcowa",
+      "discipline": "Spławik",
+      "venue": "Okręg Mazowiecki PZW",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-533.xls",
+      "gp": false,
+      "note": "Końcowy arkusz opublikowany przez Okręg. Zachowano miejsce z kolumny „Zajęte miejsce”, status NK oraz opublikowane sumy, bez przeliczania GPx.",
+      "sections": [
+        {
+          "label": "Juniorzy U-18 – reprezentanci Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "I eliminacje [g]",
+            "I eliminacje pkt sekt.",
+            "II eliminacje [g]",
+            "II eliminacje pkt sekt.",
+            "III eliminacje [g]",
+            "III eliminacje pkt sekt.",
+            "IV eliminacje [g]",
+            "IV eliminacje pkt sekt.",
+            "Razem [g]",
+            "Razem pkt sekt."
+          ],
+          "rows": [
+            {
+              "first_name": "Mariusz",
+              "last_name": "Strzelczyk",
+              "source": "Strzelczyk Mariusz",
+              "round_key": "overall",
+              "placing": 18,
+              "weight_g": 4380,
+              "points": 49.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "18",
+                "Mariusz Strzelczyk",
+                "2605",
+                "8",
+                "0",
+                "22",
+                "430",
+                "24",
+                "1775",
+                "19",
+                "4380",
+                "49"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2011-okreg-splawik-roczna",
+      "event_date": "2011",
+      "title": "Spławikowe Grand Prix Okręgu Mazowieckiego 2011 – klasyfikacja końcowa",
+      "discipline": "Spławik",
+      "venue": "Okręg Mazowiecki PZW",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-536.xls",
+      "gp": false,
+      "note": "Końcowy arkusz opublikowany przez Okręg. Zachowano miejsce z kolumny „Zajęte miejsce”, status NK oraz opublikowane sumy, bez przeliczania GPx.",
+      "sections": [
+        {
+          "label": "Seniorzy – reprezentanci Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "I eliminacje [g]",
+            "I eliminacje pkt sekt.",
+            "II eliminacje [g]",
+            "II eliminacje pkt sekt.",
+            "III eliminacje [g]",
+            "III eliminacje pkt sekt.",
+            "IV eliminacje [g]",
+            "IV eliminacje pkt sekt.",
+            "Razem [g]",
+            "Razem pkt sekt."
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Fabisiak Maciej",
+              "round_key": "overall",
+              "placing": 14,
+              "weight_g": 9965,
+              "points": 11.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "14",
+                "Maciej Fabisiak",
+                "5685",
+                "1",
+                "1090",
+                "11",
+                "1545",
+                "4",
+                "2735",
+                "6",
+                "9965",
+                "11"
+              ]
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Pykało Rafał",
+              "round_key": "overall",
+              "placing": 52,
+              "weight_g": 4475,
+              "points": 23.5,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "52",
+                "Rafał Pykało",
+                "2340",
+                "5",
+                "1900",
+                "10",
+                "235",
+                "8,5",
+                "0",
+                "17",
+                "4475",
+                "23,5"
+              ]
+            },
+            {
+              "first_name": "Krzysztof",
+              "last_name": "Wroniewicz",
+              "source": "Wroniewicz Krzysztof",
+              "round_key": "overall",
+              "placing": 71,
+              "weight_g": 4760,
+              "points": 32.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "71",
+                "Krzysztof Wroniewicz",
+                "1530",
+                "11",
+                "1900",
+                "11",
+                "0",
+                "14",
+                "1330",
+                "10",
+                "4760",
+                "32"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Lisowski",
+              "source": "Lisowski Marcin",
+              "round_key": "overall",
+              "placing": 76,
+              "weight_g": 2605,
+              "points": 32.5,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "76",
+                "Marcin Lisowski",
+                "0",
+                "23",
+                "0",
+                "16",
+                "635",
+                "3,5",
+                "1970",
+                "13",
+                "2605",
+                "32,5"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kordzi",
+              "source": "Kordzi Piotr",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": 0,
+              "points": 47.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "NK",
+                "Piotr Kordzi",
+                "910",
+                "18",
+                "0",
+                "16",
+                "0",
+                "14",
+                "0",
+                "17",
+                "0",
+                "47"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Kobiety – reprezentanci Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "I eliminacje [g]",
+            "I eliminacje pkt sekt.",
+            "II eliminacje [g]",
+            "II eliminacje pkt sekt.",
+            "III eliminacje [g]",
+            "III eliminacje pkt sekt.",
+            "IV eliminacje [g]",
+            "IV eliminacje pkt sekt.",
+            "Razem [g]",
+            "Razem pkt sekt."
+          ],
+          "rows": [
+            {
+              "first_name": "Karolina",
+              "last_name": "Tyszkiewicz",
+              "source": "Tyszkiewicz Karolina",
+              "round_key": "overall",
+              "placing": 14,
+              "weight_g": 2995,
+              "points": 20.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "14",
+                "Karolina Tyszkiewicz",
+                "1465",
+                "4",
+                "570",
+                "7",
+                "0",
+                "9",
+                "960",
+                "9",
+                "2995",
+                "20"
+              ]
+            },
+            {
+              "first_name": "Sylwia",
+              "last_name": "Murasicka",
+              "source": "Murasicka Sylwia",
+              "round_key": "overall",
+              "placing": 21,
+              "weight_g": 35,
+              "points": 24.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "21",
+                "Sylwia Murasicka",
+                "0",
+                "12",
+                "0",
+                "9",
+                "35",
+                "5",
+                "0",
+                "10",
+                "35",
+                "24"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Młodzież U-22 – reprezentanci Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "I eliminacje [g]",
+            "I eliminacje pkt sekt.",
+            "II eliminacje [g]",
+            "II eliminacje pkt sekt.",
+            "III eliminacje [g]",
+            "III eliminacje pkt sekt.",
+            "IV eliminacje [g]",
+            "IV eliminacje pkt sekt.",
+            "Razem [g]",
+            "Razem pkt sekt."
+          ],
+          "rows": [
+            {
+              "first_name": "Mariusz",
+              "last_name": "Strzelczyk",
+              "source": "Strzelczyk Mariusz",
+              "round_key": "overall",
+              "placing": 15,
+              "weight_g": 6390,
+              "points": 19.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "15",
+                "Mariusz Strzelczyk",
+                "2105",
+                "8",
+                "1680",
+                "7",
+                "2605",
+                "4",
+                "1060",
+                "9",
+                "6390",
+                "19"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy U-18 – reprezentanci Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "I eliminacje [g]",
+            "I eliminacje pkt sekt.",
+            "II eliminacje [g]",
+            "II eliminacje pkt sekt.",
+            "III eliminacje [g]",
+            "III eliminacje pkt sekt.",
+            "IV eliminacje [g]",
+            "IV eliminacje pkt sekt.",
+            "Razem [g]",
+            "Razem pkt sekt."
+          ],
+          "rows": [
+            {
+              "first_name": "Mariusz",
+              "last_name": "Cykała",
+              "source": "Cykała Mariusz",
+              "round_key": "overall",
+              "placing": 9,
+              "weight_g": 6155,
+              "points": 13.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "9",
+                "Mariusz Cykała",
+                "2385",
+                "7",
+                "2560",
+                "8",
+                "945",
+                "4",
+                "2825",
+                "2",
+                "6155",
+                "13"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Kadeci – reprezentanci Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "I eliminacje [g]",
+            "I eliminacje pkt sekt.",
+            "II eliminacje [g]",
+            "II eliminacje pkt sekt.",
+            "III eliminacje [g]",
+            "III eliminacje pkt sekt.",
+            "IV eliminacje [g]",
+            "IV eliminacje pkt sekt.",
+            "Razem [g]",
+            "Razem pkt sekt."
+          ],
+          "rows": [
+            {
+              "first_name": "Artur",
+              "last_name": "Prokopowicz",
+              "source": "Prokopowicz Artur",
+              "round_key": "overall",
+              "placing": 24,
+              "weight_g": 1805,
+              "points": 27.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "24",
+                "Artur Prokopowicz",
+                "760",
+                "9",
+                "255",
+                "12",
+                "0",
+                "10",
+                "1045",
+                "8",
+                "1805",
+                "27"
+              ]
+            }
+          ]
+        }
+      ],
+      "open_sections": [
+        {
+          "label": "Klasyfikacja drużynowa – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "I eliminacje [g]",
+            "I eliminacje pkt sekt.",
+            "I eliminacje pkt GPx",
+            "II eliminacje [g]",
+            "II eliminacje pkt sekt.",
+            "II eliminacje pkt GPx",
+            "III eliminacje [g]",
+            "III eliminacje pkt sekt.",
+            "III eliminacje pkt GPx",
+            "IV eliminacje [g]",
+            "IV eliminacje pkt sekt.",
+            "IV eliminacje pkt GPx",
+            "Razem [g]",
+            "Razem pkt sekt.",
+            "Razem pkt GPx"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "10",
+                "Koła 7 Warszawa Ochota",
+                "15510",
+                "36",
+                "6",
+                "9700",
+                "54",
+                "14",
+                "6000",
+                "29",
+                "6",
+                "10880",
+                "49",
+                "13",
+                "42090",
+                "168",
+                "39"
+              ],
+              "placing": 10,
+              "player_id": null
+            }
+          ]
+        }
+      ]
     }
   ]
 }
