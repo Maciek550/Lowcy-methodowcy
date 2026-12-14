@@ -1112,6 +1112,427 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2026-09-19-okreg-team",
+      "event_date": "2026-09-19",
+      "title": "I zawody spinningowe teamów GPx Okręgu Mazowieckiego",
+      "discipline": "Spinning teamowy",
+      "venue": "Zalew Zegrzyński",
+      "gp": false,
+      "source_url": "https://om.pzw.pl/brepo/panel_repo/2026/09/21/tvbd43/i-zawody-spinningowe-teamow-gpx-okregu-razem.pdf",
+      "note": "Wyniki trzech teamów podpisanych jako Koło OM PZW nr 7 – Warszawa Ochota. Nie uwzględniono odrębnego WKS Siódemka. Rozróżniono miejsca, punkty za ryby i punkty rankingowe. Protokoły obu tur: https://om.pzw.pl/sport/komunikatywynikiklasyfikacje/spinning/wyniki.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – wyniki teamów Koła 7",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Zawodnik",
+            "Partner",
+            "Ryby [szt.]",
+            "Punkty za ryby",
+            "Pkt rankingowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Sobczak Daniel",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": 11230,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "3",
+                "Koło OM PZW nr 7 – Warszawa Ochota",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "11",
+                "11230",
+                "6",
+                "70,7"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Dąbrowski Adam",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": 11230,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "3",
+                "Koło OM PZW nr 7 – Warszawa Ochota",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "11",
+                "11230",
+                "6",
+                "70,7"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "overall",
+              "placing": 10,
+              "weight_g": null,
+              "points": 5940,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "10",
+                "Koło OM PZW nr 7 – Warszawa Ochota III",
+                "Piotr Kozak",
+                "Monika Urbańska",
+                "23",
+                "5940",
+                "27",
+                "68,3"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "Urbańska Monika",
+              "round_key": "overall",
+              "placing": 10,
+              "weight_g": null,
+              "points": 5940,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "10",
+                "Koło OM PZW nr 7 – Warszawa Ochota III",
+                "Monika Urbańska",
+                "Piotr Kozak",
+                "23",
+                "5940",
+                "27",
+                "68,3"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Anasik",
+              "source": "Anasik Piotr",
+              "round_key": "overall",
+              "placing": 48,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "48",
+                "Koło OM PZW nr 7 – Warszawa Ochota V",
+                "Piotr Anasik",
+                "Jan Okolus",
+                "0",
+                "0",
+                "100",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Okolus",
+              "source": "Okolus Jan",
+              "round_key": "overall",
+              "placing": 48,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "48",
+                "Koło OM PZW nr 7 – Warszawa Ochota V",
+                "Jan Okolus",
+                "Piotr Anasik",
+                "0",
+                "0",
+                "100",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki teamów Koła 7",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Zawodnik",
+            "Partner",
+            "Ryby [szt.]",
+            "Punkty za ryby",
+            "Pkt rankingowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Sobczak Daniel",
+              "round_key": "T1",
+              "placing": 1,
+              "weight_g": null,
+              "points": 6030,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "1",
+                "Koło OM PZW nr 7 – Warszawa Ochota",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "6",
+                "6030",
+                "1"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Dąbrowski Adam",
+              "round_key": "T1",
+              "placing": 1,
+              "weight_g": null,
+              "points": 6030,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "1",
+                "Koło OM PZW nr 7 – Warszawa Ochota",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "6",
+                "6030",
+                "1"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "T1",
+              "placing": 14,
+              "weight_g": null,
+              "points": 2700,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "14",
+                "Koło OM PZW nr 7 – Warszawa Ochota III",
+                "Piotr Kozak",
+                "Monika Urbańska",
+                "8",
+                "2700",
+                "14"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "Urbańska Monika",
+              "round_key": "T1",
+              "placing": 14,
+              "weight_g": null,
+              "points": 2700,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "14",
+                "Koło OM PZW nr 7 – Warszawa Ochota III",
+                "Monika Urbańska",
+                "Piotr Kozak",
+                "8",
+                "2700",
+                "14"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Anasik",
+              "source": "Anasik Piotr",
+              "round_key": "T1",
+              "placing": 46,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "46",
+                "Koło OM PZW nr 7 – Warszawa Ochota V",
+                "Piotr Anasik",
+                "Jan Okolus",
+                "0",
+                "0",
+                "50"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Okolus",
+              "source": "Okolus Jan",
+              "round_key": "T1",
+              "placing": 46,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "46",
+                "Koło OM PZW nr 7 – Warszawa Ochota V",
+                "Jan Okolus",
+                "Piotr Anasik",
+                "0",
+                "0",
+                "50"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki teamów Koła 7",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Zawodnik",
+            "Partner",
+            "Ryby [szt.]",
+            "Punkty za ryby",
+            "Pkt rankingowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Sobczak Daniel",
+              "round_key": "T2",
+              "placing": 5,
+              "weight_g": null,
+              "points": 5200,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "5",
+                "Koło OM PZW nr 7 – Warszawa Ochota",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "5",
+                "5200",
+                "5"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Dąbrowski Adam",
+              "round_key": "T2",
+              "placing": 5,
+              "weight_g": null,
+              "points": 5200,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "5",
+                "Koło OM PZW nr 7 – Warszawa Ochota",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "5",
+                "5200",
+                "5"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "T2",
+              "placing": 13,
+              "weight_g": null,
+              "points": 3240,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "13",
+                "Koło OM PZW nr 7 – Warszawa Ochota III",
+                "Piotr Kozak",
+                "Monika Urbańska",
+                "15",
+                "3240",
+                "13"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "Urbańska Monika",
+              "round_key": "T2",
+              "placing": 13,
+              "weight_g": null,
+              "points": 3240,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "13",
+                "Koło OM PZW nr 7 – Warszawa Ochota III",
+                "Monika Urbańska",
+                "Piotr Kozak",
+                "15",
+                "3240",
+                "13"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Anasik",
+              "source": "Anasik Piotr",
+              "round_key": "T2",
+              "placing": 44,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "44",
+                "Koło OM PZW nr 7 – Warszawa Ochota V",
+                "Piotr Anasik",
+                "Jan Okolus",
+                "0",
+                "0",
+                "50"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Okolus",
+              "source": "Okolus Jan",
+              "round_key": "T2",
+              "placing": 44,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Wspólne punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu; nie sumować podwójnie.",
+              "cells": [
+                "44",
+                "Koło OM PZW nr 7 – Warszawa Ochota V",
+                "Jan Okolus",
+                "Piotr Anasik",
+                "0",
+                "0",
+                "50"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

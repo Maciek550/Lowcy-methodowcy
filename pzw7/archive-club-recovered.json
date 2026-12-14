@@ -8640,6 +8640,158 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2026-05-16-szkolki-okreg-splawik",
+      "event_date": "2026-05-16",
+      "title": "Okręgowe Mistrzostwa Szkółek Wędkarskich",
+      "discipline": "Spławik",
+      "venue": "Nie podano w protokole",
+      "gp": false,
+      "source_url": "https://om.pzw.pl/brepo/panel_repo/2026/05/18/nkkgbm/calosc-merged-10.pdf",
+      "note": "Wyciąg z klasyfikacji indywidualnej I tury obejmujący wszystkich czterech zawodników podpisanych jako Koło 7 Warszawa Ochota. Drużyna Koła nr 7 zajęła 10. miejsce (485 g, 31 pkt sekt.).",
+      "sections": [
+        {
+          "label": "Klasyfikacja indywidualna – reprezentanci Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Sektor",
+            "Stanowisko",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Dawid",
+              "last_name": "Kiedrowski",
+              "source": "KIEDROWSKI DAWID",
+              "round_key": "overall",
+              "placing": 14,
+              "weight_g": 415,
+              "points": 2,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "14",
+                "Dawid Kiedrowski",
+                "C2",
+                "14",
+                "415",
+                "2"
+              ]
+            },
+            {
+              "first_name": "Filip",
+              "last_name": "Przychodzki",
+              "source": "PRZYCHODZKI FILIP",
+              "round_key": "overall",
+              "placing": 94,
+              "weight_g": 70,
+              "points": 16,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "94",
+                "Filip Przychodzki",
+                "B1",
+                "13",
+                "70",
+                "16"
+              ]
+            },
+            {
+              "first_name": "Hubert",
+              "last_name": "Jabłoński",
+              "source": "JABŁOŃSKI HUBERT",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": 0,
+              "points": 13,
+              "point_label": "Punkty sektorowe",
+              "note": "Nieklasyfikowany",
+              "cells": [
+                "NK",
+                "Hubert Jabłoński",
+                "A1",
+                "11",
+                "0",
+                "13"
+              ]
+            },
+            {
+              "first_name": "Gabriel",
+              "last_name": "Ziembiński",
+              "source": "ZIEMBIŃSKI GABRIEL",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": 0,
+              "points": 21,
+              "point_label": "Punkty sektorowe",
+              "note": "Nieklasyfikowany",
+              "cells": [
+                "NK",
+                "Gabriel Ziembiński",
+                "D",
+                "17",
+                "0",
+                "21"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2014-06-21-muchowe-okreg-mo",
+      "event_date": "2014-06-21",
+      "title": "Muchowe Mistrzostwa Okręgu Mazowieckiego (21–22.06.2014)",
+      "discipline": "Mucha",
+      "venue": "Nie podano w relacji",
+      "gp": false,
+      "source_url": "https://pzw7.ompzw.pl/artykul/2014-zawody-muchowe-mk-mo",
+      "note": "Relacja Koła nr 7 publikuje dwa miejsca naszych zawodników indywidualnie. Drużyna Koła nr 7 w składzie Janusz Jurak, Robert Mularczyk i Jakub Ludwiniak zajęła 1. miejsce. Miejsca indywidualnego Janusza Juraka nie opublikowano.",
+      "sections": [
+        {
+          "label": "Klasyfikacja indywidualna – opublikowane miejsca Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Robert",
+              "last_name": "Mularczyk",
+              "source": "Robert Mularczyk",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "3",
+                "Robert Mularczyk"
+              ]
+            },
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Jakub Ludwiniak",
+              "round_key": "overall",
+              "placing": 6,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "6",
+                "Jakub Ludwiniak"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
