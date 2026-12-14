@@ -2071,7 +2071,6 @@ jobs:
             const options=[['auto','Zawody oficjalne — automatycznie'],...available.map(e=>['event:'+e.id,e.name+' · '+date(e.start)]),['own','Inne zawody — mój harmonogram'],...(previous?.mode==='manual'?[['legacy','Dotychczasowe odliczanie']]:[])];
             const today=new Date(now()),start=Math.min(now()+3600000,new Date(today.getFullYear(),today.getMonth(),today.getDate(),23,58).getTime());
             const base=existing?previous:{name:'',start,end:start+4*3600000,signals:[]};
-            let newRequested=false;
             modal('Zegar zawodów','<label>Wybierz zawody</label><select name="clockMode">'+options.map(([id,label])=>'<option value="'+esc(id)+'" '+(chosen===id?'selected':'')+'>'+esc(label)+'</option>').join('')+'</select><div id="v53Own">'+field('Nazwa zawodów','name',base.name,'text','required')+v58Fields(base)+'<button type="button" class="danger" id="v58NewCompetition">Nowe zawody — wyzeruj wszystko</button></div><p id="v53Info">Oficjalne zawody: wspólny harmonogram z serwera.</p>',f=>{
               const mode=f.get('clockMode');
               if(mode==='legacy'){setTimeout(v53LegacyEditMainClock,0);return}
@@ -2079,7 +2078,7 @@ jobs:
                 const name=String(f.get('name')||'').trim();
                 if(!name)throw Error('Podaj nazwę zawodów.');
                 const schedule={mode:'ownSchedule',id:'own',name,...v58Read(f)};
-                v58OwnSave(schedule,newRequested||!existing);
+                v58OwnSave(schedule,!existing);
               }else{
                 const id=mode==='auto'?null:String(mode).slice(6);
                 if(id!==null&&!available.some(e=>e.id===id))throw Error('Wybierz zawody.');
@@ -2092,9 +2091,14 @@ jobs:
             mode.addEventListener('change',update);update();
             $('#v58NewCompetition').onclick=()=>{
               if(!form.reportValidity())return;
-              if(!window.confirm('Rozpocząć nowe zawody? Wynik, siatki, BF, Asiotry i minutniki zostaną wyzerowane. Poprzednie dane trafią do historii.'))return;
-              newRequested=true;
-              try{form.requestSubmit()}finally{newRequested=false}
+              try{
+                const f=new FormData(form),name=String(f.get('name')||'').trim();
+                if(!name)throw Error('Podaj nazwę zawodów.');
+                const schedule={mode:'ownSchedule',id:'own',name,...v58Read(f)};
+                $('#modal').close();
+                modal('Nowe zawody','<p>Rozpocząć nowe zawody: <strong>'+esc(name)+'</strong>?</p><p>Wynik, siatki, BF, Asiotry i minutniki zostaną wyzerowane. Poprzednie dane trafią do historii.</p>',()=>{v58OwnSave(schedule,true);render()});
+                $('#modalForm [type=submit]').textContent='Wyzeruj i zapisz';
+              }catch(e){toast(e.message)}
             };
             const test=document.createElement('div');test.className='row v53-voice-tests';test.innerHTML='<button type="button" id="v53TestStart">Test startu</button><button type="button" id="v53TestEnd">Test końca</button>';
             form.insertBefore(test,submit.closest('.row'));
@@ -2194,9 +2198,9 @@ jobs:
               field('roundCount').select_option('1');expect(field('end2Time')).not_to_be_visible();submit()
               expect(p.locator('#headerNetWeight')).to_have_text('5 kg')
               assert p.evaluate('v53Rounds(v53Event()).length')==1
-              open_own();p.once('dialog',lambda d:d.dismiss());p.locator('#v58NewCompetition').tap()
-              expect(p.locator('#modal')).to_be_visible();expect(p.locator('#headerNetWeight')).to_have_text('5 kg')
-              p.once('dialog',lambda d:d.accept());p.locator('#v58NewCompetition').tap();expect(p.locator('#modal')).not_to_be_visible()
+              open_own();p.locator('#v58NewCompetition').tap()
+              expect(p.locator('#modal h2')).to_have_text('Nowe zawody');close();expect(p.locator('#headerNetWeight')).to_have_text('5 kg')
+              open_own();p.locator('#v58NewCompetition').tap();submit()
               expect(p.locator('#headerNetWeight')).to_have_text('0 kg')
               assert p.evaluate("state.archivedCompetitionsV57.at(-1).total===5000&&state.timers.every(t=>!t.running&&t.remaining===0)")
               # Multi-day edit retains original offsets, including midnight crossing.
