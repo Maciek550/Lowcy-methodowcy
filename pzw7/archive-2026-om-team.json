@@ -6061,6 +6061,725 @@
       ]
     },
     {
+      "id": "archive-2014-10-04-okreg-baltyk-morskie-gpx",
+      "event_date": "2014-10-04",
+      "title": "Morskie GPx Okręgu Mazowieckiego (4–5.10.2014)",
+      "discipline": "Morskie",
+      "venue": "Morze Bałtyckie",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-885.pdf",
+      "gp": false,
+      "note": "Oficjalny protokół: klasyfikacja końcowa, obie tury i wynik trzech drużyn Koła nr 7 Warszawa Ochota. W turach podano miejsca w sektorach. Źródło podaje długości, nie masę.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Drużyna",
+            "Liczba ryb",
+            "Długość łączna [cm]",
+            "Najdłuższa [cm]",
+            "Punkty za ryby",
+            "Suma miejsc sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "DORANT Jacek",
+              "round_key": "overall",
+              "placing": 10,
+              "weight_g": null,
+              "points": 746,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "10",
+                "Jacek Dorant",
+                "Koło 7 Warszawa Ochota II",
+                "13",
+                "616",
+                "80,6",
+                "746",
+                "9"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "overall",
+              "placing": 14,
+              "weight_g": null,
+              "points": 775,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "14",
+                "Piotr Kozak",
+                "Koło 7 Warszawa Ochota I",
+                "15",
+                "625",
+                "46,3",
+                "775",
+                "11"
+              ]
+            },
+            {
+              "first_name": "Łukasz",
+              "last_name": "Nowakowski",
+              "source": "NOWAKOWSKI Łukasz",
+              "round_key": "overall",
+              "placing": 22,
+              "weight_g": null,
+              "points": 818,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "22",
+                "Łukasz Nowakowski",
+                "Koło 7 Warszawa Ochota III",
+                "15",
+                "668",
+                "51,5",
+                "818",
+                "16"
+              ]
+            },
+            {
+              "first_name": "Ryszard",
+              "last_name": "Rączka",
+              "source": "RĄCZKA Ryszard",
+              "round_key": "overall",
+              "placing": 26,
+              "weight_g": null,
+              "points": 703,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "26",
+                "Ryszard Rączka",
+                "Koło 7 Warszawa Ochota II",
+                "13",
+                "573",
+                "50,6",
+                "703",
+                "17"
+              ]
+            },
+            {
+              "first_name": "Robert",
+              "last_name": "Hunikowski",
+              "source": "HUNIKOWSKI Robert",
+              "round_key": "overall",
+              "placing": 32,
+              "weight_g": null,
+              "points": 384,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "32",
+                "Robert Hunikowski",
+                "Koło 7 Warszawa Ochota III",
+                "7",
+                "314",
+                "53,6",
+                "384",
+                "20"
+              ]
+            },
+            {
+              "first_name": "Krzysztof",
+              "last_name": "Sierzputowski",
+              "source": "SIERZPUTOWSKI Krzysztof",
+              "round_key": "overall",
+              "placing": 33,
+              "weight_g": null,
+              "points": 393,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "33",
+                "Krzysztof Sierzputowski",
+                "Koło 7 Warszawa Ochota III",
+                "7",
+                "323",
+                "53,0",
+                "393",
+                "21"
+              ]
+            },
+            {
+              "first_name": "Witold",
+              "last_name": "Janiak",
+              "source": "JANIAK Witold",
+              "round_key": "overall",
+              "placing": 34,
+              "weight_g": null,
+              "points": 582,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "34",
+                "Witold Janiak",
+                "Koło 7 Warszawa Ochota I",
+                "11",
+                "472",
+                "47,8",
+                "582",
+                "22"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "KUJANEK Michejasz",
+              "round_key": "overall",
+              "placing": 35,
+              "weight_g": null,
+              "points": 473,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "35",
+                "Michejasz Kujanek",
+                "Koło 7 Warszawa Ochota II",
+                "9",
+                "383",
+                "48,0",
+                "473",
+                "22"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "NOWAKOWSKI Piotr",
+              "round_key": "overall",
+              "placing": 37,
+              "weight_g": null,
+              "points": 321,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "37",
+                "Piotr Nowakowski",
+                "Koło 7 Warszawa Ochota I",
+                "6",
+                "261",
+                "57,0",
+                "321",
+                "23"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Drużyna",
+            "Sektor",
+            "Liczba ryb",
+            "Długość łączna [cm]",
+            "Najdłuższa [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "T1",
+              "placing": 3,
+              "weight_g": null,
+              "points": 465,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "3",
+                "Piotr Kozak",
+                "Koło 7 Warszawa Ochota I",
+                "C",
+                "9",
+                "375",
+                "44,1",
+                "465"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "DORANT Jacek",
+              "round_key": "T1",
+              "placing": 4,
+              "weight_g": null,
+              "points": 434,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "4",
+                "Jacek Dorant",
+                "Koło 7 Warszawa Ochota II",
+                "B",
+                "8",
+                "354",
+                "58,1",
+                "434"
+              ]
+            },
+            {
+              "first_name": "Łukasz",
+              "last_name": "Nowakowski",
+              "source": "NOWAKOWSKI Łukasz",
+              "round_key": "T1",
+              "placing": 8,
+              "weight_g": null,
+              "points": 337,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "8",
+                "Łukasz Nowakowski",
+                "Koło 7 Warszawa Ochota III",
+                "C",
+                "6",
+                "277",
+                "51,5",
+                "337"
+              ]
+            },
+            {
+              "first_name": "Robert",
+              "last_name": "Hunikowski",
+              "source": "HUNIKOWSKI Robert",
+              "round_key": "T1",
+              "placing": 9,
+              "weight_g": null,
+              "points": 215,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "9",
+                "Robert Hunikowski",
+                "Koło 7 Warszawa Ochota III",
+                "A",
+                "4",
+                "175",
+                "46,2",
+                "215"
+              ]
+            },
+            {
+              "first_name": "Ryszard",
+              "last_name": "Rączka",
+              "source": "RĄCZKA Ryszard",
+              "round_key": "T1",
+              "placing": 10,
+              "weight_g": null,
+              "points": 211,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "10",
+                "Ryszard Rączka",
+                "Koło 7 Warszawa Ochota II",
+                "A",
+                "4",
+                "171",
+                "46,1",
+                "211"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "KUJANEK Michejasz",
+              "round_key": "T1",
+              "placing": 10,
+              "weight_g": null,
+              "points": 261,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "10",
+                "Michejasz Kujanek",
+                "Koło 7 Warszawa Ochota II",
+                "C",
+                "5",
+                "211",
+                "47,7",
+                "261"
+              ]
+            },
+            {
+              "first_name": "Witold",
+              "last_name": "Janiak",
+              "source": "JANIAK Witold",
+              "round_key": "T1",
+              "placing": 11,
+              "weight_g": null,
+              "points": 162,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "11",
+                "Witold Janiak",
+                "Koło 7 Warszawa Ochota I",
+                "B",
+                "3",
+                "132",
+                "47,8",
+                "162"
+              ]
+            },
+            {
+              "first_name": "Krzysztof",
+              "last_name": "Sierzputowski",
+              "source": "SIERZPUTOWSKI Krzysztof",
+              "round_key": "T1",
+              "placing": 14,
+              "weight_g": null,
+              "points": 52,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "14",
+                "Krzysztof Sierzputowski",
+                "Koło 7 Warszawa Ochota III",
+                "B",
+                "1",
+                "42",
+                "41,5",
+                "52"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "NOWAKOWSKI Piotr",
+              "round_key": "T1",
+              "placing": 14,
+              "weight_g": null,
+              "points": 99,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "14",
+                "Piotr Nowakowski",
+                "Koło 7 Warszawa Ochota I",
+                "A",
+                "2",
+                "79",
+                "39,3",
+                "99"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Drużyna",
+            "Sektor",
+            "Liczba ryb",
+            "Długość łączna [cm]",
+            "Najdłuższa [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "DORANT Jacek",
+              "round_key": "T2",
+              "placing": 5,
+              "weight_g": null,
+              "points": 312,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "5",
+                "Jacek Dorant",
+                "Koło 7 Warszawa Ochota II",
+                "B",
+                "5",
+                "262",
+                "80,6",
+                "312"
+              ]
+            },
+            {
+              "first_name": "Ryszard",
+              "last_name": "Rączka",
+              "source": "RĄCZKA Ryszard",
+              "round_key": "T2",
+              "placing": 7,
+              "weight_g": null,
+              "points": 492,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "7",
+                "Ryszard Rączka",
+                "Koło 7 Warszawa Ochota II",
+                "A",
+                "9",
+                "402",
+                "50,6",
+                "492"
+              ]
+            },
+            {
+              "first_name": "Krzysztof",
+              "last_name": "Sierzputowski",
+              "source": "SIERZPUTOWSKI Krzysztof",
+              "round_key": "T2",
+              "placing": 7,
+              "weight_g": null,
+              "points": 341,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "7",
+                "Krzysztof Sierzputowski",
+                "Koło 7 Warszawa Ochota III",
+                "C",
+                "6",
+                "281",
+                "53,0",
+                "341"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "T2",
+              "placing": 8,
+              "weight_g": null,
+              "points": 310,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "8",
+                "Piotr Kozak",
+                "Koło 7 Warszawa Ochota I",
+                "C",
+                "6",
+                "250",
+                "46,3",
+                "310"
+              ]
+            },
+            {
+              "first_name": "Łukasz",
+              "last_name": "Nowakowski",
+              "source": "NOWAKOWSKI Łukasz",
+              "round_key": "T2",
+              "placing": 8,
+              "weight_g": null,
+              "points": 481,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "8",
+                "Łukasz Nowakowski",
+                "Koło 7 Warszawa Ochota III",
+                "A",
+                "9",
+                "391",
+                "44,9",
+                "481"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "NOWAKOWSKI Piotr",
+              "round_key": "T2",
+              "placing": 9,
+              "weight_g": null,
+              "points": 222,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "9",
+                "Piotr Nowakowski",
+                "Koło 7 Warszawa Ochota I",
+                "B",
+                "4",
+                "182",
+                "57,0",
+                "222"
+              ]
+            },
+            {
+              "first_name": "Robert",
+              "last_name": "Hunikowski",
+              "source": "HUNIKOWSKI Robert",
+              "round_key": "T2",
+              "placing": 11,
+              "weight_g": null,
+              "points": 169,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "11",
+                "Robert Hunikowski",
+                "Koło 7 Warszawa Ochota III",
+                "B",
+                "3",
+                "139",
+                "53,6",
+                "169"
+              ]
+            },
+            {
+              "first_name": "Witold",
+              "last_name": "Janiak",
+              "source": "JANIAK Witold",
+              "round_key": "T2",
+              "placing": 11,
+              "weight_g": null,
+              "points": 420,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "11",
+                "Witold Janiak",
+                "Koło 7 Warszawa Ochota I",
+                "A",
+                "8",
+                "340",
+                "47,5",
+                "420"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "KUJANEK Michejasz",
+              "round_key": "T2",
+              "placing": 12,
+              "weight_g": null,
+              "points": 212,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "12",
+                "Michejasz Kujanek",
+                "Koło 7 Warszawa Ochota II",
+                "C",
+                "4",
+                "172",
+                "48,0",
+                "212"
+              ]
+            }
+          ]
+        }
+      ],
+      "open_sections": [
+        {
+          "label": "Klasyfikacja drużynowa – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "T1 ryby",
+            "T1 dł. [cm]",
+            "T1 najdłuższa [cm]",
+            "T1 pkt za ryby",
+            "T1 pkt sekt.",
+            "T2 ryby",
+            "T2 dł. [cm]",
+            "T2 najdłuższa [cm]",
+            "T2 pkt za ryby",
+            "T2 pkt sekt.",
+            "Liczba ryb",
+            "Długość łączna [cm]",
+            "Najdłuższa [cm]",
+            "Punkty za ryby",
+            "Suma miejsc sektorowych"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "8",
+                "Koło 7 Warszawa Ochota II",
+                "17",
+                "736",
+                "58,1",
+                "906",
+                "24",
+                "18",
+                "836",
+                "80,6",
+                "1 016",
+                "24",
+                "35",
+                "1 572",
+                "80,6",
+                "1 922",
+                "48"
+              ],
+              "placing": 8,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "9",
+                "Koło 7 Warszawa Ochota I",
+                "14",
+                "586",
+                "47,8",
+                "726",
+                "28",
+                "18",
+                "772",
+                "57,0",
+                "952",
+                "28",
+                "32",
+                "1 358",
+                "57,0",
+                "1 678",
+                "56"
+              ],
+              "placing": 9,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "10",
+                "Koło 7 Warszawa Ochota III",
+                "11",
+                "494",
+                "51,5",
+                "604",
+                "31",
+                "18",
+                "811",
+                "53,6",
+                "991",
+                "26",
+                "29",
+                "1 305",
+                "53,6",
+                "1 595",
+                "57"
+              ],
+              "placing": 10,
+              "player_id": null
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "archive-2014-03-29-okreg-baltyk-morskie-mo",
       "event_date": "2014-03-29",
       "title": "VIII Morskie Mistrzostwa Okręgu Mazowieckiego (29–30.03.2014)",
