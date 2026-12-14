@@ -12,8 +12,10 @@ const VERSION='PZW7 0.1.38';
 const eventScopes=new Set(['club','district','national']);
 function inferScope(e){
   const id=String(e.id||''),title=String(e.title||'');
+  // The archival identifier marks the competition level even when a district organizes it.
+  if(/(?:^|[-_])national(?:[-_]|$)/i.test(id))return 'national';
   if(/(?:^|[-_])(?:okreg|district)(?:[-_]|$)/i.test(id)||/\b(?:mistrzostw\S*|gpx?|puchar\S*|zawod\S*|eliminacj\S*)\s+(?:okręgu|OM\b)/i.test(title))return 'district';
-  if(/(?:^|[-_])national(?:[-_]|$)/i.test(id)||/ogólnopolsk\S*|\b(?:mistrzostw\S*|gpx?|grand prix|puchar\S*)\s+polski\b/i.test(title))return 'national';
+  if(/ogólnopolsk\S*|\b(?:mistrzostw\S*|gpx?|grand prix|puchar\S*)\s+polski\b/i.test(title))return 'national';
   return 'club';
 }
 const hash=v=>createHash('sha256').update(v).digest('hex');
