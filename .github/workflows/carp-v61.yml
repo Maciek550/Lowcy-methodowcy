@@ -2026,11 +2026,22 @@ jobs:
           .big .home-center .v38-timer .digits{font-size:clamp(30px,min(17vw,40cqh,calc(70cqh - 41px)),120px)}
           @media(max-width:600px) and (max-height:650px){
             .home-center .v38-timer .v38-timer-actions button{min-height:clamp(32px,30cqh,40px);height:clamp(32px,30cqh,40px)}
+            .big .home-center .v38-timer .digits{font-size:clamp(30px,min(17vw,40cqh,calc(70cqh - 34px)),120px)}
           }
           @media(max-width:600px) and (max-height:600px){
             .home-center .v38-timer .v38-timer-actions button{min-height:clamp(30px,31cqh,36px);height:clamp(30px,31cqh,36px)}
             .home-center .v38-timer .digits{font-size:clamp(20px,min(28cqh,calc(69cqh - 25px)),45px)}
             .big .home-center .v38-timer .digits{font-size:clamp(24px,min(35cqh,calc(69cqh - 25px)),56px)}
+          }
+          /* In landscape there is already vertical scrolling: keep large controls and put sound beside the digits. */
+          @media(max-height:500px){
+            .home-center .v38-timer{grid-template-columns:minmax(0,1fr) minmax(0,100px);grid-template-rows:auto minmax(0,1fr) auto}
+            .home-center .v38-timer:has(.v38-legacy-mode){grid-template-rows:auto auto minmax(0,1fr) auto}
+            .v38-timer-head,.v38-legacy-mode,.v38-timer-actions{grid-column:1/-1}
+            .home-center .v38-timer .digits{grid-column:1;font-size:clamp(22px,28cqh,45px)}
+            .big .home-center .v38-timer .digits{font-size:clamp(27px,35cqh,56px)}
+            .home-center .v47-sound{grid-column:2;align-self:center;white-space:normal;overflow-wrap:anywhere;line-height:1.05}
+            .home-center .v38-timer .v38-timer-actions button{height:36px;min-height:36px}
           }
           """)
           PY
