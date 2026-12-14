@@ -23104,6 +23104,526 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2011-01-08-rosnowo-national-podlodowe",
+      "event_date": "2011-01-08",
+      "title": "Podlodowe Grand Prix Polski – Rosnowo koło Koszalina (8–9.01.2011)",
+      "discipline": "Podlodowe",
+      "venue": "Jezioro Rosnowo",
+      "gp": false,
+      "source_url": "https://spec61.ompzw.pl/artykul/podlodowe-mistrzostwa-polski-2011-koszalin",
+      "note": "Wyniki naszych zawodników z relacji Koła 7. Drużyna Okręg Mazowiecki 4 zajęła 11. miejsce. Etap stanowił część Mistrzostw Polski.",
+      "sections": [
+        {
+          "label": "Klasyfikacja zawodów GP Polski",
+          "headers": [
+            "Miejsce",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał Pykało",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "3",
+                "Rafał Pykało"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej Fabisiak",
+              "round_key": "overall",
+              "placing": 13,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "13",
+                "Maciej Fabisiak"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał Pykało",
+              "round_key": "T1",
+              "placing": 5,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "5",
+                "Rafał Pykało",
+                ""
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej Fabisiak",
+              "round_key": "T1",
+              "placing": 9,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "9",
+                "Maciej Fabisiak",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał Pykało",
+              "round_key": "T2",
+              "placing": 3,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "3",
+                "Rafał Pykało",
+                ""
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej Fabisiak",
+              "round_key": "T2",
+              "placing": 5,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "5",
+                "Maciej Fabisiak",
+                ""
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2011-01-14-setal-national-podlodowe",
+      "event_date": "2011-01-14",
+      "title": "Podlodowe Grand Prix Polski – Sętal koło Olsztyna",
+      "discipline": "Podlodowe",
+      "venue": "Jezioro Sętal",
+      "gp": false,
+      "source_url": "https://spec61.ompzw.pl/artykul/podlodowe-mistrzostwa-polski-2011-olsztyn-setal",
+      "note": "Wyniki naszych zawodników z relacji Koła 7. Dwie kolejne tury MP. Nie przenoszono spornych lokat po czterech turach do klasyfikacji końcowej.",
+      "sections": [
+        {
+          "label": "Klasyfikacja zawodów GP Polski",
+          "headers": [
+            "Miejsce",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej Fabisiak",
+              "round_key": "overall",
+              "placing": 16,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "16",
+                "Maciej Fabisiak"
+              ]
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał Pykało",
+              "round_key": "overall",
+              "placing": 55,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "55",
+                "Rafał Pykało"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej Fabisiak",
+              "round_key": "T1",
+              "placing": 3,
+              "weight_g": 1710,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "3",
+                "Maciej Fabisiak",
+                "1710"
+              ]
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał Pykało",
+              "round_key": "T1",
+              "placing": 17,
+              "weight_g": 1760,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "17",
+                "Rafał Pykało",
+                "1760"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej Fabisiak",
+              "round_key": "T2",
+              "placing": 9,
+              "weight_g": 2225,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "9",
+                "Maciej Fabisiak",
+                "2225"
+              ]
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał Pykało",
+              "round_key": "T2",
+              "placing": 19,
+              "weight_g": 1785,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "19",
+                "Rafał Pykało",
+                "1785"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2011-02-18-czorsztyn-national-podlodowe",
+      "event_date": "2011-02-18",
+      "title": "Podlodowe Mistrzostwa Polski – finał w Czorsztynie (18–20.02.2011)",
+      "discipline": "Podlodowe",
+      "venue": "Jezioro Czorsztyńskie",
+      "gp": false,
+      "source_url": "https://spec61.ompzw.pl/artykul/mistrzostwa-polski-w-wedkarstwie-podlodowym-czorsztyn-2011",
+      "note": "W relacji Koła 7 Maciej Fabisiak zdobył tytuł mistrza Polski. Dwa miejsca w klasyfikacji zawodów w Czorsztynie pokazano osobno. Drużynowo: 2. miejsce w Czorsztynie i 6. w całych MP. Przy wadze przybliżonej pozostawiono puste pole.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa Mistrzostw Polski",
+          "headers": [
+            "Miejsce",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej Fabisiak",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "1",
+                "Maciej Fabisiak"
+              ]
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał Pykało",
+              "round_key": "overall",
+              "placing": 12,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "12",
+                "Rafał Pykało"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Klasyfikacja zawodów w Czorsztynie",
+          "headers": [
+            "Miejsce",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał Pykało",
+              "round_key": "stage",
+              "placing": 4,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "4",
+                "Rafał Pykało"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej Fabisiak",
+              "round_key": "stage",
+              "placing": 8,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "8",
+                "Maciej Fabisiak"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej Fabisiak",
+              "round_key": "T1",
+              "placing": 5,
+              "weight_g": 1350,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "5",
+                "Maciej Fabisiak",
+                "1350"
+              ]
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał Pykało",
+              "round_key": "T1",
+              "placing": 5,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "5",
+                "Rafał Pykało",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał Pykało",
+              "round_key": "T2",
+              "placing": 3,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "3",
+                "Rafał Pykało",
+                ""
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej Fabisiak",
+              "round_key": "T2",
+              "placing": 7,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "7",
+                "Maciej Fabisiak",
+                ""
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2012-11-24-leba-national-morskie-gpp",
+      "event_date": "2012-11-24",
+      "title": "Morskie Grand Prix Polski – Łeba (24–25.11.2012)",
+      "discipline": "Morskie",
+      "venue": "Łeba",
+      "gp": false,
+      "source_url": "https://pzw7.ompzw.pl/artykul/2012-morskie-gpp-leba-24-25-11-2012",
+      "note": "Udokumentowany w relacji wynik drugiej tury. 10. miejsce Piotra Kozaka dotyczy całego cyklu, nie zawodów w Łebie.",
+      "sections": [
+        {
+          "label": "Tura 2 – wynik sektorowy",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Ryby [szt.]",
+            "Suma długości ryb [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr Kozak",
+              "round_key": "T2",
+              "placing": 3,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "3",
+                "Piotr Kozak",
+                "6",
+                "276"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2012-national-morskie-gpp-roczna",
+      "event_date": "2012",
+      "title": "Morskie Grand Prix Polski 2012 – klasyfikacja końcowa",
+      "discipline": "Morskie",
+      "venue": "",
+      "gp": false,
+      "source_url": "https://pzw7.ompzw.pl/artykul/2012-morskie-gpp-leba-24-25-11-2012",
+      "note": "Lokata w całym cyklu Grand Prix Polski wg opublikowanej klubowej relacji zawodnika.",
+      "sections": [
+        {
+          "label": "Klasyfikacja indywidualna – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr Kozak",
+              "round_key": "overall",
+              "placing": 10,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "10",
+                "Piotr Kozak"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
