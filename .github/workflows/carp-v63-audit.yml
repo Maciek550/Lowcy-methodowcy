@@ -1,4 +1,4 @@
-name: Carp V63 permission audit
+name: Carp V63 live API permission audit
 on:
   push:
     branches: [carp-oclock-small2]
@@ -2035,3 +2035,13 @@ jobs:
           localhash=$(sha256sum Carp-OCLOCK-1.02/public/api.php | awk '{print $1}')
           remotehash=$(sshpass -e ssh "$peer" 'sha256 -q "$HOME/domains/carp-oclock.lowcymethodowcy.smallhost.pl/public_html/api.php"')
           echo "API_SOURCE_MATCH=$([ "$localhash" = "$remotehash" ] && echo yes || echo no)"
+          sshpass -e scp "$peer:domains/carp-oclock.lowcymethodowcy.smallhost.pl/public_html/api.php" /tmp/carp-live-api.php
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          s=Path('/tmp/carp-live-api.php').read_text()
+          for n,line in enumerate(s.splitlines(),1):
+              if re.search(r'admin|role|userView|event|DATA_DIR|function store|function transaction|function load|function save|register|email|mustChange|function db|notice|function data|require',line,re.I):
+                  print('LIVE',n,line[:1800])
+          PY
+          rm /tmp/carp-live-api.php
