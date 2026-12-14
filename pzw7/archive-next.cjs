@@ -194,6 +194,84 @@ function completeDarlowo2019(db,store,e){
  }catch(e){db.exec('ROLLBACK');if(!/^DARLOWO_2019_/.test(e.message))throw e;return e.message;}
 }
 
+// Confirmed by the club administrator on 2026-12-14. Keep the original
+// protocol spelling in source and cells. No GP recalculation.
+const confirmedNames={
+ '2011-05-28-okreg-eliminacje-spinning':[[1,'Artur Prokopowicz','Pokropowicz Artur','overall',12,null,0,'ryby',['12','Artur Pokropowicz','Koło 7 Warszawa Ochota','I','—','0','—','0']]],
+ '2011-05-29-okreg-eliminacje-spinning':[[1,'Artur Prokopowicz','Pokropowicz Artur','overall',11,null,0,'ryby',['11','Artur Pokropowicz','Koło 7 Warszawa Ochota','I','—','0','—','0']]],
+ '2011-06-18-zegrze-okreg-spinning':[[4,'Artur Prokopowicz','POKROPOWICZ Artur','overall',11,null,70,'ryby',['11','Artur Pokropowicz','I','1','18,5','70']]],
+ '2011-03-26-baltyk-okreg-morskie-mo':[
+  [1,'Andrzej Soszka','Soska Andrzej','T1',55,null,0,'ryby',['55','Andrzej Soska','Koło nr 7','0','0','0','0','13']],
+  [2,'Andrzej Soszka','Soska Andrzej','T2',38,null,52,'ryby',['38','Andrzej Soska','Koło nr 7','1','42','41,4','52','11']]],
+ '2014-04-12-okreg-wykrot-splawik':[[0,'Piotr Zimniewicz','Piotr Ziemniewicz','T2',5,null,null,null,['5','Piotr Ziemniewicz','C','—']]],
+ '2016-09-24-okreg-darlowko-morskie-gpx':[[3,'Zenon Walecki','Walewski Zenek','T2',3,null,null,null,['3','Walewski Zenek']]],
+ '2018-03-03-okreg-podlodowe':[
+  [0,'Jan Frąckiewicz','FRONCKIEWICZ Jan','overall',76,35,48.5,'suma',['76','Jan Fronckiewicz','Koło 7 Warszawa Ochota Id','C / C','35','48,5']],
+  [1,'Jan Frąckiewicz','FRONCKIEWICZ Jan','T1',69,35,23,'sektor',['69','Jan Fronckiewicz','Koło 7 Warszawa Ochota Id','C','35','23,0']],
+  [2,'Jan Frąckiewicz','FRONCKIEWICZ Jan','T2',null,null,25.5,'sektor',['NK','Jan Fronckiewicz','Koło 7 Warszawa Ochota Id','C','—','25,5']]],
+ '2023-10-15-okreg-mucha':[
+  [0,'Uladzimir Leuchyk','Leuchik Uladimir','overall',2,null,4390,'ryby',['2','Uladimir Leuchik','K-7/1','4','34,0','4 390','2']],
+  [1,'Uladzimir Leuchyk','Leuchik Uladimir','T1',1,null,2210,'ryby',['1','Uladimir Leuchik','K-7/1','B','2','34,0','2 210']],
+  [2,'Uladzimir Leuchyk','Leuchik Uladimir','T2',1,null,2180,'ryby',['1','Uladimir Leuchik','K-7/1','A','2','32,8','2 180']]],
+ '2023-11-10-okreg-mucha':[
+  [0,'Uladzimir Leuchyk','Leuchik Uladimir','overall',2,null,14460,'ryby',['2','Uladimir Leuchik','K-7/1','12','39,7','14 460','3']],
+  [1,'Uladzimir Leuchyk','Leuchik Uladimir','T1',2,null,4750,'ryby',['2','Uladimir Leuchik','K-7/1','A','4','38,6','4 750']],
+  [2,'Uladzimir Leuchyk','Leuchik Uladimir','T2',1,null,9710,'ryby',['1','Uladimir Leuchik','K-7/1','B','8','39,7','9 710']]],
+ '2025-05-11-okreg-mucha':[[0,'Andrei Anpilau','Anppilau Andrei','overall',null,null,0,'ryby',['NK','Andrei Anppilau','ind','A','0','0,0','0','14']]],
+ '2025-06-19-okreg-mucha':[
+  [0,'Andrei Anpilau','Anpilau Andrei','overall',8,null,5730,'ryby',['8','Andrei Anpilau','K-7/2','6','33,0','5 730','8']],
+  [1,'Andrei Anpilau','Anpilau Andrei','T1',2,null,1970,'ryby',['2','Andrei Anpilau','K-7/2','C','2','30,0','1 970']],
+  [2,'Andrei Anpilau','Anpilau Andrei','T2',4,null,1090,'ryby',['4','Andrei Anpilau','K-7/2','A','1','33,0','1 090']],
+  [3,'Andrei Anpilau','Anpilau Andrei','T3',2,null,2670,'ryby',['2','Andrei Anpilau','K-7/2','B','3','26,3','2 670']]],
+ '2025-09-07-okreg-mucha':[[0,'Andrei Anpilau','Anpilau Andrei','overall',9,null,20,'ryby',['9','Andrei Anpilau','K-7/2','A','2','0,0','20','9']]],
+ '2025-09-21-okreg-mucha':[[0,'Andrei Anpilau','Anpilau Andrei','overall',4,null,830,'ryby',['4','Andrei Anpilau','ind','A','9','28,4','830','4']]],
+ '2025-10-19-okreg-mucha':[[0,'Andrei Anpilau','Anpilau Andrei','overall',null,null,0,'ryby',['NK','Andrei Anpilau','K-7/3','A','0','0,0','0','10']]],
+ '2025-11-08-okreg-mucha':[
+  [0,'Andrei Anpilau','Andrei Anpilau','overall',6,null,8110,'ryby',['6','Andrei Anpilau','K-7/3','7','43,0','8 110','10']],
+  [1,'Andrei Anpilau','Andrei Anpilau','T1',1,null,8110,'ryby',['1','Andrei Anpilau','K-7/3','B','7','43,0','8 110']],
+  [2,'Andrei Anpilau','Andrei Anpilau','T2',9,null,0,'ryby',['9','Andrei Anpilau','K-7/3','A','0','0,0','0']]]
+};
+const confirmedRows=e=>confirmedNames[e.id.slice('archive-'.length)]||[];
+function sectionsWithConfirmedNames(e){
+ return e.sections.map((s,i)=>({...s,rows:[...s.rows,...confirmedRows(e).filter(x=>x[0]===i).map(x=>({cells:x[8],placing:x[4]}))]}));
+}
+
+function addConfirmedNameResults(db,store,e){
+ const patch=confirmedRows(e);if(!patch.length)return;
+ const assert=require('node:assert/strict');
+ const get=(q,...a)=>db.prepare(q).get(...a),all=(q,...a)=>db.prepare(q).all(...a),run=(q,...a)=>db.prepare(q).run(...a);
+ const id=e.id,mig=id+'-confirmed-names-20261214-v1';
+ db.exec('BEGIN IMMEDIATE');
+ try{
+  if(get('SELECT 1 FROM pzw7_archive_migrations WHERE id=?',mig)){db.exec('COMMIT');return 'installed';}
+  const meta=get('SELECT * FROM pzw7_event_meta WHERE event_id=?',id);
+  if(!meta||meta.source_url!==e.source_url||meta.gp!==0)throw Error('confirmed-name-source-conflict');
+  for(const i of new Set(patch.map(r=>r[0]))){
+   const t=e.sections[i],live=get('SELECT * FROM pzw7_archive_sections WHERE event_id=? AND seq=?',id,i);
+   if(!live||live.label!==t.label||live.headers_json!==JSON.stringify(t.headers))throw Error('confirmed-name-section-conflict');
+   const old=all('SELECT seq,cells_json FROM pzw7_archive_section_rows WHERE event_id=? AND section_seq=? ORDER BY seq',id,i);
+   if(old.length!==t.rows.length||old.some((r,j)=>r.seq!==j||r.cells_json!==JSON.stringify(t.rows[j].cells)))throw Error('confirmed-name-section-conflict');
+   let seq=old.length;
+   for(const [,name,source,round,placing,weight,points,unit,cells] of patch.filter(r=>r[0]===i)){
+    const [first,last]=name.split(' '),p=all('SELECT id FROM pzw7_players WHERE first_name=? AND last_name=?',first,last);
+    if(p.length!==1||get('SELECT 1 FROM pzw7_player_results WHERE player_id=? AND event_id=? AND round_key=?',p[0].id,id,round))throw Error('confirmed-name-result-conflict');
+    assert.equal(cells.length,t.headers.length);
+    const pid=p[0].id,label={ryby:'Punkty za ryby',suma:'Suma punktów sektorowych',sektor:'Punkty sektorowe'}[unit]??null;
+    store.setResult({player_id:pid,event_id:id,round_key:round,placing,weight_g:weight,source_ref:e.source_url,allowFractionalPlace:true});
+    run('INSERT INTO pzw7_historical_result VALUES(?,?,?,?,?,?,?)',pid,id,round,source,points,label,'');
+    run('INSERT INTO pzw7_archive_section_rows VALUES(?,?,?,?,?,?)',id,i,seq++,pid,round,JSON.stringify(cells));
+   }
+  }
+  if(meta.notes===e.note){
+   const note=meta.notes.replace(/ (?:Jeden zapis nazwiska juniora|Dwa wpisy z odmienną pisownią nazwiska w arkuszach tur|Pozycję z wariantem nazwiska w relacji|Wpis z odmienną pisownią nazwiska w relacji|Jeden zapis nazwiska|Jeden wariant nazwiska|Wpis z inną pisownią nazwiska|Wpis juniora z inną pisownią nazwiska)[^.]*pozostawiono do weryfikacji[^.]*\./g,'');
+   run('UPDATE pzw7_event_meta SET notes=? WHERE event_id=?',note+' Uzupełniono wpis zawodnika po potwierdzeniu pisowni nazwiska.',id);
+  }
+  run('INSERT INTO pzw7_archive_migrations(id) VALUES(?)',mig);db.exec('COMMIT');return 'installed';
+ }catch(err){
+  db.exec('ROLLBACK');if(/^confirmed-name-/.test(err.message))return err.message;throw err;
+ }
+}
+
 function apply2022to2025(db,store){
  const first=require('./archive-2022-2025-batch1.json'),second=require('./archive-2022-2025-batch2.json'),next=require('./archive-2017-2018.json'),last=require('./archive-2019-2021.json');
  const a={events:[...first.events,...second.events,...next.events,...last.events,...require('./archive-2012-club.json').events,...require('./archive-2026-om-team.json').events,...require('./archive-2026-club.json').events,...require('./archive-club-recovered.json').events,...require('./archive-national.json').events],classifications:[...first.classifications,...second.classifications,...next.classifications,...last.classifications]};
@@ -209,4 +287,4 @@ function apply2022to2025(db,store){
  const marine2019=completeDarlowo2019(db,store,a.events.find(e=>e.id==='archive-2019-05-09-national-morskie-mp'));
  return {results,gp,...(marine2019?{marine2019}:{})};
 }
-module.exports={apply,applyMarine,applyGruntGP,applyPartialGP,applyWieliszew,apply2022to2025};
+module.exports={confirmedRows,sectionsWithConfirmedNames,addConfirmedNameResults,apply,applyMarine,applyGruntGP,applyPartialGP,applyWieliszew,apply2022to2025};

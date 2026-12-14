@@ -87,6 +87,7 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
   const modernArchiveStatus=import2022to2025?archiveNext.apply2022to2025(db,store):null;
   const zimniewiczStatus=historicalEvents.correctZimniewicz(db);
   const approvedNamesStatus=historicalEvents.correctApprovedNames(db);
+  if(modernArchiveStatus)modernArchiveStatus.confirmedNames=require('./archive-club-recovered.json').events.filter(e=>archiveNext.confirmedRows(e).length).map(e=>({id:e.id,status:archiveNext.addConfirmedNameResults(db,store,e)}));
   // One-time classification of legacy archive-only cards whose active status was imported implicitly.
   // Preserve linked accounts, explicit inactive status, current registrations and non-archive starts.
   db.exec('BEGIN IMMEDIATE');

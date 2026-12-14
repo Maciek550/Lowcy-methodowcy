@@ -153,12 +153,24 @@ const approvedNames=[
  [["Maciej","Kruszewski"],["Maciej","Kraszewski"]],
  [["Mieczysław","Kaźmierczak"],["Mieczysław","Kazimierczak"]],
  [["Tomasz","Kosiński"],["Tomasz","Kociński"]],
- [["Michejasz","Kujanek"],["Michał","Kujanek"]]
+ [["Michejasz","Kujanek"],["Michał","Kujanek"]],
+ // Explicit variants for the protocols settled on 2026-12-14.
+ [["Artur","Prokopowicz"],["Artur","Pokropowicz"]],
+ [["Andrzej","Soszka"],["Andrzej","Soska"]],
+ [["Piotr","Zimniewicz"],["Piotr","Ziemniewicz"]],
+ [["Zenon","Walecki"],["Zenek","Walewski"]],
+ [["Jan","Frąckiewicz"],["Jan","Fronckiewicz"]],
+ [["Uladzimir","Leuchyk"],["Uladimir","Leuchik"]],
+ [["Andrei","Anpilau"],["Andrei","Anppilau"]]
 ];
 const nameNorm=s=>String(s).normalize('NFC').trim().replace(/\s+/g,' ').toLocaleLowerCase('pl');
 function approvedDisplay(cells,first,last){
  const z=zimCells(cells,first,last);if(z)return z;
- const pair=approvedNames.find(([a])=>nameNorm(a.join(' '))===nameNorm(first+' '+last));if(!pair)return null;
+ const pairs=approvedNames.filter(([a])=>nameNorm(a.join(' '))===nameNorm(first+' '+last));
+ for(const pair of pairs){const out=displayPair(cells,pair);if(out)return out;}
+ return null;
+}
+function displayPair(cells,pair){
  const [good,bad]=pair,forward=nameNorm(bad.join(' ')),reverse=nameNorm(bad.slice().reverse().join(' '));
  let changed=false;
  const out=cells.map(c=>{if(typeof c!=='string')return c;const n=nameNorm(c);if(n===forward){changed=true;return good.join(' ')}if(n===reverse){changed=true;return good.slice().reverse().join(' ')}return c});
