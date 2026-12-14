@@ -71,7 +71,7 @@ jobs:
           ssh-keyscan -T 15 -t ed25519 s3.small.pl > ~/.ssh/known_hosts 2>/dev/null
           test "$(ssh-keygen -lf ~/.ssh/known_hosts -E sha256 | awk '{print $2}')" = 'SHA256:mr4Xcr1WrWoINIWGI2KwI3c/KI94+L2hL4FVeCsphh8'
           sshpass -e ssh -o StrictHostKeyChecking=yes lowcymethodowcy@s3.small.pl 'set -eu; umask 077; test ! -L "$HOME/pzw7-independent"; mkdir -p "$HOME/pzw7-independent/incoming"; test ! -L "$HOME/pzw7-independent/incoming"; chmod 700 "$HOME/pzw7-independent" "$HOME/pzw7-independent/incoming"'
-          sshpass -e scp -o StrictHostKeyChecking=yes pzw7/{server.cjs,player-registry.cjs,admin-players.js,index.html,app.js,style.css,icon.svg,logo.avif,archive-import.cjs,archive-lasomin-20260905.json,historical.cjs,archive-2011.json,historical-events.cjs,archive-2011-events.json,archive-next.cjs,archive-next.json,archive-2012-marine.json,archive-2012-grunt-gp.json,archive-2012-spin-partial.json,archive-wieliszew-20260418.json,archive-2022-2025-batch1.json,archive-2022-2025-batch2.json,archive-2017-2018.json,archive-2019-2021.json,archive-2012-club.json,archive-2026-om-team.json,archive-2026-club.json,archive-club-recovered.json,archive-national.json,manifest.webmanifest,pwa-install.js,sw.js,pwa-192.png,pwa-512.png,pwa-maskable-512.png} lowcymethodowcy@s3.small.pl:pzw7-independent/incoming/
+          sshpass -e scp -o StrictHostKeyChecking=yes pzw7/{server.cjs,player-registry.cjs,admin-players.js,index.html,app.js,style.css,pzw7-title-serif.woff2,pzw7-title-font-OFL.txt,icon.svg,logo.avif,archive-import.cjs,archive-lasomin-20260905.json,historical.cjs,archive-2011.json,historical-events.cjs,archive-2011-events.json,archive-next.cjs,archive-next.json,archive-2012-marine.json,archive-2012-grunt-gp.json,archive-2012-spin-partial.json,archive-wieliszew-20260418.json,archive-2022-2025-batch1.json,archive-2022-2025-batch2.json,archive-2017-2018.json,archive-2019-2021.json,archive-2012-club.json,archive-2026-om-team.json,archive-2026-club.json,archive-club-recovered.json,archive-national.json,manifest.webmanifest,pwa-install.js,sw.js,pwa-192.png,pwa-512.png,pwa-maskable-512.png} lowcymethodowcy@s3.small.pl:pzw7-independent/incoming/
           if [ -n "$PZW7_ADMIN_PASSWORD" ]; then
             umask 077
             printf '%s' "$PZW7_ADMIN_PASSWORD" > "$RUNNER_TEMP/pzw7-admin"
@@ -142,6 +142,8 @@ jobs:
           node -e 'const a=require("./pzw7/archive-2012-marine.json").events[0],r=require("/tmp/pzw7-marine.json");if(r.rows.length!==20||r.rows.some(x=>x.weight_g!==null)||JSON.stringify(r.sections[0].rows.map(x=>x.cells))!==JSON.stringify(a.sections[0].rows.map(x=>x.cells)))process.exit(1);console.log("PZW7_2012_MARINE_20_VERIFIED")'
           curl -fsS "https://$d/style.css?v=024" -o /tmp/pzw7-compact.css
           cmp pzw7/style.css /tmp/pzw7-compact.css
+          curl -fsS --max-time 20 "https://$d/pzw7-title-serif.woff2" -o /tmp/pzw7-title-serif.woff2
+          cmp pzw7/pzw7-title-serif.woff2 /tmp/pzw7-title-serif.woff2
           echo PZW7_COMPACT_TABLES_CSS_VERIFIED
           curl -fsS --retry 2 --max-time 20 "https://$d/api/gp?year=2012&discipline=Gruntowe" -o /tmp/pzw7-gruntgp.json
           node -e 'const a=require("./pzw7/archive-2012-grunt-gp.json").classifications[0],r=require("/tmp/pzw7-gruntgp.json").archive[0];if(!r||r.id!==a.id||JSON.stringify(r.rows.map(x=>x.cells))!==JSON.stringify(a.rows.map(x=>x.cells))||r.rows.filter(x=>x.player_id===null).length!==3||r.rows.filter(x=>x.player_id).length!==34)process.exit(1);console.log("PZW7_2012_GRUNT_GP_37_VERIFIED")'
