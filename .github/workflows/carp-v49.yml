@@ -2093,7 +2093,7 @@ jobs:
           header .competition #eventLabel,header .competition #eventName{font-size:clamp(12px,3.8vw,17px);line-height:1.05;font-weight:800}
           header .competition #eventName{color:#e9e9dc}
           main:has(.home-layout){padding-top:2px!important;padding-bottom:0!important}
-          .home-layout{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;grid-template-rows:auto minmax(0,1fr);height:calc(100dvh - var(--net-top,105px) - var(--net-bottom,55px) - 2px);min-height:0;gap:3px}
+          .home-layout{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;grid-template-rows:auto minmax(0,1fr);height:calc(100dvh - var(--net-top,105px) - var(--net-bottom,55px) + 5px);min-height:0;gap:3px}
           .home-layout>.net-cards{margin:0;gap:4px}
           .home-layout .net-tile{min-height:54px;padding:2px;gap:0}
           .home-layout .net-tile strong{font-size:clamp(20px,6vw,32px);line-height:1}
@@ -2132,6 +2132,17 @@ jobs:
             .v38-timer-actions button{min-height:28px}
             .home-center .v47-sound{font-size:9px}
           }
+          @media(max-width:600px) and (max-height:600px){
+            .home-center .v38-timer{grid-template-columns:minmax(0,1fr) minmax(0,64px);grid-template-rows:auto minmax(0,1fr) auto}
+            .home-center .v38-timer:has(.v38-legacy-mode){grid-template-rows:auto auto minmax(0,1fr) auto}
+            .v38-timer-head,.v38-legacy-mode,.v38-timer-actions{grid-column:1/-1}
+            .home-center .v38-timer .digits{grid-column:1;justify-self:stretch;font-size:clamp(22px,28cqh,45px)}
+            .big .home-center .v38-timer .digits{font-size:clamp(27px,35cqh,56px)}
+            .home-center .v47-sound{grid-column:2;align-self:center;white-space:normal;overflow-wrap:anywhere;line-height:1.05}
+            .v38-timer-head button{min-height:21px}
+            .v38-watch-icon,.v38-watch-icon svg{height:21px}
+            .v38-timer-actions button{min-height:26px}
+          }
           @media(max-height:500px){.home-layout{height:auto;min-height:360px}.home-center{grid-template-rows:auto repeat(3,108px) 32px}}
           """)
               page.reload()
@@ -2150,7 +2161,7 @@ jobs:
                   page.evaluate("window.scrollTo(0,0);document.querySelector('main').scrollTop=0")
                   page.wait_for_timeout(150)
                   def geometry():
-                      return page.evaluate("""()=>{const r=e=>e.getBoundingClientRect();const tiles=[...document.querySelectorAll('.v49-actions button')];const cards=[...document.querySelectorAll('.v38-timer')];return {layout:r(document.querySelector('.home-layout')).toJSON(),center:r(document.querySelector('.home-center')).toJSON(),nav:r(document.querySelector('nav')).top,tools:r(document.querySelector('.v38-tools')).bottom,third:r(cards[2]).bottom,tileY:tiles.map(e=>r(e).top),tileH:tiles.map(e=>r(e).height),digits:cards.map(c=>{const d=c.querySelector('.digits'),a=c.querySelector('.v38-timer-actions'),n=c.querySelector('.v47-sound');return {font:parseFloat(getComputedStyle(d).fontSize),fit:d.scrollWidth<=d.clientWidth+1&&r(d).bottom<=r(n).top+1&&r(n).bottom<=r(a).top+1,actions:r(a).bottom<=r(c).bottom+1}})}}""")
+                      return page.evaluate("""()=>{const r=e=>e.getBoundingClientRect();const tiles=[...document.querySelectorAll('.v49-actions button')];const cards=[...document.querySelectorAll('.v38-timer')];return {layout:r(document.querySelector('.home-layout')).toJSON(),center:r(document.querySelector('.home-center')).toJSON(),nav:r(document.querySelector('nav')).top,tools:r(document.querySelector('.v38-tools')).bottom,third:r(cards[2]).bottom,tileY:tiles.map(e=>r(e).top),tileH:tiles.map(e=>r(e).height),digits:cards.map(c=>{const d=c.querySelector('.digits'),a=c.querySelector('.v38-timer-actions'),n=c.querySelector('.v47-sound');return {font:parseFloat(getComputedStyle(d).fontSize),fit:d.scrollWidth<=d.clientWidth+1&&(r(d).bottom<=r(n).top+1||r(d).right<=r(n).left+1)&&Math.max(r(d).bottom,r(n).bottom)<=r(a).top+1,actions:r(a).bottom<=r(c).bottom+1}})}}""")
                   g=geometry();print('NORMAL',w,h,g)
                   assert max(g['tileY'])-min(g['tileY'])<1 and min(g['tileH'])>=44
                   assert g['tools']<=g['nav']+1 and g['third']<=g['nav']+1,(w,h,g)
