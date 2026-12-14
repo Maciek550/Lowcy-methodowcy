@@ -2035,6 +2035,8 @@ jobs:
           }
           /* In landscape there is already vertical scrolling: keep large controls and put sound beside the digits. */
           @media(max-height:500px){
+            main:has(.home-layout){padding-bottom:var(--net-bottom,55px)!important;scroll-padding-bottom:var(--net-bottom,55px)}
+            .home-center .v38-tools button{scroll-margin-bottom:var(--net-bottom,55px)}
             .home-center .v38-timer{grid-template-columns:minmax(0,1fr) minmax(0,100px);grid-template-rows:auto minmax(0,1fr) auto}
             .home-center .v38-timer:has(.v38-legacy-mode){grid-template-rows:auto auto minmax(0,1fr) auto}
             .v38-timer-head,.v38-legacy-mode,.v38-timer-actions{grid-column:1/-1}
@@ -2094,7 +2096,8 @@ jobs:
                       assert all(min(c['button'])>=min(o['button'])+3 for c,o in zip(new['cards'],old['cards'])),(w,h,mode,old,new)
                       if h>500:assert new['tools']<=new['nav']+1,(w,h,mode,new)
                       assert all(abs(c['height']-o['height'])<=2 for c,o in zip(new['cards'],old['cards'])),(w,h,old,new)
-                      p.locator('[data-action=big]').tap()
+                      if h<=500:p.locator('[data-action=big]').evaluate("e=>e.scrollIntoView({block:'center',inline:'nearest'})")
+                      p.locator('[data-action=big]').tap(timeout=7000)
               p.set_viewport_size({'width':390,'height':760})
               first=cards.first
               p.evaluate("()=>{const t=state.timers[0];Object.assign(t,{duration:0,remaining:0,mode:'once',running:false,end:null,elapsed:0,started:null,cycles:0,limit:0,warned:false});save();render()}")
