@@ -52,7 +52,7 @@ function table(headers,rows,playerIndex=-1,placements=null){
   const result=playerIndex>=0&&headers.includes('Zawodnik');
   const placeValue=v=>{const s=String(v??'').trim().replace(/\.$/,'').toUpperCase();return ({I:1,II:2,III:3}[s]||(/^\d+$/.test(s)?Number(s):0));};
   const nameIndex=headers.findIndex(x=>/^(?:zawodnik|nazwisko(?: i imię(?: zawodnika)?)?|imię(?: i)? nazwisko|zawodowcy|amatorzy|juniorzy)$/i.test(x));
-  const placeHeaders=headers.map((x,i)=>({i,priority:/^(?:zajęte miejsce|miejsce (?:końcowe|ogólne|w zawodach|grand prix))$/i.test(x)?3:/^miejsce$/i.test(x)?2:/^miejsce (?:w sektorze|w turze|teamu|pkt\. ujemne)$/i.test(x)?1:0})).filter(x=>x.priority);
+  const placeHeaders=headers.map((x,i)=>({i,priority:/^(?:zajęte miejsce|miejsce (?:końcowe|ogólne|w zawodach|grand prix))$/i.test(x)?3:/^miejsce$/i.test(x)?2:/^miejsce (?:w sektorze|w podsektorze|w turze|teamu|pkt\. ujemne)$/i.test(x)?1:0})).filter(x=>x.priority);
   // Only use a column whose values agree with recorded places, never row order.
   const matches=i=>placements?rows.reduce((n,r,j)=>n+(placements[j]!=null&&placeValue(r[i])===placements[j]?1:0),0):0;
   placeHeaders.sort((a,b)=>matches(b.i)-matches(a.i)||b.priority-a.priority||a.i-b.i);

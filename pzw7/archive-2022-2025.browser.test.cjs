@@ -363,6 +363,28 @@ const mp19=await get('/api/results?event=archive-2019-02-24-national-podlodowe-l
 assert.deepEqual(mp19.sections[0].rows.map(r=>r.placing),[2,17,24,89,115]);
 const sea15=await get('/api/results?event=archive-2015-05-07-national-morskie');
 assert.equal(sea15.event.scope,'national');assert.deepEqual(sea15.sections[0].rows.map(r=>r.placing),[19,21,22,33,84,86]);
+for (const width of [634,390]) {
+  await page.setViewportSize({width,height:800});
+  await page.goto(base);await page.getByRole('button',{name:'Wyniki',exact:true}).click();
+  await page.locator('select[name=scope]').selectOption('district');
+  await page.locator('select[name=year]').selectOption('2014');
+  await page.locator('select[name=discipline]').selectOption('Spławik');
+  await page.getByRole('button',{name:'Spławikowe Mistrzostwa Okręgu Mazowieckiego – Wykrot, II tura',exact:true}).click();
+  const wykrot=page.locator('.result-section').filter({has:page.getByRole('heading',{name:'Tura 2 – opublikowane miejsca w podsektorach',exact:true})});
+  const cyk=wykrot.locator('tbody tr').filter({hasText:'Mariusz Cykała'});
+  assert.deepEqual(await cyk.locator('td').allTextContents(),['2','Mariusz Cykała','E','3']);
+  assert.equal(await cyk.locator('td:first-child .medal-2').count(),1);
+  assert.equal(await cyk.locator('td:nth-child(2) .place-medal').count(),0);
+  for(const word of ['podsektorze','karne']) {
+    const split=await wykrot.locator('th .column-label').filter({hasText:word}).evaluate((el,word)=>{
+      const t=el.firstChild,start=t.textContent.indexOf(word),r=document.createRange();
+      r.setStart(t,start);r.setEnd(t,start+word.length);
+      return r.getClientRects().length;
+    },word);
+    assert.equal(split,1,word+' must be on one line at '+width);
+  }
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+}
 await browser.close();browser=null;await new Promise(r=>app.server.close(r));app.db.close();app=createApp(opts);
 const zeCheck=app.db.prepare("SELECT v.placing,a.cells_json FROM pzw7_player_results v JOIN pzw7_archive_section_rows a ON a.player_id=v.player_id AND a.event_id=v.event_id AND a.round_key=v.round_key WHERE v.event_id=? AND v.round_key='overall' AND v.player_id IN (?,?) ORDER BY a.seq").all(zeId,dom15.player_id,jon15.player_id);
 assert.deepEqual(zeCheck.map(r=>[r.placing,JSON.parse(r.cells_json)[1]]),[[8,'Domagała Ernest'],[9,'Joński Grzegorz']]);
