@@ -41597,6 +41597,406 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2013-okreg-darlowko-morskie-gpx-roczna",
+      "event_date": "2013",
+      "title": "Morskie Grand Prix Okręgu Mazowieckiego 2013 – klasyfikacja roczna",
+      "venue": "",
+      "discipline": "Morskie",
+      "source_url": "https://pzw7.ompzw.pl/artykul/2013-morskie-grand-prix-okregu-mazowieckiego",
+      "gp": false,
+      "note": "Lokaty roczne i składy drużyn zgodne z relacją Koła; niezależne od klasyfikacji samych zawodów w Darłówku.",
+      "sections": [
+        {
+          "label": "Klasyfikacja indywidualna – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr Kozak",
+              "round_key": "overall",
+              "placing": 5,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "5",
+                "Piotr Kozak"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "Piotr Nowakowski",
+              "round_key": "overall",
+              "placing": 9,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "9",
+                "Piotr Nowakowski"
+              ]
+            },
+            {
+              "first_name": "Bartłomiej",
+              "last_name": "Szostakiewicz",
+              "source": "Bartłomiej Szostakiewicz",
+              "round_key": "overall",
+              "placing": 10,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "10",
+                "Bartłomiej Szostakiewicz"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "Michejasz Kujanek",
+              "round_key": "overall",
+              "placing": 11,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "11",
+                "Michejasz Kujanek"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Jacek Dorant",
+              "round_key": "overall",
+              "placing": 16,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "16",
+                "Jacek Dorant"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Zdanewicz",
+              "source": "Paweł Zdanewicz",
+              "round_key": "overall",
+              "placing": 22,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "22",
+                "Paweł Zdanewicz"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Klasyfikacja drużynowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Drużyna"
+          ],
+          "rows": [
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "Michejasz Kujanek",
+              "round_key": "team",
+              "placing": 3,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "3",
+                "Michejasz Kujanek",
+                "Koło nr 7 Warszawa Ochota"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Jacek Dorant",
+              "round_key": "team",
+              "placing": 3,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "3",
+                "Jacek Dorant",
+                "Koło nr 7 Warszawa Ochota"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr Kozak",
+              "round_key": "team",
+              "placing": 3,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "3",
+                "Piotr Kozak",
+                "Koło nr 7 Warszawa Ochota"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "Piotr Nowakowski",
+              "round_key": "team",
+              "placing": 4,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "4",
+                "Piotr Nowakowski",
+                "Koło nr 7 Warszawa Ochota"
+              ]
+            },
+            {
+              "first_name": "Bartłomiej",
+              "last_name": "Szostakiewicz",
+              "source": "Bartłomiej Szostakiewicz",
+              "round_key": "team",
+              "placing": 4,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "4",
+                "Bartłomiej Szostakiewicz",
+                "Koło nr 7 Warszawa Ochota"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Zdanewicz",
+              "source": "Paweł Zdanewicz",
+              "round_key": "team",
+              "placing": 4,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "4",
+                "Paweł Zdanewicz",
+                "Koło nr 7 Warszawa Ochota"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2011-rozan-okreg-spinning",
+      "event_date": "2011",
+      "title": "Okręgowe zawody spinningowe na Narwi – Różan 2011",
+      "venue": "Narew – okolice Różana",
+      "discipline": "Spinning",
+      "source_url": "https://pzw7.ompzw.pl/artykul/2011-okregowe-spinningowe",
+      "gp": false,
+      "note": "Wyciąg z opublikowanej relacji. Data dzienna i wagi niepodane. Brak połowu bez opublikowanej lokaty pominięto.",
+      "sections": [
+        {
+          "label": "Seniorzy – sektor A",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Marcin",
+              "last_name": "Lisowski",
+              "source": "Marcin Lisowski",
+              "round_key": "T1",
+              "placing": 1,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "1",
+                "Marcin Lisowski"
+              ]
+            },
+            {
+              "first_name": "Halina",
+              "last_name": "Michalska",
+              "source": "Halina Michalska",
+              "round_key": "T1",
+              "placing": 17,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "17",
+                "Halina Michalska"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel Sobczak",
+              "round_key": "T1",
+              "placing": 18,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "18",
+                "Daniel Sobczak"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – sektor B",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Jan Frąckiewicz",
+              "round_key": "T1",
+              "placing": 1,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "1",
+                "Jan Frąckiewicz"
+              ]
+            },
+            {
+              "first_name": "Michał",
+              "last_name": "Fijałkowski",
+              "source": "Michał Fijałkowski",
+              "round_key": "T1",
+              "placing": 8,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "8",
+                "Michał Fijałkowski"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – sektor C",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Remigiusz Tyszkiewicz",
+              "round_key": "T1",
+              "placing": 17,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "17",
+                "Remigiusz Tyszkiewicz"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy",
+          "headers": [
+            "Miejsce",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Artur",
+              "last_name": "Prokopowicz",
+              "source": "Artur Prokopowicz",
+              "round_key": "overall",
+              "placing": 5,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "5",
+                "Artur Prokopowicz"
+              ]
+            },
+            {
+              "first_name": "Mariusz",
+              "last_name": "Cykała",
+              "source": "Mariusz Cykała",
+              "round_key": "overall",
+              "placing": 6,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "6",
+                "Mariusz Cykała"
+              ]
+            },
+            {
+              "first_name": "Mateusz",
+              "last_name": "Gontarczyk",
+              "source": "Mateusz Gontarczyk",
+              "round_key": "overall",
+              "placing": 8,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "8",
+                "Mateusz Gontarczyk"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
