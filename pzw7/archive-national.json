@@ -1,0 +1,1010 @@
+{
+  "events": [
+    {
+      "id": "archive-2024-01-26-national-podlodowe",
+      "event_date": "2024-01-26",
+      "title": "Podlodowe Mistrzostwa Polski – Rospuda (26–28.01.2024)",
+      "discipline": "Podlodowe",
+      "venue": "Jezioro Rospuda",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2024/01/31/vdmga6/podlodowe-wyniki.pdf",
+      "note": "Wyciąg z opublikowanego protokołu, tylko potwierdzeni zawodnicy Koła nr 7. Zachowano klasyfikację końcową i miejsca w sektorach obu tur. Rok i daty sprawdzono w opublikowanej klasyfikacji GKS: https://gks.pzw.pl/uploaded_files/1741233581_1741159425klasyfikacja-do-kadry-podlodowej-2024-2025rok.pdf.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Sektor",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "overall",
+              "placing": 7,
+              "weight_g": 5265,
+              "points": 8,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "7",
+                "Maciej Fabisiak",
+                "C / C",
+                "5265",
+                "8"
+              ]
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "PYKAŁO Rafał",
+              "round_key": "overall",
+              "placing": 17,
+              "weight_g": 5695,
+              "points": 13,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "17",
+                "Rafał Pykało",
+                "C / A",
+                "5695",
+                "13"
+              ]
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "MIŁOŃSKI Kamil",
+              "round_key": "overall",
+              "placing": 36,
+              "weight_g": 2110,
+              "points": 23,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "36",
+                "Kamil Miłoński",
+                "A / A",
+                "2110",
+                "23"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Sektor",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "PYKAŁO Rafał",
+              "round_key": "T1",
+              "placing": 1,
+              "weight_g": 4820,
+              "points": 1,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "1",
+                "Rafał Pykało",
+                "C",
+                "4820",
+                "1"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "T1",
+              "placing": 7,
+              "weight_g": 2590,
+              "points": 7,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "7",
+                "Maciej Fabisiak",
+                "C",
+                "2590",
+                "7"
+              ]
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "MIŁOŃSKI Kamil",
+              "round_key": "T1",
+              "placing": 15,
+              "weight_g": 945,
+              "points": 15,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "15",
+                "Kamil Miłoński",
+                "A",
+                "945",
+                "15"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Sektor",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "T2",
+              "placing": 1,
+              "weight_g": 2675,
+              "points": 1,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "1",
+                "Maciej Fabisiak",
+                "C",
+                "2675",
+                "1"
+              ]
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "MIŁOŃSKI Kamil",
+              "round_key": "T2",
+              "placing": 8,
+              "weight_g": 1165,
+              "points": 8,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "8",
+                "Kamil Miłoński",
+                "A",
+                "1165",
+                "8"
+              ]
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "PYKAŁO Rafał",
+              "round_key": "T2",
+              "placing": 12,
+              "weight_g": 875,
+              "points": 12,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "12",
+                "Rafał Pykało",
+                "A",
+                "875",
+                "12"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2025-02-28-national-podlodowe",
+      "event_date": "2025-02-28",
+      "title": "Podlodowe Mistrzostwa Polski – Siemianówka (28.02–2.03.2025)",
+      "discipline": "Podlodowe",
+      "venue": "Zalew Siemianówka",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2025/03/03/fvvjal/calosc.pdf",
+      "note": "Wyciąg z opublikowanego protokołu, tylko zawodnicy potwierdzeni jako Koło nr 7 po pełnym imieniu i nazwisku. W turach pokazano miejsca w sektorach według protokołu.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Sektor",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "PYKAŁO Rafał",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": 4850,
+              "points": 6,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "3",
+                "Rafał Pykało",
+                "A / A",
+                "4850",
+                "6"
+              ]
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "MIŁOŃSKI Kamil",
+              "round_key": "overall",
+              "placing": 5,
+              "weight_g": 5715,
+              "points": 8,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "5",
+                "Kamil Miłoński",
+                "B / C",
+                "5715",
+                "8"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "overall",
+              "placing": 14,
+              "weight_g": 3135,
+              "points": 14,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "14",
+                "Maciej Fabisiak",
+                "B / A",
+                "3135",
+                "14"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Sektor",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "MIŁOŃSKI Kamil",
+              "round_key": "T1",
+              "placing": 2,
+              "weight_g": 3900,
+              "points": 2,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "2",
+                "Kamil Miłoński",
+                "B",
+                "3900",
+                "2"
+              ]
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "PYKAŁO Rafał",
+              "round_key": "T1",
+              "placing": 4,
+              "weight_g": 2760,
+              "points": 4,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "4",
+                "Rafał Pykało",
+                "A",
+                "2760",
+                "4"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "T1",
+              "placing": 4,
+              "weight_g": 2365,
+              "points": 4,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "4",
+                "Maciej Fabisiak",
+                "B",
+                "2365",
+                "4"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Sektor",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "PYKAŁO Rafał",
+              "round_key": "T2",
+              "placing": 2,
+              "weight_g": 2090,
+              "points": 2,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "2",
+                "Rafał Pykało",
+                "A",
+                "2090",
+                "2"
+              ]
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "MIŁOŃSKI Kamil",
+              "round_key": "T2",
+              "placing": 6,
+              "weight_g": 1815,
+              "points": 6,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "6",
+                "Kamil Miłoński",
+                "C",
+                "1815",
+                "6"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "T2",
+              "placing": 10,
+              "weight_g": 770,
+              "points": 10,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "10",
+                "Maciej Fabisiak",
+                "A",
+                "770",
+                "10"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2026-02-06-national-podlodowe",
+      "event_date": "2026-02-06",
+      "title": "Podlodowe Mistrzostwa Polski – I edycja, Siemianówka (6–8.02.2026)",
+      "discipline": "Podlodowe",
+      "venue": "Zalew Siemianówka",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/uploaded_files/1770685263_1770631254wyniki-siemianowka.pdf",
+      "note": "Wyłącznie zawodnicy potwierdzeni w wynikach Koła nr 7 z sezonu 2026. Wynik edycji to nie jest całościowa klasyfikacja mistrzostw. Potwierdzenie przynależności: https://pzw7.ompzw.pl/news/podlodowe-mistrzostwa-kola-nr-7 oraz https://om.pzw.pl/brepo/panel_repo/2026/03/03/tfykjp/wyniki-koncowe.pdf. W protokole etapu jest literówka w nazwisku Kamila Miłońskiego; prawidłowy zapis, miejsce i wagę potwierdza klasyfikacja łączna GKS.",
+      "sections": [
+        {
+          "label": "Wynik edycji – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "PYKAŁO Rafał",
+              "round_key": "overall",
+              "placing": 13,
+              "weight_g": 1535,
+              "points": 12,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "13",
+                "Rafał Pykało",
+                "1535",
+                "12"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "overall",
+              "placing": 20,
+              "weight_g": 1935,
+              "points": 15,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "20",
+                "Maciej Fabisiak",
+                "1935",
+                "15"
+              ]
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "MIŁOŃMSKI Kamil",
+              "round_key": "overall",
+              "placing": 46,
+              "weight_g": 340,
+              "points": 25,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "46",
+                "Kamil Miłoński",
+                "340",
+                "25"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "SKWARSKI Sebastian",
+              "round_key": "overall",
+              "placing": 66,
+              "weight_g": 45,
+              "points": 31,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "66",
+                "Sebastian Skwarski",
+                "45",
+                "31"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Sektor lub stanowisko",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "PYKAŁO Rafał",
+              "round_key": "T1",
+              "placing": 14,
+              "weight_g": 915,
+              "points": 4,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "14",
+                "Rafał Pykało",
+                "B34",
+                "915",
+                "4"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "T1",
+              "placing": 55,
+              "weight_g": 215,
+              "points": 14,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "55",
+                "Maciej Fabisiak",
+                "A3",
+                "215",
+                "14"
+              ]
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "MIŁOŃMSKI Kamil",
+              "round_key": "T1",
+              "placing": 70,
+              "weight_g": 85,
+              "points": 19,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "70",
+                "Kamil Miłoński",
+                "C63",
+                "85",
+                "19"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "SKWARSKI Sebastian",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": 0,
+              "points": 22.5,
+              "point_label": "Punkty sektorowe",
+              "note": "Nieklasyfikowany w turze",
+              "cells": [
+                "NK",
+                "Sebastian Skwarski",
+                "C61",
+                "0",
+                "22,5"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Sektor lub stanowisko",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "T2",
+              "placing": 2,
+              "weight_g": 1720,
+              "points": 1,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "2",
+                "Maciej Fabisiak",
+                "C3",
+                "1720",
+                "1"
+              ]
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "MIŁOŃMSKI Kamil",
+              "round_key": "T2",
+              "placing": 22,
+              "weight_g": 255,
+              "points": 6,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "22",
+                "Kamil Miłoński",
+                "C63",
+                "255",
+                "6"
+              ]
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "PYKAŁO Rafał",
+              "round_key": "T2",
+              "placing": 29,
+              "weight_g": 620,
+              "points": 8,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "29",
+                "Rafał Pykało",
+                "A34",
+                "620",
+                "8"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "SKWARSKI Sebastian",
+              "round_key": "T2",
+              "placing": 32,
+              "weight_g": 45,
+              "points": 8.5,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "32",
+                "Sebastian Skwarski",
+                "D61",
+                "45",
+                "8,5"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2026-02-20-national-podlodowe",
+      "event_date": "2026-02-20",
+      "title": "Podlodowe Mistrzostwa Polski – II edycja, Rożnów (20–22.02.2026)",
+      "discipline": "Podlodowe",
+      "venue": "Zalew Rożnowski",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/uploaded_files/1771878798_1771846645ii-edycja-mp-podlodowe-nowy-sacz.pdf",
+      "note": "Wyłącznie zawodnicy potwierdzeni w wynikach Koła nr 7 z sezonu 2026. Wynik edycji to nie jest całościowa klasyfikacja mistrzostw. Potwierdzenie przynależności: https://pzw7.ompzw.pl/news/podlodowe-mistrzostwa-kola-nr-7 oraz https://om.pzw.pl/brepo/panel_repo/2026/03/03/tfykjp/wyniki-koncowe.pdf. Termin 20–22.02.2026 pochodzi z oficjalnej relacji GKS: https://gks.pzw.pl/szczegoly-artykulu/relacja-z-ii-edycji-podlodowych-mistrzostw-polski-pzw-2026-okreg-pzw-w-nowym-saczu-miejsce-zalew-roznowski_yX64bJaa45rOHYt5KWtp.",
+      "sections": [
+        {
+          "label": "Wynik edycji – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "MIŁOŃSKI KAMIL",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": 1800,
+              "points": 6,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "3",
+                "Kamil Miłoński",
+                "1800",
+                "6"
+              ]
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "PYKAŁO RAFAŁ",
+              "round_key": "overall",
+              "placing": 11,
+              "weight_g": 2165,
+              "points": 11,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "11",
+                "Rafał Pykało",
+                "2165",
+                "11"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK MACIEJ",
+              "round_key": "overall",
+              "placing": 50,
+              "weight_g": 490,
+              "points": 30,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "50",
+                "Maciej Fabisiak",
+                "490",
+                "30"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Sektor lub stanowisko",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "PYKAŁO RAFAŁ",
+              "round_key": "T1",
+              "placing": 2,
+              "weight_g": 705,
+              "points": 1,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "2",
+                "Rafał Pykało",
+                "C",
+                "705",
+                "1"
+              ]
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "MIŁOŃSKI KAMIL",
+              "round_key": "T1",
+              "placing": 12,
+              "weight_g": 290,
+              "points": 4,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "12",
+                "Kamil Miłoński",
+                "B",
+                "290",
+                "4"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK MACIEJ",
+              "round_key": "T1",
+              "placing": 31,
+              "weight_g": 135,
+              "points": 11,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "31",
+                "Maciej Fabisiak",
+                "C",
+                "135",
+                "11"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Sektor lub stanowisko",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "MIŁOŃSKI KAMIL",
+              "round_key": "T2",
+              "placing": 6,
+              "weight_g": 1510,
+              "points": 2,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "6",
+                "Kamil Miłoński",
+                "A",
+                "1510",
+                "2"
+              ]
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "PYKAŁO RAFAŁ",
+              "round_key": "T2",
+              "placing": 28,
+              "weight_g": 1460,
+              "points": 10,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "28",
+                "Rafał Pykało",
+                "B",
+                "1460",
+                "10"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK MACIEJ",
+              "round_key": "T2",
+              "placing": 56,
+              "weight_g": 355,
+              "points": 19,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "56",
+                "Maciej Fabisiak",
+                "A",
+                "355",
+                "19"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2026-02-22-national-podlodowe-laczna",
+      "event_date": "2026-02-22",
+      "title": "Podlodowe Mistrzostwa Polski 2026 – klasyfikacja łączna",
+      "discipline": "Podlodowe",
+      "venue": "Siemianówka i Zalew Rożnowski",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/uploaded_files/1771816799_1771770110mp-2026-obrocony.pdf",
+      "note": "Klasyfikacja łączna dwóch edycji, tylko zawodnicy potwierdzeni jako Koło nr 7. Zachowano oryginalne miejsca GKS. Sebastian Skwarski ma w zestawieniu łącznym wynik edycji II 0 g / 48 pkt; nie ma go w osobnym protokole tej edycji.",
+      "sections": [
+        {
+          "label": "Klasyfikacja łączna – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "I edycja – miejsce",
+            "I edycja [g]",
+            "I edycja [pkt sekt.]",
+            "II edycja – miejsce",
+            "II edycja [g]",
+            "II edycja [pkt sekt.]",
+            "Suma [g]",
+            "Suma [pkt sekt.]"
+          ],
+          "rows": [
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "PYKAŁO RAFAŁ",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": 3700,
+              "points": 23,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "4",
+                "Rafał Pykało",
+                "13",
+                "1535",
+                "12",
+                "11",
+                "2165",
+                "11",
+                "3700",
+                "23"
+              ]
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "MIŁOŃSKI KAMIL",
+              "round_key": "overall",
+              "placing": 10,
+              "weight_g": 2140,
+              "points": 31,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "10",
+                "Kamil Miłoński",
+                "46",
+                "340",
+                "25",
+                "3",
+                "1800",
+                "6",
+                "2140",
+                "31"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK MACIEJ",
+              "round_key": "overall",
+              "placing": 32,
+              "weight_g": 2425,
+              "points": 45,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "32",
+                "Maciej Fabisiak",
+                "20",
+                "1935",
+                "15",
+                "50",
+                "490",
+                "30",
+                "2425",
+                "45"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "SKWARSKI SEBASTIAN",
+              "round_key": "overall",
+              "placing": 83,
+              "weight_g": 45,
+              "points": 79,
+              "point_label": "Suma punktów sektorowych",
+              "note": "Klasyfikacja łączna przypisuje 48 pkt i 68. miejsce edycji II; zawodnika nie ma w osobnym protokole tej edycji.",
+              "cells": [
+                "83",
+                "Sebastian Skwarski",
+                "66",
+                "45",
+                "31",
+                "68",
+                "0",
+                "48",
+                "45",
+                "79"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
