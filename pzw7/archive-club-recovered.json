@@ -6161,6 +6161,302 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2016-06-05-szczesliwickie-dzien-dziecka",
+      "event_date": "2016-06-05",
+      "title": "Dzień Dziecka – zawody spławikowe na Szczęśliwicach",
+      "discipline": "Spławik",
+      "venue": "Jeziorko Szczęśliwickie",
+      "gp": false,
+      "source_url": "https://pzw7.ompzw.pl/artykul/2016-zawody-z-okazji-dnia-dziecka-05-06-2016-r",
+      "note": "Koło nr 7 opublikowało wyniki 26 zawodników w trzech kategoriach i wynik największej ryby. Zachowano oryginalną kolejność, miejsca i zapis nazwisk z relacji. Tabele nie są powiązane z profilami zawodników.",
+      "sections": [],
+      "open_sections": [
+        {
+          "label": "Kategoria do 6 lat",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "1",
+                "Lipska Asia",
+                "1705"
+              ],
+              "placing": 1,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "2",
+                "Kabzia Kacper",
+                "865"
+              ],
+              "placing": 2,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "3",
+                "Burzyński Jan",
+                "790"
+              ],
+              "placing": 3,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "4",
+                "Srebnik Bartosz",
+                "645"
+              ],
+              "placing": 4,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "5",
+                "Koper Bartek",
+                "595"
+              ],
+              "placing": 5,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "6",
+                "Kalinowski Konrad",
+                "560"
+              ],
+              "placing": 6,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "7",
+                "Kalinowski Wiktor",
+                "560"
+              ],
+              "placing": 7,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "8",
+                "Dębski Szynon",
+                "350"
+              ],
+              "placing": 8,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "9",
+                "Chudziej Adam",
+                "260"
+              ],
+              "placing": 9,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "10",
+                "Kołakowska Nadia",
+                "230"
+              ],
+              "placing": 10,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "11",
+                "Brych Tristan",
+                "175"
+              ],
+              "placing": 11,
+              "player_id": null
+            }
+          ]
+        },
+        {
+          "label": "Kategoria 7–12 lat",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "1",
+                "Mackiewicz Piotr",
+                "2050"
+              ],
+              "placing": 1,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "2",
+                "Fabisiak Zofia",
+                "2000"
+              ],
+              "placing": 2,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "3",
+                "Domańska Natalia",
+                "930"
+              ],
+              "placing": 3,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "4",
+                "Brych Dominik",
+                "900"
+              ],
+              "placing": 4,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "5",
+                "Seń Amelia",
+                "585"
+              ],
+              "placing": 5,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "6",
+                "Latek Bartek",
+                "540"
+              ],
+              "placing": 6,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "7",
+                "Seń Maria",
+                "440"
+              ],
+              "placing": 7,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "8",
+                "Brych Róża",
+                "55"
+              ],
+              "placing": 8,
+              "player_id": null
+            }
+          ]
+        },
+        {
+          "label": "Kategoria powyżej 12 lat",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "1",
+                "Lipski Jakub",
+                "920"
+              ],
+              "placing": 1,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "2",
+                "Lipska Aleksandra",
+                "880"
+              ],
+              "placing": 2,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "3",
+                "Kubiak Maciej",
+                "755"
+              ],
+              "placing": 3,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "4",
+                "Domański Adrian",
+                "560"
+              ],
+              "placing": 4,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "5",
+                "Domański Konrad",
+                "450"
+              ],
+              "placing": 5,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "6",
+                "Ptasińska Karolina",
+                "325"
+              ],
+              "placing": 6,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "7",
+                "Lipowska Nina",
+                "310"
+              ],
+              "placing": 7,
+              "player_id": null
+            }
+          ]
+        },
+        {
+          "label": "Największa ryba",
+          "headers": [
+            "Zawodnik",
+            "Gatunek",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Mackiewicz Piotr",
+                "Leszcz",
+                "310"
+              ],
+              "placing": null,
+              "player_id": null
+            }
+          ]
+        }
+      ]
     }
   ]
 }

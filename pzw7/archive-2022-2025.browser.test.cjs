@@ -25,6 +25,12 @@ await page.getByRole('heading',{name:'Klasyfikacja końcowa – otwarta',exact:t
 assert.equal(await page.locator('main tbody tr').count(),84);
 assert.equal((await page.locator('main table').first().locator('tbody tr').nth(7).locator('td').nth(1).textContent()).trim(),'Marcin wims');
 await page.goto(base);await page.getByRole('button',{name:'Wyniki',exact:true}).click();
+await page.locator('select[name=year]').selectOption('2016');
+await page.getByRole('button',{name:'Dzień Dziecka – zawody spławikowe na Szczęśliwicach',exact:true}).click();
+await page.getByRole('heading',{name:'Największa ryba',exact:true}).waitFor();
+assert.equal(await page.locator('main tbody tr').count(),27);
+assert.match(await page.locator('main table').first().textContent(),/Dębski Szynon/);
+await page.goto(base);await page.getByRole('button',{name:'Wyniki',exact:true}).click();
 await page.locator('select[name=year]').selectOption('2022');await page.locator('select[name=discipline]').selectOption('Spławik');
 const buttons=page.getByRole('button',{name:'Otwórz wyniki',exact:true});assert.equal(await buttons.count(),4);
 await page.getByRole('button',{name:'Spławikowe Mistrzostwa Koła nr 7 – Kanał Grunwaldzki',exact:true}).click();
