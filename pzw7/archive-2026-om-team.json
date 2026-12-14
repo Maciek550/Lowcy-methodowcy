@@ -8801,6 +8801,335 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2015-06-05-lesko-okreg-mucha-mo",
+      "event_date": "2015-06-05",
+      "title": "Muchowe Mistrzostwa Okręgu Mazowieckiego – Lesko (5–7.06.2015)",
+      "discipline": "Mucha",
+      "venue": "Lesko, San",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-3642.pdf#page=59",
+      "gp": false,
+      "note": "Wyciąg wyników Koła nr 7 z oficjalnej relacji Okręgu, niepełny protokół zawodów.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – wyniki Koła nr 7 opublikowane w relacji",
+          "headers": [
+            "Miejsce",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Jakub Ludwiniak",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "3",
+                "Jakub Ludwiniak"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2016-04-08-darlowo-okreg-morskie-mo",
+      "event_date": "2016-04-08",
+      "title": "X Morskie Mistrzostwa Okręgu Mazowieckiego – Darłowo (8–10.04.2016)",
+      "discipline": "Morskie",
+      "venue": "Bałtyk – Darłowo",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-1528.pdf#page=4",
+      "gp": false,
+      "note": "Wyciąg wyników Koła nr 7 z oficjalnej relacji Okręgu, niepełny protokół zawodów. Relacja podaje punkty i liczbę ryb, bez masy.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – wyniki Koła nr 7 opublikowane w relacji",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "first_name": "Marcin",
+              "last_name": "Seń",
+              "source": "Marcin Seń",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": 4,
+              "point_label": "Punkty klasyfikacji",
+              "note": "",
+              "cells": [
+                "3",
+                "Marcin Seń",
+                "4",
+                "28"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kabzia",
+              "source": "Paweł Kabzia",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": null,
+              "points": 5,
+              "point_label": "Punkty klasyfikacji",
+              "note": "",
+              "cells": [
+                "4",
+                "Paweł Kabzia",
+                "5",
+                "22"
+              ]
+            },
+            {
+              "first_name": "Łukasz",
+              "last_name": "Nowakowski",
+              "source": "Łukasz Nowakowski",
+              "round_key": "overall",
+              "placing": 5,
+              "weight_g": null,
+              "points": 6,
+              "point_label": "Punkty klasyfikacji",
+              "note": "",
+              "cells": [
+                "5",
+                "Łukasz Nowakowski",
+                "6",
+                "28"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr Kozak",
+              "round_key": "overall",
+              "placing": 6,
+              "weight_g": null,
+              "points": 6,
+              "point_label": "Punkty klasyfikacji",
+              "note": "",
+              "cells": [
+                "6",
+                "Piotr Kozak",
+                "6",
+                "27"
+              ]
+            }
+          ]
+        }
+      ],
+      "open_sections": [
+        {
+          "label": "Klasyfikacja drużynowa – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Koło nr 7 Warszawa Ochota II",
+                "21",
+                "73"
+              ]
+            },
+            {
+              "placing": 6,
+              "player_id": null,
+              "cells": [
+                "6",
+                "Koło nr 7 Warszawa Ochota I",
+                "31",
+                "57"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2016-lesko-okreg-mucha-mo",
+      "event_date": "2016",
+      "title": "Muchowe Mistrzostwa Okręgu Mazowieckiego 2016 – Lesko",
+      "discipline": "Mucha",
+      "venue": "San i Zalew Myczkowski",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-1528.pdf#page=4",
+      "gp": false,
+      "note": "Wyciąg wyników Koła nr 7 z oficjalnej relacji Okręgu, niepełny protokół zawodów. Bez ustalania daty dziennej: Informator podaje 27–28 maja; sprawozdanie Okręgu z tym samym podium podaje 16–18 czerwca (https://ompzw.pl/files/filesfile/1/file-3642.pdf#page=60).",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – wyniki Koła nr 7 opublikowane w relacji",
+          "headers": [
+            "Miejsce",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Marek Krawiecki",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "4",
+                "Marek Krawiecki"
+              ]
+            },
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Jakub Ludwiniak",
+              "round_key": "overall",
+              "placing": 6,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "6",
+                "Jakub Ludwiniak"
+              ]
+            }
+          ]
+        }
+      ],
+      "open_sections": [
+        {
+          "label": "Klasyfikacja drużynowa – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Skład"
+          ],
+          "rows": [
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Koło nr 7 Warszawa Ochota",
+                "Marek Krawiecki, Jakub Ludwiniak"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2018-05-19-zeranski-okreg-gruntowe-mo",
+      "event_date": "2018-05-19",
+      "title": "I Gruntowe Mistrzostwa Okręgu Mazowieckiego (19–20.05.2018)",
+      "discipline": "Gruntowe",
+      "venue": "Kanał Żerański",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-4410.pdf#page=5",
+      "gp": false,
+      "note": "Wyciąg wyników Koła nr 7 z oficjalnej relacji Okręgu, niepełny protokół zawodów.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – wyniki Koła nr 7 opublikowane w relacji",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Waga [g]",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej Fabisiak",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": 7835,
+              "points": 3,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "2",
+                "Maciej Fabisiak",
+                "7835",
+                "3"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2018-06-01-san-okreg-mucha-mo",
+      "event_date": "2018-06-01",
+      "title": "Muchowe Mistrzostwa Okręgu Mazowieckiego – San (1–2.06.2018)",
+      "discipline": "Mucha",
+      "venue": "San",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-4410.pdf#page=5",
+      "gp": false,
+      "note": "Wyciąg wyników Koła nr 7 z oficjalnej relacji Okręgu, niepełny protokół zawodów.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – wyniki Koła nr 7 opublikowane w relacji",
+          "headers": [
+            "Miejsce",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Andrzej",
+              "last_name": "Ołubiec",
+              "source": "Andrzej Ołubiec",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "3",
+                "Andrzej Ołubiec"
+              ]
+            }
+          ]
+        }
+      ],
+      "open_sections": [
+        {
+          "label": "Klasyfikacja drużynowa – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Skład"
+          ],
+          "rows": [
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Koło nr 7 Warszawa Ochota",
+                "Marek Krawiecki, Leszek Mularczyk, Andrzej Ołubiec"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
