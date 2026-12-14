@@ -2141,7 +2141,7 @@ jobs:
               assert call(admin,'status',{'name':'fabio35@wp.pl','status':'blocked'}).ok
               denied=call(owner,'event',event);assert denied.status in (401,403),denied.status
               assert owner.request.get(api+'state').json()['user'] is None
-              assert not any(e['name']==event['name'] for e in admin.request.get(api+'state').json()['events'].values())
+              remaining=admin.request.get(api+'state').json()['events'];assert not any(e['name']==event['name'] for e in (remaining.values() if isinstance(remaining,dict) else remaining))
               print('PASS V63: owner manages two-round events without account switch; ordinary user and owner denied other admin operations; block revokes access; catch data retained')
               browser.close()
           PY
