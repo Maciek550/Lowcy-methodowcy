@@ -23,7 +23,7 @@ await page.locator('select[name=year]').selectOption('2026');
 await page.getByRole('button',{name:'Lasomin – Method Feeder, klasyfikacja otwarta',exact:true}).click();
 await page.getByRole('heading',{name:'Klasyfikacja końcowa – otwarta',exact:true}).waitFor();
 assert.equal(await page.locator('main tbody tr').count(),84);
-assert.equal(await page.getByText('Marcin wims',{exact:true}).count(),3);
+assert.equal((await page.locator('main table').first().locator('tbody tr').nth(7).locator('td').nth(1).textContent()).trim(),'Marcin wims');
 await page.goto(base);await page.getByRole('button',{name:'Wyniki',exact:true}).click();
 await page.locator('select[name=year]').selectOption('2022');await page.locator('select[name=discipline]').selectOption('Spławik');
 const buttons=page.getByRole('button',{name:'Otwórz wyniki',exact:true});assert.equal(await buttons.count(),4);
@@ -183,7 +183,7 @@ for(const [good,bad] of pairs){
  assert.equal(b.length,0,bad.join(' '));assert(a.length<=1,good.join(' '));
 }
 for(const last of ['Koper','Komar'])assert.equal(app.db.prepare("SELECT count(*) n FROM pzw7_players WHERE first_name='Marek' AND last_name=?").get(last).n,1);
-for(const e of source.events){const v=await get('/api/results?event='+e.id);for(const section of v.sections)for(const r of section.rows){const p=app.db.prepare('SELECT first_name,last_name FROM pzw7_players WHERE id=?').get(r.player_id);const expected=names.approvedDisplay(r.cells,p.first_name,p.last_name);if(expected)assert.deepEqual(r.display_cells,expected);}}
+for(const e of source.events){const v=await get('/api/results?event='+e.id);for(const section of v.sections)for(const r of section.rows){if(r.player_id===null){assert(e.open_sections);assert.equal(r.display_cells,undefined);continue;}const p=app.db.prepare('SELECT first_name,last_name FROM pzw7_players WHERE id=?').get(r.player_id);const expected=names.approvedDisplay(r.cells,p.first_name,p.last_name);if(expected)assert.deepEqual(r.display_cells,expected);}}
 for(const c of source.classifications){const v=await get('/api/gp?year='+c.year+'&discipline='+encodeURIComponent(c.discipline)),t=v.archive.find(x=>x.id===c.id);for(const r of t.rows){if(!r.player_id)continue;const p=app.db.prepare('SELECT first_name,last_name FROM pzw7_players WHERE id=?').get(r.player_id);const expected=names.approvedDisplay(r.cells,p.first_name,p.last_name);if(expected)assert.deepEqual(r.display_cells,expected);}}
 const g=app.db.prepare("SELECT id FROM pzw7_players WHERE first_name='Marek' AND last_name='Srebnik'").get().id;
 const old=app.db.prepare("SELECT * FROM pzw7_historical_result WHERE player_id=? AND source_name LIKE '%Srebrnik%' LIMIT 1").get(g);

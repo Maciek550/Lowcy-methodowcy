@@ -2281,7 +2281,7 @@
         {
           "label": "Tura 1 – sektor A",
           "headers": [
-            "Miejsce sekt.",
+            "Miejsce w sektorze",
             "Zawodnik",
             "Stan.",
             "Waga [g]",
@@ -2402,7 +2402,7 @@
         {
           "label": "Tura 1 – sektor B",
           "headers": [
-            "Miejsce sekt.",
+            "Miejsce w sektorze",
             "Zawodnik",
             "Stan.",
             "Waga [g]",
@@ -2523,7 +2523,7 @@
         {
           "label": "Tura 1 – sektor C",
           "headers": [
-            "Miejsce sekt.",
+            "Miejsce w sektorze",
             "Zawodnik",
             "Stan.",
             "Waga [g]",
@@ -2656,7 +2656,7 @@
         {
           "label": "Tura 2 – sektor A",
           "headers": [
-            "Miejsce sekt.",
+            "Miejsce w sektorze",
             "Zawodnik",
             "Stan.",
             "Waga [g]",
@@ -2777,7 +2777,7 @@
         {
           "label": "Tura 2 – sektor B",
           "headers": [
-            "Miejsce sekt.",
+            "Miejsce w sektorze",
             "Zawodnik",
             "Stan.",
             "Waga [g]",
@@ -2898,7 +2898,7 @@
         {
           "label": "Tura 2 – sektor C",
           "headers": [
-            "Miejsce sekt.",
+            "Miejsce w sektorze",
             "Zawodnik",
             "Stan.",
             "Waga [g]",
