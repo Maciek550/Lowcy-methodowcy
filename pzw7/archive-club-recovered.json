@@ -1,0 +1,637 @@
+{
+  "events": [
+    {
+      "id": "archive-2023-03-26-zeranski",
+      "event_date": "2023-03-26",
+      "title": "Spławikowe GPx Koła nr 7 – Kanał Żerański",
+      "discipline": "Spławik",
+      "venue": "Kanał Żerański",
+      "gp": true,
+      "source_url": "https://pzw7.ompzw.pl/galeria/2023-03-26-splawikowe-grand-prix-kanal-zeranski",
+      "note": "Protokół w galerii (photo-260839.jpg) zawiera odrębne miejsca dla seniorów i juniorów. Bez przeliczania historycznej klasyfikacji GPx.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – seniorzy",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Jacek Dorant",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": 5980,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "1",
+                "Jacek Dorant",
+                "5980"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej Fabisiak",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": 5510,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "2",
+                "Maciej Fabisiak",
+                "5510"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Machalski",
+              "source": "Piotr Machalski",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": 4580,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "3",
+                "Piotr Machalski",
+                "4580"
+              ]
+            },
+            {
+              "first_name": "Artur",
+              "last_name": "Kaliszewski",
+              "source": "Artur Kaliszewski",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": 4480,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "4",
+                "Artur Kaliszewski",
+                "4480"
+              ]
+            },
+            {
+              "first_name": "Henryk",
+              "last_name": "Lipski",
+              "source": "Henryk Lipski",
+              "round_key": "overall",
+              "placing": 5,
+              "weight_g": 3470,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "5",
+                "Henryk Lipski",
+                "3470"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Grzegorczyk",
+              "source": "Paweł Grzegorczyk",
+              "round_key": "overall",
+              "placing": 6,
+              "weight_g": 2600,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "6",
+                "Paweł Grzegorczyk",
+                "2600"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Dorant",
+              "source": "Andrzej Dorant",
+              "round_key": "overall",
+              "placing": 7,
+              "weight_g": 2400,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "7",
+                "Andrzej Dorant",
+                "2400"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Koper",
+              "source": "Marek Koper",
+              "round_key": "overall",
+              "placing": 8,
+              "weight_g": 1940,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "8",
+                "Marek Koper",
+                "1940"
+              ]
+            },
+            {
+              "first_name": "Michał",
+              "last_name": "Sulej",
+              "source": "Michał Sulej",
+              "round_key": "overall",
+              "placing": 9,
+              "weight_g": 1030,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "9",
+                "Michał Sulej",
+                "1030"
+              ]
+            },
+            {
+              "first_name": "Sławomir",
+              "last_name": "Królikowski",
+              "source": "Sławomir Królikowski",
+              "round_key": "overall",
+              "placing": 10,
+              "weight_g": 0,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "10",
+                "Sławomir Królikowski",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Klasyfikacja końcowa – juniorzy",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Oskar",
+              "last_name": "Krupiński",
+              "source": "Oskar Krupiński",
+              "round_key": "junior",
+              "placing": 1,
+              "weight_g": 850,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "1",
+                "Oskar Krupiński",
+                "850"
+              ]
+            },
+            {
+              "first_name": "Aleksander",
+              "last_name": "Farbiś",
+              "source": "Aleksander Farbiś",
+              "round_key": "junior",
+              "placing": 2,
+              "weight_g": 600,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "2",
+                "Aleksander Farbiś",
+                "600"
+              ]
+            },
+            {
+              "first_name": "Radosław",
+              "last_name": "Zakrzewski",
+              "source": "Radosław Zakrzewski",
+              "round_key": "junior",
+              "placing": 3,
+              "weight_g": 320,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "3",
+                "Radosław Zakrzewski",
+                "320"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2021-07-03-halinow-mk-karp",
+      "event_date": "2021-07-03",
+      "title": "Karpiowe Mistrzostwa Koła – Halinów",
+      "discipline": "Karp",
+      "venue": "Halinów",
+      "gp": false,
+      "source_url": "https://pzw7.ompzw.pl/artykul/03-07-2021-halinow-mistrzostwa-kola-w-dyscyplinie-karpiowej",
+      "note": "Pełny protokół zawodów jednoturowych, 14 zawodników (photo-236019.jpg).",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Stanowisko",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Marcin",
+              "last_name": "Czarnocki",
+              "source": "Marcin Czarnocki",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": 29480,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "1",
+                "Marcin Czarnocki",
+                "35",
+                "29480"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Komar",
+              "source": "Marek Komar",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": 21660,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "2",
+                "Marek Komar",
+                "32",
+                "21660"
+              ]
+            },
+            {
+              "first_name": "Robert",
+              "last_name": "Balikowski",
+              "source": "Robert Balikowski",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": 20500,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "3",
+                "Robert Balikowski",
+                "34",
+                "20500"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Wilk",
+              "source": "Paweł Wilk",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": 20060,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "4",
+                "Paweł Wilk",
+                "39",
+                "20060"
+              ]
+            },
+            {
+              "first_name": "Henryk",
+              "last_name": "Lipski",
+              "source": "Henryk Lipski",
+              "round_key": "overall",
+              "placing": 5,
+              "weight_g": 16500,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "5",
+                "Henryk Lipski",
+                "38",
+                "16500"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Dorant",
+              "source": "Andrzej Dorant",
+              "round_key": "overall",
+              "placing": 6,
+              "weight_g": 14250,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "6",
+                "Andrzej Dorant",
+                "42",
+                "14250"
+              ]
+            },
+            {
+              "first_name": "Michał",
+              "last_name": "Wilk",
+              "source": "Michał Wilk",
+              "round_key": "overall",
+              "placing": 7,
+              "weight_g": 13010,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "7",
+                "Michał Wilk",
+                "46",
+                "13010"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr Kozak",
+              "round_key": "overall",
+              "placing": 8,
+              "weight_g": 11350,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "8",
+                "Piotr Kozak",
+                "45",
+                "11350"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Jacek Dorant",
+              "round_key": "overall",
+              "placing": 9,
+              "weight_g": 10830,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "9",
+                "Jacek Dorant",
+                "44",
+                "10830"
+              ]
+            },
+            {
+              "first_name": "Jerzy",
+              "last_name": "Adamkiewicz",
+              "source": "Jerzy Adamkiewicz",
+              "round_key": "overall",
+              "placing": 10,
+              "weight_g": 9340,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "10",
+                "Jerzy Adamkiewicz",
+                "40",
+                "9340"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Grzegorczyk",
+              "source": "Paweł Grzegorczyk",
+              "round_key": "overall",
+              "placing": 11,
+              "weight_g": 5320,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "11",
+                "Paweł Grzegorczyk",
+                "43",
+                "5320"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Jan Frąckiewicz",
+              "round_key": "overall",
+              "placing": 12,
+              "weight_g": 4040,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "12",
+                "Jan Frąckiewicz",
+                "36",
+                "4040"
+              ]
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Kołakowski",
+              "source": "Rafał Kołakowski",
+              "round_key": "overall",
+              "placing": 13,
+              "weight_g": 2060,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "13",
+                "Rafał Kołakowski",
+                "41",
+                "2060"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Koper",
+              "source": "Marek Koper",
+              "round_key": "overall",
+              "placing": 14,
+              "weight_g": 0,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "14",
+                "Marek Koper",
+                "47",
+                "0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2024-05-25-miodunski-mk",
+      "event_date": "2024-05-25",
+      "title": "Spławikowe Mistrzostwa Koła – Kanał Mioduński (25–26.05.2024)",
+      "discipline": "Spławik",
+      "venue": "Kanał Mioduński",
+      "gp": false,
+      "source_url": "https://pzw7.ompzw.pl/artykul/wyniki-gpx-i-mistrzostw-kola-w-splawiku-2024",
+      "note": "Koło udostępniło trzy miejsca Mistrzostw Koła, bez wag i bez wyników tur. Nie łączono z osobno opublikowaną klasyfikacją GPx.",
+      "sections": [
+        {
+          "label": "Opublikowane podium",
+          "headers": [
+            "Miejsce",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej Fabisiak",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "1",
+                "Maciej Fabisiak"
+              ]
+            },
+            {
+              "first_name": "Artur",
+              "last_name": "Kaliszewski",
+              "source": "Artur Kaliszewski",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "2",
+                "Artur Kaliszewski"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Dorant",
+              "source": "Andrzej Dorant",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "3",
+                "Andrzej Dorant"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2024-05-30-san-mk",
+      "event_date": "2024-05-30",
+      "title": "Muchowe Mistrzostwa Koła – San (30.05–02.06.2024)",
+      "discipline": "Mucha",
+      "venue": "San",
+      "gp": false,
+      "source_url": "https://pzw7.ompzw.pl/artykul/muchowe-wyniki-gpx-i-mistrzostw-kola-2024",
+      "note": "Koło udostępniło trzy miejsca Mistrzostw Koła, bez punktów i bez wyników tur. Nie łączono z osobno opublikowaną klasyfikacją GPx.",
+      "sections": [
+        {
+          "label": "Opublikowane podium",
+          "headers": [
+            "Miejsce",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Jakub Ludwiniak",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "1",
+                "Jakub Ludwiniak"
+              ]
+            },
+            {
+              "first_name": "Przemysław",
+              "last_name": "Bednarski",
+              "source": "Przemysław Bednarski",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "2",
+                "Przemysław Bednarski"
+              ]
+            },
+            {
+              "first_name": "Uladzimir",
+              "last_name": "Leuchyk",
+              "source": "Uladzimir Leuchyk",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "3",
+                "Uladzimir Leuchyk"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
