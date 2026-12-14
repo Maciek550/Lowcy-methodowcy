@@ -2295,7 +2295,9 @@ jobs:
                   tile.tap();page.locator('#modal [data-kg="10"]').tap()
                   page.locator('#modal [type=submit]').tap()
                   page.wait_for_function("netWeight(netFish('left'))===40000")
+                  expect(page.locator('#modal .bait-picker')).to_be_visible()
                   close()
+                  expect(page.locator('#modal')).not_to_be_visible()
                   return 'cancel retains 30 kg; explicit confirmation records true 40 kg'
               check('Over-limit confirmation / prevention',overflow)
               def lock():
@@ -2361,7 +2363,7 @@ jobs:
               print('AUDIT_PAGE_ERRORS',json.dumps(errors),flush=True)
               # Offline test separate context with SW enabled; no production writes.
               def offline():
-                  c=browser.new_context(viewport={'width':390,'height':760},service_workers='allow')
+                  c=browser.new_context(viewport={'width':390,'height':760},has_touch=True,is_mobile=True,service_workers='allow')
                   q=c.new_page();q.set_default_timeout(5000)
                   csrf2=q.request.get(api+'state').json()['csrf']
                   assert q.request.post(api+'login',data={'name':'Admin1','password':'LocalAuditV51Test'},headers={'X-CSRF-Token':csrf2}).ok
