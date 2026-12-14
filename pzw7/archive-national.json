@@ -5535,6 +5535,1624 @@
       ]
     },
     {
+      "id": "archive-2021-national-spinning-gpp-roczna",
+      "event_date": "2021",
+      "title": "Teamowe Spinningowe Grand Prix Polski 2021 – klasyfikacja końcowa",
+      "discipline": "Spinning",
+      "venue": "Cykl 2021",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/1ktbl6/28359-pliki-klasyfikacja-gpp-2021.pdf",
+      "note": "Wynik teamu z protokołu GKS zapisany przy obu osobach, aby był widoczny na profilach. Przynależność Daniela Sobczaka i Adama Dąbrowskiego do Koła 7 potwierdzają imiennie protokoły OM: https://ompzw.pl/files/filesfile/1/file-6061.pdf i https://ompzw.pl/files/filesfile/1/file-6622.pdf.",
+      "sections": [
+        {
+          "label": "Klasyfikacja – teamy z zawodnikami Koła 7",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "overall",
+              "placing": 6,
+              "weight_g": null,
+              "points": 29810,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "6",
+                "WKS Siódemka",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "29810",
+                "164",
+                "—"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "overall",
+              "placing": 6,
+              "weight_g": null,
+              "points": 29810,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "6",
+                "WKS Siódemka",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "29810",
+                "164",
+                "—"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2021-national-spinning-kadra",
+      "event_date": "2021",
+      "title": "Spinning teamowy – klasyfikacja do kadry PZW po sezonie 2021",
+      "discipline": "Spinning",
+      "venue": "Cykle 2019 i 2021",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/igh724/28359-pliki-klasyfikacja-do-kadry-pzw-2021.pdf",
+      "note": "Wynik teamu z protokołu GKS zapisany przy obu osobach, aby był widoczny na profilach. Przynależność Daniela Sobczaka i Adama Dąbrowskiego do Koła 7 potwierdzają imiennie protokoły OM: https://ompzw.pl/files/filesfile/1/file-6061.pdf i https://ompzw.pl/files/filesfile/1/file-6622.pdf.",
+      "sections": [
+        {
+          "label": "Klasyfikacja – teamy z zawodnikami Koła 7",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "overall",
+              "placing": 14,
+              "weight_g": null,
+              "points": 41980,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "14",
+                "WKS Siódemka",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "41980",
+                "463",
+                "—"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "overall",
+              "placing": 14,
+              "weight_g": null,
+              "points": 41980,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "14",
+                "WKS Siódemka",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "41980",
+                "463",
+                "—"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2021-05-22-national-spinning-gpp",
+      "event_date": "2021-05-22",
+      "title": "I Teamowe Spinningowe Grand Prix Polski – Puchar Firmy Dragon (22–23.05.2021)",
+      "discipline": "Spinning",
+      "venue": "Rzeka Nogat",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/zqxeum/28359-pliki-puchar-firmy-dragon-2021.pdf",
+      "note": "Wynik teamu z protokołu GKS zapisany przy obu osobach, aby był widoczny na profilach. Przynależność Daniela Sobczaka i Adama Dąbrowskiego do Koła 7 potwierdzają imiennie protokoły OM: https://ompzw.pl/files/filesfile/1/file-6061.pdf i https://ompzw.pl/files/filesfile/1/file-6622.pdf.",
+      "sections": [
+        {
+          "label": "Klasyfikacja – teamy z zawodnikami Koła 7",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "overall",
+              "placing": 6,
+              "weight_g": null,
+              "points": 7780,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "6",
+                "WKS Siódemka",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "7780",
+                "24",
+                "82,5"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "overall",
+              "placing": 6,
+              "weight_g": null,
+              "points": 7780,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "6",
+                "WKS Siódemka",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "7780",
+                "24",
+                "82,5"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – teamy z zawodnikami Koła 7",
+          "headers": [
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 4780,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "WKS Siódemka",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "4780",
+                "5",
+                "82,5"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 4780,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "WKS Siódemka",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "4780",
+                "5",
+                "82,5"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – teamy z zawodnikami Koła 7",
+          "headers": [
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 3000,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "WKS Siódemka",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "3000",
+                "19",
+                "76,2"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 3000,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "WKS Siódemka",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "3000",
+                "19",
+                "76,2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2021-06-25-national-spinning-gpp",
+      "event_date": "2021-06-25",
+      "title": "II Teamowe Spinningowe Grand Prix Polski – Puchar Firmy Mistrall (25–27.06.2021)",
+      "discipline": "Spinning",
+      "venue": "Zalew Sulejowski",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/lrxrol/28359-pliki-spinningowe-teamowe-gpp-2021-puchar-fi.pdf",
+      "note": "Wynik teamu z protokołu GKS zapisany przy obu osobach, aby był widoczny na profilach. Przynależność Daniela Sobczaka i Adama Dąbrowskiego do Koła 7 potwierdzają imiennie protokoły OM: https://ompzw.pl/files/filesfile/1/file-6061.pdf i https://ompzw.pl/files/filesfile/1/file-6622.pdf.",
+      "sections": [
+        {
+          "label": "Klasyfikacja – teamy z zawodnikami Koła 7",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "overall",
+              "placing": 15,
+              "weight_g": null,
+              "points": 4650,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "15",
+                "WKS Siódemka",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "4650",
+                "35",
+                "73,5"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "overall",
+              "placing": 15,
+              "weight_g": null,
+              "points": 4650,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "15",
+                "WKS Siódemka",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "4650",
+                "35",
+                "73,5"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – teamy z zawodnikami Koła 7",
+          "headers": [
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 800,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "WKS Siódemka",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "800",
+                "27",
+                "50,9"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 800,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "WKS Siódemka",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "800",
+                "27",
+                "50,9"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – teamy z zawodnikami Koła 7",
+          "headers": [
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 3850,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "WKS Siódemka",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "3850",
+                "8",
+                "73,5"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 3850,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "WKS Siódemka",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "3850",
+                "8",
+                "73,5"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2021-09-03-national-spinning-gpp",
+      "event_date": "2021-09-03",
+      "title": "III Teamowe Spinningowe Grand Prix Polski – Puchar Firmy Konger (3–5.09.2021)",
+      "discipline": "Spinning",
+      "venue": "Jezioro Myśliborskie",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/dinkgd/28359-pliki-puchar-firmy-konger-all.pdf",
+      "note": "Wynik teamu z protokołu GKS zapisany przy obu osobach, aby był widoczny na profilach. Przynależność Daniela Sobczaka i Adama Dąbrowskiego do Koła 7 potwierdzają imiennie protokoły OM: https://ompzw.pl/files/filesfile/1/file-6061.pdf i https://ompzw.pl/files/filesfile/1/file-6622.pdf.",
+      "sections": [
+        {
+          "label": "Klasyfikacja – teamy z zawodnikami Koła 7",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": 12080,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "2",
+                "WKS Siódemka",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "12080",
+                "8",
+                "58,1"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": 12080,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "2",
+                "WKS Siódemka",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "12080",
+                "8",
+                "58,1"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – teamy z zawodnikami Koła 7",
+          "headers": [
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 5750,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "WKS Siódemka",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "5750",
+                "6",
+                "55,2"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 5750,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "WKS Siódemka",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "5750",
+                "6",
+                "55,2"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – teamy z zawodnikami Koła 7",
+          "headers": [
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 6330,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "WKS Siódemka",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "6330",
+                "2",
+                "58,1"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 6330,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "WKS Siódemka",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "6330",
+                "2",
+                "58,1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2021-09-16-national-spinning-mp",
+      "event_date": "2021-09-16",
+      "title": "V Spinningowe Mistrzostwa Polski Teamów – Orzysz (16–19.09.2021)",
+      "discipline": "Spinning",
+      "venue": "Jezioro Orzysz",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/whsldh/28359-pliki-mpt-2021-all.pdf",
+      "note": "Wynik teamu z protokołu GKS zapisany przy obu osobach, aby był widoczny na profilach. Przynależność Daniela Sobczaka i Adama Dąbrowskiego do Koła 7 potwierdzają imiennie protokoły OM: https://ompzw.pl/files/filesfile/1/file-6061.pdf i https://ompzw.pl/files/filesfile/1/file-6622.pdf. Oficjalny protokół zawodów. Różnice względem klasyfikacji rocznej wynikają z innej punktacji tur w tej drugiej tabeli.",
+      "sections": [
+        {
+          "label": "Klasyfikacja – teamy z zawodnikami Koła 7",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "overall",
+              "placing": 46,
+              "weight_g": null,
+              "points": 5300,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "46",
+                "WKS Siódemka",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "5300",
+                "130",
+                "64,6"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "overall",
+              "placing": 46,
+              "weight_g": null,
+              "points": 5300,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "46",
+                "WKS Siódemka",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "5300",
+                "130",
+                "64,6"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – teamy z zawodnikami Koła 7",
+          "headers": [
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 3800,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "WKS Siódemka",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "3800",
+                "13",
+                "64,5"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 3800,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "WKS Siódemka",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "3800",
+                "13",
+                "64,5"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – teamy z zawodnikami Koła 7",
+          "headers": [
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "WKS Siódemka",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "0",
+                "81",
+                "—"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "WKS Siódemka",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "0",
+                "81",
+                "—"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 3 – teamy z zawodnikami Koła 7",
+          "headers": [
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "T3",
+              "placing": null,
+              "weight_g": null,
+              "points": 1500,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "WKS Siódemka",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "1500",
+                "36",
+                "64,6"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "T3",
+              "placing": null,
+              "weight_g": null,
+              "points": 1500,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "WKS Siódemka",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "1500",
+                "36",
+                "64,6"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2022-national-spinning-kadra",
+      "event_date": "2022",
+      "title": "Teamowe Spinningowe Grand Prix Polski 2021–2022 – klasyfikacja dwuletnia",
+      "discipline": "Spinning",
+      "venue": "Cykle 2021 i 2022",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/6fe6nr/29443-pliki-teamowa-dwuletnia-20212022-rok.pdf",
+      "note": "Wynik teamu z protokołu GKS zapisany przy obu osobach, aby był widoczny na profilach. Przynależność Daniela Sobczaka i Adama Dąbrowskiego do Koła 7 potwierdzają imiennie protokoły OM: https://ompzw.pl/files/filesfile/1/file-6061.pdf i https://ompzw.pl/files/filesfile/1/file-6622.pdf.",
+      "sections": [
+        {
+          "label": "Klasyfikacja – teamy z zawodnikami Koła 7",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": null,
+              "points": 67850,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "4",
+                "WKS Siódemka",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "67850",
+                "298",
+                "—"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": null,
+              "points": 67850,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "4",
+                "WKS Siódemka",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "67850",
+                "298",
+                "—"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2022-national-spinning-gpp-roczna",
+      "event_date": "2022",
+      "title": "Teamowe Spinningowe Grand Prix Polski 2022 – klasyfikacja końcowa",
+      "discipline": "Spinning",
+      "venue": "Cykl 2022",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/vhfpqk/29443-pliki-gpp-po-dodaniu-karnych.pdf",
+      "note": "Wynik teamu z protokołu GKS zapisany przy obu osobach, aby był widoczny na profilach. Przynależność Daniela Sobczaka i Adama Dąbrowskiego do Koła 7 potwierdzają imiennie protokoły OM: https://ompzw.pl/files/filesfile/1/file-6061.pdf i https://ompzw.pl/files/filesfile/1/file-6622.pdf. Skład WKS Siódemka – Robinson Warszawa potwierdzony w protokole MP tego sezonu.",
+      "sections": [
+        {
+          "label": "Klasyfikacja – teamy z zawodnikami Koła 7",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": null,
+              "points": 38040,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "4",
+                "WKS Siódemka – Robinson Warszawa",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "38040",
+                "134",
+                "83,5"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": null,
+              "points": 38040,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "4",
+                "WKS Siódemka – Robinson Warszawa",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "38040",
+                "134",
+                "83,5"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2022-national-mucha-gpp",
+      "event_date": "2022",
+      "title": "Muchowe Grand Prix Polski Seniorów 2022 – klasyfikacja końcowa",
+      "discipline": "Mucha",
+      "venue": "Cykl 2022",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/0ec9hq/29668-pliki-klasyfikacja-muchowa-gpp-seniorow-2.pdf",
+      "note": "Potwierdzenie przynależności do Koła 7: protokoły OMPZW https://ompzw.pl/files/filesfile/1/file-6584.pdf i https://ompzw.pl/files/filesfile/1/file-6857.pdf.",
+      "sections": [
+        {
+          "label": "Klasyfikacja – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Punkty klasyfikacji"
+          ],
+          "rows": [
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Marek KRAWIECKI",
+              "round_key": "overall",
+              "placing": 150,
+              "weight_g": null,
+              "points": 418,
+              "point_label": "Punkty klasyfikacji",
+              "note": "",
+              "cells": [
+                "150",
+                "Marek Krawiecki",
+                "940",
+                "418"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2022-national-mucha-kadra",
+      "event_date": "2022",
+      "title": "Wędkarstwo muchowe seniorów – klasyfikacja do kadry po sezonie 2022",
+      "discipline": "Mucha",
+      "venue": "Ostatnie 30 tur",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/slokhb/29668-pliki-muchowa-do-kadry-seniorow-30-tur.pdf",
+      "note": "Potwierdzenie przynależności do Koła 7: protokoły OMPZW https://ompzw.pl/files/filesfile/1/file-6584.pdf i https://ompzw.pl/files/filesfile/1/file-6857.pdf.",
+      "sections": [
+        {
+          "label": "Klasyfikacja – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Punkty klasyfikacji"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Jakub LUDWINIAK",
+              "round_key": "overall",
+              "placing": 183,
+              "weight_g": null,
+              "points": 1114,
+              "point_label": "Punkty klasyfikacji",
+              "note": "",
+              "cells": [
+                "183",
+                "Jakub Ludwiniak",
+                "11570",
+                "1114"
+              ]
+            },
+            {
+              "first_name": "Przemysław",
+              "last_name": "Bednarski",
+              "source": "Przemysław BEDNARSKI",
+              "round_key": "overall",
+              "placing": 188,
+              "weight_g": null,
+              "points": 1117.5,
+              "point_label": "Punkty klasyfikacji",
+              "note": "",
+              "cells": [
+                "188",
+                "Przemysław Bednarski",
+                "7490",
+                "1117.5"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Marek KRAWIECKI",
+              "round_key": "overall",
+              "placing": 216,
+              "weight_g": null,
+              "points": 1143,
+              "point_label": "Punkty klasyfikacji",
+              "note": "",
+              "cells": [
+                "216",
+                "Marek Krawiecki",
+                "4850",
+                "1143"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2022-05-13-national-spinning-gpp",
+      "event_date": "2022-05-13",
+      "title": "I Teamowe Spinningowe Grand Prix Polski – Puchar Dragona (13–15.05.2022)",
+      "discipline": "Spinning",
+      "venue": "Jezioro Orzysz",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hxutno/29443-pliki-1-teamowe-gpp-puchar-dragona.pdf",
+      "note": "Wynik teamu z protokołu GKS zapisany przy obu osobach, aby był widoczny na profilach. Przynależność Daniela Sobczaka i Adama Dąbrowskiego do Koła 7 potwierdzają imiennie protokoły OM: https://ompzw.pl/files/filesfile/1/file-6061.pdf i https://ompzw.pl/files/filesfile/1/file-6622.pdf.",
+      "sections": [
+        {
+          "label": "Klasyfikacja – teamy z zawodnikami Koła 7",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "overall",
+              "placing": 13,
+              "weight_g": null,
+              "points": 8550,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "13",
+                "WKS Siódemka",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "8550",
+                "35",
+                "62,4"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "overall",
+              "placing": 13,
+              "weight_g": null,
+              "points": 8550,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "13",
+                "WKS Siódemka",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "8550",
+                "35",
+                "62,4"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – teamy z zawodnikami Koła 7",
+          "headers": [
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 4150,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "WKS Siódemka",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "4150",
+                "20",
+                "54,1"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 4150,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "WKS Siódemka",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "4150",
+                "20",
+                "54,1"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – teamy z zawodnikami Koła 7",
+          "headers": [
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 4400,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "WKS Siódemka",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "4400",
+                "15",
+                "62,4"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 4400,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "WKS Siódemka",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "4400",
+                "15",
+                "62,4"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2022-10-06-national-mucha-mp",
+      "event_date": "2022-10-06",
+      "title": "Muchowe Mistrzostwa Polski Seniorów – Myczkowce i San (6–9.10.2022)",
+      "discipline": "Mucha",
+      "venue": "Zbiornik Myczkowce i rzeka San",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/vxna0r/29668-pliki-muchowe-mistrzostwa-polski-seniorow-20.pdf",
+      "note": "Potwierdzenie przynależności do Koła 7: protokoły OMPZW https://ompzw.pl/files/filesfile/1/file-6584.pdf i https://ompzw.pl/files/filesfile/1/file-6857.pdf. NK oznacza niesklasyfikowanie w danej turze.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Marek KRAWIECKI",
+              "round_key": "overall",
+              "placing": 131,
+              "weight_g": null,
+              "points": 940,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "131",
+                "Marek Krawiecki",
+                "940",
+                "127"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Stanowisko",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Marek KRAWIECKI",
+              "round_key": "T1",
+              "placing": 37,
+              "weight_g": null,
+              "points": 940,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "37",
+                "Marek Krawiecki",
+                "B 14",
+                "940",
+                "37"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Stanowisko",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Marek KRAWIECKI",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": null,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "NK",
+                "Marek Krawiecki",
+                "A 1",
+                "—",
+                "45"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 3 – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Stanowisko",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Marek KRAWIECKI",
+              "round_key": "T3",
+              "placing": null,
+              "weight_g": null,
+              "points": null,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "NK",
+                "Marek Krawiecki",
+                "C 4",
+                "—",
+                "45"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2022-10-13-national-spinning-mp",
+      "event_date": "2022-10-13",
+      "title": "Spinningowe Mistrzostwa Polski Teamów – Zalew Zegrzyński (13–16.10.2022)",
+      "discipline": "Spinning",
+      "venue": "Zalew Zegrzyński",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/dt3db5/29443-pliki-mistrzostwo-polski-teamow-2022.pdf",
+      "note": "Wynik teamu z protokołu GKS zapisany przy obu osobach, aby był widoczny na profilach. Przynależność Daniela Sobczaka i Adama Dąbrowskiego do Koła 7 potwierdzają imiennie protokoły OM: https://ompzw.pl/files/filesfile/1/file-6061.pdf i https://ompzw.pl/files/filesfile/1/file-6622.pdf. Zachowano punktację aktualnego protokołu zawodów, nie przeliczono według tabeli rocznej.",
+      "sections": [
+        {
+          "label": "Klasyfikacja – teamy z zawodnikami Koła 7",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "overall",
+              "placing": 8,
+              "weight_g": null,
+              "points": 19700,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "8",
+                "WKS Siódemka – Robinson Warszawa",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "19700",
+                "49",
+                "83,5"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "overall",
+              "placing": 8,
+              "weight_g": null,
+              "points": 19700,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "8",
+                "WKS Siódemka – Robinson Warszawa",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "19700",
+                "49",
+                "83,5"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – teamy z zawodnikami Koła 7",
+          "headers": [
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 13080,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "WKS Siódemka – Robinson Warszawa",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "13080",
+                "1",
+                "83,5"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 13080,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "WKS Siódemka – Robinson Warszawa",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "13080",
+                "1",
+                "83,5"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – teamy z zawodnikami Koła 7",
+          "headers": [
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 4270,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "WKS Siódemka – Robinson Warszawa",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "4270",
+                "14",
+                "51,8"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 4270,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "WKS Siódemka – Robinson Warszawa",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "4270",
+                "14",
+                "51,8"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 3 – teamy z zawodnikami Koła 7",
+          "headers": [
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "T3",
+              "placing": null,
+              "weight_g": null,
+              "points": 2350,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "WKS Siódemka – Robinson Warszawa",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "2350",
+                "34",
+                "59,5"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "T3",
+              "placing": null,
+              "weight_g": null,
+              "points": 2350,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "WKS Siódemka – Robinson Warszawa",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "2350",
+                "34",
+                "59,5"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "archive-2023-national-mucha-gpp",
       "event_date": "2023",
       "title": "Muchowe Grand Prix Polski Seniorów 2023 – klasyfikacja końcowa",
