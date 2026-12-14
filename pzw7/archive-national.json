@@ -530,6 +530,48 @@
       ]
     },
     {
+      "id": "archive-2013-national-mucha-gpp",
+      "event_date": "2013",
+      "title": "Muchowe Grand Prix Polski Seniorów 2013 – klasyfikacja końcowa",
+      "discipline": "Mucha",
+      "venue": "Cykl ogólnopolski",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/kq7cpo/14977-pliki-klasyfikacja-muchowa-gpx-2013.pdf",
+      "note": "Starty w Kole nr 7 potwierdza relacja o Mistrzostwach Koła 2013: https://pzw7.ompzw.pl/artykul/2013-muchowe-mo-i-mk-31-05-01-06-2013. Wyciąg z opublikowanego protokołu, bez dopisywania miejsc sektorowych, jeśli protokół podaje wyłącznie punkty.",
+      "sections": [
+        {
+          "label": "Klasyfikacja – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Leszek",
+              "last_name": "Mularczyk",
+              "source": "Leszek MULARCZYK",
+              "round_key": "overall",
+              "placing": 159,
+              "weight_g": null,
+              "points": 1940,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "159",
+                "Leszek Mularczyk",
+                "1940",
+                "579,5",
+                "29,5"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "archive-2013-01-18-national-podlodowe",
       "event_date": "2013-01-18",
       "title": "Podlodowe Grand Prix Polski – Puchar Relax (18–20.01.2013)",
@@ -1026,6 +1068,138 @@
                 "2",
                 "Piotr Kozak",
                 "Wicemistrz Polski i wicemistrz klasyfikacji międzynarodowej"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2013-08-23-national-mucha-mp",
+      "event_date": "2013-08-23",
+      "title": "Muchowe Mistrzostwa Polski Seniorów – Lesko i Myczkowce (23–25.08.2013)",
+      "discipline": "Mucha",
+      "venue": "San i zbiornik Myczkowce",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/1ehvdb/14977-pliki-muchowe-mp-seniorow-2013.pdf",
+      "note": "Starty w Kole nr 7 potwierdza relacja o Mistrzostwach Koła 2013: https://pzw7.ompzw.pl/artykul/2013-muchowe-mo-i-mk-31-05-01-06-2013. Wyciąg z opublikowanego protokołu, bez dopisywania miejsc sektorowych, jeśli protokół podaje wyłącznie punkty.",
+      "sections": [
+        {
+          "label": "Klasyfikacja – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Leszek",
+              "last_name": "Mularczyk",
+              "source": "Leszek MULARCZYK",
+              "round_key": "overall",
+              "placing": 137,
+              "weight_g": null,
+              "points": 1940,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "137",
+                "Leszek Mularczyk",
+                "1940",
+                "128,5",
+                "29,5"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – zawodnicy Koła 7",
+          "headers": [
+            "Zawodnik",
+            "Stanowisko",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Leszek",
+              "last_name": "Mularczyk",
+              "source": "Leszek MULARCZYK",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 600,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Leszek Mularczyk",
+                "A 35",
+                "600",
+                "33,5",
+                "24,5"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – zawodnicy Koła 7",
+          "headers": [
+            "Zawodnik",
+            "Stanowisko",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Leszek",
+              "last_name": "Mularczyk",
+              "source": "Leszek MULARCZYK",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 1340,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Leszek Mularczyk",
+                "B 52",
+                "1340",
+                "40",
+                "29,5"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 3 – zawodnicy Koła 7",
+          "headers": [
+            "Zawodnik",
+            "Stanowisko",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Leszek",
+              "last_name": "Mularczyk",
+              "source": "Leszek MULARCZYK",
+              "round_key": "T3",
+              "placing": null,
+              "weight_g": null,
+              "points": null,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Leszek Mularczyk",
+                "C 39",
+                "—",
+                "55",
+                "—"
               ]
             }
           ]
@@ -2676,6 +2850,48 @@
       ]
     },
     {
+      "id": "archive-2015-national-spinning-gpp-roczna",
+      "event_date": "2015",
+      "title": "Spinningowe Grand Prix Polski 2015 – klasyfikacja końcowa",
+      "discipline": "Spinning",
+      "venue": "Cykl ogólnopolski",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/3f5i1y/19745-pliki-spinning-klasyfikacja-2015.pdf",
+      "note": "Zachowano miejsca końcowe i punkty sektorowe podane przez GKS. Przynależność do Siódemki potwierdzają imienne protokoły GKS. Oznaczenie NK pozostawiono jako niesklasyfikowanie; nie jest to pozycja w klasyfikacji.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Remigiusz TYSZKIEWICZ",
+              "round_key": "overall",
+              "placing": 88,
+              "weight_g": null,
+              "points": 10920,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "88",
+                "Remigiusz Tyszkiewicz",
+                "10920",
+                "312,5",
+                "—"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "archive-2015-02-12-national-podlodowe",
       "event_date": "2015-02-12",
       "title": "Podlodowe Mistrzostwa Polski – Puchar GR PZW w Suwałkach (12–15.02.2015)",
@@ -3616,6 +3832,516 @@
       ]
     },
     {
+      "id": "archive-2015-05-08-national-spinning-gpp",
+      "event_date": "2015-05-08",
+      "title": "Spinningowe Grand Prix Polski – Puchar Sanu (8–10.05.2015)",
+      "discipline": "Spinning",
+      "venue": "San – Lesko",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/8vrioi/19745-pliki-zawody-gpx-polski-2015-puchar-sanu.pdf",
+      "note": "Zachowano miejsca końcowe i punkty sektorowe podane przez GKS. Przynależność do Siódemki potwierdzają imienne protokoły GKS. Oznaczenie NK pozostawiono jako niesklasyfikowanie; nie jest to pozycja w klasyfikacji.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Remigiusz TYSZKIEWICZ",
+              "round_key": "overall",
+              "placing": 69,
+              "weight_g": null,
+              "points": 4900,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "69",
+                "Remigiusz Tyszkiewicz",
+                "4900",
+                "62",
+                "36,4"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Zawodnik",
+            "Stanowisko lub sektor",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Remigiusz TYSZKIEWICZ",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": null,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Remigiusz Tyszkiewicz",
+                "A",
+                "—",
+                "50",
+                "—"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Zawodnik",
+            "Stanowisko lub sektor",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Remigiusz TYSZKIEWICZ",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 4900,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Remigiusz Tyszkiewicz",
+                "B",
+                "4900",
+                "12",
+                "36,4"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2015-06-20-national-spinning-gpp",
+      "event_date": "2015-06-20",
+      "title": "Spinningowe Grand Prix Polski – Lajkonik Rożnowa (20–21.06.2015)",
+      "discipline": "Spinning",
+      "venue": "Zalew Rożnowski – Gródek nad Dunajcem",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hb4pzg/19745-pliki-zawody-gpx-polski-2015-lajkonik-roznow.pdf",
+      "note": "Zachowano miejsca końcowe i punkty sektorowe podane przez GKS. Przynależność do Siódemki potwierdzają imienne protokoły GKS. Oznaczenie NK pozostawiono jako niesklasyfikowanie; nie jest to pozycja w klasyfikacji.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Remigiusz TYSZKIEWICZ",
+              "round_key": "overall",
+              "placing": 55,
+              "weight_g": null,
+              "points": 3240,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "55",
+                "Remigiusz Tyszkiewicz",
+                "3240",
+                "52",
+                "25"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Zawodnik",
+            "Stanowisko lub sektor",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Remigiusz TYSZKIEWICZ",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 1310,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Remigiusz Tyszkiewicz",
+                "B",
+                "1310",
+                "30",
+                "25"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Zawodnik",
+            "Stanowisko lub sektor",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Remigiusz TYSZKIEWICZ",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 1930,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Remigiusz Tyszkiewicz",
+                "A",
+                "1930",
+                "22",
+                "23,6"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2015-07-03-national-spinning-gpp",
+      "event_date": "2015-07-03",
+      "title": "Spinningowe Grand Prix Polski – Puchar Nielisza (3–5.07.2015)",
+      "discipline": "Spinning",
+      "venue": "Zbiornik Nielisz",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/l9jmfp/19745-pliki-puchar-nielisza-2015.pdf",
+      "note": "Zachowano miejsca końcowe i punkty sektorowe podane przez GKS. Przynależność do Siódemki potwierdzają imienne protokoły GKS. Oznaczenie NK pozostawiono jako niesklasyfikowanie; nie jest to pozycja w klasyfikacji.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Remigiusz TYSZKIEWICZ",
+              "round_key": "overall",
+              "placing": 34,
+              "weight_g": null,
+              "points": 580,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "34",
+                "Remigiusz Tyszkiewicz",
+                "580",
+                "46,5",
+                "29,2"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Zawodnik",
+            "Stanowisko lub sektor",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Remigiusz TYSZKIEWICZ",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 290,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Remigiusz Tyszkiewicz",
+                "B",
+                "290",
+                "18",
+                "29,2"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Zawodnik",
+            "Stanowisko lub sektor",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Remigiusz TYSZKIEWICZ",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 290,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Remigiusz Tyszkiewicz",
+                "A",
+                "290",
+                "28,5",
+                "29,2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2015-08-08-national-spinning-gpp",
+      "event_date": "2015-08-08",
+      "title": "Spinningowe Grand Prix Polski – Puchar Mietkowa (8–9.08.2015)",
+      "discipline": "Spinning",
+      "venue": "Zbiornik Mietków – Borzygniew",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/rltxuf/19745-pliki-puchar-mietkowa-2015.pdf",
+      "note": "Zachowano miejsca końcowe i punkty sektorowe podane przez GKS. Przynależność do Siódemki potwierdzają imienne protokoły GKS. Oznaczenie NK pozostawiono jako niesklasyfikowanie; nie jest to pozycja w klasyfikacji.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Remigiusz TYSZKIEWICZ",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": null,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "NK",
+                "Remigiusz Tyszkiewicz",
+                "—",
+                "100",
+                "—"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Zawodnik",
+            "Stanowisko lub sektor",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Remigiusz TYSZKIEWICZ",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": null,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Remigiusz Tyszkiewicz",
+                "B",
+                "—",
+                "50",
+                "—"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Zawodnik",
+            "Stanowisko lub sektor",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Remigiusz TYSZKIEWICZ",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": null,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Remigiusz Tyszkiewicz",
+                "A",
+                "—",
+                "50",
+                "—"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2015-09-04-national-spinning-gpp",
+      "event_date": "2015-09-04",
+      "title": "Spinningowe Grand Prix Polski – Puchar Lubniewic (4–6.09.2015)",
+      "discipline": "Spinning",
+      "venue": "Jezioro Lubniewickie",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/074tfl/19745-pliki-puchar-lubniewic-2015.pdf",
+      "note": "Zachowano miejsca końcowe i punkty sektorowe podane przez GKS. Przynależność do Siódemki potwierdzają imienne protokoły GKS. Oznaczenie NK pozostawiono jako niesklasyfikowanie; nie jest to pozycja w klasyfikacji.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Remigiusz TYSZKIEWICZ",
+              "round_key": "overall",
+              "placing": 32,
+              "weight_g": null,
+              "points": 1940,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "32",
+                "Remigiusz Tyszkiewicz",
+                "1940",
+                "39",
+                "52,1"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Zawodnik",
+            "Stanowisko lub sektor",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Remigiusz TYSZKIEWICZ",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 900,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Remigiusz Tyszkiewicz",
+                "A 5",
+                "900",
+                "29",
+                "52,1"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Zawodnik",
+            "Stanowisko lub sektor",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Remigiusz TYSZKIEWICZ",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 1040,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Remigiusz Tyszkiewicz",
+                "B 5",
+                "1040",
+                "10",
+                "36,3"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "archive-2015-09-11-national-morskie",
       "event_date": "2015-09-11",
       "title": "Morskie Grand Prix Polski – Puchar Okręgu Mazowieckiego, Władysławowo (11–13.09.2015)",
@@ -3891,6 +4617,138 @@
                 "13",
                 "Piotr Kozak",
                 "323"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2015-10-01-national-spinning-mp",
+      "event_date": "2015-10-01",
+      "title": "Indywidualne Spinningowe Mistrzostwa Polski – Dadaj (1–4.10.2015)",
+      "discipline": "Spinning",
+      "venue": "Jezioro Dadaj – Biskupiec",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hyuxzl/19745-pliki-indywidualne-spinningowe-mistrzostwa-p.pdf",
+      "note": "Zachowano miejsca końcowe i punkty sektorowe podane przez GKS. Przynależność do Siódemki potwierdzają imienne protokoły GKS. Oznaczenie NK pozostawiono jako niesklasyfikowanie; nie jest to pozycja w klasyfikacji.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Remigiusz TYSZKIEWICZ",
+              "round_key": "overall",
+              "placing": 124,
+              "weight_g": null,
+              "points": 260,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "124",
+                "Remigiusz Tyszkiewicz",
+                "260",
+                "113",
+                "22,6"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Zawodnik",
+            "Stanowisko lub sektor",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Remigiusz TYSZKIEWICZ",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Remigiusz Tyszkiewicz",
+                "B 15",
+                "0",
+                "45",
+                "—"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Zawodnik",
+            "Stanowisko lub sektor",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Remigiusz TYSZKIEWICZ",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 150,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Remigiusz Tyszkiewicz",
+                "C 17",
+                "150",
+                "33",
+                "22,6"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 3 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Zawodnik",
+            "Stanowisko lub sektor",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Remigiusz TYSZKIEWICZ",
+              "round_key": "T3",
+              "placing": null,
+              "weight_g": null,
+              "points": 110,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Remigiusz Tyszkiewicz",
+                "A 17",
+                "110",
+                "35",
+                "20,7"
               ]
             }
           ]
@@ -4225,6 +5083,84 @@
                 "Andrzej Soszka",
                 "1103",
                 "75"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2016-national-spinning-eliminacje-klasyfikacja",
+      "event_date": "2016",
+      "title": "Spinningowe eliminacje do Grand Prix Polski 2017 – klasyfikacja łączna",
+      "discipline": "Spinning",
+      "venue": "Cykl 2016",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/apy7sw/21271-pliki-klasyfikacja-spinningowych-zawodow-eli.pdf",
+      "note": "Zachowano miejsca końcowe i punkty sektorowe podane przez GKS. Przynależność do Siódemki potwierdzają imienne protokoły GKS. Oznaczenie NK pozostawiono jako niesklasyfikowanie; nie jest to pozycja w klasyfikacji.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Jan FRĄCKIEWICZ",
+              "round_key": "overall",
+              "placing": 25,
+              "weight_g": null,
+              "points": 1260,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "25",
+                "Jan Frąckiewicz",
+                "1260",
+                "106",
+                "—"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Remigiusz TYSZKIEWICZ",
+              "round_key": "overall",
+              "placing": 52,
+              "weight_g": null,
+              "points": 1740,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "52",
+                "Remigiusz Tyszkiewicz",
+                "1740",
+                "150",
+                "—"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "overall",
+              "placing": 67,
+              "weight_g": null,
+              "points": 820,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "67",
+                "Adam Dąbrowski",
+                "820",
+                "170,5",
+                "—"
               ]
             }
           ]
@@ -5341,6 +6277,216 @@
       ]
     },
     {
+      "id": "archive-2016-05-06-national-spinning-eliminacje",
+      "event_date": "2016-05-06",
+      "title": "Eliminacje do Spinningowego GPx Polski 2017 – Puchar Elbląga (6–8.05.2016)",
+      "discipline": "Spinning",
+      "venue": "Nogat – Malbork i Letniki",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/huq5jh/21271-pliki-eliminacje-gpx-polski-2017-puchar-elbl.pdf",
+      "note": "Zachowano miejsca końcowe i punkty sektorowe podane przez GKS. Przynależność do Siódemki potwierdzają imienne protokoły GKS. Oznaczenie NK pozostawiono jako niesklasyfikowanie; nie jest to pozycja w klasyfikacji.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Remigiusz TYSZKIEWICZ",
+              "round_key": "overall",
+              "placing": 10,
+              "weight_g": null,
+              "points": 1740,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "10",
+                "Remigiusz Tyszkiewicz",
+                "1740",
+                "24",
+                "24,1"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Jan FRĄCKIEWICZ",
+              "round_key": "overall",
+              "placing": 16,
+              "weight_g": null,
+              "points": 1100,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "16",
+                "Jan Frąckiewicz",
+                "1100",
+                "26",
+                "24,2"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "overall",
+              "placing": 48,
+              "weight_g": null,
+              "points": 820,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "48",
+                "Adam Dąbrowski",
+                "820",
+                "44,5",
+                "23,3"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Zawodnik",
+            "Stanowisko lub sektor",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Remigiusz TYSZKIEWICZ",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 800,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Remigiusz Tyszkiewicz",
+                "A 15",
+                "800",
+                "14",
+                "24,1"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Jan FRĄCKIEWICZ",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 390,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Jan Frąckiewicz",
+                "B 5",
+                "390",
+                "11",
+                "23,7"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 690,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Adam Dąbrowski",
+                "A 19",
+                "690",
+                "19",
+                "23,3"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Zawodnik",
+            "Stanowisko lub sektor",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Remigiusz TYSZKIEWICZ",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 940,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Remigiusz Tyszkiewicz",
+                "B 15",
+                "940",
+                "10",
+                "22,9"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Jan FRĄCKIEWICZ",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 710,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Jan Frąckiewicz",
+                "A 5",
+                "710",
+                "15",
+                "24,2"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 130,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Adam Dąbrowski",
+                "B 19",
+                "130",
+                "25,5",
+                "21,8"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "archive-2016-05-12-national-morskie-mp",
       "event_date": "2016-05-12",
       "title": "XXXIV Międzynarodowe Morskie Mistrzostwa Polski – Darłowo (12–15.05.2016)",
@@ -5937,6 +7083,318 @@
       ]
     },
     {
+      "id": "archive-2016-06-10-national-spinning-eliminacje",
+      "event_date": "2016-06-10",
+      "title": "Eliminacje do Spinningowego GPx Polski 2017 – Dziećkowice (10–12.06.2016)",
+      "discipline": "Spinning",
+      "venue": "Zbiornik Dziećkowice",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/qvawrl/21271-pliki-ogolnopolskie-zawody-eliminacyjne-do-s.pdf",
+      "note": "Zachowano miejsca końcowe i punkty sektorowe podane przez GKS. Przynależność do Siódemki potwierdzają imienne protokoły GKS. Oznaczenie NK pozostawiono jako niesklasyfikowanie; nie jest to pozycja w klasyfikacji.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Jan FRĄCKIEWICZ",
+              "round_key": "overall",
+              "placing": 19,
+              "weight_g": null,
+              "points": 160,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "19",
+                "Jan Frąckiewicz",
+                "160",
+                "28",
+                "19,3"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Remigiusz TYSZKIEWICZ",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "NK",
+                "Remigiusz Tyszkiewicz",
+                "0",
+                "72",
+                "—"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "NK",
+                "Adam Dąbrowski",
+                "0",
+                "72",
+                "—"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Zawodnik",
+            "Stanowisko lub sektor",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Jan FRĄCKIEWICZ",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 90,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Jan Frąckiewicz",
+                "A 10",
+                "90",
+                "15",
+                "19,3"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Remigiusz TYSZKIEWICZ",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Remigiusz Tyszkiewicz",
+                "B 16",
+                "0",
+                "36",
+                "—"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Adam Dąbrowski",
+                "A 7",
+                "0",
+                "36",
+                "—"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Zawodnik",
+            "Stanowisko lub sektor",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Jan FRĄCKIEWICZ",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 70,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Jan Frąckiewicz",
+                "B 10",
+                "70",
+                "13",
+                "18,9"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Remigiusz TYSZKIEWICZ",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Remigiusz Tyszkiewicz",
+                "A 16",
+                "0",
+                "36",
+                "—"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Adam Dąbrowski",
+                "B 7",
+                "0",
+                "36",
+                "—"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2016-10-01-national-spinning-eliminacje",
+      "event_date": "2016-10-01",
+      "title": "Eliminacje do Spinningowego GPx Polski 2017 – Szczecinek (1–2.10.2016)",
+      "discipline": "Spinning",
+      "venue": "Szczecinek",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/yyvcg1/21271-pliki-ogolnopolskich-spinningowych-zawodow-e.pdf",
+      "note": "Zachowano miejsca końcowe i punkty sektorowe podane przez GKS. Przynależność do Siódemki potwierdzają imienne protokoły GKS. Oznaczenie NK pozostawiono jako niesklasyfikowanie; nie jest to pozycja w klasyfikacji.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Jan FRĄCKIEWICZ",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "NK",
+                "Jan Frąckiewicz",
+                "0",
+                "52",
+                "—"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Zawodnik",
+            "Stanowisko lub sektor",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Jan FRĄCKIEWICZ",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Jan Frąckiewicz",
+                "B 9",
+                "0",
+                "26",
+                "—"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Zawodnik",
+            "Stanowisko lub sektor",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Jan FRĄCKIEWICZ",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Jan Frąckiewicz",
+                "A 9",
+                "0",
+                "26",
+                "—"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "archive-2016-10-21-national-morskie-gpp",
       "event_date": "2016-10-21",
       "title": "Morskie Grand Prix Polski – Puchar Okręgu Toruńskiego (21–23.10.2016)",
@@ -6476,6 +7934,84 @@
                 "Andrzej Soszka",
                 "1103",
                 "362"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2017-national-spinning-eliminacje-klasyfikacja",
+      "event_date": "2017",
+      "title": "Spinningowe eliminacje do Grand Prix Polski 2018 – klasyfikacja łączna",
+      "discipline": "Spinning",
+      "venue": "Cykl 2017",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/7gtb5b/23389-pliki-klasyfikacja-koncowa-spinningowych-zaw.pdf",
+      "note": "Zachowano miejsca końcowe i punkty sektorowe podane przez GKS. Przynależność do Siódemki potwierdzają imienne protokoły GKS. Oznaczenie NK pozostawiono jako niesklasyfikowanie; nie jest to pozycja w klasyfikacji.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "overall",
+              "placing": 10,
+              "weight_g": null,
+              "points": 6400,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "10",
+                "Adam Dąbrowski",
+                "6400",
+                "51",
+                "—"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Jan FRĄCKIEWICZ",
+              "round_key": "overall",
+              "placing": 24,
+              "weight_g": null,
+              "points": 3860,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "24",
+                "Jan Frąckiewicz",
+                "3860",
+                "68",
+                "—"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Remigiusz TYSZKIEWICZ",
+              "round_key": "overall",
+              "placing": 38,
+              "weight_g": null,
+              "points": 470,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "38",
+                "Remigiusz Tyszkiewicz",
+                "470",
+                "99",
+                "—"
               ]
             }
           ]
@@ -7986,6 +9522,426 @@
       ]
     },
     {
+      "id": "archive-2017-05-19-national-spinning-eliminacje",
+      "event_date": "2017-05-19",
+      "title": "Eliminacje do Spinningowego Grand Prix Polski 2018 – Niepołomice (19–21.05.2017)",
+      "discipline": "Spinning",
+      "venue": "Wisła – Niepołomice",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/42f5ec/23389-pliki-1-elim-ogolnopolskie-spinningowe-zawod.pdf",
+      "note": "Zachowano miejsca końcowe i punkty sektorowe podane przez GKS. Przynależność do Siódemki potwierdzają imienne protokoły GKS. Oznaczenie NK pozostawiono jako niesklasyfikowanie; nie jest to pozycja w klasyfikacji.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": 4020,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "3",
+                "Adam Dąbrowski",
+                "4020",
+                "6",
+                "41"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Remigiusz TYSZKIEWICZ",
+              "round_key": "overall",
+              "placing": 38,
+              "weight_g": null,
+              "points": 360,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "38",
+                "Remigiusz Tyszkiewicz",
+                "360",
+                "38",
+                "30,2"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Jan FRĄCKIEWICZ",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "NK",
+                "Jan Frąckiewicz",
+                "0",
+                "42",
+                "—"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Zawodnik",
+            "Stanowisko lub sektor",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 2255,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Adam Dąbrowski",
+                "B 10",
+                "2255",
+                "4",
+                "41"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Remigiusz TYSZKIEWICZ",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 360,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Remigiusz Tyszkiewicz",
+                "A 13",
+                "360",
+                "17",
+                "30,2"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Jan FRĄCKIEWICZ",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Jan Frąckiewicz",
+                "A 6",
+                "0",
+                "21",
+                "—"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Zawodnik",
+            "Stanowisko lub sektor",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 1765,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Adam Dąbrowski",
+                "A 10",
+                "1765",
+                "2",
+                "39,4"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Remigiusz TYSZKIEWICZ",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Remigiusz Tyszkiewicz",
+                "B 12",
+                "0",
+                "21",
+                "—"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Jan FRĄCKIEWICZ",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Jan Frąckiewicz",
+                "B 10",
+                "0",
+                "21",
+                "—"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2017-06-09-national-spinning-eliminacje",
+      "event_date": "2017-06-09",
+      "title": "Eliminacje do Spinningowego Grand Prix Polski 2018 – Szczecinek (9–11.06.2017)",
+      "discipline": "Spinning",
+      "venue": "Jezioro Trzesiecko – Szczecinek",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hjsemu/23389-pliki-2-elim-ogolnopolskie-spinningowe-zawod.pdf",
+      "note": "Zachowano miejsca końcowe i punkty sektorowe podane przez GKS. Przynależność do Siódemki potwierdzają imienne protokoły GKS. Oznaczenie NK pozostawiono jako niesklasyfikowanie; nie jest to pozycja w klasyfikacji.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Jan FRĄCKIEWICZ",
+              "round_key": "overall",
+              "placing": 12,
+              "weight_g": null,
+              "points": 520,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "12",
+                "Jan Frąckiewicz",
+                "520",
+                "14",
+                "24,4"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "overall",
+              "placing": 18,
+              "weight_g": null,
+              "points": 240,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "18",
+                "Adam Dąbrowski",
+                "240",
+                "20",
+                "22,9"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Remigiusz TYSZKIEWICZ",
+              "round_key": "overall",
+              "placing": 28,
+              "weight_g": null,
+              "points": 110,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "28",
+                "Remigiusz Tyszkiewicz",
+                "110",
+                "29",
+                "20,2"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Zawodnik",
+            "Stanowisko lub sektor",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Jan FRĄCKIEWICZ",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 180,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Jan Frąckiewicz",
+                "B 4",
+                "180",
+                "9",
+                "20,3"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 90,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Adam Dąbrowski",
+                "A 2",
+                "90",
+                "11",
+                "19,4"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Remigiusz TYSZKIEWICZ",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Remigiusz Tyszkiewicz",
+                "A 9",
+                "0",
+                "18",
+                "—"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Zawodnik",
+            "Stanowisko lub sektor",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Jan FRĄCKIEWICZ",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 340,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Jan Frąckiewicz",
+                "A 4",
+                "340",
+                "5",
+                "24,4"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 150,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Adam Dąbrowski",
+                "B 2",
+                "150",
+                "9",
+                "22,9"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Remigiusz TYSZKIEWICZ",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 110,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Remigiusz Tyszkiewicz",
+                "B 9",
+                "110",
+                "11",
+                "20,2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "archive-2017-09-15-national-morskie-gpp",
       "event_date": "2017-09-15",
       "title": "Morskie Grand Prix Polski – II Puchar Burmistrza Darłowa (15–17.09.2017)",
@@ -8429,6 +10385,162 @@
                 "3",
                 "45,4",
                 "161"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2017-09-30-national-spinning-eliminacje",
+      "event_date": "2017-09-30",
+      "title": "Eliminacje do Spinningowego Grand Prix Polski 2018 – Dziećkowice (30.09–1.10.2017)",
+      "discipline": "Spinning",
+      "venue": "Zbiornik Dziećkowice",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/51ardn/23389-pliki-3-elim-ogolnopolskie-zawody-spinningow.pdf",
+      "note": "Zachowano miejsca końcowe i punkty sektorowe podane przez GKS. Przynależność do Siódemki potwierdzają imienne protokoły GKS. Oznaczenie NK pozostawiono jako niesklasyfikowanie; nie jest to pozycja w klasyfikacji.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Jan FRĄCKIEWICZ",
+              "round_key": "overall",
+              "placing": 11,
+              "weight_g": null,
+              "points": 3340,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "11",
+                "Jan Frąckiewicz",
+                "3340",
+                "12",
+                "53,4"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "overall",
+              "placing": 27,
+              "weight_g": null,
+              "points": 2140,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "27",
+                "Adam Dąbrowski",
+                "2140",
+                "25",
+                "27,5"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Zawodnik",
+            "Stanowisko lub sektor",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Jan FRĄCKIEWICZ",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 940,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Jan Frąckiewicz",
+                "A 7",
+                "940",
+                "11",
+                "21,7"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 800,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Adam Dąbrowski",
+                "B 3",
+                "800",
+                "13",
+                "21,9"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Zawodnik",
+            "Stanowisko lub sektor",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Jan FRĄCKIEWICZ",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 2400,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Jan Frąckiewicz",
+                "B 7",
+                "2400",
+                "1",
+                "53,4"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 1340,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Adam Dąbrowski",
+                "A 3",
+                "1340",
+                "12",
+                "27,5"
               ]
             }
           ]
@@ -9146,6 +11258,46 @@
                 "Zenon Walecki",
                 "1913",
                 "170"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2018-national-feeder-gpp",
+      "event_date": "2018",
+      "title": "Feederowe Grand Prix Polski 2018 – klasyfikacja końcowa",
+      "discipline": "Feeder",
+      "venue": "Cykl ogólnopolski",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/jze3wm/25242-pliki-feeder-klasyfikacja-gpp-2018.pdf",
+      "note": "Udział Macieja Fabisiaka w Kole nr 7 w tym sezonie dokumentuje protokół OMPZW https://ompzw.pl/files/filesfile/1/file-4112.pdf.",
+      "sections": [
+        {
+          "label": "Klasyfikacja – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Waga [g]",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "overall",
+              "placing": 76,
+              "weight_g": 2910,
+              "points": 105,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "76",
+                "Maciej Fabisiak",
+                "2910",
+                "105"
               ]
             }
           ]
@@ -10059,6 +12211,106 @@
                 "8",
                 "51",
                 "421"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2018-06-15-national-feeder-mp",
+      "event_date": "2018-06-15",
+      "title": "Feederowe Mistrzostwa Polski – Sicina (15–17.06.2018)",
+      "discipline": "Feeder",
+      "venue": "Sicina – Pyrzyce",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/eq7bro/25242-pliki-feeder-mp-2018.pdf",
+      "note": "Udział Macieja Fabisiaka w Kole nr 7 w tym sezonie dokumentuje protokół OMPZW https://ompzw.pl/files/filesfile/1/file-4112.pdf.",
+      "sections": [
+        {
+          "label": "Klasyfikacja – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Waga [g]",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "overall",
+              "placing": 57,
+              "weight_g": 2910,
+              "points": 25,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "57",
+                "Maciej Fabisiak",
+                "2910",
+                "25"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Stanowisko",
+            "Waga [g]",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "T1",
+              "placing": 11,
+              "weight_g": 1725,
+              "points": 11,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "11",
+                "Maciej Fabisiak",
+                "C-12",
+                "1725",
+                "11"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Stanowisko",
+            "Waga [g]",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "T2",
+              "placing": 14,
+              "weight_g": 1185,
+              "points": 14,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "14",
+                "Maciej Fabisiak",
+                "D-2",
+                "1185",
+                "14"
               ]
             }
           ]
@@ -12459,6 +14711,90 @@
       ]
     },
     {
+      "id": "archive-2021-national-mucha-gpp-juniorzy",
+      "event_date": "2021",
+      "title": "Muchowe Grand Prix Polski Juniorów 2021 – klasyfikacja końcowa",
+      "discipline": "Mucha",
+      "venue": "Cykl ogólnopolski",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/x7ictw/29035-pliki-mucha-klasyfikacja-2021-juniorzy-all.pdf",
+      "note": "Koło nr 7 potwierdzają imienne wyniki OMPZW z 2021: https://ompzw.pl/files/filesfile/1/file-6237.pdf i https://ompzw.pl/files/filesfile/1/file-6238.pdf. Wyciąg z opublikowanego protokołu, bez dopisywania miejsc sektorowych, jeśli protokół podaje wyłącznie punkty.",
+      "sections": [
+        {
+          "label": "Klasyfikacja – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Łukasz",
+              "last_name": "Lawrence",
+              "source": "Łukasz LAWRENCE",
+              "round_key": "overall",
+              "placing": 7,
+              "weight_g": null,
+              "points": 5150,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "7",
+                "Łukasz Lawrence",
+                "5150",
+                "59",
+                "—"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2021-national-mucha-kadra-juniorzy",
+      "event_date": "2021",
+      "title": "Wędkarstwo muchowe juniorów – klasyfikacja do kadry 2019–2021",
+      "discipline": "Mucha",
+      "venue": "Cykle 2019 i 2021",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/wexclf/29035-pliki-mucha-klasyfikacja-do-kadry-pzw-junior.pdf",
+      "note": "Koło nr 7 potwierdzają imienne wyniki OMPZW z 2021: https://ompzw.pl/files/filesfile/1/file-6237.pdf i https://ompzw.pl/files/filesfile/1/file-6238.pdf. Wyciąg z opublikowanego protokołu, bez dopisywania miejsc sektorowych, jeśli protokół podaje wyłącznie punkty.",
+      "sections": [
+        {
+          "label": "Klasyfikacja – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Łukasz",
+              "last_name": "Lawrence",
+              "source": "Łukasz LAWRENCE",
+              "round_key": "overall",
+              "placing": 9,
+              "weight_g": null,
+              "points": 17980,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "9",
+                "Łukasz Lawrence",
+                "17980",
+                "299",
+                "—"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "archive-2021-05-22-national-spinning-gpp",
       "event_date": "2021-05-22",
       "title": "I Teamowe Spinningowe Grand Prix Polski – Puchar Firmy Dragon (22–23.05.2021)",
@@ -12788,6 +15124,138 @@
                 "3850",
                 "8",
                 "73,5"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2021-06-25-national-mucha-mp-juniorzy",
+      "event_date": "2021-06-25",
+      "title": "Muchowe Mistrzostwa Polski Juniorów – Dunajec (25–27.06.2021)",
+      "discipline": "Mucha",
+      "venue": "Rzeka Dunajec",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/jrscbm/29035-pliki-mp-2021-juniorzy-all.pdf",
+      "note": "Koło nr 7 potwierdzają imienne wyniki OMPZW z 2021: https://ompzw.pl/files/filesfile/1/file-6237.pdf i https://ompzw.pl/files/filesfile/1/file-6238.pdf. Wyciąg z opublikowanego protokołu, bez dopisywania miejsc sektorowych, jeśli protokół podaje wyłącznie punkty.",
+      "sections": [
+        {
+          "label": "Klasyfikacja – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Łukasz",
+              "last_name": "Lawrence",
+              "source": "Łukasz LAWRENCE",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": 5150,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "3",
+                "Łukasz Lawrence",
+                "5150",
+                "14",
+                "34,1"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – zawodnicy Koła 7",
+          "headers": [
+            "Zawodnik",
+            "Stanowisko",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Łukasz",
+              "last_name": "Lawrence",
+              "source": "Łukasz LAWRENCE",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 1150,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Łukasz Lawrence",
+                "A 3",
+                "1150",
+                "7",
+                "34,1"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – zawodnicy Koła 7",
+          "headers": [
+            "Zawodnik",
+            "Stanowisko",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Łukasz",
+              "last_name": "Lawrence",
+              "source": "Łukasz LAWRENCE",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 1940,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Łukasz Lawrence",
+                "A 2",
+                "1940",
+                "2",
+                "29,1"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 3 – zawodnicy Koła 7",
+          "headers": [
+            "Zawodnik",
+            "Stanowisko",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Łukasz",
+              "last_name": "Lawrence",
+              "source": "Łukasz LAWRENCE",
+              "round_key": "T3",
+              "placing": null,
+              "weight_g": null,
+              "points": 2060,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Łukasz Lawrence",
+                "A 9",
+                "2060",
+                "5",
+                "30,3"
               ]
             }
           ]
