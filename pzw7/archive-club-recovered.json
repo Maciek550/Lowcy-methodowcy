@@ -6523,6 +6523,2123 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2011-02-05-brajniki-okreg-gpx",
+      "event_date": "2011-02-05",
+      "title": "Podlodowe Grand Prix Okręgu Mazowieckiego – Brajniki",
+      "discipline": "Podlodowe",
+      "venue": "Jezioro Brajnickie",
+      "gp": false,
+      "source_url": "https://pzw7.ompzw.pl/files/filesfile/1/file-2437.pdf",
+      "note": "Wyciąg z oficjalnych protokołów. Ujęto tylko sześciu zawodników oznaczonych k-7 Warszawa Ochota I lub II. W turach zachowano oryginalną punktację i pozycje sektorowe. Rozegrano jedną turę.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – reprezentanci Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Drużyna",
+            "Stanowiska",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Pykało Rafał",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": 1815,
+              "points": 2.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "4",
+                "Rafał Pykało",
+                "k-7 Warszawa Ochota I",
+                "A6",
+                "1815",
+                "2,0"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Fabisiak Maciej",
+              "round_key": "overall",
+              "placing": 5,
+              "weight_g": 1595,
+              "points": 2.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "5",
+                "Maciej Fabisiak",
+                "k-7 Warszawa Ochota I",
+                "C6",
+                "1595",
+                "2,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "overall",
+              "placing": 23,
+              "weight_g": 625,
+              "points": 8.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "23",
+                "Piotr Kozak",
+                "k-7 Warszawa Ochota I",
+                "B6",
+                "625",
+                "8,0"
+              ]
+            },
+            {
+              "first_name": "Dariusz",
+              "last_name": "Łuzdowski",
+              "source": "Łuzdowski Dariusz",
+              "round_key": "overall",
+              "placing": 35,
+              "weight_g": 400,
+              "points": 12.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "35",
+                "Dariusz Łuzdowski",
+                "k-7 Warszawa Ochota II",
+                "C19",
+                "400",
+                "12,0"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "Kujanek Michejasz",
+              "round_key": "overall",
+              "placing": 42,
+              "weight_g": 475,
+              "points": 15.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "42",
+                "Michejasz Kujanek",
+                "k-7 Warszawa Ochota II",
+                "A19",
+                "475",
+                "15,0"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Dorant Jacek",
+              "round_key": "overall",
+              "placing": 43,
+              "weight_g": 350,
+              "points": 15.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "43",
+                "Jacek Dorant",
+                "k-7 Warszawa Ochota II",
+                "B19",
+                "350",
+                "15,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Drużyna",
+            "Stanowisko",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Pykało Rafał",
+              "round_key": "T1",
+              "placing": 2.0,
+              "weight_g": 1815,
+              "points": 2.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "2,0",
+                "Rafał Pykało",
+                "k-7 Warszawa Ochota I",
+                "A6",
+                "1815",
+                "2,0"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Fabisiak Maciej",
+              "round_key": "T1",
+              "placing": 2.0,
+              "weight_g": 1595,
+              "points": 2.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "2,0",
+                "Maciej Fabisiak",
+                "k-7 Warszawa Ochota I",
+                "C6",
+                "1595",
+                "2,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "T1",
+              "placing": 8.0,
+              "weight_g": 625,
+              "points": 8.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "8,0",
+                "Piotr Kozak",
+                "k-7 Warszawa Ochota I",
+                "B6",
+                "625",
+                "8,0"
+              ]
+            },
+            {
+              "first_name": "Dariusz",
+              "last_name": "Łuzdowski",
+              "source": "Łuzdowski Dariusz",
+              "round_key": "T1",
+              "placing": 12.0,
+              "weight_g": 400,
+              "points": 12.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "12,0",
+                "Dariusz Łuzdowski",
+                "k-7 Warszawa Ochota II",
+                "C19",
+                "400",
+                "12,0"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "Kujanek Michejasz",
+              "round_key": "T1",
+              "placing": 15.0,
+              "weight_g": 475,
+              "points": 15.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "15,0",
+                "Michejasz Kujanek",
+                "k-7 Warszawa Ochota II",
+                "A19",
+                "475",
+                "15,0"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Dorant Jacek",
+              "round_key": "T1",
+              "placing": 15.0,
+              "weight_g": 350,
+              "points": 15.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "15,0",
+                "Jacek Dorant",
+                "k-7 Warszawa Ochota II",
+                "B19",
+                "350",
+                "15,0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2011-02-06-brajniki-okreg-mo",
+      "event_date": "2011-02-06",
+      "title": "Podlodowe Mistrzostwa Okręgu Mazowieckiego – Brajniki",
+      "discipline": "Podlodowe",
+      "venue": "Jezioro Brajnickie",
+      "gp": false,
+      "source_url": "https://pzw7.ompzw.pl/files/filesfile/1/file-2436.pdf",
+      "note": "Wyciąg z oficjalnych protokołów. Ujęto tylko sześciu zawodników oznaczonych k-7 Warszawa Ochota I lub II. W turach zachowano oryginalną punktację i pozycje sektorowe. Tura 2: waga zdyskwalifikowanego zawodnika nie wchodzi do wyniku. Protokoły tur: https://pzw7.ompzw.pl/files/filesfile/1/file-2439.pdf i https://pzw7.ompzw.pl/files/filesfile/1/file-2438.pdf.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – reprezentanci Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Drużyna",
+            "Stanowiska",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Fabisiak Maciej",
+              "round_key": "overall",
+              "placing": 5,
+              "weight_g": 1390,
+              "points": 11.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "5",
+                "Maciej Fabisiak",
+                "k-7 Warszawa Ochota I",
+                "B5 / C5",
+                "1390",
+                "11,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "overall",
+              "placing": 8,
+              "weight_g": 1060,
+              "points": 15.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "8",
+                "Piotr Kozak",
+                "k-7 Warszawa Ochota I",
+                "C5 / A5",
+                "1060",
+                "15,0"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Dorant Jacek",
+              "round_key": "overall",
+              "placing": 11,
+              "weight_g": 865,
+              "points": 16.5,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "11",
+                "Jacek Dorant",
+                "k-7 Warszawa Ochota II",
+                "A25 / B25",
+                "865",
+                "16,5"
+              ]
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Pykało Rafał",
+              "round_key": "overall",
+              "placing": 52,
+              "weight_g": 580,
+              "points": 35.5,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "52",
+                "Rafał Pykało",
+                "k-7 Warszawa Ochota I",
+                "A5 / B5",
+                "580",
+                "35,5"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "Kujanek Michejasz",
+              "round_key": "overall",
+              "placing": 71,
+              "weight_g": 325,
+              "points": 44.5,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "71",
+                "Michejasz Kujanek",
+                "k-7 Warszawa Ochota II",
+                "C25 / A25",
+                "325",
+                "44,5"
+              ]
+            },
+            {
+              "first_name": "Dariusz",
+              "last_name": "Łuzdowski",
+              "source": "Łuzdowski Dariusz",
+              "round_key": "overall",
+              "placing": 76,
+              "weight_g": 505,
+              "points": 47.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "76",
+                "Dariusz Łuzdowski",
+                "k-7 Warszawa Ochota II",
+                "B25 / C25",
+                "505",
+                "47,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Drużyna",
+            "Stanowisko",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Fabisiak Maciej",
+              "round_key": "T1",
+              "placing": 8.0,
+              "weight_g": 500,
+              "points": 8.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "8,0",
+                "Maciej Fabisiak",
+                "k-7 Warszawa Ochota I",
+                "B5",
+                "500",
+                "8,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "T1",
+              "placing": 14.0,
+              "weight_g": 175,
+              "points": 14.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "14,0",
+                "Piotr Kozak",
+                "k-7 Warszawa Ochota I",
+                "C5",
+                "175",
+                "14,0"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Dorant Jacek",
+              "round_key": "T1",
+              "placing": 13.5,
+              "weight_g": 350,
+              "points": 13.5,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "13,5",
+                "Jacek Dorant",
+                "k-7 Warszawa Ochota II",
+                "A25",
+                "350",
+                "13,5"
+              ]
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Pykało Rafał",
+              "round_key": "T1",
+              "placing": 9.5,
+              "weight_g": 395,
+              "points": 9.5,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "9,5",
+                "Rafał Pykało",
+                "k-7 Warszawa Ochota I",
+                "A5",
+                "395",
+                "9,5"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "Kujanek Michejasz",
+              "round_key": "T1",
+              "placing": 17.0,
+              "weight_g": 150,
+              "points": 17.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "17,0",
+                "Michejasz Kujanek",
+                "k-7 Warszawa Ochota II",
+                "C25",
+                "150",
+                "17,0"
+              ]
+            },
+            {
+              "first_name": "Dariusz",
+              "last_name": "Łuzdowski",
+              "source": "Łuzdowski Dariusz",
+              "round_key": "T1",
+              "placing": 7.0,
+              "weight_g": 505,
+              "points": 7.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "7,0",
+                "Dariusz Łuzdowski",
+                "k-7 Warszawa Ochota II",
+                "B25",
+                "505",
+                "7,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Drużyna",
+            "Stanowisko",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Fabisiak Maciej",
+              "round_key": "T2",
+              "placing": 3.0,
+              "weight_g": 890,
+              "points": 3.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "3,0",
+                "Maciej Fabisiak",
+                "k-7 Warszawa Ochota I",
+                "C5",
+                "890",
+                "3,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "T2",
+              "placing": 1.0,
+              "weight_g": 885,
+              "points": 1.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "1,0",
+                "Piotr Kozak",
+                "k-7 Warszawa Ochota I",
+                "A5",
+                "885",
+                "1,0"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Dorant Jacek",
+              "round_key": "T2",
+              "placing": 3.0,
+              "weight_g": 515,
+              "points": 3.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "3,0",
+                "Jacek Dorant",
+                "k-7 Warszawa Ochota II",
+                "B25",
+                "515",
+                "3,0"
+              ]
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Pykało Rafał",
+              "round_key": "T2",
+              "placing": 26.0,
+              "weight_g": 185,
+              "points": 26.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "26,0",
+                "Rafał Pykało",
+                "k-7 Warszawa Ochota I",
+                "B5",
+                "185",
+                "26,0"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "Kujanek Michejasz",
+              "round_key": "T2",
+              "placing": 27.5,
+              "weight_g": 175,
+              "points": 27.5,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "27,5",
+                "Michejasz Kujanek",
+                "k-7 Warszawa Ochota II",
+                "A25",
+                "175",
+                "27,5"
+              ]
+            },
+            {
+              "first_name": "Dariusz",
+              "last_name": "Łuzdowski",
+              "source": "Łuzdowski Dariusz",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 40.0,
+              "point_label": "Punkty sektorowe",
+              "note": "Dyskwalifikacja; waga niezaliczona w klasyfikacji.",
+              "cells": [
+                "DSQ",
+                "Dariusz Łuzdowski",
+                "k-7 Warszawa Ochota II",
+                "C25",
+                "—",
+                "40,0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2012-02-04-brajniki-okreg-mo",
+      "event_date": "2012-02-04",
+      "title": "Podlodowe Mistrzostwa Okręgu Mazowieckiego – Brajniki",
+      "discipline": "Podlodowe",
+      "venue": "Jezioro Brajnickie",
+      "gp": false,
+      "source_url": "https://pzw7.ompzw.pl/files/filesfile/1/file-2450.xls",
+      "note": "Wyciąg z arkuszy oficjalnego protokołu, tylko zawodnicy oznaczeni jako Koło 7 Warszawa Ochota. Miejsca końcowe z rubryki „Zajęte miejsce”, wyniki tur zgodne z arkuszami sektorowymi.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – reprezentanci Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Koło lub drużyna",
+            "Sektory / stanowiska",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Fabisiak Maciej",
+              "round_key": "overall",
+              "placing": 12.0,
+              "weight_g": 2075,
+              "points": 9.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "12",
+                "Maciej Fabisiak",
+                "Koło 7 Warszawa Ochota",
+                "C / C 5",
+                "2075",
+                "9"
+              ]
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Pykało Rafał",
+              "round_key": "overall",
+              "placing": 23.0,
+              "weight_g": 1020,
+              "points": 18.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "23",
+                "Rafał Pykało",
+                "Koło 7 Warszawa Ochota",
+                "A / B 5",
+                "1020",
+                "18"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Dorant Jacek",
+              "round_key": "overall",
+              "placing": 40.0,
+              "weight_g": 935,
+              "points": 26.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "40",
+                "Jacek Dorant",
+                "Koło 7 Warszawa Ochota",
+                "B / A 5",
+                "935",
+                "26"
+              ]
+            },
+            {
+              "first_name": "Mariusz",
+              "last_name": "Cykała",
+              "source": "Cykała Mariusz",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": 0,
+              "points": 38.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "Nieklasyfikowany",
+              "cells": [
+                "NK",
+                "Mariusz Cykała",
+                "Koło 7 Warszawa Ochota",
+                "C / B 21",
+                "0",
+                "38"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło lub drużyna",
+            "Sektory / stanowiska",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Fabisiak Maciej",
+              "round_key": "T1",
+              "placing": 3.0,
+              "weight_g": 1430,
+              "points": 3.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "3",
+                "Maciej Fabisiak",
+                "Koło 7 Warszawa Ochota",
+                "C",
+                "1430",
+                "3"
+              ]
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Pykało Rafał",
+              "round_key": "T1",
+              "placing": 10.0,
+              "weight_g": 665,
+              "points": 10.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "10",
+                "Rafał Pykało",
+                "Koło 7 Warszawa Ochota",
+                "A",
+                "665",
+                "10"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Dorant Jacek",
+              "round_key": "T1",
+              "placing": 11.0,
+              "weight_g": 585,
+              "points": 11.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "11",
+                "Jacek Dorant",
+                "Koło 7 Warszawa Ochota",
+                "B",
+                "585",
+                "11"
+              ]
+            },
+            {
+              "first_name": "Mariusz",
+              "last_name": "Cykała",
+              "source": "Cykała Mariusz",
+              "round_key": "T1",
+              "placing": 19.0,
+              "weight_g": 0,
+              "points": 19.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "19",
+                "Mariusz Cykała",
+                "Koło 7 Warszawa Ochota",
+                "C",
+                "0",
+                "19"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło lub drużyna",
+            "Sektory / stanowiska",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Fabisiak Maciej",
+              "round_key": "T2",
+              "placing": 6.0,
+              "weight_g": 645,
+              "points": 6.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "6",
+                "Maciej Fabisiak",
+                "Koło 7 Warszawa Ochota",
+                "C 5",
+                "645",
+                "6"
+              ]
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Pykało Rafał",
+              "round_key": "T2",
+              "placing": 8.0,
+              "weight_g": 355,
+              "points": 8.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "8",
+                "Rafał Pykało",
+                "Koło 7 Warszawa Ochota",
+                "B 5",
+                "355",
+                "8"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Dorant Jacek",
+              "round_key": "T2",
+              "placing": 15.0,
+              "weight_g": 350,
+              "points": 15.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "15",
+                "Jacek Dorant",
+                "Koło 7 Warszawa Ochota",
+                "A 5",
+                "350",
+                "15"
+              ]
+            },
+            {
+              "first_name": "Mariusz",
+              "last_name": "Cykała",
+              "source": "Cykała Mariusz",
+              "round_key": "T2",
+              "placing": 19.0,
+              "weight_g": 0,
+              "points": 19.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "19",
+                "Mariusz Cykała",
+                "Koło 7 Warszawa Ochota",
+                "B 21",
+                "0",
+                "19"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2012-02-05-brajniki-okreg-gpx",
+      "event_date": "2012-02-05",
+      "title": "Podlodowe Grand Prix Okręgu Mazowieckiego – Brajniki",
+      "discipline": "Podlodowe",
+      "venue": "Jezioro Brajnickie",
+      "gp": false,
+      "source_url": "https://pzw7.ompzw.pl/files/filesfile/1/file-2450.xls",
+      "note": "Wyciąg z arkuszy oficjalnego protokołu, tylko zawodnicy oznaczeni jako Koło 7 Warszawa Ochota. Miejsca końcowe z rubryki „Zajęte miejsce”, wyniki tur zgodne z arkuszami sektorowymi.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – reprezentanci Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Koło lub drużyna",
+            "Sektory / stanowiska",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Pykało Rafał",
+              "round_key": "overall",
+              "placing": 5.0,
+              "weight_g": 2305,
+              "points": 5.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "5",
+                "Rafał Pykało",
+                "Koło 7 Warszawa Ochota",
+                "B / A",
+                "2305",
+                "5"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Fabisiak Maciej",
+              "round_key": "overall",
+              "placing": 10.0,
+              "weight_g": 1870,
+              "points": 7.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "10",
+                "Maciej Fabisiak",
+                "Koło 7 Warszawa Ochota",
+                "A / B",
+                "1870",
+                "7"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Dorant Jacek",
+              "round_key": "overall",
+              "placing": 19.0,
+              "weight_g": 1115,
+              "points": 13.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "19",
+                "Jacek Dorant",
+                "Koło 7 Warszawa Ochota",
+                "C / C",
+                "1115",
+                "13"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło lub drużyna",
+            "Sektory / stanowiska",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Pykało Rafał",
+              "round_key": "T1",
+              "placing": 3.0,
+              "weight_g": 970,
+              "points": 3.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "3",
+                "Rafał Pykało",
+                "Koło 7 Warszawa Ochota",
+                "B",
+                "970",
+                "3"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Fabisiak Maciej",
+              "round_key": "T1",
+              "placing": 5.0,
+              "weight_g": 695,
+              "points": 5.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "5",
+                "Maciej Fabisiak",
+                "Koło 7 Warszawa Ochota",
+                "A",
+                "695",
+                "5"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Dorant Jacek",
+              "round_key": "T1",
+              "placing": 9.0,
+              "weight_g": 330,
+              "points": 9.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "9",
+                "Jacek Dorant",
+                "Koło 7 Warszawa Ochota",
+                "C",
+                "330",
+                "9"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło lub drużyna",
+            "Sektory / stanowiska",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Pykało Rafał",
+              "round_key": "T2",
+              "placing": 2.0,
+              "weight_g": 1335,
+              "points": 2.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "2",
+                "Rafał Pykało",
+                "Koło 7 Warszawa Ochota",
+                "A",
+                "1335",
+                "2"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Fabisiak Maciej",
+              "round_key": "T2",
+              "placing": 2.0,
+              "weight_g": 1175,
+              "points": 2.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "2",
+                "Maciej Fabisiak",
+                "Koło 7 Warszawa Ochota",
+                "B",
+                "1175",
+                "2"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Dorant Jacek",
+              "round_key": "T2",
+              "placing": 4.0,
+              "weight_g": 785,
+              "points": 4.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "4",
+                "Jacek Dorant",
+                "Koło 7 Warszawa Ochota",
+                "C",
+                "785",
+                "4"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2013-02-09-brajniki-okreg-mo",
+      "event_date": "2013-02-09",
+      "title": "Podlodowe Mistrzostwa Okręgu Mazowieckiego – Brajniki",
+      "discipline": "Podlodowe",
+      "venue": "Jezioro Brajnickie",
+      "gp": false,
+      "source_url": "https://pzw7.ompzw.pl/files/filesfile/1/file-2455.xls",
+      "note": "Wyciąg z arkuszy oficjalnego protokołu, tylko zawodnicy oznaczeni jako Koło 7 Warszawa Ochota. Miejsca końcowe z rubryki „Zajęte miejsce”, wyniki tur zgodne z arkuszami sektorowymi.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – reprezentanci Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Koło lub drużyna",
+            "Sektory / stanowiska",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Paweł",
+              "last_name": "Gałaj",
+              "source": "GAŁAJ Paweł",
+              "round_key": "overall",
+              "placing": 2.0,
+              "weight_g": 3695,
+              "points": 4.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "2",
+                "Paweł Gałaj",
+                "Koło 7 Warszawa Ochota Id",
+                "B / B",
+                "3695",
+                "4"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "ZIMNIEWICZ Piotr",
+              "round_key": "overall",
+              "placing": 4.0,
+              "weight_g": 3850,
+              "points": 7.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "4",
+                "Piotr Zimniewicz",
+                "Koło 7 Warszawa Ochota IId",
+                "C / A",
+                "3850",
+                "7"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "overall",
+              "placing": 5.0,
+              "weight_g": 3950,
+              "points": 8.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "5",
+                "Maciej Fabisiak",
+                "Koło 7 Warszawa Ochota Id",
+                "C / C",
+                "3950",
+                "8"
+              ]
+            },
+            {
+              "first_name": "Kacper",
+              "last_name": "Górecki",
+              "source": "GÓRECKI Kacper",
+              "round_key": "overall",
+              "placing": 7.0,
+              "weight_g": 2235,
+              "points": 8.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "7",
+                "Kacper Górecki",
+                "Koło 7 Warszawa Ochota Id",
+                "A / A",
+                "2235",
+                "8"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "DORANT Jacek",
+              "round_key": "overall",
+              "placing": 14.0,
+              "weight_g": 2805,
+              "points": 13.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "14",
+                "Jacek Dorant",
+                "Koło 7 Warszawa Ochota IId",
+                "B / C",
+                "2805",
+                "13"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "overall",
+              "placing": 16.0,
+              "weight_g": 1675,
+              "points": 13.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "16",
+                "Piotr Kozak",
+                "Koło 7 Warszawa Ochota IId",
+                "A / B",
+                "1675",
+                "13"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Dorant",
+              "source": "DORANT Andrzej",
+              "round_key": "overall",
+              "placing": 26.0,
+              "weight_g": 1225,
+              "points": 19.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "26",
+                "Andrzej Dorant",
+                "Koło 7 Warszawa Ochota",
+                "A / B",
+                "1225",
+                "19"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "KUJANEK Michejasz",
+              "round_key": "overall",
+              "placing": 67.0,
+              "weight_g": 1100,
+              "points": 41.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "67",
+                "Michejasz Kujanek",
+                "Koło 7 Warszawa Ochota",
+                "C / A",
+                "1100",
+                "41"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło lub drużyna",
+            "Sektory / stanowiska",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Paweł",
+              "last_name": "Gałaj",
+              "source": "GAŁAJ Paweł",
+              "round_key": "T1",
+              "placing": 1.0,
+              "weight_g": 2285,
+              "points": 1.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "1",
+                "Paweł Gałaj",
+                "Koło 7 Warszawa Ochota Id",
+                "B",
+                "2285",
+                "1"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "ZIMNIEWICZ Piotr",
+              "round_key": "T1",
+              "placing": 2.0,
+              "weight_g": 2465,
+              "points": 2.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "2",
+                "Piotr Zimniewicz",
+                "Koło 7 Warszawa Ochota IId",
+                "C",
+                "2465",
+                "2"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "T1",
+              "placing": 1.0,
+              "weight_g": 2955,
+              "points": 1.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "1",
+                "Maciej Fabisiak",
+                "Koło 7 Warszawa Ochota Id",
+                "C",
+                "2955",
+                "1"
+              ]
+            },
+            {
+              "first_name": "Kacper",
+              "last_name": "Górecki",
+              "source": "GÓRECKI Kacper",
+              "round_key": "T1",
+              "placing": 4.0,
+              "weight_g": 715,
+              "points": 4.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "4",
+                "Kacper Górecki",
+                "Koło 7 Warszawa Ochota Id",
+                "A",
+                "715",
+                "4"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "DORANT Jacek",
+              "round_key": "T1",
+              "placing": 5.0,
+              "weight_g": 1815,
+              "points": 5.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "5",
+                "Jacek Dorant",
+                "Koło 7 Warszawa Ochota IId",
+                "B",
+                "1815",
+                "5"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "T1",
+              "placing": 1.0,
+              "weight_g": 1080,
+              "points": 1.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "1",
+                "Piotr Kozak",
+                "Koło 7 Warszawa Ochota IId",
+                "A",
+                "1080",
+                "1"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Dorant",
+              "source": "DORANT Andrzej",
+              "round_key": "T1",
+              "placing": 5.0,
+              "weight_g": 685,
+              "points": 5.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "5",
+                "Andrzej Dorant",
+                "Koło 7 Warszawa Ochota",
+                "A",
+                "685",
+                "5"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "KUJANEK Michejasz",
+              "round_key": "T1",
+              "placing": 21.0,
+              "weight_g": 505,
+              "points": 21.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "21",
+                "Michejasz Kujanek",
+                "Koło 7 Warszawa Ochota",
+                "C",
+                "505",
+                "21"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło lub drużyna",
+            "Sektory / stanowiska",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Paweł",
+              "last_name": "Gałaj",
+              "source": "GAŁAJ Paweł",
+              "round_key": "T2",
+              "placing": 3.0,
+              "weight_g": 1410,
+              "points": 3.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "3",
+                "Paweł Gałaj",
+                "Koło 7 Warszawa Ochota Id",
+                "B",
+                "1410",
+                "3"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "ZIMNIEWICZ Piotr",
+              "round_key": "T2",
+              "placing": 5.0,
+              "weight_g": 1385,
+              "points": 5.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "5",
+                "Piotr Zimniewicz",
+                "Koło 7 Warszawa Ochota IId",
+                "A",
+                "1385",
+                "5"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "T2",
+              "placing": 7.0,
+              "weight_g": 995,
+              "points": 7.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "7",
+                "Maciej Fabisiak",
+                "Koło 7 Warszawa Ochota Id",
+                "C",
+                "995",
+                "7"
+              ]
+            },
+            {
+              "first_name": "Kacper",
+              "last_name": "Górecki",
+              "source": "GÓRECKI Kacper",
+              "round_key": "T2",
+              "placing": 4.0,
+              "weight_g": 1520,
+              "points": 4.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "4",
+                "Kacper Górecki",
+                "Koło 7 Warszawa Ochota Id",
+                "A",
+                "1520",
+                "4"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "DORANT Jacek",
+              "round_key": "T2",
+              "placing": 8.0,
+              "weight_g": 990,
+              "points": 8.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "8",
+                "Jacek Dorant",
+                "Koło 7 Warszawa Ochota IId",
+                "C",
+                "990",
+                "8"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "T2",
+              "placing": 12.0,
+              "weight_g": 595,
+              "points": 12.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "12",
+                "Piotr Kozak",
+                "Koło 7 Warszawa Ochota IId",
+                "B",
+                "595",
+                "12"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Dorant",
+              "source": "DORANT Andrzej",
+              "round_key": "T2",
+              "placing": 14.0,
+              "weight_g": 540,
+              "points": 14.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "14",
+                "Andrzej Dorant",
+                "Koło 7 Warszawa Ochota",
+                "B",
+                "540",
+                "14"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "KUJANEK Michejasz",
+              "round_key": "T2",
+              "placing": 20.0,
+              "weight_g": 595,
+              "points": 20.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "20",
+                "Michejasz Kujanek",
+                "Koło 7 Warszawa Ochota",
+                "A",
+                "595",
+                "20"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2013-02-10-brajniki-okreg-eliminacje",
+      "event_date": "2013-02-10",
+      "title": "Podlodowe zawody eliminacyjne Okręgu Mazowieckiego – Brajniki",
+      "discipline": "Podlodowe",
+      "venue": "Jezioro Brajnickie",
+      "gp": false,
+      "source_url": "https://pzw7.ompzw.pl/files/filesfile/1/file-2453.xls",
+      "note": "Wyciąg z arkuszy oficjalnego protokołu, tylko zawodnicy oznaczeni jako Koło 7 Warszawa Ochota. Miejsca końcowe z rubryki „Zajęte miejsce”, wyniki tur zgodne z arkuszami sektorowymi.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – reprezentanci Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Koło lub drużyna",
+            "Sektory / stanowiska",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "overall",
+              "placing": 1.0,
+              "weight_g": 4820,
+              "points": 2.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "1",
+                "Maciej Fabisiak",
+                "Koło 7 Warszawa Ochota Id",
+                "B / A",
+                "4820",
+                "2"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Gałaj",
+              "source": "GAŁAJ Paweł",
+              "round_key": "overall",
+              "placing": 5.0,
+              "weight_g": 5430,
+              "points": 6.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "5",
+                "Paweł Gałaj",
+                "Koło 7 Warszawa Ochota Id",
+                "A / B",
+                "5430",
+                "6"
+              ]
+            },
+            {
+              "first_name": "Kacper",
+              "last_name": "Górecki",
+              "source": "GÓRECKI Kacper",
+              "round_key": "overall",
+              "placing": 10.0,
+              "weight_g": 4730,
+              "points": 9.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "10",
+                "Kacper Górecki",
+                "Koło 7 Warszawa Ochota Id",
+                "C / C",
+                "4730",
+                "9"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "overall",
+              "placing": 12.0,
+              "weight_g": 4215,
+              "points": 10.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "12",
+                "Piotr Kozak",
+                "Koło 7 Warszawa Ochota IId",
+                "C / A",
+                "4215",
+                "10"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "ZIMNIEWICZ Piotr",
+              "round_key": "overall",
+              "placing": 24.0,
+              "weight_g": 3925,
+              "points": 17.5,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "24",
+                "Piotr Zimniewicz",
+                "Koło 7 Warszawa Ochota IId",
+                "B / C",
+                "3925",
+                "17,5"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "DORANT Jacek",
+              "round_key": "overall",
+              "placing": 29.0,
+              "weight_g": 4035,
+              "points": 20.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "29",
+                "Jacek Dorant",
+                "Koło 7 Warszawa Ochota IId",
+                "A / B",
+                "4035",
+                "20"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Dorant",
+              "source": "DORANT Andrzej",
+              "round_key": "overall",
+              "placing": 37.0,
+              "weight_g": 3400,
+              "points": 25.0,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "37",
+                "Andrzej Dorant",
+                "Koło 7 Warszawa Ochota",
+                "C / B",
+                "3400",
+                "25"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło lub drużyna",
+            "Sektory / stanowiska",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "T1",
+              "placing": 1.0,
+              "weight_g": 2555,
+              "points": 1.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "1",
+                "Maciej Fabisiak",
+                "Koło 7 Warszawa Ochota Id",
+                "B",
+                "2555",
+                "1"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Gałaj",
+              "source": "GAŁAJ Paweł",
+              "round_key": "T1",
+              "placing": 1.0,
+              "weight_g": 2665,
+              "points": 1.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "1",
+                "Paweł Gałaj",
+                "Koło 7 Warszawa Ochota Id",
+                "A",
+                "2665",
+                "1"
+              ]
+            },
+            {
+              "first_name": "Kacper",
+              "last_name": "Górecki",
+              "source": "GÓRECKI Kacper",
+              "round_key": "T1",
+              "placing": 1.0,
+              "weight_g": 3000,
+              "points": 1.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "1",
+                "Kacper Górecki",
+                "Koło 7 Warszawa Ochota Id",
+                "C",
+                "3000",
+                "1"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "T1",
+              "placing": 2.0,
+              "weight_g": 2320,
+              "points": 2.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "2",
+                "Piotr Kozak",
+                "Koło 7 Warszawa Ochota IId",
+                "C",
+                "2320",
+                "2"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "ZIMNIEWICZ Piotr",
+              "round_key": "T1",
+              "placing": 10.5,
+              "weight_g": 1760,
+              "points": 10.5,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "10,5",
+                "Piotr Zimniewicz",
+                "Koło 7 Warszawa Ochota IId",
+                "B",
+                "1760",
+                "10,5"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "DORANT Jacek",
+              "round_key": "T1",
+              "placing": 6.0,
+              "weight_g": 2050,
+              "points": 6.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "6",
+                "Jacek Dorant",
+                "Koło 7 Warszawa Ochota IId",
+                "A",
+                "2050",
+                "6"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Dorant",
+              "source": "DORANT Andrzej",
+              "round_key": "T1",
+              "placing": 12.0,
+              "weight_g": 1400,
+              "points": 12.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "12",
+                "Andrzej Dorant",
+                "Koło 7 Warszawa Ochota",
+                "C",
+                "1400",
+                "12"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło lub drużyna",
+            "Sektory / stanowiska",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "T2",
+              "placing": 1.0,
+              "weight_g": 2265,
+              "points": 1.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "1",
+                "Maciej Fabisiak",
+                "Koło 7 Warszawa Ochota Id",
+                "A",
+                "2265",
+                "1"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Gałaj",
+              "source": "GAŁAJ Paweł",
+              "round_key": "T2",
+              "placing": 5.0,
+              "weight_g": 2765,
+              "points": 5.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "5",
+                "Paweł Gałaj",
+                "Koło 7 Warszawa Ochota Id",
+                "B",
+                "2765",
+                "5"
+              ]
+            },
+            {
+              "first_name": "Kacper",
+              "last_name": "Górecki",
+              "source": "GÓRECKI Kacper",
+              "round_key": "T2",
+              "placing": 8.0,
+              "weight_g": 1730,
+              "points": 8.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "8",
+                "Kacper Górecki",
+                "Koło 7 Warszawa Ochota Id",
+                "C",
+                "1730",
+                "8"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "T2",
+              "placing": 8.0,
+              "weight_g": 1895,
+              "points": 8.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "8",
+                "Piotr Kozak",
+                "Koło 7 Warszawa Ochota IId",
+                "A",
+                "1895",
+                "8"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "ZIMNIEWICZ Piotr",
+              "round_key": "T2",
+              "placing": 7.0,
+              "weight_g": 2165,
+              "points": 7.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "7",
+                "Piotr Zimniewicz",
+                "Koło 7 Warszawa Ochota IId",
+                "C",
+                "2165",
+                "7"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "DORANT Jacek",
+              "round_key": "T2",
+              "placing": 14.0,
+              "weight_g": 1985,
+              "points": 14.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "14",
+                "Jacek Dorant",
+                "Koło 7 Warszawa Ochota IId",
+                "B",
+                "1985",
+                "14"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Dorant",
+              "source": "DORANT Andrzej",
+              "round_key": "T2",
+              "placing": 13.0,
+              "weight_g": 2000,
+              "points": 13.0,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "13",
+                "Andrzej Dorant",
+                "Koło 7 Warszawa Ochota",
+                "B",
+                "2000",
+                "13"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
