@@ -40074,6 +40074,327 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2017-06-03-zegrze-okreg-spinning-mo",
+      "event_date": "2017-06-03",
+      "title": "Spinningowe Mistrzostwa Okręgu Mazowieckiego – Zegrze (3–4.06.2017)",
+      "venue": "Jezioro Zegrzyńskie",
+      "discipline": "Spinning",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-3718.pdf#page=7",
+      "gp": false,
+      "note": "Wyciąg z opublikowanego podium. Koło 7 zajęło 2. miejsce drużynowo. Nie dopisywano nieopublikowanych rezultatów tur.",
+      "sections": [
+        {
+          "label": "Seniorzy – klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Jan Frąckiewicz",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "3",
+                "Jan Frąckiewicz"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy – klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szmel",
+              "source": "Eryk Szmel",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "3",
+                "Eryk Szmel"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2017-06-16-san-okreg-mucha-mo",
+      "event_date": "2017-06-16",
+      "title": "Muchowe Mistrzostwa Okręgu Mazowieckiego – San (16–18.06.2017)",
+      "venue": "San",
+      "discipline": "Mucha",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-3718.pdf#page=8",
+      "gp": false,
+      "note": "Wyciąg z opublikowanej relacji: indywidualnie miejsca wymienione w zestawieniu i pierwsze miejsce drużyny Koła 7.",
+      "sections": [
+        {
+          "label": "Seniorzy – klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Jakub Ludwiniak",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "2",
+                "Jakub Ludwiniak"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Marek Krawiecki",
+              "round_key": "overall",
+              "placing": 5,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "5",
+                "Marek Krawiecki"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy – klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Andrzej",
+              "last_name": "Ołubiec",
+              "source": "Andrzej Ołubiec",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "2",
+                "Andrzej Ołubiec"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Klasyfikacja drużynowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Drużyna"
+          ],
+          "rows": [
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Marek Krawiecki",
+              "round_key": "team",
+              "placing": 1,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "1",
+                "Marek Krawiecki",
+                "Koło nr 7 Warszawa Ochota"
+              ]
+            },
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Jakub Ludwiniak",
+              "round_key": "team",
+              "placing": 1,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "1",
+                "Jakub Ludwiniak",
+                "Koło nr 7 Warszawa Ochota"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2017-04-07-darlowko-okreg-morskie-mo",
+      "event_date": "2017-04-07",
+      "title": "Morskie Mistrzostwa Okręgu Mazowieckiego – Darłówko (7–9.04.2017)",
+      "venue": "Morze Bałtyckie – Darłówko",
+      "discipline": "Morskie",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-3718.pdf#page=6",
+      "gp": false,
+      "note": "Wyciąg z relacji OMPZW. Koło 7 II zajęło 1. miejsce drużynowo, Koło 7 I – 3. Członkostwo Marcina Senia potwierdza protokół GKS 2017 z nazwą Siódemka Warszawa Ochota, skład Witolda Janiaka i Piotra Nowakowskiego – relacja z morskich mistrzostw Koła 7 w maju 2017 r.",
+      "sections": [
+        {
+          "label": "Klasyfikacja indywidualna – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Marcin",
+              "last_name": "Seń",
+              "source": "Marcin Seń",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "1",
+                "Marcin Seń"
+              ]
+            },
+            {
+              "first_name": "Witold",
+              "last_name": "Janiak",
+              "source": "Witold Janiak",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "3",
+                "Witold Janiak"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "Piotr Nowakowski",
+              "round_key": "overall",
+              "placing": 5,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "5",
+                "Piotr Nowakowski"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – potwierdzeni zwycięzcy sektorów",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Marcin",
+              "last_name": "Seń",
+              "source": "Marcin Seń",
+              "round_key": "T1",
+              "placing": 1,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "1",
+                "Marcin Seń"
+              ]
+            },
+            {
+              "first_name": "Witold",
+              "last_name": "Janiak",
+              "source": "Witold Janiak",
+              "round_key": "T1",
+              "placing": 1,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "1",
+                "Witold Janiak"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "Piotr Nowakowski",
+              "round_key": "T1",
+              "placing": 1,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "1",
+                "Piotr Nowakowski"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – potwierdzeni zwycięzcy sektorów",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Marcin",
+              "last_name": "Seń",
+              "source": "Marcin Seń",
+              "round_key": "T2",
+              "placing": 1,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "1",
+                "Marcin Seń"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
