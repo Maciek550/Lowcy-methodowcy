@@ -23191,6 +23191,108 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2019-10-18-okreg-mucha-lupawa",
+      "event_date": "2019-10-18",
+      "title": "III Muchowe Grand Prix Okręgu Mazowieckiego – Łupawa (18–20.10.2019)",
+      "discipline": "Mucha",
+      "venue": "Rzeka Łupawa",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-5504.pdf#page=4",
+      "note": "Relacja OM potwierdza miejsca 1 i 6 zawodników Koła 7; nie podaje punktacji ani wyników tur.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Łukasz",
+              "last_name": "Lawrence",
+              "source": "Łukasz LAWRENCE",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "1",
+                "Łukasz Lawrence"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Marek KRAWIECKI",
+              "round_key": "overall",
+              "placing": 6,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "6",
+                "Marek Krawiecki"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2019-11-15-okreg-morskie-darlowo",
+      "event_date": "2019-11-15",
+      "title": "Morskie Grand Prix Okręgu Mazowieckiego – Darłowo (15–17.11.2019)",
+      "discipline": "Morskie",
+      "venue": "Morze Bałtyckie – Darłowo",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-5504.pdf#page=4",
+      "note": "Relacja OMPZW potwierdza miejsca w jednej rozegranej turze oraz zwycięstwo drużyny Koła 7. Piotr Kozak i Marcin Seń potwierdzeni przez kadrę OM: https://ompzw.pl/files/filesfile/1/file-5399.pdf#page=2. Nie przypisano Kołu wyniku Tomasza Kosińskiego (w tym okresie Koło 28).",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr KOZAK",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "2",
+                "Piotr Kozak"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Seń",
+              "source": "Marcin SEŃ",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "3",
+                "Marcin Seń"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

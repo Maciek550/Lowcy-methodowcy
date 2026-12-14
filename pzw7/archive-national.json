@@ -4725,6 +4725,126 @@
       ]
     },
     {
+      "id": "archive-2019-national-mucha-gpp-seniorzy",
+      "event_date": "2019",
+      "title": "Muchowe Grand Prix Polski Seniorów 2019 – klasyfikacja końcowa",
+      "discipline": "Mucha",
+      "venue": "Cykl ogólnopolski",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/w0mtd9/26815-pliki-mucha-klasyfikacja-2019-seniorzy.pdf",
+      "note": "Przynależność do Koła 7 w tym sezonie dokumentuje relacja OMPZW: https://ompzw.pl/files/filesfile/1/file-5504.pdf#page=4.",
+      "sections": [
+        {
+          "label": "Klasyfikacja – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty sektorowe",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Marek KRAWIECKI",
+              "round_key": "overall",
+              "placing": 177,
+              "weight_g": null,
+              "points": 626,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "177",
+                "Marek Krawiecki",
+                "626",
+                "3910"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2019-national-mucha-gpp-juniorzy",
+      "event_date": "2019",
+      "title": "Muchowe Grand Prix Polski Juniorów 2019 – klasyfikacja końcowa",
+      "discipline": "Mucha",
+      "venue": "Cykl ogólnopolski",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/0qxbwm/26815-pliki-mucha-klasyfikacja-2019-juniorzy.pdf",
+      "note": "Przynależność do Koła 7 w tym sezonie dokumentuje relacja OMPZW: https://ompzw.pl/files/filesfile/1/file-5504.pdf#page=4.",
+      "sections": [
+        {
+          "label": "Klasyfikacja – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty sektorowe",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Łukasz",
+              "last_name": "Lawrence",
+              "source": "Łukasz LAWRENCE",
+              "round_key": "overall",
+              "placing": 19,
+              "weight_g": null,
+              "points": 240,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "19",
+                "Łukasz Lawrence",
+                "240",
+                "12830"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2019-national-mucha-gpp-juniorzy-dwuletnia",
+      "event_date": "2019",
+      "title": "Muchowe Grand Prix Polski Juniorów 2018–2019 – klasyfikacja dwuletnia",
+      "discipline": "Mucha",
+      "venue": "Cykl ogólnopolski",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/z3vaf9/26815-pliki-mucha-klasyfikacja-20182019-juniorzy.pdf",
+      "note": "Przynależność do Koła 7 w tym sezonie dokumentuje relacja OMPZW: https://ompzw.pl/files/filesfile/1/file-5504.pdf#page=4.",
+      "sections": [
+        {
+          "label": "Klasyfikacja – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty sektorowe",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Łukasz",
+              "last_name": "Lawrence",
+              "source": "Łukasz LAWRENCE",
+              "round_key": "overall",
+              "placing": 23,
+              "weight_g": null,
+              "points": 435,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "23",
+                "Łukasz Lawrence",
+                "435",
+                "—"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "archive-2019-02-07-national-podlodowe",
       "event_date": "2019-02-07",
       "title": "Podlodowe Mistrzostwa Polski – Puchar Graffa (7–10.02.2019)",
@@ -5528,6 +5648,308 @@
                 "3615",
                 "114",
                 "Nie startował w Pucharze Norfina; 63 pkt według klasyfikacji GKS."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2019-05-09-national-morskie-mp",
+      "event_date": "2019-05-09",
+      "title": "XXXVII Morskie Mistrzostwa Polski – Darłowo (9–12.05.2019)",
+      "discipline": "Morskie",
+      "venue": "Morze Bałtyckie – Darłowo",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-5127.pdf#page=5",
+      "note": "Wyciąg z oficjalnej relacji OMPZW. Koło Marcina Senia potwierdza skład kadry OMPZW: https://ompzw.pl/files/filesfile/1/file-5399.pdf#page=2.",
+      "sections": [
+        {
+          "label": "Klasyfikacja indywidualna – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Uwagi"
+          ],
+          "rows": [
+            {
+              "first_name": "Marcin",
+              "last_name": "Seń",
+              "source": "Marcin SEŃ",
+              "round_key": "overall",
+              "placing": 8,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "8",
+                "Marcin Seń",
+                "Mistrz Polski drużynowo w zespole OM PZW I."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2019-10-04-national-mucha-mp",
+      "event_date": "2019-10-04",
+      "title": "Muchowe Mistrzostwa Polski Seniorów i Juniorów – Łupawa (4–6.10.2019)",
+      "discipline": "Mucha",
+      "venue": "Rzeka Łupawa",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/dst5o7/26815-pliki-mucha-seniorzy-mp-2019-slupsk.pdf",
+      "note": "Wyciągi z dwóch protokołów; źródło juniorów: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/p8rwmf/26815-pliki-mucha-juniorzy-mp-2019-slupsk.pdf. Przynależność do Koła 7 w tym sezonie dokumentuje relacja OMPZW: https://ompzw.pl/files/filesfile/1/file-5504.pdf#page=4. Innych uczestników nie przeniesiono. NK oznacza niesklasyfikowanie w danej turze.",
+      "sections": [
+        {
+          "label": "Seniorzy – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Marek KRAWIECKI",
+              "round_key": "overall",
+              "placing": 145,
+              "weight_g": null,
+              "points": 3910,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "145",
+                "Marek Krawiecki",
+                "3910",
+                "125",
+                "32"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – tura 1",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Stanowisko",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Marek KRAWIECKI",
+              "round_key": "T1",
+              "placing": 39,
+              "weight_g": null,
+              "points": 2850,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "39",
+                "Marek Krawiecki",
+                "C 29",
+                "2850",
+                "39",
+                "28,2"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – tura 2",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Stanowisko",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Marek KRAWIECKI",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "NK",
+                "Marek Krawiecki",
+                "A 17",
+                "0",
+                "54",
+                "—"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – tura 3",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Stanowisko",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Marek KRAWIECKI",
+              "round_key": "T3",
+              "placing": 32,
+              "weight_g": null,
+              "points": 1060,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "32",
+                "Marek Krawiecki",
+                "B 39",
+                "1060",
+                "32",
+                "32"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Łukasz",
+              "last_name": "Lawrence",
+              "source": "Łukasz LAWRENCE",
+              "round_key": "overall",
+              "placing": 18,
+              "weight_g": null,
+              "points": 12830,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "18",
+                "Łukasz Lawrence",
+                "12830",
+                "48",
+                "37"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy – tura 1",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Stanowisko",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Łukasz",
+              "last_name": "Lawrence",
+              "source": "Łukasz LAWRENCE",
+              "round_key": "T1",
+              "placing": 16,
+              "weight_g": null,
+              "points": 5430,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "16",
+                "Łukasz Lawrence",
+                "A 11",
+                "5430",
+                "16",
+                "35,2"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy – tura 2",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Stanowisko",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Łukasz",
+              "last_name": "Lawrence",
+              "source": "Łukasz LAWRENCE",
+              "round_key": "T2",
+              "placing": 16,
+              "weight_g": null,
+              "points": 4400,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "16",
+                "Łukasz Lawrence",
+                "A 17",
+                "4400",
+                "16",
+                "29,3"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy – tura 3",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Stanowisko",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Łukasz",
+              "last_name": "Lawrence",
+              "source": "Łukasz LAWRENCE",
+              "round_key": "T3",
+              "placing": 16,
+              "weight_g": null,
+              "points": 3000,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "16",
+                "Łukasz Lawrence",
+                "A 4",
+                "3000",
+                "16",
+                "37"
               ]
             }
           ]
@@ -10916,6 +11338,174 @@
                 "A",
                 "770",
                 "10"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2025-05-24-national-spinning-gpp",
+      "event_date": "2025-05-24",
+      "title": "I Teamowe Spinningowe Grand Prix Polski – Puchar Burmistrza Pisza (24–25.05.2025)",
+      "discipline": "Spinning",
+      "venue": "Jezioro Roś – Pisz",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/uploaded_files/1748281581_1748244742wyniki-season60-obrazy-1.pdf",
+      "note": "Przynależność Daniela Sobczaka i Adama Dąbrowskiego potwierdzają protokoły OMPZW: https://ompzw.pl/files/filesfile/1/file-8150.pdf i https://ompzw.pl/files/filesfile/1/file-8705.pdf. Na zawodach ogólnopolskich startowali jako Robinson Team. Wynik teamu pokazano przy obu zawodnikach, żeby zachować go również na ich profilach. Punkty za ryby to punktacja spinningowa, nie masa. Wynik przepisany z oficjalnego protokołu, strona 1. Termin i łowisko potwierdza komunikat GKS: https://gks.pzw.pl/uploaded_files/1747889127_1747823972komunikat-3.pdf.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – wyniki teamu Koła 7",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "overall",
+              "placing": 9,
+              "weight_g": null,
+              "points": 11970,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "9",
+                "Robinson Team",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "11970",
+                "28",
+                "61,4"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "overall",
+              "placing": 9,
+              "weight_g": null,
+              "points": 11970,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "9",
+                "Robinson Team",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "11970",
+                "28",
+                "61,4"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wynik teamu Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "T1",
+              "placing": 13,
+              "weight_g": null,
+              "points": 6650,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "13",
+                "Robinson Team",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "6650",
+                "61,4"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "T1",
+              "placing": 13,
+              "weight_g": null,
+              "points": 6650,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "13",
+                "Robinson Team",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "6650",
+                "61,4"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wynik teamu Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "T2",
+              "placing": 15,
+              "weight_g": null,
+              "points": 5320,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "15",
+                "Robinson Team",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "5320",
+                "60,5"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "T2",
+              "placing": 15,
+              "weight_g": null,
+              "points": 5320,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "15",
+                "Robinson Team",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "5320",
+                "60,5"
               ]
             }
           ]
