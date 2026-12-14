@@ -2020,6 +2020,24 @@ jobs:
           server=$!
           trap 'kill "$server" 2>/dev/null || true' EXIT
           for i in $(seq 1 20); do curl -fsS 'http://localhost:8789/api.php?a=state' >/dev/null 2>&1 && break; sleep 1; done
+          # Verify each explicit SW precache URL exists in the test fixture, download missing public assets only.
+          python - <<'ASSETS'
+          from pathlib import Path
+          import re,urllib.request,urllib.parse
+          p=Path('public');sw=(p/'sw.js').read_text()
+          print('AUDIT_SW_SOURCE',sw[:10000],flush=True)
+          assets=set(re.findall(r"['\"]\./(assets/[^'\"]+)['\"]",sw))
+          for path in sorted(assets):
+              relative=urllib.parse.urlsplit(path).path
+              target=p/relative
+              if not target.is_file():
+                  assert relative.startswith('assets/') and '..' not in relative.split('/')
+                  try:
+                      data=urllib.request.urlopen('https://carp-oclock.lowcymethodowcy.smallhost.pl/'+path,timeout=12).read()
+                      target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(data)
+                      print('AUDIT_FIXTURE downloaded',relative,len(data),flush=True)
+                  except Exception as e: print('AUDIT_FIXTURE unavailable',relative,str(e),flush=True)
+          ASSETS
           python - <<'PY'
           import os,shutil,json
           from pathlib import Path
@@ -2050,6 +2068,7 @@ jobs:
                   page.evaluate("if(document.querySelector('#modal').open)document.querySelector('#modal').close()")
               def reset():
                   close()
+                  if page.locator('#v42Lock').get_attribute('aria-pressed')=='true':page.locator('#v42Lock').tap()
                   page.evaluate("()=>{for(const t of state.timers){Object.assign(t,{duration:0,remaining:0,mode:'once',running:false,end:null,elapsed:0,started:null,cycles:0,limit:0,warned:false});}state.catches=[];state.settings.netLimitsV47={};save();render()}")
               def action(i,name):
                   cards.nth(i).locator('[data-action='+name+']').tap()
@@ -2132,8 +2151,11 @@ jobs:
               check('Over-limit confirmation / prevention',overflow)
               def lock():
                   reset();lock=page.locator('#v42Lock');lock.tap();expect(lock).to_have_attribute('aria-pressed','true')
-                  action(0,'v38minute');assert page.evaluate('state.timers[0].duration')==0
-                  lock.tap();action(0,'v38minute');assert page.evaluate('state.timers[0].duration')==60000
+                  try:
+                      b=cards.first.locator('[data-action=v38minute]').bounding_box();page.touchscreen.tap(b['x']+b['width']/2,b['y']+b['height']/2)
+                      assert page.evaluate('state.timers[0].duration')==0
+                  finally:lock.tap()
+                  action(0,'v38minute');assert page.evaluate('state.timers[0].duration')==60000
                   return 'locked tap ignored, unlocked works'
               check('Lock',lock)
               def layout():
@@ -2142,7 +2164,7 @@ jobs:
                   for w,h in [(320,568),(360,640),(390,760),(430,932),(390,700)]:
                       page.set_viewport_size({'width':w,'height':h});page.wait_for_timeout(120)
                       for mode in range(2):
-                          g=page.evaluate("""()=>{const r=e=>e.getBoundingClientRect();const cards=[...document.querySelectorAll('.v38-timer')];return {nav:r(document.querySelector('nav')).top,tools:r(document.querySelector('.v38-tools')).bottom,fit:cards.every(c=>{const d=c.querySelector('.digits'),a=c.querySelector('.v38-timer-actions');return d.scrollWidth<=d.clientWidth+1&&r(d).bottom<=r(a).top+1&&[...a.querySelectorAll('button')].every(b=>b.scrollWidth<=b.clientWidth+1&&r(b).bottom<=r(c).bottom+1)})}}}""")
+                          g=page.evaluate("""()=>{const r=e=>e.getBoundingClientRect();const cards=[...document.querySelectorAll('.v38-timer')];return {nav:r(document.querySelector('nav')).top,tools:r(document.querySelector('.v38-tools')).bottom,fit:cards.every(c=>{const d=c.querySelector('.digits'),a=c.querySelector('.v38-timer-actions');return d.scrollWidth<=d.clientWidth+1&&r(d).bottom<=r(a).top+1&&[...a.querySelectorAll('button')].every(b=>b.scrollWidth<=b.clientWidth+1&&r(b).bottom<=r(c).bottom+1)})}}""")
                           assert g['tools']<=g['nav']+1 and g['fit'],(w,h,mode,g)
                           page.locator('[data-action=big]').tap()
                   return '5 viewport sizes, normal/large, 99-hour value'
@@ -2172,6 +2194,20 @@ jobs:
                       except Exception as e: print('AUDIT_SOURCE unavailable',name,str(e)[:100])
                   return 'static excerpts'
               check('Source inspection',source)
+              def two_tabs():
+                  reset()
+                  q=ctx.new_page()
+                  q.goto(root);expect(q.locator('.v38-timer')).to_have_count(3)
+                  action(0,'v38minute')
+                  page.wait_for_timeout(350)
+                  before=q.evaluate('state.timers[0].duration')
+                  q.locator('.v38-timer').nth(1).locator('[data-action=v38minute]').tap()
+                  q.close()
+                  page.reload();expect(cards).to_have_count(3)
+                  actual=page.evaluate('state.timers.map(t=>t.duration)')
+                  assert actual[:2]==[60000,60000], 'Second tab saw first timer '+str(before)+' ms, after reload durations '+str(actual)
+                  return 'changes preserved across tabs'
+              check('Two tabs concurrent local save',two_tabs)
               print('AUDIT_PAGE_ERRORS',json.dumps(errors),flush=True)
               # Offline test separate context with SW enabled; no production writes.
               def offline():
@@ -2179,8 +2215,13 @@ jobs:
                   q=c.new_page();q.set_default_timeout(5000)
                   csrf2=q.request.get(api+'state').json()['csrf']
                   assert q.request.post(api+'login',data={'name':'Admin1','password':'LocalAuditV50Test'},headers={'X-CSRF-Token':csrf2}).ok
+                  q.on('console',lambda msg:print('AUDIT_SW_CONSOLE',msg.type,msg.text[:300],flush=True))
+                  q.on('requestfailed',lambda req:print('AUDIT_SW_REQUEST_FAILED',req.url,req.failure,flush=True))
                   q.goto(root);expect(q.locator('.v38-timer')).to_have_count(3)
-                  q.wait_for_function("navigator.serviceWorker.controller!==null",timeout=12000)
+                  try:q.wait_for_function("navigator.serviceWorker.controller!==null",timeout=12000)
+                  except Exception:
+                      print('AUDIT_SW_REG',q.evaluate("async()=>({secure:isSecureContext,regs:(await navigator.serviceWorker.getRegistrations()).map(r=>({scope:r.scope,installing:r.installing?.state,waiting:r.waiting?.state,active:r.active?.state})),keys:await caches.keys()})"),flush=True)
+                      raise
                   c.set_offline(True)
                   q.reload(wait_until='domcontentloaded');expect(q.locator('.v38-timer')).to_have_count(3)
                   q.locator('.v38-timer').first.locator('[data-action=v38minute]').tap()
