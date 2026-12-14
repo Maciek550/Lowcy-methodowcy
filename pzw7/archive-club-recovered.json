@@ -6457,6 +6457,72 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2014-06-21-muchowe-mk",
+      "event_date": "2014-06-21",
+      "title": "Muchowe Mistrzostwa Koła (21–22.06.2014)",
+      "discipline": "Mucha",
+      "venue": "Nie podano w relacji",
+      "gp": false,
+      "source_url": "https://pzw7.ompzw.pl/artykul/2014-zawody-muchowe-mk-mo",
+      "note": "Oficjalna relacja Koła nr 7 z zawodów 21–22 czerwca publikuje tylko podium Mistrzostw Koła. Miejsca okręgowe i drużynowe nie są częścią tej tabeli.",
+      "sections": [
+        {
+          "label": "Klasyfikacja kołowa – opublikowane podium",
+          "headers": [
+            "Miejsce",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Robert",
+              "last_name": "Mularczyk",
+              "source": "Robert Mularczyk",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "1",
+                "Robert Mularczyk"
+              ]
+            },
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Jakub Ludwiniak",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "2",
+                "Jakub Ludwiniak"
+              ]
+            },
+            {
+              "first_name": "Janusz",
+              "last_name": "Jurak",
+              "source": "Janusz Jurak",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "3",
+                "Janusz Jurak"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
