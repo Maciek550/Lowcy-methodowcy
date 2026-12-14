@@ -26294,6 +26294,186 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2019-05-10-raba-okreg-mucha",
+      "event_date": "2019-05-10",
+      "title": "Muchowe Grand Prix Okręgu Mazowieckiego – Raba (10–12.05.2019)",
+      "discipline": "Mucha",
+      "venue": "Raba",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-5127.pdf#page=6",
+      "note": "Wyciąg ze źródłowo opublikowanej relacji OMPZW; nie dopisywano nieopublikowanych wyników.",
+      "sections": [
+        {
+          "label": "Klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Jakub LUDWINIAK",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "3",
+                "Jakub Ludwiniak"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Marek KRAWIECKI",
+              "round_key": "overall",
+              "placing": 5,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "5",
+                "Marek Krawiecki"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Klasyfikacja drużynowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Drużyna"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Jakub LUDWINIAK",
+              "round_key": "team",
+              "placing": 1,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "1",
+                "Jakub Ludwiniak",
+                "Koło nr 7 Warszawa Ochota"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Marek KRAWIECKI",
+              "round_key": "team",
+              "placing": 1,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "1",
+                "Marek Krawiecki",
+                "Koło nr 7 Warszawa Ochota"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2019-06-09-zeranski-okreg-mucha",
+      "event_date": "2019-06-09",
+      "title": "I Nizinne Muchowe Grand Prix Okręgu Mazowieckiego – Kanał Żerański",
+      "discipline": "Mucha",
+      "venue": "Kanał Żerański",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-5127.pdf#page=6",
+      "note": "Wyciąg ze źródłowo opublikowanej relacji OMPZW; nie dopisywano nieopublikowanych wyników.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Leszek",
+              "last_name": "Mularczyk",
+              "source": "Leszek MULARCZYK",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "2",
+                "Leszek Mularczyk"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2019-06-20-san-okreg-mucha",
+      "event_date": "2019-06-20",
+      "title": "Muchowe Mistrzostwa Okręgu Mazowieckiego – San (20–23.06.2019)",
+      "discipline": "Mucha",
+      "venue": "San",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-5127.pdf#page=6",
+      "note": "Wyciąg z opublikowanego podium juniorów. W klasyfikacji drużynowej Koło 7 zajęło 5. miejsce, bez podanego składu.",
+      "sections": [
+        {
+          "label": "Klasyfikacja juniorów",
+          "headers": [
+            "Miejsce",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Andrzej",
+              "last_name": "Ołubiec",
+              "source": "Andrzej OŁUBIEC",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "2",
+                "Andrzej Ołubiec"
+              ]
+            },
+            {
+              "first_name": "Dominik",
+              "last_name": "Brych",
+              "source": "Dominik BRYCH",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "3",
+                "Dominik Brych"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

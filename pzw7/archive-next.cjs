@@ -154,6 +154,46 @@ function addSzolucha2013(db,store){
  }catch(err){db.exec('ROLLBACK');throw err;}
 }
 
+// Extend the organizer's 2019 protocol in-place on databases that already have
+// the earlier one-row extract. Keep the existing event and participant IDs.
+function completeDarlowo2019(db,store,e){
+ const get=(q,...a)=>db.prepare(q).get(...a),all=(q,...a)=>db.prepare(q).all(...a),run=(q,...a)=>db.prepare(q).run(...a);
+ const id=e.id,mig=id+'-complete-protocol-v1',legacy='https://ompzw.pl/files/filesfile/1/file-5127.pdf#page=5';
+ db.exec('BEGIN IMMEDIATE');
+ try{
+  const meta=get('SELECT * FROM pzw7_event_meta WHERE event_id=?',id);
+  if(!meta||meta.source_url===e.source_url||get('SELECT 1 FROM pzw7_archive_migrations WHERE id=?',mig)){db.exec('COMMIT');return;}
+  if(meta.source_url!==legacy||meta.gp!==0)throw Error('DARLOWO_2019_SOURCE_CONFLICT');
+  const tables=all('SELECT * FROM pzw7_archive_sections WHERE event_id=?',id);
+  const old=all(`SELECT s.player_id,s.round_key,s.cells_json,p.first_name,p.last_name,r.placing,r.weight_g,h.points
+   FROM pzw7_archive_section_rows s JOIN pzw7_players p ON p.id=s.player_id
+   JOIN pzw7_player_results r USING(player_id,event_id,round_key)
+   JOIN pzw7_historical_result h USING(player_id,event_id,round_key) WHERE s.event_id=?`,id);
+  if(tables.length!==1||tables[0].seq!==0||JSON.stringify(JSON.parse(tables[0].headers_json))!=='["Miejsce","Zawodnik","Uwagi"]'||old.length!==1||old[0].placing!==8||old[0].first_name!=='Marcin'||old[0].last_name!=='Seń'||old[0].round_key!=='overall'||old[0].weight_g!==null||old[0].points!==null||get('SELECT count(*) n FROM pzw7_player_results WHERE event_id=?',id).n!==1)throw Error('DARLOWO_2019_RESULT_CONFLICT');
+  for(const [i,t] of e.sections.entries()){
+   if(i===0)run('UPDATE pzw7_archive_sections SET label=?,headers_json=? WHERE event_id=? AND seq=0',t.label,JSON.stringify(t.headers),id);
+   else run('INSERT INTO pzw7_archive_sections VALUES(?,?,?,?)',id,i,t.label,JSON.stringify(t.headers));
+   for(const [j,r] of t.rows.entries()){
+    const players=all('SELECT id FROM pzw7_players WHERE first_name=? AND last_name=?',r.first_name,r.last_name);
+    if(players.length!==1||r.cells.length!==t.headers.length)throw Error('DARLOWO_2019_IDENTITY_CONFLICT');
+    const pid=players[0].id;
+    if(i===0&&j===0){
+     if(pid!==old[0].player_id||r.placing!==8||r.cells.at(-1)!==JSON.parse(old[0].cells_json).at(-1))throw Error('DARLOWO_2019_RESULT_CONFLICT');
+     run('UPDATE pzw7_historical_result SET points=?,point_label=?,note=? WHERE player_id=? AND event_id=? AND round_key=?',r.points,r.point_label,r.note,pid,id,r.round_key);
+     run('UPDATE pzw7_archive_section_rows SET cells_json=? WHERE event_id=? AND section_seq=0 AND seq=0',JSON.stringify(r.cells),id);
+    }else{
+     store.setResult({player_id:pid,event_id:id,round_key:r.round_key,placing:r.placing,weight_g:r.weight_g,source_ref:e.source_url});
+     run('INSERT INTO pzw7_historical_result VALUES(?,?,?,?,?,?,?)',pid,id,r.round_key,r.source,r.points,r.point_label,r.note);
+     run('INSERT INTO pzw7_archive_section_rows VALUES(?,?,?,?,?,?)',id,i,j,pid,r.round_key,JSON.stringify(r.cells));
+    }
+   }
+  }
+  run('UPDATE pzw7_event_meta SET source_url=?,notes=? WHERE event_id=?',e.source_url,e.note,id);
+  run('INSERT INTO pzw7_archive_migrations(id) VALUES(?)',mig);
+  db.exec('COMMIT');
+ }catch(e){db.exec('ROLLBACK');if(!/^DARLOWO_2019_/.test(e.message))throw e;return e.message;}
+}
+
 function apply2022to2025(db,store){
  const first=require('./archive-2022-2025-batch1.json'),second=require('./archive-2022-2025-batch2.json'),next=require('./archive-2017-2018.json'),last=require('./archive-2019-2021.json');
  const a={events:[...first.events,...second.events,...next.events,...last.events,...require('./archive-2012-club.json').events,...require('./archive-2026-om-team.json').events,...require('./archive-2026-club.json').events,...require('./archive-club-recovered.json').events,...require('./archive-national.json').events],classifications:[...first.classifications,...second.classifications,...next.classifications,...last.classifications]};
@@ -166,6 +206,7 @@ function apply2022to2025(db,store){
  correctZegrze2015(db);
  addMatuszewski2013(db,store);
  addSzolucha2013(db,store);
- return {results,gp};
+ const marine2019=completeDarlowo2019(db,store,a.events.find(e=>e.id==='archive-2019-05-09-national-morskie-mp'));
+ return {results,gp,...(marine2019?{marine2019}:{})};
 }
 module.exports={apply,applyMarine,applyGruntGP,applyPartialGP,applyWieliszew,apply2022to2025};

@@ -13903,14 +13903,19 @@
       "discipline": "Morskie",
       "venue": "Morze Bałtyckie – Darłowo",
       "gp": false,
-      "source_url": "https://ompzw.pl/files/filesfile/1/file-5127.pdf#page=5",
-      "note": "Wyciąg z oficjalnej relacji OMPZW. Koło Marcina Senia potwierdza skład kadry OMPZW: https://ompzw.pl/files/filesfile/1/file-5399.pdf#page=2.",
+      "source_url": "https://opzw.bydgoszcz.pl/index.php?option=com_phocadownload&view=category&download=294:xxxvii-miedzynarodowe-morskie-mistrzostwa-polski-2019-pod-patronatem-burmistrza-darlowa-o-puchar-dragona-iii-tura&id=11:do-pobrania-2019-r&Itemid=132",
+      "note": "Protokoły organizatora: I tura https://opzw.bydgoszcz.pl/index.php?option=com_phocadownload&view=category&download=292:xxxvii-miedzynarodowe-morskie-mistrzostwa-polski-2019-pod-patronatem-burmistrza-darlowa-o-puchar-dragona-i-tura&id=11:do-pobrania-2019-r&Itemid=132 ; II tura https://opzw.bydgoszcz.pl/index.php?option=com_phocadownload&view=category&download=293:xxxvii-miedzynarodowe-morskie-mistrzostwa-polski-2019-pod-patronatem-burmistrza-darlowa-o-puchar-dragona-ii-tura&id=11:do-pobrania-2019-r&Itemid=132 ; III tura i klasyfikacja końcowa w źródle głównym. Relacja OMPZW: https://ompzw.pl/files/filesfile/1/file-5127.pdf#page=5 . Przynależność Marcina Senia i Piotra Kozaka potwierdza kadra OM: https://ompzw.pl/files/filesfile/1/file-5399.pdf#page=2; Piotra i Łukasza Nowakowskich – https://ompzw.pl/files/filesfile/1/file-216.pdf#page=5 i https://pzw7.ompzw.pl/artykul/2017-morskie-mk-13-14-05-2017-r . Punkty za ryby nie są wagą.",
       "sections": [
         {
           "label": "Klasyfikacja indywidualna – zawodnicy Koła 7",
           "headers": [
             "Miejsce",
             "Zawodnik",
+            "Drużyna",
+            "Punkty sektorowe",
+            "Punkty za ryby",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
             "Uwagi"
           ],
           "rows": [
@@ -13921,13 +13926,363 @@
               "round_key": "overall",
               "placing": 8,
               "weight_g": null,
-              "points": null,
-              "point_label": "",
-              "note": "",
+              "points": 2201,
+              "point_label": "Punkty za ryby",
+              "note": "Mistrz Polski drużynowo w zespole OM PZW I.",
               "cells": [
                 "8",
                 "Marcin Seń",
+                "Okręg Mazowiecki PZW 1",
+                "9",
+                "2201",
+                "42",
+                "62,0",
                 "Mistrz Polski drużynowo w zespole OM PZW I."
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "Piotr NOWAKOWSKI",
+              "round_key": "overall",
+              "placing": 30,
+              "weight_g": null,
+              "points": 1562,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "30",
+                "Piotr Nowakowski",
+                "Okręg Mazowiecki PZW 3",
+                "20",
+                "1562",
+                "30",
+                "50,5",
+                ""
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr KOZAK",
+              "round_key": "overall",
+              "placing": 36,
+              "weight_g": null,
+              "points": 2043,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "36",
+                "Piotr Kozak",
+                "Konger 2 Żoliborz",
+                "22",
+                "2043",
+                "38",
+                "55,3",
+                ""
+              ]
+            },
+            {
+              "first_name": "Łukasz",
+              "last_name": "Nowakowski",
+              "source": "Łukasz NOWAKOWSKI",
+              "round_key": "overall",
+              "placing": 70,
+              "weight_g": null,
+              "points": 677,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "70",
+                "Łukasz Nowakowski",
+                "Okręg Mazowiecki PZW 3",
+                "32",
+                "677",
+                "13",
+                "55,0",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Drużyna",
+            "Stanowisko",
+            "Punkty za ryby",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "Piotr NOWAKOWSKI",
+              "round_key": "T1",
+              "placing": 9,
+              "weight_g": null,
+              "points": 203,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "9",
+                "Piotr Nowakowski",
+                "Okręg Mazowiecki PZW 3",
+                "A-11",
+                "203",
+                "4",
+                "44,4"
+              ]
+            },
+            {
+              "first_name": "Łukasz",
+              "last_name": "Nowakowski",
+              "source": "Łukasz NOWAKOWSKI",
+              "round_key": "T1",
+              "placing": 10,
+              "weight_g": null,
+              "points": 314,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "10",
+                "Łukasz Nowakowski",
+                "Okręg Mazowiecki PZW 3",
+                "B-5",
+                "314",
+                "6",
+                "55,0"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Seń",
+              "source": "Marcin SEŃ",
+              "round_key": "T1",
+              "placing": 3,
+              "weight_g": null,
+              "points": 742,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "3",
+                "Marcin Seń",
+                "Okręg Mazowiecki PZW 1",
+                "C-5",
+                "742",
+                "14",
+                "62,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr KOZAK",
+              "round_key": "T1",
+              "placing": 4,
+              "weight_g": null,
+              "points": 568,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "4",
+                "Piotr Kozak",
+                "Konger 2 Żoliborz",
+                "D-12",
+                "568",
+                "11",
+                "48,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Drużyna",
+            "Stanowisko",
+            "Punkty za ryby",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Marcin",
+              "last_name": "Seń",
+              "source": "Marcin SEŃ",
+              "round_key": "T2",
+              "placing": 5,
+              "weight_g": null,
+              "points": 447,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "5",
+                "Marcin Seń",
+                "Okręg Mazowiecki PZW 1",
+                "D-7",
+                "447",
+                "9",
+                "43,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "Piotr NOWAKOWSKI",
+              "round_key": "T2",
+              "placing": 10,
+              "weight_g": null,
+              "points": 351,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "10",
+                "Piotr Nowakowski",
+                "Okręg Mazowiecki PZW 3",
+                "D-8",
+                "351",
+                "7",
+                "44,3"
+              ]
+            },
+            {
+              "first_name": "Łukasz",
+              "last_name": "Nowakowski",
+              "source": "Łukasz NOWAKOWSKI",
+              "round_key": "T2",
+              "placing": 15,
+              "weight_g": null,
+              "points": 104,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "15",
+                "Łukasz Nowakowski",
+                "Okręg Mazowiecki PZW 3",
+                "E-8",
+                "104",
+                "2",
+                "44,5"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr KOZAK",
+              "round_key": "T2",
+              "placing": 5,
+              "weight_g": null,
+              "points": 1018,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "5",
+                "Piotr Kozak",
+                "Konger 2 Żoliborz",
+                "F-7",
+                "1018",
+                "18",
+                "55,3"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 3 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Drużyna",
+            "Stanowisko",
+            "Punkty za ryby",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Marcin",
+              "last_name": "Seń",
+              "source": "Marcin SEŃ",
+              "round_key": "T3",
+              "placing": 1,
+              "weight_g": null,
+              "points": 1012,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "1",
+                "Marcin Seń",
+                "Okręg Mazowiecki PZW 1",
+                "C-15",
+                "1012",
+                "19",
+                "51,5"
+              ]
+            },
+            {
+              "first_name": "Łukasz",
+              "last_name": "Nowakowski",
+              "source": "Łukasz NOWAKOWSKI",
+              "round_key": "T3",
+              "placing": 7,
+              "weight_g": null,
+              "points": 259,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "7",
+                "Łukasz Nowakowski",
+                "Okręg Mazowiecki PZW 3",
+                "D-12",
+                "259",
+                "5",
+                "47,3"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "Piotr NOWAKOWSKI",
+              "round_key": "T3",
+              "placing": 1,
+              "weight_g": null,
+              "points": 1008,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "1",
+                "Piotr Nowakowski",
+                "Okręg Mazowiecki PZW 3",
+                "F-7",
+                "1008",
+                "19",
+                "50,5"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr KOZAK",
+              "round_key": "T3",
+              "placing": 13,
+              "weight_g": null,
+              "points": 457,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "13",
+                "Piotr Kozak",
+                "Konger 2 Żoliborz",
+                "F-2",
+                "457",
+                "9",
+                "50,5"
               ]
             }
           ]
