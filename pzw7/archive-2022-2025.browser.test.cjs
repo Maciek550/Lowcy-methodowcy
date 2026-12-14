@@ -372,6 +372,7 @@ for (const width of [634,390]) {
   await page.getByRole('button',{name:'Spławikowe Mistrzostwa Okręgu Mazowieckiego – Wykrot, II tura',exact:true}).click();
   const wykrot=page.locator('.result-section').filter({has:page.getByRole('heading',{name:'Tura 2 – opublikowane miejsca w podsektorach',exact:true})});
   const cyk=wykrot.locator('tbody tr').filter({hasText:'Mariusz Cykała'});
+  await cyk.waitFor();
   assert.deepEqual(await cyk.locator('td').allTextContents(),['2','Mariusz Cykała','E','3']);
   assert.equal(await cyk.locator('td:first-child .medal-2').count(),1);
   assert.equal(await cyk.locator('td:nth-child(2) .place-medal').count(),0);
