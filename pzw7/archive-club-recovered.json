@@ -30451,6 +30451,3371 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2015-05-23-warszawa-okreg-spinning",
+      "event_date": "2015-05-23",
+      "title": "I Spinningowe Zawody Grand Prix Okręgu Mazowieckiego – Warszawa",
+      "discipline": "Spinning",
+      "venue": "Wisła i Kanał Żerański – Warszawa",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-697.pdf",
+      "note": "Wyciąg z wypełnionych protokołów. Pokazano tylko udokumentowane wyniki Koła 7; przy pustej rubryce połowu nie przypisywano startu.",
+      "sections": [
+        {
+          "label": "Seniorzy – sektor A",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło / klub",
+            "Stanowisko",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "TYSZKIEWICZ Remigiusz",
+              "round_key": "T1",
+              "placing": 15,
+              "weight_g": null,
+              "points": 220,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "15",
+                "Remigiusz Tyszkiewicz",
+                "Koło 7 Warszawa Ochota I",
+                "38",
+                "2",
+                "23,0",
+                "220"
+              ]
+            },
+            {
+              "first_name": "Witold",
+              "last_name": "Janiak",
+              "source": "JANIAK Witold",
+              "round_key": "T1",
+              "placing": 16,
+              "weight_g": null,
+              "points": 220,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "16",
+                "Witold Janiak",
+                "Koło 7 Warszawa Ochota III",
+                "2",
+                "2",
+                "20,7",
+                "220"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "ZIMNIEWICZ Piotr",
+              "round_key": "T1",
+              "placing": 29,
+              "weight_g": null,
+              "points": 70,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "29",
+                "Piotr Zimniewicz",
+                "Koło 7 Warszawa Ochota II",
+                "43",
+                "1",
+                "18,4",
+                "70"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – sektor B",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło / klub",
+            "Stanowisko",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "KUJANEK Michejasz",
+              "round_key": "T1",
+              "placing": 3,
+              "weight_g": null,
+              "points": 440,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "3",
+                "Michejasz Kujanek",
+                "Koło 7 Warszawa Ochota III",
+                "16",
+                "4",
+                "22,3",
+                "440"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – sektor C",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło / klub",
+            "Stanowisko",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "T1",
+              "placing": 15,
+              "weight_g": null,
+              "points": 110,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "15",
+                "Daniel Sobczak",
+                "Koło 7 Warszawa Ochota I",
+                "44",
+                "1",
+                "20,5",
+                "110"
+              ]
+            },
+            {
+              "first_name": "Łukasz",
+              "last_name": "Gocał",
+              "source": "GOCAŁ Łukasz",
+              "round_key": "T1",
+              "placing": 16,
+              "weight_g": null,
+              "points": 70,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "16",
+                "Łukasz Gocał",
+                "Koło 7 Warszawa Ochota II",
+                "17",
+                "1",
+                "18,7",
+                "70"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy – sektor D",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło / klub",
+            "Stanowisko",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Jan",
+              "last_name": "Pułtorak",
+              "source": "PUŁTORAK Jan",
+              "round_key": "T1",
+              "placing": 1,
+              "weight_g": null,
+              "points": 280,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "1",
+                "Jan Pułtorak",
+                "Koło 7 Warszawa Ochota III",
+                "31",
+                "2",
+                "22,1",
+                "280"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2015-06-27-zegrze-okreg-spinning-mo",
+      "event_date": "2015-06-27",
+      "title": "Spinningowe Mistrzostwa Okręgu Mazowieckiego – Zegrze (27–28.06.2015)",
+      "discipline": "Spinning",
+      "venue": "Jezioro Zegrzyńskie – Pogorzelec, Serock i Zegrze",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-698.pdf",
+      "note": "Wyciąg z wypełnionych protokołów. Pokazano tylko udokumentowane wyniki Koła 7; przy pustej rubryce połowu nie przypisywano startu. Pozostałe protokoły: https://ompzw.pl/files/filesfile/1/file-694.pdf, https://ompzw.pl/files/filesfile/1/file-696.pdf, https://ompzw.pl/files/filesfile/1/file-695.pdf",
+      "sections": [
+        {
+          "label": "Seniorzy – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Koło / klub",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Suma miejsc sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": 2430,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "1",
+                "Piotr Kozak",
+                "Koło 7 Warszawa Ochota III",
+                "50,3",
+                "2 430",
+                "12,0"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "overall",
+              "placing": 5,
+              "weight_g": null,
+              "points": 1820,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "5",
+                "Daniel Sobczak",
+                "Koło 7 Warszawa Ochota I",
+                "28,7",
+                "1 820",
+                "26,0"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "TYSZKIEWICZ Remigiusz",
+              "round_key": "overall",
+              "placing": 45,
+              "weight_g": null,
+              "points": 860,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "45",
+                "Remigiusz Tyszkiewicz",
+                "Koło 7 Warszawa Ochota I",
+                "22,6",
+                "860",
+                "69,0"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "URBAŃSKA Monika",
+              "round_key": "overall",
+              "placing": 55,
+              "weight_g": null,
+              "points": 1250,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "55",
+                "Monika Urbańska",
+                "Koło 7 Warszawa Ochota",
+                "30,2",
+                "1 250",
+                "74,5"
+              ]
+            },
+            {
+              "first_name": "Sylwia",
+              "last_name": "Murasicka",
+              "source": "MURASICKA Sylwia",
+              "round_key": "overall",
+              "placing": 71,
+              "weight_g": null,
+              "points": 510,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "71",
+                "Sylwia Murasicka",
+                "Koło 7 Warszawa Ochota",
+                "28,0",
+                "510",
+                "83,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "ZIMNIEWICZ Piotr",
+              "round_key": "overall",
+              "placing": 84,
+              "weight_g": null,
+              "points": 470,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "84",
+                "Piotr Zimniewicz",
+                "Koło 7 Warszawa Ochota II",
+                "30,7",
+                "470",
+                "90,0"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "overall",
+              "placing": 90,
+              "weight_g": null,
+              "points": 660,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "90",
+                "Adam Dąbrowski",
+                "Koło 7 Warszawa Ochota I",
+                "21,3",
+                "660",
+                "93,0"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "overall",
+              "placing": 110,
+              "weight_g": null,
+              "points": 360,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "110",
+                "Jan Frąckiewicz",
+                "Koło 7 Warszawa Ochota II",
+                "20,6",
+                "360",
+                "109,0"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "KUJANEK Michejasz",
+              "round_key": "overall",
+              "placing": 129,
+              "weight_g": null,
+              "points": 510,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "129",
+                "Michejasz Kujanek",
+                "Koło 7 Warszawa Ochota III",
+                "29,1",
+                "510",
+                "123,0"
+              ]
+            },
+            {
+              "first_name": "Jerzy",
+              "last_name": "Tokarski",
+              "source": "TOKARSKI Jerzy",
+              "round_key": "overall",
+              "placing": 134,
+              "weight_g": null,
+              "points": 410,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "134",
+                "Jerzy Tokarski",
+                "Koło 7 Warszawa Ochota III",
+                "22,2",
+                "410",
+                "129,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Koło / klub",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Suma miejsc sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szczęsny",
+              "source": "SZCZĘSNY Eryk",
+              "round_key": "overall",
+              "placing": 10,
+              "weight_g": null,
+              "points": 110,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "10",
+                "Eryk Szczęsny",
+                "Koło 7 Warszawa Ochota I",
+                "20,7",
+                "110",
+                "57,0"
+              ]
+            },
+            {
+              "first_name": "Eryk",
+              "last_name": "Szmel",
+              "source": "SZMEL Eryk",
+              "round_key": "overall",
+              "placing": 11,
+              "weight_g": null,
+              "points": 230,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "11",
+                "Eryk Szmel",
+                "Koło 7 Warszawa Ochota II",
+                "27,0",
+                "230",
+                "58,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – tura 1 – sektor A",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło / klub",
+            "Stanowisko",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "TYSZKIEWICZ Remigiusz",
+              "round_key": "T1",
+              "placing": 11,
+              "weight_g": null,
+              "points": 590,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "11",
+                "Remigiusz Tyszkiewicz",
+                "Koło 7 Warszawa Ochota I",
+                "20",
+                "5",
+                "22,6",
+                "590"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "KUJANEK Michejasz",
+              "round_key": "T1",
+              "placing": 15,
+              "weight_g": null,
+              "points": 510,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "15",
+                "Michejasz Kujanek",
+                "Koło 7 Warszawa Ochota III",
+                "30",
+                "3",
+                "29,1",
+                "510"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "ZIMNIEWICZ Piotr",
+              "round_key": "T1",
+              "placing": 19,
+              "weight_g": null,
+              "points": 380,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "19",
+                "Piotr Zimniewicz",
+                "Koło 7 Warszawa Ochota II",
+                "50",
+                "2",
+                "30,7",
+                "380"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "URBAŃSKA Monika",
+              "round_key": "T1",
+              "placing": 47.5,
+              "weight_g": null,
+              "points": 70,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "47,5",
+                "Monika Urbańska",
+                "Koło 7 Warszawa Ochota",
+                "54",
+                "1",
+                "18,1",
+                "70"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – tura 1 – sektor B",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło / klub",
+            "Stanowisko",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "T1",
+              "placing": 23,
+              "weight_g": null,
+              "points": 160,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "23",
+                "Adam Dąbrowski",
+                "Koło 7 Warszawa Ochota I",
+                "28",
+                "2",
+                "20,7",
+                "160"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "T1",
+              "placing": 34,
+              "weight_g": null,
+              "points": 70,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "34",
+                "Jan Frąckiewicz",
+                "Koło 7 Warszawa Ochota II",
+                "3",
+                "1",
+                "18,1",
+                "70"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – tura 1 – sektor C",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło / klub",
+            "Stanowisko",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "T1",
+              "placing": 3,
+              "weight_g": null,
+              "points": 750,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "3",
+                "Piotr Kozak",
+                "Koło 7 Warszawa Ochota III",
+                "31",
+                "7",
+                "23,2",
+                "750"
+              ]
+            },
+            {
+              "first_name": "Sylwia",
+              "last_name": "Murasicka",
+              "source": "MURASICKA Sylwia",
+              "round_key": "T1",
+              "placing": 8,
+              "weight_g": null,
+              "points": 320,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "8",
+                "Sylwia Murasicka",
+                "Koło 7 Warszawa Ochota",
+                "12",
+                "2",
+                "28,0",
+                "320"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "T1",
+              "placing": 19,
+              "weight_g": null,
+              "points": 140,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "19",
+                "Daniel Sobczak",
+                "Koło 7 Warszawa Ochota I",
+                "34",
+                "2",
+                "18,7",
+                "140"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – tura 2 – sektor A",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło / klub",
+            "Stanowisko",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "T2",
+              "placing": 1,
+              "weight_g": null,
+              "points": 1310,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "1",
+                "Piotr Kozak",
+                "Koło 7 Warszawa Ochota III",
+                "55",
+                "6",
+                "50,3",
+                "1 310"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "T2",
+              "placing": 3,
+              "weight_g": null,
+              "points": 870,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "3",
+                "Daniel Sobczak",
+                "Koło 7 Warszawa Ochota I",
+                "11",
+                "7",
+                "26,8",
+                "870"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "T2",
+              "placing": 20,
+              "weight_g": null,
+              "points": 290,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "20",
+                "Jan Frąckiewicz",
+                "Koło 7 Warszawa Ochota II",
+                "14",
+                "3",
+                "20,6",
+                "290"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – tura 2 – sektor B",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło / klub",
+            "Stanowisko",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "URBAŃSKA Monika",
+              "round_key": "T2",
+              "placing": 25,
+              "weight_g": null,
+              "points": 150,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "25",
+                "Monika Urbańska",
+                "Koło 7 Warszawa Ochota",
+                "17",
+                "1",
+                "22,6",
+                "150"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "TYSZKIEWICZ Remigiusz",
+              "round_key": "T2",
+              "placing": 28,
+              "weight_g": null,
+              "points": 140,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "28",
+                "Remigiusz Tyszkiewicz",
+                "Koło 7 Warszawa Ochota I",
+                "38",
+                "2",
+                "18,1",
+                "140"
+              ]
+            },
+            {
+              "first_name": "Sylwia",
+              "last_name": "Murasicka",
+              "source": "MURASICKA Sylwia",
+              "round_key": "T2",
+              "placing": 31,
+              "weight_g": null,
+              "points": 120,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "31",
+                "Sylwia Murasicka",
+                "Koło 7 Warszawa Ochota",
+                "32",
+                "2",
+                "18,2",
+                "120"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – tura 2 – sektor C",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło / klub",
+            "Stanowisko",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "ZIMNIEWICZ Piotr",
+              "round_key": "T2",
+              "placing": 17,
+              "weight_g": null,
+              "points": 90,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "17",
+                "Piotr Zimniewicz",
+                "Koło 7 Warszawa Ochota II",
+                "51",
+                "1",
+                "20,0",
+                "90"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy – tura 2 – sektor D",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło / klub",
+            "Stanowisko",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szmel",
+              "source": "SZMEL Eryk",
+              "round_key": "T2",
+              "placing": 4,
+              "weight_g": null,
+              "points": 230,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "4",
+                "Eryk Szmel",
+                "Koło 7 Warszawa Ochota II",
+                "3",
+                "1",
+                "27,0",
+                "230"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – tura 3 – sektor A",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło / klub",
+            "Stanowisko",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "T3",
+              "placing": 16,
+              "weight_g": null,
+              "points": 500,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "16",
+                "Adam Dąbrowski",
+                "Koło 7 Warszawa Ochota I",
+                "2",
+                "6",
+                "21,3",
+                "500"
+              ]
+            },
+            {
+              "first_name": "Jerzy",
+              "last_name": "Tokarski",
+              "source": "TOKARSKI Jerzy",
+              "round_key": "T3",
+              "placing": 21,
+              "weight_g": null,
+              "points": 410,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "21",
+                "Jerzy Tokarski",
+                "Koło 7 Warszawa Ochota III",
+                "27",
+                "3",
+                "22,2",
+                "410"
+              ]
+            },
+            {
+              "first_name": "Sylwia",
+              "last_name": "Murasicka",
+              "source": "MURASICKA Sylwia",
+              "round_key": "T3",
+              "placing": 44,
+              "weight_g": null,
+              "points": 70,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "44",
+                "Sylwia Murasicka",
+                "Koło 7 Warszawa Ochota",
+                "3",
+                "1",
+                "18,2",
+                "70"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – tura 3 – sektor B",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło / klub",
+            "Stanowisko",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "T3",
+              "placing": 4,
+              "weight_g": null,
+              "points": 810,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "4",
+                "Daniel Sobczak",
+                "Koło 7 Warszawa Ochota I",
+                "55",
+                "5",
+                "28,7",
+                "810"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "T3",
+              "placing": 8,
+              "weight_g": null,
+              "points": 370,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "8",
+                "Piotr Kozak",
+                "Koło 7 Warszawa Ochota III",
+                "52",
+                "3",
+                "22,6",
+                "370"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – tura 3 – sektor C",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło / klub",
+            "Stanowisko",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "URBAŃSKA Monika",
+              "round_key": "T3",
+              "placing": 2,
+              "weight_g": null,
+              "points": 1030,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "2",
+                "Monika Urbańska",
+                "Koło 7 Warszawa Ochota",
+                "49",
+                "7",
+                "30,2",
+                "1 030"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "TYSZKIEWICZ Remigiusz",
+              "round_key": "T3",
+              "placing": 30,
+              "weight_g": null,
+              "points": 130,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "30",
+                "Remigiusz Tyszkiewicz",
+                "Koło 7 Warszawa Ochota I",
+                "7",
+                "1",
+                "21,2",
+                "130"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy – tura 3 – sektor D",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło / klub",
+            "Stanowisko",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szczęsny",
+              "source": "SZCZĘSNY Eryk",
+              "round_key": "T3",
+              "placing": 3,
+              "weight_g": null,
+              "points": 110,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "3",
+                "Eryk Szczęsny",
+                "Koło 7 Warszawa Ochota I",
+                "11",
+                "1",
+                "20,7",
+                "110"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2015-10-17-zegrze-okreg-spinning",
+      "event_date": "2015-10-17",
+      "title": "II Spinningowe Zawody Grand Prix Okręgu Mazowieckiego – Zegrze",
+      "discipline": "Spinning",
+      "venue": "Jezioro Zegrzyńskie – Pogorzelec, Serock i Zegrze",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-699.pdf",
+      "note": "Wyciąg z wypełnionych protokołów. Pokazano tylko udokumentowane wyniki Koła 7; przy pustej rubryce połowu nie przypisywano startu.",
+      "sections": [
+        {
+          "label": "Seniorzy – klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Koło / klub",
+            "Sektor",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Miejsce w sektorze"
+          ],
+          "rows": [
+            {
+              "first_name": "Witold",
+              "last_name": "Janiak",
+              "source": "JANIAK Witold",
+              "round_key": "overall",
+              "placing": 8,
+              "weight_g": null,
+              "points": 2990,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "8",
+                "Witold Janiak",
+                "Koło 7 Warszawa Ochota III",
+                "C",
+                "19",
+                "26,8",
+                "2 990",
+                "3,0"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "TYSZKIEWICZ Remigiusz",
+              "round_key": "overall",
+              "placing": 28,
+              "weight_g": null,
+              "points": 2420,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "28",
+                "Remigiusz Tyszkiewicz",
+                "Koło 7 Warszawa Ochota I",
+                "B",
+                "20",
+                "23,4",
+                "2 420",
+                "10,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "overall",
+              "placing": 31,
+              "weight_g": null,
+              "points": 2340,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "31",
+                "Piotr Kozak",
+                "Koło 7 Warszawa Ochota III",
+                "B",
+                "22",
+                "26,1",
+                "2 340",
+                "11,0"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "KUJANEK Michejasz",
+              "round_key": "overall",
+              "placing": 38,
+              "weight_g": null,
+              "points": 1610,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "38",
+                "Michejasz Kujanek",
+                "Koło 7 Warszawa Ochota III",
+                "A",
+                "9",
+                "32,3",
+                "1 610",
+                "13,0"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "KUCHARCZUK Paweł",
+              "round_key": "overall",
+              "placing": 44,
+              "weight_g": null,
+              "points": 1540,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "44",
+                "Paweł Kucharczuk",
+                "Koło 7 Warszawa Ochota II",
+                "A",
+                "10",
+                "28,5",
+                "1 540",
+                "15,0"
+              ]
+            },
+            {
+              "first_name": "Sylwia",
+              "last_name": "Murasicka",
+              "source": "MURASICKA Sylwia",
+              "round_key": "overall",
+              "placing": 49,
+              "weight_g": null,
+              "points": 1860,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "49",
+                "Sylwia Murasicka",
+                "Koło 7 Warszawa Ochota",
+                "B",
+                "16",
+                "26,9",
+                "1 860",
+                "17,0"
+              ]
+            },
+            {
+              "first_name": "Jerzy",
+              "last_name": "Tokarski",
+              "source": "TOKARSKI Jerzy",
+              "round_key": "overall",
+              "placing": 61,
+              "weight_g": null,
+              "points": 1320,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "61",
+                "Jerzy Tokarski",
+                "Koło 7 Warszawa Ochota",
+                "B",
+                "10",
+                "27,2",
+                "1 320",
+                "21,0"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "overall",
+              "placing": 73,
+              "weight_g": null,
+              "points": 1100,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "73",
+                "Daniel Sobczak",
+                "Koło 7 Warszawa Ochota I",
+                "A",
+                "12",
+                "22,4",
+                "1 100",
+                "25,0"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "overall",
+              "placing": 78,
+              "weight_g": null,
+              "points": 880,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "78",
+                "Adam Dąbrowski",
+                "Koło 7 Warszawa Ochota I",
+                "C",
+                "6",
+                "23,6",
+                "880",
+                "26,0"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "URBAŃSKA Monika",
+              "round_key": "overall",
+              "placing": 83,
+              "weight_g": null,
+              "points": 860,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "83",
+                "Monika Urbańska",
+                "Koło 7 Warszawa Ochota",
+                "B",
+                "6",
+                "25,4",
+                "860",
+                "28,0"
+              ]
+            },
+            {
+              "first_name": "Michał",
+              "last_name": "Fijałkowski",
+              "source": "FIJAŁKOWSKI Michał",
+              "round_key": "overall",
+              "placing": 100,
+              "weight_g": null,
+              "points": 810,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "100",
+                "Michał Fijałkowski",
+                "Koło 7 Warszawa Ochota",
+                "A",
+                "9",
+                "21,2",
+                "810",
+                "34,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "ZIMNIEWICZ Piotr",
+              "round_key": "overall",
+              "placing": 101,
+              "weight_g": null,
+              "points": 630,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "101",
+                "Piotr Zimniewicz",
+                "Koło 7 Warszawa Ochota II",
+                "C",
+                "7",
+                "21,0",
+                "630",
+                "34,0"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "overall",
+              "placing": 123,
+              "weight_g": null,
+              "points": 260,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "123",
+                "Jan Frąckiewicz",
+                "Koło 7 Warszawa Ochota II",
+                "B",
+                "2",
+                "22,1",
+                "260",
+                "41,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – sektor A",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło / klub",
+            "Stanowisko",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "KUJANEK Michejasz",
+              "round_key": "T1",
+              "placing": 13,
+              "weight_g": null,
+              "points": 1610,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "13",
+                "Michejasz Kujanek",
+                "Koło 7 Warszawa Ochota III",
+                "2",
+                "9",
+                "32,3",
+                "1 610"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "KUCHARCZUK Paweł",
+              "round_key": "T1",
+              "placing": 15,
+              "weight_g": null,
+              "points": 1540,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "15",
+                "Paweł Kucharczuk",
+                "Koło 7 Warszawa Ochota II",
+                "13",
+                "10",
+                "28,5",
+                "1 540"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "T1",
+              "placing": 25,
+              "weight_g": null,
+              "points": 1100,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "25",
+                "Daniel Sobczak",
+                "Koło 7 Warszawa Ochota I",
+                "9",
+                "12",
+                "22,4",
+                "1 100"
+              ]
+            },
+            {
+              "first_name": "Michał",
+              "last_name": "Fijałkowski",
+              "source": "FIJAŁKOWSKI Michał",
+              "round_key": "T1",
+              "placing": 34,
+              "weight_g": null,
+              "points": 810,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "34",
+                "Michał Fijałkowski",
+                "Koło 7 Warszawa Ochota",
+                "11",
+                "9",
+                "21,2",
+                "810"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – sektor B",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło / klub",
+            "Stanowisko",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "TYSZKIEWICZ Remigiusz",
+              "round_key": "T1",
+              "placing": 10,
+              "weight_g": null,
+              "points": 2420,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "10",
+                "Remigiusz Tyszkiewicz",
+                "Koło 7 Warszawa Ochota I",
+                "39",
+                "20",
+                "23,4",
+                "2 420"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "T1",
+              "placing": 11,
+              "weight_g": null,
+              "points": 2340,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "11",
+                "Piotr Kozak",
+                "Koło 7 Warszawa Ochota III",
+                "28",
+                "22",
+                "26,1",
+                "2 340"
+              ]
+            },
+            {
+              "first_name": "Sylwia",
+              "last_name": "Murasicka",
+              "source": "MURASICKA Sylwia",
+              "round_key": "T1",
+              "placing": 17,
+              "weight_g": null,
+              "points": 1860,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "17",
+                "Sylwia Murasicka",
+                "Koło 7 Warszawa Ochota",
+                "4",
+                "16",
+                "26,9",
+                "1 860"
+              ]
+            },
+            {
+              "first_name": "Jerzy",
+              "last_name": "Tokarski",
+              "source": "TOKARSKI Jerzy",
+              "round_key": "T1",
+              "placing": 21,
+              "weight_g": null,
+              "points": 1320,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "21",
+                "Jerzy Tokarski",
+                "Koło 7 Warszawa Ochota",
+                "47",
+                "10",
+                "27,2",
+                "1 320"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "URBAŃSKA Monika",
+              "round_key": "T1",
+              "placing": 28,
+              "weight_g": null,
+              "points": 860,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "28",
+                "Monika Urbańska",
+                "Koło 7 Warszawa Ochota",
+                "44",
+                "6",
+                "25,4",
+                "860"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "T1",
+              "placing": 41,
+              "weight_g": null,
+              "points": 260,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "41",
+                "Jan Frąckiewicz",
+                "Koło 7 Warszawa Ochota II",
+                "9",
+                "2",
+                "22,1",
+                "260"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – sektor C",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło / klub",
+            "Stanowisko",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Witold",
+              "last_name": "Janiak",
+              "source": "JANIAK Witold",
+              "round_key": "T1",
+              "placing": 3,
+              "weight_g": null,
+              "points": 2990,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "3",
+                "Witold Janiak",
+                "Koło 7 Warszawa Ochota III",
+                "28",
+                "19",
+                "26,8",
+                "2 990"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "T1",
+              "placing": 26,
+              "weight_g": null,
+              "points": 880,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "26",
+                "Adam Dąbrowski",
+                "Koło 7 Warszawa Ochota I",
+                "40",
+                "6",
+                "23,6",
+                "880"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "ZIMNIEWICZ Piotr",
+              "round_key": "T1",
+              "placing": 34,
+              "weight_g": null,
+              "points": 630,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "34",
+                "Piotr Zimniewicz",
+                "Koło 7 Warszawa Ochota II",
+                "33",
+                "7",
+                "21,0",
+                "630"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy – sektor D",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło / klub",
+            "Stanowisko",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szczęsny",
+              "source": "SZCZĘSNY Eryk",
+              "round_key": "T1",
+              "placing": 16,
+              "weight_g": null,
+              "points": 240,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "16",
+                "Eryk Szczęsny",
+                "Koło 7 Warszawa Ochota I",
+                "1",
+                "2",
+                "22,2",
+                "240"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Pułtorak",
+              "source": "PUŁTORAK Jan",
+              "round_key": "T1",
+              "placing": 18,
+              "weight_g": null,
+              "points": 200,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "18",
+                "Jan Pułtorak",
+                "Koło 7 Warszawa Ochota III",
+                "18",
+                "2",
+                "20,4",
+                "200"
+              ]
+            },
+            {
+              "first_name": "Eryk",
+              "last_name": "Szmel",
+              "source": "SZMEL Eryk",
+              "round_key": "T1",
+              "placing": 19,
+              "weight_g": null,
+              "points": 200,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "19",
+                "Eryk Szmel",
+                "Koło 7 Warszawa Ochota II",
+                "13",
+                "2",
+                "20,3",
+                "200"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2016-06-04-zegrze-okreg-spinning-mo",
+      "event_date": "2016-06-04",
+      "title": "Spinningowe Mistrzostwa Okręgu Mazowieckiego – Zegrze (4–5.06.2016)",
+      "discipline": "Spinning",
+      "venue": "Jezioro Zegrzyńskie – Pogorzelec, Serock i Zegrze i Kanał Żerański",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-700.pdf",
+      "note": "Wyciąg z wypełnionych protokołów. Pokazano tylko udokumentowane wyniki Koła 7; przy pustej rubryce połowu nie przypisywano startu.",
+      "sections": [
+        {
+          "label": "Seniorzy – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Koło / klub",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Suma miejsc sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "overall",
+              "placing": 9,
+              "weight_g": null,
+              "points": 1230,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "9",
+                "Daniel Sobczak",
+                "Koło 7 Warszawa Ochota I",
+                "24,7",
+                "1 230",
+                "35,5"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "overall",
+              "placing": 11,
+              "weight_g": null,
+              "points": 1010,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "11",
+                "Piotr Kozak",
+                "Koło 7 Warszawa Ochota II",
+                "23,2",
+                "1 010",
+                "39,5"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "URBAŃSKA Monika",
+              "round_key": "overall",
+              "placing": 16,
+              "weight_g": null,
+              "points": 820,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "16",
+                "Monika Urbańska",
+                "Koło 7 Warszawa Ochota",
+                "24,0",
+                "820",
+                "51,0"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "overall",
+              "placing": 19,
+              "weight_g": null,
+              "points": 780,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "19",
+                "Adam Dąbrowski",
+                "Koło 7 Warszawa Ochota I",
+                "25,4",
+                "780",
+                "53,0"
+              ]
+            },
+            {
+              "first_name": "Ernest",
+              "last_name": "Domagała",
+              "source": "DOMAGAŁA Ernest",
+              "round_key": "overall",
+              "placing": 47,
+              "weight_g": null,
+              "points": 940,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "47",
+                "Ernest Domagała",
+                "Koło 7 Warszawa Ochota II",
+                "22,0",
+                "940",
+                "86,0"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "TYSZKIEWICZ Remigiusz",
+              "round_key": "overall",
+              "placing": 64,
+              "weight_g": null,
+              "points": 730,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "64",
+                "Remigiusz Tyszkiewicz",
+                "Koło 7 Warszawa Ochota I",
+                "28,1",
+                "730",
+                "96,0"
+              ]
+            },
+            {
+              "first_name": "Jerzy",
+              "last_name": "Tokarski",
+              "source": "TOKARSKI Jerzy",
+              "round_key": "overall",
+              "placing": 76,
+              "weight_g": null,
+              "points": 660,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "76",
+                "Jerzy Tokarski",
+                "Koło 7 Warszawa Ochota",
+                "25,4",
+                "660",
+                "106,0"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "overall",
+              "placing": 103,
+              "weight_g": null,
+              "points": 310,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "103",
+                "Jan Frąckiewicz",
+                "Koło 7 Warszawa Ochota II",
+                "21,0",
+                "310",
+                "120,5"
+              ]
+            },
+            {
+              "first_name": "Sylwia",
+              "last_name": "Murasicka",
+              "source": "MURASICKA Sylwia",
+              "round_key": "overall",
+              "placing": 104,
+              "weight_g": null,
+              "points": 880,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "104",
+                "Sylwia Murasicka",
+                "Koło 7 Warszawa Ochota",
+                "22,8",
+                "880",
+                "121,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "ZIMNIEWICZ Piotr",
+              "round_key": "overall",
+              "placing": 111,
+              "weight_g": null,
+              "points": 620,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "111",
+                "Piotr Zimniewicz",
+                "Koło 7 Warszawa Ochota",
+                "20,7",
+                "620",
+                "128,0"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "KUCHARCZUK Paweł",
+              "round_key": "overall",
+              "placing": 135,
+              "weight_g": null,
+              "points": 220,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "135",
+                "Paweł Kucharczuk",
+                "Koło 7 Warszawa Ochota",
+                "22,3",
+                "220",
+                "136,5"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Koło / klub",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Suma miejsc sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szmel",
+              "source": "SZMEL Eryk",
+              "round_key": "overall",
+              "placing": 7,
+              "weight_g": null,
+              "points": 400,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "7",
+                "Eryk Szmel",
+                "Koło 7 Warszawa Ochota II",
+                "25,3",
+                "400",
+                "65,0"
+              ]
+            },
+            {
+              "first_name": "Eryk",
+              "last_name": "Szczęsny",
+              "source": "SZCZĘSNY Eryk",
+              "round_key": "overall",
+              "placing": 16,
+              "weight_g": null,
+              "points": 250,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "16",
+                "Eryk Szczęsny",
+                "Koło 7 Warszawa Ochota I",
+                "27,5",
+                "250",
+                "73,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – tura 1 – sektor A",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło / klub",
+            "Stanowisko",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "T1",
+              "placing": 22,
+              "weight_g": null,
+              "points": 330,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "22",
+                "Adam Dąbrowski",
+                "Koło 7 Warszawa Ochota I",
+                "50",
+                "3",
+                "21,9",
+                "330"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "T1",
+              "placing": 25,
+              "weight_g": null,
+              "points": 260,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "25",
+                "Piotr Kozak",
+                "Koło 7 Warszawa Ochota II",
+                "28",
+                "2",
+                "21,6",
+                "260"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – tura 1 – sektor B",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło / klub",
+            "Stanowisko",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Sylwia",
+              "last_name": "Murasicka",
+              "source": "MURASICKA Sylwia",
+              "round_key": "T1",
+              "placing": 7,
+              "weight_g": null,
+              "points": 880,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "7",
+                "Sylwia Murasicka",
+                "Koło 7 Warszawa Ochota",
+                "53",
+                "8",
+                "22,8",
+                "880"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "ZIMNIEWICZ Piotr",
+              "round_key": "T1",
+              "placing": 13,
+              "weight_g": null,
+              "points": 620,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "13",
+                "Piotr Zimniewicz",
+                "Koło 7 Warszawa Ochota",
+                "29",
+                "8",
+                "20,7",
+                "620"
+              ]
+            },
+            {
+              "first_name": "Ernest",
+              "last_name": "Domagała",
+              "source": "DOMAGAŁA Ernest",
+              "round_key": "T1",
+              "placing": 14,
+              "weight_g": null,
+              "points": 540,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "14",
+                "Ernest Domagała",
+                "Koło 7 Warszawa Ochota II",
+                "5",
+                "6",
+                "20,5",
+                "540"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "T1",
+              "placing": 24,
+              "weight_g": null,
+              "points": 270,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "24",
+                "Daniel Sobczak",
+                "Koło 7 Warszawa Ochota I",
+                "50",
+                "3",
+                "22,0",
+                "270"
+              ]
+            },
+            {
+              "first_name": "Jerzy",
+              "last_name": "Tokarski",
+              "source": "TOKARSKI Jerzy",
+              "round_key": "T1",
+              "placing": 39,
+              "weight_g": null,
+              "points": 70,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "39",
+                "Jerzy Tokarski",
+                "Koło 7 Warszawa Ochota",
+                "7",
+                "1",
+                "18,8",
+                "70"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – tura 1 – sektor C",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło / klub",
+            "Stanowisko",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "URBAŃSKA Monika",
+              "round_key": "T1",
+              "placing": 7,
+              "weight_g": null,
+              "points": 170,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "7",
+                "Monika Urbańska",
+                "Koło 7 Warszawa Ochota",
+                "39",
+                "1",
+                "24,0",
+                "170"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – tura 2 – sektor A",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło / klub",
+            "Stanowisko",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "TYSZKIEWICZ Remigiusz",
+              "round_key": "T2",
+              "placing": 13,
+              "weight_g": null,
+              "points": 560,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "13",
+                "Remigiusz Tyszkiewicz",
+                "Koło 7 Warszawa Ochota I",
+                "27",
+                "4",
+                "28,1",
+                "560"
+              ]
+            },
+            {
+              "first_name": "Ernest",
+              "last_name": "Domagała",
+              "source": "DOMAGAŁA Ernest",
+              "round_key": "T2",
+              "placing": 15,
+              "weight_g": null,
+              "points": 400,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "15",
+                "Ernest Domagała",
+                "Koło 7 Warszawa Ochota II",
+                "25",
+                "4",
+                "22,0",
+                "400"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "KUCHARCZUK Paweł",
+              "round_key": "T2",
+              "placing": 49,
+              "weight_g": null,
+              "points": 70,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "49",
+                "Paweł Kucharczuk",
+                "Koło 7 Warszawa Ochota",
+                "14",
+                "1",
+                "18,1",
+                "70"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – tura 2 – sektor B",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło / klub",
+            "Stanowisko",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "URBAŃSKA Monika",
+              "round_key": "T2",
+              "placing": 13,
+              "weight_g": null,
+              "points": 480,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "13",
+                "Monika Urbańska",
+                "Koło 7 Warszawa Ochota",
+                "56",
+                "4",
+                "22,8",
+                "480"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "T2",
+              "placing": 28,
+              "weight_g": null,
+              "points": 240,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "28",
+                "Adam Dąbrowski",
+                "Koło 7 Warszawa Ochota I",
+                "41",
+                "2",
+                "24,0",
+                "240"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "T2",
+              "placing": 30,
+              "weight_g": null,
+              "points": 220,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "30",
+                "Jan Frąckiewicz",
+                "Koło 7 Warszawa Ochota II",
+                "21",
+                "2",
+                "21,0",
+                "220"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – tura 2 – sektor C",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło / klub",
+            "Stanowisko",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "T2",
+              "placing": 5.5,
+              "weight_g": null,
+              "points": 170,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "5,5",
+                "Piotr Kozak",
+                "Koło 7 Warszawa Ochota II",
+                "2",
+                "1",
+                "23,2",
+                "170"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "T2",
+              "placing": 5.5,
+              "weight_g": null,
+              "points": 170,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "5,5",
+                "Daniel Sobczak",
+                "Koło 7 Warszawa Ochota I",
+                "52",
+                "1",
+                "23,2",
+                "170"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy – tura 2 – sektor D",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło / klub",
+            "Stanowisko",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szmel",
+              "source": "SZMEL Eryk",
+              "round_key": "T2",
+              "placing": 1,
+              "weight_g": null,
+              "points": 400,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "1",
+                "Eryk Szmel",
+                "Koło 7 Warszawa Ochota II",
+                "12",
+                "2",
+                "25,3",
+                "400"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – tura 3 – sektor A",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło / klub",
+            "Stanowisko",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "T3",
+              "placing": 6,
+              "weight_g": null,
+              "points": 790,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "6",
+                "Daniel Sobczak",
+                "Koło 7 Warszawa Ochota I",
+                "37",
+                "5",
+                "24,7",
+                "790"
+              ]
+            },
+            {
+              "first_name": "Jerzy",
+              "last_name": "Tokarski",
+              "source": "TOKARSKI Jerzy",
+              "round_key": "T3",
+              "placing": 10,
+              "weight_g": null,
+              "points": 590,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "10",
+                "Jerzy Tokarski",
+                "Koło 7 Warszawa Ochota",
+                "6",
+                "5",
+                "25,4",
+                "590"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "URBAŃSKA Monika",
+              "round_key": "T3",
+              "placing": 31,
+              "weight_g": null,
+              "points": 170,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "31",
+                "Monika Urbańska",
+                "Koło 7 Warszawa Ochota",
+                "44",
+                "1",
+                "23,2",
+                "170"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "T3",
+              "placing": 33.5,
+              "weight_g": null,
+              "points": 90,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "33,5",
+                "Jan Frąckiewicz",
+                "Koło 7 Warszawa Ochota II",
+                "1",
+                "1",
+                "19,8",
+                "90"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – tura 3 – sektor B",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło / klub",
+            "Stanowisko",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "T3",
+              "placing": 9,
+              "weight_g": null,
+              "points": 580,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "9",
+                "Piotr Kozak",
+                "Koło 7 Warszawa Ochota II",
+                "11",
+                "6",
+                "22,7",
+                "580"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "TYSZKIEWICZ Remigiusz",
+              "round_key": "T3",
+              "placing": 26,
+              "weight_g": null,
+              "points": 170,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "26",
+                "Remigiusz Tyszkiewicz",
+                "Koło 7 Warszawa Ochota I",
+                "12",
+                "1",
+                "23,7",
+                "170"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "KUCHARCZUK Paweł",
+              "round_key": "T3",
+              "placing": 30.5,
+              "weight_g": null,
+              "points": 150,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "30,5",
+                "Paweł Kucharczuk",
+                "Koło 7 Warszawa Ochota",
+                "9",
+                "1",
+                "22,3",
+                "150"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – tura 3 – sektor C",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło / klub",
+            "Stanowisko",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "T3",
+              "placing": 3,
+              "weight_g": null,
+              "points": 210,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "3",
+                "Adam Dąbrowski",
+                "Koło 7 Warszawa Ochota I",
+                "45",
+                "1",
+                "25,4",
+                "210"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy – tura 3 – sektor D",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło / klub",
+            "Stanowisko",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szczęsny",
+              "source": "SZCZĘSNY Eryk",
+              "round_key": "T3",
+              "placing": 9,
+              "weight_g": null,
+              "points": 250,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "9",
+                "Eryk Szczęsny",
+                "Koło 7 Warszawa Ochota I",
+                "33",
+                "1",
+                "27,5",
+                "250"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2016-06-26-warszawa-okreg-spinning",
+      "event_date": "2016-06-26",
+      "title": "I Spinningowe Zawody Grand Prix Okręgu Mazowieckiego – Warszawa",
+      "discipline": "Spinning",
+      "venue": "Wisła – Warszawa",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-701.pdf",
+      "note": "Wyciąg z wypełnionych protokołów. Pokazano tylko udokumentowane wyniki Koła 7; przy pustej rubryce połowu nie przypisywano startu.",
+      "sections": [
+        {
+          "label": "Seniorzy – klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Koło / klub",
+            "Sektor",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Miejsce w sektorze"
+          ],
+          "rows": [
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "KUCHARCZUK Paweł",
+              "round_key": "overall",
+              "placing": 48,
+              "weight_g": null,
+              "points": 70,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "48",
+                "Paweł Kucharczuk",
+                "Koło 7 Warszawa Ochota",
+                "C",
+                "1",
+                "18,5",
+                "70",
+                "16,0"
+              ]
+            },
+            {
+              "first_name": "Ernest",
+              "last_name": "Domagała",
+              "source": "DOMAGAŁA Ernest",
+              "round_key": "overall",
+              "placing": 55,
+              "weight_g": null,
+              "points": 250,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "55",
+                "Ernest Domagała",
+                "Koło 7 Warszawa Ochota II",
+                "A",
+                "3",
+                "20,5",
+                "250",
+                "20,0"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "overall",
+              "placing": 69,
+              "weight_g": null,
+              "points": 130,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "69",
+                "Adam Dąbrowski",
+                "Koło 7 Warszawa Ochota I",
+                "B",
+                "1",
+                "21,5",
+                "130",
+                "27,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – sektor A",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło / klub",
+            "Stanowisko",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Ernest",
+              "last_name": "Domagała",
+              "source": "DOMAGAŁA Ernest",
+              "round_key": "T1",
+              "placing": 20,
+              "weight_g": null,
+              "points": 250,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "20",
+                "Ernest Domagała",
+                "Koło 7 Warszawa Ochota II",
+                "14",
+                "3",
+                "20,5",
+                "250"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – sektor B",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło / klub",
+            "Stanowisko",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "T1",
+              "placing": 27,
+              "weight_g": null,
+              "points": 130,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "27",
+                "Adam Dąbrowski",
+                "Koło 7 Warszawa Ochota I",
+                "6",
+                "1",
+                "21,5",
+                "130"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – sektor C",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło / klub",
+            "Stanowisko",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "KUCHARCZUK Paweł",
+              "round_key": "T1",
+              "placing": 16,
+              "weight_g": null,
+              "points": 70,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "16",
+                "Paweł Kucharczuk",
+                "Koło 7 Warszawa Ochota",
+                "36",
+                "1",
+                "18,5",
+                "70"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2016-10-22-zegrze-okreg-spinning",
+      "event_date": "2016-10-22",
+      "title": "II Spinningowe Zawody Grand Prix Okręgu Mazowieckiego – Zegrze",
+      "discipline": "Spinning",
+      "venue": "Zalew Zegrzyński",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-702.pdf",
+      "note": "Wyciąg z wypełnionych protokołów. Pokazano tylko udokumentowane wyniki Koła 7; przy pustej rubryce połowu nie przypisywano startu.",
+      "sections": [
+        {
+          "label": "Seniorzy – klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Koło / klub",
+            "Sektor",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Miejsce w sektorze"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": null,
+              "points": 2710,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "4",
+                "Piotr Kozak",
+                "Koło 7 Warszawa Ochota II",
+                "B",
+                "21",
+                "30,9",
+                "2 710",
+                "2,0"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "KUCHARCZUK Paweł",
+              "round_key": "overall",
+              "placing": 8,
+              "weight_g": null,
+              "points": 1990,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "8",
+                "Paweł Kucharczuk",
+                "Koło 7 Warszawa Ochota II",
+                "A",
+                "8",
+                "54,3",
+                "1 990",
+                "3,0"
+              ]
+            },
+            {
+              "first_name": "Ernest",
+              "last_name": "Domagała",
+              "source": "DOMAGAŁA Ernest",
+              "round_key": "overall",
+              "placing": 12,
+              "weight_g": null,
+              "points": 1420,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "12",
+                "Ernest Domagała",
+                "Koło 7 Warszawa Ochota II",
+                "C",
+                "3",
+                "58,5",
+                "1 420",
+                "4,0"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "URBAŃSKA Monika",
+              "round_key": "overall",
+              "placing": 43,
+              "weight_g": null,
+              "points": 800,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "43",
+                "Monika Urbańska",
+                "Koło 7 Warszawa Ochota",
+                "A",
+                "1",
+                "50,8",
+                "800",
+                "15,0"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "overall",
+              "placing": 61,
+              "weight_g": null,
+              "points": 620,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "61",
+                "Daniel Sobczak",
+                "Koło 7 Warszawa Ochota I",
+                "A",
+                "4",
+                "27,2",
+                "620",
+                "21,0"
+              ]
+            },
+            {
+              "first_name": "Jerzy",
+              "last_name": "Tokarski",
+              "source": "TOKARSKI Jerzy",
+              "round_key": "overall",
+              "placing": 72,
+              "weight_g": null,
+              "points": 200,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "72",
+                "Jerzy Tokarski",
+                "Koło 7 Warszawa Ochota",
+                "C",
+                "2",
+                "21,6",
+                "200",
+                "24,0"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "overall",
+              "placing": 90,
+              "weight_g": null,
+              "points": 140,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "90",
+                "Adam Dąbrowski",
+                "Koło 7 Warszawa Ochota I",
+                "B",
+                "2",
+                "19,0",
+                "140",
+                "30,5"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – sektor A",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło / klub",
+            "Stanowisko",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "KUCHARCZUK Paweł",
+              "round_key": "T1",
+              "placing": 3,
+              "weight_g": null,
+              "points": 1990,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "3",
+                "Paweł Kucharczuk",
+                "Koło 7 Warszawa Ochota II",
+                "24",
+                "8",
+                "54,3",
+                "1 990"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "URBAŃSKA Monika",
+              "round_key": "T1",
+              "placing": 15,
+              "weight_g": null,
+              "points": 800,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "15",
+                "Monika Urbańska",
+                "Koło 7 Warszawa Ochota",
+                "14",
+                "1",
+                "50,8",
+                "800"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "T1",
+              "placing": 21,
+              "weight_g": null,
+              "points": 620,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "21",
+                "Daniel Sobczak",
+                "Koło 7 Warszawa Ochota I",
+                "21",
+                "4",
+                "27,2",
+                "620"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – sektor B",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło / klub",
+            "Stanowisko",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "T1",
+              "placing": 2,
+              "weight_g": null,
+              "points": 2710,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "2",
+                "Piotr Kozak",
+                "Koło 7 Warszawa Ochota II",
+                "8",
+                "21",
+                "30,9",
+                "2 710"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "T1",
+              "placing": 30.5,
+              "weight_g": null,
+              "points": 140,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "30,5",
+                "Adam Dąbrowski",
+                "Koło 7 Warszawa Ochota I",
+                "27",
+                "2",
+                "19,0",
+                "140"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – sektor C",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło / klub",
+            "Stanowisko",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Ernest",
+              "last_name": "Domagała",
+              "source": "DOMAGAŁA Ernest",
+              "round_key": "T1",
+              "placing": 4,
+              "weight_g": null,
+              "points": 1420,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "4",
+                "Ernest Domagała",
+                "Koło 7 Warszawa Ochota II",
+                "26",
+                "3",
+                "58,5",
+                "1 420"
+              ]
+            },
+            {
+              "first_name": "Jerzy",
+              "last_name": "Tokarski",
+              "source": "TOKARSKI Jerzy",
+              "round_key": "T1",
+              "placing": 24,
+              "weight_g": null,
+              "points": 200,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "24",
+                "Jerzy Tokarski",
+                "Koło 7 Warszawa Ochota",
+                "32",
+                "2",
+                "21,6",
+                "200"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy – sektor D",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło / klub",
+            "Stanowisko",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szczęsny",
+              "source": "SZCZĘSNY Eryk",
+              "round_key": "T1",
+              "placing": 11,
+              "weight_g": null,
+              "points": 110,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "11",
+                "Eryk Szczęsny",
+                "Koło 7 Warszawa Ochota I",
+                "10",
+                "1",
+                "20,1",
+                "110"
+              ]
+            },
+            {
+              "first_name": "Eryk",
+              "last_name": "Szmel",
+              "source": "SZMEL Eryk",
+              "round_key": "T1",
+              "placing": 12.5,
+              "weight_g": null,
+              "points": 70,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "12,5",
+                "Eryk Szmel",
+                "Koło 7 Warszawa Ochota II",
+                "17",
+                "1",
+                "19,0",
+                "70"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
