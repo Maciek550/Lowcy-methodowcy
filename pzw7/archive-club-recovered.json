@@ -5122,6 +5122,1045 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2018-04-22-szczesliwickie-mk",
+      "event_date": "2018-04-22",
+      "title": "Spławikowe Mistrzostwa Koła – Jeziorko Szczęśliwickie",
+      "discipline": "Spławik",
+      "venue": "Jeziorko Szczęśliwickie, Warszawa",
+      "gp": false,
+      "source_url": "https://pzw7.ompzw.pl/artykul/splawikowe-mistrzostwa-kola-29-04-2018-j-szczesliwickie",
+      "note": "Data 22.04.2018 z protokołu (photo-187011.jpg), potwierdzona przez użytkownika; tytuł strony podaje 29.04.2018. Zachowano obie tury, powtórzone numery startowe zgodnie z protokołem i wynik NK bez miejsca końcowego.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Waga T1 [g]",
+            "Pkt T1",
+            "Waga T2 [g]",
+            "Pkt T2",
+            "Suma wag [g]",
+            "Suma pkt sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Waldemar",
+              "last_name": "Kukuła",
+              "source": "Kukuła Waldemar",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": 7150,
+              "points": 2,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "1",
+                "Waldemar Kukuła",
+                "3610",
+                "1",
+                "3540",
+                "1",
+                "7150",
+                "2"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": 5210,
+              "points": 7,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "2",
+                "Piotr Kozak",
+                "3610",
+                "1",
+                "1600",
+                "6",
+                "5210",
+                "7"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Lisowski",
+              "source": "Lisowski Marcin",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": 5270,
+              "points": 9,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "3",
+                "Marcin Lisowski",
+                "2640",
+                "6",
+                "2630",
+                "3",
+                "5270",
+                "9"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Komar",
+              "source": "Komar Marek",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": 5250,
+              "points": 9,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "4",
+                "Marek Komar",
+                "2710",
+                "5",
+                "2540",
+                "4",
+                "5250",
+                "9"
+              ]
+            },
+            {
+              "first_name": "Robert",
+              "last_name": "Balikowski",
+              "source": "Balikowski Robert",
+              "round_key": "overall",
+              "placing": 5,
+              "weight_g": 5200,
+              "points": 10,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "5",
+                "Robert Balikowski",
+                "2270",
+                "8",
+                "2930",
+                "2",
+                "5200",
+                "10"
+              ]
+            },
+            {
+              "first_name": "Tomasz",
+              "last_name": "Mackiewicz",
+              "source": "Mackiewicz Tomasz",
+              "round_key": "overall",
+              "placing": 6,
+              "weight_g": 4980,
+              "points": 13,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "6",
+                "Tomasz Mackiewicz",
+                "3540",
+                "3",
+                "1440",
+                "10",
+                "4980",
+                "13"
+              ]
+            },
+            {
+              "first_name": "Artur",
+              "last_name": "Kaliszewski",
+              "source": "Kaliszewski Artur",
+              "round_key": "overall",
+              "placing": 7,
+              "weight_g": 4330,
+              "points": 13,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "7",
+                "Artur Kaliszewski",
+                "2880",
+                "4",
+                "1450",
+                "9",
+                "4330",
+                "13"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Kiraszczuk",
+              "source": "Kiraszczuk Jacek",
+              "round_key": "overall",
+              "placing": 8,
+              "weight_g": 4010,
+              "points": 13,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "8",
+                "Jacek Kiraszczuk",
+                "2410",
+                "7",
+                "1600",
+                "6",
+                "4010",
+                "13"
+              ]
+            },
+            {
+              "first_name": "Henryk",
+              "last_name": "Lipski",
+              "source": "Lipski Henryk",
+              "round_key": "overall",
+              "placing": 9,
+              "weight_g": 4160,
+              "points": 14,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "9",
+                "Henryk Lipski",
+                "2190",
+                "9",
+                "1970",
+                "5",
+                "4160",
+                "14"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Dąbrowski Adam",
+              "round_key": "overall",
+              "placing": 10,
+              "weight_g": 3570,
+              "points": 18,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "10",
+                "Adam Dąbrowski",
+                "2010",
+                "10",
+                "1560",
+                "8",
+                "3570",
+                "18"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Wilk",
+              "source": "Wilk Paweł",
+              "round_key": "overall",
+              "placing": 11,
+              "weight_g": 2850,
+              "points": 22,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "11",
+                "Paweł Wilk",
+                "1700",
+                "11",
+                "1150",
+                "11",
+                "2850",
+                "22"
+              ]
+            },
+            {
+              "first_name": "Mariusz",
+              "last_name": "Merkler",
+              "source": "Merkler Mariusz",
+              "round_key": "overall",
+              "placing": 12,
+              "weight_g": 1830,
+              "points": 26,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "12",
+                "Mariusz Merkler",
+                "1010",
+                "14",
+                "820",
+                "12",
+                "1830",
+                "26"
+              ]
+            },
+            {
+              "first_name": "Krzysztof",
+              "last_name": "Pęczak",
+              "source": "Pęczak Krzysztof",
+              "round_key": "overall",
+              "placing": 13,
+              "weight_g": 1790,
+              "points": 26,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "13",
+                "Krzysztof Pęczak",
+                "1700",
+                "11",
+                "90",
+                "15",
+                "1790",
+                "26"
+              ]
+            },
+            {
+              "first_name": "Jerzy",
+              "last_name": "Adamkiewicz",
+              "source": "Adamkiewicz Jerzy",
+              "round_key": "overall",
+              "placing": 14,
+              "weight_g": 1390,
+              "points": 27,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "14",
+                "Jerzy Adamkiewicz",
+                "1130",
+                "13",
+                "260",
+                "14",
+                "1390",
+                "27"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Koper",
+              "source": "Koper Marek",
+              "round_key": "overall",
+              "placing": 15,
+              "weight_g": 770,
+              "points": 29,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "15",
+                "Marek Koper",
+                "330",
+                "16",
+                "440",
+                "13",
+                "770",
+                "29"
+              ]
+            },
+            {
+              "first_name": "Justyna",
+              "last_name": "Bieńkowska",
+              "source": "Bieńkowska Justyna",
+              "round_key": "overall",
+              "placing": 16,
+              "weight_g": 560,
+              "points": 31,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "16",
+                "Justyna Bieńkowska",
+                "550",
+                "15",
+                "10",
+                "16",
+                "560",
+                "31"
+              ]
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Tuszyński",
+              "source": "Tuszyński Rafał",
+              "round_key": "overall",
+              "placing": 17,
+              "weight_g": 140,
+              "points": 33,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "17",
+                "Rafał Tuszyński",
+                "130",
+                "17",
+                "10",
+                "16",
+                "140",
+                "33"
+              ]
+            },
+            {
+              "first_name": "Marian",
+              "last_name": "Skalniak",
+              "source": "Skalniak Marian",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": 0,
+              "points": 36,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "NK",
+                "Marian Skalniak",
+                "0",
+                "18",
+                "0",
+                "18",
+                "0",
+                "36"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1",
+          "headers": [
+            "Pkt sektorowe",
+            "Zawodnik",
+            "Nr startowy",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Waldemar",
+              "last_name": "Kukuła",
+              "source": "Kukuła Waldemar",
+              "round_key": "T1",
+              "placing": 1,
+              "weight_g": 3610,
+              "points": 1,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "1",
+                "Waldemar Kukuła",
+                "18",
+                "3610"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "T1",
+              "placing": 1,
+              "weight_g": 3610,
+              "points": 1,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "1",
+                "Piotr Kozak",
+                "11",
+                "3610"
+              ]
+            },
+            {
+              "first_name": "Tomasz",
+              "last_name": "Mackiewicz",
+              "source": "Mackiewicz Tomasz",
+              "round_key": "T1",
+              "placing": 3,
+              "weight_g": 3540,
+              "points": 3,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "3",
+                "Tomasz Mackiewicz",
+                "2",
+                "3540"
+              ]
+            },
+            {
+              "first_name": "Artur",
+              "last_name": "Kaliszewski",
+              "source": "Kaliszewski Artur",
+              "round_key": "T1",
+              "placing": 4,
+              "weight_g": 2880,
+              "points": 4,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "4",
+                "Artur Kaliszewski",
+                "14",
+                "2880"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Komar",
+              "source": "Komar Marek",
+              "round_key": "T1",
+              "placing": 5,
+              "weight_g": 2710,
+              "points": 5,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "5",
+                "Marek Komar",
+                "4",
+                "2710"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Lisowski",
+              "source": "Lisowski Marcin",
+              "round_key": "T1",
+              "placing": 6,
+              "weight_g": 2640,
+              "points": 6,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "6",
+                "Marcin Lisowski",
+                "16",
+                "2640"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Kiraszczuk",
+              "source": "Kiraszczuk Jacek",
+              "round_key": "T1",
+              "placing": 7,
+              "weight_g": 2410,
+              "points": 7,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "7",
+                "Jacek Kiraszczuk",
+                "7",
+                "2410"
+              ]
+            },
+            {
+              "first_name": "Robert",
+              "last_name": "Balikowski",
+              "source": "Balikowski Robert",
+              "round_key": "T1",
+              "placing": 8,
+              "weight_g": 2270,
+              "points": 8,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "8",
+                "Robert Balikowski",
+                "10",
+                "2270"
+              ]
+            },
+            {
+              "first_name": "Henryk",
+              "last_name": "Lipski",
+              "source": "Lipski Henryk",
+              "round_key": "T1",
+              "placing": 9,
+              "weight_g": 2190,
+              "points": 9,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "9",
+                "Henryk Lipski",
+                "9",
+                "2190"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Dąbrowski Adam",
+              "round_key": "T1",
+              "placing": 10,
+              "weight_g": 2010,
+              "points": 10,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "10",
+                "Adam Dąbrowski",
+                "17",
+                "2010"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Wilk",
+              "source": "Wilk Paweł",
+              "round_key": "T1",
+              "placing": 11,
+              "weight_g": 1700,
+              "points": 11,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "11",
+                "Paweł Wilk",
+                "13",
+                "1700"
+              ]
+            },
+            {
+              "first_name": "Krzysztof",
+              "last_name": "Pęczak",
+              "source": "Pęczak Krzysztof",
+              "round_key": "T1",
+              "placing": 11,
+              "weight_g": 1700,
+              "points": 11,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "11",
+                "Krzysztof Pęczak",
+                "1",
+                "1700"
+              ]
+            },
+            {
+              "first_name": "Jerzy",
+              "last_name": "Adamkiewicz",
+              "source": "Adamkiewicz Jerzy",
+              "round_key": "T1",
+              "placing": 13,
+              "weight_g": 1130,
+              "points": 13,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "13",
+                "Jerzy Adamkiewicz",
+                "6",
+                "1130"
+              ]
+            },
+            {
+              "first_name": "Mariusz",
+              "last_name": "Merkler",
+              "source": "Merkler Mariusz",
+              "round_key": "T1",
+              "placing": 14,
+              "weight_g": 1010,
+              "points": 14,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "14",
+                "Mariusz Merkler",
+                "3",
+                "1010"
+              ]
+            },
+            {
+              "first_name": "Justyna",
+              "last_name": "Bieńkowska",
+              "source": "Bieńkowska Justyna",
+              "round_key": "T1",
+              "placing": 15,
+              "weight_g": 550,
+              "points": 15,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "15",
+                "Justyna Bieńkowska",
+                "8",
+                "550"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Koper",
+              "source": "Koper Marek",
+              "round_key": "T1",
+              "placing": 16,
+              "weight_g": 330,
+              "points": 16,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "16",
+                "Marek Koper",
+                "12",
+                "330"
+              ]
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Tuszyński",
+              "source": "Tuszyński Rafał",
+              "round_key": "T1",
+              "placing": 17,
+              "weight_g": 130,
+              "points": 17,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "17",
+                "Rafał Tuszyński",
+                "5",
+                "130"
+              ]
+            },
+            {
+              "first_name": "Marian",
+              "last_name": "Skalniak",
+              "source": "Skalniak Marian",
+              "round_key": "T1",
+              "placing": 18,
+              "weight_g": 0,
+              "points": 18,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "18",
+                "Marian Skalniak",
+                "4",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2",
+          "headers": [
+            "Pkt sektorowe",
+            "Zawodnik",
+            "Nr startowy",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Waldemar",
+              "last_name": "Kukuła",
+              "source": "Kukuła Waldemar",
+              "round_key": "T2",
+              "placing": 1,
+              "weight_g": 3540,
+              "points": 1,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "1",
+                "Waldemar Kukuła",
+                "8",
+                "3540"
+              ]
+            },
+            {
+              "first_name": "Robert",
+              "last_name": "Balikowski",
+              "source": "Balikowski Robert",
+              "round_key": "T2",
+              "placing": 2,
+              "weight_g": 2930,
+              "points": 2,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "2",
+                "Robert Balikowski",
+                "14",
+                "2930"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Lisowski",
+              "source": "Lisowski Marcin",
+              "round_key": "T2",
+              "placing": 3,
+              "weight_g": 2630,
+              "points": 3,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "3",
+                "Marcin Lisowski",
+                "6",
+                "2630"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Komar",
+              "source": "Komar Marek",
+              "round_key": "T2",
+              "placing": 4,
+              "weight_g": 2540,
+              "points": 4,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "4",
+                "Marek Komar",
+                "2",
+                "2540"
+              ]
+            },
+            {
+              "first_name": "Henryk",
+              "last_name": "Lipski",
+              "source": "Lipski Henryk",
+              "round_key": "T2",
+              "placing": 5,
+              "weight_g": 1970,
+              "points": 5,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "5",
+                "Henryk Lipski",
+                "18",
+                "1970"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "T2",
+              "placing": 6,
+              "weight_g": 1600,
+              "points": 6,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "6",
+                "Piotr Kozak",
+                "15",
+                "1600"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Kiraszczuk",
+              "source": "Kiraszczuk Jacek",
+              "round_key": "T2",
+              "placing": 6,
+              "weight_g": 1600,
+              "points": 6,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "6",
+                "Jacek Kiraszczuk",
+                "16",
+                "1600"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Dąbrowski Adam",
+              "round_key": "T2",
+              "placing": 8,
+              "weight_g": 1560,
+              "points": 8,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "8",
+                "Adam Dąbrowski",
+                "9",
+                "1560"
+              ]
+            },
+            {
+              "first_name": "Artur",
+              "last_name": "Kaliszewski",
+              "source": "Kaliszewski Artur",
+              "round_key": "T2",
+              "placing": 9,
+              "weight_g": 1450,
+              "points": 9,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "9",
+                "Artur Kaliszewski",
+                "7",
+                "1450"
+              ]
+            },
+            {
+              "first_name": "Tomasz",
+              "last_name": "Mackiewicz",
+              "source": "Mackiewicz Tomasz",
+              "round_key": "T2",
+              "placing": 10,
+              "weight_g": 1440,
+              "points": 10,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "10",
+                "Tomasz Mackiewicz",
+                "5",
+                "1440"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Wilk",
+              "source": "Wilk Paweł",
+              "round_key": "T2",
+              "placing": 11,
+              "weight_g": 1150,
+              "points": 11,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "11",
+                "Paweł Wilk",
+                "17",
+                "1150"
+              ]
+            },
+            {
+              "first_name": "Mariusz",
+              "last_name": "Merkler",
+              "source": "Merkler Mariusz",
+              "round_key": "T2",
+              "placing": 12,
+              "weight_g": 820,
+              "points": 12,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "12",
+                "Mariusz Merkler",
+                "1",
+                "820"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Koper",
+              "source": "Koper Marek",
+              "round_key": "T2",
+              "placing": 13,
+              "weight_g": 440,
+              "points": 13,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "13",
+                "Marek Koper",
+                "3",
+                "440"
+              ]
+            },
+            {
+              "first_name": "Jerzy",
+              "last_name": "Adamkiewicz",
+              "source": "Adamkiewicz Jerzy",
+              "round_key": "T2",
+              "placing": 14,
+              "weight_g": 260,
+              "points": 14,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "14",
+                "Jerzy Adamkiewicz",
+                "13",
+                "260"
+              ]
+            },
+            {
+              "first_name": "Krzysztof",
+              "last_name": "Pęczak",
+              "source": "Pęczak Krzysztof",
+              "round_key": "T2",
+              "placing": 15,
+              "weight_g": 90,
+              "points": 15,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "15",
+                "Krzysztof Pęczak",
+                "10",
+                "90"
+              ]
+            },
+            {
+              "first_name": "Justyna",
+              "last_name": "Bieńkowska",
+              "source": "Bieńkowska Justyna",
+              "round_key": "T2",
+              "placing": 16,
+              "weight_g": 10,
+              "points": 16,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "16",
+                "Justyna Bieńkowska",
+                "11",
+                "10"
+              ]
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Tuszyński",
+              "source": "Tuszyński Rafał",
+              "round_key": "T2",
+              "placing": 16,
+              "weight_g": 10,
+              "points": 16,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "16",
+                "Rafał Tuszyński",
+                "12",
+                "10"
+              ]
+            },
+            {
+              "first_name": "Marian",
+              "last_name": "Skalniak",
+              "source": "Skalniak Marian",
+              "round_key": "T2",
+              "placing": 18,
+              "weight_g": 0,
+              "points": 18,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "18",
+                "Marian Skalniak",
+                "15",
+                "0"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
