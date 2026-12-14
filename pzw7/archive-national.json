@@ -22905,6 +22905,205 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2014-09-05-zegrze-national-spinning-gpp",
+      "event_date": "2014-09-05",
+      "title": "Spinningowe Grand Prix Polski – Puchar Warszawy (5–7.09.2014)",
+      "discipline": "Spinning",
+      "venue": "Narew – Serock i Zegrze",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-691.pdf",
+      "note": "Wyciąg z opublikowanego protokołu, tylko udokumentowane wyniki zawodników Koła 7. Klasyfikacja cyklu: https://gks.pzw.pl/sport/wyniki-i-klasyfikacje-gpp-i-mp/archiwum/archiwum-zawodow-spinningowych/2014 . Przynależność zawodników udokumentowana w tym samym sezonie: https://ompzw.pl/files/filesfile/1/file-716.pdf . Drużyna WKS Siódemka Warszawa zajęła 36. miejsce.",
+      "sections": [
+        {
+          "label": "Seniorzy – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Koło / klub",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Suma miejsc sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "overall",
+              "placing": 85,
+              "weight_g": null,
+              "points": 900,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "85",
+                "Jan Frąckiewicz",
+                "WKS SIÓDEMKA Warszawa",
+                "23,3",
+                "900",
+                "80,0"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "TYSZKIEWICZ Remigiusz",
+              "round_key": "overall",
+              "placing": 87,
+              "weight_g": null,
+              "points": 870,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "87",
+                "Remigiusz Tyszkiewicz",
+                "WKS SIÓDEMKA Warszawa",
+                "25,7",
+                "870",
+                "81,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – tura 1 – sektor A",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło / klub",
+            "Stanowisko",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "T1",
+              "placing": 45,
+              "weight_g": null,
+              "points": 220,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "45",
+                "Jan Frąckiewicz",
+                "WKS SIÓDEMKA Warszawa",
+                "48",
+                "2",
+                "22,7",
+                "220"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – tura 1 – sektor B",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło / klub",
+            "Stanowisko",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "TYSZKIEWICZ Remigiusz",
+              "round_key": "T1",
+              "placing": 40,
+              "weight_g": null,
+              "points": 590,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "40",
+                "Remigiusz Tyszkiewicz",
+                "WKS SIÓDEMKA Warszawa",
+                "21",
+                "7",
+                "21,8",
+                "590"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – tura 2 – sektor A",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło / klub",
+            "Stanowisko",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "TYSZKIEWICZ Remigiusz",
+              "round_key": "T2",
+              "placing": 41,
+              "weight_g": null,
+              "points": 280,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "41",
+                "Remigiusz Tyszkiewicz",
+                "WKS SIÓDEMKA Warszawa",
+                "21",
+                "2",
+                "25,7",
+                "280"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – tura 2 – sektor B",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło / klub",
+            "Stanowisko",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "T2",
+              "placing": 35,
+              "weight_g": null,
+              "points": 680,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "35",
+                "Jan Frąckiewicz",
+                "WKS SIÓDEMKA Warszawa",
+                "48",
+                "6",
+                "23,3",
+                "680"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
