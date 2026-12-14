@@ -2093,11 +2093,11 @@ jobs:
           header .competition #eventLabel,header .competition #eventName{font-size:clamp(12px,3.8vw,17px);line-height:1.05;font-weight:800}
           header .competition #eventName{color:#e9e9dc}
           main:has(.home-layout){padding-top:2px!important;padding-bottom:0!important}
-          .home-layout{display:grid;grid-template-rows:auto minmax(0,1fr);height:calc(100dvh - var(--net-top,105px) - var(--net-bottom,55px) - 2px);min-height:0;gap:3px}
+          .home-layout{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;grid-template-rows:auto minmax(0,1fr);height:calc(100dvh - var(--net-top,105px) - var(--net-bottom,55px) - 2px);min-height:0;gap:3px}
           .home-layout>.net-cards{margin:0;gap:4px}
           .home-layout .net-tile{min-height:54px;padding:2px;gap:0}
           .home-layout .net-tile strong{font-size:clamp(20px,6vw,32px);line-height:1}
-          .home-center{display:grid;grid-template-rows:auto repeat(3,minmax(0,1fr)) 32px;min-height:0;gap:3px}
+          .home-center{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto repeat(3,minmax(0,1fr)) 32px;min-height:0;gap:3px;align-items:stretch;align-content:stretch}
           .home-center .v49-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;min-height:48px;margin:0}
           .v49-actions .extra-fish-panel{display:contents}
           .home-center .v49-actions button{width:100%;min-width:0;min-height:48px;display:grid;align-content:center;justify-items:center;gap:2px;margin:0;padding:3px 1px;line-height:1.05;border-radius:8px;overflow:hidden}
@@ -2150,7 +2150,7 @@ jobs:
                   page.evaluate("window.scrollTo(0,0);document.querySelector('main').scrollTop=0")
                   page.wait_for_timeout(150)
                   def geometry():
-                      return page.evaluate("""()=>{const r=e=>e.getBoundingClientRect();const tiles=[...document.querySelectorAll('.v49-actions button')];const cards=[...document.querySelectorAll('.v38-timer')];return {nav:r(document.querySelector('nav')).top,tools:r(document.querySelector('.v38-tools')).bottom,third:r(cards[2]).bottom,tileY:tiles.map(e=>r(e).top),tileH:tiles.map(e=>r(e).height),digits:cards.map(c=>{const d=c.querySelector('.digits'),a=c.querySelector('.v38-timer-actions'),n=c.querySelector('.v47-sound');return {font:parseFloat(getComputedStyle(d).fontSize),fit:d.scrollWidth<=d.clientWidth+1&&r(d).bottom<=r(n).top+1&&r(n).bottom<=r(a).top+1,actions:r(a).bottom<=r(c).bottom+1}})}}""")
+                      return page.evaluate("""()=>{const r=e=>e.getBoundingClientRect();const tiles=[...document.querySelectorAll('.v49-actions button')];const cards=[...document.querySelectorAll('.v38-timer')];return {layout:r(document.querySelector('.home-layout')).toJSON(),center:r(document.querySelector('.home-center')).toJSON(),nav:r(document.querySelector('nav')).top,tools:r(document.querySelector('.v38-tools')).bottom,third:r(cards[2]).bottom,tileY:tiles.map(e=>r(e).top),tileH:tiles.map(e=>r(e).height),digits:cards.map(c=>{const d=c.querySelector('.digits'),a=c.querySelector('.v38-timer-actions'),n=c.querySelector('.v47-sound');return {font:parseFloat(getComputedStyle(d).fontSize),fit:d.scrollWidth<=d.clientWidth+1&&r(d).bottom<=r(n).top+1&&r(n).bottom<=r(a).top+1,actions:r(a).bottom<=r(c).bottom+1}})}}""")
                   g=geometry();print('NORMAL',w,h,g)
                   assert max(g['tileY'])-min(g['tileY'])<1 and min(g['tileH'])>=44
                   assert g['tools']<=g['nav']+1 and g['third']<=g['nav']+1,(w,h,g)
