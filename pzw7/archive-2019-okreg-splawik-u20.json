@@ -1,0 +1,184 @@
+{
+  "events": [
+    {
+      "id": "archive-2019-06-16-okreg-splawik-u20",
+      "event_date": "2019-06-16",
+      "title": "Spławikowe Mistrzostwa Okręgu Mazowieckiego U-20 (7.04, 26.05 i 16.06.2019)",
+      "discipline": "Spławik",
+      "venue": "Zalew Wykrot i Kanał Żerański",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-5052.pdf#page=9",
+      "gp": false,
+      "note": "Wyciąg Koła nr 7 Warszawa Ochota. I, II i III zawody eliminacyjne stanowiły trzy tury mistrzostw U-20.",
+      "sections": [
+        {
+          "label": "I tura • 07.04.2019 • Zalew Wykrot",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Stanowisko",
+            "Waga [g]",
+            "Miejsce w sektorze",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Łukasz",
+              "last_name": "Pacholski",
+              "source": "PACHOLSKI Łukasz",
+              "round_key": "T1",
+              "placing": 4,
+              "weight_g": 1535,
+              "points": 2,
+              "point_label": "Punkty sektorowe",
+              "note": "Protokół: https://ompzw.pl/files/filesfile/1/file-4889.pdf#page=21",
+              "cells": [
+                "4",
+                "Łukasz Pacholski",
+                "G2-14",
+                "1535",
+                "2",
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "II tura • 26.05.2019 • Kanał Żerański",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Stanowisko",
+            "Waga [g]",
+            "Miejsce w sektorze",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Łukasz",
+              "last_name": "Pacholski",
+              "source": "PACHOLSKI Łukasz",
+              "round_key": "T2",
+              "placing": 6,
+              "weight_g": 780,
+              "points": 3,
+              "point_label": "Punkty sektorowe",
+              "note": "Protokół: https://ompzw.pl/files/filesfile/1/file-4988.pdf#page=20",
+              "cells": [
+                "6",
+                "Łukasz Pacholski",
+                "A1-1",
+                "780",
+                "3",
+                "3"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "III tura • 16.06.2019 • Kanał Żerański, Kobiałka",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Stanowisko",
+            "Waga [g]",
+            "Miejsce w sektorze",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Łukasz",
+              "last_name": "Pacholski",
+              "source": "PACHOLSKI Łukasz",
+              "round_key": "T3",
+              "placing": 13,
+              "weight_g": 300,
+              "points": 7,
+              "point_label": "Punkty sektorowe",
+              "note": "Protokół: https://ompzw.pl/files/filesfile/1/file-5053.pdf#page=19",
+              "cells": [
+                "13",
+                "Łukasz Pacholski",
+                "C1-4",
+                "300",
+                "7",
+                "7"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Klasyfikacja końcowa U-20",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Waga [g]",
+            "Suma punktów sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Łukasz",
+              "last_name": "Pacholski",
+              "source": "PACHOLSKI Łukasz",
+              "round_key": "overall",
+              "placing": 7,
+              "weight_g": 2615,
+              "points": 12,
+              "point_label": "Suma punktów sektorowych",
+              "note": "Protokół: https://ompzw.pl/files/filesfile/1/file-5052.pdf#page=9",
+              "cells": [
+                "7",
+                "Łukasz Pacholski",
+                "2615",
+                "12"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2019-10-06-okreg-splawik-u20",
+      "event_date": "2019-10-06",
+      "title": "IV Spławikowe Zawody GPx Okręgu Mazowieckiego U-20",
+      "discipline": "Spławik",
+      "venue": "Kanał Żerański – Kobiałka",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-5202.pdf#page=19",
+      "gp": false,
+      "note": "Wyciąg klasyfikacji indywidualnej U-20 dla Koła nr 7 Warszawa Ochota.",
+      "sections": [
+        {
+          "label": "Klasyfikacja zawodów U-20 • 06.10.2019",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Stanowisko",
+            "Waga [g]",
+            "Miejsce w sektorze",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Łukasz",
+              "last_name": "Pacholski",
+              "source": "PACHOLSKI Łukasz",
+              "round_key": "T1",
+              "placing": 8,
+              "weight_g": 905,
+              "points": 4,
+              "point_label": "Punkty sektorowe",
+              "note": "Protokół: https://ompzw.pl/files/filesfile/1/file-5202.pdf#page=19",
+              "cells": [
+                "8",
+                "Łukasz Pacholski",
+                "F1-6",
+                "905",
+                "4",
+                "4"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
