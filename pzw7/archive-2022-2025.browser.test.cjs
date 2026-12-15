@@ -149,6 +149,23 @@ for(const e of k2016){
 assert.equal(new Set(k2016actual).size,1);
 assert.deepEqual(k2016[2].sections.map(s=>s.rows[0].placing),[1,1,5]);
 assert(k2016[3].note.includes('3 610')&&k2016[3].note.includes('5 160'));
+const k2017=require('./archive-national-spinning-2017-qualifier-completions.json').events;
+let k2017TeamCount=0,k2017RoundPlaces=0;
+for(const e of k2017){
+ const v=await get('/api/results?event='+e.id);
+ assert.equal(v.rows.length,e.sections.reduce((n,s)=>n+s.rows.length,0));
+ assert.equal(v.event.gp,0);
+ for(const a of e.sections.flatMap(s=>s.rows)){
+  const r=v.rows.find(r=>r.first_name===a.first_name&&r.last_name===a.last_name&&r.round_key===a.round_key);
+  assert(r&&r.player_id&&r.weight_g===null);
+  assert.deepEqual([r.placing,r.historical_points,r.source_name],[a.placing,a.points,a.source]);
+  if(r.round_key!=='overall'&&r.placing!==null)k2017RoundPlaces++;
+ }
+ assert.deepEqual(v.sections.slice(0,e.open_sections.length),e.open_sections);
+ k2017TeamCount+=e.open_sections.flatMap(t=>t.rows).length;
+}
+assert.deepEqual([k2017TeamCount,k2017RoundPlaces],[10,12]);
+assert.deepEqual(k2017[3].open_sections[0].rows[0].cells,['4','WKS SIÓDEMKA Warszawa','17','119','8','48','4','34','5','37']);
 const confirmedIds=new Map();
 let numberConfirmed=0;
 for(const e of source.events.filter(e=>confirmedRows(e).length)){
@@ -672,7 +689,7 @@ assert.equal(sea12.sections[0].rows[0].placing,3);
 const w19=await get('/api/results?event=archive-2019-10-04-national-morskie-gpp');
 assert.deepEqual(w19.sections[0].rows.map(r=>r.placing),[1,41,50,56]);
 const nie17=await get('/api/results?event=archive-2017-05-19-national-spinning-eliminacje');
-assert.deepEqual(nie17.sections[0].rows.map(r=>r.placing),[3,38,null]);
+assert.deepEqual(nie17.sections.find(s=>s.label.includes('zawodnicy Koła 7')).rows.map(r=>r.placing),[3,38,null]);
 const fly21j=await get('/api/results?event=archive-2021-06-25-national-mucha-mp-juniorzy');
 assert.deepEqual(fly21j.sections[0].rows.map(r=>[r.placing,r.cells[1]]),[[3,'Łukasz Lawrence']]);
 const om15=await get('/api/results?event=archive-2015-04-11-okreg-kobialka-splawik');
