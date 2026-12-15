@@ -2953,6 +2953,58 @@
       "gp": false,
       "source_url": "https://ompzw.pl/files/filesfile/1/file-7254.xlsx",
       "note": "Wyniki indywidualne sześciu reprezentantów Koła nr 7, potwierdzonych w oficjalnym protokole drużynowym https://ompzw.pl/files/filesfile/1/file-7255.pdf. Drużyny II i I odpowiednio 3. i 10. miejsce.",
+      "open_sections": [
+        {
+          "label": "Klasyfikacja drużynowa – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Skład",
+            "T1 pkt sektorowe",
+            "T2 pkt sektorowe",
+            "T3 pkt sektorowe",
+            "Suma punktów sektorowych",
+            "Ryby [szt.]",
+            "Najdłuższa [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "3",
+                "Koło nr 7 Warszawa Ochota II",
+                "Ernest Domagała, Monika Urbańska, Piotr Kozak",
+                "21",
+                "36",
+                "38",
+                "95",
+                "58",
+                "33,8",
+                "8 180"
+              ],
+              "placing": 3,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "10",
+                "Koło nr 7 Warszawa Ochota I",
+                "Daniel Sobczak, Piotr Anasik, Adam Dąbrowski",
+                "41",
+                "33",
+                "58",
+                "132",
+                "25",
+                "26,4",
+                "3 080"
+              ],
+              "placing": 10,
+              "player_id": null
+            }
+          ],
+          "source_url": "https://ompzw.pl/files/filesfile/1/file-7255.pdf"
+        }
+      ],
       "sections": [
         {
           "label": "Klasyfikacja końcowa – reprezentanci Koła 7",
@@ -13330,6 +13382,28 @@
             "player_id": null
           }
         ]
+      }
+    ]
+  },
+  "teamProjections": {
+    "archive-2018-06-02-zegrze-okreg-spinning-mo": [
+      {
+        "label": "Klasyfikacja drużynowa – Koło nr 7",
+        "headers": [
+          "Miejsce",
+          "Drużyna"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "3",
+              "Koło nr 7 Warszawa Ochota"
+            ],
+            "placing": 3,
+            "player_id": null
+          }
+        ],
+        "source_url": "https://ompzw.pl/files/filesfile/1/file-4410.pdf#page=6"
       }
     ]
   }

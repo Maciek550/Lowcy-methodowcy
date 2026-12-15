@@ -336,7 +336,8 @@ function completeMarineProtocol(db,store,e,protocol,expectedRows){
 
 function expectedArchiveEvent(e){
  const full=[marine2013,darlowo2016,darlowek2015,wladyslawowo2015,darlowo2016autumn].find(x=>x.id===e.id);
- return full?{...e,sections:full.sections,open_sections:full.open_sections,completedMarineProtocol:true}:e;
+ const open=require('./archive-2026-om-team.json').teamProjections[e.id];
+ return full?{...e,sections:full.sections,open_sections:full.open_sections,completedMarineProtocol:true}:open?{...e,open_sections:open}:e;
 }
 function completeWladyslawowo2013(db,store,e){
  const assert=require('node:assert/strict');
