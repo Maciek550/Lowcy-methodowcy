@@ -16887,4 +16887,360 @@
       ]
     }
   ]
+,
+  "legacyDistrictTeams": {
+    "archive-2010-05-16-zegrze-okreg": [
+      {
+        "label": "Klasyfikacja drużynowa – Koło nr 7",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Punkty"
+        ],
+        "rows": [
+          {
+            "placing": 3,
+            "player_id": null,
+            "cells": [
+              "3",
+              "Koło 7 Warszawa Ochota II",
+              "2780"
+            ]
+          },
+          {
+            "placing": 5,
+            "player_id": null,
+            "cells": [
+              "5",
+              "Koło 7 Warszawa Ochota I",
+              "1540"
+            ]
+          }
+        ],
+        "source_url": "https://pzw7.pl.tl/Wyniki-dyscyplina-spinningowa.htm"
+      }
+    ],
+    "archive-2011-03-26-baltyk-okreg-morskie-mo": [
+      {
+        "label": "Klasyfikacja drużynowa – Koło nr 7",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Ryby (szt.)",
+          "Suma punktów",
+          "Punkty sektorowe",
+          "Najdłuższa ryba (cm)"
+        ],
+        "rows": [
+          {
+            "placing": 3,
+            "player_id": null,
+            "cells": [
+              "3",
+              "Koło nr 7 ID",
+              "20",
+              "1094",
+              "30",
+              "58,8"
+            ]
+          },
+          {
+            "placing": 7,
+            "player_id": null,
+            "cells": [
+              "7",
+              "Koło nr 7 IID",
+              "20",
+              "1127",
+              "39",
+              "64"
+            ]
+          }
+        ],
+        "source_url": "https://pzw7.ompzw.pl/files/filesfile/1/file-2441.xls"
+      }
+    ],
+    "archive-2011-06-11-zegrze-okreg-spinning": [
+      {
+        "label": "Klasyfikacja końcowa – drużyny Koła nr 7",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Punkty za ryby",
+          "Punkty sektorowe",
+          "Najdłuższa ryba (cm)"
+        ],
+        "rows": [
+          {
+            "placing": 3,
+            "player_id": null,
+            "cells": [
+              "3",
+              "Koło 7 Warszawa Ochota II",
+              "6530",
+              "87",
+              "35,6"
+            ]
+          },
+          {
+            "placing": 5,
+            "player_id": null,
+            "cells": [
+              "5",
+              "Koło 7 Warszawa Ochota I",
+              "5550",
+              "106",
+              "25,8"
+            ]
+          },
+          {
+            "placing": 15,
+            "player_id": null,
+            "cells": [
+              "15",
+              "Koło 7 Warszawa Ochota III",
+              "4030",
+              "151,5",
+              "24,5"
+            ]
+          }
+        ],
+        "source_url": "https://pzw7.ompzw.pl/files/filesfile/1/file-2446.xls"
+      },
+      {
+        "label": "I tura – drużyny Koła nr 7",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Punkty za ryby",
+          "Punkty sektorowe",
+          "Najdłuższa ryba (cm)"
+        ],
+        "rows": [
+          {
+            "placing": 4,
+            "player_id": null,
+            "cells": [
+              "4",
+              "Koło 7 Warszawa Ochota II",
+              "2500",
+              "31",
+              "35,6"
+            ]
+          },
+          {
+            "placing": 5,
+            "player_id": null,
+            "cells": [
+              "5",
+              "Koło 7 Warszawa Ochota I",
+              "2670",
+              "34",
+              "22,5"
+            ]
+          },
+          {
+            "placing": 13,
+            "player_id": null,
+            "cells": [
+              "13",
+              "Koło 7 Warszawa Ochota III",
+              "1620",
+              "51",
+              "23"
+            ]
+          }
+        ],
+        "source_url": "https://pzw7.ompzw.pl/files/filesfile/1/file-2445.xls"
+      },
+      {
+        "label": "II tura – drużyny Koła nr 7",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Punkty za ryby",
+          "Punkty sektorowe",
+          "Najdłuższa ryba (cm)"
+        ],
+        "rows": [
+          {
+            "placing": 4,
+            "player_id": null,
+            "cells": [
+              "4",
+              "Koło 7 Warszawa Ochota II",
+              "1810",
+              "30",
+              "24,7"
+            ]
+          },
+          {
+            "placing": 7,
+            "player_id": null,
+            "cells": [
+              "7",
+              "Koło 7 Warszawa Ochota I",
+              "1500",
+              "35",
+              "25,8"
+            ]
+          },
+          {
+            "placing": 22,
+            "player_id": null,
+            "cells": [
+              "22",
+              "Koło 7 Warszawa Ochota III",
+              "730",
+              "63,5",
+              "23,6"
+            ]
+          }
+        ],
+        "source_url": "https://pzw7.ompzw.pl/files/filesfile/1/file-2447.xls"
+      },
+      {
+        "label": "Po dwóch turach – drużyny Koła nr 7",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Punkty za ryby",
+          "Punkty sektorowe",
+          "Najdłuższa ryba (cm)"
+        ],
+        "rows": [
+          {
+            "placing": 2,
+            "player_id": null,
+            "cells": [
+              "2",
+              "Koło 7 Warszawa Ochota II",
+              "4310",
+              "61",
+              "35,6"
+            ]
+          },
+          {
+            "placing": 5,
+            "player_id": null,
+            "cells": [
+              "5",
+              "Koło 7 Warszawa Ochota I",
+              "4170",
+              "69",
+              "25,8"
+            ]
+          },
+          {
+            "placing": 17,
+            "player_id": null,
+            "cells": [
+              "17",
+              "Koło 7 Warszawa Ochota III",
+              "2350",
+              "114,5",
+              "23,6"
+            ]
+          }
+        ],
+        "source_url": "https://pzw7.ompzw.pl/files/filesfile/1/file-2447.xls"
+      },
+      {
+        "label": "III tura – drużyny Koła nr 7",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Punkty za ryby",
+          "Punkty sektorowe",
+          "Najdłuższa ryba (cm)"
+        ],
+        "rows": [
+          {
+            "placing": 3,
+            "player_id": null,
+            "cells": [
+              "3",
+              "Koło 7 Warszawa Ochota II",
+              "2220",
+              "27",
+              "24,1"
+            ]
+          },
+          {
+            "placing": 9,
+            "player_id": null,
+            "cells": [
+              "9",
+              "Koło 7 Warszawa Ochota I",
+              "1380",
+              "37",
+              "24,7"
+            ]
+          },
+          {
+            "placing": 10,
+            "player_id": null,
+            "cells": [
+              "10",
+              "Koło 7 Warszawa Ochota III",
+              "1680",
+              "38",
+              "24,5"
+            ]
+          }
+        ],
+        "source_url": "https://pzw7.ompzw.pl/files/filesfile/1/file-2446.xls"
+      }
+    ],
+    "archive-2012-09-22-okreg-morskie-gpx": [
+      {
+        "label": "Opublikowany wynik drużynowy – Koło nr 7",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Skład"
+        ],
+        "rows": [
+          {
+            "placing": 1,
+            "player_id": null,
+            "cells": [
+              "1",
+              "Koło nr 7 Warszawa Ochota",
+              "Jacek Dorant, Mateusz Szabelski, Michejasz Kujanek"
+            ]
+          }
+        ],
+        "source_url": "https://pzw7.ompzw.pl/artykul/2012-starty-w-morskich-zawodach-okregowych"
+      }
+    ],
+    "archive-2017-04-07-darlowko-okreg-morskie-mo": [
+      {
+        "label": "Klasyfikacja drużynowa – Koło nr 7",
+        "headers": [
+          "Miejsce",
+          "Drużyna"
+        ],
+        "rows": [
+          {
+            "placing": 1,
+            "player_id": null,
+            "cells": [
+              "1",
+              "Koło nr 7 Warszawa Ochota II"
+            ]
+          },
+          {
+            "placing": 3,
+            "player_id": null,
+            "cells": [
+              "3",
+              "Koło nr 7 Warszawa Ochota I"
+            ]
+          }
+        ],
+        "source_url": "https://ompzw.pl/files/filesfile/1/file-3718.pdf#page=6"
+      }
+    ]
+  }
 }
