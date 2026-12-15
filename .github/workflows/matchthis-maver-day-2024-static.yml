@@ -49,7 +49,14 @@ jobs:
           sudo apt-get -qq update && sudo apt-get -qq install -y poppler-utils php-cli
           bash "$GITHUB_WORKSPACE/$M/test-remote.sh" /tmp/maver/baseline /tmp/maver/release
           for pdf in final t1 t2;do pdftotext -layout "/tmp/maver/export/$pdf.pdf" "/tmp/maver/export/$pdf.txt";done
-          grep -q 'KOWALCZYK WOJCIECH' /tmp/maver/export/final.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          final=Path('/tmp/maver/export/final.txt').read_text(encoding='utf-8')
+          # PDF layout may put the first name below the numerical row.
+          assert re.search(r'KOWALCZYK(?=[\s\S]{0,250}WOJCIECH)',final), 'Winner name missing from final PDF'
+          assert re.search(r'34\s*640',final), 'Winner weight missing from final PDF'
+          PY
           grep -q 'KOT BOGUMIŁ' /tmp/maver/export/t2.txt
           file /tmp/maver/export/t2.jpg | grep -q 'JPEG image data'
       - name: Read-only guarded operator baseline, then MatchThis static release with rollback backup
