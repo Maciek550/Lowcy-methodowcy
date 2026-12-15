@@ -3,7 +3,7 @@ const http=require('node:http');
 const {DatabaseSync}=require('node:sqlite');
 const {randomBytes,randomUUID,scryptSync,timingSafeEqual,createHash}=require('node:crypto');
 const fs=require('node:fs'),path=require('node:path');
-const {registry}=require('./player-registry.cjs');
+const {registry,eventDiscipline}=require('./player-registry.cjs');
 const archiveImport=require('./archive-import.cjs');
 const historical=require('./historical.cjs');
 const historicalEvents=require('./historical-events.cjs');
@@ -101,6 +101,24 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
         AND NOT EXISTS (SELECT 1 FROM pzw7_player_results r WHERE r.player_id=pzw7_players.id AND r.event_id NOT LIKE 'archive-%' AND r.event_id NOT LIKE 'pzw7-archive-%')
         AND NOT EXISTS (SELECT 1 FROM pzw7_player_registrations r JOIN pzw7_player_events e ON e.id=r.event_id WHERE r.player_id=pzw7_players.id AND r.status IN ('pending','confirmed','reserve') AND e.status IN ('planned','open','closed'))`);
       run('INSERT INTO pzw7_archive_migrations(id) VALUES(?)',migration);
+    }
+    db.exec('COMMIT');
+  }catch(e){db.exec('ROLLBACK');throw e;}
+  // Reclassify existing non-GPx club records in place, keeping IDs and result rows.
+  db.exec('BEGIN IMMEDIATE');
+  try{
+    const categoryMigration='trout-mixed-competitions-v1';
+    if(!get('SELECT id FROM pzw7_archive_migrations WHERE id=?',categoryMigration)){
+      const candidates=all(`SELECT e.*, s.scope FROM pzw7_player_events e
+        LEFT JOIN pzw7_event_meta m ON m.event_id=e.id
+        LEFT JOIN pzw7_event_scope s ON s.event_id=e.id
+        WHERE COALESCE(m.gp,0)=0`);
+      for(const row of candidates){
+        if((row.scope||inferScope(row))!=='club')continue;
+        const category=eventDiscipline(row.title,row.discipline);
+        if(category!==row.discipline)run('UPDATE pzw7_player_events SET discipline=? WHERE id=?',category,row.id);
+      }
+      run('INSERT INTO pzw7_archive_migrations(id) VALUES(?)',categoryMigration);
     }
     db.exec('COMMIT');
   }catch(e){db.exec('ROLLBACK');throw e;}

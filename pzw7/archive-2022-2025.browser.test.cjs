@@ -4,6 +4,25 @@ const {chromium}=require('playwright'),{createApp,VERSION}=require('./server.cjs
 (async()=>{const dir=fs.mkdtempSync(path.join(os.tmpdir(),'pzw7-modern-')),dbFile=path.join(dir,'db');let app,browser;
 const opts={dbFile,adminPassword:'test-modern-123',secure:false,importArchive:true,importNext:true,importMarine:true,importGruntGP:true,importPartialGP:true,importWieliszew:true,import2022to2025:true};
 try{
+// Reopen a legacy database and prove that the migration changes only the
+// mixed trout event's category, not its results or another event at the same fishery.
+const migrationOpts={dbFile:path.join(dir,'trout-db'),adminPassword:opts.adminPassword,secure:false};
+let troutLegacyApp=createApp(migrationOpts);
+troutLegacyApp.store.upsertEvent({id:'trout-fixture',title:'Spinning kontra mucha – Nowodwory',event_date:'2026-12-01',discipline:'Towarzyskie',status:'finished'});
+troutLegacyApp.store.upsertEvent({id:'method-fixture',title:'Zawody Method Feeder – Nowodwory',event_date:'2026-12-03',discipline:'Method Feeder',status:'finished'});
+const fixture=troutLegacyApp.store.addPlayer({first_name:'Wzorcowy',last_name:'Zawodnik'});
+troutLegacyApp.store.setResult({player_id:fixture.id,event_id:'trout-fixture',placing:4,weight_g:null});
+troutLegacyApp.db.exec("UPDATE pzw7_player_events SET discipline='Towarzyskie' WHERE id='trout-fixture'; DELETE FROM pzw7_archive_migrations WHERE id='trout-mixed-competitions-v1';");
+const previousResult=troutLegacyApp.db.prepare("SELECT * FROM pzw7_player_results WHERE event_id='trout-fixture'").get();
+troutLegacyApp.db.close();
+for(let i=0;i<2;i++){
+ troutLegacyApp=createApp(migrationOpts);
+ const eventCategory=id=>troutLegacyApp.db.prepare('SELECT discipline FROM pzw7_player_events WHERE id=?').get(id).discipline;
+ assert.equal(eventCategory('trout-fixture'),'Pstrągi');
+ assert.equal(eventCategory('method-fixture'),'Method Feeder');
+ assert.deepEqual(troutLegacyApp.db.prepare("SELECT * FROM pzw7_player_results WHERE event_id='trout-fixture'").get(),previousResult);
+ troutLegacyApp.db.close();
+}
 // Rebuild the previous release's one-row Darłowo extract, then upgrade
 // twice. The original account link, exact source results and GPx must survive.
 const darlowoSource=require('./archive-national.json').events.find(e=>e.id==='archive-2019-05-09-national-morskie-mp');
@@ -178,6 +197,7 @@ assert.equal(clubOrzyc24.rows.length,3);assert.equal(clubOrzyc24.event.gp,1);
 const clubSerock25=await get('/api/results?event=archive-2025-05-11-serock-spinning-team-mk');
 assert.equal(clubSerock25.event.scope,'club');assert.deepEqual(clubSerock25.rows,[]);assert.deepEqual(clubSerock25.sections[0].rows[0].cells,['1','Paweł Elert','Tomasz Kordys']);
 const friendlyMarch25=await get('/api/results?event=archive-2025-03-22-spinning-kontra-mucha');
+assert.equal(friendlyMarch25.event.discipline,'Pstrągi');assert.equal(friendlyMarch25.event.gp,0);
 assert.deepEqual(friendlyMarch25.rows,[]);assert.deepEqual(friendlyMarch25.sections.map(s=>s.rows.length),[3,3,2]);
 const julyHalinow25=await get("/api/results?event=archive-2025-07-26-halinow-karp-gpx"); assert.equal(julyHalinow25.event.venue,"Łowisko Halinów – staw nr 2"); assert.deepEqual(julyHalinow25.sections.map(s=>s.rows.length),[16,16,16,12,12,12]); assert.deepEqual(julyHalinow25.rows.filter(r=>r.first_name==="Maciej"&&r.last_name==="Fabisiak").map(r=>[r.round_key,r.placing,r.weight_g]),[["overall",4,60750],["T1",2,26600],["T2",4,34150]]);
 
@@ -376,6 +396,14 @@ assert.equal(iceDsq.placing,null);assert.equal(iceDsq.weight_g,null);assert.equa
 for(const c of source.classifications){const v=await get('/api/gp?year='+c.year+'&discipline='+encodeURIComponent(c.discipline)),t=v.archive.find(x=>x.id===c.id);assert(t,c.id);assert.deepEqual(t.rows.map(x=>x.cells),c.rows.map(x=>x.cells));assert(t.rows.every(x=>Object.hasOwn(x,'placing')));}
 browser=await chromium.launch();const page=await browser.newPage({viewport:{width:390,height:844}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
 const rangeYear=new Intl.DateTimeFormat('pl-PL',{timeZone:'Europe/Warsaw',year:'numeric'}).format(new Date());
+await page.goto(base);
+await page.getByRole('button',{name:'Wyniki 2009-'+rangeYear,exact:true}).click();
+await page.locator('select[name=discipline]').selectOption('Pstrągi');
+const troutCards=page.locator('main .card.event');
+assert.equal(await troutCards.count(),4);
+assert((await troutCards.allTextContents()).every(t=>t.includes('Spinning kontra mucha')&&t.includes('Pstrągi')));
+await page.locator('select[name=discipline]').selectOption('');
+
 for(const width of [320,390,730,1366]){
  await page.setViewportSize({width,height:844});await page.goto(base);
  const link=page.getByRole('button',{name:'Wyniki 2009-'+rangeYear,exact:true});

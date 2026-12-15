@@ -3,6 +3,13 @@
 'use strict';
 const { randomUUID } = require('node:crypto');
 const { DatabaseSync } = require('node:sqlite');
+// This mixed trout competition keeps its own category. A venue alone never
+// determines the discipline: Nowodwory can also host Method Feeder events.
+function eventDiscipline(title,discipline){
+  const key=String(discipline).normalize('NFC').trim().toLocaleLowerCase('pl');
+  return ['towarzyskie','spinning','mucha','spinning / mucha','spinning kontra mucha'].includes(key)&&/\bspinn?ing\s+kontra\s+mucha\b/i.test(title)
+    ? 'Pstrągi' : discipline;
+}
 function registry(db) {
   db.exec(`PRAGMA foreign_keys=ON;
     CREATE TABLE IF NOT EXISTS pzw7_players (
@@ -86,7 +93,7 @@ function registry(db) {
       if(!historicalYear&&(!/^\d{4}-\d{2}-\d{2}$/.test(event_date)||Number.isNaN(Date.parse(event_date))||new Date(event_date).toISOString().slice(0,10)!==event_date)) throw new Error('Nieprawidłowa data');
       run(`INSERT INTO pzw7_player_events VALUES(?,?,?,?,?)
         ON CONFLICT(id) DO UPDATE SET title=excluded.title,event_date=excluded.event_date,discipline=excluded.discipline,status=excluded.status`,
-        cleanId(id),required(title,'nazwa'),event_date,required(discipline,'dyscyplina'),status);
+        cleanId(id),required(title,'nazwa'),event_date,eventDiscipline(title,required(discipline,'dyscyplina')),status);
     },
     setRegistration({player_id,event_id,status}) {
       player(player_id);
@@ -135,7 +142,7 @@ function adminApi(store, authorizeAdmin) {
     }catch(e){return send(e.message==='Nie znaleziono zawodnika'?404:400,{error:'Nie można odczytać danych zawodnika'});}
   };
 }
-module.exports={registry,adminApi};
+module.exports={registry,adminApi,eventDiscipline};
 if(require.main===module) {
   const assert=require('node:assert/strict');
   const fs=require('node:fs'),os=require('node:os'),path=require('node:path');

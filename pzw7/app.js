@@ -155,7 +155,7 @@ async function render(view,opts={},mode='push',state=null){
   }catch(e){if(seq===sequence)main.replaceChildren(n('p',e.message,{class:'error'}),button('Spróbuj ponownie',()=>render(view,opts)))}
   finally{if(seq===sequence){requestAnimationFrame(()=>{if(seq!==sequence)return;if(focus){const target=[...main.querySelectorAll('[data-result-id]')].find(b=>b.dataset.resultId===focus);target?.focus({preventScroll:true})}window.scrollTo({top:scroll,behavior:'instant'});restoring=false;saveRoute({scroll:window.scrollY});});}}
 }
-const standardDisciplines=['Spinning','Method feeder','Spławik','Impreza dla dzieci'];
+const standardDisciplines=['Spinning','Pstrągi','Method feeder','Spławik','Impreza dla dzieci'];
 const disciplineKey=s=>String(s||'').trim().toLocaleLowerCase('pl').replace(/\s+/g,' ');
 function calendarView(rows){
   const standard=standardDisciplines.slice();
@@ -206,7 +206,7 @@ function signupView(e,seq){
 }
 const showResults=id=>render('results',{event:id});
 // Public source catalogue, separate from imported participant records.
-const clubNotice={"event_date":"2026-12-19","discipline":"Spinning / mucha","title":"Towarzyskie zawody – spinning kontra mucha","url":"https://pzw7.pzw.pl/szczegoly-artykulu/zawody-towarzyskie-spinning-kontar-mucha-19122026_nX4RP3RmHR6HWWozVIql?parent_way=5065"};
+const clubNotice={"event_date":"2026-12-19","discipline":"Pstrągi","title":"Towarzyskie zawody – spinning kontra mucha","url":"https://pzw7.pzw.pl/szczegoly-artykulu/zawody-towarzyskie-spinning-kontar-mucha-19122026_nX4RP3RmHR6HWWozVIql?parent_way=5065"};
 function sourceLink(title,url){return n('a',title,{href:url,target:'_blank',rel:'noopener noreferrer',class:'source-link'});}
 function officialNotice(){
   const today=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Warsaw'});
