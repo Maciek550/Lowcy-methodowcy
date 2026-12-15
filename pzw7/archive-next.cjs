@@ -349,12 +349,16 @@ function completeMarineProtocol(db,store,e,protocol,expectedRows){
     if(existing){
      const fillKnownRoundPlace=protocol.allowVerifiedRoundPlaces===true&&existing.placing===null&&/^T[12]$/.test(r.round_key)&&Number.isInteger(r.placing)&&r.placing>0;
      const canFill=protocol.fillVerifiedStatistics===true&&existing.weight_g===null&&existing.points===null&&(Number.isFinite(r.weight_g)||(protocol.fillVerifiedFishPointsWithoutWeight===true&&r.weight_g===null))&&Number.isFinite(r.points);
-     if((existing.placing!==r.placing&&!fillKnownRoundPlace)||(!canFill&&existing.weight_g!==r.weight_g)||(existing.points!==null&&existing.points!==r.points))throw Error('marine-protocol-source-conflict');
+     const correctPrintedPlace=protocol.verifiedRoundPlacementCorrections?.some(c=>c.round_key===r.round_key&&/^T[1-9]$/.test(r.round_key)&&c.first_name===r.first_name&&c.last_name===r.last_name&&
+       Number.isInteger(c.verified)&&c.verified>0&&c.verified===r.placing&&c.previous===existing.placing);
+     if((existing.placing!==r.placing&&!fillKnownRoundPlace&&!correctPrintedPlace)||(!canFill&&existing.weight_g!==r.weight_g)||(existing.points!==null&&existing.points!==r.points))throw Error('marine-protocol-source-conflict');
      if(canFill){
       run('UPDATE pzw7_player_results SET weight_g=?,source_ref=? WHERE event_id=? AND player_id=? AND round_key=?',r.weight_g,r.source_ref??protocol.source_url,id,pid,r.round_key);
       run('UPDATE pzw7_historical_result SET points=?,point_label=?,note=? WHERE event_id=? AND player_id=? AND round_key=?',r.points,r.point_label,r.note,id,pid,r.round_key);
      }
      if(fillKnownRoundPlace)run('UPDATE pzw7_player_results SET placing=? WHERE event_id=? AND player_id=? AND round_key=? AND placing IS NULL',r.placing,id,pid,r.round_key);
+     if(correctPrintedPlace&&run('UPDATE pzw7_player_results SET placing=? WHERE event_id=? AND player_id=? AND round_key=? AND placing=?',r.placing,id,pid,r.round_key,existing.placing).changes!==1)
+      throw Error('marine-protocol-source-conflict');
     }else{
      store.setResult({player_id:pid,event_id:id,round_key:r.round_key,placing:r.placing,weight_g:r.weight_g,source_ref:protocol.fillVerifiedStatistics?(r.source_ref??protocol.source_url):protocol.source_url});
      run('INSERT INTO pzw7_historical_result VALUES(?,?,?,?,?,?,?)',pid,id,r.round_key,r.source,r.points,r.point_label,r.note);

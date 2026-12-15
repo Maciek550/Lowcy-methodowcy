@@ -7807,6 +7807,210 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2025-08-30-national-method-feeder-eliminacje-wlf",
+      "title": "Kwalifikacje do Grand Prix Polski 2026 w Method Feederze – Arena WLF (30–31.08.2025)",
+      "event_date": "2025-08-30",
+      "venue": "WLF Arena – Fajsławice",
+      "discipline": "Method Feeder",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/uploaded_files/1758196830_1758113563eliminacje-gp-wlf.pdf",
+      "note": "Start Macieja Fabisiaka w Kole nr 7 w tym sezonie potwierdzają oficjalne wyniki Koła: https://pzw7.ompzw.pl/news/i-karpiowe-gpx-kola-nr-7-26-04-2025-lasomin. Punkty wagowe równają się gramom zgodnie z pkt XII.1 regulaminu: https://gks.pzw.pl/uploaded_files/1734680243_1734607911regulamin-method-feeder-ver-ost-12122025.pdf. Protokół podaje punkty sektorowe, ale nie odrębne miejsca ogólne tur.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – reprezentant Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Waga [g]",
+            "Suma punktów sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "round_key": "overall",
+              "placing": 14,
+              "weight_g": 83820,
+              "points": 9,
+              "point_label": "Punkty sektorowe",
+              "source": "FABISIAK MACIEJ",
+              "note": "Protokół: https://gks.pzw.pl/uploaded_files/1758196830_1758113563eliminacje-gp-wlf.pdf#page=1",
+              "cells": [
+                "14",
+                "Maciej Fabisiak",
+                "83820",
+                "9"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – reprezentant Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Stanowisko",
+            "Waga [g]",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": 47700,
+              "points": 1,
+              "point_label": "Punkty sektorowe",
+              "source": "FABISIAK MACIEJ",
+              "note": "Protokół: https://gks.pzw.pl/uploaded_files/1758196830_1758113563eliminacje-gp-wlf.pdf#page=1",
+              "cells": [
+                "—",
+                "Maciej Fabisiak",
+                "A-6",
+                "47700",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – reprezentant Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Stanowisko",
+            "Waga [g]",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": 36120,
+              "points": 8,
+              "point_label": "Punkty sektorowe",
+              "source": "FABISIAK MACIEJ",
+              "note": "Protokół: https://gks.pzw.pl/uploaded_files/1758196830_1758113563eliminacje-gp-wlf.pdf#page=1",
+              "cells": [
+                "—",
+                "Maciej Fabisiak",
+                "B-13",
+                "36120",
+                "8"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2025-09-13-national-method-feeder-eliminacje-piechota",
+      "title": "Kwalifikacje do Grand Prix Polski 2026 w Method Feederze – Zalew Piechota (13–14.09.2025)",
+      "event_date": "2025-09-13",
+      "venue": "Zalew Piechota",
+      "discipline": "Method Feeder",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/uploaded_files/1758083656_1758016037indywidualnie-i-tura-sektor-a-scalone.pdf",
+      "note": "Przemysław Kuligowski wygrał zawody i awansował do GPP 2026. Wynik i łowisko potwierdza relacja GKS: https://gks.pzw.pl/szczegoly-artykulu/relacja-eliminacje-do-gpp-method-feeder-2026-r-zbiornik-zalew-piechota-13-14092025r_cj4C0nF2d4RV0vWGYY68. Jego start w Kole nr 7 w tym sezonie potwierdzają Mistrzostwa Koła: https://pzw7.ompzw.pl/news/mistrzostwa-kola-w-feederze. Protokół podaje punkty wagowe, równe gramom zgodnie z pkt XII.1 regulaminu: https://gks.pzw.pl/uploaded_files/1734680243_1734607911regulamin-method-feeder-ver-ost-12122025.pdf. Obie tury bez punktów karnych.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – reprezentant Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Waga [g]",
+            "Suma punktów sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Przemysław",
+              "last_name": "Kuligowski",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": 54675,
+              "points": 3,
+              "point_label": "Punkty sektorowe",
+              "source": "KULIGOWSKI PRZEMYSŁAW",
+              "note": "Protokół: https://gks.pzw.pl/uploaded_files/1758083656_1758016037indywidualnie-i-tura-sektor-a-scalone.pdf#page=7",
+              "cells": [
+                "1",
+                "Przemysław Kuligowski",
+                "54675",
+                "3"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – reprezentant Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Miejsce w sektorze",
+            "Stanowisko",
+            "Waga [g]",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Przemysław",
+              "last_name": "Kuligowski",
+              "round_key": "T1",
+              "placing": 4,
+              "weight_g": 19130,
+              "points": 2,
+              "point_label": "Punkty sektorowe",
+              "source": "KULIGOWSKI PRZEMYSŁAW",
+              "note": "Protokół: https://gks.pzw.pl/uploaded_files/1758083656_1758016037indywidualnie-i-tura-sektor-a-scalone.pdf#page=3",
+              "cells": [
+                "4",
+                "Przemysław Kuligowski",
+                "2",
+                "B-7",
+                "19130",
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – reprezentant Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Miejsce w sektorze",
+            "Stanowisko",
+            "Waga [g]",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Przemysław",
+              "last_name": "Kuligowski",
+              "round_key": "T2",
+              "placing": 1,
+              "weight_g": 35545,
+              "points": 1,
+              "point_label": "Punkty sektorowe",
+              "source": "KULIGOWSKI PRZEMYSŁAW",
+              "note": "Protokół: https://gks.pzw.pl/uploaded_files/1758083656_1758016037indywidualnie-i-tura-sektor-a-scalone.pdf#page=6",
+              "cells": [
+                "1",
+                "Przemysław Kuligowski",
+                "1",
+                "B-8",
+                "35545",
+                "1"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "san24Completion": {
@@ -16465,6 +16669,220 @@
               ]
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2026-09-11-national-method-feeder-eliminacje",
+      "source_url": "https://gks.pzw.pl/uploaded_files/1789391463_1789380336wydruk-koncowy.pdf",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Waga [g]",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "overall",
+              "placing": 11,
+              "weight_g": 6980,
+              "points": 16,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "11",
+                "Maciej Fabisiak",
+                "6980",
+                "16"
+              ]
+            },
+            {
+              "first_name": "Grzegorz",
+              "last_name": "Lech",
+              "source": "Grzegorz LECH",
+              "round_key": "overall",
+              "placing": 15,
+              "weight_g": 5240,
+              "points": 19,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "15",
+                "Grzegorz Lech",
+                "5240",
+                "19"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Stanowisko",
+            "Waga [g]",
+            "Punkty sektorowe",
+            "Miejsce w turze"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "T1",
+              "placing": 8,
+              "weight_g": 1200,
+              "points": 8,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "8",
+                "Maciej Fabisiak",
+                "B-4",
+                "1200",
+                "8",
+                "21"
+              ]
+            },
+            {
+              "first_name": "Grzegorz",
+              "last_name": "Lech",
+              "source": "Grzegorz LECH",
+              "round_key": "T1",
+              "placing": 6,
+              "weight_g": 1680,
+              "points": 6,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "6",
+                "Grzegorz Lech",
+                "B-10",
+                "1680",
+                "6",
+                "16"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Stanowisko",
+            "Waga [g]",
+            "Punkty sektorowe",
+            "Miejsce w turze"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "T2",
+              "placing": 5,
+              "weight_g": 2760,
+              "points": 5,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "5",
+                "Maciej Fabisiak",
+                "B-7",
+                "2760",
+                "5",
+                "14"
+              ]
+            },
+            {
+              "first_name": "Grzegorz",
+              "last_name": "Lech",
+              "source": "Grzegorz LECH",
+              "round_key": "T2",
+              "placing": 3,
+              "weight_g": 3560,
+              "points": 3,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "3",
+                "Grzegorz Lech",
+                "B-12",
+                "3560",
+                "3",
+                "8"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 3 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Stanowisko",
+            "Waga [g]",
+            "Punkty sektorowe",
+            "Miejsce w turze"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "T3",
+              "placing": 3,
+              "weight_g": 3020,
+              "points": 3,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "3",
+                "Maciej Fabisiak",
+                "A-2",
+                "3020",
+                "3",
+                "8"
+              ]
+            },
+            {
+              "first_name": "Grzegorz",
+              "last_name": "Lech",
+              "source": "Grzegorz LECH",
+              "round_key": "T3",
+              "placing": 13,
+              "weight_g": 0,
+              "points": 10,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "13",
+                "Grzegorz Lech",
+                "B-10",
+                "0",
+                "10",
+                "25"
+              ]
+            }
+          ]
+        }
+      ],
+      "note": "Wyciąg z opublikowanego protokołu, tylko potwierdzeni zawodnicy Koła 7. Zachowano klasyfikację końcową i wyniki sektorowe wszystkich trzech tur. Uzupełniono miejsca ogólne z odrębnych tabel tur. W III turze Grzegorz Lech był 13. w sektorze i 25. ogólnie; 10 to punkty sektorowe, nie miejsce. Wagi, punkty i lokaty w klasyfikacji końcowej bez zmian.",
+      "verifiedRoundPlacementCorrections": [
+        {
+          "round_key": "T3",
+          "first_name": "Grzegorz",
+          "last_name": "Lech",
+          "previous": 10,
+          "verified": 13
         }
       ]
     }
