@@ -828,7 +828,7 @@ assert.deepEqual(dorant14.map(r=>[r.round_key,r.placing,r.historical_points]).so
 const om16fin=await get('/api/results?event=archive-2016-okreg-splawik-mo-lacznie');
 assert.deepEqual(om16fin.sections.map(v=>v.rows.map(r=>r.placing)),[[12],[17],[9,21]]);
 const om14fin=await get('/api/results?event=archive-2014-okreg-splawik-mo-lacznie');
-assert.deepEqual(om14fin.sections.map(v=>v.rows.map(r=>r.placing)),[[8,50,101],[15],[16,19],[19],[23,31,null]]);
+assert.deepEqual(om14fin.sections.map(v=>v.rows.map(r=>r.placing)),[[13],[8,50,101],[15],[16,19],[19],[23,31,null]]);
 const sea18=await get('/api/results?event=archive-2018-national-morskie-gpp-roczna');
 assert.equal(sea18.sections[0].rows[0].cells[1],'Piotr Kozak');assert.equal(sea18.sections[0].rows[0].placing,4);
 const rop=await get('/api/results?event=archive-2024-05-10-national-mucha-ropa');
@@ -844,12 +844,11 @@ for (const width of [634,390]) {
   await page.locator('select[name=year]').selectOption('2014');
   await page.locator('select[name=discipline]').selectOption('Spławik');
   await page.getByRole('button',{name:'Spławikowe Mistrzostwa Okręgu Mazowieckiego – Wykrot, II tura',exact:true}).click();
-  const wykrot=page.locator('.result-section').filter({has:page.getByRole('heading',{name:'Tura 2 – opublikowane miejsca w podsektorach',exact:true})});
+  const wykrot=page.locator('.result-section').filter({has:page.getByRole('heading',{name:'II tura – oficjalne wyniki w kategoriach',exact:true})});
   const cyk=wykrot.locator('tbody tr').filter({hasText:'Mariusz Cykała'});
   await cyk.waitFor();
-  assert.deepEqual(await cyk.locator('td').allTextContents(),['2','Mariusz Cykała','E','3']);
-  assert.equal(await cyk.locator('td:first-child .medal-2').count(),1);
-  assert.equal(await cyk.locator('td:nth-child(2) .place-medal').count(),0);
+  assert.deepEqual(await cyk.locator('td').allTextContents(),['9','Mariusz Cykała','Młodzież U-23','E1-1','2470','5','5','3','2']);
+  assert.equal(await cyk.locator('td .place-medal').count(),0); // pre-penalty 2 is not a medal
   for(const word of ['podsektorze','karne']) {
     const split=await wykrot.locator('th .column-label').filter({hasText:word}).evaluate((el,word)=>{
       const t=el.firstChild,start=t.textContent.indexOf(word),r=document.createRange();
