@@ -233,7 +233,7 @@ const confirmedNames={
 };
 const confirmedRows=e=>confirmedNames[e.id.slice('archive-'.length)]||[];
 function sectionsWithConfirmedNames(e){
- if(e.completedMarineProtocol)return e.sections;
+ if(e.completedMarineProtocol||e.completedDistrictFloatProtocol)return e.sections;
  return e.sections.map((s,i)=>({...s,rows:[...s.rows,...confirmedRows(e).filter(x=>x[0]===i).map(x=>({cells:x[8],placing:x[4]}))]}));
 }
 
@@ -282,7 +282,8 @@ const darlowo2016autumn=require('./archive-2026-om-team.json').darlowo2016autumn
 const zegrze2018october=require('./archive-2026-om-team.json').zegrze2018october;
 const iceSeason2018=require('./archive-2018-okreg-podlodowe-season.json');
 const iceSeason2012=require('./archive-2011-2013-okreg-podlodowe.json');
-const districtSupplementalTeamProjections={...require('./archive-2026-okreg-szkolki-team.json'),...require('./archive-2019-2024-okreg-muchowe-teams.json'),...require('./archive-2022-okreg-feeder-teams.json')};
+const districtFloatProtocols=require('./archive-2014-2015-okreg-splawik-protocols.json');
+const districtSupplementalTeamProjections={...districtFloatProtocols.teams,...require('./archive-2026-okreg-szkolki-team.json'),...require('./archive-2019-2024-okreg-muchowe-teams.json'),...require('./archive-2022-okreg-feeder-teams.json')};
 const districtSpinningProjections={...require('./archive-2015-okreg-spinning-teams.json'),...require('./archive-2012-2013-okreg-spinning-teams.json'),...require('./archive-2014-okreg-spinning-teams.json'),...require('./archive-2016-okreg-spinning-teams.json'),...require('./archive-2017-2021-okreg-spinning-teams.json')};
 const districtIceTeamProjections={...iceSeason2012.teamProjections,...require('./archive-2014-2017-okreg-podlodowe-teams.json'),...iceSeason2018.teamProjections};
 const qualifiers2016=require('./archive-national-spinning-2016-qualifier-completions.json').events;
@@ -554,12 +555,68 @@ function fillDocumentedWKSRoundPlaces(db,e){
  }catch(err){db.exec('ROLLBACK');throw err;}
 }
 
+function enrichDistrictFloatProtocol(db,store,e,protocol){
+ const id=e.id,migration=id+'-verified-district-protocol-v1',legacy=e.sections;
+ const patch=confirmedRows(e);
+ if(patch.length&&addConfirmedNameResults(db,store,e)!=='installed')return 'legacy-confirmed-name-conflict';
+ const old=legacy.flatMap((s,i)=>[...s.rows,...patch.filter(x=>x[0]===i).map(([,name,source,round_key,placing,weight_g,points,_unit,cells])=>{
+  const [first_name,last_name]=name.split(' ');return {first_name,last_name,source,round_key,placing,weight_g,points,point_label:null,note:'',cells};
+ })].map((r,j)=>({r,i,j})));
+ const get=(q,...a)=>db.prepare(q).get(...a),all=(q,...a)=>db.prepare(q).all(...a),run=(q,...a)=>db.prepare(q).run(...a);
+ const rows=protocol.sections.flatMap(s=>s.rows),key=r=>[r.first_name,r.last_name,r.round_key].join('|');
+ db.exec('BEGIN IMMEDIATE');
+ try{
+  if(get('SELECT 1 FROM pzw7_archive_migrations WHERE id=?',migration)){db.exec('COMMIT');return 'installed';}
+  const meta=get('SELECT * FROM pzw7_event_meta WHERE event_id=?',id);
+  const event=get('SELECT * FROM pzw7_player_events WHERE id=?',id);
+  const sections=all('SELECT * FROM pzw7_archive_sections WHERE event_id=? ORDER BY seq',id);
+  const matches=all(`SELECT a.player_id,a.round_key,a.section_seq,a.seq,a.cells_json,p.first_name,p.last_name,r.placing,r.weight_g,r.source_ref,
+   h.source_name,h.points,h.point_label,h.note,d.player_id AS detailed
+   FROM pzw7_archive_section_rows a JOIN pzw7_players p ON p.id=a.player_id
+   JOIN pzw7_player_results r USING(player_id,event_id,round_key)
+   JOIN pzw7_historical_result h USING(player_id,event_id,round_key)
+   LEFT JOIN pzw7_result_detail d USING(player_id,event_id,round_key)
+   WHERE a.event_id=? ORDER BY a.section_seq,a.seq`,id);
+  if(!meta||meta.source_url!==e.source_url||meta.notes!==(patch.length?confirmedNotes(e.note):e.note)||meta.gp!==0||
+   event?.event_date!==e.event_date||sections.length!==legacy.length||!sections.every((s,i)=>s.seq===i&&s.label===legacy[i].label&&s.headers_json===JSON.stringify(legacy[i].headers))||
+   matches.length!==old.length||matches.length!==rows.length||new Set(rows.map(key)).size!==rows.length||
+   get('SELECT count(*) n FROM pzw7_player_results WHERE event_id=?',id).n!==matches.length||
+   !matches.every((a,k)=>{const {r,i,j}=old[k];return a.section_seq===i&&a.seq===j&&a.cells_json===JSON.stringify(r.cells)&&key(a)===key(r)&&
+    a.placing===r.placing&&a.weight_g===r.weight_g&&a.source_ref===e.source_url&&a.source_name===r.source&&
+    a.points===r.points&&a.point_label===r.point_label&&a.note===r.note&&a.detailed===null;})){
+   db.exec('ROLLBACK');return 'legacy-result-conflict';
+  }
+  const byKey=new Map(matches.map(a=>[key(a),a]));
+  if(!rows.every(r=>{const a=byKey.get(key(r));return a&&(a.weight_g===null||a.weight_g===r.weight_g);})){
+   db.exec('ROLLBACK');return 'verified-source-conflict';
+  }
+  run('DELETE FROM pzw7_archive_section_rows WHERE event_id=?',id);
+  run('DELETE FROM pzw7_archive_sections WHERE event_id=?',id);
+  for(const [i,t] of protocol.sections.entries()){
+   run('INSERT INTO pzw7_archive_sections VALUES(?,?,?,?)',id,i,t.label,JSON.stringify(t.headers));
+   for(const [j,r] of t.rows.entries()){
+    if(r.cells.length!==t.headers.length)throw Error('district-float-protocol-cell-count');
+    const pid=byKey.get(key(r)).player_id;
+    run('UPDATE pzw7_player_results SET placing=?,weight_g=?,source_ref=? WHERE player_id=? AND event_id=? AND round_key=?',r.placing,r.weight_g,r.source_ref,pid,id,r.round_key);
+    run('UPDATE pzw7_historical_result SET note=? WHERE player_id=? AND event_id=? AND round_key=?',r.note||'',pid,id,r.round_key);
+    run('INSERT INTO pzw7_result_detail VALUES(?,?,?,?,?)',pid,id,r.round_key,r.station,r.sector_points);
+    run('INSERT INTO pzw7_archive_section_rows VALUES(?,?,?,?,?,?)',id,i,j,pid,r.round_key,JSON.stringify(r.cells));
+   }
+  }
+  run('UPDATE pzw7_event_meta SET source_url=?,notes=? WHERE event_id=?',protocol.source_url,protocol.note,id);
+  run('INSERT INTO pzw7_archive_migrations(id) VALUES(?)',migration);
+  db.exec('COMMIT');return 'installed';
+ }catch(err){db.exec('ROLLBACK');throw err;}
+}
+
 function expectedArchiveEvent(e){
  if(wksDistrictTeams[e.id])return {...e,sections:[...e.sections,...wksSections(e)]};
  const qualifier=[...qualifiers2016,...qualifiers2017].find(x=>x.id===e.id);
  if(qualifier)return {...e,sections:qualifier.sections,...(qualifier.open_sections?{open_sections:qualifier.open_sections}:{}),note:qualifier.note};
  const full=[marine2013,darlowo2016,darlowek2015,wladyslawowo2015,darlowo2016autumn,zegrze2018october].find(x=>x.id===e.id);
  const open=districtSupplementalTeamProjections[e.id]??districtSpinningProjections[e.id]??districtIceTeamProjections[e.id]??require('./archive-2026-om-team.json').teamProjections[e.id];
+ const districtFloat=districtFloatProtocols.individual[e.id];
+ if(districtFloat)return {...e,...districtFloat,...(open?{open_sections:open}:{}),completedDistrictFloatProtocol:true};
  return full?{...e,sections:full.sections,open_sections:full.open_sections,completedMarineProtocol:true}:open?{...e,open_sections:open}:withVerifiedRoundPlaces(e);
 }
 function completeWladyslawowo2013(db,store,e){
@@ -670,6 +727,7 @@ function apply2022to2025(db,store){
  const qualified2016=qualifiers2016.map(q=>({id:q.id,status:completeMarineProtocol(db,store,a.events.find(e=>e.id===q.id),q,q.sections.reduce((n,t)=>n+t.rows.length,0))}));
  const qualified2017=qualifiers2017.map(q=>({id:q.id,status:completeMarineProtocol(db,store,a.events.find(e=>e.id===q.id),q,q.sections.reduce((n,t)=>n+t.rows.length,0))}));
  const wksDistrictStatus=a.events.filter(e=>wksDistrictTeams[e.id]).map(e=>({id:e.id,status:applyVerifiedWKSTeams(db,store,e),roundPlaces:fillDocumentedWKSRoundPlaces(db,e)}));
- return {results,gp,roundPlaces,qualified2016,qualified2017,wksDistrictStatus,zegrze2018october:zegrze2018octoberstatus,wladyslawowo2013,wladyslawowo2015:wladyslawowo2015status,darlowo2016autumn:darlowo2016autumnstatus,darlowo2016:darlowo2016status,darlowek2015:darlowek2015status,...(marine2019?{marine2019}:{})};
+ const districtFloatStatus=a.events.filter(e=>districtFloatProtocols.individual[e.id]).map(e=>({id:e.id,status:enrichDistrictFloatProtocol(db,store,e,districtFloatProtocols.individual[e.id])}));
+ return {results,gp,roundPlaces,districtFloatStatus,qualified2016,qualified2017,wksDistrictStatus,zegrze2018october:zegrze2018octoberstatus,wladyslawowo2013,wladyslawowo2015:wladyslawowo2015status,darlowo2016autumn:darlowo2016autumnstatus,darlowo2016:darlowo2016status,darlowek2015:darlowek2015status,...(marine2019?{marine2019}:{})};
 }
 module.exports={districtSupplementalTeamProjections,districtSpinningProjections,iceSeason2018,iceSeason2012,districtIceTeamProjections,qualifiers2016,qualifiers2017,marine2013,zegrze2018october,wladyslawowo2015,darlowo2016autumn,darlowo2016,darlowek2015,expectedArchiveEvent,completeWladyslawowo2013,confirmedRows,sectionsWithConfirmedNames,addConfirmedNameResults,apply,applyMarine,applyGruntGP,applyPartialGP,applyWieliszew,apply2022to2025};

@@ -64,6 +64,22 @@ const float18=await get('/api/results?event=archive-2018-05-06-okreg-splawik-sen
 assert.equal(float18.event.venue,'Kanał Żerański – Kobiałka i Zalew Wykrot');
 assert.deepEqual(float18.sections.map(s=>s.rows[0].cells),[['11','Maciej Fabisiak','E1-14','3570','2','2'],['18','Maciej Fabisiak','C1-16','6030','4','4'],['30','Maciej Fabisiak','F2-19','2130','6','6']]);
 assert(!float18.rows.some(r=>r.round_key==='overall'));
+const floatProtocol1415=require('./archive-2014-2015-okreg-splawik-protocols.json');
+for(const [id,p] of Object.entries(floatProtocol1415.individual)){
+ const a=await get('/api/results?event='+id);
+ assert.equal(a.event.source_url,p.source_url); assert.equal(a.event.gp,0);
+ assert.equal(a.rows.length,p.sections.flatMap(s=>s.rows).length);
+ for(const r of p.sections.flatMap(s=>s.rows)){
+  const v=a.rows.find(x=>x.first_name===r.first_name&&x.last_name===r.last_name&&x.round_key===r.round_key);
+  assert.deepEqual([v.placing,v.weight_g,v.station,v.sector_points,v.historical_note],[r.placing,r.weight_g,r.station,r.sector_points,r.note],id+' '+r.last_name);
+ }
+}
+for(const [id,sections] of Object.entries(floatProtocol1415.teams)){
+ const a=await get('/api/results?event='+id);
+ assert.deepEqual(a.sections.slice(0,sections.length),sections,id);
+}
+const officialCy=await get('/api/results?event=archive-2014-04-12-okreg-wykrot-splawik');
+assert.deepEqual(officialCy.sections[1].rows.find(r=>r.cells[1]==='Mariusz Cykała').cells,['9','Mariusz Cykała','Młodzież U-23','E1-1','2470','5','5','3','2']);
 const nationalSpin14=require('./archive-national-spinning-2014.json').events;
 const spin14Ids=new Map();
 for(const e of nationalSpin14){
