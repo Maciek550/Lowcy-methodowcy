@@ -184,3 +184,6 @@ main table:not(.compact-table) th{max-width:125px}
  .profile-filters select{padding-inline:9px 23px}
  .profile-filters>label:last-child{grid-column:1/-1}
 }
+@media(max-width:350px){
+ .profile-filters{grid-template-columns:minmax(0,1fr)}
+}
