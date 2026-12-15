@@ -1,0 +1,24 @@
+{
+  "archive-2026-05-16-szkolki-okreg-splawik": [
+    {
+      "label": "Klasyfikacja drużynowa – Koło nr 7",
+      "headers": [
+        "Miejsce",
+        "Drużyna",
+        "Sektor A · g / pkt",
+        "Sektor B · g / pkt",
+        "Sektor C · g / pkt",
+        "Waga [g]",
+        "Suma punktów sektorowych"
+      ],
+      "rows": [
+        {
+          "placing": 10,
+          "player_id": null,
+          "cells": ["10", "Koło 7 Warszawa Ochota", "0 / 13,0", "70 / 16,0", "415 / 2,0", "485", "31,0"]
+        }
+      ],
+      "source_url": "https://om.pzw.pl/brepo/panel_repo/2026/05/18/nkkgbm/calosc-merged-10.pdf#page=14"
+    }
+  ]
+}
