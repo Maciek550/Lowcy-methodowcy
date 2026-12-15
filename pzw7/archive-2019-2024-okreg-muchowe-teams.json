@@ -183,6 +183,64 @@
         }
       ],
       "source_url": "https://ompzw.pl/files/filesfile/1/file-8783.pdf#page=2"
+    },
+    {
+      "label": "Mistrzostwa Koła nr 7 – opublikowane miejsca",
+      "headers": [
+        "Miejsce w Kole",
+        "Zawodnik"
+      ],
+      "source_url": "https://pzw7.ompzw.pl/news/mistrzostwa-kola-w-wedkarstwie-muchowym-na-sanie",
+      "rows": [
+        {
+          "placing": 1,
+          "player_id": null,
+          "cells": [
+            "1",
+            "Andrei Anpilau"
+          ]
+        },
+        {
+          "placing": 2,
+          "player_id": null,
+          "cells": [
+            "2",
+            "Jakub Ludwiniak"
+          ]
+        },
+        {
+          "placing": 3,
+          "player_id": null,
+          "cells": [
+            "3",
+            "Uladzimir Leuchyk"
+          ]
+        },
+        {
+          "placing": 4,
+          "player_id": null,
+          "cells": [
+            "4",
+            "Janusz Jurak"
+          ]
+        },
+        {
+          "placing": 5,
+          "player_id": null,
+          "cells": [
+            "5",
+            "Leszek Mularczyk"
+          ]
+        },
+        {
+          "placing": 6,
+          "player_id": null,
+          "cells": [
+            "6",
+            "Mieszko Łabędziewski"
+          ]
+        }
+      ]
     }
   ],
   "archive-2024-11-08-okreg-mucha": [
@@ -588,6 +646,40 @@
         }
       ],
       "source_url": "https://ompzw.pl/files/filesfile/1/file-8782.pdf#page=2"
+    },
+    {
+      "label": "Grand Prix Koła nr 7 – opublikowane podium",
+      "headers": [
+        "Miejsce w Kole",
+        "Zawodnik"
+      ],
+      "source_url": "https://pzw7.ompzw.pl/news/i-nizinne-muchowe-gpx-kola-nr-7-11-05-2025",
+      "rows": [
+        {
+          "placing": 1,
+          "player_id": null,
+          "cells": [
+            "1",
+            "Leszek Mularczyk"
+          ]
+        },
+        {
+          "placing": 2,
+          "player_id": null,
+          "cells": [
+            "2",
+            "Uladzimir Leuchyk"
+          ]
+        },
+        {
+          "placing": 3,
+          "player_id": null,
+          "cells": [
+            "3",
+            "Jarek Wierzbowski"
+          ]
+        }
+      ]
     }
   ],
   "archive-2025-09-07-okreg-mucha": [

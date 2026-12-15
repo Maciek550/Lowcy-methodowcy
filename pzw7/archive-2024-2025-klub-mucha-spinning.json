@@ -1,0 +1,1655 @@
+{
+  "events": [
+    {
+      "id": "archive-2024-04-28-orzyc-mucha-klub",
+      "event_date": "2024-04-28",
+      "title": "I Nizinne Muchowe GPx Koła nr 7 – Orzyc (28.04.2024)",
+      "discipline": "Mucha",
+      "venue": "Rzeka Orzyc",
+      "source_url": "https://pzw7.ompzw.pl/news/muchowe-gpx-orzyc",
+      "gp": true,
+      "note": "Relacja Koła publikuje podium spośród ośmiu startujących z Siódemki. Zawody rozegrano w ramach nizinnego GPx Okręgu; odrębnych miejsc okręgowych nie dopisywano bez protokołu. To inne zawody niż 23.06.2024.",
+      "sections": [
+        {
+          "label": "Klasyfikacja Koła nr 7 – opublikowane podium",
+          "headers": [
+            "Miejsce w Kole",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Mieszko",
+              "last_name": "Łabędziewski",
+              "placing": 1,
+              "weight_g": null,
+              "round_key": "overall",
+              "points": null,
+              "point_label": "",
+              "source": "Mieszko Łabędziewski",
+              "source_ref": "https://pzw7.ompzw.pl/news/muchowe-gpx-orzyc",
+              "note": "Relacja Koła publikuje podium spośród ośmiu startujących z Siódemki. Zawody rozegrano w ramach nizinnego GPx Okręgu; odrębnych miejsc okręgowych nie dopisywano bez protokołu. To inne zawody niż 23.06.2024.",
+              "cells": [
+                "1",
+                "Mieszko Łabędziewski"
+              ]
+            },
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "placing": 2,
+              "weight_g": null,
+              "round_key": "overall",
+              "points": null,
+              "point_label": "",
+              "source": "Jakub Ludwiniak",
+              "source_ref": "https://pzw7.ompzw.pl/news/muchowe-gpx-orzyc",
+              "note": "Relacja Koła publikuje podium spośród ośmiu startujących z Siódemki. Zawody rozegrano w ramach nizinnego GPx Okręgu; odrębnych miejsc okręgowych nie dopisywano bez protokołu. To inne zawody niż 23.06.2024.",
+              "cells": [
+                "2",
+                "Jakub Ludwiniak"
+              ]
+            },
+            {
+              "first_name": "Uladzimir",
+              "last_name": "Leuchyk",
+              "placing": 3,
+              "weight_g": null,
+              "round_key": "overall",
+              "points": null,
+              "point_label": "",
+              "source": "Uladzimir Leuchyk",
+              "source_ref": "https://pzw7.ompzw.pl/news/muchowe-gpx-orzyc",
+              "note": "Relacja Koła publikuje podium spośród ośmiu startujących z Siódemki. Zawody rozegrano w ramach nizinnego GPx Okręgu; odrębnych miejsc okręgowych nie dopisywano bez protokołu. To inne zawody niż 23.06.2024.",
+              "cells": [
+                "3",
+                "Uladzimir Leuchyk"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2025-05-11-serock-spinning-team-mk",
+      "event_date": "2025-05-11",
+      "title": "Spinningowe Mistrzostwa Koła nr 7 Teamów – Serock (11.05.2025)",
+      "discipline": "Spinning teamowy",
+      "venue": "Zalew Zegrzyński – Serock",
+      "source_url": "https://pzw7.ompzw.pl/news/teamowe-zawody-spinningowe-w-serocku-11-05-2025",
+      "gp": false,
+      "note": "Zapowiedź Mistrzostw Koła potwierdza nazwę zawodów, termin i Zalew Zegrzyński. Oficjalna relacja po zawodach podała trzy miejsca drużynowe, bez punktów i bez protokołów tur.",
+      "sections": [],
+      "open_sections": [
+        {
+          "label": "Klasyfikacja końcowa – opublikowane podium drużyn",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Partner"
+          ],
+          "rows": [
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Paweł Elert",
+                "Tomasz Kordys"
+              ]
+            },
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Hubert Muszyński",
+                "Mariusz Kiedrowski"
+              ]
+            },
+            {
+              "placing": 3,
+              "player_id": null,
+              "cells": [
+                "3",
+                "Michał Kozłowski",
+                "Jan Okolus"
+              ]
+            }
+          ],
+          "source_url": "https://pzw7.ompzw.pl/news/teamowe-zawody-spinningowe-w-serocku-11-05-2025"
+        }
+      ]
+    },
+    {
+      "id": "archive-2025-03-22-spinning-kontra-mucha",
+      "event_date": "2025-03-22",
+      "title": "Towarzyskie zawody Spinning kontra mucha – Jeruzal (22.03.2025)",
+      "discipline": "Towarzyskie",
+      "venue": "Ranczo nad Stawem – Jeruzal",
+      "source_url": "https://pzw7.ompzw.pl/news/zawody-spinning-kontra-mucha-22-03-2025",
+      "gp": false,
+      "note": "Relacja podaje podium każdej z dwóch metod i łączną liczbę ryb według metody. Nie opublikowano pełnej klasyfikacji 20 zawodników. Relacja używa zapisu „Ernestem Doagałą”; ten wynik pozostawiono bez powiązania z profilem.",
+      "sections": [],
+      "open_sections": [
+        {
+          "label": "Mucha – opublikowane podium",
+          "headers": [
+            "Miejsce w metodzie",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Uladzimir Leuchyk"
+              ]
+            },
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Paweł Żebrowski"
+              ]
+            },
+            {
+              "placing": 3,
+              "player_id": null,
+              "cells": [
+                "3",
+                "Marek Krawiecki"
+              ]
+            }
+          ],
+          "source_url": "https://pzw7.ompzw.pl/news/zawody-spinning-kontra-mucha-22-03-2025"
+        },
+        {
+          "label": "Spinning – opublikowane podium",
+          "headers": [
+            "Miejsce w metodzie",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Grzegorz Zając"
+              ]
+            },
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Tomasz Dzięcioł"
+              ]
+            },
+            {
+              "placing": 3,
+              "player_id": null,
+              "cells": [
+                "3",
+                "Ernest Doagała"
+              ]
+            }
+          ],
+          "source_url": "https://pzw7.ompzw.pl/news/zawody-spinning-kontra-mucha-22-03-2025"
+        },
+        {
+          "label": "Klasyfikacja metod – liczba złowionych ryb",
+          "headers": [
+            "Miejsce",
+            "Metoda",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Mucha",
+                "187"
+              ]
+            },
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Spinning",
+                "50"
+              ]
+            }
+          ],
+          "source_url": "https://pzw7.ompzw.pl/news/zawody-spinning-kontra-mucha-22-03-2025"
+        }
+      ]
+    },
+    {
+      "id": "archive-2025-07-26-halinow-karp-gpx",
+      "event_date": "2025-07-26",
+      "title": "II Karpiowe GPx Koła nr 7 – Halinów, staw nr 2 (26.07.2025)",
+      "discipline": "Karp",
+      "venue": "Łowisko Halinów – staw nr 2",
+      "source_url": "https://pzw7.ompzw.pl/news/ii-gpx-karpiowe-halinow-26-07-2025",
+      "gp": true,
+      "note": "Zawody metodą feeder, karpiowe GPx Koła. Dwie tury i finał 16 zawodników w oryginalnym porządku. Wyciąg zawiera 12 nazwisk oznaczonych K7 w protokole i zachowuje ich miejsca w pełnych zawodach. O braku oznaczenia nie wnioskowano, do którego koła należał zawodnik. Rangi sektorowe, stanowiska i sumy wag potwierdzone ze zdjęć trzech tabel.",
+      "sections": [
+        {
+          "label": "I tura – miejsca sektorowe (oznaczenie K7)",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Oznaczenie",
+            "Sektor",
+            "Stanowisko",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Marcin",
+              "last_name": "Czarnocki",
+              "placing": 1,
+              "weight_g": 22690,
+              "round_key": "T1",
+              "points": 1,
+              "point_label": "Punkty sektorowe",
+              "source": "Marcin Czarnocki K7",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/135/photo-317179.jpg",
+              "note": "Lokata w sektorze A.",
+              "cells": [
+                "1",
+                "Marcin Czarnocki",
+                "K7",
+                "A",
+                "A8",
+                "22690"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Wilk",
+              "placing": 2,
+              "weight_g": 19090,
+              "round_key": "T1",
+              "points": 2,
+              "point_label": "Punkty sektorowe",
+              "source": "Paweł Wilk K7",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/135/photo-317179.jpg",
+              "note": "Lokata w sektorze A.",
+              "cells": [
+                "2",
+                "Paweł Wilk",
+                "K7",
+                "A",
+                "A3",
+                "19090"
+              ]
+            },
+            {
+              "first_name": "Krzysztof",
+              "last_name": "Krupiński",
+              "placing": 4,
+              "weight_g": 7180,
+              "round_key": "T1",
+              "points": 4,
+              "point_label": "Punkty sektorowe",
+              "source": "Krzysiek Krupiński K7",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/135/photo-317179.jpg",
+              "note": "Lokata w sektorze A.",
+              "cells": [
+                "4",
+                "Krzysztof Krupiński",
+                "K7",
+                "A",
+                "A6",
+                "7180"
+              ]
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Burczyński",
+              "placing": 5,
+              "weight_g": 5800,
+              "round_key": "T1",
+              "points": 5,
+              "point_label": "Punkty sektorowe",
+              "source": "Kamil Burczyński K7",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/135/photo-317179.jpg",
+              "note": "Lokata w sektorze A.",
+              "cells": [
+                "5",
+                "Kamil Burczyński",
+                "K7",
+                "A",
+                "A5",
+                "5800"
+              ]
+            },
+            {
+              "first_name": "Kacper",
+              "last_name": "Nalepa",
+              "placing": 6,
+              "weight_g": 2970,
+              "round_key": "T1",
+              "points": 6,
+              "point_label": "Punkty sektorowe",
+              "source": "Kacper Nalepa K7",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/135/photo-317179.jpg",
+              "note": "Lokata w sektorze A.",
+              "cells": [
+                "6",
+                "Kacper Nalepa",
+                "K7",
+                "A",
+                "A4",
+                "2970"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Dorant",
+              "placing": 7,
+              "weight_g": 2800,
+              "round_key": "T1",
+              "points": 7,
+              "point_label": "Punkty sektorowe",
+              "source": "Andrzej Dorant K7",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/135/photo-317179.jpg",
+              "note": "Lokata w sektorze A.",
+              "cells": [
+                "7",
+                "Andrzej Dorant",
+                "K7",
+                "A",
+                "A7",
+                "2800"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Walczak",
+              "placing": 8,
+              "weight_g": 2500,
+              "round_key": "T1",
+              "points": 8,
+              "point_label": "Punkty sektorowe",
+              "source": "Adam Walczak K7",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/135/photo-317179.jpg",
+              "note": "Lokata w sektorze A.",
+              "cells": [
+                "8",
+                "Adam Walczak",
+                "K7",
+                "A",
+                "A2",
+                "2500"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "placing": 2,
+              "weight_g": 26600,
+              "round_key": "T1",
+              "points": 2,
+              "point_label": "Punkty sektorowe",
+              "source": "Maciek Fabisiak K7",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/135/photo-317179.jpg",
+              "note": "Lokata w sektorze B.",
+              "cells": [
+                "2",
+                "Maciej Fabisiak",
+                "K7",
+                "B",
+                "B28",
+                "26600"
+              ]
+            },
+            {
+              "first_name": "Michał",
+              "last_name": "Wilk",
+              "placing": 3,
+              "weight_g": 26040,
+              "round_key": "T1",
+              "points": 3,
+              "point_label": "Punkty sektorowe",
+              "source": "Michał Wilk K7",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/135/photo-317179.jpg",
+              "note": "Lokata w sektorze B.",
+              "cells": [
+                "3",
+                "Michał Wilk",
+                "K7",
+                "B",
+                "B29",
+                "26040"
+              ]
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Bieńczak",
+              "placing": 4,
+              "weight_g": 16680,
+              "round_key": "T1",
+              "points": 4,
+              "point_label": "Punkty sektorowe",
+              "source": "Kamil Bieńczak K7",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/135/photo-317179.jpg",
+              "note": "Lokata w sektorze B.",
+              "cells": [
+                "4",
+                "Kamil Bieńczak",
+                "K7",
+                "B",
+                "B32",
+                "16680"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "placing": 5,
+              "weight_g": 14100,
+              "round_key": "T1",
+              "points": 5,
+              "point_label": "Punkty sektorowe",
+              "source": "Jacek Dorant K7",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/135/photo-317179.jpg",
+              "note": "Lokata w sektorze B.",
+              "cells": [
+                "5",
+                "Jacek Dorant",
+                "K7",
+                "B",
+                "B30",
+                "14100"
+              ]
+            },
+            {
+              "first_name": "Przemysław",
+              "last_name": "Kuligowski",
+              "placing": 6,
+              "weight_g": 13550,
+              "round_key": "T1",
+              "points": 6,
+              "point_label": "Punkty sektorowe",
+              "source": "Przemysław Kuligowski K7",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/135/photo-317179.jpg",
+              "note": "Lokata w sektorze B.",
+              "cells": [
+                "6",
+                "Przemysław Kuligowski",
+                "K7",
+                "B",
+                "B27",
+                "13550"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "II tura – miejsca sektorowe (oznaczenie K7)",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Oznaczenie",
+            "Sektor",
+            "Stanowisko",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Kamil",
+              "last_name": "Burczyński",
+              "placing": 1,
+              "weight_g": 30830,
+              "round_key": "T2",
+              "points": 1,
+              "point_label": "Punkty sektorowe",
+              "source": "Kamil Burczyński K7",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/135/photo-317178.jpg",
+              "note": "Lokata w sektorze A.",
+              "cells": [
+                "1",
+                "Kamil Burczyński",
+                "K7",
+                "A",
+                "A9",
+                "30830"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Wilk",
+              "placing": 2,
+              "weight_g": 23150,
+              "round_key": "T2",
+              "points": 2,
+              "point_label": "Punkty sektorowe",
+              "source": "Paweł Wilk K7",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/135/photo-317178.jpg",
+              "note": "Lokata w sektorze A.",
+              "cells": [
+                "2",
+                "Paweł Wilk",
+                "K7",
+                "A",
+                "A4",
+                "23150"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Czarnocki",
+              "placing": 3,
+              "weight_g": 21000,
+              "round_key": "T2",
+              "points": 3,
+              "point_label": "Punkty sektorowe",
+              "source": "Marcin Czarnocki K7",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/135/photo-317178.jpg",
+              "note": "Lokata w sektorze A.",
+              "cells": [
+                "3",
+                "Marcin Czarnocki",
+                "K7",
+                "A",
+                "A7",
+                "21000"
+              ]
+            },
+            {
+              "first_name": "Kacper",
+              "last_name": "Nalepa",
+              "placing": 4,
+              "weight_g": 20420,
+              "round_key": "T2",
+              "points": 4,
+              "point_label": "Punkty sektorowe",
+              "source": "Kacper Nalepa K7",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/135/photo-317178.jpg",
+              "note": "Lokata w sektorze A.",
+              "cells": [
+                "4",
+                "Kacper Nalepa",
+                "K7",
+                "A",
+                "A3",
+                "20420"
+              ]
+            },
+            {
+              "first_name": "Krzysztof",
+              "last_name": "Krupiński",
+              "placing": 5,
+              "weight_g": 17820,
+              "round_key": "T2",
+              "points": 5,
+              "point_label": "Punkty sektorowe",
+              "source": "Krzysiek Krupiński K7",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/135/photo-317178.jpg",
+              "note": "Lokata w sektorze A.",
+              "cells": [
+                "5",
+                "Krzysztof Krupiński",
+                "K7",
+                "A",
+                "A6",
+                "17820"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Dorant",
+              "placing": 7,
+              "weight_g": 6910,
+              "round_key": "T2",
+              "points": 7,
+              "point_label": "Punkty sektorowe",
+              "source": "Andrzej Dorant K7",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/135/photo-317178.jpg",
+              "note": "Lokata w sektorze A.",
+              "cells": [
+                "7",
+                "Andrzej Dorant",
+                "K7",
+                "A",
+                "A8",
+                "6910"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Walczak",
+              "placing": 8,
+              "weight_g": 3500,
+              "round_key": "T2",
+              "points": 8,
+              "point_label": "Punkty sektorowe",
+              "source": "Adam Walczak K7",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/135/photo-317178.jpg",
+              "note": "Lokata w sektorze A.",
+              "cells": [
+                "8",
+                "Adam Walczak",
+                "K7",
+                "A",
+                "A2",
+                "3500"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "placing": 2,
+              "weight_g": 35620,
+              "round_key": "T2",
+              "points": 2,
+              "point_label": "Punkty sektorowe",
+              "source": "Jacek Dorant K7",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/135/photo-317178.jpg",
+              "note": "Lokata w sektorze B.",
+              "cells": [
+                "2",
+                "Jacek Dorant",
+                "K7",
+                "B",
+                "B32",
+                "35620"
+              ]
+            },
+            {
+              "first_name": "Michał",
+              "last_name": "Wilk",
+              "placing": 3,
+              "weight_g": 35220,
+              "round_key": "T2",
+              "points": 3,
+              "point_label": "Punkty sektorowe",
+              "source": "Michał Wilk K7",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/135/photo-317178.jpg",
+              "note": "Lokata w sektorze B.",
+              "cells": [
+                "3",
+                "Michał Wilk",
+                "K7",
+                "B",
+                "B27",
+                "35220"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "placing": 4,
+              "weight_g": 34150,
+              "round_key": "T2",
+              "points": 4,
+              "point_label": "Punkty sektorowe",
+              "source": "Maciek Fabisiak K7",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/135/photo-317178.jpg",
+              "note": "Lokata w sektorze B.",
+              "cells": [
+                "4",
+                "Maciej Fabisiak",
+                "K7",
+                "B",
+                "B33",
+                "34150"
+              ]
+            },
+            {
+              "first_name": "Przemysław",
+              "last_name": "Kuligowski",
+              "placing": 6,
+              "weight_g": 27780,
+              "round_key": "T2",
+              "points": 6,
+              "point_label": "Punkty sektorowe",
+              "source": "Przemysław Kuligowski K7",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/135/photo-317178.jpg",
+              "note": "Lokata w sektorze B.",
+              "cells": [
+                "6",
+                "Przemysław Kuligowski",
+                "K7",
+                "B",
+                "B29",
+                "27780"
+              ]
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Bieńczak",
+              "placing": 8,
+              "weight_g": 18450,
+              "round_key": "T2",
+              "points": 8,
+              "point_label": "Punkty sektorowe",
+              "source": "Kamil Bieńczak K7",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/135/photo-317178.jpg",
+              "note": "Lokata w sektorze B.",
+              "cells": [
+                "8",
+                "Kamil Bieńczak",
+                "K7",
+                "B",
+                "B30",
+                "18450"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Klasyfikacja końcowa – wpisy oznaczone K7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Oznaczenie",
+            "Miejsce w sektorze I tury",
+            "Miejsce w sektorze II tury",
+            "Suma punktów sektorowych",
+            "Waga z dwóch tur [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Marcin",
+              "last_name": "Czarnocki",
+              "placing": 1,
+              "weight_g": 43690,
+              "round_key": "overall",
+              "points": 4,
+              "point_label": "Suma punktów sektorowych",
+              "source": "Marcin Czarnocki K7",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/135/photo-317177.jpg",
+              "note": "",
+              "cells": [
+                "1",
+                "Marcin Czarnocki",
+                "K7",
+                "1",
+                "3",
+                "4",
+                "43690"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Wilk",
+              "placing": 2,
+              "weight_g": 42240,
+              "round_key": "overall",
+              "points": 4,
+              "point_label": "Suma punktów sektorowych",
+              "source": "Paweł Wilk K7",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/135/photo-317177.jpg",
+              "note": "",
+              "cells": [
+                "2",
+                "Paweł Wilk",
+                "K7",
+                "2",
+                "2",
+                "4",
+                "42240"
+              ]
+            },
+            {
+              "first_name": "Michał",
+              "last_name": "Wilk",
+              "placing": 3,
+              "weight_g": 61260,
+              "round_key": "overall",
+              "points": 6,
+              "point_label": "Suma punktów sektorowych",
+              "source": "Michał Wilk K7",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/135/photo-317177.jpg",
+              "note": "",
+              "cells": [
+                "3",
+                "Michał Wilk",
+                "K7",
+                "3",
+                "3",
+                "6",
+                "61260"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "placing": 4,
+              "weight_g": 60750,
+              "round_key": "overall",
+              "points": 6,
+              "point_label": "Suma punktów sektorowych",
+              "source": "Maciek Fabisiak K7",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/135/photo-317177.jpg",
+              "note": "",
+              "cells": [
+                "4",
+                "Maciej Fabisiak",
+                "K7",
+                "2",
+                "4",
+                "6",
+                "60750"
+              ]
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Burczyński",
+              "placing": 6,
+              "weight_g": 36630,
+              "round_key": "overall",
+              "points": 6,
+              "point_label": "Suma punktów sektorowych",
+              "source": "Kamil Burczyński K7",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/135/photo-317177.jpg",
+              "note": "",
+              "cells": [
+                "6",
+                "Kamil Burczyński",
+                "K7",
+                "5",
+                "1",
+                "6",
+                "36630"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "placing": 7,
+              "weight_g": 49720,
+              "round_key": "overall",
+              "points": 7,
+              "point_label": "Suma punktów sektorowych",
+              "source": "Jacek Dorant K7",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/135/photo-317177.jpg",
+              "note": "",
+              "cells": [
+                "7",
+                "Jacek Dorant",
+                "K7",
+                "5",
+                "2",
+                "7",
+                "49720"
+              ]
+            },
+            {
+              "first_name": "Krzysztof",
+              "last_name": "Krupiński",
+              "placing": 10,
+              "weight_g": 25000,
+              "round_key": "overall",
+              "points": 9,
+              "point_label": "Suma punktów sektorowych",
+              "source": "Krzysiek Krupiński K7",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/135/photo-317177.jpg",
+              "note": "",
+              "cells": [
+                "10",
+                "Krzysztof Krupiński",
+                "K7",
+                "4",
+                "5",
+                "9",
+                "25000"
+              ]
+            },
+            {
+              "first_name": "Kacper",
+              "last_name": "Nalepa",
+              "placing": 11,
+              "weight_g": 23390,
+              "round_key": "overall",
+              "points": 10,
+              "point_label": "Suma punktów sektorowych",
+              "source": "Kacper Nalepa K7",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/135/photo-317177.jpg",
+              "note": "",
+              "cells": [
+                "11",
+                "Kacper Nalepa",
+                "K7",
+                "6",
+                "4",
+                "10",
+                "23390"
+              ]
+            },
+            {
+              "first_name": "Przemysław",
+              "last_name": "Kuligowski",
+              "placing": 12,
+              "weight_g": 41330,
+              "round_key": "overall",
+              "points": 12,
+              "point_label": "Suma punktów sektorowych",
+              "source": "Przemysław Kuligowski K7",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/135/photo-317177.jpg",
+              "note": "",
+              "cells": [
+                "12",
+                "Przemysław Kuligowski",
+                "K7",
+                "6",
+                "6",
+                "12",
+                "41330"
+              ]
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Bieńczak",
+              "placing": 13,
+              "weight_g": 35130,
+              "round_key": "overall",
+              "points": 12,
+              "point_label": "Suma punktów sektorowych",
+              "source": "Kamil Bieńczak K7",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/135/photo-317177.jpg",
+              "note": "",
+              "cells": [
+                "13",
+                "Kamil Bieńczak",
+                "K7",
+                "4",
+                "8",
+                "12",
+                "35130"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Dorant",
+              "placing": 15,
+              "weight_g": 9710,
+              "round_key": "overall",
+              "points": 14,
+              "point_label": "Suma punktów sektorowych",
+              "source": "Andrzej Dorant K7",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/135/photo-317177.jpg",
+              "note": "",
+              "cells": [
+                "15",
+                "Andrzej Dorant",
+                "K7",
+                "7",
+                "7",
+                "14",
+                "9710"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Walczak",
+              "placing": 16,
+              "weight_g": 6000,
+              "round_key": "overall",
+              "points": 16,
+              "point_label": "Suma punktów sektorowych",
+              "source": "Adam Walczak K7",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/135/photo-317177.jpg",
+              "note": "",
+              "cells": [
+                "16",
+                "Adam Walczak",
+                "K7",
+                "8",
+                "8",
+                "16",
+                "6000"
+              ]
+            }
+          ]
+        }
+      ],
+      "open_sections": [
+        {
+          "label": "I tura – miejsca sektorowe (pełny protokół)",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Oznaczenie",
+            "Sektor",
+            "Stanowisko",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Marcin Czarnocki",
+                "K7",
+                "A",
+                "A8",
+                "22690"
+              ]
+            },
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Paweł Wilk",
+                "K7",
+                "A",
+                "A3",
+                "19090"
+              ]
+            },
+            {
+              "placing": 3,
+              "player_id": null,
+              "cells": [
+                "3",
+                "Michał Fabisiak",
+                "—",
+                "A",
+                "A9",
+                "12270"
+              ]
+            },
+            {
+              "placing": 4,
+              "player_id": null,
+              "cells": [
+                "4",
+                "Krzysztof Krupiński",
+                "K7",
+                "A",
+                "A6",
+                "7180"
+              ]
+            },
+            {
+              "placing": 5,
+              "player_id": null,
+              "cells": [
+                "5",
+                "Kamil Burczyński",
+                "K7",
+                "A",
+                "A5",
+                "5800"
+              ]
+            },
+            {
+              "placing": 6,
+              "player_id": null,
+              "cells": [
+                "6",
+                "Kacper Nalepa",
+                "K7",
+                "A",
+                "A4",
+                "2970"
+              ]
+            },
+            {
+              "placing": 7,
+              "player_id": null,
+              "cells": [
+                "7",
+                "Andrzej Dorant",
+                "K7",
+                "A",
+                "A7",
+                "2800"
+              ]
+            },
+            {
+              "placing": 8,
+              "player_id": null,
+              "cells": [
+                "8",
+                "Adam Walczak",
+                "K7",
+                "A",
+                "A2",
+                "2500"
+              ]
+            },
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Bartek Krzyżak",
+                "—",
+                "B",
+                "B34",
+                "27310"
+              ]
+            },
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Maciej Fabisiak",
+                "K7",
+                "B",
+                "B28",
+                "26600"
+              ]
+            },
+            {
+              "placing": 3,
+              "player_id": null,
+              "cells": [
+                "3",
+                "Michał Wilk",
+                "K7",
+                "B",
+                "B29",
+                "26040"
+              ]
+            },
+            {
+              "placing": 4,
+              "player_id": null,
+              "cells": [
+                "4",
+                "Kamil Bieńczak",
+                "K7",
+                "B",
+                "B32",
+                "16680"
+              ]
+            },
+            {
+              "placing": 5,
+              "player_id": null,
+              "cells": [
+                "5",
+                "Jacek Dorant",
+                "K7",
+                "B",
+                "B30",
+                "14100"
+              ]
+            },
+            {
+              "placing": 6,
+              "player_id": null,
+              "cells": [
+                "6",
+                "Przemysław Kuligowski",
+                "K7",
+                "B",
+                "B27",
+                "13550"
+              ]
+            },
+            {
+              "placing": 7,
+              "player_id": null,
+              "cells": [
+                "7",
+                "Adam Zieliński",
+                "—",
+                "B",
+                "B33",
+                "11800"
+              ]
+            },
+            {
+              "placing": 8,
+              "player_id": null,
+              "cells": [
+                "8",
+                "Radek Fabisiak",
+                "—",
+                "B",
+                "B31",
+                "8710"
+              ]
+            }
+          ],
+          "source_url": "https://pzw7.ompzw.pl/photos/w800/newsphoto/135/photo-317179.jpg"
+        },
+        {
+          "label": "II tura – miejsca sektorowe (pełny protokół)",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Oznaczenie",
+            "Sektor",
+            "Stanowisko",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Kamil Burczyński",
+                "K7",
+                "A",
+                "A9",
+                "30830"
+              ]
+            },
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Paweł Wilk",
+                "K7",
+                "A",
+                "A4",
+                "23150"
+              ]
+            },
+            {
+              "placing": 3,
+              "player_id": null,
+              "cells": [
+                "3",
+                "Marcin Czarnocki",
+                "K7",
+                "A",
+                "A7",
+                "21000"
+              ]
+            },
+            {
+              "placing": 4,
+              "player_id": null,
+              "cells": [
+                "4",
+                "Kacper Nalepa",
+                "K7",
+                "A",
+                "A3",
+                "20420"
+              ]
+            },
+            {
+              "placing": 5,
+              "player_id": null,
+              "cells": [
+                "5",
+                "Krzysztof Krupiński",
+                "K7",
+                "A",
+                "A6",
+                "17820"
+              ]
+            },
+            {
+              "placing": 6,
+              "player_id": null,
+              "cells": [
+                "6",
+                "Michał Fabisiak",
+                "—",
+                "A",
+                "A5",
+                "12900"
+              ]
+            },
+            {
+              "placing": 7,
+              "player_id": null,
+              "cells": [
+                "7",
+                "Andrzej Dorant",
+                "K7",
+                "A",
+                "A8",
+                "6910"
+              ]
+            },
+            {
+              "placing": 8,
+              "player_id": null,
+              "cells": [
+                "8",
+                "Adam Walczak",
+                "K7",
+                "A",
+                "A2",
+                "3500"
+              ]
+            },
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Radek Fabisiak",
+                "—",
+                "B",
+                "B34",
+                "40600"
+              ]
+            },
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Jacek Dorant",
+                "K7",
+                "B",
+                "B32",
+                "35620"
+              ]
+            },
+            {
+              "placing": 3,
+              "player_id": null,
+              "cells": [
+                "3",
+                "Michał Wilk",
+                "K7",
+                "B",
+                "B27",
+                "35220"
+              ]
+            },
+            {
+              "placing": 4,
+              "player_id": null,
+              "cells": [
+                "4",
+                "Maciej Fabisiak",
+                "K7",
+                "B",
+                "B33",
+                "34150"
+              ]
+            },
+            {
+              "placing": 5,
+              "player_id": null,
+              "cells": [
+                "5",
+                "Bartek Krzyżak",
+                "—",
+                "B",
+                "B31",
+                "28270"
+              ]
+            },
+            {
+              "placing": 6,
+              "player_id": null,
+              "cells": [
+                "6",
+                "Przemysław Kuligowski",
+                "K7",
+                "B",
+                "B29",
+                "27780"
+              ]
+            },
+            {
+              "placing": 7,
+              "player_id": null,
+              "cells": [
+                "7",
+                "Adam Zieliński",
+                "—",
+                "B",
+                "B28",
+                "23990"
+              ]
+            },
+            {
+              "placing": 8,
+              "player_id": null,
+              "cells": [
+                "8",
+                "Kamil Bieńczak",
+                "K7",
+                "B",
+                "B30",
+                "18450"
+              ]
+            }
+          ],
+          "source_url": "https://pzw7.ompzw.pl/photos/w800/newsphoto/135/photo-317178.jpg"
+        },
+        {
+          "label": "Klasyfikacja końcowa – pełny protokół",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Oznaczenie",
+            "Miejsce w sektorze I tury",
+            "Miejsce w sektorze II tury",
+            "Suma punktów sektorowych",
+            "Waga z dwóch tur [g]"
+          ],
+          "rows": [
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Marcin Czarnocki",
+                "K7",
+                "1",
+                "3",
+                "4",
+                "43690"
+              ]
+            },
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Paweł Wilk",
+                "K7",
+                "2",
+                "2",
+                "4",
+                "42240"
+              ]
+            },
+            {
+              "placing": 3,
+              "player_id": null,
+              "cells": [
+                "3",
+                "Michał Wilk",
+                "K7",
+                "3",
+                "3",
+                "6",
+                "61260"
+              ]
+            },
+            {
+              "placing": 4,
+              "player_id": null,
+              "cells": [
+                "4",
+                "Maciej Fabisiak",
+                "K7",
+                "2",
+                "4",
+                "6",
+                "60750"
+              ]
+            },
+            {
+              "placing": 5,
+              "player_id": null,
+              "cells": [
+                "5",
+                "Bartek Krzyżak",
+                "—",
+                "1",
+                "5",
+                "6",
+                "55580"
+              ]
+            },
+            {
+              "placing": 6,
+              "player_id": null,
+              "cells": [
+                "6",
+                "Kamil Burczyński",
+                "K7",
+                "5",
+                "1",
+                "6",
+                "36630"
+              ]
+            },
+            {
+              "placing": 7,
+              "player_id": null,
+              "cells": [
+                "7",
+                "Jacek Dorant",
+                "K7",
+                "5",
+                "2",
+                "7",
+                "49720"
+              ]
+            },
+            {
+              "placing": 8,
+              "player_id": null,
+              "cells": [
+                "8",
+                "Radek Fabisiak",
+                "—",
+                "8",
+                "1",
+                "9",
+                "49310"
+              ]
+            },
+            {
+              "placing": 9,
+              "player_id": null,
+              "cells": [
+                "9",
+                "Michał Fabisiak",
+                "—",
+                "3",
+                "6",
+                "9",
+                "25170"
+              ]
+            },
+            {
+              "placing": 10,
+              "player_id": null,
+              "cells": [
+                "10",
+                "Krzysztof Krupiński",
+                "K7",
+                "4",
+                "5",
+                "9",
+                "25000"
+              ]
+            },
+            {
+              "placing": 11,
+              "player_id": null,
+              "cells": [
+                "11",
+                "Kacper Nalepa",
+                "K7",
+                "6",
+                "4",
+                "10",
+                "23390"
+              ]
+            },
+            {
+              "placing": 12,
+              "player_id": null,
+              "cells": [
+                "12",
+                "Przemysław Kuligowski",
+                "K7",
+                "6",
+                "6",
+                "12",
+                "41330"
+              ]
+            },
+            {
+              "placing": 13,
+              "player_id": null,
+              "cells": [
+                "13",
+                "Kamil Bieńczak",
+                "K7",
+                "4",
+                "8",
+                "12",
+                "35130"
+              ]
+            },
+            {
+              "placing": 14,
+              "player_id": null,
+              "cells": [
+                "14",
+                "Adam Zieliński",
+                "—",
+                "7",
+                "7",
+                "14",
+                "35790"
+              ]
+            },
+            {
+              "placing": 15,
+              "player_id": null,
+              "cells": [
+                "15",
+                "Andrzej Dorant",
+                "K7",
+                "7",
+                "7",
+                "14",
+                "9710"
+              ]
+            },
+            {
+              "placing": 16,
+              "player_id": null,
+              "cells": [
+                "16",
+                "Adam Walczak",
+                "K7",
+                "8",
+                "8",
+                "16",
+                "6000"
+              ]
+            }
+          ],
+          "source_url": "https://pzw7.ompzw.pl/photos/w800/newsphoto/135/photo-317177.jpg"
+        }
+      ]
+    }
+  ]
+}
