@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MAVER DAY 2024 – archiwum MatchThis</title>
+<meta name="description" content="Wydruk końcowy i karty II tury MAVER DAY 2024.">
+<style>
+:root{color-scheme:light;--text:#212529;--orange:#a94308;--line:#dce1e6;--paper:#fff;--soft:#f5f7f9;font:16px/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;color:var(--text);background:var(--soft)}a{color:var(--orange)}main{max-width:1180px;padding:24px 18px 48px;margin:auto}.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(12px,3vw,26px)}h1{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.15;margin:12px 0 4px}h2{font-size:1.25rem;margin:14px 0 5px}p{margin:8px 0}.meta{font-weight:650;color:#5a626b}.notice{border-inline-start:4px solid #cc641e;background:#fff2e4;padding:9px 13px}.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin:15px 0}button,input,select{font:inherit;padding:8px;border:1px solid #90989e;border-radius:6px;background:#fff;color:inherit}button{cursor:pointer}button.prominent,button[aria-current="page"]{color:white;background:#9d3e05;border-color:#9d3e05}label small{display:block;color:#434c55}label input{width:min(100%,16em)}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #9d3e05;outline-offset:3px}.tablewrap{overflow:auto;max-width:100%;margin-top:12px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}thead th{text-align:right;background:#293340;color:#fff;white-space:nowrap}th,td{padding:7px 8px;border-bottom:1px solid #dfe4ea;text-align:right}td.who,th.who{text-align:left;min-width:12em}.who button{background:none;border:none;padding:0;color:#7a350e;text-align:left;text-decoration:underline;text-underline-offset:2px}tbody tr:nth-child(even){background:#f6f7f9}.rank-1{background:#ffefb9!important}.rank-2{background:#eef1f6!important}.rank-3{background:#ffdfca!important}dialog{border:1px solid #aeb8c2;border-radius:12px;max-width:min(95vw,44rem);padding:18px}dialog::backdrop{background:#14233388}footer{margin-top:18px;color:#434c55;font-size:.92em}noscript{display:block;margin:10px 0}@media(max-width:500px){main{padding:12px 8px}th,td{padding:7px 6px}.who,.who button{font-size:.87rem}td.who,th.who{min-width:9.5em}}@media print{body{background:#fff;font-size:10pt}main,.card{max-width:100%;border:0;padding:0;margin:0}h1{font-size:18pt}table{width:100%}.tablewrap{overflow:visible}thead{display:table-header-group}thead th{color:#000;background:#eee}tr{break-inside:avoid}th,td{padding:4px 5px}td.who,th.who{min-width:0}.who button{font:inherit;color:#000;text-decoration:none}.noprint,dialog{display:none!important}.notice{border:1px solid #bbb}}
+</style></head>
+<body><main><article class="card"><a href="/" class="noprint">‹ MatchThis</a><h1>MAVER DAY 2024</h1><p class="meta">10–11 lutego 2024 · archiwum źródłowe</p>
+<p class="notice"><strong>I tura:</strong> na wydruku są wagi i punkty, nie ma potwierdzonych sektorów ani stanowisk. <strong>II tura:</strong> 56 startów z kart. Wydruk końcowy i karty II tury różnią się w dwóch pozycjach: Bogumił Kot (2 / 6) i Grzegorz Zalewski (5 / 7). Poniżej zachowano wartości z obu źródeł, bez przeliczania finału.</p>
+<nav class="toolbar noprint" aria-label="Widok protokołu"><button type="button" data-tab="f" aria-current="page">Klasyfikacja końcowa</button><button type="button" data-tab="1">I tura · wydruk</button><button type="button" data-tab="2">II tura · karty</button></nav>
+<div class="toolbar noprint"><label><small>Zawodnik</small><input type="search" id="search" placeholder="Wpisz nazwisko"></label><label id="sectorlabel" hidden><small>Sektor II tury</small><select id="sector"><option value="">Wszystkie</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></label><button id="print" type="button">Drukuj / zapisz PDF</button><label><small>Strona zdjęcia (15 wierszy)</small><select id="photo-page" aria-label="Strona zdjęcia"></select></label><button id="photo" type="button">Pobierz JPG</button></div>
+<h2 id="heading"></h2><p id="count" aria-live="polite"></p><div class="tablewrap"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+<noscript>Włącz JavaScript, aby otworzyć archiwum wyników.</noscript>
+<footer>Źródła: wydruk klasyfikacji końcowej i wyniki I tury oraz oryginalne karty sektorów A–F z II tury. Kliknięcie nazwiska pokazuje wyłącznie wyniki z tej imprezy; arkusz nie tworzy ani nie łączy kont zawodników.</footer>
+</article><dialog id="detail"><h2 id="athlete"></h2><p>Wyniki w tych zawodach. Nie jest to profil konta MatchThis.</p><div id="facts"></div><form method="dialog"><button>Zamknij</button></form></dialog></main>
+<script type="application/json" id="sources">@@ROWS@@</script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('sources').textContent);
+const get=id=>document.getElementById(id);
+const modes={f:{title:'Klasyfikacja końcowa z wydruku',fields:['Miejsce','Zawodnik','I tura · pkt','I tura · waga (g)','II tura · pkt','II tura · waga (g)','Suma pkt','Waga łączna (g)'],cols:[0,1,2,3,4,5,6,7]},1:{title:'I tura · wyniki z wydruku',fields:['Zawodnik','Punkty','Waga (g)','Sektor','Stanowisko'],cols:[1,2,3,-1,-1]},2:{title:'II tura · wyniki z kart sektorowych',fields:['Sektor','Miejsce','Stanowisko','Zawodnik','Waga (g)'],cols:[8,10,9,1,5]}};
+const fmt=v=>v==null?'—':typeof v==='number'?v.toLocaleString('pl-PL'):String(v);
+const norm=s=>String(s||'').normalize('NFD').replace(/\p{Diacritic}/gu,'').replace(/ł/gi,'l').toLowerCase();
+let mode='f',current=[];
+function node(n,text){const el=document.createElement(n);if(text!=null)el.textContent=text;return el}
+function details(r){get('athlete').textContent=r[1];const box=get('facts');box.replaceChildren();
+ const texts=['Finał: '+r[0]+'. miejsce, '+r[6]+' pkt, '+fmt(r[7])+' g',
+ 'I tura (wydruk): '+fmt(r[2])+' pkt, '+fmt(r[3])+' g; brak potwierdzonego sektora i stanowiska.',
+ r[8]===null?'II tura: brak zawodnika na kartach.':'II tura (karta): sektor '+r[8]+', stanowisko '+r[9]+', miejsce '+r[10]+', '+fmt(r[5])+' g.',
+ r[4]!==null&&r[4]!==r[10]?'Wydruk końcowy podaje '+r[4]+' pkt za II turę.':''];
+ for(const x of texts.filter(Boolean))box.append(node('p',x));get('detail').showModal();
+}
+function render(){
+ const m=modes[mode],k=norm(get('search').value),sec=get('sector').value;
+ get('sectorlabel').hidden=mode!=='2';get('heading').textContent=m.title;
+ current=data.filter(r=>(mode!=='2'||(r[8]!==null&&(!sec||r[8]===sec)))&&(!k||norm(r[1]).includes(k)));
+ if(mode==='2')current.sort((a,b)=>a[8].localeCompare(b[8])||a[10]-b[10]||a[9]-b[9]);
+ if(mode==='1')current.sort((a,b)=>a[2]-b[2]||b[3]-a[3]||a[1].localeCompare(b[1],'pl'));
+ get('count').textContent='Wiersze: '+current.length+(mode==='2'&&sec?' · sektor '+sec:'');
+ const head=node('tr');for(const [i,t] of m.fields.entries()){const h=node('th',t);h.scope='col';if(m.cols[i]===1)h.className='who';head.append(h)}get('thead').replaceChildren(head);
+ const body=document.createDocumentFragment();
+ for(const r of current){const tr=node('tr');if(mode==='f'&&r[0]<=3)tr.className='rank-'+r[0];
+ for(const c of m.cols){const td=node('td');if(c===1){const button=node('button',r[c]);button.type='button';button.addEventListener('click',()=>details(r));td.className='who';td.append(button)}else td.textContent=fmt(c<0?null:r[c]);tr.append(td)}body.append(tr)}
+ get('tbody').replaceChildren(body);get('photo-page').replaceChildren();for(let i=0;i<Math.ceil(current.length/15);i++){const op=node('option',String(i+1));op.value=i;get('photo-page').append(op)}
+ get('photo').disabled=!current.length;
+}
+for(const button of document.querySelectorAll('[data-tab]'))button.addEventListener('click',()=>{mode=button.dataset.tab;for(const b of document.querySelectorAll('[data-tab]'))b.removeAttribute('aria-current');button.setAttribute('aria-current','page');render()});
+get('search').addEventListener('input',render);get('sector').addEventListener('change',render);get('print').addEventListener('click',()=>window.print());
+get('photo').addEventListener('click',()=>{
+ const i=+get('photo-page').value,m=modes[mode],subset=current.slice(i*15,i*15+15);
+ if(!subset.length)return;
+ const canvas=document.createElement('canvas');canvas.width=1440;canvas.height=1060;const g=canvas.getContext('2d');
+ const text=(s,x,y,style,color,max,align='left')=>{g.fillStyle=color;g.font=style;g.textAlign=align;g.fillText(s,x,y,max)};
+ g.fillStyle='#fff';g.fillRect(0,0,1440,1060);g.fillStyle='#293340';g.fillRect(0,0,1440,154);
+ text('MATCHTHIS  /  MAVER DAY 2024',38,55,'bold 40px system-ui','#fff',1300);
+ text(m.title+' · 10–11 lutego 2024',38,111,'29px system-ui','#fff',1300);
+ const total=Math.ceil(current.length/15);text('Strona '+(i+1)+' z '+total,1398,111,'25px system-ui','#fff',200,'right');
+ const split=(1440-76-385)/(m.cols.length-1);let x=38;
+ const positions=m.cols.map(c=>{const width=c===1?385:split, pos={x,width};x+=width;return pos});
+ g.fillStyle='#a94308';g.fillRect(38,168,1364,45);
+ for(const [j,l] of m.fields.entries()){const p=positions[j];text(l,p.x+8,198,'bold 24px system-ui','#fff',p.width-14)}
+ for(const [n,r] of subset.entries()){const y=213+n*48;g.fillStyle=mode==='f'&&r[0]<=3?['','#ffefb9','#eef1f6','#ffdfca'][r[0]]:n%2?'#f1f3f5':'#fff';g.fillRect(38,y,1364,47);
+ for(const [j,c] of m.cols.entries()){const p=positions[j];text(fmt(c<0?null:r[c]),p.x+8,y+32,'25px system-ui','#212529',p.width-14)}}
+ text('Archiwum źródłowe MatchThis · brak potwierdzonych stanowisk i sektorów I tury.',38,1005,'22px system-ui','#555',1360);
+ const a=node('a');canvas.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob);a.href=url;a.download='MatchThis_MAVER_DAY_2024_'+mode+'_'+(i+1)+'.jpg';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)},'image/jpeg',.92);
+});
+render();
+</script></body></html>

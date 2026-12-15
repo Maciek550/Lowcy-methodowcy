@@ -1,0 +1,99 @@
+name: MatchThis MAVER DAY 2024 immutable archive (SMALL2 only)
+on:
+  push:
+    branches: [matchthis-mt23-independent-small2-20261106]
+    paths: [.github/workflows/matchthis-maver-day-2024-static.yml]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: matchthis-small2-maver-static
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      SITE: https://matchthis.lowcymethodowcy.smallhost.pl
+      M: matchthis/maver-day-2024-static
+    steps:
+      - uses: actions/checkout@v4
+      - name: Materialize known-HASH MT95 release and capture public state before changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -Eeuo pipefail
+          mkdir -p /tmp/maver/{baseline,release,export}
+          gh run download 44471447949 -R Maciek550/Lowcy-methodowcy -n MatchThis_MT95_MOBILE_DATES_VERIFIED_THREE_ROLE_HTML -D /tmp/maver/baseline
+          python3 "$M/build.py" /tmp/maver/baseline /tmp/maver/release
+          chmod 644 /tmp/maver/release/*
+          (cd /tmp/maver/release; sha256sum -- *.html > SHA256SUMS)
+          for p in index state draws;do
+            case "$p" in index) url=/;; state) url='/mt73-state.php?public=1';; draws) url=/mt60-draws.php;; esac
+            curl -fsS --retry 3 "$SITE$url" -o "/tmp/maver/before-$p"
+          done
+          cmp /tmp/maver/before-index /tmp/maver/baseline/MatchThis_MT-95_OGLADACZ.html
+          jq -e '[.data.events[]|select(.year==2024 and (.name|ascii_upcase|contains("MAVER DAY")))]|length==0' /tmp/maver/before-state
+          for p in /role-pages/mt95-admin.php /role-pages/mt95-sedzia.php;do
+            [[ "$(curl -sS -o /dev/null -w '%{http_code}' "$SITE$p")" =~ ^(403|404)$ ]]
+          done
+          test "$(curl -sS -o /dev/null -w '%{http_code}' "$SITE/mt73-state.php")" = 401
+          test "$(curl -sS -o /dev/null -w '%{http_code}' "$SITE/maver-day-2024.html")" = 404
+      - name: Browser regressions for original viewer, admin, and judge artifacts and archive print/photo
+        run: |
+          set -Eeuo pipefail
+          cd /tmp/maver
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+          NODE_PATH=/tmp/maver/node_modules node "$GITHUB_WORKSPACE/$M/browser.cjs" /tmp/maver/before-state /tmp/maver/release /tmp/maver/baseline /tmp/maver/export
+          sudo apt-get -qq update && sudo apt-get -qq install -y poppler-utils php-cli
+          bash "$GITHUB_WORKSPACE/$M/test-remote.sh" /tmp/maver/baseline /tmp/maver/release
+          for pdf in final t1 t2;do pdftotext -layout "/tmp/maver/export/$pdf.pdf" "/tmp/maver/export/$pdf.txt";done
+          grep -q 'KOWALCZYK WOJCIECH' /tmp/maver/export/final.txt
+          grep -q 'KOT BOGUMIŁ' /tmp/maver/export/t2.txt
+          file /tmp/maver/export/t2.jpg | grep -q 'JPEG image data'
+      - name: Read-only guarded operator baseline, then MatchThis static release with rollback backup
+        id: deploy
+        env:
+          SSH_PASSWORD: ${{ secrets.SMALL2_SSH_PASSWORD }}
+        run: |
+          set -Eeuo pipefail
+          test -n "$SSH_PASSWORD"
+          sudo apt-get -qq install -y sshpass
+          mkdir -m 700 -p /tmp/maver/ssh
+          ssh-keyscan -T 10 -t ed25519 s3.small.pl > /tmp/maver/ssh/known_hosts 2>/dev/null
+          test "$(ssh-keygen -lf /tmp/maver/ssh/known_hosts -E sha256|awk '{print $2}')" = SHA256:mr4Xcr1WrWoINIWGI2KwI3c/KI94+L2hL4FVeCsphh8
+          opts=(-o UserKnownHostsFile=/tmp/maver/ssh/known_hosts -o StrictHostKeyChecking=yes -o PubkeyAuthentication=no -o PreferredAuthentications=keyboard-interactive,password -o KbdInteractiveAuthentication=yes -o NumberOfPasswordPrompts=1 -o ConnectTimeout=15)
+          remote=lowcymethodowcy@s3.small.pl
+          r="$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"; [[ "$r" =~ ^[0-9]+-[0-9]+$ ]]
+          SSHPASS="$SSH_PASSWORD" sshpass -e ssh "${opts[@]}" "$remote" "bash -s -- probe $r" < "$M/remote.sh"
+          SSHPASS="$SSH_PASSWORD" sshpass -e ssh "${opts[@]}" "$remote" "bash -s -- prepare $r" < "$M/remote.sh"
+          SSHPASS="$SSH_PASSWORD" sshpass -e scp "${opts[@]}" /tmp/maver/release/* "$remote:matchthis-independent/maver-archive-$r/"
+          SSHPASS="$SSH_PASSWORD" sshpass -e ssh "${opts[@]}" "$remote" "bash -s -- deploy $r" < "$M/remote.sh"
+      - name: Verify live source view and untouched server data, draws, authentication
+        run: |
+          set -Eeuo pipefail
+          for p in index state draws maver;do
+            case "$p" in index) url=/;; state) url='/mt73-state.php?public=1';; draws) url=/mt60-draws.php;; maver) url=/maver-day-2024.html;; esac
+            curl -fsS --retry 4 -H 'Cache-Control: no-cache' "$SITE$url" -o "/tmp/maver/after-$p"
+          done
+          cmp /tmp/maver/after-index /tmp/maver/release/MatchThis_MT-95_OGLADACZ.html
+          cmp /tmp/maver/after-maver /tmp/maver/release/maver-day-2024.html
+          cmp /tmp/maver/before-state /tmp/maver/after-state
+          cmp /tmp/maver/before-draws /tmp/maver/after-draws
+          test "$(curl -sS -o /dev/null -w '%{http_code}' "$SITE/mt73-state.php")" = 401
+          for p in /role-pages/mt95-admin.php /role-pages/mt95-sedzia.php /role-pages/mt95-maver-admin.php /role-pages/mt95-maver-sedzia.php;do
+            [[ "$(curl -sS -o /dev/null -w '%{http_code}' "$SITE$p")" =~ ^(403|404)$ ]]
+          done
+          NODE_PATH=/tmp/maver/node_modules node "$M/browser.cjs" "" "" "" "" "$SITE/"
+      - name: Roll back static files if live verification fails
+        if: failure() && steps.deploy.outcome == 'success'
+        env:
+          SSH_PASSWORD: ${{ secrets.SMALL2_SSH_PASSWORD }}
+        run: |
+          set -Eeuo pipefail
+          opts=(-o UserKnownHostsFile=/tmp/maver/ssh/known_hosts -o StrictHostKeyChecking=yes -o PubkeyAuthentication=no -o PreferredAuthentications=keyboard-interactive,password -o KbdInteractiveAuthentication=yes -o NumberOfPasswordPrompts=1 -o ConnectTimeout=15)
+          SSHPASS="$SSH_PASSWORD" sshpass -e ssh "${opts[@]}" lowcymethodowcy@s3.small.pl "bash -s -- rollback $GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" < "$M/remote.sh"
+          curl -fsS "$SITE/" -o /tmp/maver/rolled-index
+          cmp /tmp/maver/before-index /tmp/maver/rolled-index
+          test "$(curl -sS -o /dev/null -w '%{http_code}' "$SITE/maver-day-2024.html")" = 404
