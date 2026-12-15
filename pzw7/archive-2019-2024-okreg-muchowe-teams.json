@@ -1,0 +1,62 @@
+{
+  "archive-2019-06-20-san-okreg-mucha": [
+    {
+      "label": "Klasyfikacja drużynowa – Koło nr 7",
+      "headers": [
+        "Miejsce",
+        "Drużyna"
+      ],
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-5127.pdf#page=6",
+      "rows": [
+        {
+          "placing": 5,
+          "player_id": null,
+          "cells": [
+            "5",
+            "Koło nr 7 Warszawa Ochota"
+          ]
+        }
+      ]
+    }
+  ],
+  "archive-2024-05-30-okreg-mucha": [
+    {
+      "label": "Klasyfikacja drużynowa – Koło nr 7",
+      "headers": [
+        "Miejsce",
+        "Drużyna",
+        "Zawodnicy"
+      ],
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-7974.pdf#page=2",
+      "rows": [
+        {
+          "placing": 1,
+          "player_id": null,
+          "cells": [
+            "1",
+            "K-7/1",
+            "Uladzimir Leuchyk, Jakub Ludwiniak"
+          ]
+        },
+        {
+          "placing": 2,
+          "player_id": null,
+          "cells": [
+            "2",
+            "K-7/3",
+            "Przemysław Bednarski, Sławomir Tomiak"
+          ]
+        },
+        {
+          "placing": null,
+          "player_id": null,
+          "cells": [
+            "NK",
+            "K-7/2",
+            "Marek Krawiecki, Mieszko Łabędziewski"
+          ]
+        }
+      ]
+    }
+  ]
+}
