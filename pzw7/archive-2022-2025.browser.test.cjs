@@ -378,7 +378,7 @@ assert.equal(spin14Ids.size,2);
 assert.deepEqual(nationalSpin14[1].open_sections.map(s=>s.rows[0].placing),[4,1,10]);
 assert.deepEqual(nationalSpin14[2].sections[2].rows.find(r=>r.last_name==='Tyszkiewicz').cells,['Dys','Remigiusz Tyszkiewicz','WKS SIÓDEMKA Warszawa','','50,0','','','B']);
 assert.deepEqual(nationalSpin14[5].sections[0].rows.map(r=>[r.placing,r.points]),[[76,10620],[95,9010]]);
-const nationalSpin13=require('./archive-national-spinning-2013.json').events;
+const nationalSpin13=require('./archive-national-spinning-2013.json').events.map(expectedArchiveEvent);
 const spin13Ids=new Map();
 for(const e of nationalSpin13){
  const v=await get('/api/results?event='+e.id);
@@ -1105,6 +1105,26 @@ for(const [id,entries] of Object.entries(spin12Proof)){
 }
 assert.equal(historicRoundPlaces,24);
 assert.equal(unclassifiedRounds,11);
+const otherSectorProof=require('./archive-national-sector-place-proofs.json').events;
+let exactSectorPlaces=0,unrankedSectorStarts=0;
+for(const [id,entries] of Object.entries(otherSectorProof)){
+ const live=await get('/api/results?event='+id);
+ for(const [round,name,station,fishPts,printed,expected] of entries){
+  const [first,last]=name.split(' '),row=live.rows.find(r=>r.round_key===round&&r.first_name===first&&r.last_name===last);
+  assert(row?.player_id,id+' '+name);
+  assert.equal(row.placing,expected,id+' '+name);
+  assert.equal(row.historical_points,/^[0-9]/.test(fishPts)?Number(fishPts.replace(/ /g,'')):null);
+  const sec=live.sections.find(s=>s.label.startsWith('Tura '+round.slice(1)+' –'));
+  assert.equal(sec.headers[0],'Miejsce w sektorze');
+  const c=sec.rows.find(r=>r.cells[1]===name).cells;
+  assert.equal(c[0],expected===null?'—':String(expected).replace('.',','));
+  assert.equal(c[sec.headers.indexOf('Stanowisko')>=0?sec.headers.indexOf('Stanowisko'):sec.headers.indexOf('Sektor')],station);
+  assert.equal(c[sec.headers.indexOf('Punkty sektorowe')],printed);
+  if(expected===null)unrankedSectorStarts++;else exactSectorPlaces++;
+ }
+}
+assert.equal(exactSectorPlaces,21);
+assert.equal(unrankedSectorStarts,7);
 const mp19=await get('/api/results?event=archive-2019-02-24-national-podlodowe-laczna');
 assert.deepEqual(mp19.sections[0].rows.map(r=>r.placing),[2,17,24,89,115]);
 const mp15=await get('/api/results?event=archive-2015-02-12-national-podlodowe');

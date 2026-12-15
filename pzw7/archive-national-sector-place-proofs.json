@@ -1,0 +1,50 @@
+{
+  "events": {
+    "archive-2013-05-11-national-spinning-gpp-olsztyn": [
+      ["T1", "Remigiusz Tyszkiewicz", "B", "1 000", "11,0", 11.0],
+      ["T2", "Remigiusz Tyszkiewicz", "A", "130", "27,0", 27.0]
+    ],
+    "archive-2013-06-08-national-spinning-gpp-turawa": [
+      ["T1", "Remigiusz Tyszkiewicz", "B", "", "48,0", null],
+      ["T2", "Remigiusz Tyszkiewicz", "A", "", "48,0", null]
+    ],
+    "archive-2013-08-17-national-spinning-gpp-slubice": [
+      ["T1", "Remigiusz Tyszkiewicz", "A", "860", "31,0", 31.0],
+      ["T2", "Remigiusz Tyszkiewicz", "B", "110", "44,0", 44.0]
+    ],
+    "archive-2013-09-21-national-spinning-gpp-uraz": [
+      ["T1", "Remigiusz Tyszkiewicz", "B", "70", "39,0", 39.0],
+      ["T2", "Remigiusz Tyszkiewicz", "A", "260", "11,0", 11.0]
+    ],
+    "archive-2013-10-18-national-spinning-mp-zegrze": [
+      ["T1", "Remigiusz Tyszkiewicz", "C", "600", "14,0", 14.0],
+      ["T2", "Remigiusz Tyszkiewicz", "B", "260", "28,0", 28.0],
+      ["T3", "Remigiusz Tyszkiewicz", "A", "1 240", "5,0", 5.0]
+    ],
+    "archive-2013-05-25-national-spinning-lajkonika": [
+      ["T1", "Jan Frąckiewicz", "B", "675", "7,0", 7.0],
+      ["T1", "Daniel Sobczak", "A", "710", "10,0", 10.0],
+      ["T1", "Adam Dąbrowski", "B", "360", "11,0", 11.0],
+      ["T2", "Jan Frąckiewicz", "A", "", "45,0", null],
+      ["T2", "Daniel Sobczak", "B", "", "45,0", null],
+      ["T2", "Adam Dąbrowski", "A", "", "45,0", null]
+    ],
+    "archive-2013-09-07-national-spinning-czestochowy": [
+      ["T1", "Jan Frąckiewicz", "B", "320", "15,0", 15.0],
+      ["T2", "Jan Frąckiewicz", "A", "1 240", "3,0", 3.0]
+    ],
+    "archive-2024-10-17-national-mucha-mp": [
+      ["T1", "Jakub Ludwiniak", "B 33", "6180", "13", 13],
+      ["T2", "Jakub Ludwiniak", "A 42", "3790", "15", 15],
+      ["T3", "Jakub Ludwiniak", "C 19", "3910", "17", 17],
+      ["T1", "Uladzimir Leuchyk", "C 27", "—", "46", null],
+      ["T2", "Uladzimir Leuchyk", "B 15", "—", "46", null],
+      ["T3", "Uladzimir Leuchyk", "A 38", "880", "36", 36]
+    ],
+    "archive-2021-06-25-national-mucha-mp-juniorzy": [
+      ["T1", "Łukasz Lawrence", "A 3", "1150", "7", 7],
+      ["T2", "Łukasz Lawrence", "A 2", "1940", "2", 2],
+      ["T3", "Łukasz Lawrence", "A 9", "2060", "5", 5]
+    ]
+  }
+}
