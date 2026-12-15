@@ -2065,7 +2065,7 @@ jobs:
                       expect(p.locator('#modal')).not_to_be_visible()
               assert p.evaluate("overallWeight()")==32165
               home=p.evaluate("""()=>[...document.querySelectorAll('.home-layout .net-tile,.home-layout .digits')].map(e=>[e.getBoundingClientRect().height,getComputedStyle(e).fontSize])""")
-              p.locator('nav [data-tab=nets]').tap();expect(p.locator('.nets-panel .net-tile')).to_have_count(3)
+              p.locator("nav button:has-text('Siatki')").tap();expect(p.locator('.nets-panel .net-tile')).to_have_count(3)
               print('BASE V71',p.evaluate(geom))
               js=Path('public/app.js');s=js.read_text()
               a=s.index('function netsView(){');b=s.index('\nfunction ',a+10);part=s[a:b];print('BASE REGISTER',part)
@@ -2101,11 +2101,11 @@ jobs:
           """)
               p.reload();expect(p).to_have_title("Carp O'CLOCK V72");expect(p.locator('header')).to_contain_text('V72')
               # The home view must retain exactly the same geometry after reload.
-              p.locator('nav [data-tab=timers]').tap()
+              p.locator("nav button:has-text('Minutniki')").tap()
               expect(p.locator('.home-layout .net-tile')).to_have_count(3)
               after=p.evaluate("""()=>[...document.querySelectorAll('.home-layout .net-tile,.home-layout .digits')].map(e=>[e.getBoundingClientRect().height,getComputedStyle(e).fontSize])""")
               assert home==after,(home,after)
-              p.locator('nav [data-tab=nets]').tap()
+              p.locator("nav button:has-text('Siatki')").tap()
               expect(p.locator('.nets-panel [data-net-total=left]')).to_have_text('17 kg')
               expect(p.locator('.nets-panel [data-net-total=right]')).to_have_text('12,585 kg')
               expect(p.locator('.nets-panel [data-net-total=third]')).to_have_text('2,58 kg')
@@ -2123,7 +2123,7 @@ jobs:
               p.locator('#modal .bait-choice[data-bait-type=taste]').first.tap()
               expect(p.locator('#modal')).not_to_be_visible()
               assert p.evaluate("overallWeight()")==33165
-              p.reload();p.locator('nav [data-tab=nets]').tap()
+              p.reload();p.locator("nav button:has-text('Siatki')").tap()
               expect(p.locator('.nets-panel [data-net-total=third]')).to_have_text('3,58 kg')
               assert p.evaluate("state.catches.length===7&&state.catches.every(c=>!!c.baitPick)")
               assert not errors,errors
