@@ -13405,6 +13405,298 @@
         ],
         "source_url": "https://ompzw.pl/files/filesfile/1/file-4410.pdf#page=6"
       }
+    ],
+    "archive-2022-10-29-okreg-spinning": [
+      {
+        "label": "Klasyfikacja drużynowa – Koło nr 7",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Najdłuższa [cm]",
+          "Punkty za ryby",
+          "Suma miejsc sektorowych",
+          "Sektor A – pkt za ryby",
+          "Sektor B – pkt za ryby",
+          "Sektor C – pkt za ryby"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "1",
+              "Koło nr 7 Warszawa Ochota II",
+              "80,6",
+              "11 060",
+              "9,0",
+              "2 720",
+              "2 200",
+              "6 140"
+            ],
+            "placing": 1,
+            "player_id": null
+          },
+          {
+            "cells": [
+              "2",
+              "Koło nr 7 Warszawa Ochota I",
+              "63,2",
+              "9 740",
+              "13,0",
+              "1 250",
+              "4 390",
+              "4 100"
+            ],
+            "placing": 2,
+            "player_id": null
+          }
+        ],
+        "source_url": "https://ompzw.pl/files/filesfile/1/file-6814.pdf#page=10"
+      }
+    ],
+    "archive-2022-09-03-okreg-spinning": [
+      {
+        "label": "Klasyfikacja drużynowa – Koło nr 7",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Najdłuższa [cm]",
+          "Punkty za ryby",
+          "Suma miejsc sektorowych"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "8",
+              "Koło nr 7 Warszawa Ochota II",
+              "62,0",
+              "1 800",
+              "38,0"
+            ],
+            "placing": 8,
+            "player_id": null
+          },
+          {
+            "cells": [
+              "16",
+              "Koło nr 7 Warszawa Ochota I",
+              "29,5",
+              "400",
+              "58,0"
+            ],
+            "placing": 16,
+            "player_id": null
+          }
+        ],
+        "source_url": "https://ompzw.pl/files/filesfile/1/file-6670.pdf#page=9"
+      }
+    ],
+    "archive-2021-10-23-okreg-spinning": [
+      {
+        "label": "Klasyfikacja drużynowa – Koło nr 7",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Najdłuższa [cm]",
+          "Punkty za ryby",
+          "Suma miejsc sektorowych",
+          "Sektor A – pkt za ryby",
+          "Sektor B – pkt za ryby",
+          "Sektor C – pkt za ryby"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "3",
+              "Koło nr 7 Warszawa Ochota",
+              "55,6",
+              "4 980",
+              "19,0",
+              "760",
+              "3 680",
+              "540"
+            ],
+            "placing": 3,
+            "player_id": null
+          }
+        ],
+        "source_url": "https://ompzw.pl/files/filesfile/1/file-6203.pdf#page=8"
+      }
+    ],
+    "archive-2022-06-11-okreg-spinning-lodzie": [
+      {
+        "label": "Klasyfikacja drużynowa – Koło nr 7",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Najdłuższa [cm]",
+          "Punkty za ryby",
+          "Suma miejsc sektorowych"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "1",
+              "Koło nr 7 Warszawa Ochota I",
+              "29,6",
+              "9 480",
+              "44,0"
+            ],
+            "placing": 1,
+            "player_id": null
+          },
+          {
+            "cells": [
+              "10",
+              "Koło nr 7 Warszawa Ochota II",
+              "25,2",
+              "3 760",
+              "137,0"
+            ],
+            "placing": 10,
+            "player_id": null
+          }
+        ],
+        "source_url": "https://ompzw.pl/files/filesfile/1/file-6622.pdf#page=50"
+      },
+      {
+        "label": "Tura 1 – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Najdłuższa [cm]",
+          "Punkty za ryby",
+          "Suma miejsc sektorowych"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "1",
+              "Koło nr 7 Warszawa Ochota I",
+              "24,5",
+              "2 880",
+              "8,0"
+            ],
+            "placing": 1,
+            "player_id": null
+          },
+          {
+            "cells": [
+              "13",
+              "Koło nr 7 Warszawa Ochota II",
+              "22,6",
+              "980",
+              "52,0"
+            ],
+            "placing": 13,
+            "player_id": null
+          }
+        ],
+        "source_url": "https://ompzw.pl/files/filesfile/1/file-6622.pdf#page=14"
+      },
+      {
+        "label": "Tura 2 – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Najdłuższa [cm]",
+          "Punkty za ryby",
+          "Suma miejsc sektorowych"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "1",
+              "Koło nr 7 Warszawa Ochota I",
+              "29,6",
+              "4 460",
+              "6,0"
+            ],
+            "placing": 1,
+            "player_id": null
+          },
+          {
+            "cells": [
+              "14",
+              "Koło nr 7 Warszawa Ochota II",
+              "24,3",
+              "860",
+              "54,0"
+            ],
+            "placing": 14,
+            "player_id": null
+          }
+        ],
+        "source_url": "https://ompzw.pl/files/filesfile/1/file-6622.pdf#page=28"
+      },
+      {
+        "label": "Tura 3 – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Najdłuższa [cm]",
+          "Punkty za ryby",
+          "Suma miejsc sektorowych"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "5",
+              "Koło nr 7 Warszawa Ochota I",
+              "21,6",
+              "2 140",
+              "30,0"
+            ],
+            "placing": 5,
+            "player_id": null
+          },
+          {
+            "cells": [
+              "6",
+              "Koło nr 7 Warszawa Ochota II",
+              "25,2",
+              "1 920",
+              "31,0"
+            ],
+            "placing": 6,
+            "player_id": null
+          }
+        ],
+        "source_url": "https://ompzw.pl/files/filesfile/1/file-6622.pdf#page=46"
+      },
+      {
+        "label": "Po dwóch turach – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Najdłuższa [cm]",
+          "Punkty za ryby",
+          "Suma miejsc sektorowych"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "1",
+              "Koło nr 7 Warszawa Ochota I",
+              "29,6",
+              "7 340",
+              "14,0"
+            ],
+            "placing": 1,
+            "player_id": null
+          },
+          {
+            "cells": [
+              "15",
+              "Koło nr 7 Warszawa Ochota II",
+              "24,3",
+              "1 840",
+              "106,0"
+            ],
+            "placing": 15,
+            "player_id": null
+          }
+        ],
+        "source_url": "https://ompzw.pl/files/filesfile/1/file-6622.pdf#page=32"
+      }
     ]
   }
 }

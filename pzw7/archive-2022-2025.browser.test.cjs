@@ -161,7 +161,7 @@ const last25=await get('/api/results?event=archive-2025-10-25-okreg-team');asser
 for(const [year,disc,title,id,count,heading] of [['2022','Spinning','II Eliminacyjne Zawody Spinningowe Okręgu – reprezentanci Koła 7','archive-2022-10-29-okreg-spinning',8,'Klasyfikacja indywidualna seniorów – reprezentanci Koła 7'],['2024','Spinning teamowy','Teamowe Mistrzostwa Okręgu Mazowieckiego – reprezentanci Koła 7 (04–05.05.2024)','archive-2024-05-04-okreg-team',30,'Klasyfikacja końcowa – wyniki teamów Koła 7']]){
  await page.goto(base);await page.getByRole('button',{name:'Wyniki',exact:true}).click();
  await page.locator('select[name=year]').selectOption(year);await page.locator('select[name=discipline]').selectOption(disc);
- await page.getByRole('button',{name:title,exact:true}).click();await page.getByRole('heading',{name:heading,exact:true}).waitFor();assert.equal(await page.locator('main tbody tr').count(),count);
+ await page.getByRole('button',{name:title,exact:true}).click();await page.getByRole('heading',{name:heading,exact:true}).waitFor();assert.equal(await page.locator('main tbody tr').count(),count+(id==='archive-2022-10-29-okreg-spinning'?2:0));
  const v=await get('/api/results?event='+id);assert.equal(v.rows.length,count);assert(v.rows.every(r=>r.weight_g===null));assert(!(await get('/api/events')).find(e=>e.id===id).gp);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
 }
 const indiv22=await get('/api/results?event=archive-2022-10-29-okreg-spinning');assert(indiv22.rows.some(r=>r.last_name==='Dąbrowski'&&r.placing===3&&r.historical_points===4390));assert(indiv22.rows.some(r=>r.last_name==='Skwarski'&&r.placing===37&&r.historical_points===1440));
