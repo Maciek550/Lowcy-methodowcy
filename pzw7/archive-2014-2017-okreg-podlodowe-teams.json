@@ -1,0 +1,350 @@
+{
+  "archive-2014-02-15-okreg-podlodowe-mo": [
+    {
+      "label": "Klasyfikacja końcowa – wyniki drużynowe",
+      "headers": [
+        "Miejsce",
+        "Drużyna",
+        "Waga [g]",
+        "Suma miejsc sektorowych",
+        "Największa waga w II turze [g]",
+        "Punkty do GPx"
+      ],
+      "rows": [
+        {
+          "placing": 2,
+          "player_id": null,
+          "cells": [
+            "2",
+            "Koło 7 Warszawa Ochota Id",
+            "7195",
+            "30,0",
+            "2265",
+            "2,0"
+          ]
+        },
+        {
+          "placing": 3,
+          "player_id": null,
+          "cells": [
+            "3",
+            "Koło 7 Warszawa Ochota IId",
+            "5130",
+            "60,0",
+            "1775",
+            "3,0"
+          ]
+        }
+      ],
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-827.pdf#page=3"
+    },
+    {
+      "label": "I tura – wyniki drużynowe",
+      "headers": [
+        "Miejsce",
+        "Drużyna",
+        "Waga [g]",
+        "Suma miejsc sektorowych"
+      ],
+      "rows": [
+        {
+          "placing": 2,
+          "player_id": null,
+          "cells": [
+            "2",
+            "Koło 7 Warszawa Ochota Id",
+            "2290",
+            "22,0"
+          ]
+        },
+        {
+          "placing": 9,
+          "player_id": null,
+          "cells": [
+            "9",
+            "Koło 7 Warszawa Ochota IId",
+            "1700",
+            "33,0"
+          ]
+        }
+      ],
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-828.pdf#page=10"
+    },
+    {
+      "label": "II tura – wyniki drużynowe",
+      "headers": [
+        "Miejsce",
+        "Drużyna",
+        "Waga [g]",
+        "Suma miejsc sektorowych"
+      ],
+      "rows": [
+        {
+          "placing": 1,
+          "player_id": null,
+          "cells": [
+            "1",
+            "Koło 7 Warszawa Ochota Id",
+            "4905",
+            "8,0"
+          ]
+        },
+        {
+          "placing": 5,
+          "player_id": null,
+          "cells": [
+            "5",
+            "Koło 7 Warszawa Ochota IId",
+            "3430",
+            "27,0"
+          ]
+        }
+      ],
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-826.pdf#page=10"
+    }
+  ],
+  "archive-2014-02-16-okreg-podlodowe-eliminacje": [
+    {
+      "label": "Klasyfikacja końcowa – wyniki drużynowe",
+      "headers": [
+        "Miejsce",
+        "Drużyna",
+        "Waga [g]",
+        "Suma miejsc sektorowych",
+        "Największa waga w II turze [g]",
+        "Punkty do GPx"
+      ],
+      "rows": [
+        {
+          "placing": 4,
+          "player_id": null,
+          "cells": [
+            "4",
+            "Koło 7 Warszawa Ochota IId",
+            "6270",
+            "39,5",
+            "910",
+            "4,0"
+          ]
+        },
+        {
+          "placing": 5,
+          "player_id": null,
+          "cells": [
+            "5",
+            "Koło 7 Warszawa Ochota Id",
+            "5865",
+            "44,0",
+            "970",
+            "5,0"
+          ]
+        }
+      ],
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-830.pdf#page=3"
+    },
+    {
+      "label": "I tura – wyniki drużynowe",
+      "headers": [
+        "Miejsce",
+        "Drużyna",
+        "Waga [g]",
+        "Suma miejsc sektorowych"
+      ],
+      "rows": [
+        {
+          "placing": 2,
+          "player_id": null,
+          "cells": [
+            "2",
+            "Koło 7 Warszawa Ochota IId",
+            "4115",
+            "11,0"
+          ]
+        },
+        {
+          "placing": 4,
+          "player_id": null,
+          "cells": [
+            "4",
+            "Koło 7 Warszawa Ochota Id",
+            "3635",
+            "18,0"
+          ]
+        }
+      ],
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-831.pdf#page=6"
+    },
+    {
+      "label": "II tura – wyniki drużynowe",
+      "headers": [
+        "Miejsce",
+        "Drużyna",
+        "Waga [g]",
+        "Suma miejsc sektorowych"
+      ],
+      "rows": [
+        {
+          "placing": 6,
+          "player_id": null,
+          "cells": [
+            "6",
+            "Koło 7 Warszawa Ochota Id",
+            "2230",
+            "26,0"
+          ]
+        },
+        {
+          "placing": 7,
+          "player_id": null,
+          "cells": [
+            "7",
+            "Koło 7 Warszawa Ochota IId",
+            "2155",
+            "28,5"
+          ]
+        }
+      ],
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-829.pdf#page=6"
+    }
+  ],
+  "archive-2017-01-21-okreg-podlodowe": [
+    {
+      "label": "Klasyfikacja końcowa – wyniki drużynowe",
+      "headers": [
+        "Miejsce",
+        "Drużyna",
+        "Waga [g]",
+        "Suma miejsc sektorowych",
+        "Największa waga w II turze [g] wg protokołu"
+      ],
+      "rows": [
+        {
+          "placing": 7,
+          "player_id": null,
+          "cells": [
+            "7",
+            "Koło 7 Warszawa Ochota",
+            "2165",
+            "61,0",
+            "460"
+          ]
+        }
+      ],
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-832.pdf#page=21"
+    },
+    {
+      "label": "I tura – wyniki drużynowe",
+      "headers": [
+        "Miejsce",
+        "Drużyna",
+        "Waga [g]",
+        "Suma miejsc sektorowych"
+      ],
+      "rows": [
+        {
+          "placing": 10,
+          "player_id": null,
+          "cells": [
+            "10",
+            "Koło 7 Warszawa Ochota",
+            "620",
+            "37,0"
+          ]
+        }
+      ],
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-832.pdf#page=7"
+    },
+    {
+      "label": "II tura – wyniki drużynowe",
+      "headers": [
+        "Miejsce",
+        "Drużyna",
+        "Waga [g]",
+        "Suma miejsc sektorowych"
+      ],
+      "rows": [
+        {
+          "placing": 6,
+          "player_id": null,
+          "cells": [
+            "6",
+            "Koło 7 Warszawa Ochota",
+            "1545",
+            "24,0"
+          ]
+        }
+      ],
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-832.pdf#page=16"
+    }
+  ],
+  "archive-2017-01-22-okreg-podlodowe": [
+    {
+      "label": "Klasyfikacja końcowa – wyniki drużynowe",
+      "headers": [
+        "Miejsce",
+        "Drużyna",
+        "Waga [g]",
+        "Suma miejsc sektorowych",
+        "Największa waga w II turze [g]"
+      ],
+      "rows": [
+        {
+          "placing": 2,
+          "player_id": null,
+          "cells": [
+            "2",
+            "Koło 7 Warszawa Ochota",
+            "5350",
+            "35,0",
+            "1815"
+          ]
+        }
+      ],
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-833.pdf#page=16"
+    },
+    {
+      "label": "I tura – wyniki drużynowe",
+      "headers": [
+        "Miejsce",
+        "Drużyna",
+        "Waga [g]",
+        "Suma miejsc sektorowych"
+      ],
+      "rows": [
+        {
+          "placing": 4,
+          "player_id": null,
+          "cells": [
+            "4",
+            "Koło 7 Warszawa Ochota",
+            "2565",
+            "18,0"
+          ]
+        }
+      ],
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-833.pdf#page=6"
+    },
+    {
+      "label": "II tura – wyniki drużynowe",
+      "headers": [
+        "Miejsce",
+        "Drużyna",
+        "Waga [g]",
+        "Suma miejsc sektorowych"
+      ],
+      "rows": [
+        {
+          "placing": 3,
+          "player_id": null,
+          "cells": [
+            "3",
+            "Koło 7 Warszawa Ochota",
+            "2785",
+            "17,0"
+          ]
+        }
+      ],
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-833.pdf#page=13"
+    }
+  ]
+}
