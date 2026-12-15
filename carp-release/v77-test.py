@@ -1,5 +1,6 @@
 def verify_compact_tools(p, expect):
-    row=p.locator('.home-layout .v77-tools')
+    row=p.locator('main .v77-tools')
+    print('V77 actual tools',p.locator('main button').evaluate_all("bs=>bs.filter(b=>/^(BF|ASIOTR|JESIOTR|NIC NIE|KULKA)/i.test(b.innerText)).map(b=>({label:b.innerText,action:b.dataset.action,parent:b.parentElement.className,tag:b.parentElement.tagName,children:b.parentElement.children.length}))"))
     expect(row).to_be_visible()
     expect(row.locator(':scope > button')).to_have_count(5)
     tile=row.locator('.v77-spinka')
@@ -27,7 +28,7 @@ def verify_compact_tools(p, expect):
     tile.tap();p.locator('[data-v77-step="-1"]').tap();p.locator('[data-v77-step="-1"]').tap();p.locator('#modal [type=submit]').tap();expect(tile).to_contain_text('2 szt.')
     p.wait_for_timeout(2000)
     p.reload();expect(tile).to_contain_text('2 szt.');retained()
-    row.locator('[data-action=bigfish]').tap();expect(p.locator('#modal')).to_be_visible();p.locator('#modal [data-action=closemodal]:visible').first.tap()
-    row.locator('[data-action=sturgeon]').tap();expect(p.locator('#modal')).to_be_visible();p.locator('#modal [data-action=closemodal]:visible').first.tap()
+    row.locator('.v77-bf').tap();expect(p.locator('#modal')).to_be_visible();p.locator('#modal [data-action=closemodal]:visible').first.tap()
+    row.locator('.v77-sturgeon').tap();expect(p.locator('#modal')).to_be_visible();p.locator('#modal [data-action=closemodal]:visible').first.tap()
     retained()
     print('PASS V77 compact row, lost fish corrections, retained catch and running timer')
