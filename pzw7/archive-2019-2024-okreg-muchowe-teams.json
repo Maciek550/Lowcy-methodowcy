@@ -146,6 +146,56 @@
         }
       ],
       "source_url": "https://ompzw.pl/files/filesfile/1/file-7434.pdf#page=1"
+    },
+    {
+      "label": "Mistrzostwa Koła nr 7 (8–11.06.2023) – klasyfikacja indywidualna",
+      "headers": [
+        "Miejsce w Kole",
+        "Zawodnik"
+      ],
+      "rows": [
+        {
+          "placing": 1,
+          "player_id": null,
+          "cells": [
+            "1",
+            "Jakub Ludwiniak"
+          ]
+        },
+        {
+          "placing": 2,
+          "player_id": null,
+          "cells": [
+            "2",
+            "Uladzimir Leuchyk"
+          ]
+        },
+        {
+          "placing": 3,
+          "player_id": null,
+          "cells": [
+            "3",
+            "Andrzej Ołubiec"
+          ]
+        },
+        {
+          "placing": 4,
+          "player_id": null,
+          "cells": [
+            "4",
+            "Marek Krawiecki"
+          ]
+        },
+        {
+          "placing": 5,
+          "player_id": null,
+          "cells": [
+            "5",
+            "Przemysław Bednarski"
+          ]
+        }
+      ],
+      "source_url": "https://pzw7.ompzw.pl/news/mistrzostwa-kola-w-wedkarstwie-muchowym-8-11-czerwca-2023"
     }
   ],
   "archive-2025-06-19-okreg-mucha": [

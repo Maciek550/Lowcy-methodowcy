@@ -1650,6 +1650,1273 @@
           "source_url": "https://pzw7.ompzw.pl/photos/w800/newsphoto/135/photo-317177.jpg"
         }
       ]
+    },
+    {
+      "id": "archive-2023-07-22-u-sokolow-gruntowe",
+      "event_date": "2023-07-22",
+      "title": "Otwarte zawody gruntowe – U Sokołów (22.07.2023)",
+      "discipline": "Gruntowe",
+      "venue": "Łowisko U Sokołów",
+      "source_url": "https://pzw7.ompzw.pl/news/zawody-gruntowe-22-lipca-2023",
+      "gp": false,
+      "note": "17 zawodników, trzy sektory, dwie pięciogodzinne tury. Odnotowano dokładne wagi z protokołów. Maciej Fabisiak złowił największą rybę, karpia 7,8 kg (relacja Koła). Brak odrębnej klasyfikacji kołowej. Na miejscach 15 i 16 zachowano kolejność wydrukowaną w protokole mimo odwrotnej kolejności wag.",
+      "sections": [
+        {
+          "label": "I tura – potwierdzone profile",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Sektor",
+            "Stanowisko",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Kamil",
+              "last_name": "Bieńczak",
+              "placing": 2,
+              "weight_g": 27390,
+              "round_key": "T1",
+              "points": 2,
+              "point_label": "Punkty sektorowe",
+              "source": "Kamil Bieńczak",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/105/photo-272373.jpg",
+              "note": "Miejsce w sektorze A; stanowisko A1.",
+              "cells": [
+                "2",
+                "Kamil Bieńczak",
+                "A",
+                "A1",
+                "27390"
+              ]
+            },
+            {
+              "first_name": "Krzysztof",
+              "last_name": "Krupiński",
+              "placing": 4,
+              "weight_g": 8190,
+              "round_key": "T1",
+              "points": 4,
+              "point_label": "Punkty sektorowe",
+              "source": "Krzysztof Krupiński",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/105/photo-272373.jpg",
+              "note": "Miejsce w sektorze A; stanowisko A2.",
+              "cells": [
+                "4",
+                "Krzysztof Krupiński",
+                "A",
+                "A2",
+                "8190"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "placing": 1,
+              "weight_g": 40570,
+              "round_key": "T1",
+              "points": 1,
+              "point_label": "Punkty sektorowe",
+              "source": "Maciek Fabisiak",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/105/photo-272373.jpg",
+              "note": "Miejsce w sektorze B; stanowisko B4.",
+              "cells": [
+                "1",
+                "Maciej Fabisiak",
+                "B",
+                "B4",
+                "40570"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Wilk",
+              "placing": 2,
+              "weight_g": 23320,
+              "round_key": "T1",
+              "points": 2,
+              "point_label": "Punkty sektorowe",
+              "source": "Paweł Wilk",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/105/photo-272373.jpg",
+              "note": "Miejsce w sektorze B; stanowisko B27.",
+              "cells": [
+                "2",
+                "Paweł Wilk",
+                "B",
+                "B27",
+                "23320"
+              ]
+            },
+            {
+              "first_name": "Henryk",
+              "last_name": "Lipski",
+              "placing": 3,
+              "weight_g": 10360,
+              "round_key": "T1",
+              "points": 3,
+              "point_label": "Punkty sektorowe",
+              "source": "Henryk Lipski",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/105/photo-272373.jpg",
+              "note": "Miejsce w sektorze B; stanowisko B5.",
+              "cells": [
+                "3",
+                "Henryk Lipski",
+                "B",
+                "B5",
+                "10360"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "placing": 4,
+              "weight_g": 3220,
+              "round_key": "T1",
+              "points": 4,
+              "point_label": "Punkty sektorowe",
+              "source": "Jacek Dorant",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/105/photo-272373.jpg",
+              "note": "Miejsce w sektorze B; stanowisko B26.",
+              "cells": [
+                "4",
+                "Jacek Dorant",
+                "B",
+                "B26",
+                "3220"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Czarnocki",
+              "placing": 1,
+              "weight_g": 13090,
+              "round_key": "T1",
+              "points": 1,
+              "point_label": "Punkty sektorowe",
+              "source": "Marcin Czarnocki",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/105/photo-272373.jpg",
+              "note": "Miejsce w sektorze C; stanowisko C8.",
+              "cells": [
+                "1",
+                "Marcin Czarnocki",
+                "C",
+                "C8",
+                "13090"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "II tura – potwierdzone profile",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Sektor",
+            "Stanowisko",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Marcin",
+              "last_name": "Czarnocki",
+              "placing": 1,
+              "weight_g": 32090,
+              "round_key": "T2",
+              "points": 1,
+              "point_label": "Punkty sektorowe",
+              "source": "Marcin Czarnocki",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/105/photo-272372.jpg",
+              "note": "Miejsce w sektorze A; stanowisko A2.",
+              "cells": [
+                "1",
+                "Marcin Czarnocki",
+                "A",
+                "A2",
+                "32090"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "placing": 3,
+              "weight_g": 14660,
+              "round_key": "T2",
+              "points": 3,
+              "point_label": "Punkty sektorowe",
+              "source": "Jacek Dorant",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/105/photo-272372.jpg",
+              "note": "Miejsce w sektorze A; stanowisko A28.",
+              "cells": [
+                "3",
+                "Jacek Dorant",
+                "A",
+                "A28",
+                "14660"
+              ]
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Bieńczak",
+              "placing": 2,
+              "weight_g": 16220,
+              "round_key": "T2",
+              "points": 2,
+              "point_label": "Punkty sektorowe",
+              "source": "Kamil Bieńczak",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/105/photo-272372.jpg",
+              "note": "Miejsce w sektorze B; stanowisko B5.",
+              "cells": [
+                "2",
+                "Kamil Bieńczak",
+                "B",
+                "B5",
+                "16220"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Wilk",
+              "placing": 4,
+              "weight_g": 7560,
+              "round_key": "T2",
+              "points": 4,
+              "point_label": "Punkty sektorowe",
+              "source": "Paweł Wilk",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/105/photo-272372.jpg",
+              "note": "Miejsce w sektorze B; stanowisko B25.",
+              "cells": [
+                "4",
+                "Paweł Wilk",
+                "B",
+                "B25",
+                "7560"
+              ]
+            },
+            {
+              "first_name": "Krzysztof",
+              "last_name": "Krupiński",
+              "placing": 6,
+              "weight_g": 0,
+              "round_key": "T2",
+              "points": 6,
+              "point_label": "Punkty sektorowe",
+              "source": "Krzysztof Krupiński",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/105/photo-272372.jpg",
+              "note": "Miejsce w sektorze B; stanowisko B6.",
+              "cells": [
+                "6",
+                "Krzysztof Krupiński",
+                "B",
+                "B6",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "placing": 1,
+              "weight_g": 55260,
+              "round_key": "T2",
+              "points": 1,
+              "point_label": "Punkty sektorowe",
+              "source": "Maciek Fabisiak",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/105/photo-272372.jpg",
+              "note": "Miejsce w sektorze C; stanowisko C7.",
+              "cells": [
+                "1",
+                "Maciej Fabisiak",
+                "C",
+                "C7",
+                "55260"
+              ]
+            },
+            {
+              "first_name": "Henryk",
+              "last_name": "Lipski",
+              "placing": 3,
+              "weight_g": 15990,
+              "round_key": "T2",
+              "points": 3,
+              "point_label": "Punkty sektorowe",
+              "source": "Henryk Lipski",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/105/photo-272372.jpg",
+              "note": "Miejsce w sektorze C; stanowisko C8.",
+              "cells": [
+                "3",
+                "Henryk Lipski",
+                "C",
+                "C8",
+                "15990"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Klasyfikacja końcowa – potwierdzone profile, miejsca otwarte",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Miejsce w sektorze I tury",
+            "Miejsce w sektorze II tury",
+            "Suma punktów sektorowych",
+            "Waga z dwóch tur [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "placing": 1,
+              "weight_g": 95830,
+              "round_key": "overall",
+              "points": 2,
+              "point_label": "Suma punktów sektorowych",
+              "source": "Maciek Fabisiak",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/105/photo-272374.jpg",
+              "note": "Miejsce w klasyfikacji otwartej według protokołu.",
+              "cells": [
+                "1",
+                "Maciej Fabisiak",
+                "1",
+                "1",
+                "2",
+                "95830"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Czarnocki",
+              "placing": 2,
+              "weight_g": 45180,
+              "round_key": "overall",
+              "points": 2,
+              "point_label": "Suma punktów sektorowych",
+              "source": "Marcin Czarnocki",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/105/photo-272374.jpg",
+              "note": "Miejsce w klasyfikacji otwartej według protokołu.",
+              "cells": [
+                "2",
+                "Marcin Czarnocki",
+                "1",
+                "1",
+                "2",
+                "45180"
+              ]
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Bieńczak",
+              "placing": 4,
+              "weight_g": 43610,
+              "round_key": "overall",
+              "points": 4,
+              "point_label": "Suma punktów sektorowych",
+              "source": "Kamil Bieńczak",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/105/photo-272374.jpg",
+              "note": "Miejsce w klasyfikacji otwartej według protokołu.",
+              "cells": [
+                "4",
+                "Kamil Bieńczak",
+                "2",
+                "2",
+                "4",
+                "43610"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Wilk",
+              "placing": 6,
+              "weight_g": 30880,
+              "round_key": "overall",
+              "points": 6,
+              "point_label": "Suma punktów sektorowych",
+              "source": "Paweł Wilk",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/105/photo-272374.jpg",
+              "note": "Miejsce w klasyfikacji otwartej według protokołu.",
+              "cells": [
+                "6",
+                "Paweł Wilk",
+                "2",
+                "4",
+                "6",
+                "30880"
+              ]
+            },
+            {
+              "first_name": "Henryk",
+              "last_name": "Lipski",
+              "placing": 7,
+              "weight_g": 26350,
+              "round_key": "overall",
+              "points": 6,
+              "point_label": "Suma punktów sektorowych",
+              "source": "Henryk Lipski",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/105/photo-272374.jpg",
+              "note": "Miejsce w klasyfikacji otwartej według protokołu.",
+              "cells": [
+                "7",
+                "Henryk Lipski",
+                "3",
+                "3",
+                "6",
+                "26350"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "placing": 10,
+              "weight_g": 17880,
+              "round_key": "overall",
+              "points": 7,
+              "point_label": "Suma punktów sektorowych",
+              "source": "Jacek Dorant",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/105/photo-272374.jpg",
+              "note": "Miejsce w klasyfikacji otwartej według protokołu.",
+              "cells": [
+                "10",
+                "Jacek Dorant",
+                "4",
+                "3",
+                "7",
+                "17880"
+              ]
+            },
+            {
+              "first_name": "Krzysztof",
+              "last_name": "Krupiński",
+              "placing": 14,
+              "weight_g": 8190,
+              "round_key": "overall",
+              "points": 10,
+              "point_label": "Suma punktów sektorowych",
+              "source": "Krzysztof Krupiński",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/105/photo-272374.jpg",
+              "note": "Miejsce w klasyfikacji otwartej według protokołu.",
+              "cells": [
+                "14",
+                "Krzysztof Krupiński",
+                "4",
+                "6",
+                "10",
+                "8190"
+              ]
+            }
+          ]
+        }
+      ],
+      "open_sections": [
+        {
+          "label": "I tura – wszystkie sektory",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Sektor",
+            "Stanowisko",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Rafał Pykalo",
+                "A",
+                "A3",
+                "45400"
+              ]
+            },
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Kamil Bieńczak",
+                "A",
+                "A1",
+                "27390"
+              ]
+            },
+            {
+              "placing": 3,
+              "player_id": null,
+              "cells": [
+                "3",
+                "Michał Jasnowski",
+                "A",
+                "A29",
+                "15330"
+              ]
+            },
+            {
+              "placing": 4,
+              "player_id": null,
+              "cells": [
+                "4",
+                "Krzysztof Krupiński",
+                "A",
+                "A2",
+                "8190"
+              ]
+            },
+            {
+              "placing": 5,
+              "player_id": null,
+              "cells": [
+                "5",
+                "Marek Lisowski",
+                "A",
+                "A28",
+                "7680"
+              ]
+            },
+            {
+              "placing": 6,
+              "player_id": null,
+              "cells": [
+                "6",
+                "Maks Jasnowski",
+                "A",
+                "A30",
+                "2320"
+              ]
+            },
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Maciek Fabisiak",
+                "B",
+                "B4",
+                "40570"
+              ]
+            },
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Paweł Wilk",
+                "B",
+                "B27",
+                "23320"
+              ]
+            },
+            {
+              "placing": 3,
+              "player_id": null,
+              "cells": [
+                "3",
+                "Henryk Lipski",
+                "B",
+                "B5",
+                "10360"
+              ]
+            },
+            {
+              "placing": 4,
+              "player_id": null,
+              "cells": [
+                "4",
+                "Jacek Dorant",
+                "B",
+                "B26",
+                "3220"
+              ]
+            },
+            {
+              "placing": 5,
+              "player_id": null,
+              "cells": [
+                "5",
+                "Piotrek Kozak",
+                "B",
+                "B25",
+                "810"
+              ]
+            },
+            {
+              "placing": 6,
+              "player_id": null,
+              "cells": [
+                "6",
+                "Adam Zieliński",
+                "B",
+                "B6",
+                "0"
+              ]
+            },
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Marcin Czarnocki",
+                "C",
+                "C8",
+                "13090"
+              ]
+            },
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Kuba Radoń",
+                "C",
+                "C7",
+                "8930"
+              ]
+            },
+            {
+              "placing": 3,
+              "player_id": null,
+              "cells": [
+                "3",
+                "Aga Radoń",
+                "C",
+                "C9",
+                "7090"
+              ]
+            },
+            {
+              "placing": 4,
+              "player_id": null,
+              "cells": [
+                "4",
+                "Maciek Kąkol",
+                "C",
+                "C24",
+                "6460"
+              ]
+            },
+            {
+              "placing": 5,
+              "player_id": null,
+              "cells": [
+                "5",
+                "Darek Zatorski",
+                "C",
+                "C23",
+                "4290"
+              ]
+            }
+          ],
+          "source_url": "https://pzw7.ompzw.pl/photos/w800/newsphoto/105/photo-272373.jpg"
+        },
+        {
+          "label": "II tura – wszystkie sektory",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Sektor",
+            "Stanowisko",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Marcin Czarnocki",
+                "A",
+                "A2",
+                "32090"
+              ]
+            },
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Darek Zatorski",
+                "A",
+                "A29",
+                "18710"
+              ]
+            },
+            {
+              "placing": 3,
+              "player_id": null,
+              "cells": [
+                "3",
+                "Jacek Dorant",
+                "A",
+                "A28",
+                "14660"
+              ]
+            },
+            {
+              "placing": 4,
+              "player_id": null,
+              "cells": [
+                "4",
+                "Aga Radoń",
+                "A",
+                "A1",
+                "8330"
+              ]
+            },
+            {
+              "placing": 5,
+              "player_id": null,
+              "cells": [
+                "5",
+                "Adam Zieliński",
+                "A",
+                "A3",
+                "5360"
+              ]
+            },
+            {
+              "placing": 6,
+              "player_id": null,
+              "cells": [
+                "6",
+                "Piotrek Kozak",
+                "A",
+                "A30",
+                "2700"
+              ]
+            },
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Kuba Radoń",
+                "B",
+                "B4",
+                "27030"
+              ]
+            },
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Kamil Bieńczak",
+                "B",
+                "B5",
+                "16220"
+              ]
+            },
+            {
+              "placing": 3,
+              "player_id": null,
+              "cells": [
+                "3",
+                "Maciek Kąkol",
+                "B",
+                "B27",
+                "8220"
+              ]
+            },
+            {
+              "placing": 4,
+              "player_id": null,
+              "cells": [
+                "4",
+                "Paweł Wilk",
+                "B",
+                "B25",
+                "7560"
+              ]
+            },
+            {
+              "placing": 5,
+              "player_id": null,
+              "cells": [
+                "5",
+                "Michał Jasnowski",
+                "B",
+                "B26",
+                "6940"
+              ]
+            },
+            {
+              "placing": 6,
+              "player_id": null,
+              "cells": [
+                "6",
+                "Krzysztof Krupiński",
+                "B",
+                "B6",
+                "0"
+              ]
+            },
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Maciek Fabisiak",
+                "C",
+                "C7",
+                "55260"
+              ]
+            },
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Marek Lisowski",
+                "C",
+                "C24",
+                "29600"
+              ]
+            },
+            {
+              "placing": 3,
+              "player_id": null,
+              "cells": [
+                "3",
+                "Henryk Lipski",
+                "C",
+                "C8",
+                "15990"
+              ]
+            },
+            {
+              "placing": 4,
+              "player_id": null,
+              "cells": [
+                "4",
+                "Rafał Pykalo",
+                "C",
+                "C9",
+                "8560"
+              ]
+            },
+            {
+              "placing": 5,
+              "player_id": null,
+              "cells": [
+                "5",
+                "Maks Jasnowski",
+                "C",
+                "C23",
+                "3580"
+              ]
+            }
+          ],
+          "source_url": "https://pzw7.ompzw.pl/photos/w800/newsphoto/105/photo-272372.jpg"
+        },
+        {
+          "label": "Klasyfikacja końcowa – wszyscy zawodnicy",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Miejsce w sektorze I tury",
+            "Miejsce w sektorze II tury",
+            "Suma punktów sektorowych",
+            "Waga z dwóch tur [g]"
+          ],
+          "rows": [
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Maciek Fabisiak",
+                "1",
+                "1",
+                "2",
+                "95830"
+              ]
+            },
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Marcin Czarnocki",
+                "1",
+                "1",
+                "2",
+                "45180"
+              ]
+            },
+            {
+              "placing": 3,
+              "player_id": null,
+              "cells": [
+                "3",
+                "Kuba Radoń",
+                "2",
+                "1",
+                "3",
+                "35960"
+              ]
+            },
+            {
+              "placing": 4,
+              "player_id": null,
+              "cells": [
+                "4",
+                "Kamil Bieńczak",
+                "2",
+                "2",
+                "4",
+                "43610"
+              ]
+            },
+            {
+              "placing": 5,
+              "player_id": null,
+              "cells": [
+                "5",
+                "Rafał Pykalo",
+                "1",
+                "4",
+                "5",
+                "53960"
+              ]
+            },
+            {
+              "placing": 6,
+              "player_id": null,
+              "cells": [
+                "6",
+                "Paweł Wilk",
+                "2",
+                "4",
+                "6",
+                "30880"
+              ]
+            },
+            {
+              "placing": 7,
+              "player_id": null,
+              "cells": [
+                "7",
+                "Henryk Lipski",
+                "3",
+                "3",
+                "6",
+                "26350"
+              ]
+            },
+            {
+              "placing": 8,
+              "player_id": null,
+              "cells": [
+                "8",
+                "Marek Lisowski",
+                "5",
+                "2",
+                "7",
+                "37280"
+              ]
+            },
+            {
+              "placing": 9,
+              "player_id": null,
+              "cells": [
+                "9",
+                "Darek Zatorski",
+                "5",
+                "2",
+                "7",
+                "23000"
+              ]
+            },
+            {
+              "placing": 10,
+              "player_id": null,
+              "cells": [
+                "10",
+                "Jacek Dorant",
+                "4",
+                "3",
+                "7",
+                "17880"
+              ]
+            },
+            {
+              "placing": 11,
+              "player_id": null,
+              "cells": [
+                "11",
+                "Aga Radoń",
+                "3",
+                "4",
+                "7",
+                "15420"
+              ]
+            },
+            {
+              "placing": 12,
+              "player_id": null,
+              "cells": [
+                "12",
+                "Maciek Kąkol",
+                "4",
+                "3",
+                "7",
+                "14680"
+              ]
+            },
+            {
+              "placing": 13,
+              "player_id": null,
+              "cells": [
+                "13",
+                "Michał Jasnowski",
+                "3",
+                "5",
+                "8",
+                "22270"
+              ]
+            },
+            {
+              "placing": 14,
+              "player_id": null,
+              "cells": [
+                "14",
+                "Krzysztof Krupiński",
+                "4",
+                "6",
+                "10",
+                "8190"
+              ]
+            },
+            {
+              "placing": 15,
+              "player_id": null,
+              "cells": [
+                "15",
+                "Adam Zieliński",
+                "6",
+                "5",
+                "11",
+                "5360"
+              ]
+            },
+            {
+              "placing": 16,
+              "player_id": null,
+              "cells": [
+                "16",
+                "Maks Jasnowski",
+                "6",
+                "5",
+                "11",
+                "5900"
+              ]
+            },
+            {
+              "placing": 17,
+              "player_id": null,
+              "cells": [
+                "17",
+                "Piotrek Kozak",
+                "5",
+                "6",
+                "11",
+                "3510"
+              ]
+            }
+          ],
+          "source_url": "https://pzw7.ompzw.pl/photos/w800/newsphoto/105/photo-272374.jpg"
+        }
+      ]
+    },
+    {
+      "id": "archive-2023-03-18-spinning-kontra-mucha",
+      "event_date": "2023-03-18",
+      "title": "Towarzyskie zawody Spinning kontra mucha – Jeruzal (18.03.2023)",
+      "discipline": "Towarzyskie",
+      "venue": "Ranczo nad Stawem – Jeruzal",
+      "source_url": "https://pzw7.ompzw.pl/news/zawody-towarzyskie-spinning-kontra-mucha-18-03-2023",
+      "gp": false,
+      "note": "17 zawodników. Relacja podaje pierwsze pięć miejsc w klasyfikacji łącznej oraz w obu metodach. Wynik między metodami: 26 do 16 dla muchy. Nie opublikowano indywidualnych wag ani dalszych miejsc.",
+      "sections": [],
+      "open_sections": [
+        {
+          "label": "Klasyfikacja łączna – opublikowane miejsca",
+          "headers": [
+            "Miejsce",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Przemysław Bednarski"
+              ]
+            },
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Piotr Anasik"
+              ]
+            },
+            {
+              "placing": 3,
+              "player_id": null,
+              "cells": [
+                "3",
+                "Jakub Filipowicz"
+              ]
+            },
+            {
+              "placing": 4,
+              "player_id": null,
+              "cells": [
+                "4",
+                "Sławomir Tomiak"
+              ]
+            },
+            {
+              "placing": 5,
+              "player_id": null,
+              "cells": [
+                "5",
+                "Jan Frąckiewicz"
+              ]
+            }
+          ],
+          "source_url": "https://pzw7.ompzw.pl/news/zawody-towarzyskie-spinning-kontra-mucha-18-03-2023"
+        },
+        {
+          "label": "Spinning – opublikowane miejsca",
+          "headers": [
+            "Miejsce",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Piotr Anasik"
+              ]
+            },
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Jan Frąckiewicz"
+              ]
+            },
+            {
+              "placing": 3,
+              "player_id": null,
+              "cells": [
+                "3",
+                "Ernest Domagała"
+              ]
+            },
+            {
+              "placing": 4,
+              "player_id": null,
+              "cells": [
+                "4",
+                "Remigiusz Tyszkiewicz"
+              ]
+            },
+            {
+              "placing": 5,
+              "player_id": null,
+              "cells": [
+                "5",
+                "Jan Okolus"
+              ]
+            }
+          ],
+          "source_url": "https://pzw7.ompzw.pl/news/zawody-towarzyskie-spinning-kontra-mucha-18-03-2023"
+        },
+        {
+          "label": "Mucha – opublikowane miejsca",
+          "headers": [
+            "Miejsce",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Przemysław Bednarski"
+              ]
+            },
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Jakub Filipowicz"
+              ]
+            },
+            {
+              "placing": 3,
+              "player_id": null,
+              "cells": [
+                "3",
+                "Sławomir Tomiak"
+              ]
+            },
+            {
+              "placing": 4,
+              "player_id": null,
+              "cells": [
+                "4",
+                "Marek Krawiecki"
+              ]
+            },
+            {
+              "placing": 5,
+              "player_id": null,
+              "cells": [
+                "5",
+                "Marek Korbacz"
+              ]
+            }
+          ],
+          "source_url": "https://pzw7.ompzw.pl/news/zawody-towarzyskie-spinning-kontra-mucha-18-03-2023"
+        },
+        {
+          "label": "Wynik metod – liczba złowionych ryb",
+          "headers": [
+            "Miejsce",
+            "Metoda",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Mucha",
+                "26"
+              ]
+            },
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Spinning",
+                "16"
+              ]
+            }
+          ],
+          "source_url": "https://pzw7.ompzw.pl/news/zawody-towarzyskie-spinning-kontra-mucha-18-03-2023"
+        }
+      ]
     }
   ]
 }
