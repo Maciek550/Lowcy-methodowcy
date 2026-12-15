@@ -280,6 +280,7 @@ const darlowek2015=require('./archive-2026-om-team.json').darlowek2015;
 const wladyslawowo2015=require('./archive-2026-om-team.json').wladyslawowo2015;
 const darlowo2016autumn=require('./archive-2026-om-team.json').darlowo2016autumn;
 const zegrze2018october=require('./archive-2026-om-team.json').zegrze2018october;
+const qualifiers2016=require('./archive-national-spinning-2016-qualifier-completions.json').events;
 function completeMarineProtocol(db,store,e,protocol,expectedRows){
  const assert=require('node:assert/strict');
  const {id}=protocol, migration=id+'-complete-protocol-v1',legacy=e.sections;
@@ -318,7 +319,9 @@ function completeMarineProtocol(db,store,e,protocol,expectedRows){
     const pid=players[0].id;
     const existing=prior.find(x=>x.player_id===pid&&x.round_key===r.round_key);
     if(existing){
-     if(existing.placing!==r.placing||existing.weight_g!==r.weight_g||(existing.points!==null&&existing.points!==r.points))throw Error('marine-protocol-source-conflict');
+     const fillKnownRoundPlace=protocol.allowVerifiedRoundPlaces===true&&existing.placing===null&&/^T[12]$/.test(r.round_key)&&Number.isInteger(r.placing)&&r.placing>0;
+     if((existing.placing!==r.placing&&!fillKnownRoundPlace)||existing.weight_g!==r.weight_g||(existing.points!==null&&existing.points!==r.points))throw Error('marine-protocol-source-conflict');
+     if(fillKnownRoundPlace)run('UPDATE pzw7_player_results SET placing=? WHERE event_id=? AND player_id=? AND round_key=? AND placing IS NULL',r.placing,id,pid,r.round_key);
     }else{
      store.setResult({player_id:pid,event_id:id,round_key:r.round_key,placing:r.placing,weight_g:r.weight_g,source_ref:protocol.source_url});
      run('INSERT INTO pzw7_historical_result VALUES(?,?,?,?,?,?,?)',pid,id,r.round_key,r.source,r.points,r.point_label,r.note);
@@ -447,6 +450,8 @@ function applyVerifiedRoundPlaces(db,event){
 }
 
 function expectedArchiveEvent(e){
+ const qualifier=qualifiers2016.find(x=>x.id===e.id);
+ if(qualifier)return {...e,sections:qualifier.sections,...(qualifier.open_sections?{open_sections:qualifier.open_sections}:{}),note:qualifier.note};
  const full=[marine2013,darlowo2016,darlowek2015,wladyslawowo2015,darlowo2016autumn,zegrze2018october].find(x=>x.id===e.id);
  const open=require('./archive-2026-om-team.json').teamProjections[e.id];
  return full?{...e,sections:full.sections,open_sections:full.open_sections,completedMarineProtocol:true}:open?{...e,open_sections:open}:withVerifiedRoundPlaces(e);
@@ -514,6 +519,7 @@ function apply2022to2025(db,store){
  const darlowo2016autumnstatus=completeMarineProtocol(db,store,a.events.find(e=>e.id===darlowo2016autumn.id),darlowo2016autumn,27);
  const zegrze2018octoberstatus=completeMarineProtocol(db,store,a.events.find(e=>e.id===zegrze2018october.id),zegrze2018october,14);
  const roundPlaces=a.events.filter(e=>teamRoundPlaces[e.id]||individualRoundPlaces[e.id]).map(e=>({id:e.id,status:applyVerifiedRoundPlaces(db,e)}));
- return {results,gp,roundPlaces,zegrze2018october:zegrze2018octoberstatus,wladyslawowo2013,wladyslawowo2015:wladyslawowo2015status,darlowo2016autumn:darlowo2016autumnstatus,darlowo2016:darlowo2016status,darlowek2015:darlowek2015status,...(marine2019?{marine2019}:{})};
+ const qualified2016=qualifiers2016.map(q=>({id:q.id,status:completeMarineProtocol(db,store,a.events.find(e=>e.id===q.id),q,q.sections.reduce((n,t)=>n+t.rows.length,0))}));
+ return {results,gp,roundPlaces,qualified2016,zegrze2018october:zegrze2018octoberstatus,wladyslawowo2013,wladyslawowo2015:wladyslawowo2015status,darlowo2016autumn:darlowo2016autumnstatus,darlowo2016:darlowo2016status,darlowek2015:darlowek2015status,...(marine2019?{marine2019}:{})};
 }
-module.exports={marine2013,zegrze2018october,wladyslawowo2015,darlowo2016autumn,darlowo2016,darlowek2015,expectedArchiveEvent,completeWladyslawowo2013,confirmedRows,sectionsWithConfirmedNames,addConfirmedNameResults,apply,applyMarine,applyGruntGP,applyPartialGP,applyWieliszew,apply2022to2025};
+module.exports={qualifiers2016,marine2013,zegrze2018october,wladyslawowo2015,darlowo2016autumn,darlowo2016,darlowek2015,expectedArchiveEvent,completeWladyslawowo2013,confirmedRows,sectionsWithConfirmedNames,addConfirmedNameResults,apply,applyMarine,applyGruntGP,applyPartialGP,applyWieliszew,apply2022to2025};

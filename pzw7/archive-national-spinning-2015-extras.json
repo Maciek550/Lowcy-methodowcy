@@ -906,7 +906,7 @@
           "headers": [
             "Miejsce",
             "Drużyna",
-            "Suma miejsc w zawodach",
+            "Punkty za zawody",
             "Punkty sektorowe"
           ],
           "rows": [
