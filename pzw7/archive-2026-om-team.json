@@ -1,6 +1,420 @@
 {
   "events": [
     {
+      "id": "archive-2017-10-15-zegrze-okreg-spinning-gpx",
+      "event_date": "2017-10-15",
+      "title": "II Spinningowe GP Okręgu Mazowieckiego – Zegrze (15.10.2017)",
+      "discipline": "Spinning",
+      "venue": "Jezioro Zegrzyńskie",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-3816.pdf",
+      "gp": false,
+      "note": "Oficjalny protokół obejmuje wyniki końcowe, sektorowe i drużynowe. Punkty za ryby nie są wagą. W tabelach sektorowych użyto kolumny zajęte miejsce, a nie liczby porządkowej.",
+      "sections": [
+        {
+          "label": "Seniorzy – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Sektor",
+            "Start",
+            "Ryby [szt.]",
+            "Najdłuższa [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "KUCHARCZUK Paweł",
+              "round_key": "overall",
+              "placing": 19,
+              "weight_g": null,
+              "points": 1070,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "19",
+                "Paweł Kucharczuk",
+                "B",
+                "Indywidualny",
+                "4",
+                "50,8",
+                "1 070"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "overall",
+              "placing": 41,
+              "weight_g": null,
+              "points": 320,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "41",
+                "Daniel Sobczak",
+                "A",
+                "Drużynowy",
+                "2",
+                "24,9",
+                "320"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "overall",
+              "placing": 42,
+              "weight_g": null,
+              "points": 640,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "42",
+                "Jan Frąckiewicz",
+                "C",
+                "Indywidualny",
+                "6",
+                "22,2",
+                "640"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "overall",
+              "placing": 64,
+              "weight_g": null,
+              "points": 350,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "64",
+                "Piotr Kozak",
+                "B",
+                "Drużynowy",
+                "3",
+                "22,6",
+                "350"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "overall",
+              "placing": 72,
+              "weight_g": null,
+              "points": 350,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "72",
+                "Adam Dąbrowski",
+                "C",
+                "Drużynowy",
+                "3",
+                "22,4",
+                "350"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "URBAŃSKA Monika",
+              "round_key": "overall",
+              "placing": 84,
+              "weight_g": null,
+              "points": 200,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "84",
+                "Monika Urbańska",
+                "C",
+                "Indywidualny",
+                "2",
+                "21,6",
+                "200"
+              ]
+            },
+            {
+              "first_name": "Sylwia",
+              "last_name": "Murasicka",
+              "source": "MURASICKA Sylwia",
+              "round_key": "overall",
+              "placing": 85,
+              "weight_g": null,
+              "points": 130,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "85",
+                "Sylwia Murasicka",
+                "B",
+                "Indywidualny",
+                "1",
+                "21,4",
+                "130"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – wyniki sektorowe",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Sektor",
+            "Start",
+            "Ryby [szt.]",
+            "Najdłuższa [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "T1",
+              "placing": 14,
+              "weight_g": null,
+              "points": 320,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "14",
+                "Daniel Sobczak",
+                "A",
+                "Drużynowy",
+                "2",
+                "24,9",
+                "320"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "KUCHARCZUK Paweł",
+              "round_key": "T1",
+              "placing": 7,
+              "weight_g": null,
+              "points": 1070,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "7",
+                "Paweł Kucharczuk",
+                "B",
+                "Indywidualny",
+                "4",
+                "50,8",
+                "1 070"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "T1",
+              "placing": 22,
+              "weight_g": null,
+              "points": 350,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "22",
+                "Piotr Kozak",
+                "B",
+                "Drużynowy",
+                "3",
+                "22,6",
+                "350"
+              ]
+            },
+            {
+              "first_name": "Sylwia",
+              "last_name": "Murasicka",
+              "source": "MURASICKA Sylwia",
+              "round_key": "T1",
+              "placing": 29,
+              "weight_g": null,
+              "points": 130,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "29",
+                "Sylwia Murasicka",
+                "B",
+                "Indywidualny",
+                "1",
+                "21,4",
+                "130"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "T1",
+              "placing": 15,
+              "weight_g": null,
+              "points": 640,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "15",
+                "Jan Frąckiewicz",
+                "C",
+                "Indywidualny",
+                "6",
+                "22,2",
+                "640"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "T1",
+              "placing": 25,
+              "weight_g": null,
+              "points": 350,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "25",
+                "Adam Dąbrowski",
+                "C",
+                "Drużynowy",
+                "3",
+                "22,4",
+                "350"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "URBAŃSKA Monika",
+              "round_key": "T1",
+              "placing": 29,
+              "weight_g": null,
+              "points": 200,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "29",
+                "Monika Urbańska",
+                "C",
+                "Indywidualny",
+                "2",
+                "21,6",
+                "200"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Sektor",
+            "Start",
+            "Ryby [szt.]",
+            "Najdłuższa [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szmel",
+              "source": "SZMEL Eryk",
+              "round_key": "overall",
+              "placing": 5,
+              "weight_g": null,
+              "points": 290,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "5",
+                "Eryk Szmel",
+                "B",
+                "Drużynowy",
+                "3",
+                "20,5",
+                "290"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy – wyniki sektorowe",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Sektor",
+            "Start",
+            "Ryby [szt.]",
+            "Najdłuższa [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szmel",
+              "source": "SZMEL Eryk",
+              "round_key": "T1",
+              "placing": 2,
+              "weight_g": null,
+              "points": 290,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "2",
+                "Eryk Szmel",
+                "B",
+                "Drużynowy",
+                "3",
+                "20,5",
+                "290"
+              ]
+            }
+          ]
+        }
+      ],
+      "open_sections": [
+        {
+          "label": "Klasyfikacja drużynowa – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Najdłuższa [cm]",
+            "Punkty za ryby",
+            "Suma miejsc sektorowych"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "7",
+                "Koło nr 7 Warszawa Ochota",
+                "24,9",
+                "1 310",
+                "63,0"
+              ],
+              "placing": 7,
+              "player_id": null
+            }
+          ],
+          "source_url": "https://ompzw.pl/files/filesfile/1/file-3816.pdf#page=16"
+        }
+      ]
+    },
+    {
       "id": "archive-2018-10-05-san-okreg-mucha-gpx",
       "event_date": "2018-10-05",
       "title": "III Muchowe GP Okręgu Mazowieckiego – San (5–7.10.2018)",
@@ -13696,6 +14110,26 @@
           }
         ],
         "source_url": "https://ompzw.pl/files/filesfile/1/file-6622.pdf#page=32"
+      }
+    ],
+    "archive-2017-06-03-zegrze-okreg-spinning-mo": [
+      {
+        "label": "Klasyfikacja drużynowa – Koło nr 7",
+        "headers": [
+          "Miejsce",
+          "Drużyna"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "2",
+              "Koło nr 7 Warszawa Ochota"
+            ],
+            "placing": 2,
+            "player_id": null
+          }
+        ],
+        "source_url": "https://ompzw.pl/files/filesfile/1/file-3718.pdf#page=7"
       }
     ]
   }
