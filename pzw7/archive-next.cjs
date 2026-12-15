@@ -454,7 +454,7 @@ function applyVerifiedRoundPlaces(db,event){
  }
 }
 
-const wksDistrictTeams=require('./archive-2023-2025-wks-team.json').events;
+const wksDistrictTeams={...require('./archive-2023-2025-wks-team.json').events,...require('./archive-2026-wks-team.json').events};
 const wksSections=e=>{
  const x=wksDistrictTeams[e.id];
  if(!x)return [];
@@ -463,11 +463,11 @@ const wksSections=e=>{
  const headers=['Miejsce','Drużyna','Zawodnik','Partner','Najdłuższa ryba [cm]','Punkty za ryby','Pkt sektorowe'];
  return order.map(([round_key,stage])=>{
   const [placing,points,sector_points,max,file,page]=x[round_key];
-  const source_ref='https://ompzw.pl/files/filesfile/1/file-'+file+'.pdf#page='+page;
+  const source_ref=(typeof file==='number'?'https://ompzw.pl/files/filesfile/1/file-'+file+'.pdf':file)+'#page='+page;
   return {label:'WKS Siódemka – '+stage,headers,rows:x.crew.map((name,i)=>{
    const [first_name,last_name]=name.split(' ');
    return {first_name,last_name,round_key,placing,weight_g:null,points,sector_points,source_ref,
-    source:name,point_label:'Wspólne punkty teamu za ryby',note:'Wspólny wynik teamu, nie sumować podwójnie. Protokół: '+source_ref,
+    source:name,point_label:'Wspólne punkty teamu za ryby',note:'Wspólny wynik teamu, nie sumować podwójnie. Protokół: '+source_ref+(x.printed_name?' (zapis w protokole: '+x.printed_name+')':''),
     cells:[placing==null?'—':String(placing),'WKS Siódemka',name,x.crew[1-i],max,String(points),ptsFmt.format(sector_points)]};
   })};
  });
