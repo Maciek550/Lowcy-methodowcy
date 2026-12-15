@@ -134,3 +134,41 @@ main table:not(.compact-table) th{max-width:125px}
  #navigation button{padding:7px 3px;white-space:normal;min-height:44px;font-size:12px;line-height:1.17}
  #navigation button[hidden]{display:none}
 }
+
+/* Personal history must fit its card on phones, without horizontal scrolling. */
+@media(max-width:600px){
+ main[data-view=profile] .card{padding-inline:10px}
+ main .profile-table.scroll{width:100%;max-width:100%;overflow:visible}
+ main .profile-table table{width:100%;max-width:100%;font-size:clamp(12px,3.35vw,15px)}
+ main .profile-table th,main .profile-table td{padding:5px 4px;max-width:none;min-width:0}
+ main .profile-table th{font-size:clamp(10px,2.77vw,12px);letter-spacing:0}
+ main .profile-table th .column-label{width:auto;max-width:none;min-width:0;white-space:normal}
+ main .profile-table .compact-table td{white-space:normal;overflow-wrap:anywhere;word-break:normal;max-width:none;min-width:0}
+ main .profile-table th:first-child{border-top-left-radius:7px}
+ main .profile-table th:last-child{border-top-right-radius:7px}
+ main .profile-table tbody tr:last-child td{border-bottom:0}
+}
+
+/* At very narrow widths wide rows become a small labeled grid. No field or
+   label is removed; assistive technology still has the table's column headers. */
+@media(max-width:600px){
+ main .profile-table{container:profile-result / inline-size}
+}
+@container profile-result (max-width:470px){
+ main .profile-table[data-columns="6"] table,
+ main .profile-table[data-columns="6"] tbody{display:block}
+ main .profile-table[data-columns="6"] thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ main .profile-table[data-columns="6"] tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px 6px;padding:7px;border-bottom:1px solid var(--line)}
+ main .profile-table[data-columns="6"] tbody tr:last-child{border-bottom:0}
+ main .profile-table[data-columns="6"] tbody td{display:block;padding:2px 3px;border:0;text-align:left}
+ main .profile-table[data-columns="6"] tbody td::before{display:block;content:attr(data-caption) / "";font-size:.77em;font-weight:750;color:#365246;white-space:normal;margin-bottom:2px;overflow-wrap:normal}
+}
+@container profile-result (max-width:294px){
+ main .profile-table[data-columns="5"] table,
+ main .profile-table[data-columns="5"] tbody{display:block}
+ main .profile-table[data-columns="5"] thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ main .profile-table[data-columns="5"] tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px 6px;padding:7px;border-bottom:1px solid var(--line)}
+ main .profile-table[data-columns="5"] tbody tr:last-child{border-bottom:0}
+ main .profile-table[data-columns="5"] tbody td{display:block;padding:2px 3px;border:0;text-align:left}
+ main .profile-table[data-columns="5"] tbody td::before{display:block;content:attr(data-caption) / "";font-size:.77em;font-weight:750;color:#365246;white-space:normal;margin-bottom:2px;overflow-wrap:normal}
+}

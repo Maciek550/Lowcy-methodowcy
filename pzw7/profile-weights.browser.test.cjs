@@ -44,7 +44,7 @@ const id='archive-2026-05-23-halinow-okreg-method', float='archive-2025-10-04-ko
  assert.deepEqual(otherCard.history.find(e=>e.id===id).results.map(r=>[r.placing,r.weight_g]),[[3,36485]]);
  assert.equal((await fetch(base+'/api/me')).status,403);assert.equal((await fetch(base+'/api/me',{headers:{cookie:admin}})).status,403);
  browser=await chromium.launch(process.env.PZW7_TEST_CHROMIUM?{executablePath:process.env.PZW7_TEST_CHROMIUM,args:['--no-sandbox']}:undefined);
- for(const viewport of [{width:360,height:720},{width:1366,height:900}]){
+ for(const viewport of [{width:393,height:852},{width:360,height:780},{width:320,height:780},{width:1366,height:900}]){
   const page=await browser.newPage({viewport});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   assert.equal((await page.request.post(base+'/api/login',{data:{login:'only.local.test',password:'Va92'}})).status(),200);
@@ -82,6 +82,26 @@ const id='archive-2026-05-23-halinow-okreg-method', float='archive-2025-10-04-ko
   const march=page.locator('.card').filter({has:page.getByRole('heading',{name:/03\.03\.2018.*XIII Podlodowe Mistrzostwa/})});
   await march.getByRole('columnheader',{name:'Pkt sektorowe',exact:true}).waitFor();
   assert.deepEqual(await cells(march),[['Tura 1','3 (w turze)','1','865 g'],['Tura 2','4 (w turze)','2','1005 g'],['Końcowa','3','1 + 2 = 3','1870 g']]);
+  const sep24=page.locator('.card').filter({has:page.getByRole('heading',{name:/24\.09\.2017.*IV Spławikowe GPx/})});
+  await sep24.getByRole('cell',{name:'F2-19',exact:true}).waitFor();
+  assert.deepEqual(await cells(sep24),[['Tura 1','11','F2-19','2','1465 g']]);
+  if(viewport.width<=393){
+    const checked=await page.locator('main[data-view=profile] .scroll').evaluateAll(tables=>tables.map(el=>{
+      const wrapper=el.getBoundingClientRect();
+      let worst=null;
+      for(const td of el.querySelectorAll('th,td')){
+        const clips=Array.from(td.childNodes).filter(node=>node.nodeType===Node.TEXT_NODE||node.textContent.trim()).flatMap(node=>{
+          const range=document.createRange();range.selectNodeContents(node);return [...range.getClientRects()];
+        });
+        if(td.closest('thead')&&getComputedStyle(td.closest('thead')).position==='absolute')continue;
+        if(clips.some(r=>r.left<wrapper.left-1||r.right>wrapper.right+1)){worst=td.textContent;break;}
+      }
+      return {scroll:el.scrollWidth-el.clientWidth,worst,table:el.closest('.card')?.querySelector('h3')?.textContent};
+    }).filter(r=>r.scroll>1||r.worst));
+    assert.deepEqual(checked,[],JSON.stringify(checked.slice(0,8)));
+    const columns=await sep24.locator('thead th').allTextContents();
+    assert.deepEqual(columns,['Tura','Miejsce','Stanowisko','Pkt sektorowe','Waga']);
+  }
   const october=page.locator('.card').filter({has:page.getByRole('heading',{name:/04\.10\.2025.*Kobiałka/})});await october.getByRole('cell',{name:/Punkty za ryby: 4\s?990/}).waitFor();
   assert.equal(await october.getByRole('columnheader',{name:'Waga',exact:true}).count(),0);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));

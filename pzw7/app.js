@@ -309,8 +309,15 @@ async function gpView(seq){
   }catch(e){if(t===ticket)detail.replaceChildren(n('p',e.message,{class:'error'}))}}
   year.onchange=discipline.onchange=update;await update();
 }
+function profileTable(headers,rows){
+  const wrapper=table(headers,rows);
+  wrapper.classList.add('profile-table');
+  wrapper.dataset.columns=String(headers.length);
+  for(const tr of wrapper.querySelectorAll('tbody tr'))for(const [i,td] of [...tr.cells].entries())td.dataset.caption=headers[i];
+  return wrapper;
+}
 async function profileView(seq){
-  const c=await api('/api/me');if(seq!==sequence)return;main.append(heading(c.profile.first_name+' '+c.profile.last_name),box('card metric',n('strong',c.starts),info('Starty w zawodach')),heading('Aktualne zapisy','h3'),table(['Data','Zawody','Status'],c.current_registrations.map(r=>[date(r.event_date),r.title,label(r.registration_status)])),heading('Historia','h3'));
+  const c=await api('/api/me');if(seq!==sequence)return;main.append(heading(c.profile.first_name+' '+c.profile.last_name),box('card metric',n('strong',c.starts),info('Starty w zawodach')),heading('Aktualne zapisy','h3'),profileTable(['Data','Zawody','Status'],c.current_registrations.map(r=>[date(r.event_date),r.title,label(r.registration_status)])),heading('Historia','h3'));
   for(const e of c.history){
     const showPoints=e.results.some(r=>r.historical_points!=null&&r.historical_point_label);
     const showSector=e.results.some(r=>Number.isFinite(r.sector_points));
@@ -332,7 +339,7 @@ async function profileView(seq){
     const rows=ordered.map(r=>[r.round_key==='overall'?'Końcowa':r.round_key.replace(/^T(\d+)$/i,'Tura $1'),r.placing,
       ...(showStation?[r.station||'—']:[]),...(showSector?[sectorValue(r)]:[]),...(showWeight?[weight(r.weight_g)]:[]),...(showPoints?[r.historical_points!=null&&r.historical_point_label?
         r.historical_point_label+': '+fmt(r.historical_points):'—']:[])]);
-    const grid=table(headers,rows);
+    const grid=profileTable(headers,rows);
     const body=grid.querySelector('tbody');
     for(const [i,r] of ordered.entries())if(body&&r.placing_scope){
       body.rows[i].cells[1].append(n('small',' ('+r.placing_scope+')'));
@@ -343,7 +350,7 @@ async function profileView(seq){
       ...(source?[n('a','Źródło wyników',{href:source,target:'_blank',rel:'noopener noreferrer'})]:[])));
   }
   if(!c.history.length)main.append(empty('Brak historii.'));
-  if(c.historical_gp?.length)main.append(heading('Klasyfikacje roczne GPx','h3'),table(['Sezon','Dyscyplina','Kategoria','Miejsce / Lp.','Punkty'],c.historical_gp.map(x=>[x.year,x.discipline,x.category,x.placing,x.points])));
+  if(c.historical_gp?.length)main.append(heading('Klasyfikacje roczne GPx','h3'),profileTable(['Sezon','Dyscyplina','Kategoria','Miejsce / Lp.','Punkty'],c.historical_gp.map(x=>[x.year,x.discipline,x.category,x.placing,x.points])));
   main.append(passwordPanel());
 }
 function login(){
