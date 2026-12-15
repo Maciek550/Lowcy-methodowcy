@@ -470,6 +470,88 @@
         }
       ],
       "source_url": "https://ompzw.pl/files/filesfile/1/file-7561.pdf#page=2"
+    },
+    {
+      "label": "GPx Koła nr 7 – klasyfikacja indywidualna (Wda, 10–12.11.2023)",
+      "headers": [
+        "Miejsce w Kole",
+        "Zawodnik"
+      ],
+      "source_url": "https://pzw7.ompzw.pl/news/muchowe-gpx-kola-nr-7-wda-10-12-listopada",
+      "rows": [
+        {
+          "placing": 1,
+          "player_id": null,
+          "cells": [
+            "1",
+            "Uladzimir Leuchyk"
+          ]
+        },
+        {
+          "placing": 2,
+          "player_id": null,
+          "cells": [
+            "2",
+            "Jakub Ludwiniak"
+          ]
+        },
+        {
+          "placing": 3,
+          "player_id": null,
+          "cells": [
+            "3",
+            "Robert Mularczyk"
+          ]
+        },
+        {
+          "placing": 4,
+          "player_id": null,
+          "cells": [
+            "4",
+            "Mieszko Łabędziewski"
+          ]
+        },
+        {
+          "placing": 5,
+          "player_id": null,
+          "cells": [
+            "5",
+            "Leszek Mularczyk"
+          ]
+        },
+        {
+          "placing": 6,
+          "player_id": null,
+          "cells": [
+            "6",
+            "Przemysław Bednarski"
+          ]
+        },
+        {
+          "placing": 7,
+          "player_id": null,
+          "cells": [
+            "7",
+            "Andrzej Ołubiec"
+          ]
+        },
+        {
+          "placing": 8,
+          "player_id": null,
+          "cells": [
+            "8",
+            "Sławomir Tomiak"
+          ]
+        },
+        {
+          "placing": 9,
+          "player_id": null,
+          "cells": [
+            "9",
+            "Marek Krawiecki"
+          ]
+        }
+      ]
     }
   ],
   "archive-2023-10-15-okreg-mucha": [
