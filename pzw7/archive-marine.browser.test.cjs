@@ -11,7 +11,7 @@ try{
  assert.equal(data.rows.length,20);assert(data.rows.every(x=>x.weight_g===null));assert.deepEqual(data.sections[0].rows.map(x=>x.cells),source.sections[0].rows.map(x=>x.cells));
  assert.equal(data.rows[0].first_name,'Marcin');assert.equal(data.rows[0].last_name,'Lisowski');assert.equal(data.rows[0].placing,1);assert.equal(data.rows[0].historical_points,5);
  browser=await chromium.launch();const page=await browser.newPage({viewport:{width:390,height:844}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto(base);await page.getByRole('button',{name:'Wyniki',exact:true}).click();
+ await page.goto(base);await page.getByRole('button',{name:/^Wyniki 2009-\d{4}$/}).click();
  await page.locator('select[name=year]').selectOption('2012');await page.locator('select[name=discipline]').selectOption('Morskie');await page.getByRole('button',{name:'Morskie Mistrzostwa Koła',exact:true}).click();
  await page.getByRole('columnheader',{name:'Najdłuższa ryba',exact:true}).waitFor();assert.equal(await page.locator('main tbody tr').count(),20);
  assert.match(await page.locator('main tbody tr').first().innerText(),/Lisowski Marcin/);

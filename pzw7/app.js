@@ -1,6 +1,10 @@
 import {mountAdminPlayers} from './admin-players.js';
 const $=id=>document.getElementById(id);
 const main=$('main'),nav=$('navigation');
+const seasonYear=new Intl.DateTimeFormat('pl-PL',{timeZone:'Europe/Warsaw',year:'numeric'});
+const archiveYears=()=>`2009-${seasonYear.format(new Date())}`;
+function showArchiveYears(){const range=$('results-year-range');if(range){const years=archiveYears();if(range.textContent!==years)range.textContent=years;}}
+showArchiveYears();
 let session={role:'guest'},events=[],current='home',dispose=null,sequence=0;
 let resultFilters={year:'',discipline:'',scope:''},gpFilters={year:'',discipline:''},calendarFilter='';
 const backControl=$('app-back'),routeMarker='pzw7-nav-1';
@@ -49,6 +53,12 @@ function form(fields,submit,onSubmit){
 }
 function table(headers,rows,playerIndex=-1,placements=null){
   if(!rows.length)return empty('Brak danych.');
+  const isPlaceHeader=x=>/^(?:zajęte miejsce|miejsce(?: (?:końcowe|ogólne|w zawodach|grand prix|w sektorze|w podsektorze|w turze|teamu))?)$/i.test(x);
+  if(playerIndex>=0&&!headers.some(isPlaceHeader)){
+    headers=['Miejsce',...headers];
+    rows=rows.map((row,i)=>[placements?.[i]??'—',...row]);
+    playerIndex++;
+  }
   const result=playerIndex>=0&&headers.includes('Zawodnik');
   const placeValue=v=>{const s=String(v??'').trim().replace(/\.$/,'').toUpperCase();return ({I:1,II:2,III:3}[s]||(/^\d+$/.test(s)?Number(s):0));};
   const nameIndex=headers.findIndex(x=>/^(?:zawodnik|nazwisko(?: i imię(?: zawodnika)?)?|imię(?: i)? nazwisko|zawodowcy|amatorzy|juniorzy)$/i.test(x));
@@ -102,6 +112,7 @@ function eventCard(e){
 async function loadSession(){session=await api('/api/session');$('account-status').textContent=session.role==='admin'?'Administrator':session.player?session.player.first_name+' '+session.player.last_name:'';$('account-button').textContent=session.role==='guest'?'Zaloguj się':'Wyloguj';nav.querySelector('[data-view=admin]').hidden=session.role!=='admin';nav.querySelector('[data-view=profile]').hidden=session.role!=='player'}
 function setNav(view){current=view;for(const b of nav.querySelectorAll('button')){if(b.dataset.view===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}}
 async function render(view,opts={},mode='push',state=null){
+  showArchiveYears();
   opts=routeOptions(opts);
   if((view==='admin'&&session.role!=='admin')||(view==='profile'&&session.role!=='player')){view='home';opts={};mode=mode==='restore'?'restore':'replace'}
   if(mode==='restore'&&state){
@@ -197,7 +208,7 @@ function officialNotice(){
 }
 async function resultsView(selected,seq){
   const rows=events.filter(e=>e.status==='finished'),target=rows.find(e=>e.id===selected),f=selectFilter(rows,target?.event_date.slice(0,4)||resultFilters.year,target?.discipline||resultFilters.discipline,resultFilters.scope||'');
-  const content=box('grid'),list=box('result-list',heading('Wyniki'),f.ui,content),detail=box('result-detail');
+  const content=box('grid'),list=box('result-list',heading('Wyniki '+archiveYears()),f.ui,content),detail=box('result-detail');
   main.append(list);
   let generation=0;
   function open(id){saveRoute({returnFocus:id,scroll:window.scrollY});render('results',{event:id})}
@@ -270,7 +281,19 @@ async function gpView(seq){
     detail.replaceChildren(heading('Sezon '+r.year+' · '+r.discipline,'h3'),info(r.rounds.length+' zakończonych zawodów zaliczanych do GP'));
     if(r.archive?.length){
       detail.replaceChildren(heading('Sezon '+r.year+' · '+r.discipline,'h3'),info('Archiwalna klasyfikacja opublikowana przez koło.'));
-      for(const c of r.archive){if(c.category)detail.append(heading(c.category,'h4'));detail.append(table(c.headers,c.rows.map(x=>[...(x.display_cells||x.cells),x.player_id]),c.headers.length,c.rows.map(x=>x.placing)),info(c.note));}
+      for(const c of r.archive){
+        if(c.category)detail.append(heading(c.category,'h4'));
+        let places=c.rows.map(x=>x.placing),note=c.note;
+        // The club's 2022 float sheet gives sorted totals, but no places or tie-break.
+        if(c.id==='archive-gp-2022-splawik'){
+          const i=c.headers.indexOf('Suma'),raw=c.rows.map(x=>String(x.cells[i]??'').trim()),totals=raw.map(Number);
+          if(i>=0&&raw.every(x=>/^\d+$/.test(x))&&totals.every((x,j)=>j===0||totals[j-1]>=x)){
+            places=totals.map((x,j)=>totals.indexOf(x)+1);
+            note='W oryginale nie ma kolumny miejsca. Lokaty pokazano według opublikowanej sumy, z miejscami ex aequo. Punktacji nie przeliczano.';
+          }
+        }
+        detail.append(table(c.headers,c.rows.map(x=>[...(x.display_cells||x.cells),x.player_id]),c.headers.length,places),info(note));
+      }
       return;
     }
     if(Number(r.year)<2027){detail.append(info('Brak opublikowanej klasyfikacji archiwalnej. Automatyczne podliczanie GPx od sezonu 2027.'),heading('Zawody cyklu','h4'),...r.rounds.map(e=>box('actions',n('span',eventName(e)),button('Wyniki',()=>showResults(e.id)))));return;}

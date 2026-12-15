@@ -14,7 +14,7 @@ try{
  await new Promise(r=>app.server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+app.server.address().port;
  for(const e of data.events){const r=await fetch(base+'/api/results?event='+e.id);assert.equal(r.status,200);const v=await r.json();assert.equal(v.sections.length,e.sections.length);for(let i=0;i<e.sections.length;i++){assert.deepEqual(v.sections[i].headers,e.sections[i].headers);assert.deepEqual(v.sections[i].rows.map(x=>x.cells),e.sections[i].rows.map(x=>x.cells));assert(v.sections[i].rows.every(x=>x.player_id));}}
  browser=await chromium.launch();const page=await browser.newPage({viewport:{width:390,height:844}});const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
- await page.goto(base);await page.getByRole('button',{name:'Wyniki',exact:true}).click();await page.locator('select[name=year]').selectOption('2011');await page.locator('select[name=discipline]').selectOption('Spławik');
+ await page.goto(base);await page.getByRole('button',{name:/^Wyniki 2009-\d{4}$/}).click();await page.locator('select[name=year]').selectOption('2011');await page.locator('select[name=discipline]').selectOption('Spławik');
  assert.equal(await page.locator('.result-list .event').count(),6);
  await page.getByRole('button',{name:'Grand Prix Koła – Szczęśliwice',exact:true}).click();
  await page.locator('.ranking-table').waitFor();

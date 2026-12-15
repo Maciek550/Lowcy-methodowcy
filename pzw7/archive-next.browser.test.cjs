@@ -14,7 +14,7 @@ try{
  assert.equal(e.rows.find(r=>r.first_name==='Mariusz'&&r.last_name==='Merkler').player_id,p[0].id);
  for(const d of ['Spławik','Spinning','Podlodowe']){const g=await get('/api/gp?year=2012&discipline='+encodeURIComponent(d));for(const t of g.archive){const s=data.classifications.find(x=>x.id===t.id);assert.deepEqual(t.rows.map(x=>x.cells),s.rows.map(x=>x.cells));}}
  browser=await chromium.launch();const page=await browser.newPage({viewport:{width:390,height:844}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto(base);await page.getByRole('button',{name:'Wyniki',exact:true}).click();
+ await page.goto(base);await page.getByRole('button',{name:/^Wyniki 2009-\d{4}$/}).click();
  await page.locator('select[name=year]').selectOption('2011');await page.locator('select[name=discipline]').selectOption('Spinning');
  await page.getByRole('button',{name:'Spinning – Brzóze Małe',exact:true}).click();
  await page.getByRole('heading',{name:'Juniorzy',exact:true}).waitFor();assert.equal(await page.locator('main tbody tr').count(),37);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
