@@ -7703,6 +7703,110 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2026-08-21-national-method-feeder-gpp",
+      "title": "III Grand Prix Polski w Method Feederze – Fajsławice (21–22.08.2026)",
+      "event_date": "2026-08-21",
+      "venue": "Polandfishing Arena – Fajsławice",
+      "discipline": "Method Feeder",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/uploaded_files/1787620185_1787556134wydruk-koncowy.pdf",
+      "note": "Wyniki III rundy cyklu, nie całego sezonu. W protokole zawodów są dwie tury; nie należy mylić trzecich zawodów cyklu z trzecią turą. Koło nr 7 potwierdza klasyfikacja kołowa z 05.09.2026 w Lasominie: https://pzw7.pzw.pl/szczegoly-artykulu/wyniki-zawodow-gpx-kola-nr-7-method-feeder_G2FHmL17fnYqiiC1eakb; pełne imię i nazwisko w protokole https://www.zawody.pro/public/szczegoly/78 oraz w wynikach Mistrzostw Koła https://pzw7.ompzw.pl/news/mistrzostwa-kola-w-feederze. Na zawodach krajowych w protokole widnieje Okręg PZW Mazowiecki.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Waga [g]",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Przemysław",
+              "last_name": "Kuligowski",
+              "round_key": "overall",
+              "placing": 29,
+              "weight_g": 109580,
+              "points": 14,
+              "point_label": "Punkty sektorowe",
+              "source": "KULIGOWSKI Przemysław",
+              "note": "",
+              "cells": [
+                "29",
+                "Przemysław Kuligowski",
+                "109580",
+                "14"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Stanowisko",
+            "Waga [g]",
+            "Punkty sektorowe",
+            "Miejsce w turze"
+          ],
+          "rows": [
+            {
+              "first_name": "Przemysław",
+              "last_name": "Kuligowski",
+              "round_key": "T1",
+              "placing": 2,
+              "weight_g": 72540,
+              "points": 2,
+              "point_label": "Punkty sektorowe",
+              "source": "KULIGOWSKI Przemysław",
+              "note": "",
+              "cells": [
+                "2",
+                "Przemysław Kuligowski",
+                "A-1",
+                "72540",
+                "2",
+                "5"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Stanowisko",
+            "Waga [g]",
+            "Punkty sektorowe",
+            "Miejsce w turze"
+          ],
+          "rows": [
+            {
+              "first_name": "Przemysław",
+              "last_name": "Kuligowski",
+              "round_key": "T2",
+              "placing": 12,
+              "weight_g": 37040,
+              "points": 12,
+              "point_label": "Punkty sektorowe",
+              "source": "KULIGOWSKI Przemysław",
+              "note": "",
+              "cells": [
+                "12",
+                "Przemysław Kuligowski",
+                "D-6",
+                "37040",
+                "12",
+                "45"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "san24Completion": {
@@ -15948,5 +16052,421 @@
         "source_url": "https://pzw7.ompzw.pl/artykul/2014-zawody-muchowe-mk-mo"
       }
     ]
-  }
+  },
+  "nationalMethodFeeder26Completions": [
+    {
+      "id": "archive-2026-06-13-national-method-feeder-gpp",
+      "source_url": "https://gks.pzw.pl/uploaded_files/1781938242_1781854012wydruk-koncowy.pdf",
+      "note": "Grzegorz Lech, reprezentant Koła 7 w protokole OMPZW: https://om.pzw.pl/brepo/panel_repo/2026/08/31/taysdq/protokol-z-zawodow-1-i-2-tura.pdf. Miejsca i wagi z protokołów GKS. Koło nr 7 potwierdza klasyfikacja kołowa z 05.09.2026 w Lasominie: https://pzw7.pzw.pl/szczegoly-artykulu/wyniki-zawodow-gpx-kola-nr-7-method-feeder_G2FHmL17fnYqiiC1eakb; pełne imię i nazwisko w protokole https://www.zawody.pro/public/szczegoly/78 oraz w wynikach Mistrzostw Koła https://pzw7.ompzw.pl/news/mistrzostwa-kola-w-feederze. Na zawodach krajowych w protokole widnieje Okręg PZW Mazowiecki.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Waga [g]",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Przemysław",
+              "last_name": "Kuligowski",
+              "round_key": "overall",
+              "placing": 34,
+              "weight_g": 2580,
+              "points": 17,
+              "point_label": "Punkty sektorowe",
+              "source": "KULIGOWSKI Przemysław",
+              "note": "",
+              "cells": [
+                "34",
+                "Przemysław Kuligowski",
+                "2580",
+                "17"
+              ]
+            },
+            {
+              "first_name": "Grzegorz",
+              "last_name": "Lech",
+              "source": "Grzegorz LECH",
+              "round_key": "overall",
+              "placing": 52,
+              "weight_g": 1235,
+              "points": 25,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "52",
+                "Grzegorz Lech",
+                "1235",
+                "25"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Stanowisko",
+            "Waga [g]",
+            "Punkty sektorowe",
+            "Miejsce w turze"
+          ],
+          "rows": [
+            {
+              "first_name": "Przemysław",
+              "last_name": "Kuligowski",
+              "round_key": "T1",
+              "placing": 8,
+              "weight_g": 1230,
+              "points": 8,
+              "point_label": "Punkty sektorowe",
+              "source": "KULIGOWSKI Przemysław",
+              "note": "",
+              "cells": [
+                "8",
+                "Przemysław Kuligowski",
+                "C-44",
+                "1230",
+                "8",
+                "31"
+              ]
+            },
+            {
+              "first_name": "Grzegorz",
+              "last_name": "Lech",
+              "source": "Grzegorz LECH",
+              "round_key": "T1",
+              "placing": 15,
+              "weight_g": 0,
+              "points": 15,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "15",
+                "Grzegorz Lech",
+                "B-21",
+                "0",
+                "15",
+                "59"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Stanowisko",
+            "Waga [g]",
+            "Punkty sektorowe",
+            "Miejsce w turze"
+          ],
+          "rows": [
+            {
+              "first_name": "Przemysław",
+              "last_name": "Kuligowski",
+              "round_key": "T2",
+              "placing": 9,
+              "weight_g": 1350,
+              "points": 9,
+              "point_label": "Punkty sektorowe",
+              "source": "KULIGOWSKI Przemysław",
+              "note": "",
+              "cells": [
+                "9",
+                "Przemysław Kuligowski",
+                "A-15",
+                "1350",
+                "9",
+                "35"
+              ]
+            },
+            {
+              "first_name": "Grzegorz",
+              "last_name": "Lech",
+              "source": "Grzegorz LECH",
+              "round_key": "T2",
+              "placing": 10,
+              "weight_g": 1235,
+              "points": 10,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "10",
+                "Grzegorz Lech",
+                "B-17",
+                "1235",
+                "10",
+                "39"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2026-07-11-national-method-feeder-gpp",
+      "source_url": "https://gks.pzw.pl/uploaded_files/1787633244_1787556229wydruk-koncowy.pdf",
+      "note": "Grzegorz Lech, reprezentant Koła 7 w protokole OMPZW: https://om.pzw.pl/brepo/panel_repo/2026/08/31/taysdq/protokol-z-zawodow-1-i-2-tura.pdf. Miejsca i wagi z protokołów GKS. Koło nr 7 potwierdza klasyfikacja kołowa z 05.09.2026 w Lasominie: https://pzw7.pzw.pl/szczegoly-artykulu/wyniki-zawodow-gpx-kola-nr-7-method-feeder_G2FHmL17fnYqiiC1eakb; pełne imię i nazwisko w protokole https://www.zawody.pro/public/szczegoly/78 oraz w wynikach Mistrzostw Koła https://pzw7.ompzw.pl/news/mistrzostwa-kola-w-feederze. Na zawodach krajowych w protokole widnieje Okręg PZW Mazowiecki. Łowisko według komunikatu GKS: https://gks.pzw.pl/szczegoly-artykulu/komunikat-nr-2-ii-grand-prix-polski-w-dyscyplinie-method-feeder-na-lowisku-polandfishing-arena-w-dniu-10-12072026_Kmq5MhLVUvilacaU3i02?parent_way=70191. Daty tur według protokołu.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Waga [g]",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Przemysław",
+              "last_name": "Kuligowski",
+              "round_key": "overall",
+              "placing": 33,
+              "weight_g": 96820,
+              "points": 16,
+              "point_label": "Punkty sektorowe",
+              "source": "KULIGOWSKI Przemysław",
+              "note": "",
+              "cells": [
+                "33",
+                "Przemysław Kuligowski",
+                "96820",
+                "16"
+              ]
+            },
+            {
+              "first_name": "Grzegorz",
+              "last_name": "Lech",
+              "source": "Grzegorz LECH",
+              "round_key": "overall",
+              "placing": 60,
+              "weight_g": 45740,
+              "points": 30,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "60",
+                "Grzegorz Lech",
+                "45740",
+                "30"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Stanowisko",
+            "Waga [g]",
+            "Punkty sektorowe",
+            "Miejsce w turze"
+          ],
+          "rows": [
+            {
+              "first_name": "Przemysław",
+              "last_name": "Kuligowski",
+              "round_key": "T1",
+              "placing": 8,
+              "weight_g": 45220,
+              "points": 8,
+              "point_label": "Punkty sektorowe",
+              "source": "KULIGOWSKI Przemysław",
+              "note": "",
+              "cells": [
+                "8",
+                "Przemysław Kuligowski",
+                "B-14",
+                "45220",
+                "8",
+                "31"
+              ]
+            },
+            {
+              "first_name": "Grzegorz",
+              "last_name": "Lech",
+              "source": "Grzegorz LECH",
+              "round_key": "T1",
+              "placing": 15,
+              "weight_g": 25080,
+              "points": 15,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "15",
+                "Grzegorz Lech",
+                "B-2",
+                "25080",
+                "15",
+                "58"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Stanowisko",
+            "Waga [g]",
+            "Punkty sektorowe",
+            "Miejsce w turze"
+          ],
+          "rows": [
+            {
+              "first_name": "Przemysław",
+              "last_name": "Kuligowski",
+              "round_key": "T2",
+              "placing": 8,
+              "weight_g": 51600,
+              "points": 8,
+              "point_label": "Punkty sektorowe",
+              "source": "KULIGOWSKI Przemysław",
+              "note": "",
+              "cells": [
+                "8",
+                "Przemysław Kuligowski",
+                "D-7",
+                "51600",
+                "8",
+                "29"
+              ]
+            },
+            {
+              "first_name": "Grzegorz",
+              "last_name": "Lech",
+              "source": "Grzegorz LECH",
+              "round_key": "T2",
+              "placing": 15,
+              "weight_g": 20660,
+              "points": 15,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "15",
+                "Grzegorz Lech",
+                "D-11",
+                "20660",
+                "15",
+                "58"
+              ]
+            }
+          ]
+        }
+      ],
+      "venue": "Polandfishing Arena – Fajsławice",
+      "adoptSourceVenue": true
+    },
+    {
+      "id": "archive-2026-national-method-feeder-gpp-roczna",
+      "source_url": "https://gks.pzw.pl/uploaded_files/1787602957_1787556155klasyfikacja-gpx-2026.pdf",
+      "note": "Grzegorz Lech, reprezentant Koła 7 w protokole OMPZW: https://om.pzw.pl/brepo/panel_repo/2026/08/31/taysdq/protokol-z-zawodow-1-i-2-tura.pdf. Miejsca i wagi z protokołów GKS. Koło nr 7 potwierdza klasyfikacja kołowa z 05.09.2026 w Lasominie: https://pzw7.pzw.pl/szczegoly-artykulu/wyniki-zawodow-gpx-kola-nr-7-method-feeder_G2FHmL17fnYqiiC1eakb; pełne imię i nazwisko w protokole https://www.zawody.pro/public/szczegoly/78 oraz w wynikach Mistrzostw Koła https://pzw7.ompzw.pl/news/mistrzostwa-kola-w-feederze. Na zawodach krajowych w protokole widnieje Okręg PZW Mazowiecki.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Waga [g]",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Przemysław",
+              "last_name": "Kuligowski",
+              "round_key": "overall",
+              "placing": 30,
+              "weight_g": 208980,
+              "points": 47,
+              "point_label": "Punkty sektorowe",
+              "source": "KULIGOWSKI Przemysław",
+              "note": "",
+              "cells": [
+                "30",
+                "Przemysław Kuligowski",
+                "208980",
+                "47"
+              ]
+            },
+            {
+              "first_name": "Grzegorz",
+              "last_name": "Lech",
+              "source": "Grzegorz LECH",
+              "round_key": "overall",
+              "placing": 57,
+              "weight_g": 46975,
+              "points": 83,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "57",
+                "Grzegorz Lech",
+                "46975",
+                "83"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2026-national-method-feeder-kadra",
+      "source_url": "https://gks.pzw.pl/uploaded_files/1792709147_1792657033mf-pelna-2letnia.pdf",
+      "note": "Grzegorz Lech, reprezentant Koła 7 w protokole OMPZW: https://om.pzw.pl/brepo/panel_repo/2026/08/31/taysdq/protokol-z-zawodow-1-i-2-tura.pdf. Miejsca i wagi z protokołów GKS. Koło nr 7 potwierdza klasyfikacja kołowa z 05.09.2026 w Lasominie: https://pzw7.pzw.pl/szczegoly-artykulu/wyniki-zawodow-gpx-kola-nr-7-method-feeder_G2FHmL17fnYqiiC1eakb; pełne imię i nazwisko w protokole https://www.zawody.pro/public/szczegoly/78 oraz w wynikach Mistrzostw Koła https://pzw7.ompzw.pl/news/mistrzostwa-kola-w-feederze. Na zawodach krajowych w protokole widnieje Okręg PZW Mazowiecki.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Waga [g]",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Przemysław",
+              "last_name": "Kuligowski",
+              "round_key": "overall",
+              "placing": 55,
+              "weight_g": null,
+              "points": 125,
+              "point_label": "Punkty sektorowe",
+              "source": "KULIGOWSKI Przemysław",
+              "note": "",
+              "cells": [
+                "55",
+                "Przemysław Kuligowski",
+                "—",
+                "125"
+              ]
+            },
+            {
+              "first_name": "Grzegorz",
+              "last_name": "Lech",
+              "source": "Grzegorz LECH",
+              "round_key": "overall",
+              "placing": 75,
+              "weight_g": null,
+              "points": 161,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "75",
+                "Grzegorz Lech",
+                "—",
+                "161"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
