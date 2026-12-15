@@ -5,6 +5,18 @@ const setup=()=>createApp({dbFile,adminPassword,secure:false,importArchive:true,
 const id='archive-2026-05-23-halinow-okreg-method', float='archive-2025-10-04-kobialka-okreg-splawik';
 (async()=>{let app,browser;try{
  app=setup();
+ // Validate that every recorded row, not just the overall result, reaches the matching profile's history.
+ const byPlayer=new Map(), profileKey=(event,round,placing,weight)=>JSON.stringify([event,round,placing,weight]);
+ for(const x of app.db.prepare('select player_id,event_id,round_key,placing,weight_g from pzw7_player_results').all()){
+  if(!byPlayer.has(x.player_id))byPlayer.set(x.player_id,[]);
+  byPlayer.get(x.player_id).push(profileKey(x.event_id,x.round_key,x.placing,x.weight_g));
+ }
+ for(const [id,expected] of byPlayer){
+  const card=app.store.card(id);
+  const actual=card.history.flatMap(e=>e.results.map(r=>profileKey(e.id,r.round_key,r.placing,r.weight_g)));
+  assert.deepEqual(actual.sort(),expected.sort(),id);
+ }
+ console.log('History row audit passed for '+byPlayer.size+' archived player profiles');
  const weights=()=>app.db.prepare('select placing,weight_g from pzw7_player_results where event_id=? order by placing').all(id).map(r=>[r.placing,r.weight_g]);
  assert.deepEqual(weights(),[[3,36485],[32,8500],[50,11935]]);
  const june25=app.db.prepare("select placing,weight_g from pzw7_player_results where event_id='archive-2025-06-28-halinow-okreg-method' order by placing").all();
@@ -13,6 +25,8 @@ const id='archive-2026-05-23-halinow-okreg-method', float='archive-2025-10-04-ko
  assert.deepEqual(mo.map(r=>[r.round_key,r.placing,r.weight_g]),[['T1',18,22710],['T1',20,16460],['T1',38,18195],['T1',58,14740],['T2',8,31995],['T2',39,13140],['T2',48,9245],['overall',7,54705],['overall',28,29600],['overall',53,23985],['overall',62,18195]]);
 
  const pid=app.db.prepare("select id from pzw7_players where first_name='Maciej' and last_name='Fabisiak'").get().id;
+ const otherId=app.db.prepare("select id from pzw7_players where first_name='Paweł' and last_name='Wilk'").get().id;
+ const float24='archive-2024-04-27-kobialka-okreg-splawik';
  app.db.prepare('update pzw7_player_results set weight_g=1 where player_id=? and event_id=?').run(pid,id);
  app.db.close();app=setup();assert.deepEqual(weights(),[[3,36485],[32,1],[50,11935]]);
  app.db.prepare('update pzw7_player_results set weight_g=null where player_id=? and event_id=?').run(pid,id);
@@ -21,6 +35,11 @@ const id='archive-2026-05-23-halinow-okreg-method', float='archive-2025-10-04-ko
  const post=(route,data,cookie)=>fetch(base+route,{method:'POST',headers:{'content-type':'application/json',...(cookie?{cookie}:{})},body:JSON.stringify(data)});
  const admin=(await post('/api/login',{login:'admin',password:adminPassword})).headers.get('set-cookie').split(';')[0];
  assert.equal((await post('/api/admin/account',{player_id:pid,login:'only.local.test',password:'Va92'},admin)).status,200);
+ assert.equal((await post('/api/admin/account',{player_id:otherId,login:'other.local.test',password:'Vp93'},admin)).status,200);
+ const other=(await post('/api/login',{login:'other.local.test',password:'Vp93'})).headers.get('set-cookie').split(';')[0];
+ const otherCard=await (await fetch(base+'/api/me',{headers:{cookie:other}})).json();
+ assert(!otherCard.history.some(e=>e.id===float24));
+ assert.deepEqual(otherCard.history.find(e=>e.id===id).results.map(r=>[r.placing,r.weight_g]),[[3,36485]]);
  assert.equal((await fetch(base+'/api/me')).status,403);assert.equal((await fetch(base+'/api/me',{headers:{cookie:admin}})).status,403);
  browser=await chromium.launch(process.env.PZW7_TEST_CHROMIUM?{executablePath:process.env.PZW7_TEST_CHROMIUM,args:['--no-sandbox']}:undefined);
  for(const viewport of [{width:360,height:720},{width:1366,height:900}]){
@@ -30,9 +49,14 @@ const id='archive-2026-05-23-halinow-okreg-method', float='archive-2025-10-04-ko
   const api=await page.request.get(base+'/api/me');assert.equal(api.headers()['cache-control'],'no-store');
   const data=await api.json();assert(!('account_id' in data.profile));
   assert.deepEqual(data.history.find(e=>e.id===id).results.map(r=>[r.placing,r.weight_g]),[[32,8500]]);
+  assert.deepEqual(data.history.find(e=>e.id===float24).results.map(r=>[r.round_key,r.placing,r.weight_g,r.placing_scope??null]),
+    [['T1',4,1400,'podsektor'],['T2',5,1020,'podsektor'],['overall',25,2420,null]]);
   const r=data.history.find(e=>e.id===float).results[0];assert.equal(r.weight_g,null);assert.equal(r.historical_points,4990);
   await page.goto(base);await page.locator('[data-view=profile]').click();
   const may=page.locator('.card').filter({has:page.getByRole('heading',{name:/23\.05\.2026.*Halinów/})});await may.getByRole('cell',{name:/8\s?500 g/}).waitFor();await may.getByRole('columnheader',{name:'Waga',exact:true}).waitFor();
+  const april=page.locator('.card').filter({has:page.getByRole('heading',{name:/27\.04\.2024.*Kobiałka/})});
+  await april.getByRole('cell',{name:'Tura 2',exact:true}).waitFor();
+  assert.deepEqual(await april.locator('tbody tr').allTextContents(),['Tura 14 (podsektor)1400 g','Tura 25 (podsektor)1020 g','Końcowa252420 g']);
   const october=page.locator('.card').filter({has:page.getByRole('heading',{name:/04\.10\.2025.*Kobiałka/})});await october.getByRole('cell',{name:/Punkty za ryby: 4\s?990/}).waitFor();
   assert.equal(await october.getByRole('columnheader',{name:'Waga',exact:true}).count(),0);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));

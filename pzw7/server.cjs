@@ -319,9 +319,33 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
           if(!byEvent.has(h.event_id))byEvent.set(h.event_id,new Map());
           byEvent.get(h.event_id).set(h.round_key,h);
         }
+        const placementByEvent=new Map();
+        for(const src of all(`SELECT r.event_id,r.round_key,r.placing,s.headers_json,a.cells_json
+          FROM pzw7_player_results r JOIN pzw7_archive_section_rows a USING(player_id,event_id,round_key)
+          JOIN pzw7_archive_sections s ON s.event_id=a.event_id AND s.seq=a.section_seq
+          WHERE r.player_id=? AND r.round_key<>'overall' AND r.placing IS NOT NULL`,pl.id)){
+          let cells,headers;
+          try{cells=JSON.parse(src.cells_json);headers=JSON.parse(src.headers_json);}catch{continue;}
+          if(!Array.isArray(cells)||!Array.isArray(headers))continue;
+          const matches=new Set(headers.flatMap((header,i)=>{
+            const value=String(cells[i]??'').trim().replace(',','.');
+            if(!/^\d+(?:\.\d+)?$/.test(value)||Number(value)!==src.placing)return [];
+            const h=String(header).trim().toLowerCase();
+            return /^miejsce w podsektorze$/.test(h)?['podsektor']:
+              /^miejsce w sektorze$/.test(h)?['sektor']:
+              /^(?:zajęte )?miejsce(?: (?:ogólne|w turze|końcowe))?$/.test(h)?['ogólne']:[];
+          }));
+          if(!matches.size)continue;
+          if(!placementByEvent.has(src.event_id))placementByEvent.set(src.event_id,new Map());
+          const rounds=placementByEvent.get(src.event_id);
+          if(!rounds.has(src.round_key))rounds.set(src.round_key,new Set());
+          for(const scope of matches)rounds.get(src.round_key).add(scope);
+        }
         for(const e of c.history)for(const r of e.results){
           const h=byEvent.get(e.id)?.get(r.round_key);
           if(r.weight_g==null&&h?.point_label){r.historical_points=h.points;r.historical_point_label=h.point_label;}
+          const scope=placementByEvent.get(e.id)?.get(r.round_key);
+          if(scope?.size===1&&!scope.has('ogólne'))r.placing_scope=[...scope][0];
         }
         return send(200,c);
       }
