@@ -314,15 +314,18 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
         if(s?.role!=='player')fail('Zaloguj się.',403);
         const pl=get('SELECT id FROM pzw7_players WHERE account_id=? AND active=1',s.account_id);if(!pl)fail('Brak aktywnego konta.',403);
         const c=playerCard(pl.id);delete c.profile.account_id;
+        const eventMeta=new Map(all(`SELECT event_id,venue,source_url FROM pzw7_event_meta WHERE event_id IN (
+          SELECT event_id FROM pzw7_player_results WHERE player_id=?
+          UNION SELECT event_id FROM pzw7_player_registrations WHERE player_id=?)`,pl.id,pl.id).map(m=>[m.event_id,m]));
         const byEvent=new Map();
-        for(const h of all(`SELECT r.event_id,r.round_key,d.sector_points,h.points,h.point_label
+        for(const h of all(`SELECT r.event_id,r.round_key,d.sector_points,d.station,h.points,h.point_label
           FROM pzw7_player_results r LEFT JOIN pzw7_result_detail d USING(player_id,event_id,round_key)
           LEFT JOIN pzw7_historical_result h USING(player_id,event_id,round_key)
-          WHERE r.player_id=? AND (d.sector_points IS NOT NULL OR (h.points IS NOT NULL AND h.point_label IS NOT NULL))`,pl.id)){
+          WHERE r.player_id=? AND (d.sector_points IS NOT NULL OR d.station<>'' OR (h.points IS NOT NULL AND h.point_label IS NOT NULL))`,pl.id)){
           if(!byEvent.has(h.event_id))byEvent.set(h.event_id,new Map());
           byEvent.get(h.event_id).set(h.round_key,h);
         }
-        const placementByEvent=new Map(),sectorByEvent=new Map();
+        const placementByEvent=new Map(),sectorByEvent=new Map(),stationByEvent=new Map();
         const isSectorField=label=>/^(?:(?:punkty|pkt\.?)\s+sekt(?:orowe)?\.?|suma\s+(?:punktów|pkt\.?|miejsc)\s+sekt(?:orowych)?\.?)$/i.test(String(label??'').trim());
         function remember(target,eventId,roundKey,value){
           if(!target.has(eventId))target.set(eventId,new Map());
@@ -339,12 +342,14 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
           if(!Array.isArray(cells)||!Array.isArray(headers))continue;
           for(const [i,header] of headers.entries()){
             const raw=String(cells[i]??'').trim();
+            const h=String(header).trim().toLowerCase();
+            if(src.round_key!=='overall'&&/^(?:(?:nr\.?|numer) stanowiska|stanowisko)$/.test(h)&&raw.length<=30&&/\d/.test(raw))
+              remember(stationByEvent,src.event_id,src.round_key,raw);
             if(!/^(?:\d+|\d{1,3}(?:[ \u00a0\u202f]\d{3})+)(?:[,.]\d+)?$/.test(raw))continue;
             const value=Number(raw.replace(/\s/g,'').replace(',','.'));
             if(!Number.isFinite(value))continue;
             if(isSectorField(header))remember(sectorByEvent,src.event_id,src.round_key,value);
             if(src.round_key==='overall'||value!==src.placing)continue;
-            const h=String(header).trim().toLowerCase();
             const scope=/^miejsce w podsektorze$/.test(h)?'podsektor':
               /^(?:miejsce w sektorze|miejsce sektorowe)$/.test(h)?'sektor':
               /^miejsce w turze$/.test(h)?'w turze':
@@ -352,18 +357,26 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
             if(scope)remember(placementByEvent,src.event_id,src.round_key,scope);
           }
         }
-        for(const e of c.history)for(const r of e.results){
-          const h=byEvent.get(e.id)?.get(r.round_key);
-          const sectorLabel=isSectorField(h?.point_label);
-          const fromSource=sectorByEvent.get(e.id)?.get(r.round_key);
-          const sectorPoints=h?.sector_points??(sectorLabel?h?.points:null)??(fromSource?.size===1?[...fromSource][0]:null);
-          if(sectorPoints!=null)r.sector_points=sectorPoints;
-          if(h?.points!=null&&h.point_label&&(!sectorLabel||h.points!==sectorPoints)&&
-            !(r.weight_g!=null&&h.points===r.weight_g&&/^(?:punkty za ryby|waga \(wartość źródłowa\))$/i.test(h.point_label))){
-            r.historical_points=h.points;r.historical_point_label=h.point_label;
+        for(const e of c.history){
+          const m=eventMeta.get(e.id);
+          e.venue=m?.venue??'';
+          e.source_url=m?.source_url??'';
+          for(const r of e.results){
+            const h=byEvent.get(e.id)?.get(r.round_key);
+            const fromStations=stationByEvent.get(e.id)?.get(r.round_key);
+            const station=h?.station?.trim()||(fromStations?.size===1?[...fromStations][0]:null);
+            if(station)r.station=station;
+            const sectorLabel=isSectorField(h?.point_label);
+            const fromSource=sectorByEvent.get(e.id)?.get(r.round_key);
+            const sectorPoints=h?.sector_points??(sectorLabel?h?.points:null)??(fromSource?.size===1?[...fromSource][0]:null);
+            if(sectorPoints!=null)r.sector_points=sectorPoints;
+            if(h?.points!=null&&h.point_label&&(!sectorLabel||h.points!==sectorPoints)&&
+              !(r.weight_g!=null&&h.points===r.weight_g&&/^(?:punkty za ryby|waga \(wartość źródłowa\))$/i.test(h.point_label))){
+              r.historical_points=h.points;r.historical_point_label=h.point_label;
+            }
+            const scope=placementByEvent.get(e.id)?.get(r.round_key);
+            if(scope?.size===1&&!scope.has('ogólne'))r.placing_scope=[...scope][0];
           }
-          const scope=placementByEvent.get(e.id)?.get(r.round_key);
-          if(scope?.size===1&&!scope.has('ogólne'))r.placing_scope=[...scope][0];
         }
         return send(200,c);
       }

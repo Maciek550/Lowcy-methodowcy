@@ -26,6 +26,7 @@ const id='archive-2026-05-23-halinow-okreg-method', float='archive-2025-10-04-ko
 
  const pid=app.db.prepare("select id from pzw7_players where first_name='Maciej' and last_name='Fabisiak'").get().id;
  const otherId=app.db.prepare("select id from pzw7_players where first_name='Paweł' and last_name='Wilk'").get().id;
+ const szyman='archive-2026-09-11-national-method-feeder-eliminacje';
  const float24='archive-2024-04-27-kobialka-okreg-splawik';
  const ice18='archive-2018-03-03-okreg-podlodowe';
  app.db.prepare('update pzw7_player_results set weight_g=1 where player_id=? and event_id=?').run(pid,id);
@@ -49,6 +50,13 @@ const id='archive-2026-05-23-halinow-okreg-method', float='archive-2025-10-04-ko
   assert.equal((await page.request.post(base+'/api/login',{data:{login:'only.local.test',password:'Va92'}})).status(),200);
   const api=await page.request.get(base+'/api/me');assert.equal(api.headers()['cache-control'],'no-store');
   const data=await api.json();assert(!('account_id' in data.profile));
+  const qualifier=data.history.find(e=>e.id===szyman);
+  assert.equal(qualifier.event_date,'2026-09-11');
+  assert.equal(qualifier.venue,'Zalew Szymanowice – Klimontów');
+  assert.match(qualifier.source_url,/gks\.pzw\.pl\/.*wydruk-koncowy\.pdf$/);
+  assert.deepEqual(qualifier.results.map(r=>[r.round_key,r.placing,r.placing_scope??null,r.station??null,r.weight_g,r.sector_points]),[
+    ['T1',8,'sektor','B-4',1200,8],['T2',5,'sektor','B-7',2760,5],['T3',3,'sektor','A-2',3020,3],['overall',11,null,null,6980,16]]);
+  assert(!otherCard.history.some(e=>e.id===szyman));
   assert.deepEqual(data.history.find(e=>e.id===id).results.map(r=>[r.placing,r.weight_g,r.sector_points]),[[32,8500,5]]);
   assert.deepEqual(data.history.find(e=>e.id===float24).results.map(r=>[r.round_key,r.placing,r.weight_g,r.placing_scope??null,r.sector_points]),
     [['T1',4,1400,'podsektor',4],['T2',5,1020,'podsektor',5],['overall',25,2420,null,9]]);
@@ -58,6 +66,12 @@ const id='archive-2026-05-23-halinow-okreg-method', float='archive-2025-10-04-ko
     [['T1',18,22710,3],['T2',8,31995,2],['overall',7,54705,5]]);
   const r=data.history.find(e=>e.id===float).results[0];assert.equal(r.weight_g,null);assert.equal(r.historical_points,4990);
   await page.goto(base);await page.locator('[data-view=profile]').click();
+  const szymanowice=page.locator('.card').filter({has:page.getByRole('heading',{name:/Kwalifikacje do Grand Prix Polski 2027/})});
+  await szymanowice.getByText('Method Feeder · Zalew Szymanowice – Klimontów',{exact:true}).waitFor();
+  await szymanowice.getByRole('columnheader',{name:'Stanowisko',exact:true}).waitFor();
+  await szymanowice.getByRole('cell',{name:'8 + 5 + 3 = 16',exact:true}).waitFor();
+  await szymanowice.getByRole('cell',{name:'B-4',exact:true}).waitFor();
+  assert.equal(await szymanowice.getByRole('link',{name:'Źródło wyników'}).getAttribute('href'),qualifier.source_url);
   const may=page.locator('.card').filter({has:page.getByRole('heading',{name:/23\.05\.2026.*Halinów/})});await may.getByRole('cell',{name:/8\s?500 g/}).waitFor();await may.getByRole('columnheader',{name:'Waga',exact:true}).waitFor();
   const halinow=page.locator('.card').filter({has:page.getByRole('heading',{name:/27\.06\.2026.*Halinów/})});
   await halinow.getByRole('cell',{name:'3 + 2 = 5',exact:true}).waitFor();

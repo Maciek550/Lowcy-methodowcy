@@ -314,8 +314,9 @@ async function profileView(seq){
   for(const e of c.history){
     const showPoints=e.results.some(r=>r.historical_points!=null&&r.historical_point_label);
     const showSector=e.results.some(r=>Number.isFinite(r.sector_points));
+    const showStation=e.results.some(r=>r.station);
     const showWeight=(!showPoints&&!showSector)||e.results.some(r=>r.weight_g!=null);
-    const headers=['Tura','Miejsce',...(showSector?['Pkt sektorowe']:[]),...(showWeight?['Waga']:[]),...(showPoints?['Wynik wg protokołu']:[])];
+    const headers=['Tura','Miejsce',...(showStation?['Stanowisko']:[]),...(showSector?['Pkt sektorowe']:[]),...(showWeight?['Waga']:[]),...(showPoints?['Wynik wg protokołu']:[])];
     const ordered=[...e.results].sort((a,b)=>(a.round_key==='overall')-(b.round_key==='overall')||a.round_key.localeCompare(b.round_key,'pl',{numeric:true}));
     const rounds=ordered.filter(r=>r.round_key!=='overall');
     const fmt=v=>new Intl.NumberFormat('pl-PL').format(v);
@@ -329,15 +330,17 @@ async function profileView(seq){
       return fmt(r.sector_points);
     }
     const rows=ordered.map(r=>[r.round_key==='overall'?'Końcowa':r.round_key.replace(/^T(\d+)$/i,'Tura $1'),r.placing,
-      ...(showSector?[sectorValue(r)]:[]),...(showWeight?[weight(r.weight_g)]:[]),...(showPoints?[r.historical_points!=null&&r.historical_point_label?
+      ...(showStation?[r.station||'—']:[]),...(showSector?[sectorValue(r)]:[]),...(showWeight?[weight(r.weight_g)]:[]),...(showPoints?[r.historical_points!=null&&r.historical_point_label?
         r.historical_point_label+': '+fmt(r.historical_points):'—']:[])]);
     const grid=table(headers,rows);
     const body=grid.querySelector('tbody');
     for(const [i,r] of ordered.entries())if(body&&r.placing_scope){
       body.rows[i].cells[1].append(n('small',' ('+r.placing_scope+')'));
     }
-    const detail=e.registration_status?e.discipline+' · '+label(e.registration_status):e.discipline;
-    main.append(box('card',heading(eventName(e),'h3'),info(detail),grid));
+    const detail=[e.discipline,e.venue,e.registration_status?label(e.registration_status):null].filter(Boolean).join(' · ');
+    const source=typeof e.source_url==='string'&&/^https?:\/\//i.test(e.source_url)?e.source_url:null;
+    main.append(box('card',heading(eventName(e),'h3'),info(detail),grid,
+      ...(source?[n('a','Źródło wyników',{href:source,target:'_blank',rel:'noopener noreferrer'})]:[])));
   }
   if(!c.history.length)main.append(empty('Brak historii.'));
   if(c.historical_gp?.length)main.append(heading('Klasyfikacje roczne GPx','h3'),table(['Sezon','Dyscyplina','Kategoria','Miejsce / Lp.','Punkty'],c.historical_gp.map(x=>[x.year,x.discipline,x.category,x.placing,x.points])));
