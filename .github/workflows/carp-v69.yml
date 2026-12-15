@@ -2054,8 +2054,11 @@ jobs:
           .home-layout .net-tile .v69-net-line .v69-slash {{font-size:.85em;opacity:.8;flex:none}}
           .home-layout .net-tile .v52-free {{line-height:1.12}}
           @media(min-height:651px) {{
-            .home-layout .home-center .v38-timer-head button {{min-height:{top}px}}
-            .home-layout .home-center .v38-timer-actions button {{min-height:{action}px}}
+            .home-layout .home-center .v38-timer-head button {{min-height:24px}}
+            body:not(.big) .home-layout .home-center .v38-timer .digits {{font-size:clamp(25px,min(15vw,{top}cqh),100px)}}
+            body:not(.big) .home-layout .home-center .v38-timer-actions button {{min-height:clamp(30px,{action}cqh,60px)}}
+            .big .home-layout .home-center .v38-timer-actions button {{min-height:30px}}
+            .big .home-layout .home-center .v38-timer .digits {{font-size:clamp(30px,min(17vw,40cqh),120px)}}
           }}
           @media(min-height:601px) and (max-height:650px) {{
             .home-layout .home-center .v38-timer-actions button {{min-height:32px}}
@@ -2103,7 +2106,7 @@ jobs:
               expect(p.locator('.net-tile[data-net=left] .v69-net-line')).to_have_text('5 kg/1 szt.')
               assert p.evaluate('state.timers[0].running')
               winner=None
-              for action,top,pad in [(42,28,2),(40,28,2),(38,27,2),(36,26,2),(34,25,2),(36,26,1)]:
+              for action,top,pad in [(35,34,2),(34,34,2),(33,34,2),(35,33,2),(34,33,2),(32,34,2),(33,33,1)]:
                   style=p.add_style_tag(content=rules(action,top,pad));ok=True;improved=0
                   for w,h in sizes:
                       p.set_viewport_size({'width':w,'height':h})
