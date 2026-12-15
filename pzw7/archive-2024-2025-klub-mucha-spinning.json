@@ -6811,7 +6811,7 @@
       "venue": "Orzyc – Szelków",
       "gp": false,
       "source_url": "https://ompzw.pl/files/filesfile/1/file-8008.pdf",
-      "note": "Ośmiu zawodników Koła nr 7 z jednej rozegranej tury, w tym Jarosław Wierzbowski zapisany w drużynie WTP. Zachowano remisy i status NK.",
+      "note": "Ośmiu zawodników Koła nr 7 z jednej rozegranej tury, w tym Jarosław Wierzbowski zapisany w drużynie WTP. Zachowano remisy i status NK. Data według protokołu, mimo literówki w indeksie wyników.",
       "sections": [
         {
           "label": "Klasyfikacja końcowa – reprezentanci Koła 7",
@@ -6995,6 +6995,14 @@
               ]
             }
           ]
+        }
+      ],
+      "verifiedExistingProfileAliases": [
+        {
+          "first_name": "Andrei",
+          "last_name": "Anppilau",
+          "canonical_first_name": "Andrei",
+          "canonical_last_name": "Anpilau"
         }
       ]
     },

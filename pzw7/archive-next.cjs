@@ -297,6 +297,10 @@ const flyDistrict23Completions=require('./archive-2024-2025-klub-mucha-spinning.
 function completeMarineProtocol(db,store,e,protocol,expectedRows){
  const assert=require('node:assert/strict');
  const {id}=protocol, migration=id+'-complete-protocol-v1',legacy=e.sections;
+ const sameExistingProfile=(actual,expected)=>
+  actual.first_name===expected.first_name&&actual.last_name===expected.last_name||
+  protocol.verifiedExistingProfileAliases?.some(x=>x.first_name===expected.first_name&&x.last_name===expected.last_name&&
+    x.canonical_first_name===actual.first_name&&x.canonical_last_name===actual.last_name);
  const patch=confirmedRows(e);
  if(patch.length&&addConfirmedNameResults(db,store,e)!=='installed')return 'marine-protocol-confirmed-conflict';
  const expected=legacy.flatMap((t,i)=>[...t.rows,...patch.filter(x=>x[0]===i).map(([,name,source,round_key,placing,weight_g,points,unit,cells])=>{
@@ -319,7 +323,7 @@ function completeMarineProtocol(db,store,e,protocol,expectedRows){
    prior.length!==expected.length||get('SELECT count(*) n FROM pzw7_player_results WHERE event_id=?',id).n!==prior.length||
    !prior.every((r,i)=>{
     const {r:l,i:section,j:seq}=expected[i];return r.section_seq===section&&r.seq===seq&&r.cells_json===JSON.stringify(l.cells)&&r.source_ref===e.source_url&&
-    r.first_name===l.first_name&&r.last_name===l.last_name&&r.round_key===l.round_key&&r.placing===l.placing&&r.weight_g===l.weight_g&&
+    sameExistingProfile(r,l)&&r.round_key===l.round_key&&r.placing===l.placing&&r.weight_g===l.weight_g&&
     r.points===l.points&&r.point_label===l.point_label&&r.note===l.note&&r.source_name===l.source;
    }))throw Error('marine-protocol-legacy-conflict');
   run('DELETE FROM pzw7_archive_section_rows WHERE event_id=?',id);
@@ -327,7 +331,8 @@ function completeMarineProtocol(db,store,e,protocol,expectedRows){
   for(const [i,t] of protocol.sections.entries()){
    run('INSERT INTO pzw7_archive_sections VALUES(?,?,?,?)',id,i,t.label,JSON.stringify(t.headers));
    for(const [j,r] of t.rows.entries()){
-    const players=all('SELECT id FROM pzw7_players WHERE first_name=? AND last_name=?',r.first_name,r.last_name);
+    const preserved=prior.find(x=>x.round_key===r.round_key&&sameExistingProfile(x,r));
+    const players=preserved?[{id:preserved.player_id}]:all('SELECT id FROM pzw7_players WHERE first_name=? AND last_name=?',r.first_name,r.last_name);
     // Only a named, documented archival competitor may receive a new unlinked
     // historical card; an existing name variant must still be reviewed.
     if(!players.length&&protocol.verifiedNewProfiles?.some(([first,last])=>first===r.first_name&&last===r.last_name)&&

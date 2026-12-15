@@ -50,6 +50,26 @@ for(let i=0;i<2;i++){
  assert.deepEqual(app.db.prepare('PRAGMA foreign_key_check').all(),[]);
  app.db.close();app=null;
 }
+// Production has already corrected Andrei's profile alias on this event.
+const flyCompletions=require('./archive-2024-2025-klub-mucha-spinning.json').flyDistrict23Completions;
+const orzycLegacyId='archive-2024-06-23-okreg-mucha';
+const indexToRestore=flyCompletions.findIndex(e=>e.id===orzycLegacyId);
+assert(indexToRestore>=0);
+const orzycUpgradeOpts={...opts,dbFile:path.join(dir,'orzyc-existing-profile-db')};
+const [orzycCompletion]=flyCompletions.splice(indexToRestore,1);
+let andreiBefore;
+try{
+ app=createApp(orzycUpgradeOpts);
+ andreiBefore=app.db.prepare("SELECT r.* FROM pzw7_player_results r JOIN pzw7_players p ON p.id=r.player_id WHERE r.event_id=? AND p.first_name='Andrei' AND p.last_name='Anpilau'").get(orzycLegacyId);
+ assert(andreiBefore); app.db.close();app=null;
+}finally{flyCompletions.splice(indexToRestore,0,orzycCompletion);}
+for(let i=0;i<2;i++){
+ app=createApp(orzycUpgradeOpts);
+ assert.deepEqual(app.db.prepare('SELECT * FROM pzw7_player_results WHERE event_id=? AND player_id=?').get(orzycLegacyId,andreiBefore.player_id),andreiBefore);
+ assert.equal(app.db.prepare("SELECT r.placing FROM pzw7_player_results r JOIN pzw7_players p ON p.id=r.player_id WHERE r.event_id=? AND p.first_name='Jarosław' AND p.last_name='Wierzbowski'").get(orzycLegacyId).placing,7);
+ assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results WHERE event_id=?').get(orzycLegacyId).n,8);
+ app.db.close();app=null;
+}
 app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,10271);
 assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rank_only_rows').get().n,48);
 assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results WHERE placing=20.5').get().n,5);
