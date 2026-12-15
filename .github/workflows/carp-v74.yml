@@ -2062,7 +2062,7 @@ jobs:
                   assert call(admin,'event',{'name':name,'start':start,'end':end,'signals':signals}).ok
               p=admin.new_page();q=ctx.new_page();errors=[]
               for page in [p,q]:page.on('pageerror',lambda e:errors.append(str(e)));page.goto(root);expect(page).to_have_title("Carp O'CLOCK V73")
-              def manage(page):page.locator("nav button:has-text('Zarządzaj')").tap()
+              def manage(page):page.locator("nav [data-tab=events]").tap()
               manage(p)
               print('BASE V73',p.locator('main').inner_text()[:2500])
               js=Path('public/app.js');s=js.read_text()
@@ -2096,7 +2096,7 @@ jobs:
                   const schedule=signals.length?'<details class="v74-schedule"><summary>Harmonogram · '+signals.length+' sygnałów</summary>'+signals.map(q=>'<div class="v74-signal"><time>'+esc(date(q.at))+'</time><span>'+esc(q.label)+'</span></div>').join('')+'</details>':'';
                   return '<article class="v74-event" data-v74-id="'+esc(e.id)+'" data-phase="'+phase+'" data-selected="'+chosen+'"><div class="v74-event-top"><strong>'+esc(e.name)+'</strong><span class="v74-phase">'+v74PhaseLabel(phase)+'</span></div><p class="v74-period">'+esc(v74Period(e))+'</p>'+schedule+'<div class="v74-actions"><button type="button" class="v74-join" data-action="selectevent" data-id="'+esc(e.id)+'" aria-pressed="'+chosen+'" '+((finished||chosen)?'disabled':'')+'><span class="v74-radio" aria-hidden="true"></span><span class="v74-join-label">'+title+'</span></button>'+(admin?'<button type="button" data-action="editevent" data-id="'+esc(e.id)+'">Edytuj</button><button type="button" class="v74-delete" data-action="delevent" data-id="'+esc(e.id)+'">Usuń</button>':'')+'</div></article>';
                 };
-                return '<section class="panel v74-events"><div class="between"><h1>Zarządzaj</h1>'+(admin?'<button data-action="addevent" class="primary">＋ Zawody</button>':'')+'</div>'+(notice?'<div class="status">'+esc(notice)+'</div>':'')+'<div class="v74-current"><small>AKTUALNY TRYB</small><strong>'+esc(current)+'</strong></div><div class="v74-modes">'+v74ModeCard('recreation',recreation,'Łowienie rekreacyjne','Zegar lokalny · bez sygnałów zawodów','autoevent')+v74ModeCard('own',own,'Inne zawody','Mój harmonogram · ustawienia','clocksettings')+'</div><h2 class="v74-heading">Zawody oficjalne</h2><p class="v74-hint">Wybierz zawody, w których uczestniczysz. Wybór nie zeruje Twoich wyników.</p><div class="v74-event-list">'+(sorted.map(card).join('')||'<p>Brak opublikowanych zawodów.</p>')+'</div>'+(user.role==='admin'?'<button data-action="notice" style="margin-top:10px">Komunikat administratora</button>':'')+'<p class="v74-sync">'+(online?'Harmonogram zsynchronizowany':'Harmonogram z pamięci telefonu · offline')+'</p></section>';
+                return '<section class="panel v74-events"><div class="between"><h1>Zarządzaj</h1>'+(admin?'<button data-action="addevent" class="primary">＋ Zawody</button>':'')+'</div>'+(notice?'<div class="status">'+esc(notice)+'</div>':'')+'<div class="v74-current"><small>AKTUALNY TRYB</small><strong>'+esc(current)+'</strong></div><div class="v74-modes">'+v74ModeCard('recreation',recreation,'Łowienie rekreacyjne','Zegar lokalny · bez sygnałów zawodów','autoevent')+v74ModeCard('own',own,'Inne zawody','Mój harmonogram · ustawienia','v74own')+'</div><h2 class="v74-heading">Zawody oficjalne</h2><p class="v74-hint">Wybierz zawody, w których uczestniczysz. Wybór nie zeruje Twoich wyników.</p><div class="v74-event-list">'+(sorted.map(card).join('')||'<p>Brak opublikowanych zawodów.</p>')+'</div>'+(user.role==='admin'?'<button data-action="notice" style="margin-top:10px">Komunikat administratora</button>':'')+'<p class="v74-sync">'+(online?'Harmonogram zsynchronizowany':'Harmonogram z pamięci telefonu · offline')+'</p></section>';
               }
               function v74RefreshPhases(){
                 const panel=document.querySelector('.v74-events');if(!panel)return;
@@ -2114,11 +2114,17 @@ jobs:
               anchor="if(id&&!e)throw Error('Zawody nie są już dostępne.');"
               assert s.count(anchor)==1
               s=s.replace(anchor,anchor+"\n  if(e&&Number(e.end)<=now()&&v53Official()?.id!==e.id)throw Error('Te zawody zostały zakończone.');",1)
+              action="case'clocksettings':if(state&&user&&!user.mustChange)editMainClock();break;"
+              assert s.count(action)==1
+              s=s.replace(action,"case'v74own':if(state&&user&&!user.mustChange){editMainClock();document.querySelector('[data-v64-clock=own]')?.click()}break;"+action,1)
               # Correct literal newline in the current clock editor and hide competition tests in recreation.
               a=s.index('function editMainClock(){');b=s.index('\nfunction v53LegacyUpdateCompetition(){',a);part=s[a:b]
               print('CLOCK SOURCE',part[:7000])
               # Scope to the schedule card rendering, preserve other strings.
               part=part.replace(".join('\\\\n');b.append(detail)",".join('\\n');b.append(detail)")
+              anchor="form.insertBefore(test,submit.closest('.row'));"
+              assert part.count(anchor)==1
+              part=part.replace(anchor,anchor+"\n  const refreshTests=()=>{test.hidden=mode.value==='recreation'};mode.addEventListener('change',refreshTests);refreshTests();")
               s=s[:a]+part+s[b:]
               assert s.count("const VERSION='73'")==1
               js.write_text(s.replace("const VERSION='73'","const VERSION='74'",1))
