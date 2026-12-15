@@ -23624,6 +23624,117 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2026-national-podlodowe-kadra-2025-2026",
+      "event_date": "2026",
+      "title": "Podlodowa klasyfikacja do kadry PZW 2027 – wyniki 2025–2026",
+      "discipline": "Podlodowe",
+      "venue": "Zalew Siemianówka i Zalew Rożnowski",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/uploaded_files/1772082652_1772003837klasyfikacja-2-letnia-do-kadry-pzw.pdf",
+      "note": "Dwuletnia klasyfikacja seniorów do kadry na 2027 r. Pokazano tylko zawodników Koła nr 7, z miejscami ogólnopolskimi zachowanymi z protokołu. To oddzielna klasyfikacja, nie klasyfikacja mistrzostw Polski ani GPx Koła.",
+      "sections": [
+        {
+          "label": "Klasyfikacja do kadry PZW 2027 – zawodnicy Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Wynik 2025 [g]",
+            "Pkt sektorowe 2025",
+            "Wynik 2026 [g]",
+            "Pkt sektorowe 2026",
+            "Łączna waga [g]",
+            "Łączne pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "PYKAŁO RAFAŁ",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": 8550,
+              "points": 29.0,
+              "point_label": "Łączne punkty sektorowe do kadry",
+              "note": "",
+              "cells": [
+                "2",
+                "Rafał Pykało",
+                "4850",
+                "6",
+                "3700",
+                "23",
+                "8550",
+                "29"
+              ]
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "MIŁOŃSKI KAMIL",
+              "round_key": "overall",
+              "placing": 7,
+              "weight_g": 7855,
+              "points": 39.0,
+              "point_label": "Łączne punkty sektorowe do kadry",
+              "note": "",
+              "cells": [
+                "7",
+                "Kamil Miłoński",
+                "5715",
+                "8",
+                "2140",
+                "31",
+                "7855",
+                "39"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK MACIEJ",
+              "round_key": "overall",
+              "placing": 22,
+              "weight_g": 5560,
+              "points": 59.0,
+              "point_label": "Łączne punkty sektorowe do kadry",
+              "note": "",
+              "cells": [
+                "22",
+                "Maciej Fabisiak",
+                "3135",
+                "14",
+                "2425",
+                "45",
+                "5560",
+                "59"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "SKWARSKI SEBASTIAN",
+              "round_key": "overall",
+              "placing": 84,
+              "weight_g": 45,
+              "points": 123.0,
+              "point_label": "Łączne punkty sektorowe do kadry",
+              "note": "",
+              "cells": [
+                "84",
+                "Sebastian Skwarski",
+                "0",
+                "44",
+                "45",
+                "79",
+                "45",
+                "123"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
