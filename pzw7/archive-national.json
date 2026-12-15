@@ -24187,6 +24187,150 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2017-04-22-national-splawik-mp-wykrot",
+      "event_date": "2017-04-22",
+      "title": "Spławikowe Mistrzostwa Polski osób z niepełnosprawnością narządu ruchu – Wykrot (22–23.04.2017)",
+      "discipline": "Spławik",
+      "venue": "Zalew Wykrot",
+      "gp": false,
+      "source_url": "https://pzw7.ompzw.pl/files/filesfile/1/file-3541.pdf",
+      "note": "Oficjalny protokół kategorii OPEN. Pokazano tylko zawodnika Koła nr 7, którego udział potwierdza relacja Klubu: https://pzw7.ompzw.pl/artykul/2017-relacja-z-splawikowych-mistrzostw-polski-osob-niepelnosprawnych-wykrot-22-23-04-2017r. Miejsca w turach są miejscami indywidualnymi OPEN; punkty sektorowe wykazano osobno.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa OPEN – zawodnik Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Waga z dwóch tur [g]",
+            "Suma punktów sektorowych",
+            "Najwyższa waga tury [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Krzysztof",
+              "last_name": "Sikorski",
+              "source": "Krzysztof SIKORSKI",
+              "round_key": "overall",
+              "placing": 12,
+              "weight_g": 1020,
+              "points": 13,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "12",
+                "Krzysztof Sikorski",
+                "1020",
+                "13",
+                "765"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wynik OPEN zawodnika Koła nr 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Stanowisko",
+            "Miejsce i punkty w sektorze",
+            "Waga [g]",
+            "Punkty karne"
+          ],
+          "rows": [
+            {
+              "first_name": "Krzysztof",
+              "last_name": "Sikorski",
+              "source": "Krzysztof SIKORSKI",
+              "round_key": "T1",
+              "placing": 11,
+              "weight_g": 765,
+              "points": 6,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "11",
+                "Krzysztof Sikorski",
+                "B-2",
+                "6",
+                "765",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wynik OPEN zawodnika Koła nr 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Stanowisko",
+            "Miejsce i punkty w sektorze",
+            "Waga [g]",
+            "Punkty karne"
+          ],
+          "rows": [
+            {
+              "first_name": "Krzysztof",
+              "last_name": "Sikorski",
+              "source": "Krzysztof SIKORSKI",
+              "round_key": "T2",
+              "placing": 13,
+              "weight_g": 255,
+              "points": 7,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "13",
+                "Krzysztof Sikorski",
+                "B-8",
+                "7",
+                "255",
+                "0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2010-08-28-national-morskie-darlowska-plaza",
+      "event_date": "2010-08-28",
+      "title": "Darłowska Plaża – ogólnopolskie zawody surfcastingowe (28–29.08.2010)",
+      "discipline": "Morskie",
+      "venue": "Plaża wschodnia w Darłówku",
+      "gp": false,
+      "source_url": "https://archiwum.darlowo.pl/gazeta/201005.pdf#page=4",
+      "note": "Wynik z relacji wydanej przez miasto Darłowo i potwierdzony w wykazie osiągnięć zawodnika: https://pzw7.ompzw.pl/artykul/piotr-kozak. Relacja wymienia Piotra Kozaka z Warszawy, nie podaje nazwy drużyny ani koła na te zawody. W kolumnie z wagą pokazano rybę opisaną w źródle, nie sumę połowu.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – wynik Piotra Kozaka",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Waga zwycięskiego leszcza [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr Kozak",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Relacja podaje wagę zwycięskiego leszcza, nie podaje sumy połowu.",
+              "cells": [
+                "1",
+                "Piotr Kozak",
+                "1740"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "teamKadra2025Rows": [
