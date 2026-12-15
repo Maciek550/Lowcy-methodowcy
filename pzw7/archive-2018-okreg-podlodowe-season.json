@@ -1,0 +1,445 @@
+{
+  "events": [
+    {
+      "id": "archive-2018-okreg-podlodowe-klasyfikacja-sezonu",
+      "event_date": "2018",
+      "title": "Podlodowe Grand Prix Okręgu Mazowieckiego 2018 – klasyfikacja sezonu",
+      "discipline": "Podlodowe",
+      "venue": "",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-4114.pdf",
+      "gp": false,
+      "note": "Klasyfikacja sezonu według Okręgu, bez przeliczania. W kolumnach tur: waga w gramach / miejsce w sektorze. W druku sezonu przy Janie Frąckiewiczu (zapis „FRONCKIEWICZ Jan”) jest 35 g i brak wag z 4 marca. Osobny protokół z 4 marca podaje 765 g. Zachowano obie wersje źródłowe.",
+      "sections": [
+        {
+          "label": "Klasyfikacja indywidualna sezonu – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Drużyna",
+            "03.03 · I tura",
+            "03.03 · II tura",
+            "04.03 · I tura",
+            "04.03 · II tura",
+            "Waga [g]",
+            "Suma miejsc sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": 4795,
+              "points": 5.0,
+              "point_label": "Suma miejsc sektorowych",
+              "note": "",
+              "cells": [
+                "1",
+                "Maciej Fabisiak",
+                "Koło 7 Warszawa Ochota IId",
+                "865 / 1,0",
+                "1005 / 2,0",
+                "1395 / 1,0",
+                "1530 / 1,0",
+                "4795",
+                "5,0"
+              ]
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "MIŁOŃSKI Kamil",
+              "round_key": "overall",
+              "placing": 7,
+              "weight_g": 2220,
+              "points": 19.0,
+              "point_label": "Suma miejsc sektorowych",
+              "note": "",
+              "cells": [
+                "7",
+                "Kamil Miłoński",
+                "Koło 7 Warszawa Ochota IId",
+                "845 / 2,0",
+                "445 / 5,0",
+                "295 / 8,0",
+                "635 / 4,0",
+                "2220",
+                "19,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "overall",
+              "placing": 10,
+              "weight_g": 1660,
+              "points": 27.0,
+              "point_label": "Suma miejsc sektorowych",
+              "note": "",
+              "cells": [
+                "10",
+                "Piotr Kozak",
+                "Koło 7 Warszawa Ochota Id",
+                "375 / 5,0",
+                "660 / 4,0",
+                "205 / 14,0",
+                "420 / 4,0",
+                "1660",
+                "27,0"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Wilk",
+              "source": "WILK Paweł",
+              "round_key": "overall",
+              "placing": 14,
+              "weight_g": 2130,
+              "points": 31.0,
+              "point_label": "Suma miejsc sektorowych",
+              "note": "",
+              "cells": [
+                "14",
+                "Paweł Wilk",
+                "Koło 7 Warszawa Ochota Id",
+                "400 / 9,0",
+                "400 / 11,0",
+                "715 / 6,0",
+                "615 / 5,0",
+                "2130",
+                "31,0"
+              ]
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "PYKAŁO Rafał",
+              "round_key": "overall",
+              "placing": 24,
+              "weight_g": 1190,
+              "points": 40.0,
+              "point_label": "Suma miejsc sektorowych",
+              "note": "",
+              "cells": [
+                "24",
+                "Rafał Pykało",
+                "Koło 7 Warszawa Ochota IId",
+                "310 / 13,0",
+                "320 / 9,0",
+                "210 / 13,0",
+                "350 / 5,0",
+                "1190",
+                "40,0"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRONCKIEWICZ Jan",
+              "round_key": "overall",
+              "placing": 78,
+              "weight_g": 35,
+              "points": 86.5,
+              "point_label": "Suma miejsc sektorowych",
+              "note": "Wydruk sezonu nie uwzględnia wag z protokołu 4 marca.",
+              "cells": [
+                "78",
+                "Jan Frąckiewicz",
+                "Koło 7 Warszawa Ochota Id",
+                "35 / 23,0",
+                "— / 25,5",
+                "— / 19,0",
+                "— / 19,0",
+                "35",
+                "86,5"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Czarnocki",
+              "source": "CZARNOCKI Marcin",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 91.0,
+              "point_label": "Suma miejsc sektorowych",
+              "note": "NK według protokołu",
+              "cells": [
+                "NK",
+                "Marcin Czarnocki",
+                "Koło 7 Warszawa Ochota",
+                "— / 28,0",
+                "— / 25,0",
+                "— / 19,0",
+                "— / 19,0",
+                "—",
+                "91,0"
+              ]
+            }
+          ]
+        }
+      ],
+      "open_sections": [
+        {
+          "label": "Klasyfikacja drużynowa sezonu",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "03.03 · waga [g]",
+            "03.03 · miejsca w sektorach",
+            "03.03 · miejsce drużyny",
+            "04.03 · waga [g]",
+            "04.03 · miejsca w sektorach",
+            "04.03 · miejsce drużyny",
+            "Waga [g]",
+            "Suma miejsc sektorowych",
+            "Suma miejsc drużyny"
+          ],
+          "rows": [
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Koło 7 Warszawa Ochota IId",
+                "3790",
+                "32,0",
+                "2,0",
+                "4415",
+                "32,0",
+                "1,0",
+                "8205",
+                "64,0",
+                "3,0"
+              ]
+            },
+            {
+              "placing": 6,
+              "player_id": null,
+              "cells": [
+                "6",
+                "Koło 7 Warszawa Ochota Id",
+                "1870",
+                "77,5",
+                "9,0",
+                "2720",
+                "49,5",
+                "6,0",
+                "4590",
+                "127,0",
+                "15,0"
+              ]
+            }
+          ],
+          "source_url": "https://ompzw.pl/files/filesfile/1/file-4114.pdf#page=6"
+        }
+      ]
+    }
+  ],
+  "teamProjections": {
+    "archive-2018-03-03-okreg-podlodowe": [
+      {
+        "label": "Klasyfikacja końcowa – wyniki drużynowe",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Waga [g]",
+          "Suma miejsc sektorowych",
+          "Największa waga w II turze [g]"
+        ],
+        "rows": [
+          {
+            "placing": 2,
+            "player_id": null,
+            "cells": [
+              "2",
+              "Koło 7 Warszawa Ochota IId",
+              "3790",
+              "32,0",
+              "1005"
+            ]
+          },
+          {
+            "placing": 9,
+            "player_id": null,
+            "cells": [
+              "9",
+              "Koło 7 Warszawa Ochota Id",
+              "1870",
+              "77,5",
+              "660"
+            ]
+          }
+        ],
+        "source_url": "https://ompzw.pl/files/filesfile/1/file-4112.pdf#page=21"
+      },
+      {
+        "label": "Tura 1 – wyniki drużynowe",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Waga [g]",
+          "Suma miejsc sektorowych"
+        ],
+        "rows": [
+          {
+            "placing": 3,
+            "player_id": null,
+            "cells": [
+              "3",
+              "Koło 7 Warszawa Ochota IId",
+              "2020",
+              "16,0"
+            ]
+          },
+          {
+            "placing": 9,
+            "player_id": null,
+            "cells": [
+              "9",
+              "Koło 7 Warszawa Ochota Id",
+              "810",
+              "37,0"
+            ]
+          }
+        ],
+        "source_url": "https://ompzw.pl/files/filesfile/1/file-4112.pdf#page=7"
+      },
+      {
+        "label": "Tura 2 – wyniki drużynowe",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Waga [g]",
+          "Suma miejsc sektorowych"
+        ],
+        "rows": [
+          {
+            "placing": 2,
+            "player_id": null,
+            "cells": [
+              "2",
+              "Koło 7 Warszawa Ochota IId",
+              "1770",
+              "16,0"
+            ]
+          },
+          {
+            "placing": 11,
+            "player_id": null,
+            "cells": [
+              "11",
+              "Koło 7 Warszawa Ochota Id",
+              "1060",
+              "40,5"
+            ]
+          }
+        ],
+        "source_url": "https://ompzw.pl/files/filesfile/1/file-4112.pdf#page=16"
+      }
+    ],
+    "archive-2018-03-04-okreg-podlodowe": [
+      {
+        "label": "Klasyfikacja końcowa – wyniki drużynowe",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Waga [g]",
+          "Suma miejsc sektorowych",
+          "Największa waga w II turze [g]"
+        ],
+        "rows": [
+          {
+            "placing": 1,
+            "player_id": null,
+            "cells": [
+              "1",
+              "Koło 7 Warszawa Ochota IId",
+              "4415",
+              "32,0",
+              "1530"
+            ]
+          },
+          {
+            "placing": 6,
+            "player_id": null,
+            "cells": [
+              "6",
+              "Koło 7 Warszawa Ochota Id",
+              "2720",
+              "49,5",
+              "615"
+            ]
+          }
+        ],
+        "source_url": "https://ompzw.pl/files/filesfile/1/file-4113.pdf#page=19"
+      },
+      {
+        "label": "Tura 1 – wyniki drużynowe",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Waga [g]",
+          "Suma miejsc sektorowych"
+        ],
+        "rows": [
+          {
+            "placing": 6,
+            "player_id": null,
+            "cells": [
+              "6",
+              "Koło 7 Warszawa Ochota IId",
+              "1900",
+              "22,0"
+            ]
+          },
+          {
+            "placing": 9,
+            "player_id": null,
+            "cells": [
+              "9",
+              "Koło 7 Warszawa Ochota Id",
+              "1145",
+              "31,5"
+            ]
+          }
+        ],
+        "source_url": "https://ompzw.pl/files/filesfile/1/file-4113.pdf#page=6"
+      },
+      {
+        "label": "Tura 2 – wyniki drużynowe",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Waga [g]",
+          "Suma miejsc sektorowych"
+        ],
+        "rows": [
+          {
+            "placing": 1,
+            "player_id": null,
+            "cells": [
+              "1",
+              "Koło 7 Warszawa Ochota IId",
+              "2515",
+              "10,0"
+            ]
+          },
+          {
+            "placing": 2,
+            "player_id": null,
+            "cells": [
+              "2",
+              "Koło 7 Warszawa Ochota Id",
+              "1575",
+              "18,0"
+            ]
+          }
+        ],
+        "source_url": "https://ompzw.pl/files/filesfile/1/file-4113.pdf#page=14"
+      }
+    ]
+  }
+}
