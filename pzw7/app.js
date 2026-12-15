@@ -62,21 +62,25 @@ function form(fields,submit,onSubmit){
 }
 function table(headers,rows,playerIndex=-1,placements=null){
   if(!rows.length)return empty('Brak danych.');
-  const isPlaceHeader=x=>/^(?:zajęte miejsce|miejsce(?: (?:końcowe|ogólne|w zawodach|grand prix|w sektorze|w podsektorze|w turze|teamu))?)$/i.test(x);
-  if(playerIndex>=0&&!headers.some(isPlaceHeader)){
+  function placeHeaderPriority(header){
+    const x=header.trim().toLocaleLowerCase('pl');
+    if(/^(?:zajęte miejsce|miejsce (?:końcowe|ogólne|w zawodach|grand prix|w klasyfikacji łącznej|indywidualne|w kole|w metodzie|w drużynie))$/.test(x))return 3;
+    if(/^(?:miejsce|miejsce w okręgu)$/.test(x))return 2;
+    return /^miejsce (?:sektorowe|w sektorze|w podsektorze|w turze|teamu|pkt\. ujemne)$/.test(x)?1:0;
+  }
+  if(playerIndex>=0&&!headers.some(placeHeaderPriority)){
     headers=['Miejsce',...headers];
     rows=rows.map((row,i)=>[placements?.[i]??'—',...row]);
     playerIndex++;
   }
   const result=playerIndex>=0&&headers.includes('Zawodnik');
-  const placeValue=v=>{const s=String(v??'').trim().replace(/\.$/,'').toUpperCase();return ({I:1,II:2,III:3}[s]||(/^\d+$/.test(s)?Number(s):0));};
+  const placeValue=v=>{const s=String(v??'').trim().replace(/\.$/,'').toUpperCase();return ({I:1,II:2,III:3}[s]||(/^\d+(?:[,.]0+)?$/.test(s)?Number(s.replace(',','.')):0));};
   const nameIndex=headers.findIndex(x=>/^(?:zawodnik|nazwisko(?: i imię(?: zawodnika)?)?|imię(?: i)? nazwisko|zawodowcy|amatorzy|juniorzy)$/i.test(x));
-  const placeHeaders=headers.map((x,i)=>({i,priority:/^(?:zajęte miejsce|miejsce (?:końcowe|ogólne|w zawodach|grand prix))$/i.test(x)?3:/^miejsce$/i.test(x)?2:/^miejsce (?:w sektorze|w podsektorze|w turze|teamu|pkt\. ujemne)$/i.test(x)?1:0})).filter(x=>x.priority);
+  const placeHeaders=headers.map((x,i)=>({i,priority:placeHeaderPriority(x)})).filter(x=>x.priority);
   // Only use a column whose values agree with recorded places, never row order.
   const matches=i=>placements?rows.reduce((n,r,j)=>n+(placements[j]!=null&&placeValue(r[i])===placements[j]?1:0),0):0;
   placeHeaders.sort((a,b)=>matches(b.i)-matches(a.i)||b.priority-a.priority||a.i-b.i);
-  const ordinalIndex=headers.findIndex(x=>/^l\.?p\.?$/i.test(x));
-  const rankIndex=placeHeaders[0]?.i??(placements&&ordinalIndex>=0&&matches(ordinalIndex)>0?ordinalIndex:-1);
+  const rankIndex=placeHeaders[0]?.i??-1;
   const numeric=x=>/^(?:Lp\.|Miejsce(?: |$)|Waga|Punkty|Grand Prix|Suma|Pkt|Sztuk|Stanowisko|Nr startowy|Wynik|Najdłuższa ryba|Długość|Ilość ryb|Premia czas|MIN1|T[12] (?:pkt|waga|szt\.|punkty|miejsce|największa ryba)|\d+$)/i.test(x);
   const t=n('table',null,{class:result?'ranking-table':null}),h=n('thead'),tr=n('tr');
   const columnClass=i=>i===nameIndex?'rank-name':i===rankIndex?'rank-place':numeric(headers[i])?'rank-num':'';

@@ -1230,6 +1230,34 @@ for(const [id,expected,extra] of [
 }
 const sea15=await get('/api/results?event=archive-2015-05-07-national-morskie');
 assert.equal(sea15.event.scope,'national');assert.deepEqual(sea15.sections[0].rows.map(r=>r.placing),[19,21,22,33,84,86]);
+for(const width of [1280,390]){
+  await page.setViewportSize({width,height:800});
+  for(const [id,year,discipline,scope,firstColumnName] of [
+    ['archive-2026-06-20-halinow-mk-method','2026','Method feeder','club','Miejsce sektorowe'],
+    ['archive-2024-04-28-orzyc-mucha-klub','2024','Mucha','club','Miejsce w Kole'],
+    ['archive-2024-11-23-spinning-kontra-mucha','2024','Pstrągi','club','Miejsce w klasyfikacji łącznej'],
+    ['archive-2012-03-31-petla-miedzykolowe','2012','Spławik','club','Miejsce indywidualne']
+  ]){
+    const v=await get('/api/results?event='+id),src=v.interclub_sections||v.sections;
+    await page.goto(base);
+    await page.getByRole('button',{name:/^Wyniki 2009-\d{4}$/}).click();
+    await page.locator('select[name=scope]').selectOption(scope);
+    await page.locator('select[name=year]').selectOption(year);
+    await page.locator('select[name=discipline]').selectOption(discipline);
+    await page.locator('button[data-result-id="'+id+'"]').click();
+    for(const sec of src){
+      const shown=page.locator('.result-section').filter({has:page.getByRole('heading',{name:sec.label,exact:true})});
+      await shown.waitFor();
+      assert.deepEqual(await shown.locator('th').allTextContents(),sec.headers,id+' '+sec.label);
+      assert.equal(await shown.locator('tbody tr').count(),sec.rows.length);
+    }
+    const primary=page.locator('th.rank-place').filter({hasText:firstColumnName});
+    assert(await primary.count(),id+' primary column');
+    assert(await page.locator('main td.rank-place .place-medal').count(),id+' existing place receives medal');
+    assert.equal(await page.locator('main td:not(.rank-place) .place-medal').count(),0,id+' no extra badge');
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),id+' viewport '+width);
+  }
+}
 for (const width of [634,390]) {
   await page.setViewportSize({width,height:800});
   await page.goto(base);await page.getByRole('button',{name:/^Wyniki 2009-\d{4}$/}).click();
