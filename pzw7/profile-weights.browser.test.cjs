@@ -27,6 +27,7 @@ const id='archive-2026-05-23-halinow-okreg-method', float='archive-2025-10-04-ko
  const pid=app.db.prepare("select id from pzw7_players where first_name='Maciej' and last_name='Fabisiak'").get().id;
  const otherId=app.db.prepare("select id from pzw7_players where first_name='Paweł' and last_name='Wilk'").get().id;
  const float24='archive-2024-04-27-kobialka-okreg-splawik';
+ const ice18='archive-2018-03-03-okreg-podlodowe';
  app.db.prepare('update pzw7_player_results set weight_g=1 where player_id=? and event_id=?').run(pid,id);
  app.db.close();app=setup();assert.deepEqual(weights(),[[3,36485],[32,1],[50,11935]]);
  app.db.prepare('update pzw7_player_results set weight_g=null where player_id=? and event_id=?').run(pid,id);
@@ -49,14 +50,20 @@ const id='archive-2026-05-23-halinow-okreg-method', float='archive-2025-10-04-ko
   const api=await page.request.get(base+'/api/me');assert.equal(api.headers()['cache-control'],'no-store');
   const data=await api.json();assert(!('account_id' in data.profile));
   assert.deepEqual(data.history.find(e=>e.id===id).results.map(r=>[r.placing,r.weight_g]),[[32,8500]]);
-  assert.deepEqual(data.history.find(e=>e.id===float24).results.map(r=>[r.round_key,r.placing,r.weight_g,r.placing_scope??null]),
-    [['T1',4,1400,'podsektor'],['T2',5,1020,'podsektor'],['overall',25,2420,null]]);
+  assert.deepEqual(data.history.find(e=>e.id===float24).results.map(r=>[r.round_key,r.placing,r.weight_g,r.placing_scope??null,r.sector_points]),
+    [['T1',4,1400,'podsektor',4],['T2',5,1020,'podsektor',5],['overall',25,2420,null,9]]);
+  assert.deepEqual(data.history.find(e=>e.id===ice18).results.map(r=>[r.round_key,r.placing,r.weight_g,r.placing_scope??null,r.sector_points]),
+    [['T1',3,865,'w turze',1],['T2',4,1005,'w turze',2],['overall',3,1870,null,3]]);
   const r=data.history.find(e=>e.id===float).results[0];assert.equal(r.weight_g,null);assert.equal(r.historical_points,4990);
   await page.goto(base);await page.locator('[data-view=profile]').click();
   const may=page.locator('.card').filter({has:page.getByRole('heading',{name:/23\.05\.2026.*Halinów/})});await may.getByRole('cell',{name:/8\s?500 g/}).waitFor();await may.getByRole('columnheader',{name:'Waga',exact:true}).waitFor();
   const april=page.locator('.card').filter({has:page.getByRole('heading',{name:/27\.04\.2024.*Kobiałka/})});
   await april.getByRole('cell',{name:'Tura 2',exact:true}).waitFor();
-  assert.deepEqual(await april.locator('tbody tr').allTextContents(),['Tura 14 (podsektor)1400 g','Tura 25 (podsektor)1020 g','Końcowa252420 g']);
+  async function cells(card){return card.locator('tbody tr').evaluateAll(rows=>rows.map(tr=>[...tr.cells].map(td=>td.textContent.replace(/\s+/g,' '))));}
+  assert.deepEqual(await cells(april),[['Tura 1','4 (podsektor)','4','1400 g'],['Tura 2','5 (podsektor)','5','1020 g'],['Końcowa','25','4 + 5 = 9','2420 g']]);
+  const march=page.locator('.card').filter({has:page.getByRole('heading',{name:/03\.03\.2018.*XIII Podlodowe Mistrzostwa/})});
+  await march.getByRole('columnheader',{name:'Pkt sektorowe',exact:true}).waitFor();
+  assert.deepEqual(await cells(march),[['Tura 1','3 (w turze)','1','865 g'],['Tura 2','4 (w turze)','2','1005 g'],['Końcowa','3','1 + 2 = 3','1870 g']]);
   const october=page.locator('.card').filter({has:page.getByRole('heading',{name:/04\.10\.2025.*Kobiałka/})});await october.getByRole('cell',{name:/Punkty za ryby: 4\s?990/}).waitFor();
   assert.equal(await october.getByRole('columnheader',{name:'Waga',exact:true}).count(),0);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));

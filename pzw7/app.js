@@ -306,12 +306,24 @@ async function profileView(seq){
   const c=await api('/api/me');if(seq!==sequence)return;main.append(heading(c.profile.first_name+' '+c.profile.last_name),box('card metric',n('strong',c.starts),info('Starty w zawodach')),heading('Aktualne zapisy','h3'),table(['Data','Zawody','Status'],c.current_registrations.map(r=>[date(r.event_date),r.title,label(r.registration_status)])),heading('Historia','h3'));
   for(const e of c.history){
     const showPoints=e.results.some(r=>r.historical_points!=null&&r.historical_point_label);
-    const showWeight=!showPoints||e.results.some(r=>r.weight_g!=null);
-    const headers=['Tura','Miejsce',...(showWeight?['Waga']:[]),...(showPoints?['Punkty wg protokołu']:[])];
+    const showSector=e.results.some(r=>Number.isFinite(r.sector_points));
+    const showWeight=(!showPoints&&!showSector)||e.results.some(r=>r.weight_g!=null);
+    const headers=['Tura','Miejsce',...(showSector?['Pkt sektorowe']:[]),...(showWeight?['Waga']:[]),...(showPoints?['Wynik wg protokołu']:[])];
     const ordered=[...e.results].sort((a,b)=>(a.round_key==='overall')-(b.round_key==='overall')||a.round_key.localeCompare(b.round_key,'pl',{numeric:true}));
+    const rounds=ordered.filter(r=>r.round_key!=='overall');
+    const fmt=v=>new Intl.NumberFormat('pl-PL').format(v);
+    function sectorValue(r){
+      if(!Number.isFinite(r.sector_points))return '—';
+      if(r.round_key==='overall'&&rounds.length>1&&rounds.length<=4&&
+        rounds.every((x,i)=>x.round_key.toUpperCase()==='T'+(i+1)&&Number.isFinite(x.sector_points))&&
+        Math.abs(rounds.reduce((sum,x)=>sum+x.sector_points,0)-r.sector_points)<1e-8){
+        return rounds.map(x=>fmt(x.sector_points)).join(' + ')+' = '+fmt(r.sector_points);
+      }
+      return fmt(r.sector_points);
+    }
     const rows=ordered.map(r=>[r.round_key==='overall'?'Końcowa':r.round_key.replace(/^T(\d+)$/i,'Tura $1'),r.placing,
-      ...(showWeight?[weight(r.weight_g)]:[]),...(showPoints?[r.historical_points!=null&&r.historical_point_label?
-        r.historical_point_label+': '+new Intl.NumberFormat('pl-PL').format(r.historical_points):'—']:[])]);
+      ...(showSector?[sectorValue(r)]:[]),...(showWeight?[weight(r.weight_g)]:[]),...(showPoints?[r.historical_points!=null&&r.historical_point_label?
+        r.historical_point_label+': '+fmt(r.historical_points):'—']:[])]);
     const grid=table(headers,rows);
     const body=grid.querySelector('tbody');
     for(const [i,r] of ordered.entries())if(body&&r.placing_scope){
