@@ -624,7 +624,86 @@ function enrichDistrictFloatProtocol(db,store,e,protocol){
  }catch(err){db.exec('ROLLBACK');throw err;}
 }
 
+// PZW7 owner confirmed the spelling; only previously source-only rows with
+// this exact identity are attached. Neither existing player ID is merged.
+const lipkaFirst='Mirosław',lipkaLast='Lipka Kozanka',lipkaName=lipkaFirst+' '+lipkaLast;
+const lipkaSources=new Map([darlowo2016,...require('./archive-2014-2016-okreg-morskie-gpx.json').events]
+ .filter(e=>e.open_sections?.some(s=>s.rows.some(r=>r.cells.includes(lipkaName))))
+ .map(e=>[e.id,e]));
+function lipkaLinkedSections(base){
+ const sourceOnly=base.open_sections.find(t=>t.rows.some(r=>r.cells.includes(lipkaName)));
+ if(!sourceOnly||!sourceOnly.rows.every(r=>r.player_id===null&&r.cells.includes(lipkaName)))throw Error('lipka-unlinked-source-mismatch');
+ const darlowo=base.id===darlowo2016.id;
+ const page=[18,4,11],round=['overall','T1','T2'];
+ return base.sections.map((s,i)=>{
+  const raw=sourceOnly.rows[i];
+  if(!raw)throw Error('lipka-protocol-round-mismatch');
+  const c=raw.cells;
+  let cells,sector_points,note;
+  if(darlowo){
+   const [label,place,name,team,sector,fish,length,longest,points,sum]=c;
+   if(label!==['Końcowa','Tura 1','Tura 2'][i]||Number(place)!==raw.placing)throw Error('lipka-darlowo-rank-mismatch');
+   cells=i===0?[place,name,team,fish,length,longest,points,sum]:[place,name,team,sector,fish,length,longest,points,''];
+   sector_points=i===0?Number(sum):raw.placing;
+   note=i===0?'Morze Bałtyckie, Darłowo. Suma miejsc w sektorach: '+sum+'.':'Miejsce w sektorze '+sector+'.';
+  }else{
+   cells=c;sector_points=Number(c[7].replace(',','.'));
+   note=c[2]+'. Suma miejsc w sektorach: '+c[7]+'. Wynik w punktach i centymetrach, nie w gramach.';
+  }
+  if(cells.length!==s.headers.length||!Number.isFinite(sector_points))throw Error('lipka-protocol-cell-mismatch');
+  const r={first_name:lipkaFirst,last_name:lipkaLast,source:'LIPKA KOZANKA Mirosław',round_key:round[i],placing:raw.placing,weight_g:null,points:Number(c[darlowo?8:6].replace(/ /g,'')),point_label:'Punkty za ryby',note,cells,sector_points,
+   source_ref:darlowo?base.source_url.split('#')[0]+'#page='+page[i]:base.source_url+'#page='+({'archive-morskie-okreg-gpx-2015-2016-po-mo':2,'archive-morskie-okreg-gpx-2015-2016-final':3,'archive-morskie-okreg-gpx-2016-roczna':3}[base.id])};
+  const pos=s.rows.findIndex(x=>x.placing==null||x.placing>r.placing);
+  const at=pos<0?s.rows.length:pos;
+  return {...s,rows:[...s.rows.slice(0,at),r,...s.rows.slice(at)]};
+ });
+}
+const lipkaOtherSections=base=>base.open_sections.filter(s=>!s.rows.some(r=>r.cells.includes(lipkaName)));
+function linkLipkaArchive(db,store){
+ const get=(q,...a)=>db.prepare(q).get(...a),all=(q,...a)=>db.prepare(q).all(...a),run=(q,...a)=>db.prepare(q).run(...a);
+ const migration='pzw7-lipka-kozanka-confirmed-20261215-v1';
+ db.exec('BEGIN IMMEDIATE');
+ try{
+  if(get('SELECT 1 FROM pzw7_archive_migrations WHERE id=?',migration)){db.exec('COMMIT');return 'installed';}
+  const known=all('SELECT id FROM pzw7_players WHERE first_name=? AND last_name=?',lipkaFirst,lipkaLast);
+  if(known.length!==1){db.exec('ROLLBACK');return 'profile-conflict';}
+  const pid=known[0].id;
+  for(const [id,base] of lipkaSources){
+   const meta=get('SELECT source_url,notes FROM pzw7_event_meta WHERE event_id=?',id);
+   if(!meta||meta.source_url!==base.source_url||meta.notes!==base.note)throw Error('lipka-existing-source-conflict');
+   const previousCount=base.sections.reduce((n,t)=>n+t.rows.length,0);
+   if(get('SELECT count(*) n FROM pzw7_player_results WHERE event_id=?',id).n!==previousCount||
+    get(`SELECT 1 FROM pzw7_player_results r JOIN pzw7_players p ON p.id=r.player_id WHERE r.event_id=? AND p.first_name=? AND replace(p.last_name,'-',' ')=?`,id,lipkaFirst,lipkaLast))
+    throw Error('lipka-existing-result-conflict');
+   for(const [i,t] of lipkaLinkedSections(base).entries()){
+    const s=base.sections[i],live=all('SELECT seq,cells_json FROM pzw7_archive_section_rows WHERE event_id=? AND section_seq=? ORDER BY seq',id,i);
+    const heading=get('SELECT headers_json,label FROM pzw7_archive_sections WHERE event_id=? AND seq=?',id,i);
+    if(!heading||heading.label!==s.label||heading.headers_json!==JSON.stringify(s.headers)||
+     live.length!==s.rows.length||live.some((x,j)=>x.seq!==j||x.cells_json!==JSON.stringify(s.rows[j].cells)))throw Error('lipka-existing-section-conflict');
+    const j=t.rows.findIndex(x=>x.first_name===lipkaFirst&&x.last_name===lipkaLast),r=t.rows[j];
+    if(!r||!Number.isFinite(r.points))throw Error('lipka-source-row-conflict');
+    run('UPDATE pzw7_archive_section_rows SET seq=seq+10000 WHERE event_id=? AND section_seq=? AND seq>=?',id,i,j);
+    run('UPDATE pzw7_archive_section_rows SET seq=seq-9999 WHERE event_id=? AND section_seq=? AND seq>=10000',id,i);
+    store.setResult({player_id:pid,event_id:id,round_key:r.round_key,placing:r.placing,weight_g:null,source_ref:r.source_ref});
+    run('INSERT INTO pzw7_historical_result VALUES(?,?,?,?,?,?,?)',pid,id,r.round_key,r.source,r.points,r.point_label,r.note);
+    run('INSERT INTO pzw7_result_detail VALUES(?,?,?,?,?)',pid,id,r.round_key,'',r.sector_points);
+    run('INSERT INTO pzw7_archive_section_rows VALUES(?,?,?,?,?,?)',id,i,j,pid,r.round_key,JSON.stringify(r.cells));
+   }
+   if(id===darlowo2016.id)run('UPDATE pzw7_event_meta SET notes=? WHERE event_id=?',base.note.replace(' Jeden wynik pozostawiono bez powiązania z profilem zawodnika.',''),id);
+  }
+  run('INSERT INTO pzw7_archive_migrations(id) VALUES(?)',migration);
+  db.exec('COMMIT');return 'installed';
+ }catch(err){
+  db.exec('ROLLBACK');
+  if(/^lipka-existing-/.test(err.message))return err.message;
+  throw err;
+ }
+}
+
 function expectedArchiveEvent(e){
+ const lipka=lipkaSources.get(e.id);
+ if(lipka)return {...e,sections:lipkaLinkedSections(lipka),open_sections:lipkaOtherSections(lipka),completedMarineProtocol:e.id===darlowo2016.id};
+
  if(wksDistrictTeams[e.id])return {...e,sections:[...e.sections,...wksSections(e)]};
  const qualifier=[...qualifiers2016,...qualifiers2017].find(x=>x.id===e.id);
  if(qualifier)return {...e,sections:qualifier.sections,...(qualifier.open_sections?{open_sections:qualifier.open_sections}:{}),note:qualifier.note};
@@ -743,6 +822,7 @@ function apply2022to2025(db,store){
  const qualified2017=qualifiers2017.map(q=>({id:q.id,status:completeMarineProtocol(db,store,a.events.find(e=>e.id===q.id),q,q.sections.reduce((n,t)=>n+t.rows.length,0))}));
  const wksDistrictStatus=a.events.filter(e=>wksDistrictTeams[e.id]).map(e=>({id:e.id,status:applyVerifiedWKSTeams(db,store,e),roundPlaces:fillDocumentedWKSRoundPlaces(db,e)}));
  const districtFloatStatus=a.events.filter(e=>districtFloatIndividuals[e.id]).map(e=>({id:e.id,status:enrichDistrictFloatProtocol(db,store,e,districtFloatIndividuals[e.id])}));
- return {results,gp,roundPlaces,districtFloatStatus,qualified2016,qualified2017,wksDistrictStatus,zegrze2018october:zegrze2018octoberstatus,wladyslawowo2013,wladyslawowo2015:wladyslawowo2015status,darlowo2016autumn:darlowo2016autumnstatus,darlowo2016:darlowo2016status,darlowek2015:darlowek2015status,...(marine2019?{marine2019}:{})};
+ const lipkaStatus=darlowo2016status==='installed'?linkLipkaArchive(db,store):'base-unavailable';
+ return {results,gp,lipkaStatus,roundPlaces,districtFloatStatus,qualified2016,qualified2017,wksDistrictStatus,zegrze2018october:zegrze2018octoberstatus,wladyslawowo2013,wladyslawowo2015:wladyslawowo2015status,darlowo2016autumn:darlowo2016autumnstatus,darlowo2016:darlowo2016status,darlowek2015:darlowek2015status,...(marine2019?{marine2019}:{})};
 }
-module.exports={districtSupplementalTeamProjections,districtSpinningProjections,iceSeason2018,iceSeason2012,districtIceTeamProjections,qualifiers2016,qualifiers2017,marine2013,zegrze2018october,wladyslawowo2015,darlowo2016autumn,darlowo2016,darlowek2015,expectedArchiveEvent,completeWladyslawowo2013,confirmedRows,sectionsWithConfirmedNames,addConfirmedNameResults,apply,applyMarine,applyGruntGP,applyPartialGP,applyWieliszew,apply2022to2025};
+module.exports={lipkaSources,lipkaOtherSections,districtSupplementalTeamProjections,districtSpinningProjections,iceSeason2018,iceSeason2012,districtIceTeamProjections,qualifiers2016,qualifiers2017,marine2013,zegrze2018october,wladyslawowo2015,darlowo2016autumn,darlowo2016,darlowek2015,expectedArchiveEvent,completeWladyslawowo2013,confirmedRows,sectionsWithConfirmedNames,addConfirmedNameResults,apply,applyMarine,applyGruntGP,applyPartialGP,applyWieliszew,apply2022to2025};
