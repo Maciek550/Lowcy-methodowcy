@@ -184,7 +184,7 @@ function completeDarlowo2019(db,store,e){
     }else{
      store.setResult({player_id:pid,event_id:id,round_key:r.round_key,placing:r.placing,weight_g:r.weight_g,source_ref:e.source_url});
      run('INSERT INTO pzw7_historical_result VALUES(?,?,?,?,?,?,?)',pid,id,r.round_key,r.source,r.points,r.point_label,r.note);
-     run('INSERT INTO pzw7_archive_section_rows VALUES(?,?,?,?,?,?)',id,i,j,pid,r.round_key,JSON.stringify(r.cells));
+    run('INSERT INTO pzw7_archive_section_rows VALUES(?,?,?,?,?,?)',id,i,j,pid,r.round_key,JSON.stringify(r.cells));
     }
    }
   }
@@ -294,6 +294,7 @@ const fullMiodunski24=require('./archive-2024-2025-lasomin-miodunski.json').miod
 const san24Completion=require('./archive-2024-2025-klub-mucha-spinning.json').san24Completion;
 const jeruzalMarch23Completion=require('./archive-2024-2025-klub-mucha-spinning.json').jeruzalMarch23Completion;
 const grebow21Full=require('./archive-2024-2025-klub-mucha-spinning.json').grebow21Full;
+const serock21Full=require('./archive-2024-2025-klub-mucha-spinning.json').serock21Full;
 const grebow19Full=require('./archive-2024-2025-klub-mucha-spinning.json').grebow19Full;
 const flyDistrict23Completions=require('./archive-2024-2025-klub-mucha-spinning.json').flyDistrict23Completions;
 function completeMarineProtocol(db,store,e,protocol,expectedRows){
@@ -328,6 +329,7 @@ function completeMarineProtocol(db,store,e,protocol,expectedRows){
     sameExistingProfile(r,l)&&r.round_key===l.round_key&&r.placing===l.placing&&r.weight_g===l.weight_g&&
     r.points===l.points&&r.point_label===l.point_label&&r.note===l.note&&r.source_name===l.source;
    }))throw Error('marine-protocol-legacy-conflict');
+  if(protocol.adoptSourceVenue===true&&meta.venue!==e.venue)throw Error('marine-protocol-venue-conflict');
   run('DELETE FROM pzw7_archive_section_rows WHERE event_id=?',id);
   run('DELETE FROM pzw7_archive_sections WHERE event_id=?',id);
   for(const [i,t] of protocol.sections.entries()){
@@ -346,7 +348,7 @@ function completeMarineProtocol(db,store,e,protocol,expectedRows){
     const existing=prior.find(x=>x.player_id===pid&&x.round_key===r.round_key);
     if(existing){
      const fillKnownRoundPlace=protocol.allowVerifiedRoundPlaces===true&&existing.placing===null&&/^T[12]$/.test(r.round_key)&&Number.isInteger(r.placing)&&r.placing>0;
-     const canFill=protocol.fillVerifiedStatistics===true&&existing.weight_g===null&&existing.points===null&&Number.isFinite(r.weight_g)&&Number.isFinite(r.points);
+     const canFill=protocol.fillVerifiedStatistics===true&&existing.weight_g===null&&existing.points===null&&(Number.isFinite(r.weight_g)||(protocol.fillVerifiedFishPointsWithoutWeight===true&&r.weight_g===null))&&Number.isFinite(r.points);
      if((existing.placing!==r.placing&&!fillKnownRoundPlace)||(!canFill&&existing.weight_g!==r.weight_g)||(existing.points!==null&&existing.points!==r.points))throw Error('marine-protocol-source-conflict');
      if(canFill){
       run('UPDATE pzw7_player_results SET weight_g=?,source_ref=? WHERE event_id=? AND player_id=? AND round_key=?',r.weight_g,r.source_ref??protocol.source_url,id,pid,r.round_key);
@@ -357,11 +359,18 @@ function completeMarineProtocol(db,store,e,protocol,expectedRows){
      store.setResult({player_id:pid,event_id:id,round_key:r.round_key,placing:r.placing,weight_g:r.weight_g,source_ref:protocol.fillVerifiedStatistics?(r.source_ref??protocol.source_url):protocol.source_url});
      run('INSERT INTO pzw7_historical_result VALUES(?,?,?,?,?,?,?)',pid,id,r.round_key,r.source,r.points,r.point_label,r.note);
     }
+    if(protocol.includeVerifiedSectorPoints===true){
+     if(!Number.isFinite(r.sector_points))throw Error('marine-protocol-sector-source-conflict');
+     const detail=get('SELECT sector_points FROM pzw7_result_detail WHERE event_id=? AND player_id=? AND round_key=?',id,pid,r.round_key);
+     if(detail?.sector_points!=null&&detail.sector_points!==r.sector_points)throw Error('marine-protocol-sector-source-conflict');
+     run("INSERT INTO pzw7_result_detail(player_id,event_id,round_key,station,sector_points) VALUES(?,?,?,'',?) ON CONFLICT(player_id,event_id,round_key) DO UPDATE SET sector_points=excluded.sector_points WHERE pzw7_result_detail.sector_points IS NULL",pid,id,r.round_key,r.sector_points);
+    }
     run('INSERT INTO pzw7_archive_section_rows VALUES(?,?,?,?,?,?)',id,i,j,pid,r.round_key,JSON.stringify(r.cells));
    }
   }
   assert.equal(get('SELECT count(*) n FROM pzw7_player_results WHERE event_id=?',id).n,expectedRows);
   run('UPDATE pzw7_event_meta SET source_url=?,notes=? WHERE event_id=?',protocol.source_url,protocol.note,id);
+  if(protocol.adoptSourceVenue===true)run('UPDATE pzw7_event_meta SET venue=? WHERE event_id=?',protocol.venue,id);
   run('INSERT INTO pzw7_archive_migrations(id) VALUES(?)',migration);
   db.exec('COMMIT');return 'installed';
  }catch(err){
@@ -785,6 +794,7 @@ function expectedArchiveEvent(e){
  if(e.id===san24Completion.id)return {...e,...san24Completion,completedMarineProtocol:true};
  if(e.id===jeruzalMarch23Completion.id)return {...e,...jeruzalMarch23Completion,completedMarineProtocol:true};
  if(e.id===grebow21Full.id)return {...e,...grebow21Full,completedMarineProtocol:true};
+ if(e.id===serock21Full.id)return {...e,...serock21Full,completedMarineProtocol:true};
  if(e.id===grebow19Full.id)return {...e,...grebow19Full,completedMarineProtocol:true};
  const fly2023=flyDistrict23Completions.find(x=>x.id===e.id);
  if(fly2023)return {...e,...fly2023,completedMarineProtocol:true,completedDistrictMucha:true,open_sections:districtSupplementalTeamProjections[e.id]};
@@ -926,9 +936,10 @@ function apply2022to2025(db,store){
  const san24CompletionStatus=completeMarineProtocol(db,store,a.events.find(e=>e.id===san24Completion.id),san24Completion,6);
  const jeruzalMarch23CompletionStatus=completeMarineProtocol(db,store,a.events.find(e=>e.id===jeruzalMarch23Completion.id),jeruzalMarch23Completion,8);
  const grebow21FullStatus=completeMarineProtocol(db,store,a.events.find(e=>e.id===grebow21Full.id),grebow21Full,52);
+ const serock21FullStatus=completeMarineProtocol(db,store,a.events.find(e=>e.id===serock21Full.id),serock21Full,54);
  const grebow19FullStatus=completeMarineProtocol(db,store,a.events.find(e=>e.id===grebow19Full.id),grebow19Full,68);
  const flyDistrict23CompletionStatus=flyDistrict23Completions.map(x=>({id:x.id,status:completeMarineProtocol(db,store,a.events.find(e=>e.id===x.id),x,x.sections.reduce((sum,s)=>sum+s.rows.length,0))}));
  const marineSeason13Status=enrichSeasonMarine13(db,a.events.find(e=>e.id===seasonMarine13));
- return {results,gp,grebow19FullStatus,grebow21FullStatus,flyDistrict23CompletionStatus,jeruzalMarch23CompletionStatus,san24CompletionStatus,fullMiodunski24Status,marineSeason13Status,lipkaStatus,roundPlaces,districtFloatStatus,qualified2016,qualified2017,wksDistrictStatus,zegrze2018october:zegrze2018octoberstatus,wladyslawowo2013,wladyslawowo2015:wladyslawowo2015status,darlowo2016autumn:darlowo2016autumnstatus,darlowo2016:darlowo2016status,darlowek2015:darlowek2015status,...(marine2019?{marine2019}:{})};
+ return {results,gp,serock21FullStatus,grebow19FullStatus,grebow21FullStatus,flyDistrict23CompletionStatus,jeruzalMarch23CompletionStatus,san24CompletionStatus,fullMiodunski24Status,marineSeason13Status,lipkaStatus,roundPlaces,districtFloatStatus,qualified2016,qualified2017,wksDistrictStatus,zegrze2018october:zegrze2018octoberstatus,wladyslawowo2013,wladyslawowo2015:wladyslawowo2015status,darlowo2016autumn:darlowo2016autumnstatus,darlowo2016:darlowo2016status,darlowek2015:darlowek2015status,...(marine2019?{marine2019}:{})};
 }
 module.exports={lipkaSources,lipkaOtherSections,districtSupplementalTeamProjections,districtSpinningProjections,iceSeason2018,iceSeason2012,districtIceTeamProjections,qualifiers2016,qualifiers2017,marine2013,zegrze2018october,wladyslawowo2015,darlowo2016autumn,darlowo2016,darlowek2015,expectedArchiveEvent,completeWladyslawowo2013,confirmedRows,sectionsWithConfirmedNames,addConfirmedNameResults,apply,applyMarine,applyGruntGP,applyPartialGP,applyWieliszew,apply2022to2025};

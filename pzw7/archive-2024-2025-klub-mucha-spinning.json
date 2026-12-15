@@ -13049,5 +13049,1194 @@
         "source_url": "https://pzw7.ompzw.pl/artykul/07-09-2019-grzegorzewice-karpiowe"
       }
     ]
+  },
+  "serock21Full": {
+    "id": "archive-2021-05-29-serock",
+    "title": "Spinningowe Mistrzostwa Koła – Serock",
+    "event_date": "2021-05-29",
+    "discipline": "Spinning",
+    "venue": "Narew – Serock",
+    "source_url": "https://pzw7.ompzw.pl/artykul/2021-05-29-spinningowe-mistrzostwa-kola-nr-7-serock",
+    "gp": false,
+    "note": "Pełny protokół z rzeki Narew: 18 zawodników, obie tury i końcowe miejsca. Wynik to punkty za ryby, nie waga; podano też punkty sektorowe, liczbę ryb i długość najdłuższej ryby. Protokół nie zawiera osobnych miejsc w turach. Historycznego GPx nie przeliczano.",
+    "sections": [
+      {
+        "label": "Klasyfikacja końcowa",
+        "headers": [
+          "Miejsce",
+          "Zawodnik",
+          "Ryby [szt.]",
+          "Najdłuższa ryba [cm]",
+          "Punkty za ryby",
+          "Suma punktów sektorowych"
+        ],
+        "rows": [
+          {
+            "first_name": "Ernest",
+            "last_name": "Domagała",
+            "placing": 1,
+            "weight_g": null,
+            "round_key": "overall",
+            "points": 1780,
+            "point_label": "Punkty za ryby",
+            "source": "Domagała Ernest",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "1",
+              "Ernest Domagała",
+              "14",
+              "24,3",
+              "1780",
+              "7"
+            ],
+            "note": "Miejsce z protokołu. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 7
+          },
+          {
+            "first_name": "Waldemar",
+            "last_name": "Kukuła",
+            "placing": 2,
+            "weight_g": null,
+            "round_key": "overall",
+            "points": 2320,
+            "point_label": "Punkty za ryby",
+            "source": "Kukuła Waldemar",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "2",
+              "Waldemar Kukuła",
+              "18",
+              "26,6",
+              "2320",
+              "8"
+            ],
+            "note": "Miejsce z protokołu. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 8
+          },
+          {
+            "first_name": "Piotr",
+            "last_name": "Kozak",
+            "placing": 3,
+            "weight_g": null,
+            "round_key": "overall",
+            "points": 2040,
+            "point_label": "Punkty za ryby",
+            "source": "Kozak Piotr",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "3",
+              "Piotr Kozak",
+              "9",
+              "56,6",
+              "2040",
+              "8"
+            ],
+            "note": "Miejsce z protokołu. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 8
+          },
+          {
+            "first_name": "Andrzej",
+            "last_name": "Dorant",
+            "placing": 4,
+            "weight_g": null,
+            "round_key": "overall",
+            "points": 1440,
+            "point_label": "Punkty za ryby",
+            "source": "Dorant Andrzej",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "4",
+              "Andrzej Dorant",
+              "13",
+              "28,2",
+              "1440",
+              "8"
+            ],
+            "note": "Miejsce z protokołu. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 8
+          },
+          {
+            "first_name": "Remigiusz",
+            "last_name": "Tyszkiewicz",
+            "placing": 5,
+            "weight_g": null,
+            "round_key": "overall",
+            "points": 1340,
+            "point_label": "Punkty za ryby",
+            "source": "Tyszkiewicz Remigiusz",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "5",
+              "Remigiusz Tyszkiewicz",
+              "11",
+              "24,5",
+              "1340",
+              "8"
+            ],
+            "note": "Miejsce z protokołu. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 8
+          },
+          {
+            "first_name": "Sławomir",
+            "last_name": "Królikowski",
+            "placing": 6,
+            "weight_g": null,
+            "round_key": "overall",
+            "points": 1340,
+            "point_label": "Punkty za ryby",
+            "source": "Królikowski Sławomir",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "6",
+              "Sławomir Królikowski",
+              "12",
+              "21,7",
+              "1340",
+              "12"
+            ],
+            "note": "Miejsce z protokołu. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 12
+          },
+          {
+            "first_name": "Jacek",
+            "last_name": "Dorant",
+            "placing": 7,
+            "weight_g": null,
+            "round_key": "overall",
+            "points": 720,
+            "point_label": "Punkty za ryby",
+            "source": "Dorant Jacek",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "7",
+              "Jacek Dorant",
+              "5",
+              "26,7",
+              "720",
+              "16"
+            ],
+            "note": "Miejsce z protokołu. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 16
+          },
+          {
+            "first_name": "Henryk",
+            "last_name": "Lipski",
+            "placing": 8,
+            "weight_g": null,
+            "round_key": "overall",
+            "points": 860,
+            "point_label": "Punkty za ryby",
+            "source": "Lipski Henryk",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "8",
+              "Henryk Lipski",
+              "8",
+              "22,4",
+              "860",
+              "17"
+            ],
+            "note": "Miejsce z protokołu. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 17
+          },
+          {
+            "first_name": "Adam",
+            "last_name": "Jankowski",
+            "placing": 9,
+            "weight_g": null,
+            "round_key": "overall",
+            "points": 800,
+            "point_label": "Punkty za ryby",
+            "source": "Jankowski Adam",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "9",
+              "Adam Jankowski",
+              "7",
+              "22,5",
+              "800",
+              "18"
+            ],
+            "note": "Miejsce z protokołu. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 18
+          },
+          {
+            "first_name": "Artur",
+            "last_name": "Kaliszewski",
+            "placing": 10,
+            "weight_g": null,
+            "round_key": "overall",
+            "points": 820,
+            "point_label": "Punkty za ryby",
+            "source": "Kaliszewski Artur",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "10",
+              "Artur Kaliszewski",
+              "7",
+              "22,2",
+              "820",
+              "19"
+            ],
+            "note": "Miejsce z protokołu. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 19
+          },
+          {
+            "first_name": "Daniel",
+            "last_name": "Sobczak",
+            "placing": 11,
+            "weight_g": null,
+            "round_key": "overall",
+            "points": 760,
+            "point_label": "Punkty za ryby",
+            "source": "Sobczak Daniel",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "11",
+              "Daniel Sobczak",
+              "4",
+              "24,4",
+              "760",
+              "22"
+            ],
+            "note": "Miejsce z protokołu. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 22
+          },
+          {
+            "first_name": "Michał",
+            "last_name": "Sulej",
+            "placing": 12,
+            "weight_g": null,
+            "round_key": "overall",
+            "points": 480,
+            "point_label": "Punkty za ryby",
+            "source": "Sulej Michał",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "12",
+              "Michał Sulej",
+              "5",
+              "20,7",
+              "480",
+              "26"
+            ],
+            "note": "Miejsce z protokołu. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 26
+          },
+          {
+            "first_name": "Marek",
+            "last_name": "Srebnik",
+            "placing": 13,
+            "weight_g": null,
+            "round_key": "overall",
+            "points": 440,
+            "point_label": "Punkty za ryby",
+            "source": "Srebnik Marek",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "13",
+              "Marek Srebnik",
+              "4",
+              "22,3",
+              "440",
+              "26"
+            ],
+            "note": "Miejsce z protokołu. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 26
+          },
+          {
+            "first_name": "Marcin",
+            "last_name": "Błażejewski",
+            "placing": 14,
+            "weight_g": null,
+            "round_key": "overall",
+            "points": 460,
+            "point_label": "Punkty za ryby",
+            "source": "Błażejewski Marcin",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "14",
+              "Marcin Błażejewski",
+              "4",
+              "21,3",
+              "460",
+              "27"
+            ],
+            "note": "Miejsce z protokołu. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 27
+          },
+          {
+            "first_name": "Wiktor",
+            "last_name": "Korniluk",
+            "placing": 15,
+            "weight_g": null,
+            "round_key": "overall",
+            "points": 420,
+            "point_label": "Punkty za ryby",
+            "source": "Korniluk Wiktor",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "15",
+              "Wiktor Korniluk",
+              "4",
+              "21,2",
+              "420",
+              "27"
+            ],
+            "note": "Miejsce z protokołu. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 27
+          },
+          {
+            "first_name": "Paweł",
+            "last_name": "Wilk",
+            "placing": 16,
+            "weight_g": null,
+            "round_key": "overall",
+            "points": 380,
+            "point_label": "Punkty za ryby",
+            "source": "Wilk Paweł",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "16",
+              "Paweł Wilk",
+              "3",
+              "25,3",
+              "380",
+              "30"
+            ],
+            "note": "Miejsce z protokołu. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 30
+          },
+          {
+            "first_name": "Jan",
+            "last_name": "Frąckiewicz",
+            "placing": 17,
+            "weight_g": null,
+            "round_key": "overall",
+            "points": 300,
+            "point_label": "Punkty za ryby",
+            "source": "Fronckiewicz Jan",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "17",
+              "Jan Fronckiewicz",
+              "3",
+              "20,7",
+              "300",
+              "30"
+            ],
+            "note": "Miejsce z protokołu. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg W protokole: Jan Fronckiewicz (zatwierdzony wariant nazwiska).",
+            "sector_points": 30
+          },
+          {
+            "first_name": "Daniel",
+            "last_name": "Szwejkowski",
+            "placing": 18,
+            "weight_g": null,
+            "round_key": "overall",
+            "points": 220,
+            "point_label": "Punkty za ryby",
+            "source": "Szwejkowski Daniel",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "18",
+              "Daniel Szwejkowski",
+              "2",
+              "20,2",
+              "220",
+              "33"
+            ],
+            "note": "Miejsce z protokołu. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 33
+          }
+        ]
+      },
+      {
+        "label": "Tura 1 – wyniki",
+        "headers": [
+          "Miejsce w turze",
+          "Zawodnik",
+          "Ryby [szt.]",
+          "Najdłuższa ryba [cm]",
+          "Punkty za ryby",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "first_name": "Ernest",
+            "last_name": "Domagała",
+            "placing": null,
+            "weight_g": null,
+            "round_key": "T1",
+            "points": 1040,
+            "point_label": "Punkty za ryby",
+            "source": "Domagała Ernest",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "—",
+              "Ernest Domagała",
+              "9",
+              "24,1",
+              "1040",
+              "2"
+            ],
+            "note": "Protokół podaje punkty sektorowe, nie oddzielne miejsca w turze. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 2
+          },
+          {
+            "first_name": "Waldemar",
+            "last_name": "Kukuła",
+            "placing": null,
+            "weight_g": null,
+            "round_key": "T1",
+            "points": 440,
+            "point_label": "Punkty za ryby",
+            "source": "Kukuła Waldemar",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "—",
+              "Waldemar Kukuła",
+              "4",
+              "20,6",
+              "440",
+              "7"
+            ],
+            "note": "Protokół podaje punkty sektorowe, nie oddzielne miejsca w turze. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 7
+          },
+          {
+            "first_name": "Piotr",
+            "last_name": "Kozak",
+            "placing": null,
+            "weight_g": null,
+            "round_key": "T1",
+            "points": 1500,
+            "point_label": "Punkty za ryby",
+            "source": "Kozak Piotr",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "—",
+              "Piotr Kozak",
+              "4",
+              "56,6",
+              "1500",
+              "1"
+            ],
+            "note": "Protokół podaje punkty sektorowe, nie oddzielne miejsca w turze. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 1
+          },
+          {
+            "first_name": "Andrzej",
+            "last_name": "Dorant",
+            "placing": null,
+            "weight_g": null,
+            "round_key": "T1",
+            "points": 440,
+            "point_label": "Punkty za ryby",
+            "source": "Dorant Andrzej",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "—",
+              "Andrzej Dorant",
+              "3",
+              "28,2",
+              "440",
+              "6"
+            ],
+            "note": "Protokół podaje punkty sektorowe, nie oddzielne miejsca w turze. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 6
+          },
+          {
+            "first_name": "Remigiusz",
+            "last_name": "Tyszkiewicz",
+            "placing": null,
+            "weight_g": null,
+            "round_key": "T1",
+            "points": 480,
+            "point_label": "Punkty za ryby",
+            "source": "Tyszkiewicz Remigiusz",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "—",
+              "Remigiusz Tyszkiewicz",
+              "4",
+              "22,2",
+              "480",
+              "5"
+            ],
+            "note": "Protokół podaje punkty sektorowe, nie oddzielne miejsca w turze. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 5
+          },
+          {
+            "first_name": "Sławomir",
+            "last_name": "Królikowski",
+            "placing": null,
+            "weight_g": null,
+            "round_key": "T1",
+            "points": 960,
+            "point_label": "Punkty za ryby",
+            "source": "Królikowski Sławomir",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "—",
+              "Sławomir Królikowski",
+              "8",
+              "21,7",
+              "960",
+              "3"
+            ],
+            "note": "Protokół podaje punkty sektorowe, nie oddzielne miejsca w turze. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 3
+          },
+          {
+            "first_name": "Jacek",
+            "last_name": "Dorant",
+            "placing": null,
+            "weight_g": null,
+            "round_key": "T1",
+            "points": 480,
+            "point_label": "Punkty za ryby",
+            "source": "Dorant Jacek",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "—",
+              "Jacek Dorant",
+              "4",
+              "24,8",
+              "480",
+              "4"
+            ],
+            "note": "Protokół podaje punkty sektorowe, nie oddzielne miejsca w turze. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 4
+          },
+          {
+            "first_name": "Henryk",
+            "last_name": "Lipski",
+            "placing": null,
+            "weight_g": null,
+            "round_key": "T1",
+            "points": 360,
+            "point_label": "Punkty za ryby",
+            "source": "Lipski Henryk",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "—",
+              "Henryk Lipski",
+              "3",
+              "22,4",
+              "360",
+              "9"
+            ],
+            "note": "Protokół podaje punkty sektorowe, nie oddzielne miejsca w turze. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 9
+          },
+          {
+            "first_name": "Adam",
+            "last_name": "Jankowski",
+            "placing": null,
+            "weight_g": null,
+            "round_key": "T1",
+            "points": 440,
+            "point_label": "Punkty za ryby",
+            "source": "Jankowski Adam",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "—",
+              "Adam Jankowski",
+              "4",
+              "20,5",
+              "440",
+              "8"
+            ],
+            "note": "Protokół podaje punkty sektorowe, nie oddzielne miejsca w turze. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 8
+          },
+          {
+            "first_name": "Artur",
+            "last_name": "Kaliszewski",
+            "placing": null,
+            "weight_g": null,
+            "round_key": "T1",
+            "points": 240,
+            "point_label": "Punkty za ryby",
+            "source": "Kaliszewski Artur",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "—",
+              "Artur Kaliszewski",
+              "2",
+              "22,2",
+              "240",
+              "13"
+            ],
+            "note": "Protokół podaje punkty sektorowe, nie oddzielne miejsca w turze. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 13
+          },
+          {
+            "first_name": "Daniel",
+            "last_name": "Sobczak",
+            "placing": null,
+            "weight_g": null,
+            "round_key": "T1",
+            "points": 0,
+            "point_label": "Punkty za ryby",
+            "source": "Sobczak Daniel",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "—",
+              "Daniel Sobczak",
+              "0",
+              "0",
+              "0",
+              "18"
+            ],
+            "note": "Protokół podaje punkty sektorowe, nie oddzielne miejsca w turze. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 18
+          },
+          {
+            "first_name": "Michał",
+            "last_name": "Sulej",
+            "placing": null,
+            "weight_g": null,
+            "round_key": "T1",
+            "points": 180,
+            "point_label": "Punkty za ryby",
+            "source": "Sulej Michał",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "—",
+              "Michał Sulej",
+              "2",
+              "19,8",
+              "180",
+              "15"
+            ],
+            "note": "Protokół podaje punkty sektorowe, nie oddzielne miejsca w turze. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 15
+          },
+          {
+            "first_name": "Marek",
+            "last_name": "Srebnik",
+            "placing": null,
+            "weight_g": null,
+            "round_key": "T1",
+            "points": 340,
+            "point_label": "Punkty za ryby",
+            "source": "Srebnik Marek",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "—",
+              "Marek Srebnik",
+              "3",
+              "22,3",
+              "340",
+              "11"
+            ],
+            "note": "Protokół podaje punkty sektorowe, nie oddzielne miejsca w turze. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 11
+          },
+          {
+            "first_name": "Marcin",
+            "last_name": "Błażejewski",
+            "placing": null,
+            "weight_g": null,
+            "round_key": "T1",
+            "points": 360,
+            "point_label": "Punkty za ryby",
+            "source": "Błażejewski Marcin",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "—",
+              "Marcin Błażejewski",
+              "3",
+              "21,3",
+              "360",
+              "10"
+            ],
+            "note": "Protokół podaje punkty sektorowe, nie oddzielne miejsca w turze. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 10
+          },
+          {
+            "first_name": "Wiktor",
+            "last_name": "Korniluk",
+            "placing": null,
+            "weight_g": null,
+            "round_key": "T1",
+            "points": 220,
+            "point_label": "Punkty za ryby",
+            "source": "Korniluk Wiktor",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "—",
+              "Wiktor Korniluk",
+              "2",
+              "21,2",
+              "220",
+              "14"
+            ],
+            "note": "Protokół podaje punkty sektorowe, nie oddzielne miejsca w turze. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 14
+          },
+          {
+            "first_name": "Paweł",
+            "last_name": "Wilk",
+            "placing": null,
+            "weight_g": null,
+            "round_key": "T1",
+            "points": 300,
+            "point_label": "Punkty za ryby",
+            "source": "Wilk Paweł",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "—",
+              "Paweł Wilk",
+              "2",
+              "25,3",
+              "300",
+              "12"
+            ],
+            "note": "Protokół podaje punkty sektorowe, nie oddzielne miejsca w turze. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 12
+          },
+          {
+            "first_name": "Jan",
+            "last_name": "Frąckiewicz",
+            "placing": null,
+            "weight_g": null,
+            "round_key": "T1",
+            "points": 120,
+            "point_label": "Punkty za ryby",
+            "source": "Fronckiewicz Jan",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "—",
+              "Jan Fronckiewicz",
+              "1",
+              "20,7",
+              "120",
+              "16"
+            ],
+            "note": "Protokół podaje punkty sektorowe, nie oddzielne miejsca w turze. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg W protokole: Jan Fronckiewicz (zatwierdzony wariant nazwiska).",
+            "sector_points": 16
+          },
+          {
+            "first_name": "Daniel",
+            "last_name": "Szwejkowski",
+            "placing": null,
+            "weight_g": null,
+            "round_key": "T1",
+            "points": 120,
+            "point_label": "Punkty za ryby",
+            "source": "Szwejkowski Daniel",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "—",
+              "Daniel Szwejkowski",
+              "1",
+              "20,2",
+              "120",
+              "17"
+            ],
+            "note": "Protokół podaje punkty sektorowe, nie oddzielne miejsca w turze. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 17
+          }
+        ]
+      },
+      {
+        "label": "Tura 2 – wyniki",
+        "headers": [
+          "Miejsce w turze",
+          "Zawodnik",
+          "Ryby [szt.]",
+          "Najdłuższa ryba [cm]",
+          "Punkty za ryby",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "first_name": "Ernest",
+            "last_name": "Domagała",
+            "placing": null,
+            "weight_g": null,
+            "round_key": "T2",
+            "points": 740,
+            "point_label": "Punkty za ryby",
+            "source": "Domagała Ernest",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "—",
+              "Ernest Domagała",
+              "5",
+              "24,3",
+              "740",
+              "5"
+            ],
+            "note": "Protokół podaje punkty sektorowe, nie oddzielne miejsca w turze. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 5
+          },
+          {
+            "first_name": "Waldemar",
+            "last_name": "Kukuła",
+            "placing": null,
+            "weight_g": null,
+            "round_key": "T2",
+            "points": 1880,
+            "point_label": "Punkty za ryby",
+            "source": "Kukuła Waldemar",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "—",
+              "Waldemar Kukuła",
+              "14",
+              "26,6",
+              "1880",
+              "1"
+            ],
+            "note": "Protokół podaje punkty sektorowe, nie oddzielne miejsca w turze. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 1
+          },
+          {
+            "first_name": "Piotr",
+            "last_name": "Kozak",
+            "placing": null,
+            "weight_g": null,
+            "round_key": "T2",
+            "points": 540,
+            "point_label": "Punkty za ryby",
+            "source": "Kozak Piotr",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "—",
+              "Piotr Kozak",
+              "5",
+              "20,6",
+              "540",
+              "7"
+            ],
+            "note": "Protokół podaje punkty sektorowe, nie oddzielne miejsca w turze. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 7
+          },
+          {
+            "first_name": "Andrzej",
+            "last_name": "Dorant",
+            "placing": null,
+            "weight_g": null,
+            "round_key": "T2",
+            "points": 1000,
+            "point_label": "Punkty za ryby",
+            "source": "Dorant Andrzej",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "—",
+              "Andrzej Dorant",
+              "10",
+              "21,7",
+              "1000",
+              "2"
+            ],
+            "note": "Protokół podaje punkty sektorowe, nie oddzielne miejsca w turze. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 2
+          },
+          {
+            "first_name": "Remigiusz",
+            "last_name": "Tyszkiewicz",
+            "placing": null,
+            "weight_g": null,
+            "round_key": "T2",
+            "points": 860,
+            "point_label": "Punkty za ryby",
+            "source": "Tyszkiewicz Remigiusz",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "—",
+              "Remigiusz Tyszkiewicz",
+              "7",
+              "24,5",
+              "860",
+              "3"
+            ],
+            "note": "Protokół podaje punkty sektorowe, nie oddzielne miejsca w turze. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 3
+          },
+          {
+            "first_name": "Sławomir",
+            "last_name": "Królikowski",
+            "placing": null,
+            "weight_g": null,
+            "round_key": "T2",
+            "points": 380,
+            "point_label": "Punkty za ryby",
+            "source": "Królikowski Sławomir",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "—",
+              "Sławomir Królikowski",
+              "4",
+              "21,5",
+              "380",
+              "9"
+            ],
+            "note": "Protokół podaje punkty sektorowe, nie oddzielne miejsca w turze. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 9
+          },
+          {
+            "first_name": "Jacek",
+            "last_name": "Dorant",
+            "placing": null,
+            "weight_g": null,
+            "round_key": "T2",
+            "points": 240,
+            "point_label": "Punkty za ryby",
+            "source": "Dorant Jacek",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "—",
+              "Jacek Dorant",
+              "1",
+              "26,7",
+              "240",
+              "12"
+            ],
+            "note": "Protokół podaje punkty sektorowe, nie oddzielne miejsca w turze. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 12
+          },
+          {
+            "first_name": "Henryk",
+            "last_name": "Lipski",
+            "placing": null,
+            "weight_g": null,
+            "round_key": "T2",
+            "points": 500,
+            "point_label": "Punkty za ryby",
+            "source": "Lipski Henryk",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "—",
+              "Henryk Lipski",
+              "5",
+              "21,5",
+              "500",
+              "8"
+            ],
+            "note": "Protokół podaje punkty sektorowe, nie oddzielne miejsca w turze. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 8
+          },
+          {
+            "first_name": "Adam",
+            "last_name": "Jankowski",
+            "placing": null,
+            "weight_g": null,
+            "round_key": "T2",
+            "points": 360,
+            "point_label": "Punkty za ryby",
+            "source": "Jankowski Adam",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "—",
+              "Adam Jankowski",
+              "3",
+              "22,5",
+              "360",
+              "10"
+            ],
+            "note": "Protokół podaje punkty sektorowe, nie oddzielne miejsca w turze. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 10
+          },
+          {
+            "first_name": "Artur",
+            "last_name": "Kaliszewski",
+            "placing": null,
+            "weight_g": null,
+            "round_key": "T2",
+            "points": 580,
+            "point_label": "Punkty za ryby",
+            "source": "Kaliszewski Artur",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "—",
+              "Artur Kaliszewski",
+              "5",
+              "21,9",
+              "580",
+              "6"
+            ],
+            "note": "Protokół podaje punkty sektorowe, nie oddzielne miejsca w turze. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 6
+          },
+          {
+            "first_name": "Daniel",
+            "last_name": "Sobczak",
+            "placing": null,
+            "weight_g": null,
+            "round_key": "T2",
+            "points": 760,
+            "point_label": "Punkty za ryby",
+            "source": "Sobczak Daniel",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "—",
+              "Daniel Sobczak",
+              "4",
+              "24,4",
+              "760",
+              "4"
+            ],
+            "note": "Protokół podaje punkty sektorowe, nie oddzielne miejsca w turze. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 4
+          },
+          {
+            "first_name": "Michał",
+            "last_name": "Sulej",
+            "placing": null,
+            "weight_g": null,
+            "round_key": "T2",
+            "points": 300,
+            "point_label": "Punkty za ryby",
+            "source": "Sulej Michał",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "—",
+              "Michał Sulej",
+              "3",
+              "20,7",
+              "300",
+              "11"
+            ],
+            "note": "Protokół podaje punkty sektorowe, nie oddzielne miejsca w turze. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 11
+          },
+          {
+            "first_name": "Marek",
+            "last_name": "Srebnik",
+            "placing": null,
+            "weight_g": null,
+            "round_key": "T2",
+            "points": 100,
+            "point_label": "Punkty za ryby",
+            "source": "Srebnik Marek",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "—",
+              "Marek Srebnik",
+              "1",
+              "19,5",
+              "100",
+              "15"
+            ],
+            "note": "Protokół podaje punkty sektorowe, nie oddzielne miejsca w turze. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 15
+          },
+          {
+            "first_name": "Marcin",
+            "last_name": "Błażejewski",
+            "placing": null,
+            "weight_g": null,
+            "round_key": "T2",
+            "points": 100,
+            "point_label": "Punkty za ryby",
+            "source": "Błażejewski Marcin",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "—",
+              "Marcin Błażejewski",
+              "1",
+              "19,1",
+              "100",
+              "17"
+            ],
+            "note": "Protokół podaje punkty sektorowe, nie oddzielne miejsca w turze. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 17
+          },
+          {
+            "first_name": "Wiktor",
+            "last_name": "Korniluk",
+            "placing": null,
+            "weight_g": null,
+            "round_key": "T2",
+            "points": 200,
+            "point_label": "Punkty za ryby",
+            "source": "Korniluk Wiktor",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "—",
+              "Wiktor Korniluk",
+              "2",
+              "20,5",
+              "200",
+              "13"
+            ],
+            "note": "Protokół podaje punkty sektorowe, nie oddzielne miejsca w turze. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 13
+          },
+          {
+            "first_name": "Paweł",
+            "last_name": "Wilk",
+            "placing": null,
+            "weight_g": null,
+            "round_key": "T2",
+            "points": 80,
+            "point_label": "Punkty za ryby",
+            "source": "Wilk Paweł",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "—",
+              "Paweł Wilk",
+              "1",
+              "18,6",
+              "80",
+              "18"
+            ],
+            "note": "Protokół podaje punkty sektorowe, nie oddzielne miejsca w turze. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 18
+          },
+          {
+            "first_name": "Jan",
+            "last_name": "Frąckiewicz",
+            "placing": null,
+            "weight_g": null,
+            "round_key": "T2",
+            "points": 180,
+            "point_label": "Punkty za ryby",
+            "source": "Fronckiewicz Jan",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "—",
+              "Jan Fronckiewicz",
+              "2",
+              "20,5",
+              "180",
+              "14"
+            ],
+            "note": "Protokół podaje punkty sektorowe, nie oddzielne miejsca w turze. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg W protokole: Jan Fronckiewicz (zatwierdzony wariant nazwiska).",
+            "sector_points": 14
+          },
+          {
+            "first_name": "Daniel",
+            "last_name": "Szwejkowski",
+            "placing": null,
+            "weight_g": null,
+            "round_key": "T2",
+            "points": 100,
+            "point_label": "Punkty za ryby",
+            "source": "Szwejkowski Daniel",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "cells": [
+              "—",
+              "Daniel Szwejkowski",
+              "1",
+              "19,3",
+              "100",
+              "16"
+            ],
+            "note": "Protokół podaje punkty sektorowe, nie oddzielne miejsca w turze. Rzeka Narew, Serock. Protokół: https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-234557.jpg",
+            "sector_points": 16
+          }
+        ]
+      }
+    ],
+    "fillVerifiedStatistics": true,
+    "fillVerifiedFishPointsWithoutWeight": true,
+    "adoptSourceVenue": true,
+    "includeVerifiedSectorPoints": true
   }
 }
