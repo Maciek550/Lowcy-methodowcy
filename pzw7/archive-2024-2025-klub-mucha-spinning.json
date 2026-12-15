@@ -6303,6 +6303,602 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2015-10-09-national-mucha-mp-seniorzy",
+      "event_date": "2015-10-09",
+      "title": "Muchowe Mistrzostwa Polski Seniorów – Łupawa (9–11.10.2015)",
+      "discipline": "Mucha",
+      "venue": "Łupawa – Ustka",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/5opete/19744-pliki-muchowe-mistrzostwa-polski-seniorow.pdf",
+      "gp": false,
+      "note": "Odrębne miejsca ogólne i sektorowe z protokołów. Skład Okręgu Mazowieckiego nie jest klasyfikacją drużynową samego Koła 7. Brak pomiaru długości w I i II turze pozostawiono bez uzupełniania. Koło nr 7 Warszawa Ochota w tym sezonie potwierdza trzecie miejsce w Mistrzostwach Okręgu w oficjalnym sprawozdaniu: https://ompzw.pl/files/filesfile/1/file-3642.pdf#page=59. Na MP wystąpił w barwach Okręgu Mazowieckiego.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – reprezentant Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Suma miejsc w sektorach",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Jakub LUDWINIAK",
+              "round_key": "overall",
+              "placing": 136,
+              "weight_g": null,
+              "points": 3120,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "136",
+                "Jakub Ludwiniak",
+                "3120",
+                "122,0",
+                "31,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – reprezentant Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Stanowisko",
+            "Miejsce w sektorze",
+            "Punkty za ryby",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Jakub LUDWINIAK",
+              "round_key": "T1",
+              "placing": 111,
+              "weight_g": null,
+              "points": 1800,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "111",
+                "Jakub Ludwiniak",
+                "A-41",
+                "37,5",
+                "1800",
+                "—",
+                "6"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – reprezentant Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Stanowisko",
+            "Miejsce w sektorze",
+            "Punkty za ryby",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Jakub LUDWINIAK",
+              "round_key": "T2",
+              "placing": 118,
+              "weight_g": null,
+              "points": 600,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "118",
+                "Jakub Ludwiniak",
+                "B-24",
+                "40,5",
+                "600",
+                "—",
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 3 – reprezentant Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Stanowisko",
+            "Miejsce w sektorze",
+            "Punkty za ryby",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Jakub LUDWINIAK",
+              "round_key": "T3",
+              "placing": 131,
+              "weight_g": null,
+              "points": 720,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "131",
+                "Jakub Ludwiniak",
+                "C-10",
+                "44,0",
+                "720",
+                "31,0",
+                "1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2015-national-mucha-gpp-seniorzy",
+      "event_date": "2015",
+      "title": "Muchowe Grand Prix Polski Seniorów 2015 – klasyfikacja końcowa",
+      "discipline": "Mucha",
+      "venue": "Cykl ogólnopolski",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/gost43/19744-pliki-gp2015-seniorzy.pdf",
+      "gp": false,
+      "note": "Opublikowane miejsce i wartości z klasyfikacji sezonu, a nie z poszczególnych zawodów; nie przeliczano punktacji. Koło nr 7 Warszawa Ochota w tym sezonie potwierdza trzecie miejsce w Mistrzostwach Okręgu w oficjalnym sprawozdaniu: https://ompzw.pl/files/filesfile/1/file-3642.pdf#page=59. Na MP wystąpił w barwach Okręgu Mazowieckiego.",
+      "sections": [
+        {
+          "label": "Klasyfikacja sezonu – reprezentant Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty sektorowe w cyklu",
+            "Punkty za ryby",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Jakub LUDWINIAK",
+              "round_key": "overall",
+              "placing": 165,
+              "weight_g": null,
+              "points": 3120,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "165",
+                "Jakub Ludwiniak",
+                "608,0",
+                "3120",
+                "31,0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2017-08-25-national-mucha-mp-seniorzy",
+      "event_date": "2017-08-25",
+      "title": "Muchowe Mistrzostwa Polski Seniorów – Myczkowce, San (25–27.08.2017)",
+      "discipline": "Mucha",
+      "venue": "Myczkowce i rzeka San",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/r3p1fc/23387-pliki-mps-41-muchowe-mistrzostwa-polski-seni.pdf",
+      "gp": false,
+      "note": "Miejsca ogólne tur i punkty sektorowe pochodzą z odrębnych kolumn protokołu. Zachowano 44,5 punktu sektorowego w II turze. Przynależność Jakuba Ludwiniaka do Koła 7 w 2017 r. potwierdza relacja o MO: https://ompzw.pl/files/filesfile/1/file-3718.pdf#page=8.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – reprezentant Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Suma miejsc w sektorach",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Jakub LUDWINIAK",
+              "round_key": "overall",
+              "placing": 134,
+              "weight_g": null,
+              "points": 3500,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "134",
+                "Jakub Ludwiniak",
+                "3500",
+                "120,5",
+                "44,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – reprezentant Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Stanowisko",
+            "Punkty sektorowe",
+            "Punkty za ryby",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Jakub LUDWINIAK",
+              "round_key": "T1",
+              "placing": 127,
+              "weight_g": null,
+              "points": 1380,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "127",
+                "Jakub Ludwiniak",
+                "A-46",
+                "43",
+                "1380",
+                "29,1",
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – reprezentant Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Stanowisko",
+            "Punkty sektorowe",
+            "Punkty za ryby",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Jakub LUDWINIAK",
+              "round_key": "T2",
+              "placing": 132,
+              "weight_g": null,
+              "points": 620,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "132",
+                "Jakub Ludwiniak",
+                "B-34",
+                "44,5",
+                "620",
+                "25,3",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 3 – reprezentant Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Stanowisko",
+            "Punkty sektorowe",
+            "Punkty za ryby",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Jakub LUDWINIAK",
+              "round_key": "T3",
+              "placing": 98,
+              "weight_g": null,
+              "points": 1500,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "98",
+                "Jakub Ludwiniak",
+                "C-17",
+                "33",
+                "1500",
+                "44,0",
+                "2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2017-national-mucha-gpp-seniorzy",
+      "event_date": "2017",
+      "title": "Muchowe Grand Prix Polski Seniorów 2017 – klasyfikacja końcowa",
+      "discipline": "Mucha",
+      "venue": "Cykl ogólnopolski",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nr77d6/23387-pliki-mucha-klasyfikacja-2017-indywidualna-s.pdf",
+      "gp": false,
+      "note": "Publikowana klasyfikacja końcowa, bez ponownego naliczania. Przynależność Jakuba Ludwiniaka do Koła 7 w 2017 r. potwierdza relacja o MO: https://ompzw.pl/files/filesfile/1/file-3718.pdf#page=8.",
+      "sections": [
+        {
+          "label": "Klasyfikacja sezonu – reprezentant Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty sektorowe w cyklu",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Jakub LUDWINIAK",
+              "round_key": "overall",
+              "placing": 158,
+              "weight_g": null,
+              "points": 3500,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "158",
+                "Jakub Ludwiniak",
+                "594,5",
+                "3500"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2018-06-29-national-mucha-mp-juniorzy",
+      "event_date": "2018-06-29",
+      "title": "Muchowe Mistrzostwa Polski Juniorów (29.06–1.07.2018)",
+      "discipline": "Mucha",
+      "venue": "Bystrzyca, Kosarzewka i zbiornik Zakrzówek",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/a0jeoe/25238-pliki-mucha-mp-juniorow-2018.pdf",
+      "gp": false,
+      "note": "W dwóch turach wynik NK podano z jego oryginalną punktacją sektorową; nie nadano miejsc z nieoficjalnego porządku. Przynależność Andrzeja Ołubca do Koła 7 w 2018 r. potwierdza oficjalna relacja OMPZW: https://ompzw.pl/files/filesfile/1/file-4410.pdf#page=5.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – reprezentant Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Suma miejsc w sektorach",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Andrzej",
+              "last_name": "Ołubiec",
+              "source": "Andrzej OŁUBIEC",
+              "round_key": "overall",
+              "placing": 23,
+              "weight_g": null,
+              "points": 1030,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "23",
+                "Andrzej Ołubiec",
+                "1030",
+                "22",
+                "30,3"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – reprezentant Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Stanowisko",
+            "Punkty sektorowe",
+            "Punkty za ryby",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "first_name": "Andrzej",
+              "last_name": "Ołubiec",
+              "source": "Andrzej OŁUBIEC",
+              "round_key": "T1",
+              "placing": 16,
+              "weight_g": null,
+              "points": 1030,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "16",
+                "Andrzej Ołubiec",
+                "A-3",
+                "6",
+                "1030",
+                "30,3",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – reprezentant Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Stanowisko",
+            "Punkty sektorowe",
+            "Punkty za ryby",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "first_name": "Andrzej",
+              "last_name": "Ołubiec",
+              "source": "Andrzej OŁUBIEC",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "NK: bez ryby, zachowano punkty sektorowe",
+              "cells": [
+                "NK",
+                "Andrzej Ołubiec",
+                "B-1",
+                "8",
+                "0",
+                "—",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 3 – reprezentant Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Stanowisko",
+            "Punkty sektorowe",
+            "Punkty za ryby",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "first_name": "Andrzej",
+              "last_name": "Ołubiec",
+              "source": "Andrzej OŁUBIEC",
+              "round_key": "T3",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "NK: bez ryby, zachowano punkty sektorowe",
+              "cells": [
+                "NK",
+                "Andrzej Ołubiec",
+                "C-1",
+                "8",
+                "0",
+                "—",
+                "0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2018-national-mucha-gpp-juniorzy",
+      "event_date": "2018",
+      "title": "Muchowe Grand Prix Polski Juniorów 2018 – klasyfikacja końcowa",
+      "discipline": "Mucha",
+      "venue": "Cykl ogólnopolski",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/wsyktm/25238-pliki-mucha-klasyfikacja-2018-juniorzy.pdf",
+      "gp": false,
+      "note": "Wartości z opublikowanego podsumowania sezonu. Przynależność Andrzeja Ołubca do Koła 7 w 2018 r. potwierdza oficjalna relacja OMPZW: https://ompzw.pl/files/filesfile/1/file-4410.pdf#page=5.",
+      "sections": [
+        {
+          "label": "Klasyfikacja sezonu – reprezentant Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty sektorowe w cyklu",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Andrzej",
+              "last_name": "Ołubiec",
+              "source": "Andrzej OŁUBIEC",
+              "round_key": "overall",
+              "placing": 27,
+              "weight_g": null,
+              "points": 1030,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "27",
+                "Andrzej Ołubiec",
+                "190",
+                "1030"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2018-national-mucha-gpp-seniorzy-dwuletnia",
+      "event_date": "2018",
+      "title": "Muchowa klasyfikacja seniorów 2017–2018",
+      "discipline": "Mucha",
+      "venue": "Cykl ogólnopolski",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/idrgwe/25238-pliki-mucha-klasyfikacja-2-letnia-2017-2018-.pdf",
+      "gp": false,
+      "note": "Wartości za oba lata z oficjalnej tabeli; lista dwuletnia nie oznacza potwierdzenia odrębnego startu krajowego w 2018 r. Przynależność Jakuba Ludwiniaka do Koła 7 w 2017 r. potwierdza relacja o MO: https://ompzw.pl/files/filesfile/1/file-3718.pdf#page=8. Start Jakuba Ludwiniaka w Kole 7 w 2018 r. potwierdza https://ompzw.pl/files/filesfile/1/file-4818.pdf#page=3.",
+      "sections": [
+        {
+          "label": "Klasyfikacja dwuletnia – reprezentant Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty sektorowe razem",
+            "Punkty sektorowe 2017",
+            "Punkty sektorowe 2018"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Jakub LUDWINIAK",
+              "round_key": "overall",
+              "placing": 201,
+              "weight_g": null,
+              "points": 1209.5,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "201",
+                "Jakub Ludwiniak",
+                "1209,5",
+                "594,5",
+                "615"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "san24Completion": {
