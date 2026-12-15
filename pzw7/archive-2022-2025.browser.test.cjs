@@ -31,7 +31,7 @@ for(let i=0;i<2;i++){
  assert.deepEqual(app.db.prepare('PRAGMA foreign_key_check').all(),[]);
  app.db.close();app=null;
 }
-app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,9570);
+app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,9624);
 assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rank_only_rows').get().n,48);
 assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results WHERE placing=20.5').get().n,5);
 assert.equal(app.db.prepare('PRAGMA foreign_key_check').all().length,0);
@@ -298,7 +298,7 @@ for(const [year,disc,title,count,heading] of [['2010','Podlodowe','Podlodowe zak
 await page.goto(base);await page.getByRole('button',{name:/^Wyniki 2009-\d{4}$/}).click();await page.locator('select[name=year]').selectOption('2009');await page.locator('select[name=discipline]').selectOption('Spinning');await page.getByRole('button',{name:'Spinning – Zegrze Rybaki (opublikowana czołówka)',exact:true}).first().click();await page.getByRole('heading',{name:'Seniorzy',exact:true}).waitFor();assert.equal(await page.locator('main tbody tr').count(),3);
 const partial=await get('/api/results?event=archive-2009-11-08-rybaki');assert.equal(partial.rows.length,3);assert(partial.rows.every(r=>r.weight_g===null&&r.historical_points===null));
 const gp2010=(await get('/api/gp?year=2010&discipline=Spinning')).archive;assert.equal(gp2010.reduce((n,t)=>n+t.rows.length,0),46);const gp2009=(await get('/api/gp?year=2009&discipline=Spinning')).archive;assert.equal(gp2009.reduce((n,t)=>n+t.rows.length,0),10);
-for(const [year,disc,title,id,count,heading] of [['2018','Podlodowe','Podlodowe GPx Okręgu Mazowieckiego – reprezentanci Koła 7','archive-2018-03-04-okreg-podlodowe',18,'Klasyfikacja końcowa – reprezentanci Koła 7'],['2019','Spinning','Spinningowe Mistrzostwa Okręgu Mazowieckiego – reprezentanci Koła 7 (01–02.06.2019)','archive-2019-06-01-okreg-spinning',44,'Seniorzy – klasyfikacja końcowa'],['2023','Spinning teamowy','Teamowe Mistrzostwa Okręgu Mazowieckiego – reprezentanci Koła 7 (06–07.05.2023)','archive-2023-05-06-okreg-team',30,'Klasyfikacja końcowa – wyniki teamów Koła 7']]){
+for(const [year,disc,title,id,count,heading] of [['2018','Podlodowe','Podlodowe GPx Okręgu Mazowieckiego – reprezentanci Koła 7','archive-2018-03-04-okreg-podlodowe',18,'Klasyfikacja końcowa – reprezentanci Koła 7'],['2019','Spinning','Spinningowe Mistrzostwa Okręgu Mazowieckiego – reprezentanci Koła 7 (01–02.06.2019)','archive-2019-06-01-okreg-spinning',44,'Seniorzy – klasyfikacja końcowa'],['2023','Spinning teamowy','Teamowe Mistrzostwa Okręgu Mazowieckiego – reprezentanci Koła 7 (06–07.05.2023)','archive-2023-05-06-okreg-team',36,'Klasyfikacja końcowa – wyniki teamów Koła 7']]){
  await page.goto(base);await page.getByRole('button',{name:/^Wyniki 2009-\d{4}$/}).click();
  await page.locator('select[name=year]').selectOption(year);await page.locator('select[name=discipline]').selectOption(disc);
  await page.getByRole('button',{name:title,exact:true}).click();await page.getByRole('heading',{name:heading,exact:true}).waitFor();assert.equal(await page.locator('main tbody tr').count(),count+(id==='archive-2019-06-01-okreg-spinning'?8:id==='archive-2018-03-04-okreg-podlodowe'?6:0));
@@ -446,15 +446,28 @@ const team23=await get('/api/results?event=archive-2023-05-06-okreg-team');asser
 for(const [year,title,id,count] of [['2023','II Zawody Spinningowe Teamów GPx Okręgu – reprezentanci Koła 7 (28–29.10.2023)','archive-2023-10-28-okreg-team',24],['2024','I Zawody Spinningowe Teamów GPx Okręgu – reprezentanci Koła 7 (28–29.09.2024)','archive-2024-09-28-okreg-team',30],['2024','II Zawody Spinningowe Teamów GPx Okręgu – reprezentanci Koła 7 (26–27.10.2024)','archive-2024-10-26-okreg-team',30],['2025','I Zawody Spinningowe Teamów GPx Okręgu – reprezentanci Koła 7 (27–28.09.2025)','archive-2025-09-27-okreg-team',24],['2025','II Zawody Spinningowe Teamów GPx Okręgu – reprezentanci Koła 7 (25–26.10.2025)','archive-2025-10-25-okreg-team',24]]){
  await page.goto(base);await page.getByRole('button',{name:/^Wyniki 2009-\d{4}$/}).click();
  await page.locator('select[name=year]').selectOption(year);await page.locator('select[name=discipline]').selectOption('Spinning teamowy');
- await page.getByRole('button',{name:title,exact:true}).click();await page.getByRole('heading',{name:'Klasyfikacja końcowa – wyniki teamów Koła 7',exact:true}).waitFor();assert.equal(await page.locator('main tbody tr').count(),count);
- const v=await get('/api/results?event='+id);assert.equal(v.rows.length,count);assert(v.rows.every(r=>r.weight_g===null));assert.equal(v.rows.filter(r=>r.round_key==='overall').length,count/3);assert(!(await get('/api/events')).find(e=>e.id===id).gp);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await page.getByRole('button',{name:title,exact:true}).click();await page.getByRole('heading',{name:'Klasyfikacja końcowa – wyniki teamów Koła 7',exact:true}).waitFor();assert.equal(await page.locator('main tbody tr').count(),count+6);
+ const v=await get('/api/results?event='+id);assert.equal(v.rows.length,count+6);assert(v.rows.every(r=>r.weight_g===null));assert.equal(v.rows.filter(r=>r.round_key==='overall').length,count/3+2);assert(!(await get('/api/events')).find(e=>e.id===id).gp);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
 }
 const last25=await get('/api/results?event=archive-2025-10-25-okreg-team');assert.equal(last25.rows.filter(r=>r.round_key==='overall'&&r.placing===40&&r.historical_points===0).length,4);assert(last25.sections[0].rows.some(r=>r.cells[0]==='43'&&r.cells[1]==='40'));
 for(const [year,disc,title,id,count,heading] of [['2022','Spinning','II Eliminacyjne Zawody Spinningowe Okręgu – reprezentanci Koła 7','archive-2022-10-29-okreg-spinning',8,'Klasyfikacja indywidualna seniorów – reprezentanci Koła 7'],['2024','Spinning teamowy','Teamowe Mistrzostwa Okręgu Mazowieckiego – reprezentanci Koła 7 (04–05.05.2024)','archive-2024-05-04-okreg-team',30,'Klasyfikacja końcowa – wyniki teamów Koła 7']]){
  await page.goto(base);await page.getByRole('button',{name:/^Wyniki 2009-\d{4}$/}).click();
  await page.locator('select[name=year]').selectOption(year);await page.locator('select[name=discipline]').selectOption(disc);
- await page.getByRole('button',{name:title,exact:true}).click();await page.getByRole('heading',{name:heading,exact:true}).waitFor();assert.equal(await page.locator('main tbody tr').count(),count+(id==='archive-2022-10-29-okreg-spinning'?2:0));
- const v=await get('/api/results?event='+id);assert.equal(v.rows.length,count);assert(v.rows.every(r=>r.weight_g===null));assert(!(await get('/api/events')).find(e=>e.id===id).gp);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await page.getByRole('button',{name:title,exact:true}).click();await page.getByRole('heading',{name:heading,exact:true}).waitFor();assert.equal(await page.locator('main tbody tr').count(),count+(id==='archive-2022-10-29-okreg-spinning'?2:6));
+ const v=await get('/api/results?event='+id);assert.equal(v.rows.length,count+(id==='archive-2024-05-04-okreg-team'?6:0));assert(v.rows.every(r=>r.weight_g===null));assert(!(await get('/api/events')).find(e=>e.id===id).gp);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+}
+const wksEvents=require('./archive-2023-2025-wks-team.json').events;
+for(const [id,spec] of Object.entries(wksEvents)){
+ const data=await get('/api/results?event='+id);
+ const found=data.sections.filter(s=>s.label.startsWith('WKS Siódemka –'));
+ assert.equal(found.length,3,id);
+ for(const [index,round] of ['overall','T1','T2'].entries()){
+  const [place,fish,sector,max,file,page]=spec[round];
+  assert.deepEqual(found[index].rows.map(r=>[r.placing,r.cells[2],r.cells[4]]),spec.crew.map(name=>[place,name,max]),id+' '+round);
+  const filtered=data.rows.filter(r=>r.round_key===round&&spec.crew.includes(r.first_name+' '+r.last_name));
+  assert.equal(filtered.length,2,id+' '+round);
+  assert(filtered.every(r=>r.placing===place&&r.weight_g===null&&r.historical_points===fish&&r.sector_points===sector&&r.historical_note.includes('file-'+file+'.pdf#page='+page)),id+' '+round);
+ }
 }
 const indiv22=await get('/api/results?event=archive-2022-10-29-okreg-spinning');assert(indiv22.rows.some(r=>r.last_name==='Dąbrowski'&&r.placing===3&&r.historical_points===4390));assert(indiv22.rows.some(r=>r.last_name==='Skwarski'&&r.placing===37&&r.historical_points===1440));
 const teamMay24=await get('/api/results?event=archive-2024-05-04-okreg-team');assert.equal(teamMay24.rows.filter(r=>r.round_key==='overall'&&r.placing===1&&r.historical_points===11570).length,2);assert(teamMay24.sections[2].rows.some(r=>r.cells.includes('90,1')));
@@ -527,7 +540,7 @@ app.db.prepare('UPDATE pzw7_players SET active=0,historical=1 WHERE id=?').run(a
 assert.equal(fix(app.db),'corrected');assert.equal(fix(app.db),'corrected');
 assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_players WHERE id=?').get(alias).n,0);
 assert.equal(app.db.prepare('SELECT weight_g FROM pzw7_player_results WHERE player_id=? AND event_id=?').get(zid,ze).weight_g,750);
-assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,9570);
+assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,9624);
 assert.equal(app.db.prepare('PRAGMA foreign_key_check').all().length,0);
 // Administrator-approved identity pairs, no loss of results or source evidence.
 const names=require('./historical-events.cjs'),pairs=names.approvedNames;
@@ -557,7 +570,7 @@ app.db.prepare('DELETE FROM pzw7_player_results WHERE player_id=? AND event_id=?
 assert(names.correctApprovedNames(app.db).some(s=>s.alias==='Marek Srebrnik'&&s.status==='merged'));
 assert(!app.db.prepare('SELECT 1 FROM pzw7_players WHERE id=?').get(alt));
 assert.equal(app.db.prepare('SELECT source_name FROM pzw7_historical_result WHERE player_id=? AND event_id=? AND round_key=?').get(g,old.event_id,old.round_key).source_name,old.source_name);
-assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,9570);
+assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,9624);
 assert.equal(app.db.prepare('PRAGMA foreign_key_check').all().length,0);
 // 2014 GP from the official club archive; preserve missing positions and source values.
 for(const [disc,count] of [['Spławik',36],['Spinning',53],['Podlodowe',29],['Gruntowe',28]]){
@@ -811,6 +824,6 @@ assert.deepEqual(zeCheck.map(r=>[r.placing,JSON.parse(r.cells_json)[1]]),[[8,'Do
 
 assert.equal(app.db.prepare('SELECT placing FROM pzw7_player_results WHERE event_id=? AND player_id=?').get(corrected19.event.id,py19.player_id).placing,5);
 assert.equal(JSON.parse(app.db.prepare('SELECT cells_json FROM pzw7_archive_section_rows WHERE event_id=? AND player_id=?').get(corrected19.event.id,py19.player_id).cells_json)[0],'5');
-assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,9570);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rank_only_rows').get().n,48);
-console.log('PASS archive 8985 results, 939 GP rows, fractional ties, rank-only, Chromium and reimport');
+assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,9624);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rank_only_rows').get().n,48);
+console.log('PASS archive 9039 results, 939 GP rows, fractional ties, rank-only, Chromium and reimport');
 }finally{if(browser)await browser.close();if(app){if(app.server.listening)await new Promise(r=>app.server.close(r));try{app.db.close()}catch{}}fs.rmSync(dir,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exitCode=1});
