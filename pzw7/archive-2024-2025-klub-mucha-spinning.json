@@ -17242,5 +17242,985 @@
         "source_url": "https://ompzw.pl/files/filesfile/1/file-3718.pdf#page=6"
       }
     ]
+  },
+  "nationalIceTeamSections": {
+    "archive-2012-02-23-national-podlodowe": [
+      {
+        "label": "Klasyfikacja końcowa drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Waga [g]",
+          "Punkty sektorowe",
+          "T1: waga [g]",
+          "T1: pkt sektorowe",
+          "T2: waga [g]",
+          "T2: pkt sektorowe",
+          "T3: waga [g]",
+          "T3: pkt sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 8,
+            "player_id": null,
+            "cells": [
+              "8",
+              "Okręg Mazowiecki 1",
+              "32185",
+              "145,5",
+              "10785",
+              "43,5",
+              "10090",
+              "55,0",
+              "11310",
+              "47,0"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/ecqegj/15447-pliki-szczecinek-2012.pdf#page=5"
+      }
+    ],
+    "archive-2012-03-08-national-podlodowe": [
+      {
+        "label": "Klasyfikacja końcowa drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Waga [g]",
+          "Punkty sektorowe",
+          "T1: waga [g]",
+          "T1: pkt sektorowe",
+          "T2: waga [g]",
+          "T2: pkt sektorowe",
+          "T3: waga [g]",
+          "T3: pkt sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 11,
+            "player_id": null,
+            "cells": [
+              "11",
+              "Okręg Mazowiecki 1",
+              "34275",
+              "151,0",
+              "7170",
+              "51,0",
+              "10565",
+              "52,0",
+              "16540",
+              "48,0"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/d2uv6o/15447-pliki-olsztyn-2012.pdf#page=4"
+      }
+    ],
+    "archive-2012-03-10-national-podlodowe-gpp": [
+      {
+        "label": "Klasyfikacja sezonu drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Waga [g]",
+          "Punkty sektorowe",
+          "I edycja: miejsce",
+          "II edycja: miejsce",
+          "Suma miejsc w edycjach"
+        ],
+        "rows": [
+          {
+            "placing": 10,
+            "player_id": null,
+            "cells": [
+              "10",
+              "Okręg Mazowiecki 1",
+              "66460",
+              "296,5",
+              "8,0",
+              "11,0",
+              "19,0"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/3ytoll/15447-pliki-podlodowa-klasyfikacja-gpx-2012.pdf#page=5"
+      }
+    ],
+    "archive-2013-01-18-national-podlodowe": [
+      {
+        "label": "Klasyfikacja końcowa drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Waga [g]",
+          "Punkty sektorowe",
+          "T1: waga [g]",
+          "T1: pkt sektorowe",
+          "T2: waga [g]",
+          "T2: pkt sektorowe",
+          "T3: waga [g]",
+          "T3: pkt sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 6,
+            "player_id": null,
+            "cells": [
+              "6",
+              "Okręg MAZOWIECKI II",
+              "21700",
+              "163,0",
+              "9710",
+              "54,0",
+              "8830",
+              "56,0",
+              "3160",
+              "53,0"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/kdggks/14978-pliki-relax-2013.pdf#page=6"
+      }
+    ],
+    "archive-2013-02-01-national-podlodowe": [
+      {
+        "label": "Klasyfikacja końcowa drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Waga [g]",
+          "Punkty sektorowe",
+          "T1: waga [g]",
+          "T1: pkt sektorowe",
+          "T2: waga [g]",
+          "T2: pkt sektorowe",
+          "T3: waga [g]",
+          "T3: pkt sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 2,
+            "player_id": null,
+            "cells": [
+              "2",
+              "Okręg MAZOWIECKI II",
+              "12630",
+              "113,5",
+              "6545",
+              "29,0",
+              "2865",
+              "53,5",
+              "3220",
+              "31,0"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/gngawy/14978-pliki-czorsztyn-2013.pdf#page=6"
+      }
+    ],
+    "archive-2013-02-03-national-podlodowe-gpp": [
+      {
+        "label": "Klasyfikacja sezonu drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Waga [g]",
+          "Punkty sektorowe",
+          "I edycja: miejsce",
+          "II edycja: miejsce",
+          "Suma miejsc w edycjach"
+        ],
+        "rows": [
+          {
+            "placing": 4,
+            "player_id": null,
+            "cells": [
+              "4",
+              "Okręg MAZOWIECKI II",
+              "34330",
+              "276,5",
+              "6,0",
+              "2,0",
+              "8,0"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/vn4qjw/14978-pliki-podlodowa-klasyfikacja-gpx-w-2013-roku.pdf#page=6"
+      }
+    ],
+    "archive-2014-01-31-national-podlodowe": [
+      {
+        "label": "Klasyfikacja końcowa drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Waga [g]",
+          "Punkty sektorowe",
+          "T1: waga [g]",
+          "T1: pkt sektorowe",
+          "T2: waga [g]",
+          "T2: pkt sektorowe",
+          "T3: waga [g]",
+          "T3: pkt sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 13,
+            "player_id": null,
+            "cells": [
+              "13",
+              "KONGER Warszawa",
+              "23530",
+              "177,0",
+              "7270",
+              "57,0",
+              "5105",
+              "69,0",
+              "11155",
+              "51,0"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/vjunt6/17614-pliki-dobre-miasto-po-3-turach.pdf#page=6"
+      }
+    ],
+    "archive-2015-02-12-national-podlodowe": [
+      {
+        "label": "Klasyfikacja końcowa drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Waga [g]",
+          "Punkty sektorowe",
+          "T1: waga [g]",
+          "T1: pkt sektorowe",
+          "T2: waga [g]",
+          "T2: pkt sektorowe",
+          "T3: waga [g]",
+          "T3: pkt sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 18,
+            "player_id": null,
+            "cells": [
+              "18",
+              "KONGER Warszawa Ochota 7",
+              "10715",
+              "221,5",
+              "2955",
+              "71,5",
+              "2150",
+              "80,0",
+              "5610",
+              "70,0"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf#page=46"
+      },
+      {
+        "label": "I tura – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Waga [g]",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 14,
+            "player_id": null,
+            "cells": [
+              "14",
+              "KONGER Warszawa Ochota 7",
+              "2955",
+              "71,5"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf#page=9"
+      },
+      {
+        "label": "II tura – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Waga [g]",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 20,
+            "player_id": null,
+            "cells": [
+              "20",
+              "KONGER Warszawa Ochota 7",
+              "2150",
+              "80,0"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf#page=22"
+      },
+      {
+        "label": "III tura – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Waga [g]",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 14,
+            "player_id": null,
+            "cells": [
+              "14",
+              "KONGER Warszawa Ochota 7",
+              "5610",
+              "70,0"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf#page=35"
+      }
+    ],
+    "archive-2016-01-14-national-podlodowe": [
+      {
+        "label": "Klasyfikacja końcowa – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Waga [g]",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 14,
+            "player_id": null,
+            "cells": [
+              "14",
+              "KONGER ICE TEAM Warszawa",
+              "12500",
+              "187,5"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=48"
+      },
+      {
+        "label": "I tura – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Waga [g]",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 16,
+            "player_id": null,
+            "cells": [
+              "16",
+              "KONGER ICE TEAM Warszawa",
+              "425",
+              "69"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=12"
+      },
+      {
+        "label": "II tura – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Waga [g]",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 10,
+            "player_id": null,
+            "cells": [
+              "10",
+              "KONGER ICE TEAM Warszawa",
+              "3500",
+              "57"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=25"
+      },
+      {
+        "label": "III tura – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Waga [g]",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 13,
+            "player_id": null,
+            "cells": [
+              "13",
+              "KONGER ICE TEAM Warszawa",
+              "8575",
+              "61,5"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=37"
+      }
+    ],
+    "archive-2016-01-28-national-podlodowe": [
+      {
+        "label": "Klasyfikacja końcowa – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Waga [g]",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 7,
+            "player_id": null,
+            "cells": [
+              "7",
+              "KONGER ICE TEAM Warszawa",
+              "14210",
+              "131"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=40"
+      },
+      {
+        "label": "I tura – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Waga [g]",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 8,
+            "player_id": null,
+            "cells": [
+              "8",
+              "KONGER ICE TEAM Warszawa",
+              "835",
+              "47"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=10"
+      },
+      {
+        "label": "II tura – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Waga [g]",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 5,
+            "player_id": null,
+            "cells": [
+              "5",
+              "KONGER ICE TEAM Warszawa",
+              "2205",
+              "39,5"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=21"
+      },
+      {
+        "label": "III tura – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Waga [g]",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 8,
+            "player_id": null,
+            "cells": [
+              "8",
+              "KONGER ICE TEAM Warszawa",
+              "11170",
+              "44,5"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=32"
+      }
+    ],
+    "archive-2017-01-26-national-podlodowe": [
+      {
+        "label": "Klasyfikacja końcowa – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Waga [g]",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 12,
+            "player_id": null,
+            "cells": [
+              "12",
+              "KONGER ICE TEAM Warszawa",
+              "11195",
+              "167"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/kfopzb/23390-pliki-i-zawody-podlodowe-w-cyklu-o-mistrzost.pdf#page=41"
+      },
+      {
+        "label": "I tura – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Waga [g]",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 16,
+            "player_id": null,
+            "cells": [
+              "16",
+              "KONGER ICE TEAM Warszawa",
+              "870",
+              "74"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/kfopzb/23390-pliki-i-zawody-podlodowe-w-cyklu-o-mistrzost.pdf#page=11"
+      },
+      {
+        "label": "II tura – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Waga [g]",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 12,
+            "player_id": null,
+            "cells": [
+              "12",
+              "KONGER ICE TEAM Warszawa",
+              "5295",
+              "55"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/kfopzb/23390-pliki-i-zawody-podlodowe-w-cyklu-o-mistrzost.pdf#page=22"
+      },
+      {
+        "label": "III tura – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Waga [g]",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 5,
+            "player_id": null,
+            "cells": [
+              "5",
+              "KONGER ICE TEAM Warszawa",
+              "5030",
+              "38"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/kfopzb/23390-pliki-i-zawody-podlodowe-w-cyklu-o-mistrzost.pdf#page=32"
+      }
+    ],
+    "archive-2017-02-09-national-podlodowe": [
+      {
+        "label": "Klasyfikacja końcowa – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Waga [g]",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 14,
+            "player_id": null,
+            "cells": [
+              "14",
+              "KONGER ICE TEAM Warszawa",
+              "2950",
+              "149,5"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/09wwh3/23390-pliki-ii-zawody-podlodowe-w-cyklu-o-mistrzos.pdf#page=38"
+      },
+      {
+        "label": "I tura – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Waga [g]",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 12,
+            "player_id": null,
+            "cells": [
+              "12",
+              "KONGER ICE TEAM Warszawa",
+              "530",
+              "44,5"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/09wwh3/23390-pliki-ii-zawody-podlodowe-w-cyklu-o-mistrzos.pdf#page=10"
+      },
+      {
+        "label": "II tura – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Waga [g]",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 13,
+            "player_id": null,
+            "cells": [
+              "13",
+              "KONGER ICE TEAM Warszawa",
+              "345",
+              "56"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/09wwh3/23390-pliki-ii-zawody-podlodowe-w-cyklu-o-mistrzos.pdf#page=20"
+      },
+      {
+        "label": "III tura – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Waga [g]",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 13,
+            "player_id": null,
+            "cells": [
+              "13",
+              "KONGER ICE TEAM Warszawa",
+              "2075",
+              "49"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/09wwh3/23390-pliki-ii-zawody-podlodowe-w-cyklu-o-mistrzos.pdf#page=30"
+      }
+    ],
+    "archive-2019-02-07-national-podlodowe": [
+      {
+        "label": "Klasyfikacja końcowa – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Waga [g]",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 6,
+            "player_id": null,
+            "cells": [
+              "6",
+              "KONGER Ice Team Warszawa",
+              "14895",
+              "147"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/esckcw/26818-pliki-podlodowe-1-mp-2019-puchar-graffa.pdf#page=50"
+      },
+      {
+        "label": "I tura – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Waga [g]",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 3,
+            "player_id": null,
+            "cells": [
+              "3",
+              "KONGER Ice Team Warszawa",
+              "3755",
+              "39"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/esckcw/26818-pliki-podlodowe-1-mp-2019-puchar-graffa.pdf#page=11"
+      },
+      {
+        "label": "II tura – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Waga [g]",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 8,
+            "player_id": null,
+            "cells": [
+              "8",
+              "KONGER Ice Team Warszawa",
+              "4950",
+              "54"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/esckcw/26818-pliki-podlodowe-1-mp-2019-puchar-graffa.pdf#page=27"
+      },
+      {
+        "label": "III tura – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Waga [g]",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 9,
+            "player_id": null,
+            "cells": [
+              "9",
+              "KONGER Ice Team Warszawa",
+              "6190",
+              "54"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/esckcw/26818-pliki-podlodowe-1-mp-2019-puchar-graffa.pdf#page=40"
+      }
+    ],
+    "archive-2019-02-21-national-podlodowe": [
+      {
+        "label": "Klasyfikacja końcowa – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Waga [g]",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 3,
+            "player_id": null,
+            "cells": [
+              "3",
+              "KONGER Ice Team Warszawa",
+              "10675",
+              "133"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/udlebk/26818-pliki-podlodowe-2-mp-2019-puchar-norfina.pdf#page=40"
+      },
+      {
+        "label": "I tura – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Waga [g]",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 4,
+            "player_id": null,
+            "cells": [
+              "4",
+              "KONGER Ice Team Warszawa",
+              "1845",
+              "45"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/udlebk/26818-pliki-podlodowe-2-mp-2019-puchar-norfina.pdf#page=10"
+      },
+      {
+        "label": "II tura – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Waga [g]",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 5,
+            "player_id": null,
+            "cells": [
+              "5",
+              "KONGER Ice Team Warszawa",
+              "3135",
+              "44"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/udlebk/26818-pliki-podlodowe-2-mp-2019-puchar-norfina.pdf#page=21"
+      },
+      {
+        "label": "III tura – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Waga [g]",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 8,
+            "player_id": null,
+            "cells": [
+              "8",
+              "KONGER Ice Team Warszawa",
+              "5695",
+              "44"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/udlebk/26818-pliki-podlodowe-2-mp-2019-puchar-norfina.pdf#page=32"
+      }
+    ],
+    "archive-2016-01-31-national-podlodowe-laczna": [
+      {
+        "label": "Klasyfikacja łączna drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Waga [g]",
+          "Punkty sektorowe",
+          "I edycja: waga [g]",
+          "I edycja: pkt sektorowe",
+          "II edycja: waga [g]",
+          "II edycja: pkt sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 12,
+            "player_id": null,
+            "cells": [
+              "12",
+              "KONGER ICE TEAM Warszawa",
+              "26710",
+              "318,5",
+              "12500",
+              "187,5",
+              "14210",
+              "131"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/oj9ptr/19761-pliki-klasyfikacja-mp-2016-w-wedkarstwie-pod.pdf#page=4"
+      }
+    ],
+    "archive-2017-02-12-national-podlodowe-laczna": [
+      {
+        "label": "Klasyfikacja łączna drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Waga [g]",
+          "Punkty sektorowe",
+          "I edycja: waga [g]",
+          "I edycja: pkt sektorowe",
+          "II edycja: waga [g]",
+          "II edycja: pkt sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 13,
+            "player_id": null,
+            "cells": [
+              "13",
+              "KONGER ICE TEAM Warszawa",
+              "14145",
+              "316,5",
+              "11195",
+              "167",
+              "2950",
+              "149,5"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/gfhl4x/23390-pliki-podlodowe-klasyfikacja-mp-2017.pdf#page=4"
+      }
+    ],
+    "archive-2019-02-24-national-podlodowe-laczna": [
+      {
+        "label": "Klasyfikacja łączna drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Waga [g]",
+          "Punkty sektorowe",
+          "I edycja: waga [g]",
+          "I edycja: pkt sektorowe",
+          "II edycja: waga [g]",
+          "II edycja: pkt sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 4,
+            "player_id": null,
+            "cells": [
+              "4",
+              "KONGER Ice Team Warszawa",
+              "25570",
+              "280",
+              "14895",
+              "147",
+              "10675",
+              "133"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/r1wdnb/26818-pliki-klasyfikacja-podlodowych-mp-2019.pdf#page=4"
+      }
+    ]
   }
 }

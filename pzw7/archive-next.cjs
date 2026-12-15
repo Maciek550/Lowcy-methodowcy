@@ -850,7 +850,7 @@ function expectedArchiveEvent(e){
  const districtFloat=districtFloatIndividuals[e.id];
  if(districtFloat)return {...e,...districtFloat,...(open?{open_sections:open}:{}),completedDistrictFloatProtocol:true};
  const historicFly=require('./archive-2024-2025-klub-mucha-spinning.json');
- const supplemental=historicFly.old2019Unlinked[e.id]??historicFly.verifiedFly2014Team[e.id]??historicFly.legacyDistrictTeams[e.id];
+ const supplemental=historicFly.old2019Unlinked[e.id]??historicFly.verifiedFly2014Team[e.id]??historicFly.legacyDistrictTeams[e.id]??historicFly.nationalIceTeamSections[e.id];
  if(supplemental)return {...withVerifiedRoundPlaces(e),supplemental_sections:supplemental};
  return full?{...e,sections:full.sections,open_sections:full.open_sections,completedMarineProtocol:true}:open?{...e,open_sections:open}:withVerifiedRoundPlaces(e);
 }
