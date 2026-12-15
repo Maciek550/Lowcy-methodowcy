@@ -9839,5 +9839,2176 @@
         ]
       }
     ]
+  },
+  "grebow19Full": {
+    "id": "archive-2019-06-29-grebow",
+    "title": "Towarzyskie zawody karpiowe – Przystanek Stawy, Grębów (29–30.06.2019)",
+    "event_date": "2019-06-29",
+    "venue": "Przystanek Stawy – Grębów",
+    "discipline": "Karpiowe",
+    "source_url": "https://pzw7.ompzw.pl/artykul/29-30-06-2019-przystanek-stawy-grebow",
+    "gp": false,
+    "note": "21 zawodników i trzy tury. Oryginalne miejsca, punkty i sumy wag z karty. Nie przypisano dokładnej wagi ani stanowiska zawodnikowi z kreską w III turze; wpisano opublikowane 21. miejsce tury. Zachowano wspólne 18. miejsce w finale. Pełne tabele obejmują cały protokół; cztery wpisy bez jednoznacznego powiązania pozostawiono bez profilu.",
+    "sections": [
+      {
+        "label": "Tura 1 – potwierdzone profile",
+        "headers": [
+          "Miejsce w turze",
+          "Zawodnik",
+          "Stanowisko",
+          "Waga [g]"
+        ],
+        "rows": [
+          {
+            "first_name": "Rafał",
+            "last_name": "Pykało",
+            "round_key": "T1",
+            "placing": 1,
+            "weight_g": 42290,
+            "points": 1,
+            "source": "Rafał Pykało",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "1",
+              "Rafał Pykało",
+              "32",
+              "42290"
+            ]
+          },
+          {
+            "first_name": "Maciej",
+            "last_name": "Fabisiak",
+            "round_key": "T1",
+            "placing": 2,
+            "weight_g": 42280,
+            "points": 2,
+            "source": "Maciej Fabisiak",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "2",
+              "Maciej Fabisiak",
+              "31",
+              "42280"
+            ]
+          },
+          {
+            "first_name": "Marcin",
+            "last_name": "Czarnocki",
+            "round_key": "T1",
+            "placing": 4,
+            "weight_g": 19920,
+            "points": 4,
+            "source": "Marcin Czarnocki",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "4",
+              "Marcin Czarnocki",
+              "15",
+              "19920"
+            ]
+          },
+          {
+            "first_name": "Ireneusz",
+            "last_name": "Grunke",
+            "round_key": "T1",
+            "placing": 5,
+            "weight_g": 14400,
+            "points": 5,
+            "source": "Ireneusz Grunke",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "5",
+              "Ireneusz Grunke",
+              "29",
+              "14400"
+            ]
+          },
+          {
+            "first_name": "Grzegorz",
+            "last_name": "Pacuszka",
+            "round_key": "T1",
+            "placing": 6,
+            "weight_g": 4900,
+            "points": 6,
+            "source": "Grzegorz Pacuszka",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "6",
+              "Grzegorz Pacuszka",
+              "11",
+              "4900"
+            ]
+          },
+          {
+            "first_name": "Henryk",
+            "last_name": "Lipski",
+            "round_key": "T1",
+            "placing": 8,
+            "weight_g": 3000,
+            "points": 8,
+            "source": "Henryk Lipski",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "8",
+              "Henryk Lipski",
+              "12",
+              "3000"
+            ]
+          },
+          {
+            "first_name": "Piotr",
+            "last_name": "Kozak",
+            "round_key": "T1",
+            "placing": 9,
+            "weight_g": 2480,
+            "points": 9,
+            "source": "Piotr Kozak",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "9",
+              "Piotr Kozak",
+              "6",
+              "2480"
+            ]
+          },
+          {
+            "first_name": "Piotr",
+            "last_name": "Machalski",
+            "round_key": "T1",
+            "placing": 9,
+            "weight_g": 2215,
+            "points": 9,
+            "source": "Piotr Machalski",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "9",
+              "Piotr Machalski",
+              "14",
+              "2215"
+            ]
+          },
+          {
+            "first_name": "Andrzej",
+            "last_name": "Dorant",
+            "round_key": "T1",
+            "placing": 10,
+            "weight_g": 1350,
+            "points": 10,
+            "source": "Andrzej Dorant",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "10",
+              "Andrzej Dorant",
+              "7",
+              "1350"
+            ]
+          },
+          {
+            "first_name": "Sylwester",
+            "last_name": "Poławski",
+            "round_key": "T1",
+            "placing": 11,
+            "weight_g": 200,
+            "points": 11,
+            "source": "Sylwester Poławski",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "11",
+              "Sylwester Poławski",
+              "13",
+              "200"
+            ]
+          },
+          {
+            "first_name": "Dariusz",
+            "last_name": "Mróz",
+            "round_key": "T1",
+            "placing": 12,
+            "weight_g": 0,
+            "points": 12,
+            "source": "Dariusz Mróz",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "12",
+              "Dariusz Mróz",
+              "20",
+              "0"
+            ]
+          },
+          {
+            "first_name": "Jacek",
+            "last_name": "Dorant",
+            "round_key": "T1",
+            "placing": 12,
+            "weight_g": 0,
+            "points": 12,
+            "source": "Jacek Dorant",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "12",
+              "Jacek Dorant",
+              "8",
+              "0"
+            ]
+          },
+          {
+            "first_name": "Jacek",
+            "last_name": "Kiraszczuk",
+            "round_key": "T1",
+            "placing": 12,
+            "weight_g": 0,
+            "points": 12,
+            "source": "Jacek Kiraszczuk",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "12",
+              "Jacek Kiraszczuk",
+              "10",
+              "0"
+            ]
+          },
+          {
+            "first_name": "Marek",
+            "last_name": "Koper",
+            "round_key": "T1",
+            "placing": 12,
+            "weight_g": 0,
+            "points": 12,
+            "source": "Marek Koper",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "12",
+              "Marek Koper",
+              "21",
+              "0"
+            ]
+          },
+          {
+            "first_name": "Paweł",
+            "last_name": "Wilk",
+            "round_key": "T1",
+            "placing": 12,
+            "weight_g": 0,
+            "points": 12,
+            "source": "Paweł Wilk",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "12",
+              "Paweł Wilk",
+              "16",
+              "0"
+            ]
+          },
+          {
+            "first_name": "Sebastian",
+            "last_name": "Skwarski",
+            "round_key": "T1",
+            "placing": 12,
+            "weight_g": 0,
+            "points": 12,
+            "source": "Sebastian Skwarski",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "12",
+              "Sebastian Skwarski",
+              "9",
+              "0"
+            ]
+          },
+          {
+            "first_name": "Sławomir",
+            "last_name": "Mendza",
+            "round_key": "T1",
+            "placing": 12,
+            "weight_g": 0,
+            "points": 12,
+            "source": "Sławomir Mendza",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "12",
+              "Sławomir Mendza",
+              "17",
+              "0"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Tura 2 – potwierdzone profile",
+        "headers": [
+          "Miejsce w turze",
+          "Zawodnik",
+          "Stanowisko",
+          "Waga [g]"
+        ],
+        "rows": [
+          {
+            "first_name": "Maciej",
+            "last_name": "Fabisiak",
+            "round_key": "T2",
+            "placing": 1,
+            "weight_g": 31640,
+            "points": 1,
+            "source": "Maciej Fabisiak",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "1",
+              "Maciej Fabisiak",
+              "31",
+              "31640"
+            ]
+          },
+          {
+            "first_name": "Rafał",
+            "last_name": "Pykało",
+            "round_key": "T2",
+            "placing": 2,
+            "weight_g": 23240,
+            "points": 2,
+            "source": "Rafał Pykało",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "2",
+              "Rafał Pykało",
+              "32",
+              "23240"
+            ]
+          },
+          {
+            "first_name": "Marcin",
+            "last_name": "Czarnocki",
+            "round_key": "T2",
+            "placing": 3,
+            "weight_g": 15310,
+            "points": 3,
+            "source": "Marcin Czarnocki",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "3",
+              "Marcin Czarnocki",
+              "15",
+              "15310"
+            ]
+          },
+          {
+            "first_name": "Ireneusz",
+            "last_name": "Grunke",
+            "round_key": "T2",
+            "placing": 4,
+            "weight_g": 13380,
+            "points": 4,
+            "source": "Ireneusz Grunke",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "4",
+              "Ireneusz Grunke",
+              "29",
+              "13380"
+            ]
+          },
+          {
+            "first_name": "Piotr",
+            "last_name": "Machalski",
+            "round_key": "T2",
+            "placing": 5,
+            "weight_g": 9315,
+            "points": 5,
+            "source": "Piotr Machalski",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "5",
+              "Piotr Machalski",
+              "14",
+              "9315"
+            ]
+          },
+          {
+            "first_name": "Piotr",
+            "last_name": "Kozak",
+            "round_key": "T2",
+            "placing": 6,
+            "weight_g": 6100,
+            "points": 6,
+            "source": "Piotr Kozak",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "6",
+              "Piotr Kozak",
+              "6",
+              "6100"
+            ]
+          },
+          {
+            "first_name": "Marek",
+            "last_name": "Koper",
+            "round_key": "T2",
+            "placing": 7,
+            "weight_g": 5010,
+            "points": 7,
+            "source": "Marek Koper",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "7",
+              "Marek Koper",
+              "21",
+              "5010"
+            ]
+          },
+          {
+            "first_name": "Jacek",
+            "last_name": "Dorant",
+            "round_key": "T2",
+            "placing": 9,
+            "weight_g": 3680,
+            "points": 9,
+            "source": "Jacek Dorant",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "9",
+              "Jacek Dorant",
+              "8",
+              "3680"
+            ]
+          },
+          {
+            "first_name": "Henryk",
+            "last_name": "Lipski",
+            "round_key": "T2",
+            "placing": 10,
+            "weight_g": 2040,
+            "points": 10,
+            "source": "Henryk Lipski",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "10",
+              "Henryk Lipski",
+              "12",
+              "2040"
+            ]
+          },
+          {
+            "first_name": "Andrzej",
+            "last_name": "Dorant",
+            "round_key": "T2",
+            "placing": 11,
+            "weight_g": 0,
+            "points": 11,
+            "source": "Andrzej Dorant",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "11",
+              "Andrzej Dorant",
+              "7",
+              "0"
+            ]
+          },
+          {
+            "first_name": "Dariusz",
+            "last_name": "Mróz",
+            "round_key": "T2",
+            "placing": 11,
+            "weight_g": 0,
+            "points": 11,
+            "source": "Dariusz Mróz",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "11",
+              "Dariusz Mróz",
+              "20",
+              "0"
+            ]
+          },
+          {
+            "first_name": "Grzegorz",
+            "last_name": "Pacuszka",
+            "round_key": "T2",
+            "placing": 11,
+            "weight_g": 0,
+            "points": 11,
+            "source": "Grzegorz Pacuszka",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "11",
+              "Grzegorz Pacuszka",
+              "11",
+              "0"
+            ]
+          },
+          {
+            "first_name": "Jacek",
+            "last_name": "Kiraszczuk",
+            "round_key": "T2",
+            "placing": 11,
+            "weight_g": 0,
+            "points": 11,
+            "source": "Jacek Kiraszczuk",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "11",
+              "Jacek Kiraszczuk",
+              "10",
+              "0"
+            ]
+          },
+          {
+            "first_name": "Paweł",
+            "last_name": "Wilk",
+            "round_key": "T2",
+            "placing": 11,
+            "weight_g": 0,
+            "points": 11,
+            "source": "Paweł Wilk",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "11",
+              "Paweł Wilk",
+              "16",
+              "0"
+            ]
+          },
+          {
+            "first_name": "Sebastian",
+            "last_name": "Skwarski",
+            "round_key": "T2",
+            "placing": 11,
+            "weight_g": 0,
+            "points": 11,
+            "source": "Sebastian Skwarski",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "11",
+              "Sebastian Skwarski",
+              "9",
+              "0"
+            ]
+          },
+          {
+            "first_name": "Sławomir",
+            "last_name": "Mendza",
+            "round_key": "T2",
+            "placing": 11,
+            "weight_g": 0,
+            "points": 11,
+            "source": "Sławomir Mendza",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "11",
+              "Sławomir Mendza",
+              "17",
+              "0"
+            ]
+          },
+          {
+            "first_name": "Sylwester",
+            "last_name": "Poławski",
+            "round_key": "T2",
+            "placing": 11,
+            "weight_g": 0,
+            "points": 11,
+            "source": "Sylwester Poławski",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "11",
+              "Sylwester Poławski",
+              "13",
+              "0"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Tura 3 – potwierdzone profile",
+        "headers": [
+          "Miejsce w turze",
+          "Zawodnik",
+          "Stanowisko",
+          "Waga [g]"
+        ],
+        "rows": [
+          {
+            "first_name": "Maciej",
+            "last_name": "Fabisiak",
+            "round_key": "T3",
+            "placing": 1,
+            "weight_g": 27595,
+            "points": 1,
+            "source": "Maciej Fabisiak",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "1",
+              "Maciej Fabisiak",
+              "12",
+              "27595"
+            ]
+          },
+          {
+            "first_name": "Jacek",
+            "last_name": "Dorant",
+            "round_key": "T3",
+            "placing": 2,
+            "weight_g": 17540,
+            "points": 2,
+            "source": "Jacek Dorant",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "2",
+              "Jacek Dorant",
+              "9",
+              "17540"
+            ]
+          },
+          {
+            "first_name": "Paweł",
+            "last_name": "Wilk",
+            "round_key": "T3",
+            "placing": 3,
+            "weight_g": 15580,
+            "points": 3,
+            "source": "Paweł Wilk",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "3",
+              "Paweł Wilk",
+              "27",
+              "15580"
+            ]
+          },
+          {
+            "first_name": "Piotr",
+            "last_name": "Kozak",
+            "round_key": "T3",
+            "placing": 4,
+            "weight_g": 10300,
+            "points": 4,
+            "source": "Piotr Kozak",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "4",
+              "Piotr Kozak",
+              "15",
+              "10300"
+            ]
+          },
+          {
+            "first_name": "Ireneusz",
+            "last_name": "Grunke",
+            "round_key": "T3",
+            "placing": 5,
+            "weight_g": 9345,
+            "points": 5,
+            "source": "Ireneusz Grunke",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "5",
+              "Ireneusz Grunke",
+              "18",
+              "9345"
+            ]
+          },
+          {
+            "first_name": "Marcin",
+            "last_name": "Czarnocki",
+            "round_key": "T3",
+            "placing": 6,
+            "weight_g": 7570,
+            "points": 6,
+            "source": "Marcin Czarnocki",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "6",
+              "Marcin Czarnocki",
+              "17",
+              "7570"
+            ]
+          },
+          {
+            "first_name": "Andrzej",
+            "last_name": "Dorant",
+            "round_key": "T3",
+            "placing": 7,
+            "weight_g": 7400,
+            "points": 7,
+            "source": "Andrzej Dorant",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "7",
+              "Andrzej Dorant",
+              "32",
+              "7400"
+            ]
+          },
+          {
+            "first_name": "Piotr",
+            "last_name": "Machalski",
+            "round_key": "T3",
+            "placing": 8,
+            "weight_g": 5625,
+            "points": 8,
+            "source": "Piotr Machalski",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "8",
+              "Piotr Machalski",
+              "16",
+              "5625"
+            ]
+          },
+          {
+            "first_name": "Sebastian",
+            "last_name": "Skwarski",
+            "round_key": "T3",
+            "placing": 10,
+            "weight_g": 4300,
+            "points": 10,
+            "source": "Sebastian Skwarski",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "10",
+              "Sebastian Skwarski",
+              "33",
+              "4300"
+            ]
+          },
+          {
+            "first_name": "Henryk",
+            "last_name": "Lipski",
+            "round_key": "T3",
+            "placing": 11,
+            "weight_g": 1250,
+            "points": 11,
+            "source": "Henryk Lipski",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "11",
+              "Henryk Lipski",
+              "21",
+              "1250"
+            ]
+          },
+          {
+            "first_name": "Rafał",
+            "last_name": "Pykało",
+            "round_key": "T3",
+            "placing": 13,
+            "weight_g": 1160,
+            "points": 13,
+            "source": "Rafał Pykało",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "13",
+              "Rafał Pykało",
+              "13",
+              "1160"
+            ]
+          },
+          {
+            "first_name": "Sylwester",
+            "last_name": "Poławski",
+            "round_key": "T3",
+            "placing": 14,
+            "weight_g": 255,
+            "points": 14,
+            "source": "Sylwester Poławski",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "14",
+              "Sylwester Poławski",
+              "19",
+              "255"
+            ]
+          },
+          {
+            "first_name": "Dariusz",
+            "last_name": "Mróz",
+            "round_key": "T3",
+            "placing": 15,
+            "weight_g": 0,
+            "points": 15,
+            "source": "Dariusz Mróz",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "15",
+              "Dariusz Mróz",
+              "28",
+              "0"
+            ]
+          },
+          {
+            "first_name": "Grzegorz",
+            "last_name": "Pacuszka",
+            "round_key": "T3",
+            "placing": 15,
+            "weight_g": 0,
+            "points": 15,
+            "source": "Grzegorz Pacuszka",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "15",
+              "Grzegorz Pacuszka",
+              "20",
+              "0"
+            ]
+          },
+          {
+            "first_name": "Marek",
+            "last_name": "Koper",
+            "round_key": "T3",
+            "placing": 15,
+            "weight_g": 0,
+            "points": 15,
+            "source": "Marek Koper",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "15",
+              "Marek Koper",
+              "10",
+              "0"
+            ]
+          },
+          {
+            "first_name": "Sławomir",
+            "last_name": "Mendza",
+            "round_key": "T3",
+            "placing": 15,
+            "weight_g": 0,
+            "points": 15,
+            "source": "Sławomir Mendza",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "15",
+              "Sławomir Mendza",
+              "31",
+              "0"
+            ]
+          },
+          {
+            "first_name": "Jacek",
+            "last_name": "Kiraszczuk",
+            "round_key": "T3",
+            "placing": 21,
+            "weight_g": null,
+            "points": 21,
+            "source": "Jacek Kiraszczuk",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i stanowisko odczytane z karty tury.",
+            "cells": [
+              "21",
+              "Jacek Kiraszczuk",
+              "—",
+              "—"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Klasyfikacja końcowa – potwierdzone profile",
+        "headers": [
+          "Miejsce",
+          "Zawodnik",
+          "Punkty ujemne",
+          "Waga z trzech tur [g]"
+        ],
+        "rows": [
+          {
+            "first_name": "Maciej",
+            "last_name": "Fabisiak",
+            "round_key": "overall",
+            "placing": 1,
+            "weight_g": 101515,
+            "points": 4,
+            "source": "Maciej Fabisiak",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i sumy z protokołu końcowego.",
+            "cells": [
+              "1",
+              "Maciej Fabisiak",
+              "4",
+              "101515"
+            ]
+          },
+          {
+            "first_name": "Marcin",
+            "last_name": "Czarnocki",
+            "round_key": "overall",
+            "placing": 2,
+            "weight_g": 42800,
+            "points": 13,
+            "source": "Marcin Czarnocki",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i sumy z protokołu końcowego.",
+            "cells": [
+              "2",
+              "Marcin Czarnocki",
+              "13",
+              "42800"
+            ]
+          },
+          {
+            "first_name": "Ireneusz",
+            "last_name": "Grunke",
+            "round_key": "overall",
+            "placing": 3,
+            "weight_g": 37125,
+            "points": 14,
+            "source": "Ireneusz Grunke",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i sumy z protokołu końcowego.",
+            "cells": [
+              "3",
+              "Ireneusz Grunke",
+              "14",
+              "37125"
+            ]
+          },
+          {
+            "first_name": "Rafał",
+            "last_name": "Pykało",
+            "round_key": "overall",
+            "placing": 4,
+            "weight_g": 66690,
+            "points": 16,
+            "source": "Rafał Pykało",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i sumy z protokołu końcowego.",
+            "cells": [
+              "4",
+              "Rafał Pykało",
+              "16",
+              "66690"
+            ]
+          },
+          {
+            "first_name": "Piotr",
+            "last_name": "Kozak",
+            "round_key": "overall",
+            "placing": 5,
+            "weight_g": 18880,
+            "points": 19,
+            "source": "Piotr Kozak",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i sumy z protokołu końcowego.",
+            "cells": [
+              "5",
+              "Piotr Kozak",
+              "19",
+              "18880"
+            ]
+          },
+          {
+            "first_name": "Piotr",
+            "last_name": "Machalski",
+            "round_key": "overall",
+            "placing": 7,
+            "weight_g": 17155,
+            "points": 22,
+            "source": "Piotr Machalski",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i sumy z protokołu końcowego.",
+            "cells": [
+              "7",
+              "Piotr Machalski",
+              "22",
+              "17155"
+            ]
+          },
+          {
+            "first_name": "Jacek",
+            "last_name": "Dorant",
+            "round_key": "overall",
+            "placing": 8,
+            "weight_g": 21220,
+            "points": 23,
+            "source": "Jacek Dorant",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i sumy z protokołu końcowego.",
+            "cells": [
+              "8",
+              "Jacek Dorant",
+              "23",
+              "21220"
+            ]
+          },
+          {
+            "first_name": "Paweł",
+            "last_name": "Wilk",
+            "round_key": "overall",
+            "placing": 9,
+            "weight_g": 15580,
+            "points": 26,
+            "source": "Paweł Wilk",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i sumy z protokołu końcowego.",
+            "cells": [
+              "9",
+              "Paweł Wilk",
+              "26",
+              "15580"
+            ]
+          },
+          {
+            "first_name": "Andrzej",
+            "last_name": "Dorant",
+            "round_key": "overall",
+            "placing": 10,
+            "weight_g": 8750,
+            "points": 28,
+            "source": "Andrzej Dorant",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i sumy z protokołu końcowego.",
+            "cells": [
+              "10",
+              "Andrzej Dorant",
+              "28",
+              "8750"
+            ]
+          },
+          {
+            "first_name": "Henryk",
+            "last_name": "Lipski",
+            "round_key": "overall",
+            "placing": 11,
+            "weight_g": 6290,
+            "points": 29,
+            "source": "Henryk Lipski",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i sumy z protokołu końcowego.",
+            "cells": [
+              "11",
+              "Henryk Lipski",
+              "29",
+              "6290"
+            ]
+          },
+          {
+            "first_name": "Grzegorz",
+            "last_name": "Pacuszka",
+            "round_key": "overall",
+            "placing": 13,
+            "weight_g": 4900,
+            "points": 32,
+            "source": "Grzegorz Pacuszka",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i sumy z protokołu końcowego.",
+            "cells": [
+              "13",
+              "Grzegorz Pacuszka",
+              "32",
+              "4900"
+            ]
+          },
+          {
+            "first_name": "Sebastian",
+            "last_name": "Skwarski",
+            "round_key": "overall",
+            "placing": 15,
+            "weight_g": 4300,
+            "points": 33,
+            "source": "Sebastian Skwarski",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i sumy z protokołu końcowego.",
+            "cells": [
+              "15",
+              "Sebastian Skwarski",
+              "33",
+              "4300"
+            ]
+          },
+          {
+            "first_name": "Marek",
+            "last_name": "Koper",
+            "round_key": "overall",
+            "placing": 16,
+            "weight_g": 5010,
+            "points": 34,
+            "source": "Marek Koper",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i sumy z protokołu końcowego.",
+            "cells": [
+              "16",
+              "Marek Koper",
+              "34",
+              "5010"
+            ]
+          },
+          {
+            "first_name": "Sylwester",
+            "last_name": "Poławski",
+            "round_key": "overall",
+            "placing": 17,
+            "weight_g": 455,
+            "points": 36,
+            "source": "Sylwester Poławski",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i sumy z protokołu końcowego.",
+            "cells": [
+              "17",
+              "Sylwester Poławski",
+              "36",
+              "455"
+            ]
+          },
+          {
+            "first_name": "Sławomir",
+            "last_name": "Mendza",
+            "round_key": "overall",
+            "placing": 18,
+            "weight_g": 0,
+            "points": 38,
+            "source": "Sławomir Mendza",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i sumy z protokołu końcowego.",
+            "cells": [
+              "18",
+              "Sławomir Mendza",
+              "38",
+              "0"
+            ]
+          },
+          {
+            "first_name": "Dariusz",
+            "last_name": "Mróz",
+            "round_key": "overall",
+            "placing": 18,
+            "weight_g": 0,
+            "points": 38,
+            "source": "Dariusz Mróz",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i sumy z protokołu końcowego.",
+            "cells": [
+              "18",
+              "Dariusz Mróz",
+              "38",
+              "0"
+            ]
+          },
+          {
+            "first_name": "Jacek",
+            "last_name": "Kiraszczuk",
+            "round_key": "overall",
+            "placing": 21,
+            "weight_g": 0,
+            "points": 44,
+            "source": "Jacek Kiraszczuk",
+            "point_label": "Punkty ujemne",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+            "note": "Miejsce i sumy z protokołu końcowego.",
+            "cells": [
+              "21",
+              "Jacek Kiraszczuk",
+              "44",
+              "0"
+            ]
+          }
+        ]
+      }
+    ],
+    "open_sections": [
+      {
+        "label": "Tura 1 – wszystkie wyniki z protokołu",
+        "headers": [
+          "Miejsce w turze",
+          "Zawodnik",
+          "Stanowisko",
+          "Waga [g]"
+        ],
+        "source_url": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+        "rows": [
+          {
+            "placing": 1,
+            "player_id": null,
+            "cells": [
+              "1",
+              "Rafał Pykało",
+              "32",
+              "42290"
+            ]
+          },
+          {
+            "placing": 2,
+            "player_id": null,
+            "cells": [
+              "2",
+              "Maciej Fabisiak",
+              "31",
+              "42280"
+            ]
+          },
+          {
+            "placing": 3,
+            "player_id": null,
+            "cells": [
+              "3",
+              "Patryk Wąsowski",
+              "30",
+              "23650"
+            ]
+          },
+          {
+            "placing": 4,
+            "player_id": null,
+            "cells": [
+              "4",
+              "Marcin Czarnocki",
+              "15",
+              "19920"
+            ]
+          },
+          {
+            "placing": 5,
+            "player_id": null,
+            "cells": [
+              "5",
+              "Ireneusz Grunke",
+              "29",
+              "14400"
+            ]
+          },
+          {
+            "placing": 6,
+            "player_id": null,
+            "cells": [
+              "6",
+              "Grzegorz Pacuszka",
+              "11",
+              "4900"
+            ]
+          },
+          {
+            "placing": 7,
+            "player_id": null,
+            "cells": [
+              "7",
+              "Valkov Jewgieni",
+              "33",
+              "4510"
+            ]
+          },
+          {
+            "placing": 8,
+            "player_id": null,
+            "cells": [
+              "8",
+              "Henryk Lipski",
+              "12",
+              "3000"
+            ]
+          },
+          {
+            "placing": 9,
+            "player_id": null,
+            "cells": [
+              "9",
+              "Piotr Kozak",
+              "6",
+              "2480"
+            ]
+          },
+          {
+            "placing": 9,
+            "player_id": null,
+            "cells": [
+              "9",
+              "Piotr Machalski",
+              "14",
+              "2215"
+            ]
+          },
+          {
+            "placing": 10,
+            "player_id": null,
+            "cells": [
+              "10",
+              "Andrzej Dorant",
+              "7",
+              "1350"
+            ]
+          },
+          {
+            "placing": 11,
+            "player_id": null,
+            "cells": [
+              "11",
+              "Sylwester Poławski",
+              "13",
+              "200"
+            ]
+          },
+          {
+            "placing": 12,
+            "player_id": null,
+            "cells": [
+              "12",
+              "Dariusz Mróz",
+              "20",
+              "0"
+            ]
+          },
+          {
+            "placing": 12,
+            "player_id": null,
+            "cells": [
+              "12",
+              "Jacek Dorant",
+              "8",
+              "0"
+            ]
+          },
+          {
+            "placing": 12,
+            "player_id": null,
+            "cells": [
+              "12",
+              "Jacek Kiraszczuk",
+              "10",
+              "0"
+            ]
+          },
+          {
+            "placing": 12,
+            "player_id": null,
+            "cells": [
+              "12",
+              "Jarek Suski",
+              "18",
+              "0"
+            ]
+          },
+          {
+            "placing": 12,
+            "player_id": null,
+            "cells": [
+              "12",
+              "Marek Koper",
+              "21",
+              "0"
+            ]
+          },
+          {
+            "placing": 12,
+            "player_id": null,
+            "cells": [
+              "12",
+              "Paweł Wilk",
+              "16",
+              "0"
+            ]
+          },
+          {
+            "placing": 12,
+            "player_id": null,
+            "cells": [
+              "12",
+              "Rafał Ptaszek",
+              "19",
+              "0"
+            ]
+          },
+          {
+            "placing": 12,
+            "player_id": null,
+            "cells": [
+              "12",
+              "Sebastian Skwarski",
+              "9",
+              "0"
+            ]
+          },
+          {
+            "placing": 12,
+            "player_id": null,
+            "cells": [
+              "12",
+              "Sławomir Mendza",
+              "17",
+              "0"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Tura 2 – wszystkie wyniki z protokołu",
+        "headers": [
+          "Miejsce w turze",
+          "Zawodnik",
+          "Stanowisko",
+          "Waga [g]"
+        ],
+        "source_url": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+        "rows": [
+          {
+            "placing": 1,
+            "player_id": null,
+            "cells": [
+              "1",
+              "Maciej Fabisiak",
+              "31",
+              "31640"
+            ]
+          },
+          {
+            "placing": 2,
+            "player_id": null,
+            "cells": [
+              "2",
+              "Rafał Pykało",
+              "32",
+              "23240"
+            ]
+          },
+          {
+            "placing": 3,
+            "player_id": null,
+            "cells": [
+              "3",
+              "Marcin Czarnocki",
+              "15",
+              "15310"
+            ]
+          },
+          {
+            "placing": 4,
+            "player_id": null,
+            "cells": [
+              "4",
+              "Ireneusz Grunke",
+              "29",
+              "13380"
+            ]
+          },
+          {
+            "placing": 5,
+            "player_id": null,
+            "cells": [
+              "5",
+              "Piotr Machalski",
+              "14",
+              "9315"
+            ]
+          },
+          {
+            "placing": 6,
+            "player_id": null,
+            "cells": [
+              "6",
+              "Piotr Kozak",
+              "6",
+              "6100"
+            ]
+          },
+          {
+            "placing": 7,
+            "player_id": null,
+            "cells": [
+              "7",
+              "Marek Koper",
+              "21",
+              "5010"
+            ]
+          },
+          {
+            "placing": 8,
+            "player_id": null,
+            "cells": [
+              "8",
+              "Patryk Wąsowski",
+              "30",
+              "4070"
+            ]
+          },
+          {
+            "placing": 9,
+            "player_id": null,
+            "cells": [
+              "9",
+              "Jacek Dorant",
+              "8",
+              "3680"
+            ]
+          },
+          {
+            "placing": 10,
+            "player_id": null,
+            "cells": [
+              "10",
+              "Henryk Lipski",
+              "12",
+              "2040"
+            ]
+          },
+          {
+            "placing": 11,
+            "player_id": null,
+            "cells": [
+              "11",
+              "Andrzej Dorant",
+              "7",
+              "0"
+            ]
+          },
+          {
+            "placing": 11,
+            "player_id": null,
+            "cells": [
+              "11",
+              "Dariusz Mróz",
+              "20",
+              "0"
+            ]
+          },
+          {
+            "placing": 11,
+            "player_id": null,
+            "cells": [
+              "11",
+              "Grzegorz Pacuszka",
+              "11",
+              "0"
+            ]
+          },
+          {
+            "placing": 11,
+            "player_id": null,
+            "cells": [
+              "11",
+              "Jacek Kiraszczuk",
+              "10",
+              "0"
+            ]
+          },
+          {
+            "placing": 11,
+            "player_id": null,
+            "cells": [
+              "11",
+              "Jarek Suski",
+              "18",
+              "0"
+            ]
+          },
+          {
+            "placing": 11,
+            "player_id": null,
+            "cells": [
+              "11",
+              "Paweł Wilk",
+              "16",
+              "0"
+            ]
+          },
+          {
+            "placing": 11,
+            "player_id": null,
+            "cells": [
+              "11",
+              "Rafał Ptaszek",
+              "19",
+              "0"
+            ]
+          },
+          {
+            "placing": 11,
+            "player_id": null,
+            "cells": [
+              "11",
+              "Sebastian Skwarski",
+              "9",
+              "0"
+            ]
+          },
+          {
+            "placing": 11,
+            "player_id": null,
+            "cells": [
+              "11",
+              "Sylwester Poławski",
+              "13",
+              "0"
+            ]
+          },
+          {
+            "placing": 11,
+            "player_id": null,
+            "cells": [
+              "11",
+              "Sławomir Mendza",
+              "17",
+              "0"
+            ]
+          },
+          {
+            "placing": 11,
+            "player_id": null,
+            "cells": [
+              "11",
+              "Valkov Jewgieni",
+              "33",
+              "0"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Tura 3 – wszystkie wyniki z protokołu",
+        "headers": [
+          "Miejsce w turze",
+          "Zawodnik",
+          "Stanowisko",
+          "Waga [g]"
+        ],
+        "source_url": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+        "rows": [
+          {
+            "placing": 1,
+            "player_id": null,
+            "cells": [
+              "1",
+              "Maciej Fabisiak",
+              "12",
+              "27595"
+            ]
+          },
+          {
+            "placing": 2,
+            "player_id": null,
+            "cells": [
+              "2",
+              "Jacek Dorant",
+              "9",
+              "17540"
+            ]
+          },
+          {
+            "placing": 3,
+            "player_id": null,
+            "cells": [
+              "3",
+              "Paweł Wilk",
+              "27",
+              "15580"
+            ]
+          },
+          {
+            "placing": 4,
+            "player_id": null,
+            "cells": [
+              "4",
+              "Piotr Kozak",
+              "15",
+              "10300"
+            ]
+          },
+          {
+            "placing": 5,
+            "player_id": null,
+            "cells": [
+              "5",
+              "Ireneusz Grunke",
+              "18",
+              "9345"
+            ]
+          },
+          {
+            "placing": 6,
+            "player_id": null,
+            "cells": [
+              "6",
+              "Marcin Czarnocki",
+              "17",
+              "7570"
+            ]
+          },
+          {
+            "placing": 7,
+            "player_id": null,
+            "cells": [
+              "7",
+              "Andrzej Dorant",
+              "32",
+              "7400"
+            ]
+          },
+          {
+            "placing": 8,
+            "player_id": null,
+            "cells": [
+              "8",
+              "Piotr Machalski",
+              "16",
+              "5625"
+            ]
+          },
+          {
+            "placing": 9,
+            "player_id": null,
+            "cells": [
+              "9",
+              "Jarek Suski",
+              "30",
+              "5000"
+            ]
+          },
+          {
+            "placing": 10,
+            "player_id": null,
+            "cells": [
+              "10",
+              "Sebastian Skwarski",
+              "33",
+              "4300"
+            ]
+          },
+          {
+            "placing": 11,
+            "player_id": null,
+            "cells": [
+              "11",
+              "Henryk Lipski",
+              "21",
+              "1250"
+            ]
+          },
+          {
+            "placing": 11,
+            "player_id": null,
+            "cells": [
+              "11",
+              "Patryk Wąsowski",
+              "11",
+              "1250"
+            ]
+          },
+          {
+            "placing": 13,
+            "player_id": null,
+            "cells": [
+              "13",
+              "Rafał Pykało",
+              "13",
+              "1160"
+            ]
+          },
+          {
+            "placing": 14,
+            "player_id": null,
+            "cells": [
+              "14",
+              "Sylwester Poławski",
+              "19",
+              "255"
+            ]
+          },
+          {
+            "placing": 15,
+            "player_id": null,
+            "cells": [
+              "15",
+              "Dariusz Mróz",
+              "28",
+              "0"
+            ]
+          },
+          {
+            "placing": 15,
+            "player_id": null,
+            "cells": [
+              "15",
+              "Grzegorz Pacuszka",
+              "20",
+              "0"
+            ]
+          },
+          {
+            "placing": 15,
+            "player_id": null,
+            "cells": [
+              "15",
+              "Marek Koper",
+              "10",
+              "0"
+            ]
+          },
+          {
+            "placing": 15,
+            "player_id": null,
+            "cells": [
+              "15",
+              "Rafał Ptaszek",
+              "29",
+              "0"
+            ]
+          },
+          {
+            "placing": 15,
+            "player_id": null,
+            "cells": [
+              "15",
+              "Sławomir Mendza",
+              "31",
+              "0"
+            ]
+          },
+          {
+            "placing": 15,
+            "player_id": null,
+            "cells": [
+              "15",
+              "Valkov Jewgieni",
+              "14",
+              "0"
+            ]
+          },
+          {
+            "placing": 21,
+            "player_id": null,
+            "cells": [
+              "21",
+              "Jacek Kiraszczuk",
+              "—",
+              "—"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Klasyfikacja końcowa – wszyscy zawodnicy",
+        "headers": [
+          "Miejsce",
+          "Zawodnik",
+          "Punkty ujemne",
+          "Waga z trzech tur [g]"
+        ],
+        "source_url": "https://pzw7.ompzw.pl/photos/w800/articlephoto/44/photo-218418.jpg",
+        "rows": [
+          {
+            "placing": 1,
+            "player_id": null,
+            "cells": [
+              "1",
+              "Maciej Fabisiak",
+              "4",
+              "101515"
+            ]
+          },
+          {
+            "placing": 2,
+            "player_id": null,
+            "cells": [
+              "2",
+              "Marcin Czarnocki",
+              "13",
+              "42800"
+            ]
+          },
+          {
+            "placing": 3,
+            "player_id": null,
+            "cells": [
+              "3",
+              "Ireneusz Grunke",
+              "14",
+              "37125"
+            ]
+          },
+          {
+            "placing": 4,
+            "player_id": null,
+            "cells": [
+              "4",
+              "Rafał Pykało",
+              "16",
+              "66690"
+            ]
+          },
+          {
+            "placing": 5,
+            "player_id": null,
+            "cells": [
+              "5",
+              "Piotr Kozak",
+              "19",
+              "18880"
+            ]
+          },
+          {
+            "placing": 6,
+            "player_id": null,
+            "cells": [
+              "6",
+              "Patryk Wąsowski",
+              "22",
+              "28970"
+            ]
+          },
+          {
+            "placing": 7,
+            "player_id": null,
+            "cells": [
+              "7",
+              "Piotr Machalski",
+              "22",
+              "17155"
+            ]
+          },
+          {
+            "placing": 8,
+            "player_id": null,
+            "cells": [
+              "8",
+              "Jacek Dorant",
+              "23",
+              "21220"
+            ]
+          },
+          {
+            "placing": 9,
+            "player_id": null,
+            "cells": [
+              "9",
+              "Paweł Wilk",
+              "26",
+              "15580"
+            ]
+          },
+          {
+            "placing": 10,
+            "player_id": null,
+            "cells": [
+              "10",
+              "Andrzej Dorant",
+              "28",
+              "8750"
+            ]
+          },
+          {
+            "placing": 11,
+            "player_id": null,
+            "cells": [
+              "11",
+              "Henryk Lipski",
+              "29",
+              "6290"
+            ]
+          },
+          {
+            "placing": 12,
+            "player_id": null,
+            "cells": [
+              "12",
+              "Jarek Suski",
+              "32",
+              "5000"
+            ]
+          },
+          {
+            "placing": 13,
+            "player_id": null,
+            "cells": [
+              "13",
+              "Grzegorz Pacuszka",
+              "32",
+              "4900"
+            ]
+          },
+          {
+            "placing": 14,
+            "player_id": null,
+            "cells": [
+              "14",
+              "Valkov Jewgieni",
+              "33",
+              "4510"
+            ]
+          },
+          {
+            "placing": 15,
+            "player_id": null,
+            "cells": [
+              "15",
+              "Sebastian Skwarski",
+              "33",
+              "4300"
+            ]
+          },
+          {
+            "placing": 16,
+            "player_id": null,
+            "cells": [
+              "16",
+              "Marek Koper",
+              "34",
+              "5010"
+            ]
+          },
+          {
+            "placing": 17,
+            "player_id": null,
+            "cells": [
+              "17",
+              "Sylwester Poławski",
+              "36",
+              "455"
+            ]
+          },
+          {
+            "placing": 18,
+            "player_id": null,
+            "cells": [
+              "18",
+              "Sławomir Mendza",
+              "38",
+              "0"
+            ]
+          },
+          {
+            "placing": 18,
+            "player_id": null,
+            "cells": [
+              "18",
+              "Dariusz Mróz",
+              "38",
+              "0"
+            ]
+          },
+          {
+            "placing": 18,
+            "player_id": null,
+            "cells": [
+              "18",
+              "Rafał Ptaszek",
+              "38",
+              "0"
+            ]
+          },
+          {
+            "placing": 21,
+            "player_id": null,
+            "cells": [
+              "21",
+              "Jacek Kiraszczuk",
+              "44",
+              "0"
+            ]
+          }
+        ]
+      }
+    ],
+    "fillVerifiedStatistics": true
   }
 }
