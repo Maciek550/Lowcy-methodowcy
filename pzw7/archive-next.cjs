@@ -789,7 +789,29 @@ function enrichSeasonMarine13(db,base){
  }catch(e){db.exec('ROLLBACK');throw e;}
 }
 
+const fly2013DistrictSchedule=require('./archive-2024-2025-klub-mucha-spinning.json').verifiedFly2013DistrictSchedule;
+function applyVerifiedFly2013DistrictSchedule(db,e){
+ const patch=fly2013DistrictSchedule,id=patch.id;
+ const get=(q,...p)=>db.prepare(q).get(...p),run=(q,...p)=>db.prepare(q).run(...p);
+ if(!e||!patch)return 'missing-source';
+ db.exec('BEGIN IMMEDIATE');
+ try{
+  const header=get('SELECT e.id,e.title,e.event_date,e.discipline,m.venue,m.source_url,m.notes,s.scope FROM pzw7_player_events e JOIN pzw7_event_meta m ON e.id=m.event_id LEFT JOIN pzw7_event_scope s ON e.id=s.event_id WHERE e.id=?',id);
+  if(header?.event_date===patch.event_date&&header.title===patch.title&&header.notes===patch.note){db.exec('COMMIT');return 'installed';}
+  if(!header||header.title!==e.title||header.event_date!==e.event_date||header.discipline!==e.discipline||header.venue!==e.venue||
+    header.source_url!==e.source_url||header.notes!==e.note||
+    get('SELECT 1 FROM pzw7_player_events WHERE id<>? AND event_date=? AND discipline=?',id,patch.event_date,e.discipline))
+   throw Error('fly-2013-district-event-conflict');
+  const current=db.prepare('SELECT p.first_name,p.last_name,r.placing FROM pzw7_player_results r JOIN pzw7_players p ON r.player_id=p.id WHERE r.event_id=? ORDER BY r.placing').all(id);
+  if(JSON.stringify(current)!==JSON.stringify(e.sections[0].rows.map(({first_name,last_name,placing})=>({first_name,last_name,placing}))))
+   throw Error('fly-2013-district-result-conflict');
+  run('UPDATE pzw7_player_events SET title=?,event_date=? WHERE id=?',patch.title,patch.event_date,id);
+  run('UPDATE pzw7_event_meta SET venue=?,notes=? WHERE event_id=?',patch.venue,patch.note,id);
+  db.exec('COMMIT');return 'installed';
+ }catch(err){db.exec('ROLLBACK');if(/^fly-2013-district-/.test(err.message))return err.message;throw err;}
+}
 function expectedArchiveEvent(e){
+ if(e.id===fly2013DistrictSchedule.id)return {...e,...fly2013DistrictSchedule,source_url:e.source_url};
  if(e.id===fullMiodunski24.id)return {...e,...fullMiodunski24,completedMarineProtocol:true};
  if(e.id===san24Completion.id)return {...e,...san24Completion,completedMarineProtocol:true};
  if(e.id===jeruzalMarch23Completion.id)return {...e,...jeruzalMarch23Completion,completedMarineProtocol:true};
@@ -810,7 +832,8 @@ function expectedArchiveEvent(e){
  const open=districtSupplementalTeamProjections[e.id]??districtSpinningProjections[e.id]??districtIceTeamProjections[e.id]??require('./archive-2026-om-team.json').teamProjections[e.id];
  const districtFloat=districtFloatIndividuals[e.id];
  if(districtFloat)return {...e,...districtFloat,...(open?{open_sections:open}:{}),completedDistrictFloatProtocol:true};
- const supplemental=require('./archive-2024-2025-klub-mucha-spinning.json').old2019Unlinked[e.id];
+ const historicFly=require('./archive-2024-2025-klub-mucha-spinning.json');
+ const supplemental=historicFly.old2019Unlinked[e.id]??historicFly.verifiedFly2014Team[e.id];
  if(supplemental)return {...withVerifiedRoundPlaces(e),supplemental_sections:supplemental};
  return full?{...e,sections:full.sections,open_sections:full.open_sections,completedMarineProtocol:true}:open?{...e,open_sections:open}:withVerifiedRoundPlaces(e);
 }
@@ -911,6 +934,7 @@ function apply2022to2025(db,store){
   }
   return events.apply(db,store,{events:[e]},e.id+'-source-v1',1,e.sections.reduce((n,t)=>n+t.rows.length,0));
  })}));
+ const fly2013DistrictScheduleStatus=applyVerifiedFly2013DistrictSchedule(db,a.events.find(e=>e.id===fly2013DistrictSchedule.id));
  applyVerifiedHalinowWeights(db,a.events);
  // Source describes Brzóze as a friendly event after GP had ended.
  db.prepare('UPDATE pzw7_event_meta SET gp=0 WHERE event_id=? AND source_url=? AND gp=1').run('archive-2015-11-14-brzoze','https://pzw7.ompzw.pl/artykul/2015-spinning-brzoze-14-11-2015');
@@ -940,6 +964,6 @@ function apply2022to2025(db,store){
  const grebow19FullStatus=completeMarineProtocol(db,store,a.events.find(e=>e.id===grebow19Full.id),grebow19Full,68);
  const flyDistrict23CompletionStatus=flyDistrict23Completions.map(x=>({id:x.id,status:completeMarineProtocol(db,store,a.events.find(e=>e.id===x.id),x,x.sections.reduce((sum,s)=>sum+s.rows.length,0))}));
  const marineSeason13Status=enrichSeasonMarine13(db,a.events.find(e=>e.id===seasonMarine13));
- return {results,gp,serock21FullStatus,grebow19FullStatus,grebow21FullStatus,flyDistrict23CompletionStatus,jeruzalMarch23CompletionStatus,san24CompletionStatus,fullMiodunski24Status,marineSeason13Status,lipkaStatus,roundPlaces,districtFloatStatus,qualified2016,qualified2017,wksDistrictStatus,zegrze2018october:zegrze2018octoberstatus,wladyslawowo2013,wladyslawowo2015:wladyslawowo2015status,darlowo2016autumn:darlowo2016autumnstatus,darlowo2016:darlowo2016status,darlowek2015:darlowek2015status,...(marine2019?{marine2019}:{})};
+ return {results,gp,fly2013DistrictScheduleStatus,serock21FullStatus,grebow19FullStatus,grebow21FullStatus,flyDistrict23CompletionStatus,jeruzalMarch23CompletionStatus,san24CompletionStatus,fullMiodunski24Status,marineSeason13Status,lipkaStatus,roundPlaces,districtFloatStatus,qualified2016,qualified2017,wksDistrictStatus,zegrze2018october:zegrze2018octoberstatus,wladyslawowo2013,wladyslawowo2015:wladyslawowo2015status,darlowo2016autumn:darlowo2016autumnstatus,darlowo2016:darlowo2016status,darlowek2015:darlowek2015status,...(marine2019?{marine2019}:{})};
 }
 module.exports={lipkaSources,lipkaOtherSections,districtSupplementalTeamProjections,districtSpinningProjections,iceSeason2018,iceSeason2012,districtIceTeamProjections,qualifiers2016,qualifiers2017,marine2013,zegrze2018october,wladyslawowo2015,darlowo2016autumn,darlowo2016,darlowek2015,expectedArchiveEvent,completeWladyslawowo2013,confirmedRows,sectionsWithConfirmedNames,addConfirmedNameResults,apply,applyMarine,applyGruntGP,applyPartialGP,applyWieliszew,apply2022to2025};

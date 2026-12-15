@@ -6025,6 +6025,326 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2021-06-25-national-mucha-mp-seniorzy",
+      "event_date": "2021-06-25",
+      "title": "Muchowe Mistrzostwa Polski Seniorów – Dunajec (25–27.06.2021)",
+      "discipline": "Mucha",
+      "venue": "Rzeka Dunajec",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/n6pyb9/29035-pliki-mp-2021-seniorzy-all.pdf",
+      "gp": false,
+      "note": "Oddzielne miejsca w turze i sektorze, z oficjalnych protokołów. Wyniki punktowe, bez przeliczania na gramy. Koło nr 7 potwierdza w tym samym sezonie protokół OMPZW (start jako K7): https://ompzw.pl/files/filesfile/1/file-6237.pdf. Na MP wystąpił w barwach Okręgu Mazowieckiego.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – reprezentant Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Suma miejsc w sektorach",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Jakub LUDWINIAK",
+              "round_key": "overall",
+              "placing": 65,
+              "weight_g": null,
+              "points": 11570,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "65",
+                "Jakub Ludwiniak",
+                "11570",
+                "55",
+                "44,5"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – reprezentant Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Stanowisko",
+            "Miejsce w sektorze",
+            "Punkty za ryby",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Jakub LUDWINIAK",
+              "round_key": "T1",
+              "placing": 22,
+              "weight_g": null,
+              "points": 7330,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "22",
+                "Jakub Ludwiniak",
+                "D-36",
+                "6",
+                "7330",
+                "44,5",
+                "7"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – reprezentant Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Stanowisko",
+            "Miejsce w sektorze",
+            "Punkty za ryby",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Jakub LUDWINIAK",
+              "round_key": "T2",
+              "placing": 93,
+              "weight_g": null,
+              "points": 3180,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "93",
+                "Jakub Ludwiniak",
+                "A-4",
+                "24",
+                "3180",
+                "33,2",
+                "3"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 3 – reprezentant Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Stanowisko",
+            "Miejsce w sektorze",
+            "Punkty za ryby",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Jakub LUDWINIAK",
+              "round_key": "T3",
+              "placing": 100,
+              "weight_g": null,
+              "points": 1060,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "100",
+                "Jakub Ludwiniak",
+                "B-21",
+                "25",
+                "1060",
+                "32,0",
+                "1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2021-national-mucha-gpp-seniorzy",
+      "event_date": "2021",
+      "title": "Muchowe Grand Prix Polski Seniorów 2021 – klasyfikacja końcowa",
+      "discipline": "Mucha",
+      "venue": "Cykl ogólnopolski",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/4nmcbm/29035-pliki-mucha-klasyfikacja-ind-2021-seniorzy.pdf",
+      "gp": false,
+      "note": "Opublikowane miejsce i wartości z klasyfikacji sezonu, a nie z poszczególnych zawodów; nie przeliczano punktacji. Koło nr 7 potwierdza w tym samym sezonie protokół OMPZW (start jako K7): https://ompzw.pl/files/filesfile/1/file-6237.pdf. Na MP wystąpił w barwach Okręgu Mazowieckiego.",
+      "sections": [
+        {
+          "label": "Klasyfikacja sezonu – reprezentant Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty sektorowe w cyklu",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Jakub LUDWINIAK",
+              "round_key": "overall",
+              "placing": 128,
+              "weight_g": null,
+              "points": 11570,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "128",
+                "Jakub Ludwiniak",
+                "523",
+                "11570"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2021-national-mucha-kadra-seniorzy",
+      "event_date": "2021",
+      "title": "Wędkarstwo muchowe seniorów – klasyfikacja do kadry 2019–2021",
+      "discipline": "Mucha",
+      "venue": "Cykl ogólnopolski",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/ed9i6h/29035-pliki-mucha-klasyfikacja-do-kadry-pzw-senior.pdf",
+      "gp": false,
+      "note": "Końcowe miejsce oraz wyniki przedstawione osobno dla obu sezonów według źródła. Koło nr 7 potwierdza w tym samym sezonie protokół OMPZW (start jako K7): https://ompzw.pl/files/filesfile/1/file-6237.pdf. Na MP wystąpił w barwach Okręgu Mazowieckiego.",
+      "sections": [
+        {
+          "label": "Klasyfikacja do kadry – reprezentant Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty sektorowe razem",
+            "Punkty za ryby",
+            "Punkty sektorowe 2019",
+            "Punkty za ryby 2019",
+            "Punkty sektorowe 2021",
+            "Punkty za ryby 2021"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Jakub LUDWINIAK",
+              "round_key": "overall",
+              "placing": 149,
+              "weight_g": null,
+              "points": 11570,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "149",
+                "Jakub Ludwiniak",
+                "1189",
+                "11570",
+                "666",
+                "0",
+                "523",
+                "11570"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2014-national-mucha-gpp-seniorzy",
+      "event_date": "2014",
+      "title": "Muchowe Grand Prix Polski Seniorów 2014 – klasyfikacja końcowa",
+      "discipline": "Mucha",
+      "venue": "Cykl ogólnopolski",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/5rwnb1/17612-pliki-klasyfikacja-muchowa-gpx-2014.pdf",
+      "gp": false,
+      "note": "Oficjalny wynik w cyklu 2014. Wartości klasyfikacji rocznej nie zastępują odrębnego protokołu Mistrzostw Polski. Starty w Kole 7 w tym samym roku potwierdza relacja o Muchowych Mistrzostwach Koła i Okręgu: https://pzw7.ompzw.pl/artykul/2014-zawody-muchowe-mk-mo.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – reprezentant Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Robert",
+              "last_name": "Mularczyk",
+              "round_key": "overall",
+              "placing": 140,
+              "weight_g": null,
+              "points": 7440,
+              "point_label": "Punkty za ryby",
+              "source": "MULARCZYK Robert",
+              "note": "",
+              "cells": [
+                "140",
+                "Robert Mularczyk",
+                "7440",
+                "583",
+                "39,5"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2014-national-mucha-gpp-dwuletnia",
+      "event_date": "2014",
+      "title": "Muchowe Grand Prix Polski Seniorów – klasyfikacja 2013–2014",
+      "discipline": "Mucha",
+      "venue": "Cykl ogólnopolski",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/7gsuzj/17612-pliki-klasyfikacja-muchowa-gp-20132014.pdf",
+      "gp": false,
+      "note": "Opublikowana klasyfikacja dwuletnia. Umieszczenie w tabeli dwuletniej nie jest potwierdzeniem odrębnego startu w zawodach w 2014 r. Starty w Kole 7 w 2013 r. potwierdza relacja o Muchowych Mistrzostwach Koła: https://pzw7.ompzw.pl/artykul/2013-muchowe-mo-i-mk-31-05-01-06-2013.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – reprezentant Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Punkty sektorowe razem",
+            "Najdłuższa ryba [cm]",
+            "Punkty sektorowe 2013",
+            "Punkty sektorowe 2014"
+          ],
+          "rows": [
+            {
+              "first_name": "Leszek",
+              "last_name": "Mularczyk",
+              "round_key": "overall",
+              "placing": 159,
+              "weight_g": null,
+              "points": 1940,
+              "point_label": "Punkty za ryby",
+              "source": "MULARCZYK Leszek",
+              "note": "",
+              "cells": [
+                "159",
+                "Leszek Mularczyk",
+                "1940",
+                "1248,5",
+                "29,5",
+                "579,5",
+                "669,0"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "san24Completion": {
@@ -14238,5 +14558,37 @@
     "fillVerifiedFishPointsWithoutWeight": true,
     "adoptSourceVenue": true,
     "includeVerifiedSectorPoints": true
+  },
+  "verifiedFly2013DistrictSchedule": {
+    "id": "archive-2013-okreg-mucha-mo",
+    "event_date": "2013-05-31",
+    "title": "Muchowe Mistrzostwa Okręgu Mazowieckiego (31.05–01.06.2013)",
+    "venue": "Jezioro Myczkowskie i San – okolice Leska",
+    "source_url": "https://pzw7.ompzw.pl/artykul/2013-muchowe-mo-i-mk-31-05-01-06-2013",
+    "note": "Miejsca 2, 3 i 5 potwierdzają obie relacje Koła 7. Daty 31.05–01.06.2013 i łowiska podaje nagłówek wspólnej relacji MO/MK. W opisie drugiego dnia widnieje 1.05, dlatego nie wpisano osobnych dat tur. Brak kart punktowych tur."
+  },
+  "verifiedFly2014Team": {
+    "archive-2014-06-21-muchowe-okreg-mo": [
+      {
+        "label": "Klasyfikacja drużynowa – Koło nr 7",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Skład"
+        ],
+        "rows": [
+          {
+            "placing": 1,
+            "player_id": null,
+            "cells": [
+              "1",
+              "Koło nr 7 Warszawa Ochota",
+              "Janusz Jurak, Robert Mularczyk, Jakub Ludwiniak"
+            ]
+          }
+        ],
+        "source_url": "https://pzw7.ompzw.pl/artykul/2014-zawody-muchowe-mk-mo"
+      }
+    ]
   }
 }

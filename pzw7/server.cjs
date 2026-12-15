@@ -212,7 +212,8 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
     let b;try{b=JSON.parse(Buffer.concat(chunks).toString('utf8'))}catch{fail('Nieprawidłowy JSON.')}
     if(!b||typeof b!=='object'||Array.isArray(b))fail('Nieprawidłowy JSON.');return b;
   }
-  const club2019Unlinked=require('./archive-2024-2025-klub-mucha-spinning.json').old2019Unlinked;
+  const supplementals=require('./archive-2024-2025-klub-mucha-spinning.json');
+  const trailingArchiveSections={...supplementals.old2019Unlinked,...supplementals.verifiedFly2014Team};
   const openClubResults=new Map([...require('./archive-2024-2025-klub-mucha-spinning.json').events,...require('./archive-2024-2025-lasomin-miodunski.json').events,...require('./archive-2024-2025-klub-miodunski-zeranski-wieliszew.json').events,...require('./archive-2023-2024-klub-wiosna-dodatki.json').events,...require('./archive-2024-wiosna-klub.json').events,...require('./archive-2014-2016-okreg-morskie-gpx.json').events,...require('./archive-2014-plock-puchar-wisly.json').events,...require('./archive-2026-club.json').events,...require('./archive-club-recovered.json').events,...require('./archive-2026-om-team.json').events,...require('./archive-national-spinning-2017.json').events,...require('./archive-national-spinning-2014.json').events,...require('./archive-national-spinning-2013.json').events,...require('./archive-national-spinning-2012.json').events,...require('./archive-national-spinning-2014-extras.json').events,...require('./archive-national-spinning-2015-extras.json').events,...archiveNext.iceSeason2018.events,...archiveNext.iceSeason2012.events].filter(e=>e.open_sections).map(e=>[e.id,e.open_sections]));
    if(modernArchiveStatus?.grebow19FullStatus==='installed'){
     const e=require('./archive-2024-2025-klub-mucha-spinning.json').grebow19Full;
@@ -236,7 +237,7 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
     const linkedSections=historicalEvents.sections(db,id);
     // Keep source-only standings visible without attaching them to member profiles.
     const openSections=openClubResults.get(id);
-    const supplemental=(modernArchiveStatus&&Object.hasOwn(club2019Unlinked,id))?club2019Unlinked[id]:[];
+    const supplemental=(modernArchiveStatus&&Object.hasOwn(trailingArchiveSections,id))?trailingArchiveSections[id]:[];
     const sections=[...(openSections??[]),...linkedSections,...supplemental];
     const result={event:e,sections,interclub_sections:historicalEvents.interclubSections(id,linkedSections,db),rows:all(`SELECT p.id AS player_id,p.first_name,p.last_name,r.round_key,r.placing,r.weight_g,d.station,d.sector_points,h.points AS historical_points,h.point_label,h.note AS historical_note,h.source_name
       FROM pzw7_player_results r JOIN pzw7_players p ON p.id=r.player_id LEFT JOIN pzw7_result_detail d ON d.player_id=r.player_id AND d.event_id=r.event_id AND d.round_key=r.round_key LEFT JOIN pzw7_historical_result h ON h.player_id=r.player_id AND h.event_id=r.event_id AND h.round_key=r.round_key WHERE r.event_id=?
