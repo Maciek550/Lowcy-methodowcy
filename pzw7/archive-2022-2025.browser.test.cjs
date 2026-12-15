@@ -215,8 +215,10 @@ for(const e of source.events.filter(e=>confirmedRows(e).length)){
   const [first,last]=name.split(' '),results=v.rows.filter(r=>r.first_name===first&&r.last_name===last&&r.round_key===round);
   assert.equal(results.length,1,e.id+' '+name);
   const r=results[0];
-  assert.deepEqual([r.placing,r.weight_g,r.historical_points,r.source_name],[placing,weight,points,original],e.id+' '+name);
-  const row=e.completedMarineProtocol?v.sections.find(x=>x.label.startsWith('Tura 2')).rows.find(row=>row.cells[1]===name):v.sections[section+(e.open_sections?.length??0)].rows.find(r=>JSON.stringify(r.cells)===JSON.stringify(cells));
+  const enriched=e.completedDistrictFloatProtocol&&e.sections.flatMap(s=>s.rows).find(x=>x.first_name===first&&x.last_name===last&&x.round_key===round);
+  assert.deepEqual([r.placing,r.weight_g,r.historical_points,r.source_name],enriched?[enriched.placing,enriched.weight_g,points,original]:[placing,weight,points,original],e.id+' '+name);
+  const row=enriched?v.sections.flatMap(s=>s.rows).find(t=>JSON.stringify(t.cells)===JSON.stringify(enriched.cells)):
+   e.completedMarineProtocol?v.sections.find(x=>x.label.startsWith('Tura 2')).rows.find(row=>row.cells[1]===name):v.sections[section+(e.open_sections?.length??0)].rows.find(r=>JSON.stringify(r.cells)===JSON.stringify(cells));
   assert.equal(row?.player_id,r.player_id);
   assert((row.display_cells??row.cells).some(c=>c===name||c===name.split(' ').reverse().join(' ')),name);
   if(confirmedIds.has(name))assert.equal(confirmedIds.get(name),r.player_id);
