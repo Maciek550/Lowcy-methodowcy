@@ -2060,7 +2060,7 @@ jobs:
           from playwright.sync_api import sync_playwright,expect
           root='http://localhost:8789/';api=root+'api.php?a='
           creds=dict(x.split(': ',1) for x in (Path(os.environ['CARP_DATA_DIR'])/'initial').read_text().splitlines())
-          geom=r"""()=>{const r=e=>e.getBoundingClientRect(),f=e=>parseFloat(getComputedStyle(e).fontSize),tiles=[...document.querySelectorAll('.net-tile')],cards=[...document.querySelectorAll('.v38-timer')],nav=r(document.querySelector('nav')).top,tools=r(document.querySelector('.v38-tools')).bottom;return {nav,tools,tileH:tiles.map(e=>r(e).height),actionH:r(document.querySelector('.v49-actions')).height,actionFit:[...document.querySelectorAll('.v49-actions button')].every(b=>{const z=r(b);return z.height>=36&&b.scrollWidth<=b.clientWidth+1&&[...b.querySelectorAll('strong,small,span')].every(x=>{const a=r(x);return x.scrollWidth<=x.clientWidth+1&&a.top>=z.top-1&&a.bottom<=z.bottom+1&&a.left>=z.left-1&&a.right<=z.right+1})}),count:tiles.map(e=>f(e.querySelector('[data-net-count]'))),free:tiles.map(e=>f(e.querySelector('.v52-free'))),weights:tiles.map(e=>f(e.querySelector('strong'))),digits:cards.map(c=>f(c.querySelector('.digits'))),netFit:tiles.every(t=>{const children=[...t.children],b=r(t);return children.every((x,i)=>{const a=r(x);return x.scrollWidth<=x.clientWidth+1&&a.left>=b.left-1&&a.right<=b.right+1&&a.top>=b.top-1&&a.bottom<=b.bottom+1&&(!i||r(children[i-1]).bottom<=a.top+1)})}),timerFit:cards.every(c=>{const d=c.querySelector('.digits'),a=c.querySelector('.v38-timer-actions');return d.scrollWidth<=d.clientWidth+1&&r(d).bottom<=r(a).top+1&&[...a.querySelectorAll('button')].every(b=>b.scrollWidth<=b.clientWidth+1&&r(b).bottom<=r(c).bottom+1)})}}"""
+          geom=r"""()=>{const r=e=>e.getBoundingClientRect(),f=e=>parseFloat(getComputedStyle(e).fontSize),tiles=[...document.querySelectorAll('.net-tile')],cards=[...document.querySelectorAll('.v38-timer')],nav=r(document.querySelector('nav')).top,tools=r(document.querySelector('.v38-tools')).bottom;return {nav,tools,tileH:tiles.map(e=>r(e).height),actionH:r(document.querySelector('.v49-actions')).height,actionDetails:[...document.querySelectorAll('.v49-actions button')].map(b=>({label:b.innerText,box:r(b).toJSON(),cw:b.clientWidth,sw:b.scrollWidth,children:[...b.querySelectorAll('strong,small,span')].map(x=>({text:x.innerText,box:r(x).toJSON(),cw:x.clientWidth,sw:x.scrollWidth}))})),actionFit:[...document.querySelectorAll('.v49-actions button')].every(b=>{const z=r(b);return z.height>=36&&b.scrollWidth<=b.clientWidth+1&&[...b.querySelectorAll('strong,small,span')].every(x=>{const a=r(x);return x.scrollWidth<=x.clientWidth+1&&a.top>=z.top-1&&a.bottom<=z.bottom+1&&a.left>=z.left-1&&a.right<=z.right+1})}),count:tiles.map(e=>f(e.querySelector('[data-net-count]'))),free:tiles.map(e=>f(e.querySelector('.v52-free'))),weights:tiles.map(e=>f(e.querySelector('strong'))),digits:cards.map(c=>f(c.querySelector('.digits'))),netFit:tiles.every(t=>{const children=[...t.children],b=r(t);return children.every((x,i)=>{const a=r(x);return x.scrollWidth<=x.clientWidth+1&&a.left>=b.left-1&&a.right<=b.right+1&&a.top>=b.top-1&&a.bottom<=b.bottom+1&&(!i||r(children[i-1]).bottom<=a.top+1)})}),timerFit:cards.every(c=>{const d=c.querySelector('.digits'),a=c.querySelector('.v38-timer-actions');return d.scrollWidth<=d.clientWidth+1&&r(d).bottom<=r(a).top+1&&[...a.querySelectorAll('button')].every(b=>b.scrollWidth<=b.clientWidth+1&&r(b).bottom<=r(c).bottom+1)})}}"""
           # Reallocate height from secondary actions and decorative gaps to keepnets.
           def rules(action,extra,pad):
               return f"""
@@ -2068,7 +2068,10 @@ jobs:
           .home-layout>.net-cards {{gap:3px}}
           .home-layout .home-center {{gap:2px}}
           .home-layout .home-center .v49-actions {{min-height:{action}px;height:{action}px;gap:3px}}
-          .home-layout .home-center .v49-actions button {{min-height:{action}px;height:{action}px;padding:1px 2px;gap:1px;line-height:1.04}}
+          .home-layout .home-center .v49-actions button {{box-sizing:border-box;min-width:0;max-width:100%;min-height:{action}px;height:{action}px;padding:1px;gap:1px;line-height:1.04;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:center;justify-items:center}}
+          .home-layout .home-center .v49-actions button strong,.home-layout .home-center .v49-actions button small {{display:block;max-width:100%;min-width:0;margin:0;padding:0;white-space:nowrap;line-height:1.08;letter-spacing:-.025em}}
+          .home-layout .home-center .v49-actions button strong {{font-size:clamp(10px,3.2vw,15px)}}
+          .home-layout .home-center .v49-actions button small {{font-size:clamp(9px,2.7vw,12px)}}
           .home-layout .net-tile {{padding-block:{pad}px;gap:1px}}
           .home-layout .net-tile .net-tile-name {{line-height:1.04}}
           .home-layout .net-tile strong {{line-height:1.02}}
@@ -2099,7 +2102,7 @@ jobs:
                   p.wait_for_timeout(120)
                   return p.evaluate(geom)
               # Two font profiles selected from verified candidates for narrow/standard portrait screens.
-              groups=[([(320,568),(360,640)],[(40,17,1),(38,17,1),(36,17,1),(38,16,1),(36,16,0)]), ([(390,760),(393,800),(430,932)],[(42,19,2),(40,19,2),(38,19,2),(38,18,1),(36,18,1)])]
+              groups=[([(320,568),(360,640)],[(38,17,0),(36,17,1),(36,17,0),(36,16,0)]), ([(390,760),(393,800),(430,932)],[(40,19,1),(38,19,1),(36,19,1),(38,18,0),(36,18,0)])]
               selected=[];baselines={}
               for sizes,candidates in groups:
                   bases={}
