@@ -55,7 +55,7 @@ const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
     assert.equal(await logo.evaluate(im=>im.naturalWidth),768);
     assert.equal(await page.locator('.brand img').evaluate(im=>im.getAttribute('src')), '/logo.avif?v=024');
     assert.equal(await page.locator('link[rel=icon]').getAttribute('href'), '/logo.avif?v=024');
-    assert.equal(await page.locator('.calendar-filters button').count(),5);
+    assert.deepEqual(await page.locator('.calendar-filters button').allTextContents(),['Wszystkie','Spinning','Pstrągi','Method feeder','Spławik','Impreza dla dzieci']);
     assert(await page.locator('.hero').evaluate(el=>el.getBoundingClientRect().height<=160));
     assert.equal(await logo.evaluate(el=>el.getBoundingClientRect().width),110);
     assert(await page.locator('.calendar-empty').evaluate(el=>el.getBoundingClientRect().height<=115));
