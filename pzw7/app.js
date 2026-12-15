@@ -1,6 +1,13 @@
 import {mountAdminPlayers} from './admin-players.js';
 const $=id=>document.getElementById(id);
 const main=$('main'),nav=$('navigation');
+const masthead=document.querySelector('.masthead');
+if(masthead){
+  const setHeaderOffset=()=>document.documentElement.style.setProperty('--pzw7-header-offset',Math.ceil(masthead.getBoundingClientRect().height+8)+'px');
+  setHeaderOffset();
+  if('ResizeObserver' in window)new ResizeObserver(setHeaderOffset).observe(masthead);
+  else window.addEventListener('resize',setHeaderOffset);
+}
 const seasonYear=new Intl.DateTimeFormat('pl-PL',{timeZone:'Europe/Warsaw',year:'numeric'});
 const archiveYears=()=>`2009-${seasonYear.format(new Date())}`;
 function showArchiveYears(){const range=$('results-year-range');if(range){const years=archiveYears();if(range.textContent!==years)range.textContent=years;}}

@@ -67,6 +67,16 @@ const id='archive-2026-05-23-halinow-okreg-method', float='archive-2025-10-04-ko
   const october=page.locator('.card').filter({has:page.getByRole('heading',{name:/04\.10\.2025.*Kobiałka/})});await october.getByRole('cell',{name:/Punkty za ryby: 4\s?990/}).waitFor();
   assert.equal(await october.getByRole('columnheader',{name:'Waga',exact:true}).count(),0);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await page.evaluate(()=>window.scrollTo(0,850));
+  await page.waitForFunction(()=>window.scrollY>100);
+  const pinned=await page.locator('.masthead').evaluate(el=>{
+    const rect=el.getBoundingClientRect(),nav=el.querySelector('[data-view=profile]').getBoundingClientRect();
+    const hit=document.elementFromPoint(nav.left+nav.width/2,nav.top+nav.height/2);
+    return {top:rect.top,height:rect.height,usable:hit?.closest('header')===el,padding:parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)};
+  });
+  assert(Math.abs(pinned.top)<=1&&pinned.usable&&pinned.height<=viewport.height*.28&&pinned.padding>pinned.height,JSON.stringify(pinned));
+  await march.evaluate(el=>el.scrollIntoView({block:'start'}));
+  assert(await march.evaluate(el=>el.getBoundingClientRect().top>=document.querySelector('.masthead').getBoundingClientRect().bottom-1));
   assert.deepEqual(errors,[]);await page.close();
  }
  console.log('PASS 16 evidence-based weights; preserved edits; private-only account, no cache; both layouts and point fallback');
