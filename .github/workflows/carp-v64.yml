@@ -2051,7 +2051,9 @@ jobs:
           rep("const options=[['auto','Zawody oficjalne — automatycznie'],...available.map(e=>['event:'+e.id,e.name+' · '+date(e.start)]),","const options=[['auto',automatic?'Zawody oficjalne — '+automatic.name:'Zawody oficjalne — brak aktualnych'],...available.filter(e=>e.id!==automatic?.id&&Number(e.end)>=now()).map(e=>['event:'+e.id,e.name+' · '+date(e.start)]),")
           # Keep a currently pinned historical event visible; do not silently change its selection.
           rep("available.filter(e=>e.id!==automatic?.id&&Number(e.end)>=now())","available.filter(e=>e.id!==automatic?.id&&(Number(e.end)>=now()||e.id===state.eventId))")
-          rep('<select name="clockMode">'+ "'+options.map", '<select name="clockMode" class="v64-clock-native">'+ "'+options.map")
+          a=s.index('function editMainClock(){');b=s.index('\nfunction v53LegacyUpdateCompetition(){',a)
+          part=s[a:b];old='<select name="clockMode">';assert part.count(old)==1
+          s=s[:a]+part.replace(old,'<select name="clockMode" class="v64-clock-native">',1)+s[b:]
           rep("mode.addEventListener('change',update);update();\n  $('#v58NewCompetition').onclick=",r"""const cards=document.createElement('div');cards.className='v64-clock-options';cards.setAttribute('role','group');cards.setAttribute('aria-label','Wybierz zawody');
             for(const [id,label] of options){
               const b=document.createElement('button');b.type='button';b.dataset.v64Clock=id;
@@ -2211,7 +2213,7 @@ jobs:
           REMOTE
           base=https://carp-oclock.lowcymethodowcy.smallhost.pl
           while read -r sum file; do
-            actual=$(curl --retry 2 -fsS "$base/$file?v=63" | sha256sum | awk '{print $1}')
+            actual=$(curl --retry 2 -fsS "$base/$file?v=64" | sha256sum | awk '{print $1}')
             test "$actual" = "$sum"
             echo "HTTPS verified: $file"
           done < ../../new.sha
