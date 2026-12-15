@@ -1,0 +1,166 @@
+{
+  "archive-2017-okreg-spinning-gpx": [
+    {
+      "label": "Drużynowe Grand Prix Okręgu – klasyfikacja sezonu",
+      "headers": [
+        "Miejsce",
+        "Drużyna",
+        "Mistrzostwa Okręgu · pkt / sektory / miejsce",
+        "Eliminacyjne 1 · pkt / sektory / miejsce",
+        "Eliminacyjne 2 · pkt / sektory / miejsce",
+        "Punkty za ryby",
+        "Suma miejsc sektorowych",
+        "Suma miejsc z zawodów"
+      ],
+      "rows": [
+        {
+          "placing": 2,
+          "player_id": null,
+          "cells": [
+            "2",
+            "Koło 7 Warszawa Ochota",
+            "6030 / 140,0 / 2,0",
+            "1800 / 60,0 / 5,0",
+            "—",
+            "7830",
+            "200,0",
+            "7,0"
+          ]
+        }
+      ],
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-3779.pdf#page=9"
+    }
+  ],
+  "archive-2021-06-05-zegrze-okreg-spinning-mo": [
+    {
+      "label": "Klasyfikacja końcowa – wyniki drużynowe",
+      "headers": [
+        "Miejsce",
+        "Drużyna",
+        "I tura · pkt / miejsca",
+        "II tura · pkt / miejsca",
+        "III tura · pkt / miejsca",
+        "Punkty za ryby",
+        "Suma miejsc sektorowych",
+        "Najdłuższa ryba [cm]"
+      ],
+      "rows": [
+        {
+          "placing": 18,
+          "player_id": null,
+          "cells": [
+            "18",
+            "Koło 7 Warszawa Ochota",
+            "540 / 65,0",
+            "1300 / 57,0",
+            "1540 / 60,0",
+            "3380",
+            "182,0",
+            "58,8"
+          ]
+        }
+      ],
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-5956.pdf#page=55"
+    },
+    {
+      "label": "I tura – wyniki drużynowe",
+      "headers": [
+        "Miejsce",
+        "Drużyna",
+        "Punkty za ryby",
+        "Suma miejsc sektorowych",
+        "Najdłuższa ryba [cm]"
+      ],
+      "rows": [
+        {
+          "placing": 14,
+          "player_id": null,
+          "cells": [
+            "14",
+            "Koło 7 Warszawa Ochota",
+            "540",
+            "65,0",
+            "22,1"
+          ]
+        }
+      ],
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-5956.pdf#page=14"
+    },
+    {
+      "label": "II tura – wyniki drużynowe",
+      "headers": [
+        "Miejsce",
+        "Drużyna",
+        "Punkty za ryby",
+        "Suma miejsc sektorowych",
+        "Najdłuższa ryba [cm]"
+      ],
+      "rows": [
+        {
+          "placing": 16,
+          "player_id": null,
+          "cells": [
+            "16",
+            "Koło 7 Warszawa Ochota",
+            "1300",
+            "57,0",
+            "27,2"
+          ]
+        }
+      ],
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-5956.pdf#page=29"
+    },
+    {
+      "label": "Po dwóch turach – wyniki drużynowe",
+      "headers": [
+        "Miejsce",
+        "Drużyna",
+        "I tura · pkt / miejsca",
+        "II tura · pkt / miejsca",
+        "Punkty za ryby",
+        "Suma miejsc sektorowych",
+        "Najdłuższa ryba [cm]"
+      ],
+      "rows": [
+        {
+          "placing": 17,
+          "player_id": null,
+          "cells": [
+            "17",
+            "Koło 7 Warszawa Ochota",
+            "540 / 65,0",
+            "1300 / 57,0",
+            "1840",
+            "122,0",
+            "27,2"
+          ]
+        }
+      ],
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-5956.pdf#page=34"
+    },
+    {
+      "label": "III tura – wyniki drużynowe",
+      "headers": [
+        "Miejsce",
+        "Drużyna",
+        "Punkty za ryby",
+        "Suma miejsc sektorowych",
+        "Najdłuższa ryba [cm]"
+      ],
+      "rows": [
+        {
+          "placing": 15,
+          "player_id": null,
+          "cells": [
+            "15",
+            "Koło 7 Warszawa Ochota",
+            "1540",
+            "60,0",
+            "58,8"
+          ]
+        }
+      ],
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-5956.pdf#page=48"
+    }
+  ]
+}
