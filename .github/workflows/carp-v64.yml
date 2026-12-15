@@ -2159,7 +2159,8 @@ jobs:
                   assert p.locator('#modalForm>.between [data-action=closemodal]').evaluate('e=>{let r=e.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight&&r.right<=innerWidth}')
               close()
               p.locator('#eventClock').tap();p.keyboard.press('Escape');expect(p.locator('#modal')).not_to_be_visible()
-              p.evaluate("window.v64Spoken=[];v53Voice=x=>v64Spoken.push(x);")
+              p.evaluate("()=>{window.v64Spoken=[];v53Voice=x=>{v64Spoken.push(x)};}")
+              assert p.evaluate("v64Spoken.length")==0
               e=p.evaluate("(id)=>events.find(e=>e.id===id)",eid)
               for at in [start,start+60000,marks[0]['at'],marks[1]['at'],*[w['at'] for w in warns],end]:
                   p.evaluate("([id,at])=>{let e=events.find(x=>x.id===id);v53Track=null;v53Alarm(e,at-500);v53Alarm(e,at+100);v53Alarm(e,at+200)}",[eid,at])
