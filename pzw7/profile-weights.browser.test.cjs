@@ -49,14 +49,18 @@ const id='archive-2026-05-23-halinow-okreg-method', float='archive-2025-10-04-ko
   assert.equal((await page.request.post(base+'/api/login',{data:{login:'only.local.test',password:'Va92'}})).status(),200);
   const api=await page.request.get(base+'/api/me');assert.equal(api.headers()['cache-control'],'no-store');
   const data=await api.json();assert(!('account_id' in data.profile));
-  assert.deepEqual(data.history.find(e=>e.id===id).results.map(r=>[r.placing,r.weight_g]),[[32,8500]]);
+  assert.deepEqual(data.history.find(e=>e.id===id).results.map(r=>[r.placing,r.weight_g,r.sector_points]),[[32,8500,5]]);
   assert.deepEqual(data.history.find(e=>e.id===float24).results.map(r=>[r.round_key,r.placing,r.weight_g,r.placing_scope??null,r.sector_points]),
     [['T1',4,1400,'podsektor',4],['T2',5,1020,'podsektor',5],['overall',25,2420,null,9]]);
   assert.deepEqual(data.history.find(e=>e.id===ice18).results.map(r=>[r.round_key,r.placing,r.weight_g,r.placing_scope??null,r.sector_points]),
     [['T1',3,865,'w turze',1],['T2',4,1005,'w turze',2],['overall',3,1870,null,3]]);
+  assert.deepEqual(data.history.find(e=>e.id==='archive-2026-06-27-halinow-okreg-method').results.map(r=>[r.round_key,r.placing,r.weight_g,r.sector_points]),
+    [['T1',18,22710,3],['T2',8,31995,2],['overall',7,54705,5]]);
   const r=data.history.find(e=>e.id===float).results[0];assert.equal(r.weight_g,null);assert.equal(r.historical_points,4990);
   await page.goto(base);await page.locator('[data-view=profile]').click();
   const may=page.locator('.card').filter({has:page.getByRole('heading',{name:/23\.05\.2026.*Halinów/})});await may.getByRole('cell',{name:/8\s?500 g/}).waitFor();await may.getByRole('columnheader',{name:'Waga',exact:true}).waitFor();
+  const halinow=page.locator('.card').filter({has:page.getByRole('heading',{name:/27\.06\.2026.*Halinów/})});
+  await halinow.getByRole('cell',{name:'3 + 2 = 5',exact:true}).waitFor();
   const april=page.locator('.card').filter({has:page.getByRole('heading',{name:/27\.04\.2024.*Kobiałka/})});
   await april.getByRole('cell',{name:'Tura 2',exact:true}).waitFor();
   async function cells(card){return card.locator('tbody tr').evaluateAll(rows=>rows.map(tr=>[...tr.cells].map(td=>td.textContent.replace(/\s+/g,' '))));}
