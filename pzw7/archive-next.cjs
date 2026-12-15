@@ -279,6 +279,7 @@ const darlowo2016=require('./archive-2026-om-team.json').darlowo2016;
 const darlowek2015=require('./archive-2026-om-team.json').darlowek2015;
 const wladyslawowo2015=require('./archive-2026-om-team.json').wladyslawowo2015;
 const darlowo2016autumn=require('./archive-2026-om-team.json').darlowo2016autumn;
+const zegrze2018october=require('./archive-2026-om-team.json').zegrze2018october;
 function completeMarineProtocol(db,store,e,protocol,expectedRows){
  const assert=require('node:assert/strict');
  const {id}=protocol, migration=id+'-complete-protocol-v1',legacy=e.sections;
@@ -335,7 +336,7 @@ function completeMarineProtocol(db,store,e,protocol,expectedRows){
 }
 
 function expectedArchiveEvent(e){
- const full=[marine2013,darlowo2016,darlowek2015,wladyslawowo2015,darlowo2016autumn].find(x=>x.id===e.id);
+ const full=[marine2013,darlowo2016,darlowek2015,wladyslawowo2015,darlowo2016autumn,zegrze2018october].find(x=>x.id===e.id);
  const open=require('./archive-2026-om-team.json').teamProjections[e.id];
  return full?{...e,sections:full.sections,open_sections:full.open_sections,completedMarineProtocol:true}:open?{...e,open_sections:open}:e;
 }
@@ -400,6 +401,7 @@ function apply2022to2025(db,store){
  const darlowek2015status=completeMarineProtocol(db,store,a.events.find(e=>e.id===darlowek2015.id),darlowek2015,18);
  const wladyslawowo2015status=completeMarineProtocol(db,store,a.events.find(e=>e.id===wladyslawowo2015.id),wladyslawowo2015,27);
  const darlowo2016autumnstatus=completeMarineProtocol(db,store,a.events.find(e=>e.id===darlowo2016autumn.id),darlowo2016autumn,27);
- return {results,gp,wladyslawowo2013,wladyslawowo2015:wladyslawowo2015status,darlowo2016autumn:darlowo2016autumnstatus,darlowo2016:darlowo2016status,darlowek2015:darlowek2015status,...(marine2019?{marine2019}:{})};
+ const zegrze2018octoberstatus=completeMarineProtocol(db,store,a.events.find(e=>e.id===zegrze2018october.id),zegrze2018october,14);
+ return {results,gp,zegrze2018october:zegrze2018octoberstatus,wladyslawowo2013,wladyslawowo2015:wladyslawowo2015status,darlowo2016autumn:darlowo2016autumnstatus,darlowo2016:darlowo2016status,darlowek2015:darlowek2015status,...(marine2019?{marine2019}:{})};
 }
-module.exports={marine2013,wladyslawowo2015,darlowo2016autumn,darlowo2016,darlowek2015,expectedArchiveEvent,completeWladyslawowo2013,confirmedRows,sectionsWithConfirmedNames,addConfirmedNameResults,apply,applyMarine,applyGruntGP,applyPartialGP,applyWieliszew,apply2022to2025};
+module.exports={marine2013,zegrze2018october,wladyslawowo2015,darlowo2016autumn,darlowo2016,darlowek2015,expectedArchiveEvent,completeWladyslawowo2013,confirmedRows,sectionsWithConfirmedNames,addConfirmedNameResults,apply,applyMarine,applyGruntGP,applyPartialGP,applyWieliszew,apply2022to2025};

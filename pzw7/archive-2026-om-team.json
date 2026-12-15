@@ -14131,6 +14131,551 @@
         ],
         "source_url": "https://ompzw.pl/files/filesfile/1/file-3718.pdf#page=7"
       }
+    ],
+    "archive-2019-06-01-okreg-spinning": [
+      {
+        "label": "Klasyfikacja drużynowa – Koło nr 7",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Punkty za ryby",
+          "Punkty sektorowe",
+          "Najdłuższa [cm]"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "2",
+              "Koło nr 7 Warszawa Ochota I",
+              "9 400",
+              "145,0",
+              "31,5"
+            ],
+            "placing": 2,
+            "player_id": null
+          },
+          {
+            "cells": [
+              "7",
+              "Koło nr 7 Warszawa Ochota II",
+              "6 520",
+              "169,0",
+              "24,2"
+            ],
+            "placing": 7,
+            "player_id": null
+          }
+        ],
+        "source_url": "https://ompzw.pl/files/filesfile/1/file-5009.pdf#page=43"
+      },
+      {
+        "label": "Drużyny Koła nr 7 – I tura",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Punkty za ryby",
+          "Punkty sektorowe",
+          "Najdłuższa [cm]"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "1",
+              "Koło nr 7 Warszawa Ochota I",
+              "4 840",
+              "25,0",
+              "31,5"
+            ],
+            "placing": 1,
+            "player_id": null
+          },
+          {
+            "cells": [
+              "7",
+              "Koło nr 7 Warszawa Ochota II",
+              "2 220",
+              "55,0",
+              "22,2"
+            ],
+            "placing": 7,
+            "player_id": null
+          }
+        ],
+        "source_url": "https://ompzw.pl/files/filesfile/1/file-5009.pdf#page=12"
+      },
+      {
+        "label": "Drużyny Koła nr 7 – II tura",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Punkty za ryby",
+          "Punkty sektorowe",
+          "Najdłuższa [cm]"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "7",
+              "Koło nr 7 Warszawa Ochota II",
+              "1 980",
+              "62,0",
+              "23,5"
+            ],
+            "placing": 7,
+            "player_id": null
+          },
+          {
+            "cells": [
+              "9",
+              "Koło nr 7 Warszawa Ochota I",
+              "2 220",
+              "76,0",
+              "25,3"
+            ],
+            "placing": 9,
+            "player_id": null
+          }
+        ],
+        "source_url": "https://ompzw.pl/files/filesfile/1/file-5009.pdf#page=24"
+      },
+      {
+        "label": "Drużyny Koła nr 7 – III tura",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Punkty za ryby",
+          "Punkty sektorowe",
+          "Najdłuższa [cm]"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "3",
+              "Koło nr 7 Warszawa Ochota I",
+              "2 340",
+              "44,0",
+              "24,2"
+            ],
+            "placing": 3,
+            "player_id": null
+          },
+          {
+            "cells": [
+              "5",
+              "Koło nr 7 Warszawa Ochota II",
+              "2 320",
+              "52,0",
+              "24,2"
+            ],
+            "placing": 5,
+            "player_id": null
+          }
+        ],
+        "source_url": "https://ompzw.pl/files/filesfile/1/file-5009.pdf#page=39"
+      }
+    ],
+    "archive-2019-okreg-spinning-gpx": [
+      {
+        "label": "Klasyfikacja drużynowa Grand Prix – Koło nr 7",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Punkty za ryby",
+          "Punkty sektorowe",
+          "Suma miejsc w zawodach"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "1",
+              "Koło nr 7 Warszawa Ochota I",
+              "11 340",
+              "185,0",
+              "4,0"
+            ],
+            "placing": 1,
+            "player_id": null
+          },
+          {
+            "cells": [
+              "4",
+              "Koło nr 7 Warszawa Ochota II",
+              "8 160",
+              "213,0",
+              "10,0"
+            ],
+            "placing": 4,
+            "player_id": null
+          }
+        ],
+        "source_url": "https://ompzw.pl/files/filesfile/1/file-5163.pdf#page=7"
+      }
+    ]
+  },
+  "zegrze2018october": {
+    "id": "archive-2018-10-13-zegrze-okreg-spinning-gpx",
+    "source_url": "https://ompzw.pl/files/filesfile/1/file-4555.pdf",
+    "note": "Oficjalny protokół uzupełnia opublikowany wcześniej wynik Karola Mazurka. Protokół zawiera klasyfikację końcową seniorów, wyniki sektorowe seniorów i juniorów oraz klasyfikację drużynową. Brak odrębnej klasyfikacji końcowej juniorów.",
+    "sections": [
+      {
+        "label": "Seniorzy – klasyfikacja końcowa",
+        "headers": [
+          "Miejsce",
+          "Zawodnik",
+          "Sektor",
+          "Drużyna Koła",
+          "Ryby [szt.]",
+          "Najdłuższa [cm]",
+          "Punkty za ryby"
+        ],
+        "rows": [
+          {
+            "first_name": "Karol",
+            "last_name": "Mazurek",
+            "source": "MAZUREK Karol",
+            "round_key": "overall",
+            "placing": 1,
+            "weight_g": null,
+            "points": 3100,
+            "point_label": "Punkty za ryby",
+            "note": "",
+            "cells": [
+              "1",
+              "Karol Mazurek",
+              "C",
+              "II",
+              "2",
+              "77,5",
+              "3 100"
+            ]
+          },
+          {
+            "first_name": "Daniel",
+            "last_name": "Sobczak",
+            "source": "SOBCZAK Daniel",
+            "round_key": "overall",
+            "placing": 4,
+            "weight_g": null,
+            "points": 2740,
+            "point_label": "Punkty za ryby",
+            "note": "",
+            "cells": [
+              "4",
+              "Daniel Sobczak",
+              "A",
+              "I",
+              "3",
+              "64,1",
+              "2 740"
+            ]
+          },
+          {
+            "first_name": "Paweł",
+            "last_name": "Kucharczuk",
+            "source": "KUCHARCZUK Paweł",
+            "round_key": "overall",
+            "placing": 34,
+            "weight_g": null,
+            "points": 640,
+            "point_label": "Punkty za ryby",
+            "note": "",
+            "cells": [
+              "34",
+              "Paweł Kucharczuk",
+              "A",
+              "II",
+              "4",
+              "29,3",
+              "640"
+            ]
+          },
+          {
+            "first_name": "Adam",
+            "last_name": "Dąbrowski",
+            "source": "DĄBROWSKI Adam",
+            "round_key": "overall",
+            "placing": 39,
+            "weight_g": null,
+            "points": 390,
+            "point_label": "Punkty za ryby",
+            "note": "",
+            "cells": [
+              "39",
+              "Adam Dąbrowski",
+              "C",
+              "I",
+              "5",
+              "19,3",
+              "390"
+            ]
+          },
+          {
+            "first_name": "Jan",
+            "last_name": "Frąckiewicz",
+            "source": "FRĄCKIEWICZ Jan",
+            "round_key": "overall",
+            "placing": 49,
+            "weight_g": null,
+            "points": 380,
+            "point_label": "Punkty za ryby",
+            "note": "",
+            "cells": [
+              "49",
+              "Jan Frąckiewicz",
+              "B",
+              "I",
+              "4",
+              "21,6",
+              "380"
+            ]
+          },
+          {
+            "first_name": "Monika",
+            "last_name": "Urbańska",
+            "source": "URBAŃSKA Monika",
+            "round_key": "overall",
+            "placing": 52,
+            "weight_g": null,
+            "points": 370,
+            "point_label": "Punkty za ryby",
+            "note": "",
+            "cells": [
+              "52",
+              "Monika Urbańska",
+              "B",
+              "II",
+              "3",
+              "25,0",
+              "370"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Seniorzy – wyniki sektorowe",
+        "headers": [
+          "Miejsce w sektorze",
+          "Zawodnik",
+          "Sektor",
+          "Drużyna Koła",
+          "Ryby [szt.]",
+          "Najdłuższa [cm]",
+          "Punkty za ryby"
+        ],
+        "rows": [
+          {
+            "first_name": "Daniel",
+            "last_name": "Sobczak",
+            "source": "SOBCZAK Daniel",
+            "round_key": "T1",
+            "placing": 2,
+            "weight_g": null,
+            "points": 2740,
+            "point_label": "Punkty za ryby",
+            "note": "",
+            "cells": [
+              "2",
+              "Daniel Sobczak",
+              "A",
+              "I",
+              "3",
+              "64,1",
+              "2 740"
+            ]
+          },
+          {
+            "first_name": "Paweł",
+            "last_name": "Kucharczuk",
+            "source": "KUCHARCZUK Paweł",
+            "round_key": "T1",
+            "placing": 12,
+            "weight_g": null,
+            "points": 640,
+            "point_label": "Punkty za ryby",
+            "note": "",
+            "cells": [
+              "12",
+              "Paweł Kucharczuk",
+              "A",
+              "II",
+              "4",
+              "29,3",
+              "640"
+            ]
+          },
+          {
+            "first_name": "Jan",
+            "last_name": "Frąckiewicz",
+            "source": "FRĄCKIEWICZ Jan",
+            "round_key": "T1",
+            "placing": 17,
+            "weight_g": null,
+            "points": 380,
+            "point_label": "Punkty za ryby",
+            "note": "",
+            "cells": [
+              "17",
+              "Jan Frąckiewicz",
+              "B",
+              "I",
+              "4",
+              "21,6",
+              "380"
+            ]
+          },
+          {
+            "first_name": "Monika",
+            "last_name": "Urbańska",
+            "source": "URBAŃSKA Monika",
+            "round_key": "T1",
+            "placing": 18,
+            "weight_g": null,
+            "points": 370,
+            "point_label": "Punkty za ryby",
+            "note": "",
+            "cells": [
+              "18",
+              "Monika Urbańska",
+              "B",
+              "II",
+              "3",
+              "25,0",
+              "370"
+            ]
+          },
+          {
+            "first_name": "Karol",
+            "last_name": "Mazurek",
+            "source": "MAZUREK Karol",
+            "round_key": "T1",
+            "placing": 1,
+            "weight_g": null,
+            "points": 3100,
+            "point_label": "Punkty za ryby",
+            "note": "",
+            "cells": [
+              "1",
+              "Karol Mazurek",
+              "C",
+              "II",
+              "2",
+              "77,5",
+              "3 100"
+            ]
+          },
+          {
+            "first_name": "Adam",
+            "last_name": "Dąbrowski",
+            "source": "DĄBROWSKI Adam",
+            "round_key": "T1",
+            "placing": 13,
+            "weight_g": null,
+            "points": 390,
+            "point_label": "Punkty za ryby",
+            "note": "",
+            "cells": [
+              "13",
+              "Adam Dąbrowski",
+              "C",
+              "I",
+              "5",
+              "19,3",
+              "390"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Juniorzy – wyniki sektora D",
+        "headers": [
+          "Miejsce w sektorze",
+          "Zawodnik",
+          "Sektor",
+          "Drużyna Koła",
+          "Ryby [szt.]",
+          "Najdłuższa [cm]",
+          "Punkty za ryby"
+        ],
+        "rows": [
+          {
+            "first_name": "Eryk",
+            "last_name": "Szmel",
+            "source": "SZMEL Eryk",
+            "round_key": "T1",
+            "placing": 1,
+            "weight_g": null,
+            "points": 810,
+            "point_label": "Punkty za ryby",
+            "note": "",
+            "cells": [
+              "1",
+              "Eryk Szmel",
+              "D",
+              "I",
+              "7",
+              "24,0",
+              "810"
+            ]
+          },
+          {
+            "first_name": "Alan",
+            "last_name": "Wilkowski",
+            "source": "WILKOWSKI Alan",
+            "round_key": "T1",
+            "placing": 6,
+            "weight_g": null,
+            "points": 220,
+            "point_label": "Punkty za ryby",
+            "note": "",
+            "cells": [
+              "6",
+              "Alan Wilkowski",
+              "D",
+              "II",
+              "2",
+              "21,8",
+              "220"
+            ]
+          }
+        ]
+      }
+    ],
+    "open_sections": [
+      {
+        "label": "Klasyfikacja drużynowa – Koło nr 7",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Punkty za ryby",
+          "Punkty sektorowe",
+          "Najdłuższa [cm]"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "1",
+              "Koło nr 7 Warszawa Ochota I",
+              "4 320",
+              "33,0",
+              "64,1"
+            ],
+            "placing": 1,
+            "player_id": null
+          },
+          {
+            "cells": [
+              "2",
+              "Koło nr 7 Warszawa Ochota II",
+              "4 330",
+              "37,0",
+              "77,5"
+            ],
+            "placing": 2,
+            "player_id": null
+          }
+        ],
+        "source_url": "https://ompzw.pl/files/filesfile/1/file-4555.pdf#page=10"
+      }
     ]
   }
 }
