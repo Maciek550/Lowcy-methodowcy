@@ -6259,48 +6259,6 @@
       ]
     },
     {
-      "id": "archive-2014-national-mucha-gpp-seniorzy",
-      "event_date": "2014",
-      "title": "Muchowe Grand Prix Polski Seniorów 2014 – klasyfikacja końcowa",
-      "discipline": "Mucha",
-      "venue": "Cykl ogólnopolski",
-      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/5rwnb1/17612-pliki-klasyfikacja-muchowa-gpx-2014.pdf",
-      "gp": false,
-      "note": "Oficjalny wynik w cyklu 2014. Wartości klasyfikacji rocznej nie zastępują odrębnego protokołu Mistrzostw Polski. Starty w Kole 7 w tym samym roku potwierdza relacja o Muchowych Mistrzostwach Koła i Okręgu: https://pzw7.ompzw.pl/artykul/2014-zawody-muchowe-mk-mo.",
-      "sections": [
-        {
-          "label": "Klasyfikacja końcowa – reprezentant Koła 7",
-          "headers": [
-            "Miejsce",
-            "Zawodnik",
-            "Punkty za ryby",
-            "Punkty sektorowe",
-            "Najdłuższa ryba [cm]"
-          ],
-          "rows": [
-            {
-              "first_name": "Robert",
-              "last_name": "Mularczyk",
-              "round_key": "overall",
-              "placing": 140,
-              "weight_g": null,
-              "points": 7440,
-              "point_label": "Punkty za ryby",
-              "source": "MULARCZYK Robert",
-              "note": "",
-              "cells": [
-                "140",
-                "Robert Mularczyk",
-                "7440",
-                "583",
-                "39,5"
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "archive-2014-national-mucha-gpp-dwuletnia",
       "event_date": "2014",
       "title": "Muchowe Grand Prix Polski Seniorów – klasyfikacja 2013–2014",
@@ -14565,7 +14523,7 @@
     "title": "Muchowe Mistrzostwa Okręgu Mazowieckiego (31.05–01.06.2013)",
     "venue": "Jezioro Myczkowskie i San – okolice Leska",
     "source_url": "https://pzw7.ompzw.pl/artykul/2013-muchowe-mo-i-mk-31-05-01-06-2013",
-    "note": "Miejsca 2, 3 i 5 potwierdzają obie relacje Koła 7. Daty 31.05–01.06.2013 i łowiska podaje nagłówek wspólnej relacji MO/MK. W opisie drugiego dnia widnieje 1.05, dlatego nie wpisano osobnych dat tur. Brak kart punktowych tur."
+    "note": "Miejsca 2, 3 i 5 potwierdzają obie relacje Koła 7. Daty 31.05–01.06.2013 i łowiska podaje nagłówek wspólnej relacji MO/MK. W opisie drugiego dnia widnieje 1.05, dlatego nie wpisano osobnych dat tur. Brak kart punktowych tur. Termin potwierdza sprawozdanie OMPZW: https://ompzw.pl/files/filesfile/1/file-3642.pdf#page=57. W klasyfikacji indywidualnej OMPZW podaje Robertowi Mularczykowi Koło 4, a Januszowi Jurakowi Koło 5; wcześniejsze lokaty z relacji Koła 7 pozostawiono bez zmian."
   },
   "verifiedFly2014Team": {
     "archive-2014-06-21-muchowe-okreg-mo": [
