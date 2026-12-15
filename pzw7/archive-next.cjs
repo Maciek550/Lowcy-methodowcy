@@ -800,6 +800,8 @@ function expectedArchiveEvent(e){
  const open=districtSupplementalTeamProjections[e.id]??districtSpinningProjections[e.id]??districtIceTeamProjections[e.id]??require('./archive-2026-om-team.json').teamProjections[e.id];
  const districtFloat=districtFloatIndividuals[e.id];
  if(districtFloat)return {...e,...districtFloat,...(open?{open_sections:open}:{}),completedDistrictFloatProtocol:true};
+ const supplemental=require('./archive-2024-2025-klub-mucha-spinning.json').old2019Unlinked[e.id];
+ if(supplemental)return {...withVerifiedRoundPlaces(e),supplemental_sections:supplemental};
  return full?{...e,sections:full.sections,open_sections:full.open_sections,completedMarineProtocol:true}:open?{...e,open_sections:open}:withVerifiedRoundPlaces(e);
 }
 function completeWladyslawowo2013(db,store,e){
@@ -890,7 +892,15 @@ function apply2022to2025(db,store){
  const first=require('./archive-2022-2025-batch1.json'),second=require('./archive-2022-2025-batch2.json'),next=require('./archive-2017-2018.json'),last=require('./archive-2019-2021.json');
  const a={events:[...first.events,...second.events,...next.events,...last.events,...require('./archive-2012-club.json').events,...require('./archive-2026-om-team.json').events,...require('./archive-2019-okreg-splawik-u20.json').events,...require('./archive-2025-okreg-splawik-early.json').events,...require('./archive-2017-2018-okreg-splawik-seniorzy.json').events,...require('./archive-2018-miodunski-towarzyskie.json').events,...require('./archive-2014-plock-puchar-wisly.json').events,...require('./archive-2024-wiosna-klub.json').events,...require('./archive-2023-2024-klub-wiosna-dodatki.json').events,...require('./archive-2024-2025-klub-miodunski-zeranski-wieliszew.json').events,...require('./archive-2024-2025-lasomin-miodunski.json').events,...require('./archive-2024-2025-klub-mucha-spinning.json').events,...require('./archive-2014-2016-okreg-morskie-gpx.json').events,...require('./archive-2026-okreg-method-gpx-season.json').events,...earlyDistrictFloat.events,...require('./archive-2026-club.json').events,...require('./archive-club-recovered.json').events,...require('./archive-national.json').events,...require('./archive-national-2026-team-aggregates.json').events,...require('./archive-national-team-2018-2019.json').events,...require('./archive-national-spinning-2017.json').events,...require('./archive-national-spinning-2016.json').events,...require('./archive-national-spinning-2014.json').events,...require('./archive-national-spinning-2013.json').events,...require('./archive-national-spinning-2012.json').events,...require('./archive-national-spinning-2014-extras.json').events,...require('./archive-national-spinning-2015-extras.json').events,...iceSeason2018.events,...iceSeason2012.events],classifications:[...first.classifications,...second.classifications,...next.classifications,...last.classifications]};
  const attempt=f=>{try{return f()}catch(e){if(/Konflikt zawodów archiwalnych|Niejednoznaczna tożsamość w archiwum/.test(e.message))return e.message;throw e;}};
- const results=a.events.map(e=>({id:e.id,status:attempt(()=>events.apply(db,store,{events:[e]},e.id+'-source-v1',1,e.sections.reduce((n,t)=>n+t.rows.length,0)))}));
+ const zeranski19='archive-2019-04-28-zeranski-feeder-mk';
+ const results=a.events.map(e=>({id:e.id,status:attempt(()=>{
+  if(e.id===zeranski19&&!db.prepare('SELECT 1 FROM pzw7_archive_migrations WHERE id=?').get(e.id+'-source-v1')){
+   const exact=db.prepare('SELECT count(*) n FROM pzw7_players WHERE first_name=? AND last_name=?');
+   if(e.sections[0].rows.some(r=>exact.get(r.first_name,r.last_name).n!==1))
+    throw Error('Niejednoznaczna tożsamość w archiwum: '+e.id);
+  }
+  return events.apply(db,store,{events:[e]},e.id+'-source-v1',1,e.sections.reduce((n,t)=>n+t.rows.length,0));
+ })}));
  applyVerifiedHalinowWeights(db,a.events);
  // Source describes Brzóze as a friendly event after GP had ended.
  db.prepare('UPDATE pzw7_event_meta SET gp=0 WHERE event_id=? AND source_url=? AND gp=1').run('archive-2015-11-14-brzoze','https://pzw7.ompzw.pl/artykul/2015-spinning-brzoze-14-11-2015');

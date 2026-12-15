@@ -5099,6 +5099,932 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2019-04-28-zeranski-feeder-mk",
+      "event_date": "2019-04-28",
+      "title": "Feederowe Mistrzostwa Koła – Kanał Żerański (28.04.2019)",
+      "discipline": "Feeder",
+      "venue": "Kanał Żerański – Warszawa",
+      "source_url": "https://pzw7.ompzw.pl/artykul/28-04-2019-feeder-mistrzostwa-kola-kanal-zeranski",
+      "gp": false,
+      "note": "16 uczestników i dwie kompletne tury z protokołu. Wydrukowano punkty sektorowe; odrębnych miejsc w turach nie wpisano. W II turze numery startowe są niewpisane. Zachowano wszystkie opublikowane sumy wag i punktów, bez przypisywania końcowych lokat z uciętej prawej części oryginału.",
+      "sections": [
+        {
+          "label": "Tura 1 – wyniki",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Nr startowy",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "placing": null,
+              "weight_g": 2565,
+              "round_key": "T1",
+              "points": 1,
+              "point_label": "Punkty sektorowe",
+              "source": "Maciej Fabisiak",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/43/photo-208708.jpg",
+              "cells": [
+                "—",
+                "Maciej Fabisiak",
+                "16",
+                "2565",
+                "1"
+              ],
+              "note": "Punkty sektorowe podane w karcie tury. Nie dopisywano odrębnych miejsc według kolejności wierszy."
+            },
+            {
+              "first_name": "Henryk",
+              "last_name": "Lipski",
+              "placing": null,
+              "weight_g": 2485,
+              "round_key": "T1",
+              "points": 2,
+              "point_label": "Punkty sektorowe",
+              "source": "Henryk Lipski",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/43/photo-208708.jpg",
+              "cells": [
+                "—",
+                "Henryk Lipski",
+                "6",
+                "2485",
+                "2"
+              ],
+              "note": "Punkty sektorowe podane w karcie tury. Nie dopisywano odrębnych miejsc według kolejności wierszy."
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "placing": null,
+              "weight_g": 2030,
+              "round_key": "T1",
+              "points": 3,
+              "point_label": "Punkty sektorowe",
+              "source": "Sebastian Skwarski",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/43/photo-208708.jpg",
+              "cells": [
+                "—",
+                "Sebastian Skwarski",
+                "1",
+                "2030",
+                "3"
+              ],
+              "note": "Punkty sektorowe podane w karcie tury. Nie dopisywano odrębnych miejsc według kolejności wierszy."
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Dorant",
+              "placing": null,
+              "weight_g": 1875,
+              "round_key": "T1",
+              "points": 4,
+              "point_label": "Punkty sektorowe",
+              "source": "Andrzej Dorant",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/43/photo-208708.jpg",
+              "cells": [
+                "—",
+                "Andrzej Dorant",
+                "9",
+                "1875",
+                "4"
+              ],
+              "note": "Punkty sektorowe podane w karcie tury. Nie dopisywano odrębnych miejsc według kolejności wierszy."
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Grzegorczyk",
+              "placing": null,
+              "weight_g": 1750,
+              "round_key": "T1",
+              "points": 5,
+              "point_label": "Punkty sektorowe",
+              "source": "Paweł Grzegorczyk",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/43/photo-208708.jpg",
+              "cells": [
+                "—",
+                "Paweł Grzegorczyk",
+                "12",
+                "1750",
+                "5"
+              ],
+              "note": "Punkty sektorowe podane w karcie tury. Nie dopisywano odrębnych miejsc według kolejności wierszy."
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "placing": null,
+              "weight_g": 1170,
+              "round_key": "T1",
+              "points": 6,
+              "point_label": "Punkty sektorowe",
+              "source": "Piotr Kozak",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/43/photo-208708.jpg",
+              "cells": [
+                "—",
+                "Piotr Kozak",
+                "8",
+                "1170",
+                "6"
+              ],
+              "note": "Punkty sektorowe podane w karcie tury. Nie dopisywano odrębnych miejsc według kolejności wierszy."
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Czarnocki",
+              "placing": null,
+              "weight_g": 1120,
+              "round_key": "T1",
+              "points": 7,
+              "point_label": "Punkty sektorowe",
+              "source": "Marcin Czarnocki",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/43/photo-208708.jpg",
+              "cells": [
+                "—",
+                "Marcin Czarnocki",
+                "3",
+                "1120",
+                "7"
+              ],
+              "note": "Punkty sektorowe podane w karcie tury. Nie dopisywano odrębnych miejsc według kolejności wierszy."
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Lipiński",
+              "placing": null,
+              "weight_g": 1075,
+              "round_key": "T1",
+              "points": 8,
+              "point_label": "Punkty sektorowe",
+              "source": "Marek Lipiński",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/43/photo-208708.jpg",
+              "cells": [
+                "—",
+                "Marek Lipiński",
+                "2",
+                "1075",
+                "8"
+              ],
+              "note": "Punkty sektorowe podane w karcie tury. Nie dopisywano odrębnych miejsc według kolejności wierszy."
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Wilk",
+              "placing": null,
+              "weight_g": 955,
+              "round_key": "T1",
+              "points": 9,
+              "point_label": "Punkty sektorowe",
+              "source": "Paweł Wilk",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/43/photo-208708.jpg",
+              "cells": [
+                "—",
+                "Paweł Wilk",
+                "13",
+                "955",
+                "9"
+              ],
+              "note": "Punkty sektorowe podane w karcie tury. Nie dopisywano odrębnych miejsc według kolejności wierszy."
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Koper",
+              "placing": null,
+              "weight_g": 785,
+              "round_key": "T1",
+              "points": 10,
+              "point_label": "Punkty sektorowe",
+              "source": "Marek Koper",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/43/photo-208708.jpg",
+              "cells": [
+                "—",
+                "Marek Koper",
+                "15",
+                "785",
+                "10"
+              ],
+              "note": "Punkty sektorowe podane w karcie tury. Nie dopisywano odrębnych miejsc według kolejności wierszy."
+            },
+            {
+              "first_name": "Artur",
+              "last_name": "Kaliszewski",
+              "placing": null,
+              "weight_g": 775,
+              "round_key": "T1",
+              "points": 11,
+              "point_label": "Punkty sektorowe",
+              "source": "Artur Kaliszewski",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/43/photo-208708.jpg",
+              "cells": [
+                "—",
+                "Artur Kaliszewski",
+                "11",
+                "775",
+                "11"
+              ],
+              "note": "Punkty sektorowe podane w karcie tury. Nie dopisywano odrębnych miejsc według kolejności wierszy."
+            },
+            {
+              "first_name": "Michał",
+              "last_name": "Sulej",
+              "placing": null,
+              "weight_g": 575,
+              "round_key": "T1",
+              "points": 12,
+              "point_label": "Punkty sektorowe",
+              "source": "Michał Sulej",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/43/photo-208708.jpg",
+              "cells": [
+                "—",
+                "Michał Sulej",
+                "7",
+                "575",
+                "12"
+              ],
+              "note": "Punkty sektorowe podane w karcie tury. Nie dopisywano odrębnych miejsc według kolejności wierszy."
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Sobczak",
+              "placing": null,
+              "weight_g": 505,
+              "round_key": "T1",
+              "points": 13,
+              "point_label": "Punkty sektorowe",
+              "source": "Paweł Sobczak",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/43/photo-208708.jpg",
+              "cells": [
+                "—",
+                "Paweł Sobczak",
+                "5",
+                "505",
+                "13"
+              ],
+              "note": "Punkty sektorowe podane w karcie tury. Nie dopisywano odrębnych miejsc według kolejności wierszy."
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Kiraszczuk",
+              "placing": null,
+              "weight_g": 435,
+              "round_key": "T1",
+              "points": 14,
+              "point_label": "Punkty sektorowe",
+              "source": "Jacek Kiraszczuk",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/43/photo-208708.jpg",
+              "cells": [
+                "—",
+                "Jacek Kiraszczuk",
+                "4",
+                "435",
+                "14"
+              ],
+              "note": "Punkty sektorowe podane w karcie tury. Nie dopisywano odrębnych miejsc według kolejności wierszy."
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Machalski",
+              "placing": null,
+              "weight_g": 415,
+              "round_key": "T1",
+              "points": 15,
+              "point_label": "Punkty sektorowe",
+              "source": "Piotr Machalski",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/43/photo-208708.jpg",
+              "cells": [
+                "—",
+                "Piotr Machalski",
+                "10",
+                "415",
+                "15"
+              ],
+              "note": "Punkty sektorowe podane w karcie tury. Nie dopisywano odrębnych miejsc według kolejności wierszy."
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "placing": null,
+              "weight_g": 225,
+              "round_key": "T1",
+              "points": 16,
+              "point_label": "Punkty sektorowe",
+              "source": "Jacek Dorant",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/43/photo-208708.jpg",
+              "cells": [
+                "—",
+                "Jacek Dorant",
+                "14",
+                "225",
+                "16"
+              ],
+              "note": "Punkty sektorowe podane w karcie tury. Nie dopisywano odrębnych miejsc według kolejności wierszy."
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Paweł",
+              "last_name": "Grzegorczyk",
+              "placing": null,
+              "weight_g": 4460,
+              "round_key": "T2",
+              "points": 1,
+              "point_label": "Punkty sektorowe",
+              "source": "Paweł Grzegorczyk",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/43/photo-208708.jpg",
+              "cells": [
+                "—",
+                "Paweł Grzegorczyk",
+                "4460",
+                "1"
+              ],
+              "note": "Punkty sektorowe podane w karcie tury. Nie dopisywano odrębnych miejsc według kolejności wierszy."
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "placing": null,
+              "weight_g": 4355,
+              "round_key": "T2",
+              "points": 2,
+              "point_label": "Punkty sektorowe",
+              "source": "Maciej Fabisiak",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/43/photo-208708.jpg",
+              "cells": [
+                "—",
+                "Maciej Fabisiak",
+                "4355",
+                "2"
+              ],
+              "note": "Punkty sektorowe podane w karcie tury. Nie dopisywano odrębnych miejsc według kolejności wierszy."
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Dorant",
+              "placing": null,
+              "weight_g": 2605,
+              "round_key": "T2",
+              "points": 3,
+              "point_label": "Punkty sektorowe",
+              "source": "Andrzej Dorant",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/43/photo-208708.jpg",
+              "cells": [
+                "—",
+                "Andrzej Dorant",
+                "2605",
+                "3"
+              ],
+              "note": "Punkty sektorowe podane w karcie tury. Nie dopisywano odrębnych miejsc według kolejności wierszy."
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Machalski",
+              "placing": null,
+              "weight_g": 2570,
+              "round_key": "T2",
+              "points": 4,
+              "point_label": "Punkty sektorowe",
+              "source": "Piotr Machalski",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/43/photo-208708.jpg",
+              "cells": [
+                "—",
+                "Piotr Machalski",
+                "2570",
+                "4"
+              ],
+              "note": "Punkty sektorowe podane w karcie tury. Nie dopisywano odrębnych miejsc według kolejności wierszy."
+            },
+            {
+              "first_name": "Henryk",
+              "last_name": "Lipski",
+              "placing": null,
+              "weight_g": 2170,
+              "round_key": "T2",
+              "points": 5,
+              "point_label": "Punkty sektorowe",
+              "source": "Henryk Lipski",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/43/photo-208708.jpg",
+              "cells": [
+                "—",
+                "Henryk Lipski",
+                "2170",
+                "5"
+              ],
+              "note": "Punkty sektorowe podane w karcie tury. Nie dopisywano odrębnych miejsc według kolejności wierszy."
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Wilk",
+              "placing": null,
+              "weight_g": 2095,
+              "round_key": "T2",
+              "points": 6,
+              "point_label": "Punkty sektorowe",
+              "source": "Paweł Wilk",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/43/photo-208708.jpg",
+              "cells": [
+                "—",
+                "Paweł Wilk",
+                "2095",
+                "6"
+              ],
+              "note": "Punkty sektorowe podane w karcie tury. Nie dopisywano odrębnych miejsc według kolejności wierszy."
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Czarnocki",
+              "placing": null,
+              "weight_g": 1705,
+              "round_key": "T2",
+              "points": 7,
+              "point_label": "Punkty sektorowe",
+              "source": "Marcin Czarnocki",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/43/photo-208708.jpg",
+              "cells": [
+                "—",
+                "Marcin Czarnocki",
+                "1705",
+                "7"
+              ],
+              "note": "Punkty sektorowe podane w karcie tury. Nie dopisywano odrębnych miejsc według kolejności wierszy."
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "placing": null,
+              "weight_g": 1390,
+              "round_key": "T2",
+              "points": 8,
+              "point_label": "Punkty sektorowe",
+              "source": "Jacek Dorant",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/43/photo-208708.jpg",
+              "cells": [
+                "—",
+                "Jacek Dorant",
+                "1390",
+                "8"
+              ],
+              "note": "Punkty sektorowe podane w karcie tury. Nie dopisywano odrębnych miejsc według kolejności wierszy."
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "placing": null,
+              "weight_g": 1335,
+              "round_key": "T2",
+              "points": 9,
+              "point_label": "Punkty sektorowe",
+              "source": "Sebastian Skwarski",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/43/photo-208708.jpg",
+              "cells": [
+                "—",
+                "Sebastian Skwarski",
+                "1335",
+                "9"
+              ],
+              "note": "Punkty sektorowe podane w karcie tury. Nie dopisywano odrębnych miejsc według kolejności wierszy."
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Sobczak",
+              "placing": null,
+              "weight_g": 1105,
+              "round_key": "T2",
+              "points": 10,
+              "point_label": "Punkty sektorowe",
+              "source": "Paweł Sobczak",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/43/photo-208708.jpg",
+              "cells": [
+                "—",
+                "Paweł Sobczak",
+                "1105",
+                "10"
+              ],
+              "note": "Punkty sektorowe podane w karcie tury. Nie dopisywano odrębnych miejsc według kolejności wierszy."
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Kiraszczuk",
+              "placing": null,
+              "weight_g": 835,
+              "round_key": "T2",
+              "points": 11,
+              "point_label": "Punkty sektorowe",
+              "source": "Jacek Kiraszczuk",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/43/photo-208708.jpg",
+              "cells": [
+                "—",
+                "Jacek Kiraszczuk",
+                "835",
+                "11"
+              ],
+              "note": "Punkty sektorowe podane w karcie tury. Nie dopisywano odrębnych miejsc według kolejności wierszy."
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Koper",
+              "placing": null,
+              "weight_g": 795,
+              "round_key": "T2",
+              "points": 12,
+              "point_label": "Punkty sektorowe",
+              "source": "Marek Koper",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/43/photo-208708.jpg",
+              "cells": [
+                "—",
+                "Marek Koper",
+                "795",
+                "12"
+              ],
+              "note": "Punkty sektorowe podane w karcie tury. Nie dopisywano odrębnych miejsc według kolejności wierszy."
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Lipiński",
+              "placing": null,
+              "weight_g": 730,
+              "round_key": "T2",
+              "points": 13,
+              "point_label": "Punkty sektorowe",
+              "source": "Marek Lipiński",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/43/photo-208708.jpg",
+              "cells": [
+                "—",
+                "Marek Lipiński",
+                "730",
+                "13"
+              ],
+              "note": "Punkty sektorowe podane w karcie tury. Nie dopisywano odrębnych miejsc według kolejności wierszy."
+            },
+            {
+              "first_name": "Artur",
+              "last_name": "Kaliszewski",
+              "placing": null,
+              "weight_g": 340,
+              "round_key": "T2",
+              "points": 14,
+              "point_label": "Punkty sektorowe",
+              "source": "Artur Kaliszewski",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/43/photo-208708.jpg",
+              "cells": [
+                "—",
+                "Artur Kaliszewski",
+                "340",
+                "14"
+              ],
+              "note": "Punkty sektorowe podane w karcie tury. Nie dopisywano odrębnych miejsc według kolejności wierszy."
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "placing": null,
+              "weight_g": 290,
+              "round_key": "T2",
+              "points": 15,
+              "point_label": "Punkty sektorowe",
+              "source": "Piotr Kozak",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/43/photo-208708.jpg",
+              "cells": [
+                "—",
+                "Piotr Kozak",
+                "290",
+                "15"
+              ],
+              "note": "Punkty sektorowe podane w karcie tury. Nie dopisywano odrębnych miejsc według kolejności wierszy."
+            },
+            {
+              "first_name": "Michał",
+              "last_name": "Sulej",
+              "placing": null,
+              "weight_g": 120,
+              "round_key": "T2",
+              "points": 16,
+              "point_label": "Punkty sektorowe",
+              "source": "Michał Sulej",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/43/photo-208708.jpg",
+              "cells": [
+                "—",
+                "Michał Sulej",
+                "120",
+                "16"
+              ],
+              "note": "Punkty sektorowe podane w karcie tury. Nie dopisywano odrębnych miejsc według kolejności wierszy."
+            }
+          ]
+        },
+        {
+          "label": "Zapisane sumy po dwóch turach – bez lokat końcowych",
+          "headers": [
+            "Miejsce końcowe",
+            "Zawodnik",
+            "Waga z dwóch tur [g]",
+            "Suma punktów sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "placing": null,
+              "weight_g": 6920,
+              "round_key": "overall",
+              "points": 3,
+              "point_label": "Suma punktów sektorowych",
+              "source": "Maciej Fabisiak",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/43/photo-208708.jpg",
+              "cells": [
+                "—",
+                "Maciej Fabisiak",
+                "6920",
+                "3"
+              ],
+              "note": "Zapisane sumy z protokołu. Końcowe miejsce znajduje się poza kadrem i nie zostało wyliczone z kolejności wpisów."
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Grzegorczyk",
+              "placing": null,
+              "weight_g": 6210,
+              "round_key": "overall",
+              "points": 6,
+              "point_label": "Suma punktów sektorowych",
+              "source": "Paweł Grzegorczyk",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/43/photo-208708.jpg",
+              "cells": [
+                "—",
+                "Paweł Grzegorczyk",
+                "6210",
+                "6"
+              ],
+              "note": "Zapisane sumy z protokołu. Końcowe miejsce znajduje się poza kadrem i nie zostało wyliczone z kolejności wpisów."
+            },
+            {
+              "first_name": "Henryk",
+              "last_name": "Lipski",
+              "placing": null,
+              "weight_g": 4655,
+              "round_key": "overall",
+              "points": 7,
+              "point_label": "Suma punktów sektorowych",
+              "source": "Henryk Lipski",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/43/photo-208708.jpg",
+              "cells": [
+                "—",
+                "Henryk Lipski",
+                "4655",
+                "7"
+              ],
+              "note": "Zapisane sumy z protokołu. Końcowe miejsce znajduje się poza kadrem i nie zostało wyliczone z kolejności wpisów."
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Dorant",
+              "placing": null,
+              "weight_g": 4480,
+              "round_key": "overall",
+              "points": 7,
+              "point_label": "Suma punktów sektorowych",
+              "source": "Andrzej Dorant",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/43/photo-208708.jpg",
+              "cells": [
+                "—",
+                "Andrzej Dorant",
+                "4480",
+                "7"
+              ],
+              "note": "Zapisane sumy z protokołu. Końcowe miejsce znajduje się poza kadrem i nie zostało wyliczone z kolejności wpisów."
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "placing": null,
+              "weight_g": 3365,
+              "round_key": "overall",
+              "points": 12,
+              "point_label": "Suma punktów sektorowych",
+              "source": "Sebastian Skwarski",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/43/photo-208708.jpg",
+              "cells": [
+                "—",
+                "Sebastian Skwarski",
+                "3365",
+                "12"
+              ],
+              "note": "Zapisane sumy z protokołu. Końcowe miejsce znajduje się poza kadrem i nie zostało wyliczone z kolejności wpisów."
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Czarnocki",
+              "placing": null,
+              "weight_g": 2825,
+              "round_key": "overall",
+              "points": 14,
+              "point_label": "Suma punktów sektorowych",
+              "source": "Marcin Czarnocki",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/43/photo-208708.jpg",
+              "cells": [
+                "—",
+                "Marcin Czarnocki",
+                "2825",
+                "14"
+              ],
+              "note": "Zapisane sumy z protokołu. Końcowe miejsce znajduje się poza kadrem i nie zostało wyliczone z kolejności wpisów."
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Wilk",
+              "placing": null,
+              "weight_g": 3050,
+              "round_key": "overall",
+              "points": 15,
+              "point_label": "Suma punktów sektorowych",
+              "source": "Paweł Wilk",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/43/photo-208708.jpg",
+              "cells": [
+                "—",
+                "Paweł Wilk",
+                "3050",
+                "15"
+              ],
+              "note": "Zapisane sumy z protokołu. Końcowe miejsce znajduje się poza kadrem i nie zostało wyliczone z kolejności wpisów."
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Machalski",
+              "placing": null,
+              "weight_g": 2985,
+              "round_key": "overall",
+              "points": 19,
+              "point_label": "Suma punktów sektorowych",
+              "source": "Piotr Machalski",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/43/photo-208708.jpg",
+              "cells": [
+                "—",
+                "Piotr Machalski",
+                "2985",
+                "19"
+              ],
+              "note": "Zapisane sumy z protokołu. Końcowe miejsce znajduje się poza kadrem i nie zostało wyliczone z kolejności wpisów."
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Lipiński",
+              "placing": null,
+              "weight_g": 1805,
+              "round_key": "overall",
+              "points": 21,
+              "point_label": "Suma punktów sektorowych",
+              "source": "Marek Lipiński",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/43/photo-208708.jpg",
+              "cells": [
+                "—",
+                "Marek Lipiński",
+                "1805",
+                "21"
+              ],
+              "note": "Zapisane sumy z protokołu. Końcowe miejsce znajduje się poza kadrem i nie zostało wyliczone z kolejności wpisów."
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "placing": null,
+              "weight_g": 1460,
+              "round_key": "overall",
+              "points": 21,
+              "point_label": "Suma punktów sektorowych",
+              "source": "Piotr Kozak",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/43/photo-208708.jpg",
+              "cells": [
+                "—",
+                "Piotr Kozak",
+                "1460",
+                "21"
+              ],
+              "note": "Zapisane sumy z protokołu. Końcowe miejsce znajduje się poza kadrem i nie zostało wyliczone z kolejności wpisów."
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Koper",
+              "placing": null,
+              "weight_g": 1580,
+              "round_key": "overall",
+              "points": 22,
+              "point_label": "Suma punktów sektorowych",
+              "source": "Marek Koper",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/43/photo-208708.jpg",
+              "cells": [
+                "—",
+                "Marek Koper",
+                "1580",
+                "22"
+              ],
+              "note": "Zapisane sumy z protokołu. Końcowe miejsce znajduje się poza kadrem i nie zostało wyliczone z kolejności wpisów."
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Sobczak",
+              "placing": null,
+              "weight_g": 1610,
+              "round_key": "overall",
+              "points": 23,
+              "point_label": "Suma punktów sektorowych",
+              "source": "Paweł Sobczak",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/43/photo-208708.jpg",
+              "cells": [
+                "—",
+                "Paweł Sobczak",
+                "1610",
+                "23"
+              ],
+              "note": "Zapisane sumy z protokołu. Końcowe miejsce znajduje się poza kadrem i nie zostało wyliczone z kolejności wpisów."
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "placing": null,
+              "weight_g": 1615,
+              "round_key": "overall",
+              "points": 24,
+              "point_label": "Suma punktów sektorowych",
+              "source": "Jacek Dorant",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/43/photo-208708.jpg",
+              "cells": [
+                "—",
+                "Jacek Dorant",
+                "1615",
+                "24"
+              ],
+              "note": "Zapisane sumy z protokołu. Końcowe miejsce znajduje się poza kadrem i nie zostało wyliczone z kolejności wpisów."
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Kiraszczuk",
+              "placing": null,
+              "weight_g": 1270,
+              "round_key": "overall",
+              "points": 25,
+              "point_label": "Suma punktów sektorowych",
+              "source": "Jacek Kiraszczuk",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/43/photo-208708.jpg",
+              "cells": [
+                "—",
+                "Jacek Kiraszczuk",
+                "1270",
+                "25"
+              ],
+              "note": "Zapisane sumy z protokołu. Końcowe miejsce znajduje się poza kadrem i nie zostało wyliczone z kolejności wpisów."
+            },
+            {
+              "first_name": "Artur",
+              "last_name": "Kaliszewski",
+              "placing": null,
+              "weight_g": 1115,
+              "round_key": "overall",
+              "points": 25,
+              "point_label": "Suma punktów sektorowych",
+              "source": "Artur Kaliszewski",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/43/photo-208708.jpg",
+              "cells": [
+                "—",
+                "Artur Kaliszewski",
+                "1115",
+                "25"
+              ],
+              "note": "Zapisane sumy z protokołu. Końcowe miejsce znajduje się poza kadrem i nie zostało wyliczone z kolejności wpisów."
+            },
+            {
+              "first_name": "Michał",
+              "last_name": "Sulej",
+              "placing": null,
+              "weight_g": 695,
+              "round_key": "overall",
+              "points": 28,
+              "point_label": "Suma punktów sektorowych",
+              "source": "Michał Sulej",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/43/photo-208708.jpg",
+              "cells": [
+                "—",
+                "Michał Sulej",
+                "695",
+                "28"
+              ],
+              "note": "Zapisane sumy z protokołu. Końcowe miejsce znajduje się poza kadrem i nie zostało wyliczone z kolejności wpisów."
+            }
+          ]
+        }
+      ]
     }
   ],
   "san24Completion": {
@@ -12010,5 +12936,118 @@
       }
     ],
     "fillVerifiedStatistics": true
+  },
+  "old2019Unlinked": {
+    "archive-2019-08-02-calowanie": [
+      {
+        "label": "Pozostałe miejsca z protokołu – bez powiązania z profilami",
+        "headers": [
+          "Miejsce",
+          "Zapis zawodnika w źródle",
+          "Waga [g]"
+        ],
+        "rows": [
+          {
+            "placing": 11,
+            "player_id": null,
+            "cells": [
+              "11",
+              "Michał (bez nazwiska)",
+              "3930"
+            ]
+          },
+          {
+            "placing": 12,
+            "player_id": null,
+            "cells": [
+              "12",
+              "Krzysztof S.",
+              "3320"
+            ]
+          },
+          {
+            "placing": 14,
+            "player_id": null,
+            "cells": [
+              "14",
+              "Jeugieni (bez nazwiska)",
+              "2860"
+            ]
+          },
+          {
+            "placing": 15,
+            "player_id": null,
+            "cells": [
+              "15",
+              "Piotr K.",
+              "1960"
+            ]
+          },
+          {
+            "placing": 16,
+            "player_id": null,
+            "cells": [
+              "16",
+              "Ireneusz G.",
+              "0"
+            ]
+          },
+          {
+            "placing": 18,
+            "player_id": null,
+            "cells": [
+              "18",
+              "Lipski (bez imienia)",
+              "0"
+            ]
+          }
+        ],
+        "source_url": "https://pzw7.ompzw.pl/artykul/2-3-08-2019-calowanie-karpiowe-nocne"
+      }
+    ],
+    "archive-2019-08-25-grzegorzewice": [
+      {
+        "label": "Pozostałe miejsca z protokołu – bez powiązania z profilami",
+        "headers": [
+          "Miejsce",
+          "Zapis zawodnika w źródle",
+          "Liczba punktów"
+        ],
+        "rows": [
+          {
+            "placing": 12,
+            "player_id": null,
+            "cells": [
+              "12",
+              "Zawodnik nieustalony",
+              "1270"
+            ]
+          }
+        ],
+        "source_url": "https://pzw7.ompzw.pl/artykul/25-08-2019-grzegorzewice-karpie"
+      }
+    ],
+    "archive-2019-09-07-grzegorzewice": [
+      {
+        "label": "Pozostałe miejsca z protokołu – bez powiązania z profilami",
+        "headers": [
+          "Miejsce",
+          "Zapis zawodnika w źródle",
+          "Waga [g]"
+        ],
+        "rows": [
+          {
+            "placing": 10,
+            "player_id": null,
+            "cells": [
+              "10",
+              "Jewgienij (bez nazwiska)",
+              "2000"
+            ]
+          }
+        ],
+        "source_url": "https://pzw7.ompzw.pl/artykul/07-09-2019-grzegorzewice-karpiowe"
+      }
+    ]
   }
 }
