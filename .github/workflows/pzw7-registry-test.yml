@@ -33,6 +33,7 @@ jobs:
       - run: node pzw7/admin-players.browser.test.cjs
       - run: node --check pzw7/server.cjs && node --check pzw7/app.js
       - run: node pzw7/app.browser.test.cjs
+      - run: node pzw7/profile-weights.browser.test.cjs
       - run: node pzw7/archive.browser.test.cjs
       - run: node pzw7/historical.browser.test.cjs
       - run: node pzw7/historical-events.browser.test.cjs

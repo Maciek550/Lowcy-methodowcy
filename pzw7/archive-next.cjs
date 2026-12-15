@@ -504,11 +504,48 @@ function completeWladyslawowo2013(db,store,e){
  }catch(err){db.exec('ROLLBACK');if(/^wladyslawowo-2013-/.test(err.message))return err.message;throw err;}
 }
 
+// Halinów Method Feeder 2026: ZOSW part 13 XII.1 (1 fish-weight point = 1 g).
+// GPx: 25 May results PDF, final & sectors. MO: 29 June and 30 August
+// round protocols report zero penalties; 31 August final matches their sums.
+// Preserve original source cells, places and every previously stored weight.
+const verifiedHalinow2026Weights={
+ 'archive-2026-05-23-halinow-okreg-method':{
+  'overall/Wilk Paweł':36485,'overall/Fabisiak Maciej':8500,'overall/Lipski Henryk':11935
+ },
+ 'archive-2026-06-27-halinow-okreg-method':{
+  'overall/Fabisiak Maciej':54705,'overall/Lipski Henryk':29600,'overall/Wilk Paweł':23985,'overall/Lech Grzegorz':18195,
+  'T1/Fabisiak Maciej':22710,'T1/Lipski Henryk':16460,'T1/Lech Grzegorz':18195,'T1/Wilk Paweł':14740,
+  'T2/Fabisiak Maciej':31995,'T2/Lipski Henryk':13140,'T2/Wilk Paweł':9245
+ }
+};
+function applyVerifiedHalinow2026Weights(db,events){
+ const patch=db.prepare(`UPDATE pzw7_player_results AS r SET weight_g=?
+  WHERE event_id=? AND round_key=? AND r.placing=? AND weight_g IS NULL AND source_ref=?
+  AND EXISTS(SELECT 1 FROM pzw7_historical_result h JOIN pzw7_players p ON p.id=h.player_id
+    WHERE h.event_id=r.event_id AND h.player_id=r.player_id AND h.round_key=r.round_key
+    AND h.source_name=? AND h.point_label='Punkty za ryby' AND h.points=?
+    AND p.first_name=? AND p.last_name=?)
+  AND (SELECT count(*) FROM pzw7_players p WHERE p.first_name=? AND p.last_name=?)=1`);
+ db.exec('BEGIN IMMEDIATE');
+ try{
+  for(const [id,expected] of Object.entries(verifiedHalinow2026Weights)){
+   const event=events.find(e=>e.id===id);
+   if(!event)continue;
+   const rows=event.sections.flatMap(s=>s.rows);
+   if(rows.length!==Object.keys(expected).length||new Set(rows.map(r=>r.round_key+'/'+r.source)).size!==rows.length||
+      !rows.every(r=>expected[r.round_key+'/'+r.source]===r.points&&Number.isSafeInteger(r.placing)&&r.placing>0))continue;
+   for(const r of rows)patch.run(r.points,id,r.round_key,r.placing,event.source_url,r.source,r.points,r.first_name,r.last_name,r.first_name,r.last_name);
+  }
+  db.exec('COMMIT');
+ }catch(e){db.exec('ROLLBACK');throw e;}
+}
+
 function apply2022to2025(db,store){
  const first=require('./archive-2022-2025-batch1.json'),second=require('./archive-2022-2025-batch2.json'),next=require('./archive-2017-2018.json'),last=require('./archive-2019-2021.json');
  const a={events:[...first.events,...second.events,...next.events,...last.events,...require('./archive-2012-club.json').events,...require('./archive-2026-om-team.json').events,...require('./archive-2026-club.json').events,...require('./archive-club-recovered.json').events,...require('./archive-national.json').events,...require('./archive-national-2026-team-aggregates.json').events,...require('./archive-national-team-2018-2019.json').events,...require('./archive-national-spinning-2017.json').events,...require('./archive-national-spinning-2016.json').events,...require('./archive-national-spinning-2014.json').events,...require('./archive-national-spinning-2013.json').events,...require('./archive-national-spinning-2012.json').events,...require('./archive-national-spinning-2014-extras.json').events,...require('./archive-national-spinning-2015-extras.json').events,...iceSeason2018.events,...iceSeason2012.events],classifications:[...first.classifications,...second.classifications,...next.classifications,...last.classifications]};
  const attempt=f=>{try{return f()}catch(e){if(/Konflikt zawodów archiwalnych|Niejednoznaczna tożsamość w archiwum/.test(e.message))return e.message;throw e;}};
  const results=a.events.map(e=>({id:e.id,status:attempt(()=>events.apply(db,store,{events:[e]},e.id+'-source-v1',1,e.sections.reduce((n,t)=>n+t.rows.length,0)))}));
+ applyVerifiedHalinow2026Weights(db,a.events);
  // Source describes Brzóze as a friendly event after GP had ended.
  db.prepare('UPDATE pzw7_event_meta SET gp=0 WHERE event_id=? AND source_url=? AND gp=1').run('archive-2015-11-14-brzoze','https://pzw7.ompzw.pl/artykul/2015-spinning-brzoze-14-11-2015');
  const gp=a.classifications.map(c=>({id:c.id,status:attempt(()=>historical.apply(db,store,{events:[],classifications:[c]},c.id+'-source-v1',0,0,c.rows.length))}));

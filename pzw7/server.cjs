@@ -313,7 +313,17 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
       if(m==='GET'&&p==='/api/me'){
         if(s?.role!=='player')fail('Zaloguj się.',403);
         const pl=get('SELECT id FROM pzw7_players WHERE account_id=? AND active=1',s.account_id);if(!pl)fail('Brak aktywnego konta.',403);
-        const c=playerCard(pl.id);delete c.profile.account_id;return send(200,c);
+        const c=playerCard(pl.id);delete c.profile.account_id;
+        const byEvent=new Map();
+        for(const h of all('SELECT event_id,round_key,points,point_label FROM pzw7_historical_result WHERE player_id=? AND points IS NOT NULL AND point_label IS NOT NULL',pl.id)){
+          if(!byEvent.has(h.event_id))byEvent.set(h.event_id,new Map());
+          byEvent.get(h.event_id).set(h.round_key,h);
+        }
+        for(const e of c.history)for(const r of e.results){
+          const h=byEvent.get(e.id)?.get(r.round_key);
+          if(r.weight_g==null&&h?.point_label){r.historical_points=h.points;r.historical_point_label=h.point_label;}
+        }
+        return send(200,c);
       }
       if(m==='POST'&&p==='/api/signup'){
         limit(req,'signup',30);const b=await body(req),id=str(b.event_id,100);if(event(id).status!=='open')fail('Zapisy nie są otwarte.');

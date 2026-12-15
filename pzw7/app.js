@@ -304,7 +304,15 @@ async function gpView(seq){
 }
 async function profileView(seq){
   const c=await api('/api/me');if(seq!==sequence)return;main.append(heading(c.profile.first_name+' '+c.profile.last_name),box('card metric',n('strong',c.starts),info('Starty w zawodach')),heading('Aktualne zapisy','h3'),table(['Data','Zawody','Status'],c.current_registrations.map(r=>[date(r.event_date),r.title,label(r.registration_status)])),heading('Historia','h3'));
-  for(const e of c.history){const card=box('card',heading(eventName(e),'h3'),info(e.discipline+' · '+label(e.registration_status)),table(['Tura','Miejsce','Waga'],e.results.map(r=>[r.round_key==='overall'?'Końcowa':r.round_key,r.placing,weight(r.weight_g)])));main.append(card)}
+  for(const e of c.history){
+    const showPoints=e.results.some(r=>r.historical_points!=null&&r.historical_point_label);
+    const showWeight=!showPoints||e.results.some(r=>r.weight_g!=null);
+    const headers=['Tura','Miejsce',...(showWeight?['Waga']:[]),...(showPoints?['Punkty wg protokołu']:[])];
+    const rows=e.results.map(r=>[r.round_key==='overall'?'Końcowa':r.round_key,r.placing,
+      ...(showWeight?[weight(r.weight_g)]:[]),...(showPoints?[r.historical_points!=null&&r.historical_point_label?
+        r.historical_point_label+': '+new Intl.NumberFormat('pl-PL').format(r.historical_points):'—']:[])]);
+    main.append(box('card',heading(eventName(e),'h3'),info(e.discipline+' · '+label(e.registration_status)),table(headers,rows)));
+  }
   if(!c.history.length)main.append(empty('Brak historii.'));
   if(c.historical_gp?.length)main.append(heading('Klasyfikacje roczne GPx','h3'),table(['Sezon','Dyscyplina','Kategoria','Miejsce / Lp.','Punkty'],c.historical_gp.map(x=>[x.year,x.discipline,x.category,x.placing,x.points])));
   main.append(passwordPanel());
