@@ -335,10 +335,77 @@ function completeMarineProtocol(db,store,e,protocol,expectedRows){
  }
 }
 
+// Direct tournament protocols (not the annual standings). A null means NK,
+// not the sector penalty printed in the points column.
+const teamRoundPlaces={
+ 'archive-2021-05-22-national-spinning-gpp':[5,19],
+ 'archive-2021-06-25-national-spinning-gpp':[27,8],
+ 'archive-2021-09-03-national-spinning-gpp':[6,2],
+ 'archive-2021-09-16-national-spinning-mp':[13,null,36],
+ 'archive-2022-05-13-national-spinning-gpp':[20,15],
+ // The organizer's round protocol: https://ompzw.pl/files/filesfile/1/file-6776.pdf
+ 'archive-2022-10-13-national-spinning-mp':[1,14,34]
+};
+function withTeamRoundPlaces(event){
+ const ranks=teamRoundPlaces[event.id];
+ if(!ranks)return event;
+ const assert=require('node:assert/strict');
+ assert.equal(event.sections.length,ranks.length+1,event.id);
+ return {...event,sections:event.sections.map((s,i)=>{
+  if(!i)return s; // Final classification remains verbatim.
+  assert(!s.headers.includes('Miejsce')&&s.rows.length===2,event.id);
+  const placing=ranks[i-1];
+  return {...s,headers:['Miejsce',...s.headers],rows:s.rows.map(r=>{
+   assert(r.round_key==='T'+i&&r.placing===null,event.id);
+   return {...r,placing,cells:[placing===null?'NK':String(placing),...r.cells]};
+  })};
+ })};
+}
+function applyTeamRoundPlaces(db,event){
+ const complete=withTeamRoundPlaces(event);
+ if(complete===event)return 'not-required';
+ const {id}=event,migration=id+'-verified-round-places-v1';
+ const get=(q,...a)=>db.prepare(q).get(...a),all=(q,...a)=>db.prepare(q).all(...a),run=(q,...a)=>db.prepare(q).run(...a);
+ db.exec('BEGIN IMMEDIATE');
+ try{
+  if(get('SELECT 1 FROM pzw7_archive_migrations WHERE id=?',migration)){db.exec('COMMIT');return 'installed';}
+  const meta=get('SELECT * FROM pzw7_event_meta WHERE event_id=?',id);
+  const stored=get('SELECT * FROM pzw7_player_events WHERE id=?',id);
+  const headings=all('SELECT * FROM pzw7_archive_sections WHERE event_id=? ORDER BY seq',id);
+  const prior=all(`SELECT s.player_id,s.round_key,s.section_seq,s.seq,s.cells_json,p.first_name,p.last_name,r.placing,r.weight_g,r.source_ref,
+   h.source_name,h.points,h.point_label,h.note FROM pzw7_archive_section_rows s JOIN pzw7_players p ON p.id=s.player_id
+   JOIN pzw7_player_results r USING(player_id,event_id,round_key) JOIN pzw7_historical_result h USING(player_id,event_id,round_key)
+   WHERE s.event_id=? ORDER BY s.section_seq,s.seq`,id);
+  const expected=event.sections.flatMap((s,i)=>s.rows.map((r,j)=>({r,i,j})));
+  if(!meta||meta.source_url!==event.source_url||meta.notes!==event.note||meta.gp!==0||stored?.event_date!==event.event_date||headings.length!==event.sections.length||
+   !headings.every((s,i)=>s.seq===i&&s.label===event.sections[i].label&&s.headers_json===JSON.stringify(event.sections[i].headers))||
+   prior.length!==expected.length||get('SELECT count(*) n FROM pzw7_player_results WHERE event_id=?',id).n!==expected.length||
+   !prior.every((x,k)=>{
+    const {r,i,j}=expected[k];
+    return x.section_seq===i&&x.seq===j&&x.cells_json===JSON.stringify(r.cells)&&x.first_name===r.first_name&&x.last_name===r.last_name&&
+     x.source_name===r.source&&x.source_ref===event.source_url&&x.round_key===r.round_key&&x.placing===r.placing&&x.weight_g===r.weight_g&&
+     x.points===r.points&&x.point_label===r.point_label&&x.note===r.note;
+   })){db.exec('ROLLBACK');return 'round-places-legacy-conflict';}
+  for(const [i,s] of complete.sections.entries()){
+   if(!i)continue;
+   run('UPDATE pzw7_archive_sections SET headers_json=? WHERE event_id=? AND seq=?',JSON.stringify(s.headers),id,i);
+   for(const [j,r] of s.rows.entries()){
+    const x=prior.find(x=>x.section_seq===i&&x.seq===j);
+    if(r.placing!==null)run('UPDATE pzw7_player_results SET placing=? WHERE event_id=? AND player_id=? AND round_key=?',r.placing,id,x.player_id,x.round_key);
+    run('UPDATE pzw7_archive_section_rows SET cells_json=? WHERE event_id=? AND section_seq=? AND seq=?',JSON.stringify(r.cells),id,i,j);
+   }
+  }
+  run('INSERT INTO pzw7_archive_migrations(id) VALUES(?)',migration);
+  db.exec('COMMIT');return 'installed';
+ }catch(err){
+  db.exec('ROLLBACK');throw err;
+ }
+}
+
 function expectedArchiveEvent(e){
  const full=[marine2013,darlowo2016,darlowek2015,wladyslawowo2015,darlowo2016autumn,zegrze2018october].find(x=>x.id===e.id);
  const open=require('./archive-2026-om-team.json').teamProjections[e.id];
- return full?{...e,sections:full.sections,open_sections:full.open_sections,completedMarineProtocol:true}:open?{...e,open_sections:open}:e;
+ return full?{...e,sections:full.sections,open_sections:full.open_sections,completedMarineProtocol:true}:open?{...e,open_sections:open}:withTeamRoundPlaces(e);
 }
 function completeWladyslawowo2013(db,store,e){
  const assert=require('node:assert/strict');
@@ -402,6 +469,7 @@ function apply2022to2025(db,store){
  const wladyslawowo2015status=completeMarineProtocol(db,store,a.events.find(e=>e.id===wladyslawowo2015.id),wladyslawowo2015,27);
  const darlowo2016autumnstatus=completeMarineProtocol(db,store,a.events.find(e=>e.id===darlowo2016autumn.id),darlowo2016autumn,27);
  const zegrze2018octoberstatus=completeMarineProtocol(db,store,a.events.find(e=>e.id===zegrze2018october.id),zegrze2018october,14);
- return {results,gp,zegrze2018october:zegrze2018octoberstatus,wladyslawowo2013,wladyslawowo2015:wladyslawowo2015status,darlowo2016autumn:darlowo2016autumnstatus,darlowo2016:darlowo2016status,darlowek2015:darlowek2015status,...(marine2019?{marine2019}:{})};
+ const roundPlaces=a.events.filter(e=>teamRoundPlaces[e.id]).map(e=>({id:e.id,status:applyTeamRoundPlaces(db,e)}));
+ return {results,gp,roundPlaces,zegrze2018october:zegrze2018octoberstatus,wladyslawowo2013,wladyslawowo2015:wladyslawowo2015status,darlowo2016autumn:darlowo2016autumnstatus,darlowo2016:darlowo2016status,darlowek2015:darlowek2015status,...(marine2019?{marine2019}:{})};
 }
 module.exports={marine2013,zegrze2018october,wladyslawowo2015,darlowo2016autumn,darlowo2016,darlowek2015,expectedArchiveEvent,completeWladyslawowo2013,confirmedRows,sectionsWithConfirmedNames,addConfirmedNameResults,apply,applyMarine,applyGruntGP,applyPartialGP,applyWieliszew,apply2022to2025};
