@@ -210,6 +210,23 @@ for(const [id,final,rounds] of [
   assert.deepEqual(v.rows.filter(r=>r.round_key==='T'+(i+1)).map(r=>[r.placing,r.historical_points,r.weight_g]),[[rank,points,null],[rank,points,null]]);
  }
 }
+for(const [id,final,rounds] of [
+ ['archive-2023-06-15-national-spinning-mp',[37,40],[[71,48],[12,49],[33,22]]],
+ ['archive-2023-09-01-national-spinning-gpp',[22,59],[[29,59],[21,59]]],
+ ['archive-2023-09-15-national-spinning-gpp',[46,55],[[38,47],[45,52]]],
+ ['archive-2023-10-13-national-spinning-gpp',[3,54],[[10,54],[3,43]]],
+]){
+ const v=await get('/api/results?event='+id), orig=require('./archive-national.json').events.find(e=>e.id===id);
+ assert.deepEqual(v.sections[0].rows.map(r=>r.cells),orig.sections[0].rows.map(r=>r.cells));
+ assert.deepEqual(v.sections[0].rows.map(r=>r.placing),final.flatMap(r=>[r,r]));
+ for(const [i,ranks] of rounds.entries()){
+  const t=v.sections[i+1];
+  assert.deepEqual(t.headers,['Miejsce',...orig.sections[i+1].headers]);
+  assert.deepEqual(t.rows.map(r=>r.cells.slice(1)),orig.sections[i+1].rows.map(r=>r.cells));
+  assert.deepEqual(t.rows.map(r=>r.placing),ranks.flatMap(r=>[r,r]));
+  assert.deepEqual(t.rows.map(r=>r.cells[0]),ranks.flatMap(r=>[String(r),String(r)]));
+ }
+}
 const team23=await get('/api/results?event=archive-2023-05-06-okreg-team');assert.equal(team23.rows.filter(r=>r.round_key==='overall'&&r.placing===1&&r.historical_points===14670).length,2);assert(team23.rows.every(r=>r.weight_g===null));assert.equal(team23.rows.filter(r=>r.round_key==='overall'&&r.placing===48&&r.historical_points===0).length,2);
 for(const [year,title,id,count] of [['2023','II Zawody Spinningowe Teamów GPx Okręgu – reprezentanci Koła 7 (28–29.10.2023)','archive-2023-10-28-okreg-team',24],['2024','I Zawody Spinningowe Teamów GPx Okręgu – reprezentanci Koła 7 (28–29.09.2024)','archive-2024-09-28-okreg-team',30],['2024','II Zawody Spinningowe Teamów GPx Okręgu – reprezentanci Koła 7 (26–27.10.2024)','archive-2024-10-26-okreg-team',30],['2025','I Zawody Spinningowe Teamów GPx Okręgu – reprezentanci Koła 7 (27–28.09.2025)','archive-2025-09-27-okreg-team',24],['2025','II Zawody Spinningowe Teamów GPx Okręgu – reprezentanci Koła 7 (25–26.10.2025)','archive-2025-10-25-okreg-team',24]]){
  await page.goto(base);await page.getByRole('button',{name:'Wyniki',exact:true}).click();

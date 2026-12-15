@@ -344,8 +344,31 @@ const teamRoundPlaces={
  'archive-2021-09-16-national-spinning-mp':[13,null,36],
  'archive-2022-05-13-national-spinning-gpp':[20,15],
  // The organizer's round protocol: https://ompzw.pl/files/filesfile/1/file-6776.pdf
- 'archive-2022-10-13-national-spinning-mp':[1,14,34]
+ 'archive-2022-10-13-national-spinning-mp':[1,14,34],
+ // Standalone round PDFs: https://xtramarlin.pl/wyniki/pdf/wyniki<ID>.pdf .
+ // Each round lists [place, archived fish points] for the two verified crews.
+ 'archive-2023-06-15-national-spinning-mp':[
+  [[71,820],[48,1700]],      // 278
+  [[12,5230],[49,2540]],    // 279
+  [[33,2210],[22,3320]]     // 280
+ ],
+ 'archive-2023-09-01-national-spinning-gpp':[
+  [[29,2740],[59,120]],     // 299
+  [[21,2830],[59,null]]     // 300: no catch; leave archived fish-points null
+ ],
+ 'archive-2023-09-15-national-spinning-gpp':[
+  [[38,1070],[47,400]],     // 304
+  [[45,620],[52,null]]      // 305: shared 52nd place, distinct from 59 sector points
+ ],
+ 'archive-2023-10-13-national-spinning-gpp':[
+  [[10,4590],[54,280]],     // 316
+  [[3,6520],[43,600]]       // 317
+ ]
 };
+const verifiedCrews=[
+ ['Daniel Sobczak','Adam Dąbrowski'],
+ ['Paweł Kucharczuk','Sebastian Skwarski']
+];
 function withTeamRoundPlaces(event){
  const ranks=teamRoundPlaces[event.id];
  if(!ranks)return event;
@@ -353,10 +376,19 @@ function withTeamRoundPlaces(event){
  assert.equal(event.sections.length,ranks.length+1,event.id);
  return {...event,sections:event.sections.map((s,i)=>{
   if(!i)return s; // Final classification remains verbatim.
-  assert(!s.headers.includes('Miejsce')&&s.rows.length===2,event.id);
-  const placing=ranks[i-1];
+  const rank=ranks[i-1],multi=Array.isArray(rank);
+  assert(!s.headers.includes('Miejsce')&&s.rows.length===(multi?4:2),event.id);
+  const seen=new Set(),partnerIndex=s.headers.indexOf('Partner');
   return {...s,headers:['Miejsce',...s.headers],rows:s.rows.map(r=>{
    assert(r.round_key==='T'+i&&r.placing===null,event.id);
+   let placing=rank;
+   if(multi){
+    const name=r.first_name+' '+r.last_name;
+    const j=verifiedCrews.findIndex(names=>names.includes(name)&&names.find(n=>n!==name)===r.cells[partnerIndex]);
+    assert(j>=0&&!seen.has(name),event.id);seen.add(name);
+    [placing]=rank[j];assert.equal(r.points,rank[j][1],event.id);
+   }
+   assert(placing===null||(Number.isInteger(placing)&&placing>0),event.id);
    return {...r,placing,cells:[placing===null?'NK':String(placing),...r.cells]};
   })};
  })};
