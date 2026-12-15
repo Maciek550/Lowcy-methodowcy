@@ -1,0 +1,29 @@
+name: Carp V65 inspect live clock participation
+on:
+  push:
+    branches: [carp-oclock-small2]
+    paths: ['.github/workflows/carp-v65-inspect.yml']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read exact V64 public source
+        run: |
+          set -euo pipefail
+          curl -fsS 'https://carp-oclock.lowcymethodowcy.smallhost.pl/app.js?v=64' -o app.js
+          grep -Fq "const VERSION='64'" app.js
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          s=Path('app.js').read_text()
+          for n,line in enumerate(s.splitlines(),1):
+              if re.search(r'function (activeEvent|setUser|save|sync|v51Refresh|v57Choose|v57CheckAuto|v53Event|v53Official|updateCompetition|v58OwnSave|editMainClock|eventView)|case.(selectevent|autoevent)|mainClock|selectedEvent=',line):
+                  print(n,line[:6500])
+          for name in ['v57Choose','v57CheckAuto','v53Event','updateCompetition','v58OwnSave','editMainClock','eventView','v53LegacyUpdateCompetition','updateEventCompetition','v51Refresh','sync','activeEvent']:
+              a=s.find('function '+name+'(')
+              if a>=0:
+                  m=re.search(r'\n(?:async )?function ',s[a+1:])
+                  print('FUNCTION',name,s[a:a+1+m.start()] if m else s[a:a+4000])
+          PY
