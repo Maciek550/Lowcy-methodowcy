@@ -2087,7 +2087,8 @@ jobs:
                 }catch(e){committed=false;toast(e.message)}
               };
               exact.onclick=addExact;entry.addEventListener('keydown',ev=>{if(ev.key==='Enter')addExact(ev)});
-              form.addEventListener('submit',ev=>{ev.preventDefault();ev.stopImmediatePropagation();addExact(ev)},{capture:true});
+              const handleSubmit=ev=>{if(!grid.isConnected){form.removeEventListener('submit',handleSubmit,true);return}ev.preventDefault();ev.stopImmediatePropagation();addExact(ev)};
+              form.addEventListener('submit',handleSubmit,true);
               const grid=form.querySelector('.net-picker-grid');
               const summary=document.createElement('div');summary.className='v70-net-summary';
               const refreshCapacity=()=>{
