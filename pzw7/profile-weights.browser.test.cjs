@@ -7,6 +7,8 @@ const id='archive-2026-05-23-halinow-okreg-method', float='archive-2025-10-04-ko
  app=setup();
  const weights=()=>app.db.prepare('select placing,weight_g from pzw7_player_results where event_id=? order by placing').all(id).map(r=>[r.placing,r.weight_g]);
  assert.deepEqual(weights(),[[3,36485],[32,8500],[50,11935]]);
+ const june25=app.db.prepare("select placing,weight_g from pzw7_player_results where event_id='archive-2025-06-28-halinow-okreg-method' order by placing").all();
+ assert.deepEqual(june25.map(r=>[r.placing,r.weight_g]),[[8,12560],[10,8540]]);
  const mo=app.db.prepare("select round_key,placing,weight_g from pzw7_player_results where event_id='archive-2026-06-27-halinow-okreg-method' order by round_key,placing").all();
  assert.deepEqual(mo.map(r=>[r.round_key,r.placing,r.weight_g]),[['T1',18,22710],['T1',20,16460],['T1',38,18195],['T1',58,14740],['T2',8,31995],['T2',39,13140],['T2',48,9245],['overall',7,54705],['overall',28,29600],['overall',53,23985],['overall',62,18195]]);
 
@@ -36,5 +38,5 @@ const id='archive-2026-05-23-halinow-okreg-method', float='archive-2025-10-04-ko
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   assert.deepEqual(errors,[]);await page.close();
  }
- console.log('PASS 14 evidence-based weights; preserved edits; private-only account, no cache; both layouts and point fallback');
+ console.log('PASS 16 evidence-based weights; preserved edits; private-only account, no cache; both layouts and point fallback');
 }finally{await browser?.close();if(app?.server.listening)await new Promise(r=>app.server.close(r));app?.db.close();fs.rmSync(dir,{recursive:true,force:true})}})().catch(e=>{console.error(e);process.exitCode=1});
