@@ -19,12 +19,16 @@ function v77SpinkaEditor(){
   form.querySelector('[type=submit]').textContent='Zapisz';
 }
 function v77HomeTools(){
-  const bf=document.querySelector('.home-layout [data-action="bigfish"]');
-  const st=document.querySelector('.home-layout [data-action="sturgeon"]');
-  if(!bf||!st||bf.parentElement!==st.parentElement)return;
+  const main=document.querySelector('main');
+  if(!main||!main.querySelector('.net-tile'))return;
+  const buttons=[...main.querySelectorAll('button')];
+  const byTitle=(pattern)=>buttons.find(b=>pattern.test(b.querySelector('strong')?.textContent.trim()||''));
+  const bf=byTitle(/^BF(?:\s|$)/i),st=byTitle(/^(?:JESIOTR|ASIOTR)(?:\s|$)/i),nb=byTitle(/^NIC NIE/i),kb=byTitle(/^KULKA/i);
+  if(!bf||!st||!nb||!kb)return;
   const row=bf.parentElement;
-  if(row.querySelectorAll(':scope > button:not(.v77-spinka)').length!==4)return;
+  if(![st,nb,kb].every(b=>b.parentElement===row))return;
   row.classList.add('v77-tools');
+  bf.classList.add('v77-bf');st.classList.add('v77-sturgeon');
   let tile=row.querySelector('.v77-spinka');
   if(!tile){
     tile=document.createElement('button');tile.type='button';tile.className='v77-spinka';
@@ -33,9 +37,13 @@ function v77HomeTools(){
     tile.addEventListener('click',e=>{e.stopPropagation();v77SpinkaEditor()});
     st.after(tile);
   }
-  tile.querySelector('small').textContent=v77SpinkaCount()+' szt.';
-  tile.setAttribute('aria-label','Spinka – '+v77SpinkaCount()+' sztuk, dodaj lub popraw');
+  const count=v77SpinkaCount()+' szt.';
+  if(tile.querySelector('small').textContent!==count)tile.querySelector('small').textContent=count;
+  const label='Spinka – '+v77SpinkaCount()+' sztuk, dodaj lub popraw';
+  if(tile.getAttribute('aria-label')!==label)tile.setAttribute('aria-label',label);
 }
 const v77RenderBase=render;
 render=function(...args){const result=v77RenderBase.apply(this,args);v77HomeTools();return result};
+const v77Observer=new MutationObserver(v77HomeTools);
+v77Observer.observe(document.querySelector('main')||document.body,{childList:true,subtree:true});
 v77HomeTools();
