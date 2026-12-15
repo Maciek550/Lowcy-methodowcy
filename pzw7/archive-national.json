@@ -23735,6 +23735,392 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2024-09-20-national-spinning-mp-sluzby",
+      "event_date": "2024-09-20",
+      "event_end_date": "2024-09-22",
+      "title": "II Spinningowe Teamowe Mistrzostwa Polski Służb Mundurowych – Orzysz (20–22.09.2024)",
+      "discipline": "Spinning teamowy",
+      "venue": "Jezioro Orzysz",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/uploaded_files/1727149240_1727076183wyniki-all.pdf",
+      "note": "Wyciąg z protokołu GKS obejmuje jednego potwierdzonego zawodnika Koła nr 7. W II turze 48. miejsce ex aequo i 56 pkt sektorowych. Protokół końcowy podaje 50 cm, protokół I tury 50,3 cm.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – teamy z zawodnikami Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Suma punktów turowych",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Artur",
+              "last_name": "Woźniak",
+              "source": "Woźniak Artur",
+              "round_key": "overall",
+              "placing": 51,
+              "weight_g": null,
+              "points": 800,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "51",
+                "ART & WILQU TEAM",
+                "Artur Woźniak",
+                "Wojciech Wilk",
+                "800",
+                "95",
+                "50"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – teamy z zawodnikami Koła nr 7",
+          "headers": [
+            "Miejsce w turze",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty turowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Artur",
+              "last_name": "Woźniak",
+              "source": "Woźniak Artur",
+              "round_key": "T1",
+              "placing": 39,
+              "weight_g": null,
+              "points": 800,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "39",
+                "ART & WILQU TEAM",
+                "Artur Woźniak",
+                "Wojciech Wilk",
+                "800",
+                "39",
+                "50,3"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – teamy z zawodnikami Koła nr 7",
+          "headers": [
+            "Miejsce w turze",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty turowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Artur",
+              "last_name": "Woźniak",
+              "source": "Woźniak Artur",
+              "round_key": "T2",
+              "placing": 48,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "48",
+                "ART & WILQU TEAM",
+                "Artur Woźniak",
+                "Wojciech Wilk",
+                "0",
+                "56",
+                "—"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2025-10-24-national-spinning-eliminacje-slawa",
+      "event_date": "2025-10-24",
+      "event_end_date": "2025-10-26",
+      "title": "Spinningowe Teamowe Eliminacje do GPP 2026 – Radzyń (24–26.10.2025)",
+      "discipline": "Spinning teamowy",
+      "venue": "Jezioro Sławskie – Radzyń",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/uploaded_files/1765449540_1765365576wyniki-teamowe-eliminacje-gpp-2026-generalna.pdf",
+      "note": "Klasyfikacja generalna z końcowego protokołu GKS. Osobne miejsca w turach pochodzą z trzech kart organizatora (Okręg PZW w Zielonej Górze), a nie z kolumny punktów turowych. Wyniki przypisano tylko do dwóch potwierdzonych zawodników Koła nr 7.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – teamy z zawodnikami Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Suma punktów turowych",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Tomasz",
+              "last_name": "Kosiński",
+              "source": "Kosiński Tomasz",
+              "round_key": "overall",
+              "placing": 10,
+              "weight_g": null,
+              "points": 10350,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "10",
+                "Kosa Kosi!!!",
+                "Tomasz Kosiński",
+                "Przemysław Żabka",
+                "10350",
+                "32",
+                "78"
+              ]
+            },
+            {
+              "first_name": "Artur",
+              "last_name": "Woźniak",
+              "source": "Woźniak Artur",
+              "round_key": "overall",
+              "placing": 19,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "19",
+                "ART Fishing Team",
+                "Artur Woźniak",
+                "Marcin Wzorek",
+                "0",
+                "63",
+                "—"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – teamy z zawodnikami Koła nr 7",
+          "headers": [
+            "Miejsce w turze",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty turowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Tomasz",
+              "last_name": "Kosiński",
+              "source": "Kosiński Tomasz",
+              "round_key": "T1",
+              "placing": 15,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "15",
+                "Kosa Kosi!!!",
+                "Tomasz Kosiński",
+                "Przemysław Żabka",
+                "0",
+                "21",
+                "—"
+              ]
+            },
+            {
+              "first_name": "Artur",
+              "last_name": "Woźniak",
+              "source": "Woźniak Artur",
+              "round_key": "T1",
+              "placing": 15,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "15",
+                "ART Fishing Team",
+                "Artur Woźniak",
+                "Marcin Wzorek",
+                "0",
+                "21",
+                "—"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – teamy z zawodnikami Koła nr 7",
+          "headers": [
+            "Miejsce w turze",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty turowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Tomasz",
+              "last_name": "Kosiński",
+              "source": "Kosiński Tomasz",
+              "round_key": "T2",
+              "placing": 10,
+              "weight_g": null,
+              "points": 1600,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "10",
+                "Kosa Kosi!!!",
+                "Tomasz Kosiński",
+                "Przemysław Żabka",
+                "1600",
+                "10",
+                "50,3"
+              ]
+            },
+            {
+              "first_name": "Artur",
+              "last_name": "Woźniak",
+              "source": "Woźniak Artur",
+              "round_key": "T2",
+              "placing": 14,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "14",
+                "ART Fishing Team",
+                "Artur Woźniak",
+                "Marcin Wzorek",
+                "0",
+                "21",
+                "—"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 3 – teamy z zawodnikami Koła nr 7",
+          "headers": [
+            "Miejsce w turze",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty turowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Tomasz",
+              "last_name": "Kosiński",
+              "source": "Kosiński Tomasz",
+              "round_key": "T3",
+              "placing": 1,
+              "weight_g": null,
+              "points": 8750,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "1",
+                "Kosa Kosi!!!",
+                "Tomasz Kosiński",
+                "Przemysław Żabka",
+                "8750",
+                "1",
+                "78"
+              ]
+            },
+            {
+              "first_name": "Artur",
+              "last_name": "Woźniak",
+              "source": "Woźniak Artur",
+              "round_key": "T3",
+              "placing": 18,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "18",
+                "ART Fishing Team",
+                "Artur Woźniak",
+                "Marcin Wzorek",
+                "0",
+                "21",
+                "—"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "teamKadra2025Rows": [
+    {
+      "first_name": "Daniel",
+      "last_name": "Sobczak",
+      "source": "Sobczak Daniel",
+      "round_key": "overall",
+      "placing": 9,
+      "weight_g": null,
+      "points": 37150,
+      "point_label": "Punkty teamu za ryby",
+      "note": "",
+      "cells": [
+        "9",
+        "Robinson Team",
+        "Daniel Sobczak",
+        "Adam Dąbrowski",
+        "37150",
+        "403",
+        "—"
+      ]
+    },
+    {
+      "first_name": "Adam",
+      "last_name": "Dąbrowski",
+      "source": "Dąbrowski Adam",
+      "round_key": "overall",
+      "placing": 9,
+      "weight_g": null,
+      "points": 37150,
+      "point_label": "Punkty teamu za ryby",
+      "note": "",
+      "cells": [
+        "9",
+        "Robinson Team",
+        "Adam Dąbrowski",
+        "Daniel Sobczak",
+        "37150",
+        "403",
+        "—"
+      ]
     }
   ]
 }
