@@ -18221,6 +18221,110 @@
         ],
         "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/r1wdnb/26818-pliki-klasyfikacja-podlodowych-mp-2019.pdf#page=4"
       }
+    ],
+    "archive-2011-01-08-rosnowo-national-podlodowe": [
+      {
+        "label": "Klasyfikacja drużynowa zawodów w Rosnowie",
+        "headers": [
+          "Miejsce",
+          "Drużyna"
+        ],
+        "rows": [
+          {
+            "placing": 11,
+            "player_id": null,
+            "cells": [
+              "11",
+              "Okręg Mazowiecki 4"
+            ]
+          }
+        ],
+        "source_url": "https://spec61.ompzw.pl/artykul/podlodowe-mistrzostwa-polski-2011-koszalin"
+      }
+    ],
+    "archive-2011-02-18-czorsztyn-national-podlodowe": [
+      {
+        "label": "Tura 1 – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Punkty karne",
+          "Skład"
+        ],
+        "rows": [
+          {
+            "placing": 8,
+            "player_id": null,
+            "cells": [
+              "8",
+              "Okręg Mazowiecki 4",
+              "29",
+              "Maciej Fabisiak, Rafał Pykało, Szymon Gzula"
+            ]
+          }
+        ],
+        "source_url": "https://spec61.ompzw.pl/artykul/mistrzostwa-polski-w-wedkarstwie-podlodowym-czorsztyn-2011"
+      },
+      {
+        "label": "Tura 2 – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Skład"
+        ],
+        "rows": [
+          {
+            "placing": 1,
+            "player_id": null,
+            "cells": [
+              "1",
+              "Okręg Mazowiecki 4",
+              "Maciej Fabisiak, Rafał Pykało, Szymon Gzula"
+            ]
+          }
+        ],
+        "source_url": "https://spec61.ompzw.pl/artykul/mistrzostwa-polski-w-wedkarstwie-podlodowym-czorsztyn-2011"
+      },
+      {
+        "label": "Klasyfikacja drużynowa zawodów w Czorsztynie",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Skład"
+        ],
+        "rows": [
+          {
+            "placing": 2,
+            "player_id": null,
+            "cells": [
+              "2",
+              "Okręg Mazowiecki 4",
+              "Maciej Fabisiak, Rafał Pykało, Szymon Gzula"
+            ]
+          }
+        ],
+        "source_url": "https://spec61.ompzw.pl/artykul/mistrzostwa-polski-w-wedkarstwie-podlodowym-czorsztyn-2011"
+      },
+      {
+        "label": "Klasyfikacja drużynowa całych Mistrzostw Polski 2011",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Skład"
+        ],
+        "rows": [
+          {
+            "placing": 6,
+            "player_id": null,
+            "cells": [
+              "6",
+              "Okręg Mazowiecki 4",
+              "Maciej Fabisiak, Rafał Pykało, Szymon Gzula"
+            ]
+          }
+        ],
+        "source_url": "https://spec61.ompzw.pl/artykul/mistrzostwa-polski-w-wedkarstwie-podlodowym-czorsztyn-2011"
+      }
     ]
   }
 }

@@ -24079,6 +24079,114 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2019-national-podlodowe-kadra-2017-2019",
+      "event_date": "2019",
+      "title": "Podlodowa klasyfikacja do kadry PZW – wyniki 2017 i 2019",
+      "discipline": "Podlodowe",
+      "venue": "Zalew Rożnowski i Jezioro Czorsztyńskie",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/h118o2/26818-pliki-kwalifikacje-do-kadry-pzw-stan-na-dzie.pdf",
+      "note": "Klasyfikacja GKS do kadry PZW z czterech zawodów: Zbiornik Rożnowski (26–29.01.2017), Puchar Czorsztyna (9–12.02.2017), Puchar Graffa (7–10.02.2019) i Puchar Norfina (21–24.02.2019). Zachowano oryginalne miejsca ogólnopolskie. To odrębna klasyfikacja, nie klasyfikacja mistrzostw Polski ani GPx Koła.",
+      "sections": [
+        {
+          "label": "Klasyfikacja do kadry PZW – zawodnicy Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Łączna waga [g]",
+            "Łączne pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "overall",
+              "placing": 13,
+              "weight_g": 8720,
+              "points": 89.5,
+              "point_label": "Łączne punkty sektorowe do kadry",
+              "note": "",
+              "cells": [
+                "13",
+                "Maciej Fabisiak",
+                "8720",
+                "89,5"
+              ]
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "Kamil MIŁOŃSKI",
+              "round_key": "overall",
+              "placing": 15,
+              "weight_g": 12395,
+              "points": 94.5,
+              "point_label": "Łączne punkty sektorowe do kadry",
+              "note": "",
+              "cells": [
+                "15",
+                "Kamil Miłoński",
+                "12395",
+                "94,5"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Komar",
+              "source": "Marek KOMAR",
+              "round_key": "overall",
+              "placing": 38,
+              "weight_g": 5465,
+              "points": 135.5,
+              "point_label": "Łączne punkty sektorowe do kadry",
+              "note": "",
+              "cells": [
+                "38",
+                "Marek Komar",
+                "5465",
+                "135,5"
+              ]
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał PYKAŁO",
+              "round_key": "overall",
+              "placing": 49,
+              "weight_g": 4865,
+              "points": 149.5,
+              "point_label": "Łączne punkty sektorowe do kadry",
+              "note": "",
+              "cells": [
+                "49",
+                "Rafał Pykało",
+                "4865",
+                "149,5"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr KOZAK",
+              "round_key": "overall",
+              "placing": 149,
+              "weight_g": 3615,
+              "points": 219,
+              "point_label": "Łączne punkty sektorowe do kadry",
+              "note": "",
+              "cells": [
+                "149",
+                "Piotr Kozak",
+                "3615",
+                "219"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "teamKadra2025Rows": [
