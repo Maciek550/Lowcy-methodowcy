@@ -1,0 +1,1084 @@
+{
+  "events": [
+    {
+      "id": "archive-2019-06-14-national-dragon-martwa-wisla",
+      "event_date": "2019-06-14",
+      "title": "Spinningowe GPP Teamów: Puchar Firmy Dragon (14–16.06.2019)",
+      "discipline": "Spinning",
+      "venue": "Martwa Wisła",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/ywg9dn/26817-pliki-spinning-teamy-1-gpp-2019-puchar-drago.pdf",
+      "gp": false,
+      "note": "Oficjalny protokół potwierdza skład WKS Siódemka Warszawa. Wynik teamu pokazano przy obu zawodnikach; nie są to oddzielne połowy. W klasyfikacji końcowej nie podano liczby ryb.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – wyniki teamu WKS Siódemka",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]",
+            "Nr łodzi"
+          ],
+          "rows": [
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "overall",
+              "placing": 25,
+              "weight_g": null,
+              "points": 4250,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "25",
+                "WKS Siódemka Warszawa",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "4 250",
+                "54",
+                "53,4",
+                "",
+                "35"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "overall",
+              "placing": 25,
+              "weight_g": null,
+              "points": 4250,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "25",
+                "WKS Siódemka Warszawa",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "4 250",
+                "54",
+                "53,4",
+                "",
+                "35"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki teamu WKS Siódemka",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]",
+            "Nr łodzi"
+          ],
+          "rows": [
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "T1",
+              "placing": 27,
+              "weight_g": null,
+              "points": 1840,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "27",
+                "WKS Siódemka Warszawa",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "1 840",
+                "27",
+                "32,1",
+                "9",
+                "35"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "T1",
+              "placing": 27,
+              "weight_g": null,
+              "points": 1840,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "27",
+                "WKS Siódemka Warszawa",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "1 840",
+                "27",
+                "32,1",
+                "9",
+                "35"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki teamu WKS Siódemka",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]",
+            "Nr łodzi"
+          ],
+          "rows": [
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "T2",
+              "placing": 27,
+              "weight_g": null,
+              "points": 2410,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "27",
+                "WKS Siódemka Warszawa",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "2 410",
+                "27",
+                "53,4",
+                "12",
+                "35"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "T2",
+              "placing": 27,
+              "weight_g": null,
+              "points": 2410,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "27",
+                "WKS Siódemka Warszawa",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "2 410",
+                "27",
+                "53,4",
+                "12",
+                "35"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2019-09-06-national-kongera-mysliborz",
+      "event_date": "2019-09-06",
+      "title": "Spinningowe GPP Teamów: Puchar Kongera (6–8.09.2019)",
+      "discipline": "Spinning",
+      "venue": "Jezioro Myśliborskie",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/shngzc/26817-pliki-spinning-teamy-2-gpp-2019-puchar-konge.pdf",
+      "gp": false,
+      "note": "Oficjalny protokół potwierdza skład WKS Siódemka Warszawa. Wynik teamu pokazano przy obu zawodnikach; nie są to oddzielne połowy. W klasyfikacji końcowej nie podano liczby ryb.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – wyniki teamu WKS Siódemka",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]",
+            "Nr łodzi"
+          ],
+          "rows": [
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "overall",
+              "placing": 51,
+              "weight_g": null,
+              "points": 1580,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "51",
+                "WKS Siódemka Warszawa",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "1 580",
+                "94",
+                "54,3",
+                "",
+                "13"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "overall",
+              "placing": 51,
+              "weight_g": null,
+              "points": 1580,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "51",
+                "WKS Siódemka Warszawa",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "1 580",
+                "94",
+                "54,3",
+                "",
+                "13"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki teamu WKS Siódemka",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]",
+            "Nr łodzi"
+          ],
+          "rows": [
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "T1",
+              "placing": 56,
+              "weight_g": null,
+              "points": 260,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "56",
+                "WKS Siódemka Warszawa",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "260",
+                "56",
+                "23,1",
+                "2",
+                "13"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "T1",
+              "placing": 56,
+              "weight_g": null,
+              "points": 260,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "56",
+                "WKS Siódemka Warszawa",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "260",
+                "56",
+                "23,1",
+                "2",
+                "13"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki teamu WKS Siódemka",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]",
+            "Nr łodzi"
+          ],
+          "rows": [
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "T2",
+              "placing": 38,
+              "weight_g": null,
+              "points": 1320,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "38",
+                "WKS Siódemka Warszawa",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "1 320",
+                "38",
+                "54,3",
+                "3",
+                "13"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "T2",
+              "placing": 38,
+              "weight_g": null,
+              "points": 1320,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "38",
+                "WKS Siódemka Warszawa",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "1 320",
+                "38",
+                "54,3",
+                "3",
+                "13"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2019-10-11-national-sandacz-turawy",
+      "event_date": "2019-10-11",
+      "title": "Spinningowe GPP Teamów: Sandacz Turawy (11–13.10.2019)",
+      "discipline": "Spinning",
+      "venue": "Zbiornik Turawa",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/adnwej/26817-pliki-spinning-teamy-3-gpp-2019-sandacz-tura.pdf",
+      "gp": false,
+      "note": "Oficjalny protokół potwierdza skład WKS Siódemka Warszawa. Wynik teamu pokazano przy obu zawodnikach; nie są to oddzielne połowy. W klasyfikacji końcowej nie podano liczby ryb. NK oznacza brak klasyfikacji w turze, nie zajęte miejsce.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – wyniki teamu WKS Siódemka",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]",
+            "Nr łodzi"
+          ],
+          "rows": [
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "overall",
+              "placing": 39,
+              "weight_g": null,
+              "points": 650,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "39",
+                "WKS Siódemka Warszawa",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "650",
+                "77",
+                "47,4",
+                "",
+                "13"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "overall",
+              "placing": 39,
+              "weight_g": null,
+              "points": 650,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "39",
+                "WKS Siódemka Warszawa",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "650",
+                "77",
+                "47,4",
+                "",
+                "13"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki teamu WKS Siódemka",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]",
+            "Nr łodzi"
+          ],
+          "rows": [
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "T1",
+              "placing": 25,
+              "weight_g": null,
+              "points": 650,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "25",
+                "WKS Siódemka Warszawa",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "650",
+                "25",
+                "47,4",
+                "1",
+                "13"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "T1",
+              "placing": 25,
+              "weight_g": null,
+              "points": 650,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "25",
+                "WKS Siódemka Warszawa",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "650",
+                "25",
+                "47,4",
+                "1",
+                "13"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki teamu WKS Siódemka",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]",
+            "Nr łodzi"
+          ],
+          "rows": [
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty teamu za ryby",
+              "note": "NK według protokołu",
+              "cells": [
+                "NK",
+                "WKS Siódemka Warszawa",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "0",
+                "52",
+                "",
+                "0",
+                "13"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty teamu za ryby",
+              "note": "NK według protokołu",
+              "cells": [
+                "NK",
+                "WKS Siódemka Warszawa",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "0",
+                "52",
+                "",
+                "0",
+                "13"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2019-09-19-national-spinning-mp-sulejow",
+      "event_date": "2019-09-19",
+      "title": "IV Spinningowe Mistrzostwa Polski Teamów (19–22.09.2019)",
+      "discipline": "Spinning",
+      "venue": "Zalew Sulejowski",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/jfyoag/26817-pliki-spinning-teamy-mp-2019-sulejow.pdf",
+      "gp": false,
+      "note": "Oficjalny protokół potwierdza skład WKS Siódemka Warszawa. Wynik teamu pokazano przy obu zawodnikach; nie są to oddzielne połowy. W klasyfikacji końcowej nie podano liczby ryb. NK oznacza brak klasyfikacji w turze, nie zajęte miejsce.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – wyniki teamu WKS Siódemka",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]",
+            "Nr łodzi"
+          ],
+          "rows": [
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "overall",
+              "placing": 22,
+              "weight_g": null,
+              "points": 5690,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "22",
+                "WKS Siódemka Warszawa",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "5 690",
+                "96",
+                "72,7",
+                "",
+                "61"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "overall",
+              "placing": 22,
+              "weight_g": null,
+              "points": 5690,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "22",
+                "WKS Siódemka Warszawa",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "5 690",
+                "96",
+                "72,7",
+                "",
+                "61"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki teamu WKS Siódemka",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]",
+            "Nr łodzi"
+          ],
+          "rows": [
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "T1",
+              "placing": 12,
+              "weight_g": null,
+              "points": 2600,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "12",
+                "WKS Siódemka Warszawa",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "2 600",
+                "12",
+                "58,9",
+                "3",
+                "61"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "T1",
+              "placing": 12,
+              "weight_g": null,
+              "points": 2600,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "12",
+                "WKS Siódemka Warszawa",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "2 600",
+                "12",
+                "58,9",
+                "3",
+                "61"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki teamu WKS Siódemka",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]",
+            "Nr łodzi"
+          ],
+          "rows": [
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty teamu za ryby",
+              "note": "NK według protokołu",
+              "cells": [
+                "NK",
+                "WKS Siódemka Warszawa",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "0",
+                "79",
+                "",
+                "0",
+                "61"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty teamu za ryby",
+              "note": "NK według protokołu",
+              "cells": [
+                "NK",
+                "WKS Siódemka Warszawa",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "0",
+                "79",
+                "",
+                "0",
+                "61"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 3 – wyniki teamu WKS Siódemka",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]",
+            "Nr łodzi"
+          ],
+          "rows": [
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "T3",
+              "placing": 5,
+              "weight_g": null,
+              "points": 3090,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "5",
+                "WKS Siódemka Warszawa",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "3 090",
+                "5",
+                "72,7",
+                "6",
+                "61"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "T3",
+              "placing": 5,
+              "weight_g": null,
+              "points": 3090,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "5",
+                "WKS Siódemka Warszawa",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "3 090",
+                "5",
+                "72,7",
+                "6",
+                "61"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2018-09-28-national-spinning-mp-zegrze",
+      "event_date": "2018-09-28",
+      "title": "III Spinningowe Mistrzostwa Polski Teamów (28–30.09.2018)",
+      "discipline": "Spinning",
+      "venue": "Zalew Zegrzyński",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-4521.pdf",
+      "gp": false,
+      "note": "Oficjalny protokół potwierdza skład WKS Siódemka Warszawa. Wynik teamu pokazano przy obu zawodnikach; nie są to oddzielne połowy. W klasyfikacji końcowej nie podano liczby ryb.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – wyniki teamu WKS Siódemka",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]",
+            "Nr łodzi"
+          ],
+          "rows": [
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "overall",
+              "placing": 15,
+              "weight_g": null,
+              "points": 6570,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "15",
+                "WKS Siódemka Warszawa",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "6 570",
+                "90",
+                "60,7",
+                "",
+                "32"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "overall",
+              "placing": 15,
+              "weight_g": null,
+              "points": 6570,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "15",
+                "WKS Siódemka Warszawa",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "6 570",
+                "90",
+                "60,7",
+                "",
+                "32"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki teamu WKS Siódemka",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]",
+            "Nr łodzi"
+          ],
+          "rows": [
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "T1",
+              "placing": 5,
+              "weight_g": null,
+              "points": 3900,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "5",
+                "WKS Siódemka Warszawa",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "3 900",
+                "5",
+                "60,7",
+                "13",
+                "32"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "T1",
+              "placing": 5,
+              "weight_g": null,
+              "points": 3900,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "5",
+                "WKS Siódemka Warszawa",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "3 900",
+                "5",
+                "60,7",
+                "13",
+                "32"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki teamu WKS Siódemka",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]",
+            "Nr łodzi"
+          ],
+          "rows": [
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "T2",
+              "placing": 49,
+              "weight_g": null,
+              "points": 1230,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "49",
+                "WKS Siódemka Warszawa",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "1 230",
+                "49",
+                "26,7",
+                "9",
+                "32"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "T2",
+              "placing": 49,
+              "weight_g": null,
+              "points": 1230,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "49",
+                "WKS Siódemka Warszawa",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "1 230",
+                "49",
+                "26,7",
+                "9",
+                "32"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 3 – wyniki teamu WKS Siódemka",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]",
+            "Nr łodzi"
+          ],
+          "rows": [
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam DĄBROWSKI",
+              "round_key": "T3",
+              "placing": 36,
+              "weight_g": null,
+              "points": 1440,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "36",
+                "WKS Siódemka Warszawa",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "1 440",
+                "36",
+                "28,8",
+                "10",
+                "32"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "T3",
+              "placing": 36,
+              "weight_g": null,
+              "points": 1440,
+              "point_label": "Punkty teamu za ryby",
+              "note": "",
+              "cells": [
+                "36",
+                "WKS Siódemka Warszawa",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "1 440",
+                "36",
+                "28,8",
+                "10",
+                "32"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
