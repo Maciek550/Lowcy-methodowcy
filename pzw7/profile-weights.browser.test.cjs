@@ -50,6 +50,9 @@ const id='archive-2026-05-23-halinow-okreg-method', float='archive-2025-10-04-ko
   assert.equal((await page.request.post(base+'/api/login',{data:{login:'only.local.test',password:'Va92'}})).status(),200);
   const api=await page.request.get(base+'/api/me');assert.equal(api.headers()['cache-control'],'no-store');
   const data=await api.json();assert(!('account_id' in data.profile));
+  assert.equal(data.history.find(e=>e.id===szyman).scope,'national');
+  assert.equal(data.history.find(e=>e.id===float24).scope,'district');
+  assert.equal(data.history.find(e=>e.id==='archive-2023-07-22-u-sokolow-gruntowe').scope,'club');
   const qualifier=data.history.find(e=>e.id===szyman);
   assert.equal(qualifier.event_date,'2026-09-11');
   assert.equal(qualifier.venue,'Zalew Szymanowice – Klimontów');
@@ -115,6 +118,18 @@ const id='archive-2026-05-23-halinow-okreg-method', float='archive-2025-10-04-ko
   assert(Math.abs(pinned.top)<=1&&pinned.usable&&pinned.height<=viewport.height*.28&&pinned.padding>pinned.height,JSON.stringify(pinned));
   await march.evaluate(el=>el.scrollIntoView({block:'start'}));
   assert(await march.evaluate(el=>el.getBoundingClientRect().top>=document.querySelector('.masthead').getBoundingClientRect().bottom-1));
+  const filters=page.getByRole('group',{name:'Filtry historii startów'});
+  const year=filters.getByLabel('Rok'),discipline=filters.getByLabel('Dyscyplina'),rank=filters.getByLabel('Ranga zawodów');
+  const shown=()=>page.locator('.profile-history-card').evaluateAll(cards=>cards.map(x=>x.dataset.profileEvent));
+  const expectShown=async (y,d,r)=>
+    assert.deepEqual(await shown(),data.history.filter(e=>(!y||e.event_date.startsWith(y))&&(!d||e.discipline===d)&&(!r||e.scope===r)).map(e=>e.id));
+  await year.selectOption('2017');await expectShown('2017','','');
+  await discipline.selectOption('Spławik');await expectShown('2017','Spławik','');
+  await rank.selectOption('district');await expectShown('2017','Spławik','district');
+  assert((await shown()).includes('archive-2017-09-24-okreg-splawik-seniorzy'));
+  await rank.selectOption('club');await expectShown('2017','Spławik','club');
+  assert(!(await shown()).includes('archive-2017-09-24-okreg-splawik-seniorzy'));
+  await page.getByRole('button',{name:'Wyczyść filtry'}).click();await expectShown('','','');
   assert.deepEqual(errors,[]);await page.close();
  }
  console.log('PASS 16 evidence-based weights; preserved edits; private-only account, no cache; both layouts and point fallback');

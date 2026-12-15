@@ -333,8 +333,9 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
         if(s?.role!=='player')fail('Zaloguj się.',403);
         const pl=get('SELECT id FROM pzw7_players WHERE account_id=? AND active=1',s.account_id);if(!pl)fail('Brak aktywnego konta.',403);
         const c=playerCard(pl.id);delete c.profile.account_id;
-        const eventMeta=new Map(all(`SELECT event_id,venue,source_url FROM pzw7_event_meta WHERE event_id IN (
-          SELECT event_id FROM pzw7_player_results WHERE player_id=?
+        const eventMeta=new Map(all(`SELECT e.id event_id,m.venue,m.source_url,s.scope FROM pzw7_player_events e
+          LEFT JOIN pzw7_event_meta m ON m.event_id=e.id LEFT JOIN pzw7_event_scope s ON s.event_id=e.id
+          WHERE e.id IN (SELECT event_id FROM pzw7_player_results WHERE player_id=?
           UNION SELECT event_id FROM pzw7_player_registrations WHERE player_id=?)`,pl.id,pl.id).map(m=>[m.event_id,m]));
         const byEvent=new Map();
         for(const h of all(`SELECT r.event_id,r.round_key,d.sector_points,d.station,h.points,h.point_label
@@ -378,6 +379,7 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
         }
         for(const e of c.history){
           const m=eventMeta.get(e.id);
+          e.scope=m?.scope||inferScope(e);
           e.venue=m?.venue??'';
           e.source_url=m?.source_url??'';
           for(const r of e.results){
