@@ -2053,7 +2053,7 @@ jobs:
               p=ctx.new_page();errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
               p.goto(root);expect(p).to_have_title("Carp O'CLOCK V70")
               def tile(net='third'):return p.locator('.net-tile[data-net='+net+']')
-              def close():p.locator('#modal [data-action=closemodal]').last.tap();expect(p.locator('#modal')).not_to_be_visible()
+              def close():p.locator('#modal [data-action=closemodal]:visible').last.tap();expect(p.locator('#modal')).not_to_be_visible()
               tile().tap();p.locator('#modal [name=exactKg]').fill('5280');p.locator('#v52ExactAdd').tap()
               p.wait_for_timeout(200)
               assert p.evaluate("netWeight(netFish('third'))")==0
