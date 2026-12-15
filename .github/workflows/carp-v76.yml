@@ -155,14 +155,21 @@ jobs:
               assert n==1 or (not required and n==0),(a,n)
               s=s.replace(a,b,1)
           rep("const VERSION='75'","const VERSION='76'")
-          rep("if(confirm('Usunąć zawody?')){await api('delete_event',{id});await sync();render()}",
-              "if(await carpConfirm('Usunąć zawody?', 'Zawody „'+(events.find(x=>x.id===id)?.name||'Wybrane zawody')+'” zostaną usunięte. Czy chcesz kontynuować?', 'Usuń zawody')){await api('delete_event',{id});await sync();render();toast('Zawody usunięte')}")
-          rep("confirm('Zastąpić obecne minutniki zapisanym zestawem?')",
-              "await carpConfirm('Zmienić zestaw minutników?', 'Obecne minutniki zostaną zastąpione zapisanym zestawem.', 'Zastąp minutniki')",False)
-          rep("confirm('Utworzyć nowe tymczasowe hasło?')",
-              "await carpConfirm('Zresetować hasło?', 'Dla konta '+b.dataset.name+' zostanie utworzone nowe hasło tymczasowe.', 'Resetuj hasło')")
-          rep("alert('Tymczasowe hasło: '+r.password)",
-              "await carpDialog({title:'Hasło tymczasowe',message:String(r.password),detail:'Przekaż hasło wyłącznie właścicielowi konta.',accept:'Zamknij',secret:true})")
+          # Replace only the native call, preserving the exact live V75 handler.
+          for m in re.finditer(r'(?<![\w.])(?:confirm|alert|prompt)\s*\(',s):
+              print('Native dialog source:',s[max(0,m.start()-120):m.start()+160])
+          def call(pattern,replacement,required=True):
+              global s
+              s,n=re.subn(pattern,lambda m:replacement,s)
+              assert n==1 or (not required and n==0),(pattern,n)
+          call(r"""(?<![\w.])confirm\s*\(\s*(['"])Usunąć zawody\?\1\s*\)""",
+              """await carpConfirm('Usunąć zawody?', 'Zawody „'+(events.find(x=>x.id===id)?.name||'Wybrane zawody')+'” zostaną usunięte. Czy chcesz kontynuować?', 'Usuń zawody')""")
+          call(r"""(?<![\w.])confirm\s*\(\s*(['"])Zastąpić obecne minutniki zapisanym zestawem\?\1\s*\)""",
+              """await carpConfirm('Zmienić zestaw minutników?', 'Obecne minutniki zostaną zastąpione zapisanym zestawem.', 'Zastąp minutniki')""",False)
+          call(r"""(?<![\w.])confirm\s*\(\s*(['"])Utworzyć nowe tymczasowe hasło\?\1\s*\)""",
+              """await carpConfirm('Zresetować hasło?', 'Dla konta '+b.dataset.name+' zostanie utworzone nowe hasło tymczasowe.', 'Resetuj hasło')""",False)
+          call(r"""(?<![\w.])alert\s*\(\s*(['"])Tymczasowe hasło: \1\s*\+\s*r\.password\s*\)""",
+              """await carpDialog({title:'Hasło tymczasowe',message:String(r.password),detail:'Przekaż hasło wyłącznie właścicielowi konta.',accept:'Zamknij',secret:true})""",False)
           native=re.findall(r'(?<![\w.])(?:confirm|alert|prompt)\s*\(',s)
           assert not native,('Unconverted native dialogs',native)
           component="""
