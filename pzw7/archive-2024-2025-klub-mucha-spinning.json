@@ -8846,5 +8846,998 @@
         }
       ]
     }
-  ]
+  ],
+  "grebow21Full": {
+    "id": "archive-2021-06-25-grebow",
+    "event_date": "2021-06-25",
+    "title": "Towarzyskie zawody karpiowe – Przystanek Stawy, Grębów (25–27.06.2021)",
+    "discipline": "Karpiowe",
+    "venue": "Przystanek Stawy – Grębów",
+    "source_url": "https://pzw7.ompzw.pl/artykul/25-27-06-2021-przystanek-stawy-grebow",
+    "gp": false,
+    "note": "Pełne trzy tury i końcowy protokół 13 zawodników. Miejsca i wagi w każdej turze z oddzielnego protokołu, klasyfikacja końcowa zgodna z sumami. W każdej turze trzy wyniki zerowe mają 12. miejsce ex aequo. Relacja podaje największego karpia 8,82 kg w II turze.",
+    "fillVerifiedStatistics": true,
+    "sections": [
+      {
+        "label": "Tura 1 – wyniki",
+        "headers": [
+          "Miejsce w turze",
+          "Zawodnik",
+          "Stanowisko",
+          "Waga [g]"
+        ],
+        "rows": [
+          {
+            "first_name": "Michał",
+            "last_name": "Wilk",
+            "placing": 1,
+            "weight_g": 15910,
+            "round_key": "T1",
+            "points": 1,
+            "point_label": "Punkty za miejsce",
+            "source": "Michał Wilk",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236032.jpg",
+            "note": "Lokata i stanowisko z karty tury.",
+            "cells": [
+              "1",
+              "Michał Wilk",
+              "10",
+              "15910"
+            ]
+          },
+          {
+            "first_name": "Marcin",
+            "last_name": "Czarnocki",
+            "placing": 2,
+            "weight_g": 9330,
+            "round_key": "T1",
+            "points": 2,
+            "point_label": "Punkty za miejsce",
+            "source": "Marcin Czarnocki",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236032.jpg",
+            "note": "Lokata i stanowisko z karty tury.",
+            "cells": [
+              "2",
+              "Marcin Czarnocki",
+              "9",
+              "9330"
+            ]
+          },
+          {
+            "first_name": "Paweł",
+            "last_name": "Wilk",
+            "placing": 3,
+            "weight_g": 7120,
+            "round_key": "T1",
+            "points": 3,
+            "point_label": "Punkty za miejsce",
+            "source": "Paweł Wilk",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236032.jpg",
+            "note": "Lokata i stanowisko z karty tury.",
+            "cells": [
+              "3",
+              "Paweł Wilk",
+              "12",
+              "7120"
+            ]
+          },
+          {
+            "first_name": "Jacek",
+            "last_name": "Dorant",
+            "placing": 4,
+            "weight_g": 6770,
+            "round_key": "T1",
+            "points": 4,
+            "point_label": "Punkty za miejsce",
+            "source": "Jacek Dorant",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236032.jpg",
+            "note": "Lokata i stanowisko z karty tury.",
+            "cells": [
+              "4",
+              "Jacek Dorant",
+              "7",
+              "6770"
+            ]
+          },
+          {
+            "first_name": "Grzegorz",
+            "last_name": "Pacuszka",
+            "placing": 5,
+            "weight_g": 4790,
+            "round_key": "T1",
+            "points": 5,
+            "point_label": "Punkty za miejsce",
+            "source": "Grzegorz Pacuszka",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236032.jpg",
+            "note": "Lokata i stanowisko z karty tury.",
+            "cells": [
+              "5",
+              "Grzegorz Pacuszka",
+              "14",
+              "4790"
+            ]
+          },
+          {
+            "first_name": "Kamil",
+            "last_name": "Bieńczak",
+            "placing": 6,
+            "weight_g": 4780,
+            "round_key": "T1",
+            "points": 6,
+            "point_label": "Punkty za miejsce",
+            "source": "Kamil Bieńczak",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236032.jpg",
+            "note": "Lokata i stanowisko z karty tury.",
+            "cells": [
+              "6",
+              "Kamil Bieńczak",
+              "5",
+              "4780"
+            ]
+          },
+          {
+            "first_name": "Jacek",
+            "last_name": "Zabielski",
+            "placing": 7,
+            "weight_g": 4510,
+            "round_key": "T1",
+            "points": 7,
+            "point_label": "Punkty za miejsce",
+            "source": "Jacek Zabielski",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236032.jpg",
+            "note": "Lokata i stanowisko z karty tury.",
+            "cells": [
+              "7",
+              "Jacek Zabielski",
+              "16",
+              "4510"
+            ]
+          },
+          {
+            "first_name": "Maciej",
+            "last_name": "Fabisiak",
+            "placing": 8,
+            "weight_g": 3460,
+            "round_key": "T1",
+            "points": 8,
+            "point_label": "Punkty za miejsce",
+            "source": "Maciej Fabisiak",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236032.jpg",
+            "note": "Lokata i stanowisko z karty tury.",
+            "cells": [
+              "8",
+              "Maciej Fabisiak",
+              "6",
+              "3460"
+            ]
+          },
+          {
+            "first_name": "Piotr",
+            "last_name": "Kozak",
+            "placing": 9,
+            "weight_g": 450,
+            "round_key": "T1",
+            "points": 9,
+            "point_label": "Punkty za miejsce",
+            "source": "Piotr Kozak",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236032.jpg",
+            "note": "Lokata i stanowisko z karty tury.",
+            "cells": [
+              "9",
+              "Piotr Kozak",
+              "17",
+              "450"
+            ]
+          },
+          {
+            "first_name": "Andrzej",
+            "last_name": "Dorant",
+            "placing": 10,
+            "weight_g": 300,
+            "round_key": "T1",
+            "points": 10,
+            "point_label": "Punkty za miejsce",
+            "source": "Andrzej Dorant",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236032.jpg",
+            "note": "Lokata i stanowisko z karty tury.",
+            "cells": [
+              "10",
+              "Andrzej Dorant",
+              "11",
+              "300"
+            ]
+          },
+          {
+            "first_name": "Rafał",
+            "last_name": "Pykało",
+            "placing": 12,
+            "weight_g": 0,
+            "round_key": "T1",
+            "points": 12,
+            "point_label": "Punkty za miejsce",
+            "source": "Rafał Pykało",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236032.jpg",
+            "note": "Lokata i stanowisko z karty tury.",
+            "cells": [
+              "12",
+              "Rafał Pykało",
+              "13",
+              "0"
+            ]
+          },
+          {
+            "first_name": "Henryk",
+            "last_name": "Lipski",
+            "placing": 12,
+            "weight_g": 0,
+            "round_key": "T1",
+            "points": 12,
+            "point_label": "Punkty za miejsce",
+            "source": "Henryk Lipski",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236032.jpg",
+            "note": "Lokata i stanowisko z karty tury.",
+            "cells": [
+              "12",
+              "Henryk Lipski",
+              "8",
+              "0"
+            ]
+          },
+          {
+            "first_name": "Marek",
+            "last_name": "Lisowski",
+            "placing": 12,
+            "weight_g": 0,
+            "round_key": "T1",
+            "points": 12,
+            "point_label": "Punkty za miejsce",
+            "source": "Marek Lisowski",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236032.jpg",
+            "note": "Lokata i stanowisko z karty tury.",
+            "cells": [
+              "12",
+              "Marek Lisowski",
+              "15",
+              "0"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Tura 2 – wyniki",
+        "headers": [
+          "Miejsce w turze",
+          "Zawodnik",
+          "Stanowisko",
+          "Waga [g]"
+        ],
+        "rows": [
+          {
+            "first_name": "Maciej",
+            "last_name": "Fabisiak",
+            "placing": 1,
+            "weight_g": 13380,
+            "round_key": "T2",
+            "points": 1,
+            "point_label": "Punkty za miejsce",
+            "source": "Maciej Fabisiak",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236033.jpg",
+            "note": "Lokata i stanowisko z karty tury.",
+            "cells": [
+              "1",
+              "Maciej Fabisiak",
+              "13",
+              "13380"
+            ]
+          },
+          {
+            "first_name": "Michał",
+            "last_name": "Wilk",
+            "placing": 2,
+            "weight_g": 13370,
+            "round_key": "T2",
+            "points": 2,
+            "point_label": "Punkty za miejsce",
+            "source": "Michał Wilk",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236033.jpg",
+            "note": "Lokata i stanowisko z karty tury.",
+            "cells": [
+              "2",
+              "Michał Wilk",
+              "14",
+              "13370"
+            ]
+          },
+          {
+            "first_name": "Rafał",
+            "last_name": "Pykało",
+            "placing": 3,
+            "weight_g": 12980,
+            "round_key": "T2",
+            "points": 3,
+            "point_label": "Punkty za miejsce",
+            "source": "Rafał Pykało",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236033.jpg",
+            "note": "Lokata i stanowisko z karty tury.",
+            "cells": [
+              "3",
+              "Rafał Pykało",
+              "10",
+              "12980"
+            ]
+          },
+          {
+            "first_name": "Grzegorz",
+            "last_name": "Pacuszka",
+            "placing": 4,
+            "weight_g": 9940,
+            "round_key": "T2",
+            "points": 4,
+            "point_label": "Punkty za miejsce",
+            "source": "Grzegorz Pacuszka",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236033.jpg",
+            "note": "Lokata i stanowisko z karty tury.",
+            "cells": [
+              "4",
+              "Grzegorz Pacuszka",
+              "9",
+              "9940"
+            ]
+          },
+          {
+            "first_name": "Henryk",
+            "last_name": "Lipski",
+            "placing": 5,
+            "weight_g": 8130,
+            "round_key": "T2",
+            "points": 5,
+            "point_label": "Punkty za miejsce",
+            "source": "Henryk Lipski",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236033.jpg",
+            "note": "Lokata i stanowisko z karty tury.",
+            "cells": [
+              "5",
+              "Henryk Lipski",
+              "16",
+              "8130"
+            ]
+          },
+          {
+            "first_name": "Marcin",
+            "last_name": "Czarnocki",
+            "placing": 6,
+            "weight_g": 6130,
+            "round_key": "T2",
+            "points": 6,
+            "point_label": "Punkty za miejsce",
+            "source": "Marcin Czarnocki",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236033.jpg",
+            "note": "Lokata i stanowisko z karty tury.",
+            "cells": [
+              "6",
+              "Marcin Czarnocki",
+              "15",
+              "6130"
+            ]
+          },
+          {
+            "first_name": "Piotr",
+            "last_name": "Kozak",
+            "placing": 7,
+            "weight_g": 5130,
+            "round_key": "T2",
+            "points": 7,
+            "point_label": "Punkty za miejsce",
+            "source": "Piotr Kozak",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236033.jpg",
+            "note": "Lokata i stanowisko z karty tury.",
+            "cells": [
+              "7",
+              "Piotr Kozak",
+              "5",
+              "5130"
+            ]
+          },
+          {
+            "first_name": "Paweł",
+            "last_name": "Wilk",
+            "placing": 8,
+            "weight_g": 4180,
+            "round_key": "T2",
+            "points": 8,
+            "point_label": "Punkty za miejsce",
+            "source": "Paweł Wilk",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236033.jpg",
+            "note": "Lokata i stanowisko z karty tury.",
+            "cells": [
+              "8",
+              "Paweł Wilk",
+              "8",
+              "4180"
+            ]
+          },
+          {
+            "first_name": "Andrzej",
+            "last_name": "Dorant",
+            "placing": 9,
+            "weight_g": 1590,
+            "round_key": "T2",
+            "points": 9,
+            "point_label": "Punkty za miejsce",
+            "source": "Andrzej Dorant",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236033.jpg",
+            "note": "Lokata i stanowisko z karty tury.",
+            "cells": [
+              "9",
+              "Andrzej Dorant",
+              "17",
+              "1590"
+            ]
+          },
+          {
+            "first_name": "Jacek",
+            "last_name": "Zabielski",
+            "placing": 10,
+            "weight_g": 550,
+            "round_key": "T2",
+            "points": 10,
+            "point_label": "Punkty za miejsce",
+            "source": "Jacek Zabielski",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236033.jpg",
+            "note": "Lokata i stanowisko z karty tury.",
+            "cells": [
+              "10",
+              "Jacek Zabielski",
+              "7",
+              "550"
+            ]
+          },
+          {
+            "first_name": "Jacek",
+            "last_name": "Dorant",
+            "placing": 12,
+            "weight_g": 0,
+            "round_key": "T2",
+            "points": 12,
+            "point_label": "Punkty za miejsce",
+            "source": "Jacek Dorant",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236033.jpg",
+            "note": "Lokata i stanowisko z karty tury.",
+            "cells": [
+              "12",
+              "Jacek Dorant",
+              "12",
+              "0"
+            ]
+          },
+          {
+            "first_name": "Kamil",
+            "last_name": "Bieńczak",
+            "placing": 12,
+            "weight_g": 0,
+            "round_key": "T2",
+            "points": 12,
+            "point_label": "Punkty za miejsce",
+            "source": "Kamil Bieńczak",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236033.jpg",
+            "note": "Lokata i stanowisko z karty tury.",
+            "cells": [
+              "12",
+              "Kamil Bieńczak",
+              "11",
+              "0"
+            ]
+          },
+          {
+            "first_name": "Marek",
+            "last_name": "Lisowski",
+            "placing": 12,
+            "weight_g": 0,
+            "round_key": "T2",
+            "points": 12,
+            "point_label": "Punkty za miejsce",
+            "source": "Marek Lisowski",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236033.jpg",
+            "note": "Lokata i stanowisko z karty tury.",
+            "cells": [
+              "12",
+              "Marek Lisowski",
+              "6",
+              "0"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Tura 3 – wyniki",
+        "headers": [
+          "Miejsce w turze",
+          "Zawodnik",
+          "Stanowisko",
+          "Waga [g]"
+        ],
+        "rows": [
+          {
+            "first_name": "Paweł",
+            "last_name": "Wilk",
+            "placing": 1,
+            "weight_g": 20600,
+            "round_key": "T3",
+            "points": 1,
+            "point_label": "Punkty za miejsce",
+            "source": "Paweł Wilk",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236021.jpg",
+            "note": "Lokata i stanowisko z karty tury.",
+            "cells": [
+              "1",
+              "Paweł Wilk",
+              "8",
+              "20600"
+            ]
+          },
+          {
+            "first_name": "Maciej",
+            "last_name": "Fabisiak",
+            "placing": 2,
+            "weight_g": 18790,
+            "round_key": "T3",
+            "points": 2,
+            "point_label": "Punkty za miejsce",
+            "source": "Maciej Fabisiak",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236021.jpg",
+            "note": "Lokata i stanowisko z karty tury.",
+            "cells": [
+              "2",
+              "Maciej Fabisiak",
+              "9",
+              "18790"
+            ]
+          },
+          {
+            "first_name": "Kamil",
+            "last_name": "Bieńczak",
+            "placing": 3,
+            "weight_g": 17580,
+            "round_key": "T3",
+            "points": 3,
+            "point_label": "Punkty za miejsce",
+            "source": "Kamil Bieńczak",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236021.jpg",
+            "note": "Lokata i stanowisko z karty tury.",
+            "cells": [
+              "3",
+              "Kamil Bieńczak",
+              "12",
+              "17580"
+            ]
+          },
+          {
+            "first_name": "Michał",
+            "last_name": "Wilk",
+            "placing": 4,
+            "weight_g": 15020,
+            "round_key": "T3",
+            "points": 4,
+            "point_label": "Punkty za miejsce",
+            "source": "Michał Wilk",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236021.jpg",
+            "note": "Lokata i stanowisko z karty tury.",
+            "cells": [
+              "4",
+              "Michał Wilk",
+              "11",
+              "15020"
+            ]
+          },
+          {
+            "first_name": "Marek",
+            "last_name": "Lisowski",
+            "placing": 5,
+            "weight_g": 11640,
+            "round_key": "T3",
+            "points": 5,
+            "point_label": "Punkty za miejsce",
+            "source": "Marek Lisowski",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236021.jpg",
+            "note": "Lokata i stanowisko z karty tury.",
+            "cells": [
+              "5",
+              "Marek Lisowski",
+              "7",
+              "11640"
+            ]
+          },
+          {
+            "first_name": "Jacek",
+            "last_name": "Dorant",
+            "placing": 6,
+            "weight_g": 4280,
+            "round_key": "T3",
+            "points": 6,
+            "point_label": "Punkty za miejsce",
+            "source": "Jacek Dorant",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236021.jpg",
+            "note": "Lokata i stanowisko z karty tury.",
+            "cells": [
+              "6",
+              "Jacek Dorant",
+              "14",
+              "4280"
+            ]
+          },
+          {
+            "first_name": "Marcin",
+            "last_name": "Czarnocki",
+            "placing": 7,
+            "weight_g": 3970,
+            "round_key": "T3",
+            "points": 7,
+            "point_label": "Punkty za miejsce",
+            "source": "Marcin Czarnocki",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236021.jpg",
+            "note": "Lokata i stanowisko z karty tury.",
+            "cells": [
+              "7",
+              "Marcin Czarnocki",
+              "15",
+              "3970"
+            ]
+          },
+          {
+            "first_name": "Piotr",
+            "last_name": "Kozak",
+            "placing": 8,
+            "weight_g": 2920,
+            "round_key": "T3",
+            "points": 8,
+            "point_label": "Punkty za miejsce",
+            "source": "Piotr Kozak",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236021.jpg",
+            "note": "Lokata i stanowisko z karty tury.",
+            "cells": [
+              "8",
+              "Piotr Kozak",
+              "17",
+              "2920"
+            ]
+          },
+          {
+            "first_name": "Andrzej",
+            "last_name": "Dorant",
+            "placing": 9,
+            "weight_g": 310,
+            "round_key": "T3",
+            "points": 9,
+            "point_label": "Punkty za miejsce",
+            "source": "Andrzej Dorant",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236021.jpg",
+            "note": "Lokata i stanowisko z karty tury.",
+            "cells": [
+              "9",
+              "Andrzej Dorant",
+              "5",
+              "310"
+            ]
+          },
+          {
+            "first_name": "Grzegorz",
+            "last_name": "Pacuszka",
+            "placing": 10,
+            "weight_g": 220,
+            "round_key": "T3",
+            "points": 10,
+            "point_label": "Punkty za miejsce",
+            "source": "Grzegorz Pacuszka",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236021.jpg",
+            "note": "Lokata i stanowisko z karty tury.",
+            "cells": [
+              "10",
+              "Grzegorz Pacuszka",
+              "13",
+              "220"
+            ]
+          },
+          {
+            "first_name": "Rafał",
+            "last_name": "Pykało",
+            "placing": 12,
+            "weight_g": 0,
+            "round_key": "T3",
+            "points": 12,
+            "point_label": "Punkty za miejsce",
+            "source": "Rafał Pykało",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236021.jpg",
+            "note": "Lokata i stanowisko z karty tury.",
+            "cells": [
+              "12",
+              "Rafał Pykało",
+              "16",
+              "0"
+            ]
+          },
+          {
+            "first_name": "Henryk",
+            "last_name": "Lipski",
+            "placing": 12,
+            "weight_g": 0,
+            "round_key": "T3",
+            "points": 12,
+            "point_label": "Punkty za miejsce",
+            "source": "Henryk Lipski",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236021.jpg",
+            "note": "Lokata i stanowisko z karty tury.",
+            "cells": [
+              "12",
+              "Henryk Lipski",
+              "10",
+              "0"
+            ]
+          },
+          {
+            "first_name": "Jacek",
+            "last_name": "Zabielski",
+            "placing": 12,
+            "weight_g": 0,
+            "round_key": "T3",
+            "points": 12,
+            "point_label": "Punkty za miejsce",
+            "source": "Jacek Zabielski",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236021.jpg",
+            "note": "Lokata i stanowisko z karty tury.",
+            "cells": [
+              "12",
+              "Jacek Zabielski",
+              "6",
+              "0"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Klasyfikacja końcowa",
+        "headers": [
+          "Miejsce",
+          "Zawodnik",
+          "Suma miejsc z tur",
+          "Waga z trzech tur [g]"
+        ],
+        "rows": [
+          {
+            "first_name": "Michał",
+            "last_name": "Wilk",
+            "placing": 1,
+            "weight_g": 44300,
+            "round_key": "overall",
+            "points": 7,
+            "point_label": "Suma miejsc z tur",
+            "source": "Michał Wilk",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236034.jpg",
+            "note": "Miejsce końcowe i suma z trzech tur według karty.",
+            "cells": [
+              "1",
+              "Michał Wilk",
+              "7",
+              "44300"
+            ]
+          },
+          {
+            "first_name": "Maciej",
+            "last_name": "Fabisiak",
+            "placing": 2,
+            "weight_g": 35630,
+            "round_key": "overall",
+            "points": 11,
+            "point_label": "Suma miejsc z tur",
+            "source": "Maciej Fabisiak",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236034.jpg",
+            "note": "Miejsce końcowe i suma z trzech tur według karty.",
+            "cells": [
+              "2",
+              "Maciej Fabisiak",
+              "11",
+              "35630"
+            ]
+          },
+          {
+            "first_name": "Paweł",
+            "last_name": "Wilk",
+            "placing": 3,
+            "weight_g": 31900,
+            "round_key": "overall",
+            "points": 12,
+            "point_label": "Suma miejsc z tur",
+            "source": "Paweł Wilk",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236034.jpg",
+            "note": "Miejsce końcowe i suma z trzech tur według karty.",
+            "cells": [
+              "3",
+              "Paweł Wilk",
+              "12",
+              "31900"
+            ]
+          },
+          {
+            "first_name": "Marcin",
+            "last_name": "Czarnocki",
+            "placing": 4,
+            "weight_g": 19430,
+            "round_key": "overall",
+            "points": 15,
+            "point_label": "Suma miejsc z tur",
+            "source": "Marcin Czarnocki",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236034.jpg",
+            "note": "Miejsce końcowe i suma z trzech tur według karty.",
+            "cells": [
+              "4",
+              "Marcin Czarnocki",
+              "15",
+              "19430"
+            ]
+          },
+          {
+            "first_name": "Grzegorz",
+            "last_name": "Pacuszka",
+            "placing": 5,
+            "weight_g": 14950,
+            "round_key": "overall",
+            "points": 19,
+            "point_label": "Suma miejsc z tur",
+            "source": "Grzegorz Pacuszka",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236034.jpg",
+            "note": "Miejsce końcowe i suma z trzech tur według karty.",
+            "cells": [
+              "5",
+              "Grzegorz Pacuszka",
+              "19",
+              "14950"
+            ]
+          },
+          {
+            "first_name": "Kamil",
+            "last_name": "Bieńczak",
+            "placing": 6,
+            "weight_g": 22360,
+            "round_key": "overall",
+            "points": 21,
+            "point_label": "Suma miejsc z tur",
+            "source": "Kamil Bieńczak",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236034.jpg",
+            "note": "Miejsce końcowe i suma z trzech tur według karty.",
+            "cells": [
+              "6",
+              "Kamil Bieńczak",
+              "21",
+              "22360"
+            ]
+          },
+          {
+            "first_name": "Jacek",
+            "last_name": "Dorant",
+            "placing": 7,
+            "weight_g": 11050,
+            "round_key": "overall",
+            "points": 22,
+            "point_label": "Suma miejsc z tur",
+            "source": "Jacek Dorant",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236034.jpg",
+            "note": "Miejsce końcowe i suma z trzech tur według karty.",
+            "cells": [
+              "7",
+              "Jacek Dorant",
+              "22",
+              "11050"
+            ]
+          },
+          {
+            "first_name": "Piotr",
+            "last_name": "Kozak",
+            "placing": 8,
+            "weight_g": 8500,
+            "round_key": "overall",
+            "points": 24,
+            "point_label": "Suma miejsc z tur",
+            "source": "Piotr Kozak",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236034.jpg",
+            "note": "Miejsce końcowe i suma z trzech tur według karty.",
+            "cells": [
+              "8",
+              "Piotr Kozak",
+              "24",
+              "8500"
+            ]
+          },
+          {
+            "first_name": "Rafał",
+            "last_name": "Pykało",
+            "placing": 9,
+            "weight_g": 12980,
+            "round_key": "overall",
+            "points": 27,
+            "point_label": "Suma miejsc z tur",
+            "source": "Rafał Pykało",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236034.jpg",
+            "note": "Miejsce końcowe i suma z trzech tur według karty.",
+            "cells": [
+              "9",
+              "Rafał Pykało",
+              "27",
+              "12980"
+            ]
+          },
+          {
+            "first_name": "Andrzej",
+            "last_name": "Dorant",
+            "placing": 10,
+            "weight_g": 2200,
+            "round_key": "overall",
+            "points": 28,
+            "point_label": "Suma miejsc z tur",
+            "source": "Andrzej Dorant",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236034.jpg",
+            "note": "Miejsce końcowe i suma z trzech tur według karty.",
+            "cells": [
+              "10",
+              "Andrzej Dorant",
+              "28",
+              "2200"
+            ]
+          },
+          {
+            "first_name": "Marek",
+            "last_name": "Lisowski",
+            "placing": 11,
+            "weight_g": 11640,
+            "round_key": "overall",
+            "points": 29,
+            "point_label": "Suma miejsc z tur",
+            "source": "Marek Lisowski",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236034.jpg",
+            "note": "Miejsce końcowe i suma z trzech tur według karty.",
+            "cells": [
+              "11",
+              "Marek Lisowski",
+              "29",
+              "11640"
+            ]
+          },
+          {
+            "first_name": "Henryk",
+            "last_name": "Lipski",
+            "placing": 12,
+            "weight_g": 8130,
+            "round_key": "overall",
+            "points": 29,
+            "point_label": "Suma miejsc z tur",
+            "source": "Henryk Lipski",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236034.jpg",
+            "note": "Miejsce końcowe i suma z trzech tur według karty.",
+            "cells": [
+              "12",
+              "Henryk Lipski",
+              "29",
+              "8130"
+            ]
+          },
+          {
+            "first_name": "Jacek",
+            "last_name": "Zabielski",
+            "placing": 13,
+            "weight_g": 5060,
+            "round_key": "overall",
+            "points": 29,
+            "point_label": "Suma miejsc z tur",
+            "source": "Jacek Zabielski",
+            "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/46/photo-236034.jpg",
+            "note": "Miejsce końcowe i suma z trzech tur według karty.",
+            "cells": [
+              "13",
+              "Jacek Zabielski",
+              "29",
+              "5060"
+            ]
+          }
+        ]
+      }
+    ]
+  }
 }
