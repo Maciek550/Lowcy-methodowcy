@@ -1,0 +1,280 @@
+name: Carp V77 compact action tiles
+on:
+  push:
+    branches: [carp-oclock-small2]
+    paths: ['.github/workflows/carp-v77.yml']
+permissions:
+  contents: read
+concurrency: carp-oclock-production
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read exact live V76 frontend and prepare isolated test backend
+        run: |
+          set -euo pipefail
+          unzip -q carp-release/Carp-OCLOCK-V1.02.zip
+          mkdir production-v76
+          base=https://carp-oclock.lowcymethodowcy.smallhost.pl
+          for file in app.js index.html sw.js style.css; do
+            curl --retry 2 -fsS "$base/$file?v=76" -o "production-v76/$file"
+            cp "production-v76/$file" "Carp-OCLOCK-1.02/public/$file"
+          done
+          cd Carp-OCLOCK-1.02
+          grep -Fq "const VERSION='76'" public/app.js
+          grep -Fq "Carp O'CLOCK V76" public/index.html
+          grep -Fq "carp-minutnik-76" public/sw.js
+          (cd public && sha256sum app.js index.html sw.js style.css) > ../old.sha
+          python -m pip install -q playwright
+      - name: Fetch current API for isolated tests only
+        env:
+          SSHPASS: ${{ secrets.SMALL2_SSH_PASSWORD }}
+        run: |
+          set -euo pipefail
+          command -v sshpass || sudo apt-get -qq install -y sshpass
+          mkdir -p ~/.ssh
+          ssh-keyscan -T 15 -t ed25519 s3.small.pl > ~/.ssh/known_hosts 2>/dev/null
+          test "$(ssh-keygen -lf ~/.ssh/known_hosts -E sha256 | awk '{print $2}')" = 'SHA256:mr4Xcr1WrWoINIWGI2KwI3c/KI94+L2hL4FVeCsphh8'
+          sshpass -e scp "lowcymethodowcy@s3.small.pl:domains/carp-oclock.lowcymethodowcy.smallhost.pl/public_html/api.php" production-v76/api.php
+          cd Carp-OCLOCK-1.02
+          python - <<'PY'
+          from pathlib import Path
+          local=Path('public/api.php').read_text().splitlines()[1]
+          lines=Path('../production-v76/api.php').read_text().splitlines(keepends=True)
+          assert lines[1].startswith('require ') and local.startswith('require ')
+          lines[1]=local+'\n'
+          Path('public/api.php').write_text(''.join(lines))
+          PY
+          php -l public/api.php
+      - name: Verify selection, event lifecycle and mobile cards
+        run: |
+          set -euo pipefail
+          cd Carp-OCLOCK-1.02
+          export CARP_DATA_DIR="$(mktemp -d)"
+          php setup.php > "$CARP_DATA_DIR/initial"
+          php -S localhost:8789 -t public >/tmp/carp-v75.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do curl -fsS 'http://localhost:8789/api.php?a=state' >/dev/null 2>&1 && break; sleep 1; done
+          python - <<'PY'
+          import os,shutil,time
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright,expect
+          root='http://localhost:8789/';api=root+'api.php?a='
+          creds=dict(x.split(': ',1) for x in (Path(os.environ['CARP_DATA_DIR'])/'initial').read_text().splitlines())
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(executable_path=shutil.which('google-chrome'),args=['--no-sandbox'])
+              def context():return browser.new_context(viewport={'width':390,'height':760},is_mobile=True,has_touch=True,device_scale_factor=3,service_workers='block',timezone_id='Europe/Warsaw')
+              admin=context();ctx=context()
+              def call(c,a,data):
+                  csrf=c.request.get(api+'state').json()['csrf']
+                  return c.request.post(api+a,data=data,headers={'X-CSRF-Token':csrf})
+              assert call(admin,'login',{'name':'Admin1','password':creds['Admin1']}).ok
+              assert call(admin,'password',{'old':creds['Admin1'],'password':'LocalAdminV75Test'}).ok
+              assert call(ctx,'register',{'name':'angler75','password':'LocalAnglerV75Test'}).ok
+              assert call(admin,'status',{'name':'angler75','status':'approved'}).ok
+              assert call(ctx,'login',{'name':'angler75','password':'LocalAnglerV75Test'}).ok
+              n=int(time.time()*1000)//60000*60000
+              for name,start,end,signals in [
+                  ('Lasomin test',n-86400000,n-43200000,[]),
+                  ('Gołąb test',n-3600000,n+3600000,[{'at':n-1200000,'label':'Koniec I tury (harmonogram)'},{'at':n-600000,'label':'Start II tury (harmonogram)'}]),
+                  ('Jutro test',n+86400000,n+90000000,[])]:
+                  assert call(admin,'event',{'name':name,'start':start,'end':end,'signals':signals}).ok
+              p=admin.new_page();q=ctx.new_page();errors=[]
+              for page in [p,q]:page.on('pageerror',lambda e:errors.append(str(e)));page.goto(root);expect(page).to_have_title("Carp O'CLOCK V76")
+              def manage(page):page.locator("nav [data-tab=events]").tap()
+              manage(p)
+              print('BASE V75',p.locator('main').inner_text()[:2500])
+              p.reload();q.reload()
+              for page in [p,q]:expect(page).to_have_title("Carp O'CLOCK V76");expect(page.locator('header')).to_contain_text('V76')
+              # Retain a catch and running timer across selection.
+              p.locator('.home-layout .net-tile[data-net=left]').tap();p.locator('#modal [data-kg="5"]').tap()
+              expect(p.locator('#modal .bait-picker')).to_be_visible();p.locator('#modal [data-action=closemodal]:visible').first.tap()
+              p.locator('.v38-timer').first.locator('[data-action=v38minute]').tap();p.locator('.v38-timer').first.locator('[data-action=v38toggle]').tap()
+              def retained():assert p.evaluate('overallWeight()===5000&&state.timers[0].running')
+              retained();manage(p);manage(q)
+              def card(page,name):return page.locator('.v74-event').filter(has_text=name)
+              def joined(page,name):return card(page,name).locator('.v74-join')
+              expect(p.locator('[data-mode=recreation]')).to_have_attribute('aria-pressed','true')
+              expect(card(p,'Lasomin test')).to_have_attribute('data-phase','ended');expect(joined(p,'Lasomin test')).to_be_disabled();expect(card(p,'Lasomin test')).to_be_visible();expect(p.locator('.v75-archive-list')).to_contain_text('Lasomin test')
+              expect(card(p,'Gołąb test')).to_have_attribute('data-phase','live')
+              expect(card(p,'Jutro test')).to_have_attribute('data-phase','upcoming')
+              expect(p.locator('.v74-event').first).to_contain_text('Gołąb test')
+              expect(q.locator('[data-action=editevent]')).to_have_count(0);expect(q.locator('[data-action=delevent]')).to_have_count(0);expect(q.locator('[data-action=addevent]')).to_have_count(0)
+              expect(p.locator('[data-action=editevent]')).to_have_count(3)
+              card(p,'Gołąb test').locator('summary').tap();expect(card(p,'Gołąb test').locator('.v74-signal')).to_have_count(2)
+              joined(p,'Gołąb test').tap()
+              expect(card(p,'Gołąb test')).to_have_attribute('data-selected','true')
+              expect(joined(p,'Gołąb test')).to_contain_text('Uczestniczysz')
+              expect(p.locator('.v74-current')).to_contain_text('Gołąb test')
+              expect(p.locator('[data-mode=recreation]')).to_have_attribute('aria-pressed','false')
+              expect(q.locator('[data-mode=recreation]')).to_have_attribute('aria-pressed','true')
+              retained();p.reload();manage(p)
+              expect(card(p,'Gołąb test')).to_have_attribute('data-selected','true');retained()
+              joined(p,'Jutro test').tap()
+              expect(card(p,'Jutro test')).to_have_attribute('data-selected','true')
+              expect(card(p,'Gołąb test')).to_have_attribute('data-selected','false')
+              p.locator('[data-mode=recreation]').tap();expect(p.locator('[data-mode=recreation]')).to_have_attribute('aria-pressed','true');retained()
+              p.locator('[data-mode=own]').tap();expect(p.locator('#modal')).to_be_visible();expect(p.locator('[data-v64-clock=own]')).to_be_visible()
+              p.locator('#modal [data-action=closemodal]:visible').first.tap()
+              expect(p.locator('[data-mode=recreation]')).to_have_attribute('aria-pressed','true')
+              # Live status transitions without interrupting selection or touching stored catches.
+              p.evaluate("(at)=>{offset=at-Date.now();v74RefreshPhases()}",n+3600000+1000)
+              expect(card(p,'Gołąb test')).to_have_attribute('data-phase','ended');expect(joined(p,'Gołąb test')).to_be_disabled();expect(p.locator('.v75-archive-list')).to_contain_text('Gołąb test')
+              p.evaluate("()=>{offset=0;v74RefreshPhases()}")
+              expect(card(p,'Gołąb test')).to_have_attribute('data-phase','live')
+              for w,h in [(320,568),(360,640),(390,760),(430,932)]:
+                  p.set_viewport_size({'width':w,'height':h});p.wait_for_timeout(100)
+                  g=p.evaluate("""()=>{const r=e=>e.getBoundingClientRect();return {width:document.documentElement.scrollWidth,viewport:innerWidth,fit:[...document.querySelectorAll('.v74-mode,.v74-event,.v74-actions button,.v74-phase')].every(e=>e.scrollWidth<=e.clientWidth+1&&r(e).right<=innerWidth+1)}}""")
+                  print('V75 GEOMETRY',w,h,g);assert g['fit'] and g['width']<=g['viewport']+1,g
+              assert p.locator('.v74-mode-copy strong').first.evaluate("e=>parseFloat(getComputedStyle(e).fontSize)")>=17
+              assert p.locator('.v74-period').first.evaluate("e=>parseFloat(getComputedStyle(e).fontSize)")>=15
+              assert not errors,errors
+              browser.close()
+              print('PASS V75: current mode, live/upcoming/ended status, exclusive selection and persistence, admin permissions, no reset, responsive layout')
+          PY
+          node --check public/app.js
+          node --check public/sw.js
+          grep -Fq 'app.js?v=76' public/index.html
+          grep -Fq 'style.css?v=76' public/index.html
+          grep -Fq 'carp-minutnik-76' public/sw.js
+      - name: V77 compact action row and lost fish counter
+        run: |
+          set -euo pipefail
+          cd Carp-OCLOCK-1.02
+          (cd public && sha256sum app.js index.html sw.js style.css) > ../old.sha
+          python - <<'PY'
+          from pathlib import Path
+          js=Path('public/app.js');s=js.read_text()
+          assert s.count("const VERSION='76'")==1
+          js.write_text(s.replace("const VERSION='76'","const VERSION='77'",1)+'\n'+Path('../carp-release/v77-compact.js').read_text())
+          for name in ['index.html','sw.js']:
+              p=Path('public')/name;s=p.read_text();p.write_text(s.replace('V76','V77').replace('?v=76','?v=77').replace('carp-minutnik-76','carp-minutnik-77'))
+          with Path('public/style.css').open('a') as f:f.write('\n'+Path('../carp-release/v77-compact.css').read_text())
+          PY
+          node --check public/app.js
+          node --check public/sw.js
+          grep -Fq 'app.js?v=77' public/index.html
+          grep -Fq 'style.css?v=77' public/index.html
+          grep -Fq 'carp-minutnik-77' public/sw.js
+          export CARP_DATA_DIR="$(mktemp -d)"
+          php setup.php > "$CARP_DATA_DIR/initial"
+          php -S localhost:8790 -t public >/tmp/carp-v76.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do curl -fsS 'http://localhost:8790/api.php?a=state' >/dev/null 2>&1 && break; sleep 1; done
+          python - <<'PY'
+          import os,shutil,time
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright,expect
+          root='http://localhost:8790/';api=root+'api.php?a='
+          creds=dict(x.split(': ',1) for x in (Path(os.environ['CARP_DATA_DIR'])/'initial').read_text().splitlines())
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(executable_path=shutil.which('google-chrome'),args=['--no-sandbox'])
+              ctx=browser.new_context(viewport={'width':390,'height':760},is_mobile=True,has_touch=True,device_scale_factor=3,service_workers='block',timezone_id='Europe/Warsaw')
+              def call(a,data):
+                  csrf=ctx.request.get(api+'state').json()['csrf']
+                  return ctx.request.post(api+a,data=data,headers={'X-CSRF-Token':csrf})
+              assert call('login',{'name':'Admin1','password':creds['Admin1']}).ok
+              assert call('password',{'old':creds['Admin1'],'password':'LocalAdminV76Test'}).ok
+              n=int(time.time()*1000)//60000*60000
+              for name in ['Gołąb test V76','Zachowaj te zawody']:
+                  assert call('event',{'name':name,'start':n+3600000,'end':n+7200000,'signals':[]}).ok
+              p=ctx.new_page();errors=[];native=[]
+              p.on('pageerror',lambda e:errors.append(str(e)))
+              def on_native(d):
+                  native.append(d.type);d.dismiss()
+              p.on('dialog',on_native)
+              p.goto(root);expect(p).to_have_title("Carp O'CLOCK V77")
+              exec(Path('../carp-release/v77-test.py').read_text())
+              verify_compact_tools(p,expect)
+              clean=browser.new_context(viewport={'width':390,'height':760},is_mobile=True,has_touch=True,service_workers='block',timezone_id='Europe/Warsaw')
+              csrf=clean.request.get(api+'state').json()['csrf']
+              assert clean.request.post(api+'login',data={'name':'Admin1','password':'LocalAdminV76Test'},headers={'X-CSRF-Token':csrf}).ok
+              q=clean.new_page();q.goto(root);expect(q.locator('.v77-spinka')).to_contain_text('2 szt.');assert q.evaluate('overallWeight()===5000')
+              clean.close()
+              def manage():p.locator("nav [data-tab=events]").tap()
+              def card(name):return p.locator('.v74-event').filter(has_text=name)
+              manage()
+              target=card('Gołąb test V76')
+              dlg=p.locator('#carp-message')
+              def open_delete():
+                  target.locator('[data-action=delevent]').tap()
+                  expect(dlg).to_be_visible()
+                  expect(dlg).to_contain_text('Gołąb test V76')
+                  expect(dlg.get_by_role('button',name='Anuluj')).to_be_visible()
+              open_delete()
+              for w,h in [(320,568),(360,640),(390,760),(430,932),(760,390)]:
+                  p.set_viewport_size({'width':w,'height':h})
+                  rect=dlg.bounding_box();assert rect and rect['x']>=0 and rect['y']>=0 and rect['x']+rect['width']<=w+1 and rect['y']+rect['height']<=h+1,rect
+                  for button in dlg.get_by_role('button').all():
+                      box=button.bounding_box();assert box and box['height']>=44
+              p.set_viewport_size({'width':390,'height':760})
+              dlg.get_by_role('button',name='Anuluj').tap()
+              expect(dlg).to_have_count(0);expect(target).to_be_visible()
+              p.reload();manage();expect(target).to_be_visible()
+              open_delete();p.keyboard.press('Escape')
+              expect(dlg).to_have_count(0);expect(target).to_be_visible()
+              open_delete();dlg.get_by_role('button',name='Usuń zawody',exact=True).tap()
+              expect(dlg).to_have_count(0);expect(target).to_have_count(0)
+              expect(card('Zachowaj te zawody')).to_be_visible()
+              p.reload();manage();expect(target).to_have_count(0);expect(card('Zachowaj te zawody')).to_be_visible()
+              p.evaluate("()=>{window.v76Result=null;carpDialog({title:'Test informacji',message:'<test> & tekst',accept:'Zamknij'}).then(x=>window.v76Result=x)}")
+              expect(dlg).to_contain_text('<test> & tekst')
+              dlg.get_by_role('button',name='Zamknij').tap()
+              expect(dlg).to_have_count(0);assert p.evaluate('window.v76Result') is True
+              assert not native,native
+              assert not errors,errors
+              browser.close()
+              print('PASS V76: no native dialogs, cancel, Escape, delete persisted, unrelated event retained, five viewport sizes, safe text and no page errors')
+          PY
+      - name: Publish only verified V77 frontend files to SMALL2
+        env:
+          SSHPASS: ${{ secrets.SMALL2_SSH_PASSWORD }}
+        run: |
+          set -euo pipefail
+          command -v sshpass || sudo apt-get -qq install -y sshpass
+          mkdir -p ~/.ssh
+          ssh-keyscan -T 15 -t ed25519 s3.small.pl > ~/.ssh/known_hosts 2>/dev/null
+          test "$(ssh-keygen -lf ~/.ssh/known_hosts -E sha256 | awk '{print $2}')" = 'SHA256:mr4Xcr1WrWoINIWGI2KwI3c/KI94+L2hL4FVeCsphh8'
+          peer=lowcymethodowcy@s3.small.pl
+          temp=$(sshpass -e ssh -o ConnectTimeout=20 "$peer" 'mktemp -d "$HOME/.carp-v77.XXXXXXXX"')
+          [[ "$temp" =~ ^/(usr/)?home/lowcymethodowcy/\.carp-v77\.[[:alnum:]]+$ ]]
+          cd Carp-OCLOCK-1.02/public
+          sha256sum app.js index.html sw.js style.css > ../../new.sha
+          sshpass -e scp app.js index.html sw.js style.css ../../old.sha ../../new.sha "$peer:$temp/"
+          sshpass -e ssh "$peer" "sh -s -- '$temp'" <<'REMOTE'
+          set -eu
+          tmp=$1
+          cd "$HOME/domains/carp-oclock.lowcymethodowcy.smallhost.pl/public_html"
+          verify() {
+            while read -r hash file; do
+              [ "$(sha256 -q "$file")" = "$hash" ] || return 1
+            done < "$1"
+          }
+          if verify "$tmp/new.sha"; then echo "V77 already installed"; exit 0; fi
+          if ! verify "$tmp/old.sha"; then
+            echo "Live frontend baseline differs; refusing overwrite"
+            while read -r hash file; do
+              actual=$(sha256 -q "$file" 2>/dev/null || echo MISSING)
+              if [ "$actual" != "$hash" ]; then printf 'MISMATCH %s expected=%s actual=%s\n' "$file" "$hash" "$actual"; fi
+            done < "$tmp/old.sha"
+            exit 1
+          fi
+          mkdir "$tmp/backup"
+          cp -p app.js index.html sw.js style.css "$tmp/backup/"
+          for file in app.js style.css index.html sw.js; do
+            chmod 644 "$tmp/$file"
+            mv "$tmp/$file" "$file" || { cp -p "$tmp/backup/"* .; exit 1; }
+          done
+          verify "$tmp/new.sha" || { cp -p "$tmp/backup/"* .; exit 1; }
+          echo "V77 deployed; user data and assets untouched"
+          REMOTE
+          base=https://carp-oclock.lowcymethodowcy.smallhost.pl
+          while read -r sum file; do
+            actual=$(curl --retry 2 -fsS "$base/$file?v=77" | sha256sum | awk '{print $1}')
+            test "$actual" = "$sum"
+            echo "HTTPS verified: $file"
+          done < ../../new.sha
+          curl -fsS "$base/api.php?a=state" | python -c 'import json,sys; d=json.load(sys.stdin); assert d["user"] is None and d["csrf"]'
