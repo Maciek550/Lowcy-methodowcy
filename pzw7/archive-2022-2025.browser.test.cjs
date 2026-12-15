@@ -395,7 +395,7 @@ for(const e of nationalSpin13){
 assert.equal(spin13Ids.size,4);
 assert.deepEqual(nationalSpin13.slice(5,8).map(e=>[e.sections[0].rows[0].placing,e.sections[0].rows[0].points]),[[57,5530],[59,12830],[66,16150]]);
 assert.deepEqual((await get('/api/results?event='+nationalSpin13[1].id)).rows.map(r=>[r.placing,r.historical_points]),[[null,null],[null,null],[null,null]]);
-const nationalSpin12=require('./archive-national-spinning-2012.json').events;
+const nationalSpin12=require('./archive-national-spinning-2012.json').events.map(expectedArchiveEvent);
 const spin12Ids=new Map();
 for(const e of nationalSpin12){
  const v=await get('/api/results?event='+e.id);
@@ -1086,6 +1086,25 @@ for(const [id,n,expected] of [["archive-2011-01-08-rosnowo-national-podlodowe", 
  const v=await get('/api/results?event='+id);
  assert.deepEqual(v.sections.slice(n).map(s=>s.rows.map(r=>r.cells)),expected);
 }
+const spin12Proof=require('./archive-national-spinning-2012-round-places.json').events;
+let historicRoundPlaces=0,unclassifiedRounds=0;
+for(const [id,entries] of Object.entries(spin12Proof)){
+ const live=await get('/api/results?event='+id);
+ for(const [round,name,sector,fishPts,printed] of entries){
+  const [first,last]=name.split(' '),expected=fishPts?Number(printed.replace(',','.')):null;
+  const row=live.rows.find(r=>r.round_key===round&&r.first_name===first&&r.last_name===last);
+  assert(row?.player_id,id+' '+name);
+  assert.equal(row.placing,expected,id+' '+name);
+  assert.equal(row.historical_points,fishPts?Number(fishPts.replace(/ /g,'')):null);
+  const sec=live.sections.find(s=>s.label.startsWith('Tura '+round.slice(1)+' – wyniki Koła'));
+  assert.equal(sec.headers[0],'Miejsce w sektorze');
+  assert.deepEqual(sec.rows.find(r=>r.cells[1]===name).cells.filter((_,i)=>[0,3,4,6].includes(i)),
+   [expected===null?'—':String(expected).replace('.',','),fishPts,printed,sector]);
+  if(expected===null)unclassifiedRounds++;else historicRoundPlaces++;
+ }
+}
+assert.equal(historicRoundPlaces,24);
+assert.equal(unclassifiedRounds,11);
 const mp19=await get('/api/results?event=archive-2019-02-24-national-podlodowe-laczna');
 assert.deepEqual(mp19.sections[0].rows.map(r=>r.placing),[2,17,24,89,115]);
 const mp15=await get('/api/results?event=archive-2015-02-12-national-podlodowe');

@@ -1,0 +1,53 @@
+{
+  "events": {
+    "archive-2012-05-11-national-spinning-gpp-san": [
+      ["T1", "Jan Frąckiewicz", "A", "450", "39,0"],
+      ["T1", "Remigiusz Tyszkiewicz", "B", "", "47,0"],
+      ["T2", "Jan Frąckiewicz", "B", "", "47,0"],
+      ["T2", "Remigiusz Tyszkiewicz", "A", "600", "38,0"]
+    ],
+    "archive-2012-06-09-national-spinning-gpp-dolna-wisla": [
+      ["T1", "Jan Frąckiewicz", "B", "70", "42,0"],
+      ["T1", "Remigiusz Tyszkiewicz", "A", "130", "36,0"],
+      ["T2", "Jan Frąckiewicz", "A", "2 840", "1,0"],
+      ["T2", "Remigiusz Tyszkiewicz", "B", "1 110", "7,0"]
+    ],
+    "archive-2012-08-04-national-spinning-gpp-odra": [
+      ["T1", "Jan Frąckiewicz", "B", "160", "40,0"],
+      ["T1", "Remigiusz Tyszkiewicz", "A", "", "44,0"],
+      ["T2", "Jan Frąckiewicz", "A", "", "44,0"],
+      ["T2", "Remigiusz Tyszkiewicz", "B", "540", "28,0"]
+    ],
+    "archive-2012-09-08-national-spinning-gpp-turawa": [
+      ["T1", "Jan Frąckiewicz", "A", "", "45,0"],
+      ["T1", "Remigiusz Tyszkiewicz", "B", "", "45,0"],
+      ["T2", "Jan Frąckiewicz", "B", "", "45,0"],
+      ["T2", "Remigiusz Tyszkiewicz", "A", "2 150", "3,0"]
+    ],
+    "archive-2012-09-22-national-spinning-gpp-szczecinek": [
+      ["T1", "Jan Frąckiewicz", "A", "160", "16,0"],
+      ["T1", "Remigiusz Tyszkiewicz", "B", "300", "27,0"],
+      ["T2", "Jan Frąckiewicz", "B", "440", "6,0"],
+      ["T2", "Remigiusz Tyszkiewicz", "A", "400", "5,0"]
+    ],
+    "archive-2012-10-12-national-spinning-mp-poraj-przeczyce-dzieckowice": [
+      ["T1", "Jan Frąckiewicz", "A", "900", "21,0"],
+      ["T1", "Remigiusz Tyszkiewicz", "A", "1 770", "3,0"],
+      ["T2", "Jan Frąckiewicz", "B", "140", "28,0"],
+      ["T2", "Remigiusz Tyszkiewicz", "B", "", "43,0"],
+      ["T3", "Jan Frąckiewicz", "C", "", "44,0"],
+      ["T3", "Remigiusz Tyszkiewicz", "C", "300", "24,0"]
+    ],
+    "archive-2012-08-17-national-spinning-klubowe-mp-bronislawow": [
+      ["T1", "Jan Frąckiewicz", "A", "290", "30,0"],
+      ["T1", "Rafał Kosterski", "B", "410", "17,0"],
+      ["T1", "Daniel Sobczak", "C", "90", "23,0"],
+      ["T2", "Jan Frąckiewicz", "C", "", "39,0"],
+      ["T2", "Rafał Kosterski", "A", "1 900", "3,0"],
+      ["T2", "Daniel Sobczak", "B", "520", "18,5"],
+      ["T3", "Jan Frąckiewicz", "B", "", "39,0"],
+      ["T3", "Rafał Kosterski", "C", "170", "12,0"],
+      ["T3", "Daniel Sobczak", "A", "150", "34,0"]
+    ]
+  }
+}

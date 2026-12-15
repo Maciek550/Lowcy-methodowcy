@@ -425,7 +425,31 @@ const individualRoundPlaces={
  'archive-2015-09-04-national-spinning-gpp':[[57,900],[20,1040]],
  'archive-2015-10-01-national-spinning-mp':[[null,0],[99,150],[104,110]]
 };
+const spin2012SectorPlaces=require('./archive-national-spinning-2012-round-places.json').events;
+function withVerified2012SectorPlaces(event,source){
+ const assert=require('node:assert/strict');
+ const evidence=new Map(source.map(([round,name,sector,points,printed])=>[round+'|'+name,{sector,points,printed}]));
+ assert.equal(evidence.size,source.length,event.id);
+ const sections=event.sections.map(s=>{
+  if(s.rows.every(r=>r.round_key==='overall'))return s;
+  assert.equal(s.headers[0],'Miejsce',event.id);
+  return {...s,headers:['Miejsce w sektorze',...s.headers.slice(1)],rows:s.rows.map(r=>{
+   const key=r.round_key+'|'+r.first_name+' '+r.last_name,x=evidence.get(key);
+   assert(x&&/^T[1-3]$/.test(r.round_key)&&r.placing===null&&r.cells[0]===''&&r.cells[6]===x.sector&&r.cells[3]===x.points&&r.cells[4]===x.printed,event.id+' '+key);
+   evidence.delete(key);
+   assert.equal(r.points,x.points?Number(x.points.replace(/ /g,'')):null,event.id+' '+key);
+   // The original final protocol prints a sector-place number for scored catches.
+   // For zero catches, its assigned penalty remains in the points column only.
+   const placing=x.points?Number(x.printed.replace(',','.')):null;
+   assert(placing===null||(Number.isFinite(placing)&&placing>0),event.id+' '+key);
+   return {...r,placing,cells:[placing===null?'—':String(placing).replace('.',','),...r.cells.slice(1)]};
+  })};
+ });
+ assert.equal(evidence.size,0,event.id);
+ return {...event,sections};
+}
 function withVerifiedRoundPlaces(event){
+ if(spin2012SectorPlaces[event.id])return withVerified2012SectorPlaces(event,spin2012SectorPlaces[event.id]);
  const individual=individualRoundPlaces[event.id], ranks=individual??teamRoundPlaces[event.id];
  if(!ranks)return event;
  const assert=require('node:assert/strict');
@@ -478,7 +502,7 @@ function applyVerifiedRoundPlaces(db,event){
      x.points===r.points&&x.point_label===r.point_label&&x.note===r.note;
    })){db.exec('ROLLBACK');return 'round-places-legacy-conflict';}
   for(const [i,s] of complete.sections.entries()){
-   if(!i)continue;
+   if(s===event.sections[i])continue;
    run('UPDATE pzw7_archive_sections SET headers_json=? WHERE event_id=? AND seq=?',JSON.stringify(s.headers),id,i);
    for(const [j,r] of s.rows.entries()){
     const x=prior.find(x=>x.section_seq===i&&x.seq===j);
@@ -967,7 +991,7 @@ function apply2022to2025(db,store){
  const wladyslawowo2015status=completeMarineProtocol(db,store,a.events.find(e=>e.id===wladyslawowo2015.id),wladyslawowo2015,27);
  const darlowo2016autumnstatus=completeMarineProtocol(db,store,a.events.find(e=>e.id===darlowo2016autumn.id),darlowo2016autumn,27);
  const zegrze2018octoberstatus=completeMarineProtocol(db,store,a.events.find(e=>e.id===zegrze2018october.id),zegrze2018october,14);
- const roundPlaces=a.events.filter(e=>teamRoundPlaces[e.id]||individualRoundPlaces[e.id]).map(e=>({id:e.id,status:applyVerifiedRoundPlaces(db,e)}));
+ const roundPlaces=a.events.filter(e=>teamRoundPlaces[e.id]||individualRoundPlaces[e.id]||spin2012SectorPlaces[e.id]).map(e=>({id:e.id,status:applyVerifiedRoundPlaces(db,e)}));
  const qualified2016=qualifiers2016.map(q=>({id:q.id,status:completeMarineProtocol(db,store,a.events.find(e=>e.id===q.id),q,q.sections.reduce((n,t)=>n+t.rows.length,0))}));
  const qualified2017=qualifiers2017.map(q=>({id:q.id,status:completeMarineProtocol(db,store,a.events.find(e=>e.id===q.id),q,q.sections.reduce((n,t)=>n+t.rows.length,0))}));
  const wksDistrictStatus=a.events.filter(e=>wksDistrictTeams[e.id]).map(e=>({id:e.id,status:applyVerifiedWKSTeams(db,store,e),roundPlaces:fillDocumentedWKSRoundPlaces(db,e)}));
