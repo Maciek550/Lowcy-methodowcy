@@ -1,6 +1,268 @@
 {
   "events": [
     {
+      "id": "archive-2018-10-05-san-okreg-mucha-gpx",
+      "event_date": "2018-10-05",
+      "title": "III Muchowe GP Okręgu Mazowieckiego – San (5–7.10.2018)",
+      "discipline": "Mucha",
+      "venue": "San",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-4818.pdf#page=2",
+      "gp": false,
+      "note": "Wyciąg Koła nr 7 z oficjalnej publikacji Okręgu; brak pełnego protokołu.",
+      "sections": [
+        {
+          "label": "Klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Janusz",
+              "last_name": "Jurak",
+              "source": "Janusz Jurak",
+              "round_key": "overall",
+              "placing": 5,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "5",
+                "Janusz Jurak"
+              ]
+            }
+          ]
+        }
+      ],
+      "open_sections": [
+        {
+          "label": "Klasyfikacja drużynowa – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Skład"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "3",
+                "Koło nr 7 Warszawa Ochota",
+                "Janusz Jurak, Marek Krawiecki"
+              ],
+              "placing": 3,
+              "player_id": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2018-11-09-wda-okreg-mucha-gpx",
+      "event_date": "2018-11-09",
+      "title": "IV Muchowe GP Okręgu Mazowieckiego – Wda (9–11.11.2018)",
+      "discipline": "Mucha",
+      "venue": "Wda",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-4818.pdf#page=3",
+      "gp": false,
+      "note": "Wyciąg Koła nr 7 z oficjalnej publikacji Okręgu; brak pełnego protokołu.",
+      "sections": [
+        {
+          "label": "Klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Marek Krawiecki",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "2",
+                "Marek Krawiecki"
+              ]
+            },
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Jakub Ludwiniak",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "3",
+                "Jakub Ludwiniak"
+              ]
+            }
+          ]
+        }
+      ],
+      "open_sections": [
+        {
+          "label": "Klasyfikacja drużynowa – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Drużyna"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "1",
+                "Koło nr 7 Warszawa Ochota"
+              ],
+              "placing": 1,
+              "player_id": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2018-okreg-mucha-gpx-roczna",
+      "event_date": "2018",
+      "title": "Muchowe GP Okręgu Mazowieckiego – klasyfikacja sezonu 2018",
+      "discipline": "Mucha",
+      "venue": "Cykl Okręgu Mazowieckiego",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-4818.pdf#page=3",
+      "gp": false,
+      "note": "Miejsce z oficjalnej klasyfikacji sezonu opublikowanej przez Okręg, bez przeliczania punktacji.",
+      "sections": [
+        {
+          "label": "Klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Marek Krawiecki",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "3",
+                "Marek Krawiecki"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2018-10-13-zegrze-okreg-spinning-gpx",
+      "event_date": "2018-10-13",
+      "title": "II Spinningowe GP Okręgu Mazowieckiego – Jezioro Zegrzyńskie (13.10.2018)",
+      "discipline": "Spinning",
+      "venue": "Jezioro Zegrzyńskie",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-4818.pdf#page=3",
+      "gp": false,
+      "note": "Oficjalny biuletyn podaje 3 100 punktów i nie podaje masy.",
+      "sections": [
+        {
+          "label": "Klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty"
+          ],
+          "rows": [
+            {
+              "first_name": "Karol",
+              "last_name": "Mazurek",
+              "source": "Karol Mazurek",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": 3100,
+              "point_label": "Punkty",
+              "note": "",
+              "cells": [
+                "1",
+                "Karol Mazurek",
+                "3 100"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2019-11-08-wda-okreg-mucha-gpx",
+      "event_date": "2019-11-08",
+      "title": "IV Muchowe GP Okręgu Mazowieckiego i Otwarte Muchowe Mistrzostwa Warszawy – Wda (8–11.11.2019)",
+      "discipline": "Mucha",
+      "venue": "Wda",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-5504.pdf#page=4",
+      "gp": false,
+      "note": "Oficjalna relacja podaje nazwiska i składy drużyn, ale nie numeruje ich miejsc. Nie przypisano miejsc na podstawie kolejności listy.",
+      "sections": [
+        {
+          "label": "Klasyfikacja indywidualna – bez podanego miejsca",
+          "headers": [
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Marek Krawiecki",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "Marek Krawiecki"
+              ]
+            }
+          ]
+        }
+      ],
+      "open_sections": [
+        {
+          "label": "Klasyfikacja drużynowa – bez podanych miejsc",
+          "headers": [
+            "Drużyna",
+            "Skład"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Koło nr 7 Warszawa Ochota",
+                "Marek Krawiecki, Jakub Ludwiniak"
+              ],
+              "placing": null,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "Koło nr 7 Warszawa Ochota",
+                "Leszek Mularczyk, Robert Mularczyk"
+              ],
+              "placing": null,
+              "player_id": null
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "archive-2026-05-09-okreg-team",
       "title": "Teamowe Mistrzostwa Okręgu Mazowieckiego – reprezentanci Koła 7 (09–10.05.2026)",
       "event_date": "2026-05-09",
