@@ -180,6 +180,7 @@ main table:not(.compact-table) th{max-width:125px}
 .profile-filter-status button{font-size:.78rem;padding:6px 9px;min-height:34px}
 .profile-history-list{display:grid;gap:10px}
 @media(max-width:600px){
- .profile-filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .profile-filters{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:8px}
+ .profile-filters select{padding-inline:9px 23px}
  .profile-filters>label:last-child{grid-column:1/-1}
 }

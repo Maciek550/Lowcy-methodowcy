@@ -120,6 +120,11 @@ const id='archive-2026-05-23-halinow-okreg-method', float='archive-2025-10-04-ko
   assert(await march.evaluate(el=>el.getBoundingClientRect().top>=document.querySelector('.masthead').getBoundingClientRect().bottom-1));
   const filters=page.getByRole('group',{name:'Filtry historii startów'});
   const year=filters.getByLabel('Rok'),discipline=filters.getByLabel('Dyscyplina'),rank=filters.getByLabel('Ranga zawodów');
+  for(const picker of [year,discipline,rank])assert(await picker.evaluate(el=>{
+    const css=getComputedStyle(el),ctx=document.createElement('canvas').getContext('2d');
+    ctx.font=css.fontWeight+' '+css.fontSize+' '+css.fontFamily;
+    return ctx.measureText(el.selectedOptions[0].textContent).width+parseFloat(css.paddingLeft)+Math.max(20,parseFloat(css.paddingRight))<el.clientWidth;
+  }));
   const shown=()=>page.locator('.profile-history-card').evaluateAll(cards=>cards.map(x=>x.dataset.profileEvent));
   const expectShown=async (y,d,r)=>
     assert.deepEqual(await shown(),data.history.filter(e=>(!y||e.event_date.startsWith(y))&&(!d||e.discipline===d)&&(!r||e.scope===r)).map(e=>e.id));

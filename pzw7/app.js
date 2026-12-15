@@ -326,8 +326,8 @@ async function profileView(seq){
   const years=[...new Set(c.history.map(e=>e.event_date.slice(0,4)))].sort().reverse();
   const ranga=[['club','Kołowe (PZW7)'],['district','Okręg Mazowiecki'],['national','Ogólnopolskie']];
   if(c.history.length){
-    const d=select('profile-discipline',[['','Wszystkie dyscypliny'],...disciplines.map(x=>[x,x])],profileFilters.discipline);
-    const y=select('profile-year',[['','Wszystkie lata'],...years.map(x=>[x,x])],profileFilters.year);
+    const d=select('profile-discipline',[['','Wszystkie'],...disciplines.map(x=>[x,x])],profileFilters.discipline);
+    const y=select('profile-year',[['','Wszystkie'],...years.map(x=>[x,x])],profileFilters.year);
     const r=select('profile-scope',[['','Wszystkie rangi'],...ranga],profileFilters.scope);
     const count=n('p','',{class:'muted',role:'status'});
     const clear=button('Wyczyść filtry',()=>{d.value=y.value=r.value='';update()});
