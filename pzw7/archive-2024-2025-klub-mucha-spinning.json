@@ -7571,6 +7571,138 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2025-06-27-national-mucha-mp-seniorzy",
+      "event_date": "2025-06-27",
+      "title": "Muchowe Mistrzostwa Polski Seniorów – Dunajec i Łopuszna (27–29.06.2025)",
+      "discipline": "Mucha",
+      "venue": "Rzeka Dunajec i staw w Łopusznej – Nowy Sącz",
+      "source_url": "https://gks.pzw.pl/uploaded_files/1751402264_1751366124seniorzy-mmp-2025-min.pdf",
+      "gp": false,
+      "note": "Start w drużynie Okręg Mazowiecki – WTP. To indywidualny wynik zawodnika Koła 7, nie drużynowa lokata Koła. Miejsca w turach odczytano z wiersza zawodnika w tabeli drużynowej, a sektory, punkty i lokatę końcową z klasyfikacji indywidualnej. Termin i łowiska potwierdza relacja GKS: https://gks.pzw.pl/szczegoly-artykulu/muchowe-mistrzostwa-polski-seniorow-i-juniorow-rz-dunajec-nowy-sacz-relacja_W0KSxMibRFJpGiQUccyL. Koło nr 7 w tym samym sezonie potwierdzają imienny protokół MO z czerwca i klasyfikacja roczna: https://ompzw.pl/files/filesfile/1/file-8783.pdf i https://ompzw.pl/files/filesfile/1/file-8833.pdf.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – reprezentant Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Suma punktów sektorowych",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "LUDWINIAK JAKUB",
+              "round_key": "overall",
+              "placing": 95,
+              "weight_g": null,
+              "points": 6150,
+              "point_label": "Punkty za ryby",
+              "note": "Protokół wyników: https://gks.pzw.pl/uploaded_files/1751402264_1751366124seniorzy-mmp-2025-min.pdf#page=23",
+              "cells": [
+                "95",
+                "Jakub Ludwiniak",
+                "6150",
+                "84,0",
+                "34,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – reprezentant Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Stanowisko",
+            "Punkty sektorowe",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "LUDWINIAK JAKUB",
+              "round_key": "T1",
+              "placing": 115,
+              "weight_g": null,
+              "points": 940,
+              "point_label": "Punkty za ryby",
+              "note": "Protokół wyników: https://gks.pzw.pl/uploaded_files/1751402264_1751366124seniorzy-mmp-2025-min.pdf#page=28",
+              "cells": [
+                "115",
+                "Jakub Ludwiniak",
+                "B-36",
+                "39,0",
+                "940"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – reprezentant Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Stanowisko",
+            "Punkty sektorowe",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "LUDWINIAK JAKUB",
+              "round_key": "T2",
+              "placing": 57,
+              "weight_g": null,
+              "points": 1120,
+              "point_label": "Punkty za ryby",
+              "note": "Protokół wyników: https://gks.pzw.pl/uploaded_files/1751402264_1751366124seniorzy-mmp-2025-min.pdf#page=28",
+              "cells": [
+                "57",
+                "Jakub Ludwiniak",
+                "C-39",
+                "19,0",
+                "1120"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 3 – reprezentant Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Stanowisko",
+            "Punkty sektorowe",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "LUDWINIAK JAKUB",
+              "round_key": "T3",
+              "placing": 76,
+              "weight_g": null,
+              "points": 4090,
+              "point_label": "Punkty za ryby",
+              "note": "Protokół wyników: https://gks.pzw.pl/uploaded_files/1751402264_1751366124seniorzy-mmp-2025-min.pdf#page=28",
+              "cells": [
+                "76",
+                "Jakub Ludwiniak",
+                "A-45",
+                "26,0",
+                "4090"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "san24Completion": {
