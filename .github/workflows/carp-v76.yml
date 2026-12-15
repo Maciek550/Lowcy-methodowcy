@@ -2382,7 +2382,7 @@ jobs:
           REMOTE
           base=https://carp-oclock.lowcymethodowcy.smallhost.pl
           while read -r sum file; do
-            actual=$(curl --retry 2 -fsS "$base/$file?v=75" | sha256sum | awk '{print $1}')
+            actual=$(curl --retry 2 -fsS "$base/$file?v=76" | sha256sum | awk '{print $1}')
             test "$actual" = "$sum"
             echo "HTTPS verified: $file"
           done < ../../new.sha
