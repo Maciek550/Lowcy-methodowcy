@@ -369,20 +369,32 @@ const verifiedCrews=[
  ['Daniel Sobczak','Adam Dąbrowski'],
  ['Paweł Kucharczuk','Sebastian Skwarski']
 ];
-function withTeamRoundPlaces(event){
- const ranks=teamRoundPlaces[event.id];
+// Individual all-sector round protocols, not their sector points or row numbers.
+const individualRoundPlaces={
+ 'archive-2015-05-08-national-spinning-gpp':[[null,null],[23,4900]],
+ 'archive-2015-06-20-national-spinning-gpp':[[60,1310],[43,1930]],
+ 'archive-2015-07-03-national-spinning-gpp':[[36,290],[56,290]],
+ 'archive-2015-08-08-national-spinning-gpp':[[null,null],[null,null]],
+ 'archive-2015-09-04-national-spinning-gpp':[[57,900],[20,1040]],
+ 'archive-2015-10-01-national-spinning-mp':[[null,0],[99,150],[104,110]]
+};
+function withVerifiedRoundPlaces(event){
+ const individual=individualRoundPlaces[event.id], ranks=individual??teamRoundPlaces[event.id];
  if(!ranks)return event;
  const assert=require('node:assert/strict');
  assert.equal(event.sections.length,ranks.length+1,event.id);
  return {...event,sections:event.sections.map((s,i)=>{
   if(!i)return s; // Final classification remains verbatim.
-  const rank=ranks[i-1],multi=Array.isArray(rank);
-  assert(!s.headers.includes('Miejsce')&&s.rows.length===(multi?4:2),event.id);
+  const rank=ranks[i-1],multi=!individual&&Array.isArray(rank);
+  assert(!s.headers.includes('Miejsce')&&s.rows.length===(individual?1:multi?4:2),event.id);
   const seen=new Set(),partnerIndex=s.headers.indexOf('Partner');
   return {...s,headers:['Miejsce',...s.headers],rows:s.rows.map(r=>{
    assert(r.round_key==='T'+i&&r.placing===null,event.id);
    let placing=rank;
-   if(multi){
+   if(individual){
+    assert(r.first_name==='Remigiusz'&&r.last_name==='Tyszkiewicz',event.id);
+    [placing]=rank;assert.equal(r.points,rank[1],event.id);
+   }else if(multi){
     const name=r.first_name+' '+r.last_name;
     const j=verifiedCrews.findIndex(names=>names.includes(name)&&names.find(n=>n!==name)===r.cells[partnerIndex]);
     assert(j>=0&&!seen.has(name),event.id);seen.add(name);
@@ -393,8 +405,8 @@ function withTeamRoundPlaces(event){
   })};
  })};
 }
-function applyTeamRoundPlaces(db,event){
- const complete=withTeamRoundPlaces(event);
+function applyVerifiedRoundPlaces(db,event){
+ const complete=withVerifiedRoundPlaces(event);
  if(complete===event)return 'not-required';
  const {id}=event,migration=id+'-verified-round-places-v1';
  const get=(q,...a)=>db.prepare(q).get(...a),all=(q,...a)=>db.prepare(q).all(...a),run=(q,...a)=>db.prepare(q).run(...a);
@@ -437,7 +449,7 @@ function applyTeamRoundPlaces(db,event){
 function expectedArchiveEvent(e){
  const full=[marine2013,darlowo2016,darlowek2015,wladyslawowo2015,darlowo2016autumn,zegrze2018october].find(x=>x.id===e.id);
  const open=require('./archive-2026-om-team.json').teamProjections[e.id];
- return full?{...e,sections:full.sections,open_sections:full.open_sections,completedMarineProtocol:true}:open?{...e,open_sections:open}:withTeamRoundPlaces(e);
+ return full?{...e,sections:full.sections,open_sections:full.open_sections,completedMarineProtocol:true}:open?{...e,open_sections:open}:withVerifiedRoundPlaces(e);
 }
 function completeWladyslawowo2013(db,store,e){
  const assert=require('node:assert/strict');
@@ -501,7 +513,7 @@ function apply2022to2025(db,store){
  const wladyslawowo2015status=completeMarineProtocol(db,store,a.events.find(e=>e.id===wladyslawowo2015.id),wladyslawowo2015,27);
  const darlowo2016autumnstatus=completeMarineProtocol(db,store,a.events.find(e=>e.id===darlowo2016autumn.id),darlowo2016autumn,27);
  const zegrze2018octoberstatus=completeMarineProtocol(db,store,a.events.find(e=>e.id===zegrze2018october.id),zegrze2018october,14);
- const roundPlaces=a.events.filter(e=>teamRoundPlaces[e.id]).map(e=>({id:e.id,status:applyTeamRoundPlaces(db,e)}));
+ const roundPlaces=a.events.filter(e=>teamRoundPlaces[e.id]||individualRoundPlaces[e.id]).map(e=>({id:e.id,status:applyVerifiedRoundPlaces(db,e)}));
  return {results,gp,roundPlaces,zegrze2018october:zegrze2018octoberstatus,wladyslawowo2013,wladyslawowo2015:wladyslawowo2015status,darlowo2016autumn:darlowo2016autumnstatus,darlowo2016:darlowo2016status,darlowek2015:darlowek2015status,...(marine2019?{marine2019}:{})};
 }
 module.exports={marine2013,zegrze2018october,wladyslawowo2015,darlowo2016autumn,darlowo2016,darlowek2015,expectedArchiveEvent,completeWladyslawowo2013,confirmedRows,sectionsWithConfirmedNames,addConfirmedNameResults,apply,applyMarine,applyGruntGP,applyPartialGP,applyWieliszew,apply2022to2025};
