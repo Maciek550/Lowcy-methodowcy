@@ -328,6 +328,12 @@ function completeMarineProtocol(db,store,e,protocol,expectedRows){
    run('INSERT INTO pzw7_archive_sections VALUES(?,?,?,?)',id,i,t.label,JSON.stringify(t.headers));
    for(const [j,r] of t.rows.entries()){
     const players=all('SELECT id FROM pzw7_players WHERE first_name=? AND last_name=?',r.first_name,r.last_name);
+    // Only a named, documented archival competitor may receive a new unlinked
+    // historical card; an existing name variant must still be reviewed.
+    if(!players.length&&protocol.verifiedNewProfiles?.some(([first,last])=>first===r.first_name&&last===r.last_name)&&
+       !all('SELECT 1 FROM pzw7_players WHERE last_name=? COLLATE NOCASE',r.last_name).length){
+      players.push(store.addPlayer({first_name:r.first_name,last_name:r.last_name,historical:true}));
+    }
     if(players.length!==1||r.cells.length!==t.headers.length)throw Error('marine-protocol-player-or-row-conflict');
     const pid=players[0].id;
     const existing=prior.find(x=>x.player_id===pid&&x.round_key===r.round_key);

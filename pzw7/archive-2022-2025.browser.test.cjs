@@ -50,7 +50,7 @@ for(let i=0;i<2;i++){
  assert.deepEqual(app.db.prepare('PRAGMA foreign_key_check').all(),[]);
  app.db.close();app=null;
 }
-app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,10262);
+app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,10271);
 assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rank_only_rows').get().n,48);
 assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results WHERE placing=20.5').get().n,5);
 assert.equal(app.db.prepare('PRAGMA foreign_key_check').all().length,0);
@@ -95,6 +95,22 @@ assert.deepEqual(lupawa23.rows.filter(r=>r.last_name==='Ołubiec').map(r=>[r.rou
 const sanSep23=await get('/api/results?event=archive-2023-09-15-okreg-mucha');
 assert.deepEqual(sanSep23.sections.map(s=>s.rows.length),[2,6,6,6]);
 assert.deepEqual(sanSep23.rows.filter(r=>r.last_name==='Tomiak').map(r=>[r.round_key,r.placing,r.historical_points]).sort(),[['T1',5,0],['T2',5,0],['overall',null,0]]);
+
+const omFlyGapRows=[
+ ['2024-06-23','Jarosław','Wierzbowski',[['overall',7,470]]],
+ ['2025-05-11','Jarosław','Wierzbowski',[['overall',8,140]]],
+ ['2025-05-11','Artur','Załuga',[['overall',null,0]]],
+ ['2025-06-19','Janusz','Jurak',[['T1',7,0],['T2',7,0],['T3',1,6540],['overall',15,6540]]],
+ ['2025-09-07','Artur','Załuga',[['overall',null,0]]],
+ ['2025-10-19','Dariusz','Sobiech',[['overall',null,0]]]
+];
+for(const [date,first,last,expected] of omFlyGapRows){
+ const v=await get('/api/results?event=archive-'+date+'-okreg-mucha');
+ assert.equal(v.event.scope,'district'); assert.equal(v.event.gp,0);
+ assert.deepEqual(v.rows.filter(r=>r.first_name===first&&r.last_name===last).map(r=>[r.round_key,r.placing,r.historical_points]).sort(),expected);
+}
+const sobiechCard=app.db.prepare("SELECT historical,account_id FROM pzw7_players WHERE first_name='Dariusz' AND last_name='Sobiech'").all();
+assert.equal(sobiechCard.length,1);assert.equal(sobiechCard[0].historical,1);assert.equal(sobiechCard[0].account_id,null);
 const float19=await get('/api/results?event=archive-2019-06-16-okreg-splawik-u20');
 assert.equal(float19.event.scope,'district');assert.equal(float19.event.gp,0);
 const facts19=new Map(float19.rows.map(r=>[r.round_key,[r.first_name,r.last_name,r.placing,r.weight_g,r.historical_points]]));
@@ -207,10 +223,10 @@ const juneLasomin25=await get('/api/results?event=archive-2025-06-07-lasomin-met
 assert.deepEqual(juneLasomin25.sections.map(x=>x.rows.length),[18,18,18]);
 assert.deepEqual(juneLasomin25.sections[2].rows.slice(0,3).map(r=>[r.placing,r.cells[1],r.cells[5]]),[[1,'Przemysław Kuligowski','64380'],[2,'Kacper Nalepa','60580'],[3,'Kamil Bieńczak','54210']]);
 const clubSan25=await get('/api/results?event=archive-2025-06-19-okreg-mucha');
-assert.equal(clubSan25.rows.length,24);
+assert.equal(clubSan25.rows.length,28);
 assert.deepEqual(clubSan25.sections[1].rows.map(r=>r.cells),[['1','Andrei Anpilau'],['2','Jakub Ludwiniak'],['3','Uladzimir Leuchyk'],['4','Janusz Jurak'],['5','Leszek Mularczyk'],['6','Mieszko Łabędziewski']]);
 const clubOrzyc25=await get('/api/results?event=archive-2025-05-11-okreg-mucha');
-assert.equal(clubOrzyc25.rows.length,5);
+assert.equal(clubOrzyc25.rows.length,7);
 assert.deepEqual(clubOrzyc25.sections[1].rows.map(r=>r.cells),[['1','Leszek Mularczyk'],['2','Uladzimir Leuchyk'],['3','Jarek Wierzbowski']]);
 const clubOrzyc24=await get('/api/results?event=archive-2024-04-28-orzyc-mucha-klub');
 assert.equal(clubOrzyc24.rows.length,3);assert.equal(clubOrzyc24.event.gp,1);
@@ -751,7 +767,7 @@ app.db.prepare('UPDATE pzw7_players SET active=0,historical=1 WHERE id=?').run(a
 assert.equal(fix(app.db),'corrected');assert.equal(fix(app.db),'corrected');
 assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_players WHERE id=?').get(alias).n,0);
 assert.equal(app.db.prepare('SELECT weight_g FROM pzw7_player_results WHERE player_id=? AND event_id=?').get(zid,ze).weight_g,750);
-assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,10262);
+assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,10271);
 assert.equal(app.db.prepare('PRAGMA foreign_key_check').all().length,0);
 // Administrator-approved identity pairs, no loss of results or source evidence.
 const names=require('./historical-events.cjs'),pairs=names.approvedNames;
@@ -781,7 +797,7 @@ app.db.prepare('DELETE FROM pzw7_player_results WHERE player_id=? AND event_id=?
 assert(names.correctApprovedNames(app.db).some(s=>s.alias==='Marek Srebrnik'&&s.status==='merged'));
 assert(!app.db.prepare('SELECT 1 FROM pzw7_players WHERE id=?').get(alt));
 assert.equal(app.db.prepare('SELECT source_name FROM pzw7_historical_result WHERE player_id=? AND event_id=? AND round_key=?').get(g,old.event_id,old.round_key).source_name,old.source_name);
-assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,10262);
+assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,10271);
 assert.equal(app.db.prepare('PRAGMA foreign_key_check').all().length,0);
 // 2014 GP from the official club archive; preserve missing positions and source values.
 for(const [disc,count] of [['Spławik',36],['Spinning',53],['Podlodowe',29],['Gruntowe',28]]){
@@ -1046,6 +1062,6 @@ assert.deepEqual(zeCheck.map(r=>[r.placing,JSON.parse(r.cells_json)[1]]),[[8,'Do
 
 assert.equal(app.db.prepare('SELECT placing FROM pzw7_player_results WHERE event_id=? AND player_id=?').get(corrected19.event.id,py19.player_id).placing,5);
 assert.equal(JSON.parse(app.db.prepare('SELECT cells_json FROM pzw7_archive_section_rows WHERE event_id=? AND player_id=?').get(corrected19.event.id,py19.player_id).cells_json)[0],'5');
-assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,10262);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rank_only_rows').get().n,48);
-console.log('PASS archive 9677 results, 939 GP rows, fractional ties, rank-only, Chromium and reimport');
+assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,10271);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rank_only_rows').get().n,48);
+console.log('PASS archive 9686 results, 939 GP rows, fractional ties, rank-only, Chromium and reimport');
 }finally{if(browser)await browser.close();if(app){if(app.server.listening)await new Promise(r=>app.server.close(r));try{app.db.close()}catch{}}fs.rmSync(dir,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exitCode=1});
