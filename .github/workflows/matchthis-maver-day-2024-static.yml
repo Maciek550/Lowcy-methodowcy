@@ -59,7 +59,7 @@ jobs:
           PY
           grep -q 'KOT BOGUMIŁ' /tmp/maver/export/t2.txt
           file /tmp/maver/export/t2.jpg | grep -q 'JPEG image data'
-      - name: Read-only guarded operator baseline, then MatchThis static release with rollback backup
+      - name: Read-only guarded operator baseline and portable MatchThis static release
         id: deploy
         env:
           SSH_PASSWORD: ${{ secrets.SMALL2_SSH_PASSWORD }}
