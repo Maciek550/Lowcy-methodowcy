@@ -1,0 +1,22 @@
+{
+  "archive-2022-04-02-wykrot-okreg-feeder": [
+    {
+      "label": "Klasyfikacja drużynowa – finał",
+      "headers": ["Miejsce","Drużyna","Tura I · waga [g]","Tura I · pkt sektorowe","Tura II · waga [g]","Tura II · pkt sektorowe","Waga [g]","Suma punktów sektorowych"],
+      "rows": [{"placing":12,"player_id":null,"cells":["12","Koło 7 Warszawa Ochota","820","19,0","670","22,5","1 490","41,5"]}],
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-6772.pdf#page=28"
+    },
+    {
+      "label": "Klasyfikacja drużynowa – tura I",
+      "headers": ["Miejsce","Drużyna","Waga [g]","Punkty sektorowe"],
+      "rows": [{"placing":10,"player_id":null,"cells":["10","Koło 7 Warszawa Ochota","820","19,0"]}],
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-6772.pdf#page=10"
+    },
+    {
+      "label": "Klasyfikacja drużynowa – tura II",
+      "headers": ["Miejsce","Drużyna","Waga [g]","Punkty sektorowe"],
+      "rows": [{"placing":12,"player_id":null,"cells":["12","Koło 7 Warszawa Ochota","670","22,5"]}],
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-6772.pdf#page=20"
+    }
+  ]
+}
