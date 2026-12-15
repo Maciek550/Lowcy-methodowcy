@@ -2917,6 +2917,1681 @@
           "source_url": "https://pzw7.ompzw.pl/news/zawody-towarzyskie-spinning-kontra-mucha-18-03-2023"
         }
       ]
+    },
+    {
+      "id": "archive-2024-04-13-spinning-kontra-mucha",
+      "event_date": "2024-04-13",
+      "title": "Towarzyskie zawody Spinning kontra mucha – Jeruzal (13.04.2024)",
+      "discipline": "Towarzyskie",
+      "venue": "Ranczo nad Stawem – Jeruzal",
+      "source_url": "https://pzw7.ompzw.pl/news/zawody-towarzyskie-spinning-kontra-mucha-2",
+      "gp": false,
+      "note": "17 zawodników, 663 ryby. Z kompletnych protokołów. Na 5. miejscu zachowano remis 49 ryb (relacja tekstowa opisuje pierwszego muszkarza jako szóstego). Wynik wszystkich łowiących metodą: spinning 408, mucha 255; w klasyfikacji drużynowej: 381 do 201. W protokole zapis „Leuchik Uladimir”; zastosowano uzgodnioną pisownię.",
+      "sections": [
+        {
+          "label": "Zawodnicy Koła nr 7 z podanym miejscem łącznym",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Koło",
+            "Drużyna",
+            "Metoda",
+            "Ryby [szt.]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Hubert",
+              "last_name": "Muszyński",
+              "placing": 1,
+              "weight_g": null,
+              "round_key": "overall",
+              "points": 95,
+              "point_label": "Punkty za ryby",
+              "source": "Hubert Muszyński",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/116/photo-286286.jpg",
+              "note": "Miejsce w klasyfikacji łącznej; punkty za liczbę ryb, nie waga ani punkty roczne.",
+              "cells": [
+                "1",
+                "Hubert Muszyński",
+                "7",
+                "Drużyna spinning",
+                "Spinning",
+                "95",
+                "95"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Anasik",
+              "placing": 2,
+              "weight_g": null,
+              "round_key": "overall",
+              "points": 80,
+              "point_label": "Punkty za ryby",
+              "source": "Piotr Anasik",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/116/photo-286286.jpg",
+              "note": "Miejsce w klasyfikacji łącznej; punkty za liczbę ryb, nie waga ani punkty roczne.",
+              "cells": [
+                "2",
+                "Piotr Anasik",
+                "7",
+                "Drużyna spinning",
+                "Spinning",
+                "80",
+                "80"
+              ]
+            },
+            {
+              "first_name": "Ernest",
+              "last_name": "Domagała",
+              "placing": 3,
+              "weight_g": null,
+              "round_key": "overall",
+              "points": 60,
+              "point_label": "Punkty za ryby",
+              "source": "Ernest Domagała",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/116/photo-286286.jpg",
+              "note": "Miejsce w klasyfikacji łącznej; punkty za liczbę ryb, nie waga ani punkty roczne.",
+              "cells": [
+                "3",
+                "Ernest Domagała",
+                "7",
+                "Drużyna spinning",
+                "Spinning",
+                "60",
+                "60"
+              ]
+            },
+            {
+              "first_name": "Artur",
+              "last_name": "Woźniak",
+              "placing": 4,
+              "weight_g": null,
+              "round_key": "overall",
+              "points": 57,
+              "point_label": "Punkty za ryby",
+              "source": "Artur Woźniak",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/116/photo-286286.jpg",
+              "note": "Miejsce w klasyfikacji łącznej; punkty za liczbę ryb, nie waga ani punkty roczne.",
+              "cells": [
+                "4",
+                "Artur Woźniak",
+                "7",
+                "Drużyna spinning",
+                "Spinning",
+                "57",
+                "57"
+              ]
+            },
+            {
+              "first_name": "Michał",
+              "last_name": "Kozłowski",
+              "placing": 5,
+              "weight_g": null,
+              "round_key": "overall",
+              "points": 49,
+              "point_label": "Punkty za ryby",
+              "source": "Michał Kozłowski",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/116/photo-286286.jpg",
+              "note": "Miejsce w klasyfikacji łącznej; punkty za liczbę ryb, nie waga ani punkty roczne.",
+              "cells": [
+                "5",
+                "Michał Kozłowski",
+                "7",
+                "Drużyna spinning",
+                "Spinning",
+                "49",
+                "49"
+              ]
+            },
+            {
+              "first_name": "Uladzimir",
+              "last_name": "Leuchyk",
+              "placing": 5,
+              "weight_g": null,
+              "round_key": "overall",
+              "points": 49,
+              "point_label": "Punkty za ryby",
+              "source": "Leuchik Uladimir",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/116/photo-286286.jpg",
+              "note": "Miejsce w klasyfikacji łącznej; punkty za liczbę ryb, nie waga ani punkty roczne.",
+              "cells": [
+                "5",
+                "Uladzimir Leuchyk",
+                "7",
+                "Drużyna mucha",
+                "Mucha",
+                "49",
+                "49"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "placing": 7,
+              "weight_g": null,
+              "round_key": "overall",
+              "points": 47,
+              "point_label": "Punkty za ryby",
+              "source": "Marek Krawiecki",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/116/photo-286286.jpg",
+              "note": "Miejsce w klasyfikacji łącznej; punkty za liczbę ryb, nie waga ani punkty roczne.",
+              "cells": [
+                "7",
+                "Marek Krawiecki",
+                "7",
+                "Drużyna mucha",
+                "Mucha",
+                "47",
+                "47"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Okolus",
+              "placing": 8,
+              "weight_g": null,
+              "round_key": "overall",
+              "points": 40,
+              "point_label": "Punkty za ryby",
+              "source": "Jan Okolus",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/116/photo-286286.jpg",
+              "note": "Miejsce w klasyfikacji łącznej; punkty za liczbę ryb, nie waga ani punkty roczne.",
+              "cells": [
+                "8",
+                "Jan Okolus",
+                "7",
+                "Drużyna spinning",
+                "Spinning",
+                "40",
+                "40"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Żebrowski",
+              "placing": 9,
+              "weight_g": null,
+              "round_key": "overall",
+              "points": 37,
+              "point_label": "Punkty za ryby",
+              "source": "Paweł Żebrowski",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/116/photo-286286.jpg",
+              "note": "Miejsce w klasyfikacji łącznej; punkty za liczbę ryb, nie waga ani punkty roczne.",
+              "cells": [
+                "9",
+                "Paweł Żebrowski",
+                "7",
+                "Drużyna mucha",
+                "Mucha",
+                "37",
+                "37"
+              ]
+            },
+            {
+              "first_name": "Ireneusz",
+              "last_name": "Jakubowski",
+              "placing": 13,
+              "weight_g": null,
+              "round_key": "overall",
+              "points": 20,
+              "point_label": "Punkty za ryby",
+              "source": "Ireneusz Jakubowski",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/116/photo-286286.jpg",
+              "note": "Miejsce w klasyfikacji łącznej; punkty za liczbę ryb, nie waga ani punkty roczne.",
+              "cells": [
+                "13",
+                "Ireneusz Jakubowski",
+                "7",
+                "Indywidualnie",
+                "Spinning",
+                "20",
+                "20"
+              ]
+            },
+            {
+              "first_name": "Artur",
+              "last_name": "Załuga",
+              "placing": 15,
+              "weight_g": null,
+              "round_key": "overall",
+              "points": 14,
+              "point_label": "Punkty za ryby",
+              "source": "Artur Załuga",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/116/photo-286286.jpg",
+              "note": "Miejsce w klasyfikacji łącznej; punkty za liczbę ryb, nie waga ani punkty roczne.",
+              "cells": [
+                "15",
+                "Artur Załuga",
+                "7",
+                "Indywidualnie",
+                "Mucha",
+                "14",
+                "14"
+              ]
+            },
+            {
+              "first_name": "Sławomir",
+              "last_name": "Tomiak",
+              "placing": 16,
+              "weight_g": null,
+              "round_key": "overall",
+              "points": 10,
+              "point_label": "Punkty za ryby",
+              "source": "Sławomir Tomiak",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/116/photo-286286.jpg",
+              "note": "Miejsce w klasyfikacji łącznej; punkty za liczbę ryb, nie waga ani punkty roczne.",
+              "cells": [
+                "16",
+                "Sławomir Tomiak",
+                "7",
+                "Drużyna mucha",
+                "Mucha",
+                "10",
+                "10"
+              ]
+            },
+            {
+              "first_name": "Leszek",
+              "last_name": "Tracz",
+              "placing": 17,
+              "weight_g": null,
+              "round_key": "overall",
+              "points": 7,
+              "point_label": "Punkty za ryby",
+              "source": "Leszek Tracz",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/116/photo-286286.jpg",
+              "note": "Miejsce w klasyfikacji łącznej; punkty za liczbę ryb, nie waga ani punkty roczne.",
+              "cells": [
+                "17",
+                "Leszek Tracz",
+                "7",
+                "Indywidualnie",
+                "Spinning",
+                "7",
+                "7"
+              ]
+            }
+          ]
+        }
+      ],
+      "open_sections": [
+        {
+          "label": "Klasyfikacja końcowa – wszyscy zawodnicy",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Koło",
+            "Drużyna",
+            "Metoda",
+            "Ryby [szt.]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Hubert Muszyński",
+                "7",
+                "Drużyna spinning",
+                "Spinning",
+                "95",
+                "95"
+              ]
+            },
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Piotr Anasik",
+                "7",
+                "Drużyna spinning",
+                "Spinning",
+                "80",
+                "80"
+              ]
+            },
+            {
+              "placing": 3,
+              "player_id": null,
+              "cells": [
+                "3",
+                "Ernest Domagała",
+                "7",
+                "Drużyna spinning",
+                "Spinning",
+                "60",
+                "60"
+              ]
+            },
+            {
+              "placing": 4,
+              "player_id": null,
+              "cells": [
+                "4",
+                "Artur Woźniak",
+                "7",
+                "Drużyna spinning",
+                "Spinning",
+                "57",
+                "57"
+              ]
+            },
+            {
+              "placing": 5,
+              "player_id": null,
+              "cells": [
+                "5",
+                "Michał Kozłowski",
+                "7",
+                "Drużyna spinning",
+                "Spinning",
+                "49",
+                "49"
+              ]
+            },
+            {
+              "placing": 5,
+              "player_id": null,
+              "cells": [
+                "5",
+                "Uladzimir Leuchyk",
+                "7",
+                "Drużyna mucha",
+                "Mucha",
+                "49",
+                "49"
+              ]
+            },
+            {
+              "placing": 7,
+              "player_id": null,
+              "cells": [
+                "7",
+                "Marek Krawiecki",
+                "7",
+                "Drużyna mucha",
+                "Mucha",
+                "47",
+                "47"
+              ]
+            },
+            {
+              "placing": 8,
+              "player_id": null,
+              "cells": [
+                "8",
+                "Jan Okolus",
+                "7",
+                "Drużyna spinning",
+                "Spinning",
+                "40",
+                "40"
+              ]
+            },
+            {
+              "placing": 9,
+              "player_id": null,
+              "cells": [
+                "9",
+                "Paweł Żebrowski",
+                "7",
+                "Drużyna mucha",
+                "Mucha",
+                "37",
+                "37"
+              ]
+            },
+            {
+              "placing": 10,
+              "player_id": null,
+              "cells": [
+                "10",
+                "Tobiasz Glinka",
+                "23",
+                "Drużyna mucha",
+                "Mucha",
+                "36",
+                "36"
+              ]
+            },
+            {
+              "placing": 11,
+              "player_id": null,
+              "cells": [
+                "11",
+                "Jan Żebrowski",
+                "—",
+                "Indywidualnie",
+                "Mucha",
+                "23",
+                "23"
+              ]
+            },
+            {
+              "placing": 12,
+              "player_id": null,
+              "cells": [
+                "12",
+                "Przemysław Bednarski",
+                "WTP",
+                "Drużyna mucha",
+                "Mucha",
+                "22",
+                "22"
+              ]
+            },
+            {
+              "placing": 13,
+              "player_id": null,
+              "cells": [
+                "13",
+                "Ireneusz Jakubowski",
+                "7",
+                "Indywidualnie",
+                "Spinning",
+                "20",
+                "20"
+              ]
+            },
+            {
+              "placing": 14,
+              "player_id": null,
+              "cells": [
+                "14",
+                "Aleksander Witut",
+                "—",
+                "Indywidualnie",
+                "Mucha",
+                "17",
+                "17"
+              ]
+            },
+            {
+              "placing": 15,
+              "player_id": null,
+              "cells": [
+                "15",
+                "Artur Załuga",
+                "7",
+                "Indywidualnie",
+                "Mucha",
+                "14",
+                "14"
+              ]
+            },
+            {
+              "placing": 16,
+              "player_id": null,
+              "cells": [
+                "16",
+                "Sławomir Tomiak",
+                "7",
+                "Drużyna mucha",
+                "Mucha",
+                "10",
+                "10"
+              ]
+            },
+            {
+              "placing": 17,
+              "player_id": null,
+              "cells": [
+                "17",
+                "Leszek Tracz",
+                "7",
+                "Indywidualnie",
+                "Spinning",
+                "7",
+                "7"
+              ]
+            }
+          ],
+          "source_url": "https://pzw7.ompzw.pl/photos/w800/newsphoto/116/photo-286286.jpg"
+        },
+        {
+          "label": "Spinning – klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce w metodzie",
+            "Zawodnik",
+            "Koło",
+            "Drużyna",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Hubert Muszyński",
+                "7",
+                "Drużyna spinning",
+                "95"
+              ]
+            },
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Piotr Anasik",
+                "7",
+                "Drużyna spinning",
+                "80"
+              ]
+            },
+            {
+              "placing": 3,
+              "player_id": null,
+              "cells": [
+                "3",
+                "Ernest Domagała",
+                "7",
+                "Drużyna spinning",
+                "60"
+              ]
+            },
+            {
+              "placing": 4,
+              "player_id": null,
+              "cells": [
+                "4",
+                "Artur Woźniak",
+                "7",
+                "Drużyna spinning",
+                "57"
+              ]
+            },
+            {
+              "placing": 5,
+              "player_id": null,
+              "cells": [
+                "5",
+                "Michał Kozłowski",
+                "7",
+                "Drużyna spinning",
+                "49"
+              ]
+            },
+            {
+              "placing": 6,
+              "player_id": null,
+              "cells": [
+                "6",
+                "Jan Okolus",
+                "7",
+                "Drużyna spinning",
+                "40"
+              ]
+            },
+            {
+              "placing": 7,
+              "player_id": null,
+              "cells": [
+                "7",
+                "Ireneusz Jakubowski",
+                "7",
+                "Indywidualnie",
+                "20"
+              ]
+            },
+            {
+              "placing": 8,
+              "player_id": null,
+              "cells": [
+                "8",
+                "Leszek Tracz",
+                "7",
+                "Indywidualnie",
+                "7"
+              ]
+            }
+          ],
+          "source_url": "https://pzw7.ompzw.pl/photos/w800/newsphoto/116/photo-286287.jpg"
+        },
+        {
+          "label": "Mucha – klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce w metodzie",
+            "Zawodnik",
+            "Koło",
+            "Drużyna",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Uladzimir Leuchyk",
+                "7",
+                "Drużyna mucha",
+                "49"
+              ]
+            },
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Marek Krawiecki",
+                "7",
+                "Drużyna mucha",
+                "47"
+              ]
+            },
+            {
+              "placing": 3,
+              "player_id": null,
+              "cells": [
+                "3",
+                "Paweł Żebrowski",
+                "7",
+                "Drużyna mucha",
+                "37"
+              ]
+            },
+            {
+              "placing": 4,
+              "player_id": null,
+              "cells": [
+                "4",
+                "Tobiasz Glinka",
+                "23",
+                "Drużyna mucha",
+                "36"
+              ]
+            },
+            {
+              "placing": 5,
+              "player_id": null,
+              "cells": [
+                "5",
+                "Jan Żebrowski",
+                "—",
+                "Indywidualnie",
+                "23"
+              ]
+            },
+            {
+              "placing": 6,
+              "player_id": null,
+              "cells": [
+                "6",
+                "Przemysław Bednarski",
+                "WTP",
+                "Drużyna mucha",
+                "22"
+              ]
+            },
+            {
+              "placing": 7,
+              "player_id": null,
+              "cells": [
+                "7",
+                "Aleksander Witut",
+                "—",
+                "Indywidualnie",
+                "17"
+              ]
+            },
+            {
+              "placing": 8,
+              "player_id": null,
+              "cells": [
+                "8",
+                "Artur Załuga",
+                "7",
+                "Indywidualnie",
+                "14"
+              ]
+            },
+            {
+              "placing": 9,
+              "player_id": null,
+              "cells": [
+                "9",
+                "Sławomir Tomiak",
+                "7",
+                "Drużyna mucha",
+                "10"
+              ]
+            }
+          ],
+          "source_url": "https://pzw7.ompzw.pl/photos/w800/newsphoto/116/photo-286287.jpg"
+        },
+        {
+          "label": "Klasyfikacja drużynowa",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Spinning",
+                "381"
+              ]
+            },
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Mucha",
+                "201"
+              ]
+            }
+          ],
+          "source_url": "https://pzw7.ompzw.pl/photos/w800/newsphoto/116/photo-286286.jpg"
+        }
+      ]
+    },
+    {
+      "id": "archive-2024-11-23-spinning-kontra-mucha",
+      "event_date": "2024-11-23",
+      "title": "Towarzyskie zawody Spinning kontra mucha – Jeruzal (23.11.2024)",
+      "discipline": "Towarzyskie",
+      "venue": "Ranczo nad Stawem – Jeruzal",
+      "source_url": "https://pzw7.ompzw.pl/news/zawody-spinning-kontra-mucha-23-11-2024",
+      "gp": false,
+      "note": "17 zawodników, 222 ryby. W klasyfikacji generalnej zachowano tylko miejsca wpisane w protokole; pozostałe pola są puste w źródle. Miejsca w metodach i drużynach podano osobno. Wszystkie ryby według metod: spinning 125, mucha 97; drużyny: 90, 78 i 38. Zapis „Anppilau” ujednolicono według potwierdzonej pisowni.",
+      "sections": [
+        {
+          "label": "Zawodnicy Koła nr 7 z podanym miejscem łącznym",
+          "headers": [
+            "Miejsce w klasyfikacji łącznej",
+            "Zawodnik",
+            "Koło",
+            "Drużyna",
+            "Metoda",
+            "Ryby [szt.]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Paweł",
+              "last_name": "Żebrowski",
+              "placing": 1,
+              "weight_g": null,
+              "round_key": "overall",
+              "points": 35,
+              "point_label": "Punkty za ryby",
+              "source": "Paweł Żebrowski",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/125/photo-301797.jpg",
+              "note": "Miejsce w klasyfikacji łącznej; punkty za liczbę ryb, nie waga ani punkty roczne.",
+              "cells": [
+                "1",
+                "Paweł Żebrowski",
+                "7",
+                "WTP – mucha",
+                "Mucha",
+                "35",
+                "35"
+              ]
+            },
+            {
+              "first_name": "Przemysław",
+              "last_name": "Bednarski",
+              "placing": 2,
+              "weight_g": null,
+              "round_key": "overall",
+              "points": 20,
+              "point_label": "Punkty za ryby",
+              "source": "Przemysław Bednarski",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/125/photo-301797.jpg",
+              "note": "Miejsce w klasyfikacji łącznej; punkty za liczbę ryb, nie waga ani punkty roczne.",
+              "cells": [
+                "2",
+                "Przemysław Bednarski",
+                "7",
+                "WTP – mucha",
+                "Mucha",
+                "20",
+                "20"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "placing": 3,
+              "weight_g": null,
+              "round_key": "overall",
+              "points": 19,
+              "point_label": "Punkty za ryby",
+              "source": "Marek Krawiecki",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/125/photo-301797.jpg",
+              "note": "Miejsce w klasyfikacji łącznej; punkty za liczbę ryb, nie waga ani punkty roczne.",
+              "cells": [
+                "3",
+                "Marek Krawiecki",
+                "7",
+                "WTP – mucha",
+                "Mucha",
+                "19",
+                "19"
+              ]
+            },
+            {
+              "first_name": "Henryk",
+              "last_name": "Lipski",
+              "placing": 3,
+              "weight_g": null,
+              "round_key": "overall",
+              "points": 19,
+              "point_label": "Punkty za ryby",
+              "source": "Henryk Lipski",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/125/photo-301797.jpg",
+              "note": "Miejsce w klasyfikacji łącznej; punkty za liczbę ryb, nie waga ani punkty roczne.",
+              "cells": [
+                "3",
+                "Henryk Lipski",
+                "7",
+                "K7 – spinning",
+                "Spinning",
+                "19",
+                "19"
+              ]
+            }
+          ]
+        }
+      ],
+      "open_sections": [
+        {
+          "label": "Klasyfikacja łączna – wszyscy zawodnicy, miejsca według protokołu",
+          "headers": [
+            "Miejsce w klasyfikacji łącznej",
+            "Zawodnik",
+            "Koło",
+            "Drużyna",
+            "Metoda",
+            "Ryby [szt.]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Paweł Żebrowski",
+                "7",
+                "WTP – mucha",
+                "Mucha",
+                "35",
+                "35"
+              ]
+            },
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Przemysław Bednarski",
+                "7",
+                "WTP – mucha",
+                "Mucha",
+                "20",
+                "20"
+              ]
+            },
+            {
+              "placing": 3,
+              "player_id": null,
+              "cells": [
+                "3",
+                "Marek Krawiecki",
+                "7",
+                "WTP – mucha",
+                "Mucha",
+                "19",
+                "19"
+              ]
+            },
+            {
+              "placing": 3,
+              "player_id": null,
+              "cells": [
+                "3",
+                "Henryk Lipski",
+                "7",
+                "K7 – spinning",
+                "Spinning",
+                "19",
+                "19"
+              ]
+            },
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "—",
+                "Piotr Anasik",
+                "7",
+                "K7 – spinning",
+                "Spinning",
+                "16",
+                "16"
+              ]
+            },
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "—",
+                "Andrei Anpilau",
+                "7",
+                "WTP – spinning",
+                "Spinning",
+                "16",
+                "16"
+              ]
+            },
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "—",
+                "Ernest Domagała",
+                "7",
+                "K7 – spinning",
+                "Spinning",
+                "16",
+                "16"
+              ]
+            },
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "—",
+                "Hubert Muszyński",
+                "7",
+                "K7 – spinning",
+                "Spinning",
+                "16",
+                "16"
+              ]
+            },
+            {
+              "placing": 4,
+              "player_id": null,
+              "cells": [
+                "4",
+                "Grzegorz Zając",
+                "23",
+                "WTP – spinning",
+                "Spinning",
+                "16",
+                "16"
+              ]
+            },
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "—",
+                "Sławomir Tomiak",
+                "7",
+                "WTP – mucha",
+                "Mucha",
+                "11",
+                "11"
+              ]
+            },
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "—",
+                "Jan Okolus",
+                "7",
+                "K7 – spinning",
+                "Spinning",
+                "11",
+                "11"
+              ]
+            },
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "—",
+                "Wojciech Sieczych",
+                "32",
+                "Indywidualnie",
+                "Spinning",
+                "9",
+                "9"
+              ]
+            },
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "—",
+                "Marek Korbacz",
+                "4",
+                "Indywidualnie",
+                "Mucha",
+                "7",
+                "7"
+              ]
+            },
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "—",
+                "Tadeusz Mikołajuk",
+                "4",
+                "WTP – mucha",
+                "Mucha",
+                "5",
+                "5"
+              ]
+            },
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "—",
+                "Jarosław Wierzbowski",
+                "7",
+                "WTP – spinning",
+                "Spinning",
+                "3",
+                "3"
+              ]
+            },
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "—",
+                "Łukasz Janczak",
+                "6",
+                "WTP – spinning",
+                "Spinning",
+                "2",
+                "2"
+              ]
+            },
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "—",
+                "Piotr Janczak",
+                "39",
+                "WTP – spinning",
+                "Spinning",
+                "1",
+                "1"
+              ]
+            }
+          ],
+          "source_url": "https://pzw7.ompzw.pl/photos/w800/newsphoto/125/photo-301797.jpg"
+        },
+        {
+          "label": "Spinning – klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce w metodzie",
+            "Zawodnik",
+            "Koło",
+            "Drużyna",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Henryk Lipski",
+                "7",
+                "K7 – spinning",
+                "19"
+              ]
+            },
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Piotr Anasik",
+                "7",
+                "K7 – spinning",
+                "16"
+              ]
+            },
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Andrei Anpilau",
+                "7",
+                "WTP – spinning",
+                "16"
+              ]
+            },
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Ernest Domagała",
+                "7",
+                "K7 – spinning",
+                "16"
+              ]
+            },
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Hubert Muszyński",
+                "7",
+                "K7 – spinning",
+                "16"
+              ]
+            },
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Grzegorz Zając",
+                "23",
+                "WTP – spinning",
+                "16"
+              ]
+            },
+            {
+              "placing": 7,
+              "player_id": null,
+              "cells": [
+                "7",
+                "Jan Okolus",
+                "7",
+                "K7 – spinning",
+                "11"
+              ]
+            },
+            {
+              "placing": 8,
+              "player_id": null,
+              "cells": [
+                "8",
+                "Wojciech Sieczych",
+                "32",
+                "Indywidualnie",
+                "9"
+              ]
+            },
+            {
+              "placing": 9,
+              "player_id": null,
+              "cells": [
+                "9",
+                "Jarosław Wierzbowski",
+                "7",
+                "WTP – spinning",
+                "3"
+              ]
+            },
+            {
+              "placing": 10,
+              "player_id": null,
+              "cells": [
+                "10",
+                "Łukasz Janczak",
+                "6",
+                "WTP – spinning",
+                "2"
+              ]
+            },
+            {
+              "placing": 11,
+              "player_id": null,
+              "cells": [
+                "11",
+                "Piotr Janczak",
+                "39",
+                "WTP – spinning",
+                "1"
+              ]
+            }
+          ],
+          "source_url": "https://pzw7.ompzw.pl/photos/w800/newsphoto/125/photo-301797.jpg"
+        },
+        {
+          "label": "Mucha – klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce w metodzie",
+            "Zawodnik",
+            "Koło",
+            "Drużyna",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Paweł Żebrowski",
+                "7",
+                "WTP – mucha",
+                "35"
+              ]
+            },
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Przemysław Bednarski",
+                "7",
+                "WTP – mucha",
+                "20"
+              ]
+            },
+            {
+              "placing": 3,
+              "player_id": null,
+              "cells": [
+                "3",
+                "Marek Krawiecki",
+                "7",
+                "WTP – mucha",
+                "19"
+              ]
+            },
+            {
+              "placing": 4,
+              "player_id": null,
+              "cells": [
+                "4",
+                "Sławomir Tomiak",
+                "7",
+                "WTP – mucha",
+                "11"
+              ]
+            },
+            {
+              "placing": 5,
+              "player_id": null,
+              "cells": [
+                "5",
+                "Marek Korbacz",
+                "4",
+                "Indywidualnie",
+                "7"
+              ]
+            },
+            {
+              "placing": 6,
+              "player_id": null,
+              "cells": [
+                "6",
+                "Tadeusz Mikołajuk",
+                "4",
+                "WTP – mucha",
+                "5"
+              ]
+            }
+          ],
+          "source_url": "https://pzw7.ompzw.pl/photos/w800/newsphoto/125/photo-301797.jpg"
+        },
+        {
+          "label": "Klasyfikacja drużynowa",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "WTP – mucha",
+                "90"
+              ]
+            },
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "K7 – spinning",
+                "78"
+              ]
+            },
+            {
+              "placing": 3,
+              "player_id": null,
+              "cells": [
+                "3",
+                "WTP – spinning",
+                "38"
+              ]
+            }
+          ],
+          "source_url": "https://pzw7.ompzw.pl/photos/w800/newsphoto/125/photo-301797.jpg"
+        },
+        {
+          "label": "K7 – spinning – miejsca w drużynie",
+          "headers": [
+            "Miejsce w drużynie",
+            "Zawodnik",
+            "Koło",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Henryk Lipski",
+                "7",
+                "19"
+              ]
+            },
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Hubert Muszyński",
+                "7",
+                "16"
+              ]
+            },
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Piotr Anasik",
+                "7",
+                "16"
+              ]
+            },
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Ernest Domagała",
+                "7",
+                "16"
+              ]
+            },
+            {
+              "placing": 5,
+              "player_id": null,
+              "cells": [
+                "5",
+                "Jan Okolus",
+                "7",
+                "11"
+              ]
+            }
+          ],
+          "source_url": "https://pzw7.ompzw.pl/photos/w800/newsphoto/125/photo-301798.jpg"
+        },
+        {
+          "label": "WTP – mucha – miejsca w drużynie",
+          "headers": [
+            "Miejsce w drużynie",
+            "Zawodnik",
+            "Koło",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Paweł Żebrowski",
+                "7",
+                "35"
+              ]
+            },
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Przemysław Bednarski",
+                "7",
+                "20"
+              ]
+            },
+            {
+              "placing": 3,
+              "player_id": null,
+              "cells": [
+                "3",
+                "Marek Krawiecki",
+                "7",
+                "19"
+              ]
+            },
+            {
+              "placing": 4,
+              "player_id": null,
+              "cells": [
+                "4",
+                "Sławomir Tomiak",
+                "7",
+                "11"
+              ]
+            },
+            {
+              "placing": 5,
+              "player_id": null,
+              "cells": [
+                "5",
+                "Tadeusz Mikołajuk",
+                "4",
+                "5"
+              ]
+            }
+          ],
+          "source_url": "https://pzw7.ompzw.pl/photos/w800/newsphoto/125/photo-301798.jpg"
+        },
+        {
+          "label": "WTP – spinning – miejsca w drużynie",
+          "headers": [
+            "Miejsce w drużynie",
+            "Zawodnik",
+            "Koło",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Andrei Anpilau",
+                "7",
+                "16"
+              ]
+            },
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Grzegorz Zając",
+                "23",
+                "16"
+              ]
+            },
+            {
+              "placing": 3,
+              "player_id": null,
+              "cells": [
+                "3",
+                "Jarosław Wierzbowski",
+                "7",
+                "3"
+              ]
+            },
+            {
+              "placing": 4,
+              "player_id": null,
+              "cells": [
+                "4",
+                "Łukasz Janczak",
+                "6",
+                "2"
+              ]
+            },
+            {
+              "placing": 5,
+              "player_id": null,
+              "cells": [
+                "5",
+                "Piotr Janczak",
+                "39",
+                "1"
+              ]
+            }
+          ],
+          "source_url": "https://pzw7.ompzw.pl/photos/w800/newsphoto/125/photo-301798.jpg"
+        }
+      ]
     }
-  ]
+  ],
+  "san24Completion": {
+    "id": "archive-2024-05-30-san-mk",
+    "event_date": "2024-05-30",
+    "title": "Muchowe Mistrzostwa Koła – San (30.05–02.06.2024)",
+    "discipline": "Mucha",
+    "venue": "San",
+    "gp": false,
+    "source_url": "https://pzw7.ompzw.pl/news/mistrzostwa-kola-w-wedkarstwie-muchowym",
+    "note": "Mistrzostwa Koła na Sanie i Myczkowcach, 9 startujących. Relacja Koła podaje miejsca 1–6 oraz cztery tury, bez oddzielnych klubowych protokołów tur i punktów. Nie mieszano z wynikami Okręgu ani z klasyfikacją GPx.",
+    "sections": [
+      {
+        "label": "Mistrzostwa Koła nr 7 – opublikowane miejsca",
+        "headers": [
+          "Miejsce",
+          "Zawodnik"
+        ],
+        "rows": [
+          {
+            "first_name": "Jakub",
+            "last_name": "Ludwiniak",
+            "source": "Jakub Ludwiniak",
+            "round_key": "overall",
+            "placing": 1,
+            "weight_g": null,
+            "points": null,
+            "point_label": null,
+            "note": "",
+            "cells": [
+              "1",
+              "Jakub Ludwiniak"
+            ]
+          },
+          {
+            "first_name": "Przemysław",
+            "last_name": "Bednarski",
+            "source": "Przemysław Bednarski",
+            "round_key": "overall",
+            "placing": 2,
+            "weight_g": null,
+            "points": null,
+            "point_label": null,
+            "note": "",
+            "cells": [
+              "2",
+              "Przemysław Bednarski"
+            ]
+          },
+          {
+            "first_name": "Uladzimir",
+            "last_name": "Leuchyk",
+            "source": "Uladzimir Leuchyk",
+            "round_key": "overall",
+            "placing": 3,
+            "weight_g": null,
+            "points": null,
+            "point_label": null,
+            "note": "",
+            "cells": [
+              "3",
+              "Uladzimir Leuchyk"
+            ]
+          },
+          {
+            "first_name": "Jarosław",
+            "last_name": "Wierzbowski",
+            "placing": 4,
+            "weight_g": null,
+            "round_key": "overall",
+            "points": null,
+            "point_label": null,
+            "source": "Jarosław Wierzbowski",
+            "note": "",
+            "cells": [
+              "4",
+              "Jarosław Wierzbowski"
+            ]
+          },
+          {
+            "first_name": "Sławomir",
+            "last_name": "Tomiak",
+            "placing": 5,
+            "weight_g": null,
+            "round_key": "overall",
+            "points": null,
+            "point_label": null,
+            "source": "Sławomir Tomiak",
+            "note": "",
+            "cells": [
+              "5",
+              "Sławomir Tomiak"
+            ]
+          },
+          {
+            "first_name": "Andrei",
+            "last_name": "Anpilau",
+            "placing": 6,
+            "weight_g": null,
+            "round_key": "overall",
+            "points": null,
+            "point_label": null,
+            "source": "Andrei Anppilau",
+            "note": "",
+            "cells": [
+              "6",
+              "Andrei Anpilau"
+            ]
+          }
+        ]
+      }
+    ]
+  }
 }

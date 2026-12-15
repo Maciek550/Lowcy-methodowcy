@@ -922,6 +922,62 @@
         }
       ],
       "source_url": "https://ompzw.pl/files/filesfile/1/file-8832.pdf#page=2"
+    },
+    {
+      "label": "GPx Koła nr 7 – opublikowane miejsca (Wda, 8–11.11.2025)",
+      "headers": [
+        "Miejsce w Kole",
+        "Zawodnik",
+        "Uwagi"
+      ],
+      "rows": [
+        {
+          "placing": 1,
+          "player_id": null,
+          "cells": [
+            "1",
+            "Robert Mularczyk",
+            "—"
+          ]
+        },
+        {
+          "placing": 2,
+          "player_id": null,
+          "cells": [
+            "2",
+            "Uladzimir Leuchyk",
+            "—"
+          ]
+        },
+        {
+          "placing": 3,
+          "player_id": null,
+          "cells": [
+            "3",
+            "Andrei Anpilau",
+            "Puchar Prezesa za największą rybę, 43 cm"
+          ]
+        },
+        {
+          "placing": 4,
+          "player_id": null,
+          "cells": [
+            "4",
+            "Marek Krawiecki",
+            "—"
+          ]
+        },
+        {
+          "placing": 5,
+          "player_id": null,
+          "cells": [
+            "5",
+            "Mieszko Łabędziewski",
+            "—"
+          ]
+        }
+      ],
+      "source_url": "https://pzw7.ompzw.pl/news/gpx-muchowe-8-11-listopada-wda"
     }
   ]
 }
