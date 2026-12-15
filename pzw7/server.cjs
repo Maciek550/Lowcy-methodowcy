@@ -198,6 +198,7 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
   if(modernArchiveStatus?.wladyslawowo2013==='installed')openClubResults.set(archiveNext.marine2013.id,archiveNext.marine2013.open_sections);
   if(modernArchiveStatus?.darlowo2016==='installed')openClubResults.set(archiveNext.darlowo2016.id,archiveNext.darlowo2016.open_sections);
   if(modernArchiveStatus?.darlowek2015==='installed')openClubResults.set(archiveNext.darlowek2015.id,archiveNext.darlowek2015.open_sections);
+  for(const key of ['wladyslawowo2015','darlowo2016autumn'])if(modernArchiveStatus?.[key]==='installed')openClubResults.set(archiveNext[key].id,archiveNext[key].open_sections);
   function publicResult(id){
     const e=event(id);if(e.status!=='finished')fail('Wyniki nie są opublikowane.',404);
     const linkedSections=historicalEvents.sections(db,id);
