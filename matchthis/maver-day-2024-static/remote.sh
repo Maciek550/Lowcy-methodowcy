@@ -28,7 +28,7 @@ pristine(){
  test "$(grep -Fc 'mt95-sedzia.php' "$web/panel.php")" = 1
  for p in "$web/$static" "$web/role-pages/$permit" "$web/role-pages/$judge"; do test ! -e "$p" && test ! -L "$p"; done
 }
-safe_replace(){ local local_from="$1"; local local_to="$2"; local t; t=$(mktemp "${local_to}.maver.XXXXXX"); cp -p -- "$local_from" "$t"; mv -fT -- "$t" "$local_to";}
+safe_replace(){ local local_from="$1"; local local_to="$2"; local t; test ! -d "$local_to" && test ! -L "$local_to"; t=$(mktemp "${local_to}.maver.XXXXXX"); cp -p "$local_from" "$t"; mv -f "$t" "$local_to";}
 read_only_hashes(){ printf '%s\n%s\n' "$(hash "$state")" "$(hash "$draw")"; }
 full_rollback(){
  local stored new_index new_panel current_index current_panel p expected
@@ -66,8 +66,8 @@ case "$mode" in
   mkdir -m 700 -- previous
   cp -p "$web/index.html" "$web/panel.php" previous/
   read_only_hashes > private-baseline.sha256
+  cp -p previous/panel.php panel.next
   sed -e 's/mt95-admin.php/mt95-maver-admin.php/' -e 's/mt95-sedzia.php/mt95-maver-sedzia.php/' previous/panel.php > panel.next
-  chmod --reference=previous/panel.php panel.next
   { echo '<?php if (!defined("MATCHTHIS_AUTHED")) {http_response_code(404);exit;} ?>';cat MatchThis_MT-95.html; } > "$permit"
   { echo '<?php if (!defined("MATCHTHIS_AUTHED")) {http_response_code(404);exit;} ?>';cat MatchThis_MT-95_SEDZIA.html; } > "$judge"
   chmod 644 "$permit" "$judge"
