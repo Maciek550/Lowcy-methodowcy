@@ -797,7 +797,11 @@ function applyVerifiedFly2013DistrictSchedule(db,e){
  db.exec('BEGIN IMMEDIATE');
  try{
   const header=get('SELECT e.id,e.title,e.event_date,e.discipline,m.venue,m.source_url,m.notes,s.scope FROM pzw7_player_events e JOIN pzw7_event_meta m ON e.id=m.event_id LEFT JOIN pzw7_event_scope s ON e.id=s.event_id WHERE e.id=?',id);
-  if(header?.event_date===patch.event_date&&header.title===patch.title&&header.notes===patch.note){db.exec('COMMIT');return 'installed';}
+  if(header?.event_date===patch.event_date&&header.title===patch.title&&header.venue===patch.venue&&header.source_url===e.source_url){
+   if(header.notes===patch.note.replace('file-3642.pdf#page=56','file-3642.pdf#page=57'))run('UPDATE pzw7_event_meta SET notes=? WHERE event_id=?',patch.note,id);
+   else if(header.notes!==patch.note)throw Error('fly-2013-district-event-conflict');
+   db.exec('COMMIT');return 'installed';
+  }
   if(!header||header.title!==e.title||header.event_date!==e.event_date||header.discipline!==e.discipline||header.venue!==e.venue||
     header.source_url!==e.source_url||header.notes!==e.note||
     get('SELECT 1 FROM pzw7_player_events WHERE id<>? AND event_date=? AND discipline=?',id,patch.event_date,e.discipline))
