@@ -855,6 +855,9 @@ assert.equal(marineDarlowko13.rows.length,18);
 assert.deepEqual(marineDarlowko13.sections[0].rows.map(r=>[r.placing,r.cells[1],r.cells[15],r.cells[16]]),[[2,'Koło 7 Warszawa Ochota I','2 338','35'],[6,'Koło 7 Warszawa Ochota II','1 596','58']]);
 const marineSeason13=await get('/api/results?event=archive-2013-okreg-darlowko-morskie-gpx-roczna');
 assert.equal(marineSeason13.rows.length,12);
+assert.deepEqual(marineSeason13.rows.filter(r=>r.round_key==='overall').map(r=>[r.placing,r.historical_points,r.sector_points,r.weight_g]),[[5,2074,20,null],[9,1775,23,null],[10,2230,25,null],[11,3001,27,null],[16,null,null,null],[22,2193,40,null]]);
+assert(marineSeason13.event.notes.includes('16. miejsce')&&marineSeason13.event.notes.includes('15. miejsce'));
+
 assert.equal(marineSeason13.rows.find(r=>r.round_key==='overall'&&r.last_name==='Dorant').placing,16);
 assert.deepEqual(marineSeason13.sections[0].rows.map(r=>[r.placing,r.cells[1],r.cells[4],r.cells[5]]),[[3,'Koło 7 Warszawa Ochota I','6 744','79,0'],[4,'Koło 7 Warszawa Ochota II','6 198','88,0']]);
 const april16=await get('/api/results?event=archive-2016-04-08-darlowo-okreg-morskie-mo');

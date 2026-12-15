@@ -700,7 +700,67 @@ function linkLipkaArchive(db,store){
  }
 }
 
+const seasonMarine13='archive-2013-okreg-darlowko-morskie-gpx-roczna';
+const seasonMarine13PDF='https://ompzw.pl/files/filesfile/1/file-898.pdf#page=1';
+const seasonMarine13OriginalNote='Lokaty roczne i składy drużyn zgodne z relacją Koła; niezależne od klasyfikacji samych zawodów w Darłówku.';
+const seasonMarine13Note=seasonMarine13OriginalNote+' Pięć zgodnych miejsc uzupełniono o dane z protokołu Okręgu: '+seasonMarine13PDF+'. Relacja Koła podaje 16. miejsce Jacka Doranta, a protokół Okręgu 15. miejsce. Do wyjaśnienia pozostawiono cytowane wcześniej miejsce bez przypisywania dodatkowych statystyk.';
+const seasonMarine13Headers=['Miejsce','Zawodnik','Drużyna','Ryby [szt.]','Łączna długość [cm]','Najdłuższa ryba [cm]','Punkty za ryby','Suma miejsc sektorowych'];
+// Full name and existing rank must both match; native measures are centimeters and points, not weight.
+const seasonMarine13Data=[
+ ['Piotr','Kozak',5,'I','39','1 684','54,2','2 074','20,0'],
+ ['Piotr','Nowakowski',9,'II','33','1 445','54,7','1 775','23,0'],
+ ['Bartłomiej','Szostakiewicz',10,'II','41','1 820','58,2','2 230','25,0'],
+ ['Michejasz','Kujanek',11,'I','56','2 441','54,3','3 001','27,0'],
+ ['Paweł','Zdanewicz',22,'II','41','1 783','50,2','2 193','40,0']
+];
+function seasonMarine13Sections(base){
+ const [annual,...rest]=base.sections;
+ const rows=annual.rows.map(r=>{
+  const [first,last,rank,team,...stats]=seasonMarine13Data.find(x=>r.first_name===x[0]&&r.last_name===x[1]&&r.placing===x[2])??[];
+  if(!first)return {...r,cells:[...r.cells,'','','','','','']};
+  const cells=[...r.cells,'Koło 7 Warszawa Ochota '+team,...stats];
+  return {...r,cells,source_ref:seasonMarine13PDF,points:Number(stats[3].replace(/ /g,'')),point_label:'Punkty za ryby',sector_points:Number(stats[4].replace(',','.')),note:'Dane roczne z protokołu Okręgu, bez przeliczania. Długości są w centymetrach.'};
+ });
+ return [{...annual,headers:seasonMarine13Headers,rows},...rest];
+}
+function enrichSeasonMarine13(db,base){
+ const get=(q,...a)=>db.prepare(q).get(...a),all=(q,...a)=>db.prepare(q).all(...a),run=(q,...a)=>db.prepare(q).run(...a);
+ const id=seasonMarine13,migration=id+'-verified-statistics-20261215-v1';
+ db.exec('BEGIN IMMEDIATE');
+ try {
+  if(get('SELECT 1 FROM pzw7_archive_migrations WHERE id=?',migration)){db.exec('COMMIT');return 'installed';}
+  const meta=get('SELECT source_url,notes,gp FROM pzw7_event_meta WHERE event_id=?',id);
+  const old=base.sections[0],planned=seasonMarine13Sections(base)[0];
+  const head=get('SELECT label,headers_json FROM pzw7_archive_sections WHERE event_id=? AND seq=0',id);
+  const have=all(`SELECT s.player_id,s.round_key,s.seq,s.cells_json,p.first_name,p.last_name,r.placing,r.weight_g,r.source_ref,h.points,h.point_label,h.note,d.sector_points
+      FROM pzw7_archive_section_rows s JOIN pzw7_players p ON p.id=s.player_id JOIN pzw7_player_results r USING(player_id,event_id,round_key)
+      JOIN pzw7_historical_result h USING(player_id,event_id,round_key) LEFT JOIN pzw7_result_detail d USING(player_id,event_id,round_key)
+      WHERE s.event_id=? AND s.section_seq=0 ORDER BY s.seq`,id);
+  if(!meta||meta.gp!==0||meta.source_url!==base.source_url||meta.notes!==seasonMarine13OriginalNote||
+     !head||head.label!==old.label||head.headers_json!==JSON.stringify(old.headers)||have.length!==6||
+     planned.rows.filter(r=>r.source_ref===seasonMarine13PDF).length!==5||
+     have.some((r,i)=>{const a=old.rows[i];return r.seq!==i||r.round_key!=='overall'||r.first_name!==a.first_name||r.last_name!==a.last_name||r.placing!==a.placing||
+       r.cells_json!==JSON.stringify(a.cells)||r.weight_g!==null||r.points!==null||r.point_label!==a.point_label||r.sector_points!==null||r.note!==a.note||r.source_ref!==base.source_url;})){
+    db.exec('ROLLBACK');return 'existing-source-conflict';
+  }
+  run('UPDATE pzw7_archive_sections SET headers_json=? WHERE event_id=? AND seq=0',JSON.stringify(planned.headers),id);
+  for(const [i,r] of planned.rows.entries()){
+   const pid=have[i].player_id;
+   run('UPDATE pzw7_archive_section_rows SET cells_json=? WHERE event_id=? AND section_seq=0 AND seq=?',JSON.stringify(r.cells),id,i);
+   if(r.source_ref!==seasonMarine13PDF)continue;
+   run("UPDATE pzw7_player_results SET source_ref=? WHERE player_id=? AND event_id=? AND round_key='overall'",r.source_ref,pid,id);
+   run("UPDATE pzw7_historical_result SET points=?,point_label=?,note=? WHERE player_id=? AND event_id=? AND round_key='overall'",r.points,r.point_label,r.note,pid,id);
+   run('INSERT INTO pzw7_result_detail VALUES(?,?,?,?,?)',pid,id,'overall','',r.sector_points);
+  }
+  run('UPDATE pzw7_event_meta SET notes=? WHERE event_id=?',seasonMarine13Note,id);
+  run('INSERT INTO pzw7_archive_migrations(id) VALUES(?)',migration);
+  db.exec('COMMIT');return 'installed';
+ }catch(e){db.exec('ROLLBACK');throw e;}
+}
+
 function expectedArchiveEvent(e){
+ if(e.id===seasonMarine13)return {...e,sections:seasonMarine13Sections(e),open_sections:districtSupplementalTeamProjections[e.id],note:seasonMarine13Note};
+
  const lipka=lipkaSources.get(e.id);
  if(lipka)return {...e,sections:lipkaLinkedSections(lipka),open_sections:lipkaOtherSections(lipka),completedMarineProtocol:e.id===darlowo2016.id};
 
@@ -823,6 +883,7 @@ function apply2022to2025(db,store){
  const wksDistrictStatus=a.events.filter(e=>wksDistrictTeams[e.id]).map(e=>({id:e.id,status:applyVerifiedWKSTeams(db,store,e),roundPlaces:fillDocumentedWKSRoundPlaces(db,e)}));
  const districtFloatStatus=a.events.filter(e=>districtFloatIndividuals[e.id]).map(e=>({id:e.id,status:enrichDistrictFloatProtocol(db,store,e,districtFloatIndividuals[e.id])}));
  const lipkaStatus=darlowo2016status==='installed'?linkLipkaArchive(db,store):'base-unavailable';
- return {results,gp,lipkaStatus,roundPlaces,districtFloatStatus,qualified2016,qualified2017,wksDistrictStatus,zegrze2018october:zegrze2018octoberstatus,wladyslawowo2013,wladyslawowo2015:wladyslawowo2015status,darlowo2016autumn:darlowo2016autumnstatus,darlowo2016:darlowo2016status,darlowek2015:darlowek2015status,...(marine2019?{marine2019}:{})};
+ const marineSeason13Status=enrichSeasonMarine13(db,a.events.find(e=>e.id===seasonMarine13));
+ return {results,gp,marineSeason13Status,lipkaStatus,roundPlaces,districtFloatStatus,qualified2016,qualified2017,wksDistrictStatus,zegrze2018october:zegrze2018octoberstatus,wladyslawowo2013,wladyslawowo2015:wladyslawowo2015status,darlowo2016autumn:darlowo2016autumnstatus,darlowo2016:darlowo2016status,darlowek2015:darlowek2015status,...(marine2019?{marine2019}:{})};
 }
 module.exports={lipkaSources,lipkaOtherSections,districtSupplementalTeamProjections,districtSpinningProjections,iceSeason2018,iceSeason2012,districtIceTeamProjections,qualifiers2016,qualifiers2017,marine2013,zegrze2018october,wladyslawowo2015,darlowo2016autumn,darlowo2016,darlowek2015,expectedArchiveEvent,completeWladyslawowo2013,confirmedRows,sectionsWithConfirmedNames,addConfirmedNameResults,apply,applyMarine,applyGruntGP,applyPartialGP,applyWieliszew,apply2022to2025};
