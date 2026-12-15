@@ -1,6 +1,238 @@
 {
   "events": [
     {
+      "id": "archive-2018-09-22-warszawa-okreg-spinning-gpx",
+      "event_date": "2018-09-22",
+      "title": "I Spinningowe GP Okręgu Mazowieckiego – Warszawa (22.09.2018)",
+      "discipline": "Spinning",
+      "venue": "Wisła i Kanał Żerański",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-4941.pdf",
+      "gp": false,
+      "note": "Wyniki z kolumn „Eliminacyjne 1” oficjalnej klasyfikacji sezonu. Datę i sektory potwierdzono w listach startowych Okręgu (protokół nr 4489). Bez klasyfikacji końcowej indywidualnej. Puste pola oznaczają brak danych w źródle.",
+      "sections": [
+        {
+          "label": "Seniorzy – wyniki sektorowe",
+          "headers": [
+            "Zawodnik",
+            "Sektor",
+            "Najdłuższa [cm]",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Karol",
+              "last_name": "Mazurek",
+              "source": "MAZUREK Karol",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 1230,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Karol Mazurek",
+                "A",
+                "46,1",
+                "1 230",
+                "4,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 675,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Piotr Kozak",
+                "A",
+                "31,7",
+                "675",
+                "11,0"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 880,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Jan Frąckiewicz",
+                "A",
+                "32,1",
+                "880",
+                "8,0"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 390,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Daniel Sobczak",
+                "B",
+                "24,0",
+                "390",
+                "11,0"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "URBAŃSKA Monika",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 130,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Monika Urbańska",
+                "B",
+                "21,8",
+                "130",
+                "23,0"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "KUCHARCZUK Paweł",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 90,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Paweł Kucharczuk",
+                "C",
+                "19,1",
+                "90",
+                "19,0"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 790,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "Adam Dąbrowski",
+                "C",
+                "33,7",
+                "790",
+                "7,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy – wyniki sektora D",
+          "headers": [
+            "Zawodnik",
+            "Sektor",
+            "Najdłuższa [cm]",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szmel",
+              "source": "SZMEL Eryk",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "Eryk Szmel",
+                "D",
+                "",
+                "",
+                "11,0"
+              ]
+            },
+            {
+              "first_name": "Alan",
+              "last_name": "Wilkowski",
+              "source": "WILKOWSKI Alan",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "Alan Wilkowski",
+                "D",
+                "",
+                "",
+                "11,0"
+              ]
+            }
+          ]
+        }
+      ],
+      "open_sections": [
+        {
+          "label": "Klasyfikacja drużynowa – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "1",
+                "Koło nr 7 Warszawa Ochota I",
+                "2 060",
+                "37,0"
+              ],
+              "placing": 1,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "5",
+                "Koło nr 7 Warszawa Ochota II",
+                "895",
+                "64,0"
+              ],
+              "placing": 5,
+              "player_id": null
+            }
+          ],
+          "source_url": "https://ompzw.pl/files/filesfile/1/file-4941.pdf#page=9"
+        }
+      ]
+    },
+    {
       "id": "archive-2017-10-15-zegrze-okreg-spinning-gpx",
       "event_date": "2017-10-15",
       "title": "II Spinningowe GP Okręgu Mazowieckiego – Zegrze (15.10.2017)",
@@ -13805,19 +14037,176 @@
         "label": "Klasyfikacja drużynowa – Koło nr 7",
         "headers": [
           "Miejsce",
-          "Drużyna"
+          "Drużyna",
+          "Punkty za ryby",
+          "Punkty sektorowe",
+          "Najdłuższa [cm]"
         ],
         "rows": [
           {
             "cells": [
               "3",
-              "Koło nr 7 Warszawa Ochota"
+              "Koło nr 7 Warszawa Ochota II",
+              "2 690",
+              "213,0",
+              "26,5"
             ],
             "placing": 3,
             "player_id": null
+          },
+          {
+            "cells": [
+              "7",
+              "Koło nr 7 Warszawa Ochota I",
+              "3 060",
+              "243,0",
+              "34,6"
+            ],
+            "placing": 7,
+            "player_id": null
           }
         ],
-        "source_url": "https://ompzw.pl/files/filesfile/1/file-4410.pdf#page=6"
+        "source_url": "https://ompzw.pl/files/filesfile/1/file-4358.pdf#page=14"
+      },
+      {
+        "label": "Drużyny Koła nr 7 – I tura",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Punkty za ryby",
+          "Punkty sektorowe",
+          "Najdłuższa [cm]"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "2",
+              "Koło nr 7 Warszawa Ochota II",
+              "1 180",
+              "50,0",
+              "24,1"
+            ],
+            "placing": 2,
+            "player_id": null
+          },
+          {
+            "cells": [
+              "9",
+              "Koło nr 7 Warszawa Ochota I",
+              "920",
+              "93,0",
+              "22,8"
+            ],
+            "placing": 9,
+            "player_id": null
+          }
+        ],
+        "source_url": "https://ompzw.pl/files/filesfile/1/file-4351.pdf#page=10"
+      },
+      {
+        "label": "Drużyny Koła nr 7 – II tura",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Punkty za ryby",
+          "Punkty sektorowe",
+          "Najdłuższa [cm]"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "3",
+              "Koło nr 7 Warszawa Ochota II",
+              "1 000",
+              "62,0",
+              "26,5"
+            ],
+            "placing": 3,
+            "player_id": null
+          },
+          {
+            "cells": [
+              "10",
+              "Koło nr 7 Warszawa Ochota I",
+              "490",
+              "93,0",
+              "20,6"
+            ],
+            "placing": 10,
+            "player_id": null
+          }
+        ],
+        "source_url": "https://ompzw.pl/files/filesfile/1/file-4356.pdf#page=10"
+      },
+      {
+        "label": "Drużyny Koła nr 7 – po dwóch turach",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Punkty za ryby",
+          "Punkty sektorowe",
+          "Najdłuższa [cm]"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "3",
+              "Koło nr 7 Warszawa Ochota II",
+              "2 180",
+              "112,0",
+              "26,5"
+            ],
+            "placing": 3,
+            "player_id": null
+          },
+          {
+            "cells": [
+              "9",
+              "Koło nr 7 Warszawa Ochota I",
+              "1 410",
+              "186,0",
+              "22,8"
+            ],
+            "placing": 9,
+            "player_id": null
+          }
+        ],
+        "source_url": "https://ompzw.pl/files/filesfile/1/file-4356.pdf#page=15"
+      },
+      {
+        "label": "Drużyny Koła nr 7 – III tura",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Punkty za ryby",
+          "Punkty sektorowe",
+          "Najdłuższa [cm]"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "3",
+              "Koło nr 7 Warszawa Ochota I",
+              "1 650",
+              "57,0",
+              "34,6"
+            ],
+            "placing": 3,
+            "player_id": null
+          },
+          {
+            "cells": [
+              "11",
+              "Koło nr 7 Warszawa Ochota II",
+              "510",
+              "101,0",
+              "21,8"
+            ],
+            "placing": 11,
+            "player_id": null
+          }
+        ],
+        "source_url": "https://ompzw.pl/files/filesfile/1/file-4358.pdf#page=10"
       }
     ],
     "archive-2022-10-29-okreg-spinning": [
@@ -14309,6 +14698,43 @@
           }
         ],
         "source_url": "https://ompzw.pl/files/filesfile/1/file-5163.pdf#page=7"
+      }
+    ],
+    "archive-2018-okreg-spinning-gpx": [
+      {
+        "label": "Klasyfikacja drużynowa Grand Prix – Koło nr 7",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Punkty za ryby",
+          "Punkty sektorowe",
+          "Suma miejsc w zawodach"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "2",
+              "Koło nr 7 Warszawa Ochota I",
+              "9 440",
+              "313,0",
+              "9,0"
+            ],
+            "placing": 2,
+            "player_id": null
+          },
+          {
+            "cells": [
+              "3",
+              "Koło nr 7 Warszawa Ochota II",
+              "7 915",
+              "314,0",
+              "10,0"
+            ],
+            "placing": 3,
+            "player_id": null
+          }
+        ],
+        "source_url": "https://ompzw.pl/files/filesfile/1/file-4941.pdf#page=9"
       }
     ]
   },
