@@ -282,7 +282,7 @@ const darlowo2016autumn=require('./archive-2026-om-team.json').darlowo2016autumn
 const zegrze2018october=require('./archive-2026-om-team.json').zegrze2018october;
 const iceSeason2018=require('./archive-2018-okreg-podlodowe-season.json');
 const iceSeason2012=require('./archive-2011-2013-okreg-podlodowe.json');
-const districtSpinning2015Projections=require('./archive-2015-okreg-spinning-teams.json');
+const districtSpinningProjections={...require('./archive-2015-okreg-spinning-teams.json'),...require('./archive-2012-2013-okreg-spinning-teams.json')};
 const districtIceTeamProjections={...iceSeason2012.teamProjections,...require('./archive-2014-2017-okreg-podlodowe-teams.json'),...iceSeason2018.teamProjections};
 const qualifiers2016=require('./archive-national-spinning-2016-qualifier-completions.json').events;
 const qualifiers2017=require('./archive-national-spinning-2017-qualifier-completions.json').events;
@@ -458,7 +458,7 @@ function expectedArchiveEvent(e){
  const qualifier=[...qualifiers2016,...qualifiers2017].find(x=>x.id===e.id);
  if(qualifier)return {...e,sections:qualifier.sections,...(qualifier.open_sections?{open_sections:qualifier.open_sections}:{}),note:qualifier.note};
  const full=[marine2013,darlowo2016,darlowek2015,wladyslawowo2015,darlowo2016autumn,zegrze2018october].find(x=>x.id===e.id);
- const open=districtSpinning2015Projections[e.id]??districtIceTeamProjections[e.id]??require('./archive-2026-om-team.json').teamProjections[e.id];
+ const open=districtSpinningProjections[e.id]??districtIceTeamProjections[e.id]??require('./archive-2026-om-team.json').teamProjections[e.id];
  return full?{...e,sections:full.sections,open_sections:full.open_sections,completedMarineProtocol:true}:open?{...e,open_sections:open}:withVerifiedRoundPlaces(e);
 }
 function completeWladyslawowo2013(db,store,e){
@@ -528,4 +528,4 @@ function apply2022to2025(db,store){
  const qualified2017=qualifiers2017.map(q=>({id:q.id,status:completeMarineProtocol(db,store,a.events.find(e=>e.id===q.id),q,q.sections.reduce((n,t)=>n+t.rows.length,0))}));
  return {results,gp,roundPlaces,qualified2016,qualified2017,zegrze2018october:zegrze2018octoberstatus,wladyslawowo2013,wladyslawowo2015:wladyslawowo2015status,darlowo2016autumn:darlowo2016autumnstatus,darlowo2016:darlowo2016status,darlowek2015:darlowek2015status,...(marine2019?{marine2019}:{})};
 }
-module.exports={districtSpinning2015Projections,iceSeason2018,iceSeason2012,districtIceTeamProjections,qualifiers2016,qualifiers2017,marine2013,zegrze2018october,wladyslawowo2015,darlowo2016autumn,darlowo2016,darlowek2015,expectedArchiveEvent,completeWladyslawowo2013,confirmedRows,sectionsWithConfirmedNames,addConfirmedNameResults,apply,applyMarine,applyGruntGP,applyPartialGP,applyWieliszew,apply2022to2025};
+module.exports={districtSpinningProjections,iceSeason2018,iceSeason2012,districtIceTeamProjections,qualifiers2016,qualifiers2017,marine2013,zegrze2018october,wladyslawowo2015,darlowo2016autumn,darlowo2016,darlowek2015,expectedArchiveEvent,completeWladyslawowo2013,confirmedRows,sectionsWithConfirmedNames,addConfirmedNameResults,apply,applyMarine,applyGruntGP,applyPartialGP,applyWieliszew,apply2022to2025};
