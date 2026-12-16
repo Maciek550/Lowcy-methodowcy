@@ -26,8 +26,13 @@ function v77HomeTools(){
   const bf=byTitle(/^BF(?:\s|$)/i),st=byTitle(/^(?:JESIOTR|ASIOTR)(?:\s|$)/i),nb=byTitle(/^NIC NIE/i),kb=byTitle(/^KULKA/i);
   if(!bf||!st||!nb||!kb)return;
   const row=bf.parentElement;
-  if(![st,nb,kb].every(b=>b.parentElement===row))return;
+  const actions=nb.parentElement;
+  if(st.parentElement!==row||kb.parentElement!==actions)return;
   row.classList.add('v77-tools');
+  if(actions!==row){
+    row.append(nb,kb);
+    if(!actions.children.length)actions.remove();
+  }
   bf.classList.add('v77-bf');st.classList.add('v77-sturgeon');
   let tile=row.querySelector('.v77-spinka');
   if(!tile){
