@@ -1332,7 +1332,53 @@ const nationalSpinningDetailedRounds={
  "archive-2017-10-05-national-spinning-mp-sulejowski":{"T1|Daniel Sobczak":[71,19,2],"T1|Paweł Kucharczuk":[123,14,2],"T2|Paweł Kucharczuk":[123,5,11],"T2|Daniel Sobczak":[71,19,12],"T3|Daniel Sobczak":[71,1,24],"T3|Paweł Kucharczuk":[123,2,25]}
 };
 const nogat2017Round1='https://www.pzwelblag.pl/images/pdf/2017/sport/sgpp/Spinningowe%20Grand%20Prix%20Polski%20Puchar%20Nogatu%202017%20_%20I%20Tura.pdf';
+const earlyNationalSpinningNumbers={
+ "archive-2015-05-08-national-spinning-gpp":{"T1|Remigiusz Tyszkiewicz":[1,10,1,"podsektora"],"T2|Remigiusz Tyszkiewicz":[1,19,8,"podsektora"]},
+ "archive-2015-06-20-national-spinning-gpp":{"T1|Remigiusz Tyszkiewicz":[94,35,2,"łodzi"],"T2|Remigiusz Tyszkiewicz":[94,35,6,"łodzi"]},
+ "archive-2015-07-03-national-spinning-gpp":{"T1|Remigiusz Tyszkiewicz":[81,46,2,"łodzi"],"T2|Remigiusz Tyszkiewicz":[81,46,8,"łodzi"]},
+ "archive-2015-08-08-national-spinning-gpp":{"T1|Remigiusz Tyszkiewicz":[93,30,4,"łodzi"],"T2|Remigiusz Tyszkiewicz":[93,30,11,"łodzi"]},
+ "archive-2015-09-04-national-spinning-gpp":{"T1|Remigiusz Tyszkiewicz":[44,5,2,"łodzi"],"T2|Remigiusz Tyszkiewicz":[44,5,18,"łodzi"]},
+ "archive-2015-10-01-national-spinning-mp":{"T1|Remigiusz Tyszkiewicz":[67,15,2,"łodzi"],"T2|Remigiusz Tyszkiewicz":[67,17,9,"łodzi"],"T3|Remigiusz Tyszkiewicz":[67,17,13,"łodzi"]},
+ "archive-2015-05-15-national-spinning-elim-lajkonika":{"T1|Jan Frąckiewicz":[4,9,1,"podsektora"],"T1|Daniel Sobczak":[54,9,2,"podsektora"],"T1|Adam Dąbrowski":[52,3,2,"podsektora"],"T2|Daniel Sobczak":[54,7,7,"podsektora"],"T2|Adam Dąbrowski":[52,10,7,"podsektora"],"T2|Jan Frąckiewicz":[4,2,8,"podsektora"]},
+ "archive-2015-05-29-national-spinning-elim-elblaga":{"T1|Daniel Sobczak":[14,16,1,"łodzi"],"T1|Jan Frąckiewicz":[4,5,1,"łodzi"],"T1|Adam Dąbrowski":[55,20,2,"łodzi"],"T2|Adam Dąbrowski":[55,20,7,"łodzi"],"T2|Daniel Sobczak":[14,7,8,"łodzi"],"T2|Jan Frąckiewicz":[4,5,8,"łodzi"]},
+ "archive-2015-09-11-national-spinning-elim-czestochowy":{"T1|Jan Frąckiewicz":[42,6,1,"łodzi"],"T1|Daniel Sobczak":[47,2,2,"łodzi"],"T2|Daniel Sobczak":[47,2,6,"łodzi"],"T2|Jan Frąckiewicz":[42,6,7,"łodzi"]},
+ "archive-2014-05-09-national-spinning-gpp-san":{"T1|Remigiusz Tyszkiewicz":[49,null,1,"łodzi"],"T1|Jan Frąckiewicz":[3,null,2,"łodzi"],"T2|Jan Frąckiewicz":[6,null,6,"łodzi"],"T2|Remigiusz Tyszkiewicz":[49,null,7,"łodzi"]},
+ "archive-2014-06-20-national-spinning-gpp-dadaj":{"T1|Jan Frąckiewicz":[30,15,1,"łodzi"],"T1|Remigiusz Tyszkiewicz":[81,16,2,"łodzi"],"T2|Remigiusz Tyszkiewicz":[32,18,7,"łodzi"],"T2|Jan Frąckiewicz":[30,21,8,"łodzi"]},
+ "archive-2014-07-04-national-spinning-gpp-mietkow":{"T1|Remigiusz Tyszkiewicz":[13,4,1,"łodzi"],"T1|Jan Frąckiewicz":[93,4,2,"łodzi"],"T2|Jan Frąckiewicz":[93,22,8,"łodzi"],"T2|Remigiusz Tyszkiewicz":[13,5,9,"łodzi"]},
+ "archive-2014-08-16-national-spinning-gpp-slawa":{"T1|Remigiusz Tyszkiewicz":[41,8,2,"łodzi"],"T1|Jan Frąckiewicz":[35,12,4,"łodzi"],"T2|Jan Frąckiewicz":[35,24,8,"łodzi"],"T2|Remigiusz Tyszkiewicz":[41,9,11,"łodzi"]},
+ "archive-2014-09-26-national-spinning-mp-przeczyce-paprocany-dzieckowice":{"T1|Jan Frąckiewicz":[57,4,2,"łodzi"],"T1|Remigiusz Tyszkiewicz":[94,13,3,"łodzi"],"T2|Jan Frąckiewicz":[57,12,9,"łodzi"],"T2|Remigiusz Tyszkiewicz":[94,3,10,"łodzi"],"T3|Remigiusz Tyszkiewicz":[94,11,20,"łodzi"],"T3|Jan Frąckiewicz":[57,6,22,"łodzi"]},
+ "archive-2014-05-03-national-spinning-elim-lajkonika":{"T1|Adam Dąbrowski":[38,6,1,"podsektora"],"T1|Daniel Sobczak":[1,7,2,"podsektora"],"T2|Daniel Sobczak":[1,1,7,"podsektora"],"T2|Adam Dąbrowski":[38,6,8,"podsektora"]},
+ "archive-2014-07-12-national-spinning-elim-sandacz-turawy":{"T1|Adam Dąbrowski":[16,7,1,"łodzi"],"T1|Daniel Sobczak":[31,13,2,"łodzi"]},
+ "archive-2014-08-08-national-spinning-klubowe-mp-grudziadz":{"T1|Daniel Sobczak":[22,null,1,"łodzi"],"T1|Marcin Lisowski":[26,null,2,"podsektora"],"T1|Remigiusz Tyszkiewicz":[26,null,3,"łodzi"],"T2|Remigiusz Tyszkiewicz":[3,null,9,"łodzi"],"T2|Daniel Sobczak":[27,null,10,"podsektora"],"T2|Marcin Lisowski":[6,null,11,"łodzi"],"T3|Marcin Lisowski":[10,null,23,"łodzi"],"T3|Remigiusz Tyszkiewicz":[25,null,24,"podsektora"],"T3|Daniel Sobczak":[3,null,25,"łodzi"]}
+};
+function projectEarlyNationalSpinningDetails(e,proof){
+ const sections=e.sections.map(s=>{
+  if(!s.rows.some(r=>/^T[1-3]$/.test(r.round_key)))return s;
+  const header=s.headers.findIndex(h=>h==='Stanowisko lub sektor'||/^Sektor/.test(h));
+  if(header<0)throw Error('spinning-early-sector-column');
+  const matched=s.rows.map(r=>{
+   const values=proof[r.round_key+'|'+r.cells[1]];
+   if(!values)throw Error('spinning-early-round-details-proof-missing');
+   return values;
+  });
+  const kinds=[...new Set(matched.filter(([,n])=>n!=null).map(a=>a[3]))];
+  if(kinds.length>1)throw Error('spinning-early-round-heterogenous');
+  const location=kinds[0];
+  return {...s,headers:['Miejsce w turze',...s.headers.slice(1).map((h,i)=>i+1===header?'Sektor':h),
+     'Numer startowy',...(location?['Numer '+location]:[])],
+   rows:s.rows.map((r,i)=>{
+    const [bib,num]=matched[i],c=[...r.cells];
+    const sector=c[header].match(/^([A-F])(?:[ -]?(\d+))?$/);
+    if(!sector||sector[2]&&Number(sector[2])!==num)throw Error('spinning-early-location-conflict');
+    c[header]=sector[1];
+    return {...r,cells:[...c,String(bib),...(location?[num==null?'—':String(num)]:[])]};
+   })};
+ });
+ return {...e,sections,note:e.note+' Numery startowe oraz numery łodzi i podsektorów pokazano tam, gdzie odpowiedni protokół je podaje.'};
+}
 function projectNationalSpinningDetails(e){
+ const early=earlyNationalSpinningNumbers[e.id];
+ if(early)return projectEarlyNationalSpinningDetails(withVerifiedRoundPlaces(e),early);
  const proof=nationalSpinningDetailedRounds[e.id];
  if(!proof)return null;
  const shore=e.id.endsWith('-gpp-san'),nogat=e.id==='archive-2017-05-12-national-spinning-gpp-nogat';
@@ -1571,9 +1617,9 @@ function apply2022to2025(db,store){
  const archivedFlyStatus=verifiedArchivedFlyCompletions.map(x=>({id:x.id,status:completeMarineProtocol(db,store,withVerifiedRoundPlaces(a.events.find(e=>e.id===x.id)),x,x.sections.reduce((sum,s)=>sum+s.rows.length,0))}));
  const archivedIceStatus=verifiedArchivedIceCompletions.map(x=>({id:x.id,status:completeMarineProtocol(db,store,withVerifiedRoundPlaces(a.events.find(e=>e.id===x.id)),x,x.sections.reduce((sum,s)=>sum+s.rows.length,0))}));
  const districtSpinningRoundsStatus=verifiedDistrictSpinningRoundCompletions.map(x=>({id:x.id,status:completeMarineProtocol(db,store,withVerifiedRoundPlaces(a.events.find(e=>e.id===x.id)),x,x.sections.reduce((sum,s)=>sum+s.rows.length,0))}));
- const nationalSpinningDetailStatuses=a.events.filter(e=>nationalSpinningDetailedRounds[e.id]).map(e=>{
-  const proof=projectNationalSpinningDetails(e);
-  return {id:e.id,status:completeMarineProtocol(db,store,e,proof,proof.sections.reduce((n,t)=>n+t.rows.length,0))};
+ const nationalSpinningDetailStatuses=a.events.filter(e=>nationalSpinningDetailedRounds[e.id]||earlyNationalSpinningNumbers[e.id]).map(e=>{
+  const proof=projectNationalSpinningDetails(e), baseline=earlyNationalSpinningNumbers[e.id]?withVerifiedRoundPlaces(e):e;
+  return {id:e.id,status:completeMarineProtocol(db,store,baseline,proof,proof.sections.reduce((n,t)=>n+t.rows.length,0))};
  });
  const nationalSpinningRoundsStatus=verifiedNationalSpinningCompletions.map(x=>({id:x.id,status:completeMarineProtocol(db,store,withVerifiedRoundPlaces(a.events.find(e=>e.id===x.id)),x,x.sections.reduce((sum,s)=>sum+s.rows.length,0))}));
  const archivedFeederStatus=verifiedArchivedFeederCompletions.map(x=>({id:x.id,status:completeMarineProtocol(db,store,a.events.find(e=>e.id===x.id),x,x.sections.reduce((sum,s)=>sum+s.rows.length,0))}));

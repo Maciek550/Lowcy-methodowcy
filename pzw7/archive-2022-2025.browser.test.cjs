@@ -1064,11 +1064,31 @@ for(const [id,ranks,points] of [
  assert.deepEqual(v.sections[0].rows.map(r=>[r.cells,r.placing]),old.sections[0].rows.map(r=>[r.cells,r.placing]));
  for(const [j,rank] of ranks.entries()){
   const t=v.sections[j+1], r=v.rows.find(r=>r.round_key==='T'+(j+1));
-  assert.deepEqual(t.headers,['Miejsce',...old.sections[j+1].headers]);
-  assert.deepEqual(t.rows.map(r=>r.cells),[[rank===null?'NK':String(rank),...old.sections[j+1].rows[0].cells]]);
+  assert.deepEqual(t.headers.slice(0,6),['Miejsce w turze','Zawodnik','Sektor','Punkty za ryby','Punkty sektorowe','Najdłuższa ryba [cm]']);
+  const oldCells=[...old.sections[j+1].rows[0].cells];oldCells[1]=oldCells[1][0];
+  assert.deepEqual(t.rows.map(r=>r.cells.slice(0,6)),[[rank===null?'NK':String(rank),...oldCells]]);
+  assert.equal(t.headers[6],'Numer startowy');assert.match(t.rows[0].cells[6],/^\d+$/);
   assert.deepEqual([r.placing,r.historical_points,r.weight_g],[rank,points[j],null]);
  }
 }
+const earlySpin=source.events.filter(e=>e.id.startsWith('archive-2014-')||e.id.startsWith('archive-2015-')).filter(e=>e.id.includes('national-spinning')&&e.sections.some(s=>s.headers.includes('Numer startowy'))&&e.id!=='archive-2014-09-05-zegrze-national-spinning-gpp');
+assert.equal(earlySpin.length,17);
+let earlyBib=0,earlyPositions=0;
+for(const e of earlySpin){
+ const payload=await get('/api/results?event='+e.id);assert.equal(payload.fit_result_tables,true);
+ for(const section of payload.sections.filter(t=>t.headers[0]==='Miejsce w turze')){
+  const i=section.headers.indexOf('Numer startowy');assert(i>0);
+  assert(section.rows.every(r=>/^\d+$/.test(r.cells[i])));
+  earlyBib+=section.rows.length;
+  if(section.headers.length>i+1){
+   assert.match(section.headers[i+1],/^Numer (łodzi|podsektora)$/);
+   earlyPositions+=section.rows.filter(r=>/^\d+$/.test(r.cells[i+1])).length;
+  }
+ }
+}
+assert.deepEqual([earlyBib,earlyPositions],[66,53]);
+const grudz14=await get('/api/results?event=archive-2014-08-08-national-spinning-klubowe-mp-grudziadz');
+assert(grudz14.sections.filter(t=>t.headers[0]==='Miejsce w turze').every(t=>t.headers.at(-1)==='Numer startowy'));
 const team23=await get('/api/results?event=archive-2023-05-06-okreg-team');assert.equal(team23.rows.filter(r=>r.round_key==='overall'&&r.placing===1&&r.historical_points===14670).length,2);assert(team23.rows.every(r=>r.weight_g===null));assert.equal(team23.rows.filter(r=>r.round_key==='overall'&&r.placing===48&&r.historical_points===0).length,2);
 for(const [year,title,id,count] of [['2023','II Zawody Spinningowe Teamów GPx Okręgu – reprezentanci Koła 7 (28–29.10.2023)','archive-2023-10-28-okreg-team',24],['2024','I Zawody Spinningowe Teamów GPx Okręgu – reprezentanci Koła 7 (28–29.09.2024)','archive-2024-09-28-okreg-team',30],['2024','II Zawody Spinningowe Teamów GPx Okręgu – reprezentanci Koła 7 (26–27.10.2024)','archive-2024-10-26-okreg-team',30],['2025','I Zawody Spinningowe Teamów GPx Okręgu – reprezentanci Koła 7 (27–28.09.2025)','archive-2025-09-27-okreg-team',24],['2025','II Zawody Spinningowe Teamów GPx Okręgu – reprezentanci Koła 7 (25–26.10.2025)','archive-2025-10-25-okreg-team',24]]){
  await page.goto(base);await page.getByRole('button',{name:/^Wyniki 2009-\d{4}$/}).click();
