@@ -530,7 +530,7 @@ for(const [date,places,subsectors,stations,weights,files,page] of [
 for(const [id,date,venue,places,fish,sector] of [
  ['archive-2022-06-04-national-spinning-gpp-nielisz','2022-06-04','Zbiornik Nielisz',[5,18,7],[4500,1200,5700],[5,18,23]],
  ['archive-2022-11-04-national-spinning-eliminacje-zegrze','2022-11-04','Zalew Zegrzyński',[3,18,19,13],[3750,1450,820,6020],[3,18,19,40]],
- ['archive-2022-national-spinning-gpp-mysliborz','2022','Jezioro Myśliborskie',[null,null,null],[3020,3420,6440],[21,18,39]]
+ ['archive-2022-national-spinning-gpp-mysliborz','2022-09-10','Jezioro Myśliborskie',[21,18,17],[3020,3420,6440],[21,18,39]]
 ]){
  const v=await get('/api/results?event='+id);
  assert.deepEqual([v.event.scope,v.event.event_date,v.event.venue,v.event.gp],['national',date,venue,0]);
