@@ -633,6 +633,20 @@ for(const [date,id,places,ranks,scores] of [
  assert.deepEqual(v.sections[4].rows.map(r=>r.cells.slice(3)),scores);
  assert(v.sections[4].rows.every(r=>r.player_id===null));
 }
+for(const [date,individual,team] of [
+ ['2021-06-25',[65,22,93,100],[['Tura I',35,'10240','72'],['Tura II',41,'5210','88'],['Tura III',39,'5000','83'],['Finał',42,'20450','243']]],
+ ['2023-06-23',[91,null,60,null,null,null],[['Tura II',33,'1240','110'],['Tura III',null,'—','135'],['Finał',38,'1240','245']]],
+ ['2025-06-27',[95,115,57,76],[['Finał',27,'22990','226,5']]]
+]){
+ const v=await get('/api/results?event=archive-'+date+'-national-mucha-mp-seniorzy');
+ assert.deepEqual([v.event.scope,v.event.event_date,v.event.gp],['national',date,0]);
+ assert.deepEqual(v.rows.map(r=>r.placing),individual);
+ assert.equal(v.sections.length,date.startsWith('2023')?4:5);
+ const teamRows=v.sections.at(-1).rows;
+ assert.deepEqual(teamRows.map(r=>[r.cells[0],r.placing,...r.cells.slice(3)]),team);
+ assert(teamRows.every(r=>r.player_id===null));
+ if(date.startsWith('2023'))assert.equal(teamRows[1].cells[1],'NK');
+}
 const zegrzeMp26=await get('/api/results?event=archive-2026-10-01-national-spinning-mp');
 assert.equal(zegrzeMp26.event.scope,'national');assert.equal(zegrzeMp26.event.gp,0);
 assert.deepEqual(zegrzeMp26.sections.map(s=>s.rows.map(r=>r.placing)),[[12,12],[15,15],[30,30],[8,8]]);
