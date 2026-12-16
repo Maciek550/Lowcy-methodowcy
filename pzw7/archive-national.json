@@ -26806,6 +26806,580 @@
     },
   "marineAdditionalCompletions": [
     {
+      "id": "archive-2012-06-22-national-morskie-gpp-ustka",
+      "source_url": "https://pzw.org.pl/pliki/prezentacje/2747/wiadomosci/64236/pliki/gpx_puchar_burmistrza_ustki.pdf",
+      "note": "Wyciąg dla Siódemki Warszawa z oficjalnego protokołu indywidualnego. Protokół tur podaje miejsca sektorowe, nie miejsca ogólne tur. Punkty sektorowe dla startu bez ryby zachowano osobno. Uzupełniono wynik Piotra Kozaka z pełnego protokołu, w którym jest zapisany jako reprezentant Konger 2 Żoliborz Warszawa. Oznaczenia reprezentacji zachowano zgodnie ze źródłem.",
+      "sections": [
+        {
+          "label": "I tura – zawodnicy Koła nr 7",
+          "headers": [
+            "Miejsce sektorowe",
+            "Zawodnik",
+            "Reprezentacja",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "Nowakowski Piotr",
+              "round_key": "T1",
+              "placing": 3,
+              "weight_g": null,
+              "points": 215,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "3",
+                "Piotr Nowakowski",
+                "Siódemka Warszawa",
+                "45",
+                "215",
+                "3"
+              ],
+              "sector_points": 3
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "Kujanek Michejasz",
+              "round_key": "T1",
+              "placing": 3,
+              "weight_g": null,
+              "points": 252,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "3",
+                "Michejasz Kujanek",
+                "Siódemka Warszawa",
+                "64",
+                "252",
+                "3"
+              ],
+              "sector_points": 3
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Dorant Jacek",
+              "round_key": "T1",
+              "placing": 6,
+              "weight_g": null,
+              "points": 158,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "6",
+                "Jacek Dorant",
+                "Siódemka Warszawa",
+                "44",
+                "158",
+                "6"
+              ],
+              "sector_points": 6
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "T1",
+              "placing": 7,
+              "weight_g": null,
+              "points": 116,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "7",
+                "Piotr Kozak",
+                "Konger 2 Żoliborz Warszawa",
+                "48",
+                "116",
+                "7"
+              ],
+              "sector_points": 7
+            }
+          ]
+        },
+        {
+          "label": "II tura – zawodnicy Koła nr 7",
+          "headers": [
+            "Miejsce sektorowe",
+            "Zawodnik",
+            "Reprezentacja",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "T2",
+              "placing": 11,
+              "weight_g": null,
+              "points": 59,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "11",
+                "Piotr Kozak",
+                "Konger 2 Żoliborz Warszawa",
+                "49",
+                "59",
+                "11"
+              ],
+              "sector_points": 11
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Dorant Jacek",
+              "round_key": "T2",
+              "placing": 12,
+              "weight_g": null,
+              "points": 103,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "12",
+                "Jacek Dorant",
+                "Siódemka Warszawa",
+                "42",
+                "103",
+                "12"
+              ],
+              "sector_points": 12
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "Nowakowski Piotr",
+              "round_key": "T2",
+              "placing": 13,
+              "weight_g": null,
+              "points": 57,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "13",
+                "Piotr Nowakowski",
+                "Siódemka Warszawa",
+                "47",
+                "57",
+                "13"
+              ],
+              "sector_points": 13
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "Kujanek Michejasz",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "Bez ryby; w protokole 14 punktów sektorowych.",
+              "cells": [
+                "—",
+                "Michejasz Kujanek",
+                "Siódemka Warszawa",
+                "—",
+                "0",
+                "14"
+              ],
+              "sector_points": 14
+            }
+          ]
+        },
+        {
+          "label": "Klasyfikacja końcowa – zawodnicy Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Suma punktów sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "Nowakowski Piotr",
+              "round_key": "overall",
+              "placing": 33,
+              "weight_g": null,
+              "points": 272,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "33",
+                "Piotr Nowakowski",
+                "Siódemka Warszawa",
+                "47",
+                "272",
+                "16"
+              ],
+              "sector_points": 16
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "Kujanek Michejasz",
+              "round_key": "overall",
+              "placing": 41,
+              "weight_g": null,
+              "points": 252,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "41",
+                "Michejasz Kujanek",
+                "Siódemka Warszawa",
+                "64",
+                "252",
+                "17"
+              ],
+              "sector_points": 17
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Dorant Jacek",
+              "round_key": "overall",
+              "placing": 46,
+              "weight_g": null,
+              "points": 261,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "46",
+                "Jacek Dorant",
+                "Siódemka Warszawa",
+                "44",
+                "261",
+                "18"
+              ],
+              "sector_points": 18
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "overall",
+              "placing": 50,
+              "weight_g": null,
+              "points": 175,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "50",
+                "Piotr Kozak",
+                "Konger 2 Żoliborz Warszawa",
+                "49",
+                "175",
+                "18"
+              ],
+              "sector_points": 18
+            }
+          ]
+        }
+      ],
+      "includeVerifiedSectorPoints": true
+    },
+    {
+      "id": "archive-2013-02-15-national-morskie-gpp-darlowo",
+      "source_url": "https://pzw.org.pl/pliki/prezentacje/28/wiadomosci/73228/pliki/druk.pdf",
+      "note": "Wyciąg Siódemki Warszawa z oficjalnego protokołu. Tabele tur podają miejsca sektorowe, a nie odrębne miejsca ogólne dla tur. Uzupełniono wynik Piotra Kozaka z pełnego protokołu, w którym jest zapisany jako reprezentant Konger 2 Żoliborz Warszawa. Oznaczenia reprezentacji zachowano zgodnie ze źródłem.",
+      "sections": [
+        {
+          "label": "I tura – zawodnicy Koła nr 7",
+          "headers": [
+            "Miejsce sektorowe",
+            "Zawodnik",
+            "Reprezentacja",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "T1",
+              "placing": 3,
+              "weight_g": null,
+              "points": 905,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "3",
+                "Piotr Kozak",
+                "Konger 2 Żoliborz Warszawa",
+                "54",
+                "905",
+                "3"
+              ],
+              "sector_points": 3
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "Kujanek Michejasz",
+              "round_key": "T1",
+              "placing": 5,
+              "weight_g": null,
+              "points": 781,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "5",
+                "Michejasz Kujanek",
+                "Siódemka Warszawa",
+                "59",
+                "781",
+                "5"
+              ],
+              "sector_points": 5
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "Nowakowski Piotr",
+              "round_key": "T1",
+              "placing": 7,
+              "weight_g": null,
+              "points": 1255,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "7",
+                "Piotr Nowakowski",
+                "Siódemka Warszawa",
+                "76",
+                "1255",
+                "7"
+              ],
+              "sector_points": 7
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Dorant Jacek",
+              "round_key": "T1",
+              "placing": 8,
+              "weight_g": null,
+              "points": 1239,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "8",
+                "Jacek Dorant",
+                "Siódemka Warszawa",
+                "66",
+                "1239",
+                "8"
+              ],
+              "sector_points": 8
+            }
+          ]
+        },
+        {
+          "label": "II tura – zawodnicy Koła nr 7",
+          "headers": [
+            "Miejsce sektorowe",
+            "Zawodnik",
+            "Reprezentacja",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "Nowakowski Piotr",
+              "round_key": "T2",
+              "placing": 5,
+              "weight_g": null,
+              "points": 568,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "5",
+                "Piotr Nowakowski",
+                "Siódemka Warszawa",
+                "64",
+                "568",
+                "5"
+              ],
+              "sector_points": 5
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Dorant Jacek",
+              "round_key": "T2",
+              "placing": 6,
+              "weight_g": null,
+              "points": 722,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "6",
+                "Jacek Dorant",
+                "Siódemka Warszawa",
+                "67",
+                "722",
+                "6"
+              ],
+              "sector_points": 6
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "T2",
+              "placing": 8,
+              "weight_g": null,
+              "points": 610,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "8",
+                "Piotr Kozak",
+                "Konger 2 Żoliborz Warszawa",
+                "57",
+                "610",
+                "8"
+              ],
+              "sector_points": 8
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "Kujanek Michejasz",
+              "round_key": "T2",
+              "placing": 9,
+              "weight_g": null,
+              "points": 461,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "9",
+                "Michejasz Kujanek",
+                "Siódemka Warszawa",
+                "60",
+                "461",
+                "9"
+              ],
+              "sector_points": 9
+            }
+          ]
+        },
+        {
+          "label": "Klasyfikacja końcowa – zawodnicy Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Suma punktów sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "overall",
+              "placing": 26,
+              "weight_g": null,
+              "points": 1515,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "26",
+                "Piotr Kozak",
+                "Konger 2 Żoliborz Warszawa",
+                "57",
+                "1515",
+                "11"
+              ],
+              "sector_points": 11
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "Nowakowski Piotr",
+              "round_key": "overall",
+              "placing": 29,
+              "weight_g": null,
+              "points": 1823,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "29",
+                "Piotr Nowakowski",
+                "Siódemka Warszawa",
+                "76",
+                "1823",
+                "12"
+              ],
+              "sector_points": 12
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Dorant Jacek",
+              "round_key": "overall",
+              "placing": 33,
+              "weight_g": null,
+              "points": 1961,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "33",
+                "Jacek Dorant",
+                "Siódemka Warszawa",
+                "67",
+                "1961",
+                "14"
+              ],
+              "sector_points": 14
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "Kujanek Michejasz",
+              "round_key": "overall",
+              "placing": 35,
+              "weight_g": null,
+              "points": 1242,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "35",
+                "Michejasz Kujanek",
+                "Siódemka Warszawa",
+                "60",
+                "1242",
+                "14"
+              ],
+              "sector_points": 14
+            }
+          ]
+        }
+      ],
+      "includeVerifiedSectorPoints": true
+    },
+    {
       "id": "archive-2015-national-morskie-gpp-leba",
       "source_url": "https://ompzw.pl/files/filesfile/1/file-889.pdf",
       "note": "Arkusz Okręgu podaje punkty za ryby z dwóch tur w Łebie, a klasyfikacja sezonu GKS potwierdza punkty sektorowe (https://gks.pzw.pl/brepo/panel_repo/2023/10/03/pnwhpe/19747-pliki-kutry-klasyfikacja-2015.pdf). Nie odnaleziono miejsc indywidualnych, miejsc końcowych ani dokładnego terminu. Terminarz wymieniał dwa możliwe terminy (https://pzwradom.pl/wp-content/uploads/2014/12/terminarz_imprez_miedzynarodowych_i_krajowych_na_2015_rok_15122014.pdf#page=3). Same punkty sektorowe bez punktów za ryby nie potwierdzają startu. Dla Michejasza Kujanka w II turze GKS podaje 16 pkt sektorowych, a arkusz Okręgu 15.",
