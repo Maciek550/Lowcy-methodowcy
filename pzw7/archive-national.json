@@ -25476,6 +25476,123 @@
   ],
   "marineAdditionalCompletions": [
     {
+      "id": "archive-2013-05-09-national-morskie",
+      "source_url": "https://pzw7.ompzw.pl/artykul/2013-start-w-morskich-mp",
+      "note": "Relacja zawodnika potwierdza drugie miejsce w klasyfikacji krajowej i międzynarodowej oraz jego pozycje w sektorach (kutrach) trzech tur. Nie podaje pełnych miejsc indywidualnych w każdej turze ani jednoznacznej końcowej liczby ryb w III turze. Osobno ujęto brąz WKS Siódemka Warszawa według sprawozdania Okręgu, bez dopisywania składu drużyny.",
+      "sections": [
+        {
+          "label": "Tura 1 – wynik sektorowy",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Kuter",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr Kozak",
+              "round_key": "T1 (sektor)",
+              "placing": 2,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "2",
+                "Piotr Kozak",
+                "Henryk SZ",
+                "12"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wynik sektorowy",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Kuter",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr Kozak",
+              "round_key": "T2 (sektor)",
+              "placing": 4,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "4",
+                "Piotr Kozak",
+                "Złota Rybka",
+                "4"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 3 – wynik sektorowy",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Kuter",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr Kozak",
+              "round_key": "T3 (sektor)",
+              "placing": 1,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "1",
+                "Piotr Kozak",
+                "Shannon",
+                "—"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Klasyfikacja indywidualna – potwierdzony wynik Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Uwagi"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr KOZAK",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "2",
+                "Piotr Kozak",
+                "Wicemistrz Polski i wicemistrz klasyfikacji międzynarodowej"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "archive-2012-09-22-okreg-morskie-gpx",
       "source_url": "https://ompzw.pl/files/filesfile/1/file-873.pdf#page=3",
       "venue": "Władysławowo, Morze Bałtyckie",

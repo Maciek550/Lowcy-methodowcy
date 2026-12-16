@@ -17278,6 +17278,26 @@
     ]
   },
   "nationalIceTeamSections": {
+    "archive-2013-05-09-national-morskie": [
+      {
+        "label": "Klasyfikacja drużynowa – WKS Siódemka",
+        "headers": [
+          "Miejsce",
+          "Drużyna"
+        ],
+        "rows": [
+          {
+            "placing": 3,
+            "player_id": null,
+            "cells": [
+              "3",
+              "WKS Siódemka Warszawa"
+            ]
+          }
+        ],
+        "source_url": "https://ompzw.pl/files/filesfile/1/file-3642.pdf#page=60"
+      }
+    ],
     "archive-2013-06-27-national-morskie-me-leba": [
       {
         "label": "Tura 1 – klasyfikacja drużynowa",
