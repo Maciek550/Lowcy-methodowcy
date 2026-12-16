@@ -41997,6 +41997,114 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2009-club-splawik-gpx-wieliszew",
+      "event_date": "2009",
+      "title": "Spławikowe GPx Koła nr 7 – Wieliszew (2009)",
+      "discipline": "Spławik",
+      "venue": "Wieliszew",
+      "gp": false,
+      "source_url": "https://pzw7.ompzw.pl/artykul/p-kozak-sukcesy-kolo",
+      "note": "Archiwum Koła nr 7 potwierdza 3. miejsce Piotra Kozaka. To fragment wyników: nie odnaleziono pełnego protokołu, dokładnej daty ani wagi.",
+      "sections": [
+        {
+          "label": "Opublikowane miejsce – Piotr Kozak",
+          "headers": [
+            "Miejsce",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr Kozak",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "3",
+                "Piotr Kozak"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2009-club-splawik-mk",
+      "event_date": "2009",
+      "title": "Spławikowe Mistrzostwa Koła nr 7 (2009)",
+      "discipline": "Spławik",
+      "venue": "Łowisko niepotwierdzone",
+      "gp": false,
+      "source_url": "https://pzw7.ompzw.pl/artykul/p-kozak-sukcesy-kolo",
+      "note": "Archiwum Koła nr 7 potwierdza 2. miejsce Piotra Kozaka. To fragment wyników: nie odnaleziono pełnego protokołu, dokładnej daty ani wagi. Źródło nie podaje łowiska.",
+      "sections": [
+        {
+          "label": "Opublikowane miejsce – Piotr Kozak",
+          "headers": [
+            "Miejsce",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr Kozak",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "2",
+                "Piotr Kozak"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2009-club-morskie-mk-wladyslawowo",
+      "event_date": "2009",
+      "title": "Morskie Mistrzostwa Koła nr 7 – Władysławowo (2009)",
+      "discipline": "Morskie",
+      "venue": "Władysławowo, Morze Bałtyckie",
+      "gp": false,
+      "source_url": "https://pzw7.ompzw.pl/artykul/p-kozak-sukcesy-kolo",
+      "note": "Archiwum Koła nr 7 potwierdza 2. miejsce Piotra Kozaka. To fragment wyników: nie odnaleziono pełnego protokołu, dokładnej daty ani wagi.",
+      "sections": [
+        {
+          "label": "Opublikowane miejsce – Piotr Kozak",
+          "headers": [
+            "Miejsce",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr Kozak",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "2",
+                "Piotr Kozak"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
