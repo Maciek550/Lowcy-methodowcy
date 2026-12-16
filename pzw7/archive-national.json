@@ -25668,6 +25668,301 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2016-national-morskie-gpp-puchar-darlowa",
+      "event_date": "2016-03-04",
+      "title": "Morskie Grand Prix Polski – Puchar Burmistrza Darłowa (4–6.03.2016)",
+      "discipline": "Morskie",
+      "venue": "Morze Bałtyckie – Darłowo",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/itkxsh/21272-pliki-klasyfikacja-2016-koncowa.pdf",
+      "gp": false,
+      "note": "Arkusz klasyfikacji GKS podaje wyniki sektorowe obu tur. Relacja patrona medialnego (https://archiwum.darlowo.pl/gazeta/201602.pdf#page=16) potwierdza termin 4–6.03.2016 i trzecie miejsce Witolda Janiaka. Nie odnaleziono pozostałych miejsc końcowych ani osobnych miejsc ogólnych tur. Punkty za ryby i sektorowe w finale Janiaka zsumowano z arkusza GKS. Wpisy Andrzeja Soszki z 0 pkt za ryby nie potwierdzają jego udziału w turach i nie są przypisane jako starty.",
+      "sections": [
+        {
+          "label": "Tura 1 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Witold",
+              "last_name": "Janiak",
+              "source": "Witold JANIAK",
+              "round_key": "T1",
+              "placing": 2,
+              "weight_g": null,
+              "points": 961,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "sector_points": 2,
+              "cells": [
+                "2",
+                "Witold Janiak",
+                "Siódemka Warszawa Ochota",
+                "961",
+                "2"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "Piotr NOWAKOWSKI",
+              "round_key": "T1",
+              "placing": 4,
+              "weight_g": null,
+              "points": 468,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "sector_points": 4,
+              "cells": [
+                "4",
+                "Piotr Nowakowski",
+                "Siódemka Warszawa Ochota",
+                "468",
+                "4"
+              ]
+            },
+            {
+              "first_name": "Łukasz",
+              "last_name": "Nowakowski",
+              "source": "Łukasz NOWAKOWSKI",
+              "round_key": "T1",
+              "placing": 4,
+              "weight_g": null,
+              "points": 477,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "sector_points": 4,
+              "cells": [
+                "4",
+                "Łukasz Nowakowski",
+                "Siódemka Warszawa Ochota",
+                "477",
+                "4"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Seń",
+              "source": "Marcin SEŃ",
+              "round_key": "T1",
+              "placing": 7,
+              "weight_g": null,
+              "points": 415,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "sector_points": 7,
+              "cells": [
+                "7",
+                "Marcin Seń",
+                "Siódemka Warszawa Ochota",
+                "415",
+                "7"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Jacek DORANT",
+              "round_key": "T1",
+              "placing": 14,
+              "weight_g": null,
+              "points": 262,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "sector_points": 14,
+              "cells": [
+                "14",
+                "Jacek Dorant",
+                "Siódemka Warszawa Ochota",
+                "262",
+                "14"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr KOZAK",
+              "round_key": "T1",
+              "placing": 14,
+              "weight_g": null,
+              "points": 250,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "sector_points": 14,
+              "cells": [
+                "14",
+                "Piotr Kozak",
+                "Konger 2 Żoliborz Warszawa",
+                "250",
+                "14"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Witold",
+              "last_name": "Janiak",
+              "source": "Witold JANIAK",
+              "round_key": "T2",
+              "placing": 2,
+              "weight_g": null,
+              "points": 747,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "sector_points": 2,
+              "cells": [
+                "2",
+                "Witold Janiak",
+                "Siódemka Warszawa Ochota",
+                "747",
+                "2"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Jacek DORANT",
+              "round_key": "T2",
+              "placing": 4,
+              "weight_g": null,
+              "points": 464,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "sector_points": 4,
+              "cells": [
+                "4",
+                "Jacek Dorant",
+                "Siódemka Warszawa Ochota",
+                "464",
+                "4"
+              ]
+            },
+            {
+              "first_name": "Łukasz",
+              "last_name": "Nowakowski",
+              "source": "Łukasz NOWAKOWSKI",
+              "round_key": "T2",
+              "placing": 5,
+              "weight_g": null,
+              "points": 572,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "sector_points": 5,
+              "cells": [
+                "5",
+                "Łukasz Nowakowski",
+                "Siódemka Warszawa Ochota",
+                "572",
+                "5"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr KOZAK",
+              "round_key": "T2",
+              "placing": 8,
+              "weight_g": null,
+              "points": 315,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "sector_points": 8,
+              "cells": [
+                "8",
+                "Piotr Kozak",
+                "Konger 2 Żoliborz Warszawa",
+                "315",
+                "8"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Seń",
+              "source": "Marcin SEŃ",
+              "round_key": "T2",
+              "placing": 9,
+              "weight_g": null,
+              "points": 203,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "sector_points": 9,
+              "cells": [
+                "9",
+                "Marcin Seń",
+                "Siódemka Warszawa Ochota",
+                "203",
+                "9"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "Piotr NOWAKOWSKI",
+              "round_key": "T2",
+              "placing": 11,
+              "weight_g": null,
+              "points": 442,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "sector_points": 11,
+              "cells": [
+                "11",
+                "Piotr Nowakowski",
+                "Siódemka Warszawa Ochota",
+                "442",
+                "11"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Klasyfikacja końcowa – potwierdzone miejsce Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty za ryby",
+            "Suma punktów sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Witold",
+              "last_name": "Janiak",
+              "source": "Witold JANIAK",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": 1708,
+              "point_label": "Punkty za ryby",
+              "note": "Trzecie miejsce według współczesnej relacji: https://archiwum.darlowo.pl/gazeta/201602.pdf#page=16",
+              "sector_points": 4,
+              "cells": [
+                "3",
+                "Witold Janiak",
+                "Siódemka Warszawa Ochota",
+                "1708",
+                "4"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
     "verifiedDarlowo2019RoundRanks": {
@@ -26805,6 +27100,297 @@
       }
     },
   "marineAdditionalCompletions": [
+    {
+      "id": "archive-2016-national-morskie-gpp-puchar-darlowa",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/itkxsh/21272-pliki-klasyfikacja-2016-koncowa.pdf",
+      "note": "Arkusz klasyfikacji GKS podaje wyniki sektorowe obu tur. Relacja patrona medialnego (https://archiwum.darlowo.pl/gazeta/201602.pdf#page=16) potwierdza termin 4–6.03.2016 i trzecie miejsce Witolda Janiaka. Nie odnaleziono pozostałych miejsc końcowych ani osobnych miejsc ogólnych tur. Punkty za ryby i sektorowe w finale Janiaka zsumowano z arkusza GKS. Wpisy Andrzeja Soszki z 0 pkt za ryby nie potwierdzają jego udziału w turach i nie są przypisane jako starty.",
+      "sections": [
+        {
+          "label": "Tura 1 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Witold",
+              "last_name": "Janiak",
+              "source": "Witold JANIAK",
+              "round_key": "T1",
+              "placing": 2,
+              "weight_g": null,
+              "points": 961,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "sector_points": 2,
+              "cells": [
+                "2",
+                "Witold Janiak",
+                "Siódemka Warszawa Ochota",
+                "961",
+                "2"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "Piotr NOWAKOWSKI",
+              "round_key": "T1",
+              "placing": 4,
+              "weight_g": null,
+              "points": 468,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "sector_points": 4,
+              "cells": [
+                "4",
+                "Piotr Nowakowski",
+                "Siódemka Warszawa Ochota",
+                "468",
+                "4"
+              ]
+            },
+            {
+              "first_name": "Łukasz",
+              "last_name": "Nowakowski",
+              "source": "Łukasz NOWAKOWSKI",
+              "round_key": "T1",
+              "placing": 4,
+              "weight_g": null,
+              "points": 477,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "sector_points": 4,
+              "cells": [
+                "4",
+                "Łukasz Nowakowski",
+                "Siódemka Warszawa Ochota",
+                "477",
+                "4"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Seń",
+              "source": "Marcin SEŃ",
+              "round_key": "T1",
+              "placing": 7,
+              "weight_g": null,
+              "points": 415,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "sector_points": 7,
+              "cells": [
+                "7",
+                "Marcin Seń",
+                "Siódemka Warszawa Ochota",
+                "415",
+                "7"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Jacek DORANT",
+              "round_key": "T1",
+              "placing": 14,
+              "weight_g": null,
+              "points": 262,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "sector_points": 14,
+              "cells": [
+                "14",
+                "Jacek Dorant",
+                "Siódemka Warszawa Ochota",
+                "262",
+                "14"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr KOZAK",
+              "round_key": "T1",
+              "placing": 14,
+              "weight_g": null,
+              "points": 250,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "sector_points": 14,
+              "cells": [
+                "14",
+                "Piotr Kozak",
+                "Konger 2 Żoliborz Warszawa",
+                "250",
+                "14"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Witold",
+              "last_name": "Janiak",
+              "source": "Witold JANIAK",
+              "round_key": "T2",
+              "placing": 2,
+              "weight_g": null,
+              "points": 747,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "sector_points": 2,
+              "cells": [
+                "2",
+                "Witold Janiak",
+                "Siódemka Warszawa Ochota",
+                "747",
+                "2"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Jacek DORANT",
+              "round_key": "T2",
+              "placing": 4,
+              "weight_g": null,
+              "points": 464,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "sector_points": 4,
+              "cells": [
+                "4",
+                "Jacek Dorant",
+                "Siódemka Warszawa Ochota",
+                "464",
+                "4"
+              ]
+            },
+            {
+              "first_name": "Łukasz",
+              "last_name": "Nowakowski",
+              "source": "Łukasz NOWAKOWSKI",
+              "round_key": "T2",
+              "placing": 5,
+              "weight_g": null,
+              "points": 572,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "sector_points": 5,
+              "cells": [
+                "5",
+                "Łukasz Nowakowski",
+                "Siódemka Warszawa Ochota",
+                "572",
+                "5"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr KOZAK",
+              "round_key": "T2",
+              "placing": 8,
+              "weight_g": null,
+              "points": 315,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "sector_points": 8,
+              "cells": [
+                "8",
+                "Piotr Kozak",
+                "Konger 2 Żoliborz Warszawa",
+                "315",
+                "8"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Seń",
+              "source": "Marcin SEŃ",
+              "round_key": "T2",
+              "placing": 9,
+              "weight_g": null,
+              "points": 203,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "sector_points": 9,
+              "cells": [
+                "9",
+                "Marcin Seń",
+                "Siódemka Warszawa Ochota",
+                "203",
+                "9"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "Piotr NOWAKOWSKI",
+              "round_key": "T2",
+              "placing": 11,
+              "weight_g": null,
+              "points": 442,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "sector_points": 11,
+              "cells": [
+                "11",
+                "Piotr Nowakowski",
+                "Siódemka Warszawa Ochota",
+                "442",
+                "11"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Klasyfikacja końcowa – potwierdzone miejsce Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty za ryby",
+            "Suma punktów sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Witold",
+              "last_name": "Janiak",
+              "source": "Witold JANIAK",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": 1708,
+              "point_label": "Punkty za ryby",
+              "note": "Trzecie miejsce według współczesnej relacji: https://archiwum.darlowo.pl/gazeta/201602.pdf#page=16",
+              "sector_points": 4,
+              "cells": [
+                "3",
+                "Witold Janiak",
+                "Siódemka Warszawa Ochota",
+                "1708",
+                "4"
+              ]
+            }
+          ]
+        }
+      ],
+      "includeVerifiedSectorPoints": true
+    },
     {
       "id": "archive-2012-06-22-national-morskie-gpp-ustka",
       "source_url": "https://pzw.org.pl/pliki/prezentacje/2747/wiadomosci/64236/pliki/gpx_puchar_burmistrza_ustki.pdf",

@@ -17278,6 +17278,46 @@
     ]
   },
   "nationalIceTeamSections": {
+    "archive-2016-national-morskie-gpp-puchar-darlowa": [
+      {
+        "label": "Zapis w zestawieniu GKS bez potwierdzenia startu",
+        "headers": [
+          "Miejsce",
+          "Zawodnik",
+          "Reprezentacja",
+          "Tura",
+          "Punkty za ryby",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": null,
+            "player_id": null,
+            "cells": [
+              "—",
+              "Andrzej Soszka",
+              "Siódemka Warszawa II Team",
+              "1",
+              "0",
+              "16"
+            ]
+          },
+          {
+            "placing": null,
+            "player_id": null,
+            "cells": [
+              "—",
+              "Andrzej Soszka",
+              "Siódemka Warszawa II Team",
+              "2",
+              "0",
+              "16"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/itkxsh/21272-pliki-klasyfikacja-2016-koncowa.pdf"
+      }
+    ],
     "archive-2017-03-17-national-morskie-gpp": [
       {
         "label": "Klasyfikacja końcowa – drużynowa",
