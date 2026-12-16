@@ -276,7 +276,14 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
   for(const year of ['2016','2017'])for(const e of require('./archive-national-spinning-'+year+'.json').events){
     if(verifiedSpinDetails.has(e.id)&&e.open_sections)openClubResults.set(e.id,archiveNext.projectNationalSpinningDetails(e).open_sections);
   }
-  const nationalDistrictTeam2013 = new Set([
+  const compactHistoricalTeamCards = new Set([
+    'archive-2012-05-11-national-spinning-gpp-san',
+    'archive-2012-06-09-national-spinning-gpp-dolna-wisla',
+    'archive-2012-08-04-national-spinning-gpp-odra',
+    'archive-2012-09-08-national-spinning-gpp-turawa',
+    'archive-2012-09-22-national-spinning-gpp-szczecinek',
+    'archive-2012-08-17-national-spinning-klubowe-mp-bronislawow',
+    'archive-2013-05-25-national-spinning-lajkonika',
     'archive-2013-national-spinning-gpp-final',
     'archive-2013-05-11-national-spinning-gpp-olsztyn',
     'archive-2013-06-08-national-spinning-gpp-turawa',
@@ -296,7 +303,7 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
     const supplemental=showLegionowo?trailingArchiveSections[legionowo.oldId]:(modernArchiveStatus&&Object.hasOwn(trailingArchiveSections,id))?trailingArchiveSections[id]:[];
     const sections=[...(openSections??[]),...linkedSections,...supplemental];
     const districtTeamRounds=savedSections.some(s=>s.headers[0]==='Miejsce'&&s.headers.includes('Ryby [szt.]')&&(s.headers.includes('Numer startowy')||(id==='archive-2026-09-19-okreg-team'&&s.headers.includes('Najdłuższa [cm]'))));
-    const result={event:e,sections,...((nationalDistrictTeam2013.has(id)||id==='archive-2012-06-09-national-spinning-gpp-dolna-wisla')?{fit_compact_tables:true}:{}),...(districtTeamRounds?{district_team_rounds:true}:{}),...(verifiedSpinDetails.has(id)||nationalDistrictTeam2013.has(id)||districtTeamRounds||['archive-2011-06-11-national-spinning-gpp-dolna-wisla','archive-2010-national-spinning-gpp-roczna','archive-2012-06-09-national-spinning-gpp-dolna-wisla'].includes(id)?{fit_result_tables:true}:{}),interclub_sections:historicalEvents.interclubSections(id,linkedSections,db),rows:all(`SELECT p.id AS player_id,p.first_name,p.last_name,r.round_key,r.placing,r.weight_g,d.station,d.sector_points,h.points AS historical_points,h.point_label,h.note AS historical_note,h.source_name
+    const result={event:e,sections,...((compactHistoricalTeamCards.has(id)||id==='archive-2012-06-09-national-spinning-gpp-dolna-wisla')?{fit_compact_tables:true}:{}),...(districtTeamRounds?{district_team_rounds:true}:{}),...(verifiedSpinDetails.has(id)||compactHistoricalTeamCards.has(id)||districtTeamRounds||['archive-2011-06-11-national-spinning-gpp-dolna-wisla','archive-2010-national-spinning-gpp-roczna','archive-2012-06-09-national-spinning-gpp-dolna-wisla'].includes(id)?{fit_result_tables:true}:{}),interclub_sections:historicalEvents.interclubSections(id,linkedSections,db),rows:all(`SELECT p.id AS player_id,p.first_name,p.last_name,r.round_key,r.placing,r.weight_g,d.station,d.sector_points,h.points AS historical_points,h.point_label,h.note AS historical_note,h.source_name
       FROM pzw7_player_results r JOIN pzw7_players p ON p.id=r.player_id LEFT JOIN pzw7_result_detail d ON d.player_id=r.player_id AND d.event_id=r.event_id AND d.round_key=r.round_key LEFT JOIN pzw7_historical_result h ON h.player_id=r.player_id AND h.event_id=r.event_id AND h.round_key=r.round_key WHERE r.event_id=?
       ORDER BY CASE WHEN r.round_key='overall' THEN 0 ELSE 1 END,r.round_key,r.placing IS NULL,r.placing,p.last_name,p.first_name`,id).map(r=>({...r,display_name:r.source_name?historicalEvents.approvedDisplay([r.source_name],r.first_name,r.last_name)?.[0]:null}))};
     if(id===archiveImport.data.id){

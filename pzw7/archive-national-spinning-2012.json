@@ -197,6 +197,54 @@
             }
           ],
           "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/qknhgl/14974-pliki-sanu-2012.pdf#page=7"
+        },
+        {
+          "label": "Tura 1 – wynik drużyny (bez miejsca w protokole)",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "—",
+                "WKS SIÓDEMKA Warszawa",
+                "450",
+                "86,0",
+                "27,6"
+              ]
+            }
+          ],
+          "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/qknhgl/14974-pliki-sanu-2012.pdf#page=7"
+        },
+        {
+          "label": "Tura 2 – wynik drużyny (bez miejsca w protokole)",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "—",
+                "WKS SIÓDEMKA Warszawa",
+                "600",
+                "85,0",
+                "30,3"
+              ]
+            }
+          ],
+          "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/qknhgl/14974-pliki-sanu-2012.pdf#page=7"
         }
       ]
     },
@@ -393,6 +441,30 @@
                 "4 150",
                 "86,0",
                 "69,7"
+              ]
+            }
+          ],
+          "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/e7s7hf/14974-pliki-dolna-wisla-2012.pdf#page=5"
+        },
+        {
+          "label": "Tura 1 – wynik drużyny (bez miejsca w protokole)",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "—",
+                "WKS SIÓDEMKA Warszawa",
+                "200",
+                "78,0",
+                "21,6"
               ]
             }
           ],
@@ -621,6 +693,54 @@
             }
           ],
           "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/sqxcsu/14974-pliki-odra-201.pdf#page=5"
+        },
+        {
+          "label": "Tura 1 – wynik drużyny (bez miejsca w protokole)",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "—",
+                "WKS SIÓDEMKA Warszawa",
+                "160",
+                "84,0",
+                "19,5"
+              ]
+            }
+          ],
+          "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/sqxcsu/14974-pliki-odra-201.pdf#page=5"
+        },
+        {
+          "label": "Tura 2 – wynik drużyny (bez miejsca w protokole)",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "—",
+                "WKS SIÓDEMKA Warszawa",
+                "540",
+                "72,0",
+                "20,4"
+              ]
+            }
+          ],
+          "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/sqxcsu/14974-pliki-odra-201.pdf#page=5"
         }
       ]
     },
@@ -816,6 +936,54 @@
                 "WKS SIÓDEMKA Warszawa",
                 "2 150",
                 "138,0",
+                "57,9"
+              ]
+            }
+          ],
+          "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/e2um8c/14974-pliki-turawa-2012.pdf#page=5"
+        },
+        {
+          "label": "Tura 1 – wynik drużyny (bez miejsca w protokole)",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "—",
+                "WKS SIÓDEMKA Warszawa",
+                "—",
+                "90,0",
+                "—"
+              ]
+            }
+          ],
+          "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/e2um8c/14974-pliki-turawa-2012.pdf#page=5"
+        },
+        {
+          "label": "Tura 2 – wynik drużyny (bez miejsca w protokole)",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "—",
+                "WKS SIÓDEMKA Warszawa",
+                "2 150",
+                "48,0",
                 "57,9"
               ]
             }
@@ -1017,6 +1185,54 @@
                 "1 300",
                 "54,0",
                 "24,2"
+              ]
+            }
+          ],
+          "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hcnuf4/14974-pliki-koszalin-2012.pdf#page=5"
+        },
+        {
+          "label": "Tura 1 – wynik drużyny (bez miejsca w protokole)",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "—",
+                "WKS SIÓDEMKA Warszawa",
+                "460",
+                "43,0",
+                "24,2"
+              ]
+            }
+          ],
+          "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hcnuf4/14974-pliki-koszalin-2012.pdf#page=5"
+        },
+        {
+          "label": "Tura 2 – wynik drużyny (bez miejsca w protokole)",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "—",
+                "WKS SIÓDEMKA Warszawa",
+                "840",
+                "11,0",
+                "22,6"
               ]
             }
           ],
@@ -1579,6 +1795,78 @@
                 "3 530",
                 "215,5",
                 "35,3"
+              ]
+            }
+          ],
+          "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/bwsgbc/14974-pliki-klubowe-mistrzostwa-polski-2012.pdf#page=6"
+        },
+        {
+          "label": "Tura 1 – wynik drużyny (bez miejsca w protokole)",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "—",
+                "WKS SIÓDEMKA Warszawa-Ochota",
+                "790",
+                "70,0",
+                "35,3"
+              ]
+            }
+          ],
+          "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/bwsgbc/14974-pliki-klubowe-mistrzostwa-polski-2012.pdf#page=6"
+        },
+        {
+          "label": "Tura 2 – wynik drużyny (bez miejsca w protokole)",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "—",
+                "WKS SIÓDEMKA Warszawa-Ochota",
+                "2 420",
+                "60,5",
+                "32,8"
+              ]
+            }
+          ],
+          "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/bwsgbc/14974-pliki-klubowe-mistrzostwa-polski-2012.pdf#page=6"
+        },
+        {
+          "label": "Tura 3 – wynik drużyny (bez miejsca w protokole)",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "—",
+                "WKS SIÓDEMKA Warszawa-Ochota",
+                "320",
+                "85,0",
+                "23,6"
               ]
             }
           ],

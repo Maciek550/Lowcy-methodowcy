@@ -1351,6 +1351,54 @@
             }
           ],
           "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/3mdffm/14975-pliki-lajkonik-eliminacje.pdf#page=5"
+        },
+        {
+          "label": "Tura 1 – wynik drużyny (bez miejsca w protokole)",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "—",
+                "WKS SIÓDEMKA Warszawa",
+                "1 385",
+                "17,0",
+                "40,5"
+              ]
+            }
+          ],
+          "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/3mdffm/14975-pliki-lajkonik-eliminacje.pdf#page=5"
+        },
+        {
+          "label": "Tura 2 – wynik drużyny (bez miejsca w protokole)",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "—",
+                "WKS SIÓDEMKA Warszawa",
+                "—",
+                "90,0",
+                "—"
+              ]
+            }
+          ],
+          "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/3mdffm/14975-pliki-lajkonik-eliminacje.pdf#page=5"
         }
       ]
     },

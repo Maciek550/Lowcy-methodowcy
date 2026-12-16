@@ -1628,6 +1628,99 @@ assert(narew09.rows[0].player_id);
 const leba12Both=await get('/api/results?event=archive-2012-11-24-leba-national-morskie-gpp');
 assert.deepEqual(leba12Both.sections.map(x=>x.rows[0].cells),[['10','Piotr Kozak','8','—'],['3','Piotr Kozak','6','276']]);
 assert(leba12Both.rows.every(x=>x.player_id&&x.round_key!=='overall'));
+for(const [id,expected] of Object.entries({
+ "archive-2012-05-11-national-spinning-gpp-san": [
+  [
+   "450",
+   "86,0",
+   "27,6"
+  ],
+  [
+   "600",
+   "85,0",
+   "30,3"
+  ]
+ ],
+ "archive-2012-06-09-national-spinning-gpp-dolna-wisla": [
+  [
+   "200",
+   "78,0",
+   "21,6"
+  ]
+ ],
+ "archive-2012-08-04-national-spinning-gpp-odra": [
+  [
+   "160",
+   "84,0",
+   "19,5"
+  ],
+  [
+   "540",
+   "72,0",
+   "20,4"
+  ]
+ ],
+ "archive-2012-09-08-national-spinning-gpp-turawa": [
+  [
+   "—",
+   "90,0",
+   "—"
+  ],
+  [
+   "2 150",
+   "48,0",
+   "57,9"
+  ]
+ ],
+ "archive-2012-09-22-national-spinning-gpp-szczecinek": [
+  [
+   "460",
+   "43,0",
+   "24,2"
+  ],
+  [
+   "840",
+   "11,0",
+   "22,6"
+  ]
+ ],
+ "archive-2012-08-17-national-spinning-klubowe-mp-bronislawow": [
+  [
+   "790",
+   "70,0",
+   "35,3"
+  ],
+  [
+   "2 420",
+   "60,5",
+   "32,8"
+  ],
+  [
+   "320",
+   "85,0",
+   "23,6"
+  ]
+ ],
+ "archive-2013-05-25-national-spinning-lajkonika": [
+  [
+   "1 385",
+   "17,0",
+   "40,5"
+  ],
+  [
+   "—",
+   "90,0",
+   "—"
+  ]
+ ]
+})){
+ const result=await get('/api/results?event='+id);
+ const finals=result.sections.filter(s=>s.label==='Klasyfikacja końcowa drużynowa – Koło nr 7');
+ const rounds=result.sections.filter(s=>s.label.endsWith('wynik drużyny (bez miejsca w protokole)'));
+ assert.equal(result.fit_compact_tables,true,id);
+ assert.deepEqual(rounds.map(x=>x.rows[0].cells.slice(2)),expected,id);
+ assert(rounds.every(x=>x.source_url===finals[0].source_url&&x.rows[0].player_id===null&&x.rows[0].cells[0]==='—'),id);
+}
 for(const [id,count,expected,page] of [
   ["archive-2012-05-11-national-spinning-gpp-san", 6, ["37", "WKS SIÓDEMKA Warszawa", "1 050", "171,0", "30,3"], "7"],
   ["archive-2012-06-09-national-spinning-gpp-dolna-wisla", 6, ["17", "WKS SIÓDEMKA Warszawa", "4 150", "86,0", "69,7"], "5"],
