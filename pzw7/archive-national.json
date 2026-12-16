@@ -25143,6 +25143,335 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2013-09-28-national-morskie-gpp-pomorzanki",
+      "event_date": "2013-09-28",
+      "title": "Morskie Grand Prix Polski – Puchar Pomorzanki, Władysławowo (28–29.09.2013)",
+      "discipline": "Morskie",
+      "venue": "Władysławowo, Morze Bałtyckie",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-877.pdf",
+      "note": "Wyciąg czterech zawodników Koła nr 7 (przynależność potwierdza protokół Mistrzostw Okręgu z marca 2013 i dokumentacja klubowa Piotra Kozaka). Zachowano reprezentacje zapisane w protokole GPP. I tura: https://ompzw.pl/files/filesfile/1/file-875.pdf; II tura: https://ompzw.pl/files/filesfile/1/file-876.pdf. Wyniki w centymetrach i w punktach, bez wagi.",
+      "sections": [
+        {
+          "label": "Tura 1 – klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Sektor",
+            "Stanowisko",
+            "Miejsce w sektorze",
+            "Ryby [szt.]",
+            "Długość łączna [cm]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "NOWAKOWSKI Piotr",
+              "round_key": "T1",
+              "placing": 21,
+              "weight_g": null,
+              "points": 263,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "21",
+                "Piotr Nowakowski",
+                "Okręg Mazowiecki",
+                "B",
+                "17",
+                "7",
+                "5",
+                "213",
+                "47,0",
+                "263"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "T1",
+              "placing": 42,
+              "weight_g": null,
+              "points": 158,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "42",
+                "Piotr Kozak",
+                "Konger Żoliborz 2",
+                "B",
+                "2",
+                "14",
+                "3",
+                "128",
+                "45,0",
+                "158"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "DORANT Jacek",
+              "round_key": "T1",
+              "placing": 44,
+              "weight_g": null,
+              "points": 209,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "44",
+                "Jacek Dorant",
+                "Okręg Mazowiecki",
+                "A",
+                "5",
+                "15",
+                "4",
+                "169",
+                "47,0",
+                "209"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "KUJANEK Michejasz",
+              "round_key": "T1",
+              "placing": 60,
+              "weight_g": null,
+              "points": 51,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "60",
+                "Michejasz Kujanek",
+                "Okręg Mazowiecki I",
+                "A",
+                "12",
+                "20",
+                "1",
+                "41",
+                "41,0",
+                "51"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Sektor",
+            "Stanowisko",
+            "Miejsce w sektorze",
+            "Ryby [szt.]",
+            "Długość łączna [cm]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "DORANT Jacek",
+              "round_key": "T2",
+              "placing": 17,
+              "weight_g": null,
+              "points": 634,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "17",
+                "Jacek Dorant",
+                "Okręg Mazowiecki",
+                "A",
+                "18",
+                "6",
+                "12",
+                "514",
+                "49,0",
+                "634"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "T2",
+              "placing": 36,
+              "weight_g": null,
+              "points": 333,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "36",
+                "Piotr Kozak",
+                "Konger Żoliborz 2",
+                "B",
+                "13",
+                "12",
+                "6",
+                "273",
+                "50,0",
+                "333"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "NOWAKOWSKI Piotr",
+              "round_key": "T2",
+              "placing": 41,
+              "weight_g": null,
+              "points": 430,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "41",
+                "Piotr Nowakowski",
+                "Okręg Mazowiecki",
+                "A",
+                "11",
+                "14",
+                "8",
+                "350",
+                "53,0",
+                "430"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "KUJANEK Michejasz",
+              "round_key": "T2",
+              "placing": 49,
+              "weight_g": null,
+              "points": 386,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "49",
+                "Michejasz Kujanek",
+                "Okręg Mazowiecki I",
+                "C",
+                "3",
+                "17",
+                "7",
+                "316",
+                "53,4",
+                "386"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Klasyfikacja końcowa – wyniki Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Ryby [szt.]",
+            "Długość łączna [cm]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Suma miejsc sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "DORANT Jacek",
+              "round_key": "overall",
+              "placing": 31,
+              "weight_g": null,
+              "points": 843,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "31",
+                "Jacek Dorant",
+                "Okręg Mazowiecki",
+                "16",
+                "683",
+                "49,0",
+                "843",
+                "21"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "NOWAKOWSKI Piotr",
+              "round_key": "overall",
+              "placing": 34,
+              "weight_g": null,
+              "points": 693,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "34",
+                "Piotr Nowakowski",
+                "Okręg Mazowiecki",
+                "13",
+                "563",
+                "53,0",
+                "693",
+                "21"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "overall",
+              "placing": 43,
+              "weight_g": null,
+              "points": 491,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "43",
+                "Piotr Kozak",
+                "Konger Żoliborz 2",
+                "9",
+                "401",
+                "50,0",
+                "491",
+                "26"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "KUJANEK Michejasz",
+              "round_key": "overall",
+              "placing": 58,
+              "weight_g": null,
+              "points": 437,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "58",
+                "Michejasz Kujanek",
+                "Okręg Mazowiecki I",
+                "8",
+                "357",
+                "53,4",
+                "437",
+                "37"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "marineAdditionalCompletions": [

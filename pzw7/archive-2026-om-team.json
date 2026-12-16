@@ -12008,6 +12008,176 @@
           "source_url": "https://ompzw.pl/files/filesfile/1/file-872.xls"
         }
       ]
+    },
+    {
+      "id": "archive-2010-03-28-darlowo-okreg-morskie-mo",
+      "event_date": "2010-03-28",
+      "title": "IV Morskie Mistrzostwa Okręgu Mazowieckiego – Darłowo (28.03.2010)",
+      "discipline": "Morskie",
+      "venue": "Darłowo, Morze Bałtyckie",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-867.xls",
+      "note": "Jedna tura. W oficjalnym protokole pięciu imiennie wskazanych zawodników Koła nr 7 zajęło ex aequo 56. miejsce; miejsce 15. dotyczy sektora. Zachowano klasyfikację organizatora bez zamiany na NK.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – wyniki Koła nr 7 (jedna tura)",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Sektor",
+            "Stanowisko",
+            "Miejsce w sektorze",
+            "Ryby [szt.]",
+            "Długość łączna [cm]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "Skwarski Sebastian",
+              "round_key": "overall",
+              "placing": 56,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "56",
+                "Sebastian Skwarski",
+                "Koło nr 7",
+                "A",
+                "1",
+                "15",
+                "0",
+                "0",
+                "—",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Lisowski",
+              "source": "Lisowski Marcin",
+              "round_key": "overall",
+              "placing": 56,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "56",
+                "Marcin Lisowski",
+                "Koło nr 7",
+                "C",
+                "2",
+                "15",
+                "0",
+                "0",
+                "—",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Mateusz",
+              "last_name": "Szabelski",
+              "source": "Szabelski Mateusz",
+              "round_key": "overall",
+              "placing": 56,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "56",
+                "Mateusz Szabelski",
+                "Koło nr 7",
+                "D",
+                "9",
+                "15",
+                "0",
+                "0",
+                "—",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Cezary",
+              "last_name": "Kwaśny",
+              "source": "Kwaśny Cezary",
+              "round_key": "overall",
+              "placing": 56,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "56",
+                "Cezary Kwaśny",
+                "Koło nr 7 (i)",
+                "C",
+                "4",
+                "15",
+                "0",
+                "0",
+                "—",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Ryszard",
+              "last_name": "Rączka",
+              "source": "Rączka Ryszard",
+              "round_key": "overall",
+              "placing": 56,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "56",
+                "Ryszard Rączka",
+                "Koło nr 7 (i)",
+                "D",
+                "4",
+                "15",
+                "0",
+                "0",
+                "—",
+                "0"
+              ]
+            }
+          ]
+        }
+      ],
+      "open_sections": [
+        {
+          "label": "Klasyfikacja końcowa – drużynowa",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Ryby [szt.]",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "placing": 16,
+              "player_id": null,
+              "cells": [
+                "16",
+                "Koło nr 7 Warszawa Ochota",
+                "0",
+                "0",
+                "45"
+              ]
+            }
+          ],
+          "source_url": "https://ompzw.pl/files/filesfile/1/file-867.xls"
+        }
+      ]
     }
   ],
   "wladyslawowo2013": {
