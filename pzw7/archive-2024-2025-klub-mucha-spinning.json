@@ -17244,6 +17244,123 @@
     ]
   },
   "nationalIceTeamSections": {
+    "archive-2012-05-08-national-morskie-mp": [
+      {
+        "label": "Klasyfikacja indywidualna – międzynarodowa",
+        "headers": [
+          "Miejsce",
+          "Zawodnik",
+          "Reprezentacja",
+          "Punkty sektorowe",
+          "Punkty za ryby"
+        ],
+        "rows": [
+          {
+            "placing": 4,
+            "player_id": null,
+            "cells": [
+              "4",
+              "Michejasz Kujanek",
+              "WKS Siódemka Warszawa",
+              "8",
+              "1839"
+            ]
+          },
+          {
+            "placing": 19,
+            "player_id": null,
+            "cells": [
+              "19",
+              "Piotr Kozak",
+              "OPZW Mazowiecki – Konger 2",
+              "13",
+              "1342"
+            ]
+          },
+          {
+            "placing": 69,
+            "player_id": null,
+            "cells": [
+              "69",
+              "Jacek Dorant",
+              "WKS Siódemka Warszawa",
+              "29",
+              "737"
+            ]
+          },
+          {
+            "placing": 96,
+            "player_id": null,
+            "cells": [
+              "96",
+              "Piotr Nowakowski",
+              "WKS Siódemka Warszawa",
+              "36",
+              "882"
+            ]
+          }
+        ],
+        "source_url": "https://pzw.org.pl/pliki/prezentacje/28/wiadomosci/61957/pliki/protokol_i_wyniki_xxx_mistrzostw_morskich_2012_2.pdf#page=5"
+      },
+      {
+        "label": "Klasyfikacja drużynowa – krajowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 2,
+            "player_id": null,
+            "cells": [
+              "2",
+              "OPZW Mazowiecki – Konger 2",
+              "35"
+            ]
+          },
+          {
+            "placing": 11,
+            "player_id": null,
+            "cells": [
+              "11",
+              "OPZW Mazowiecki – Siódemka",
+              "66"
+            ]
+          }
+        ],
+        "source_url": "https://pzw.org.pl/pliki/prezentacje/28/wiadomosci/61957/pliki/protokol_i_wyniki_xxx_mistrzostw_morskich_2012_2.pdf#page=2"
+      },
+      {
+        "label": "Klasyfikacja drużynowa – międzynarodowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 1,
+            "player_id": null,
+            "cells": [
+              "1",
+              "OPZW Mazowiecki – Konger 2",
+              "37"
+            ]
+          },
+          {
+            "placing": 14,
+            "player_id": null,
+            "cells": [
+              "14",
+              "OPZW Mazowiecki – Siódemka",
+              "73"
+            ]
+          }
+        ],
+        "source_url": "https://pzw.org.pl/pliki/prezentacje/28/wiadomosci/61957/pliki/protokol_i_wyniki_xxx_mistrzostw_morskich_2012_2.pdf#page=2"
+      }
+    ],
     "archive-2012-02-23-national-podlodowe": [
       {
         "label": "Klasyfikacja końcowa drużynowa",

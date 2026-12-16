@@ -873,7 +873,13 @@ function completedCadre2025(e){
  const rows=require('./archive-national.json').teamKadra2025Rows;
  return {...e,note:e.note.replace('Wyciąg obejmuje potwierdzony wynik WKS Siódemka Warszawa II.','Wyciąg obejmuje wyniki Robinson Team i WKS Siódemka Warszawa II według skorygowanego protokołu z 18 grudnia.'),sections:[{...e.sections[0],rows:[...rows,...e.sections[0].rows]}]};
 }
+const marineDarlowoCompletions=require('./archive-national.json').marineDarlowoCompletions;
 function expectedArchiveEvent(e){
+ const marineDarlowo=marineDarlowoCompletions.find(x=>x.id===e.id);
+ if(marineDarlowo){
+  const supplemental=require('./archive-2024-2025-klub-mucha-spinning.json').nationalIceTeamSections[e.id];
+  return {...e,...marineDarlowo,completedMarineProtocol:true,...(supplemental?{supplemental_sections:supplemental}:{})};
+ }
  if(e.id===cadre2025Id)return completedCadre2025(e);
  const mf26=nationalMethodFeeder26Completions.find(x=>x.id===e.id);
  if(mf26)return {...e,...mf26,completedMarineProtocol:true};
@@ -1030,9 +1036,10 @@ function apply2022to2025(db,store){
  const serock21FullStatus=completeMarineProtocol(db,store,a.events.find(e=>e.id===serock21Full.id),serock21Full,54);
  const grebow19FullStatus=completeMarineProtocol(db,store,a.events.find(e=>e.id===grebow19Full.id),grebow19Full,68);
  const flyDistrict23CompletionStatus=flyDistrict23Completions.map(x=>({id:x.id,status:completeMarineProtocol(db,store,a.events.find(e=>e.id===x.id),x,x.sections.reduce((sum,s)=>sum+s.rows.length,0))}));
+ const marineDarlowoStatus=marineDarlowoCompletions.map(x=>({id:x.id,status:completeMarineProtocol(db,store,a.events.find(e=>e.id===x.id),x,x.sections.reduce((sum,s)=>sum+s.rows.length,0))}));
  const cadre2025Base=a.events.find(e=>e.id===cadre2025Id);
  const cadre2025Status=completeMarineProtocol(db,store,cadre2025Base,completedCadre2025(cadre2025Base),4);
  const marineSeason13Status=enrichSeasonMarine13(db,a.events.find(e=>e.id===seasonMarine13));
- return {results,gp,cadre2025Status,nationalMethodFeeder26Status,fly2013DistrictScheduleStatus,serock21FullStatus,grebow19FullStatus,grebow21FullStatus,flyDistrict23CompletionStatus,jeruzalMarch23CompletionStatus,san24CompletionStatus,fullMiodunski24Status,marineSeason13Status,lipkaStatus,roundPlaces,districtFloatStatus,qualified2016,qualified2017,wksDistrictStatus,zegrze2018october:zegrze2018octoberstatus,wladyslawowo2013,wladyslawowo2015:wladyslawowo2015status,darlowo2016autumn:darlowo2016autumnstatus,darlowo2016:darlowo2016status,darlowek2015:darlowek2015status,...(marine2019?{marine2019}:{})};
+ return {results,gp,marineDarlowoStatus,cadre2025Status,nationalMethodFeeder26Status,fly2013DistrictScheduleStatus,serock21FullStatus,grebow19FullStatus,grebow21FullStatus,flyDistrict23CompletionStatus,jeruzalMarch23CompletionStatus,san24CompletionStatus,fullMiodunski24Status,marineSeason13Status,lipkaStatus,roundPlaces,districtFloatStatus,qualified2016,qualified2017,wksDistrictStatus,zegrze2018october:zegrze2018octoberstatus,wladyslawowo2013,wladyslawowo2015:wladyslawowo2015status,darlowo2016autumn:darlowo2016autumnstatus,darlowo2016:darlowo2016status,darlowek2015:darlowek2015status,...(marine2019?{marine2019}:{})};
 }
 module.exports={lipkaSources,lipkaOtherSections,districtSupplementalTeamProjections,districtSpinningProjections,iceSeason2018,iceSeason2012,districtIceTeamProjections,qualifiers2016,qualifiers2017,marine2013,zegrze2018october,wladyslawowo2015,darlowo2016autumn,darlowo2016,darlowek2015,expectedArchiveEvent,completeWladyslawowo2013,confirmedRows,sectionsWithConfirmedNames,addConfirmedNameResults,apply,applyMarine,applyGruntGP,applyPartialGP,applyWieliszew,apply2022to2025};

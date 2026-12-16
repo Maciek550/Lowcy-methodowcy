@@ -24581,6 +24581,430 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2010-02-06-national-morskie-gpp-darlowo",
+      "event_date": "2010-02-06",
+      "title": "Morskie Grand Prix Polski – Puchar Burmistrza Darłowa (6–7.02.2010)",
+      "discipline": "Morskie",
+      "venue": "Morze Bałtyckie – Darłowo",
+      "gp": false,
+      "source_url": "https://pzw-fabryczna.pl/nasi-w-grand-prix-polski/",
+      "note": "Klasyfikacja PZW Wrocław Fabryczna podana za Okręgiem PZW w Koszalinie. Start i drugie miejsce sektorowe potwierdza wykaz osiągnięć zawodnika: https://pzw7.ompzw.pl/artykul/piotr-kozak.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – wynik Piotra Kozaka",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Sektor",
+            "Miejsce w sektorze",
+            "Punkty do GPP",
+            "Punkty za ryby",
+            "Liczba ryb"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "overall",
+              "placing": 7,
+              "weight_g": null,
+              "points": 813,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "7",
+                "Piotr Kozak",
+                "Solvkroken Team Warszawa",
+                "C",
+                "2",
+                "9",
+                "813",
+                "15"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2013-02-15-national-morskie-gpp-darlowo",
+      "event_date": "2013-02-15",
+      "title": "Morskie Grand Prix Polski – Puchar Burmistrza Darłowa (15–17.02.2013)",
+      "discipline": "Morskie",
+      "venue": "Morze Bałtyckie – Darłowo",
+      "gp": false,
+      "source_url": "https://pzw.org.pl/pliki/prezentacje/28/wiadomosci/73228/pliki/druk.pdf",
+      "note": "Wyciąg Siódemki Warszawa z oficjalnego protokołu. Tabele tur podają miejsca sektorowe, a nie odrębne miejsca ogólne dla tur.",
+      "sections": [
+        {
+          "label": "I tura – Siódemka Warszawa",
+          "headers": [
+            "Miejsce sektorowe",
+            "Zawodnik",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "Kujanek Michejasz",
+              "round_key": "T1",
+              "placing": 5,
+              "weight_g": null,
+              "points": 781,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "5",
+                "Michejasz Kujanek",
+                "59",
+                "781",
+                "5"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "Nowakowski Piotr",
+              "round_key": "T1",
+              "placing": 7,
+              "weight_g": null,
+              "points": 1255,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "7",
+                "Piotr Nowakowski",
+                "76",
+                "1255",
+                "7"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Dorant Jacek",
+              "round_key": "T1",
+              "placing": 8,
+              "weight_g": null,
+              "points": 1239,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "8",
+                "Jacek Dorant",
+                "66",
+                "1239",
+                "8"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "II tura – Siódemka Warszawa",
+          "headers": [
+            "Miejsce sektorowe",
+            "Zawodnik",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "Nowakowski Piotr",
+              "round_key": "T2",
+              "placing": 5,
+              "weight_g": null,
+              "points": 568,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "5",
+                "Piotr Nowakowski",
+                "64",
+                "568",
+                "5"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Dorant Jacek",
+              "round_key": "T2",
+              "placing": 6,
+              "weight_g": null,
+              "points": 722,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "6",
+                "Jacek Dorant",
+                "67",
+                "722",
+                "6"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "Kujanek Michejasz",
+              "round_key": "T2",
+              "placing": 9,
+              "weight_g": null,
+              "points": 461,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "9",
+                "Michejasz Kujanek",
+                "60",
+                "461",
+                "9"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Klasyfikacja końcowa – Siódemka Warszawa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Suma punktów sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "Nowakowski Piotr",
+              "round_key": "overall",
+              "placing": 29,
+              "weight_g": null,
+              "points": 1823,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "29",
+                "Piotr Nowakowski",
+                "76",
+                "1823",
+                "12"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Dorant Jacek",
+              "round_key": "overall",
+              "placing": 33,
+              "weight_g": null,
+              "points": 1961,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "33",
+                "Jacek Dorant",
+                "67",
+                "1961",
+                "14"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "Kujanek Michejasz",
+              "round_key": "overall",
+              "placing": 35,
+              "weight_g": null,
+              "points": 1242,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "35",
+                "Michejasz Kujanek",
+                "60",
+                "1242",
+                "14"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "marineDarlowoCompletions": [
+    {
+      "id": "archive-2011-02-11-national-morskie-gpp",
+      "source_url": "https://pzw.org.pl/pliki/prezentacje/28/wiadomosci/41823/pliki/wyniki_gpx_morskie.pdf",
+      "fillVerifiedStatistics": true,
+      "fillVerifiedFishPointsWithoutWeight": true,
+      "note": "Oficjalna klasyfikacja indywidualna z dni łowienia 12–13.02.2011. Termin całego wydarzenia 11–13.02.2011 za relacją Koła: https://pzw7.ompzw.pl/artykul/2011-wyniki-morskiego-grand-prix-polski-2011. Wyciąg dla WKS Siódemka Warszawa.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – WKS Siódemka Warszawa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Sektor",
+            "Miejsce w sektorze",
+            "Punkty do GPP",
+            "Punkty za ryby",
+            "Liczba ryb"
+          ],
+          "rows": [
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Dorant Jacek",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": null,
+              "points": 212,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "4",
+                "Jacek Dorant",
+                "WKS Siódemka Warszawa",
+                "C",
+                "1",
+                "10",
+                "212",
+                "4"
+              ]
+            },
+            {
+              "first_name": "Mateusz",
+              "last_name": "Szabelski",
+              "source": "Szabelski Mateusz",
+              "round_key": "overall",
+              "placing": 66,
+              "weight_g": null,
+              "points": 52,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "66",
+                "Mateusz Szabelski",
+                "WKS Siódemka Warszawa",
+                "A",
+                "12",
+                "—",
+                "52",
+                "1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2012-05-08-national-morskie-mp",
+      "source_url": "https://pzw.org.pl/pliki/prezentacje/28/wiadomosci/61957/pliki/protokol_i_wyniki_xxx_mistrzostw_morskich_2012_2.pdf",
+      "fillVerifiedStatistics": true,
+      "fillVerifiedFishPointsWithoutWeight": true,
+      "includeVerifiedSectorPoints": true,
+      "note": "Oficjalne klasyfikacje krajowa i międzynarodowa z trzech tur rozegranych 9–11.05.2012. Termin całego wydarzenia 8–11.05 według komunikatu. Start Piotra Kozaka w reprezentacji Konger 2 potwierdza relacja Koła: https://pzw7.ompzw.pl/artykul/2012-mistrzostwa-polski-w-wedkarstwie-morskim. Protokół końcowy nie podaje pełnych wyników poszczególnych tur.",
+      "sections": [
+        {
+          "label": "Klasyfikacja indywidualna – krajowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty sektorowe",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "Kujanek Michejasz",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": null,
+              "points": 1839,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "4",
+                "Michejasz Kujanek",
+                "WKS Siódemka Warszawa",
+                "7",
+                "1839"
+              ],
+              "sector_points": 7
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "overall",
+              "placing": 17,
+              "weight_g": null,
+              "points": 1342,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "17",
+                "Piotr Kozak",
+                "OPZW Mazowiecki – Konger 2",
+                "12",
+                "1342"
+              ],
+              "sector_points": 12
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Dorant Jacek",
+              "round_key": "overall",
+              "placing": 64,
+              "weight_g": null,
+              "points": 737,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "64",
+                "Jacek Dorant",
+                "WKS Siódemka Warszawa",
+                "27",
+                "737"
+              ],
+              "sector_points": 27
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "Nowakowski Piotr",
+              "round_key": "overall",
+              "placing": 81,
+              "weight_g": null,
+              "points": 882,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "81",
+                "Piotr Nowakowski",
+                "WKS Siódemka Warszawa",
+                "32",
+                "882"
+              ],
+              "sector_points": 32
+            }
+          ]
+        }
+      ]
     }
   ],
   "teamKadra2025Rows": [
