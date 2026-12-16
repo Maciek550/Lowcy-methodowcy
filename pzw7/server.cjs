@@ -122,12 +122,44 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
     }
     db.exec('COMMIT');
   }catch(e){db.exec('ROLLBACK');throw e;}
-  const playerCard=id=>({...store.card(id),historical_gp:historical.history(db,id)});
+  const legionowo=archiveNext.legionowo2011;
+  // Do not delete either imported record. Show the dated original once, only
+  // if the stored duplicate introduces no unique athlete, catch, or placing in
+  // the final and has no separate registrations or GP.
+  const legionowoUnified=(()=>{
+    if(!modernArchiveStatus)return false;
+    const source=(id,date,url)=>get(`SELECT 1 FROM pzw7_player_events e
+      JOIN pzw7_event_meta m ON m.event_id=e.id LEFT JOIN pzw7_event_scope s ON s.event_id=e.id
+      WHERE e.id=? AND e.event_date=? AND e.status='finished' AND e.discipline='Spinning'
+      AND m.venue='Narew – Pogorzelec, Serock i Zegrze' AND m.gp=0 AND m.source_url=? AND COALESCE(s.scope,'district')='district'`,id,date,url);
+    if(!source(legionowo.id,'2011-06-18','https://pzw7.ompzw.pl/files/filesfile/1/file-2446.xls')
+      ||!source(legionowo.oldId,'2011-06-11','https://pzw7.ompzw.pl/artykul/2011-okregowe-spinningowe'))return false;
+    if(['pzw7_player_registrations','pzw7_signup_requests','pzw7_gp_points'].some(table=>get('SELECT 1 FROM '+table+' WHERE event_id=?',legionowo.oldId)))return false;
+    const same=get(`SELECT count(*) n FROM pzw7_player_results o JOIN pzw7_player_results k
+      ON k.event_id=? AND k.player_id=o.player_id AND k.round_key=o.round_key
+      JOIN pzw7_historical_result a ON a.event_id=o.event_id AND a.player_id=o.player_id AND a.round_key=o.round_key
+      JOIN pzw7_historical_result b ON b.event_id=k.event_id AND b.player_id=k.player_id AND b.round_key=k.round_key
+      WHERE o.event_id=? AND o.weight_g IS k.weight_g AND a.points IS b.points
+      AND (o.round_key<>'overall' OR o.placing IS k.placing)`,legionowo.id,legionowo.oldId).n;
+    return same===46&&get('SELECT count(*) n FROM pzw7_player_results WHERE event_id=?',legionowo.oldId).n===same;
+  })();
+  const isVisibleEvent=e=>!legionowoUnified||e.id!==legionowo.oldId;
+  const playerCard=id=>{
+    const c=store.card(id);
+    if(!legionowoUnified)return {...c,historical_gp:historical.history(db,id)};
+    const results=c.results.filter(isVisibleEvent);
+    return {...c,history:c.history.filter(isVisibleEvent),results,starts:new Set(results.map(r=>r.id)).size,historical_gp:historical.history(db,id)};
+  };
   const transaction=fn=>{db.exec('BEGIN IMMEDIATE');try{const v=fn();db.exec('COMMIT');return v}catch(e){db.exec('ROLLBACK');throw e}};
   const withScope=e=>({...e,scope:get('SELECT scope FROM pzw7_event_scope WHERE event_id=?',e.id)?.scope||inferScope(e)});
   const event=(id)=>{const e=get('SELECT e.*,m.venue,m.gp,m.source_url,m.notes FROM pzw7_player_events e LEFT JOIN pzw7_event_meta m ON m.event_id=e.id WHERE e.id=?',id);if(!e)fail('Nie znaleziono zawodów.',404);return withScope(e);};
-  const events=()=>all('SELECT e.*,COALESCE(m.venue,\'\') venue,COALESCE(m.gp,0) gp,COALESCE(m.source_url,\'\') source_url,COALESCE(m.notes,\'\') notes FROM pzw7_player_events e LEFT JOIN pzw7_event_meta m ON m.event_id=e.id ORDER BY event_date DESC,e.id').map(withScope);
-  const players=()=>store.list();
+  const events=()=>all('SELECT e.*,COALESCE(m.venue,\'\') venue,COALESCE(m.gp,0) gp,COALESCE(m.source_url,\'\') source_url,COALESCE(m.notes,\'\') notes FROM pzw7_player_events e LEFT JOIN pzw7_event_meta m ON m.event_id=e.id ORDER BY event_date DESC,e.id').filter(isVisibleEvent).map(withScope);
+  const players=(options)=>{
+    const rows=store.list(options);
+    if(!legionowoUnified)return rows;
+    const affected=new Set(all('SELECT DISTINCT player_id FROM pzw7_player_results WHERE event_id=?',legionowo.oldId).map(r=>r.player_id));
+    return rows.map(p=>affected.has(p.id)?{...p,starts:p.starts-1}:p);
+  };
   // Authenticated, transactional result import. No name-based automatic linking.
   const importKey=(first,last)=>JSON.stringify([first.normalize('NFC').trim().replace(/\s+/g,' ').toLocaleLowerCase('pl'),last.normalize('NFC').trim().replace(/\s+/g,' ').toLocaleLowerCase('pl')]);
   function batchResults(b,commit){
@@ -242,11 +274,15 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
   if(modernArchiveStatus?.lipkaStatus==='installed')for(const [id,e] of archiveNext.lipkaSources)openClubResults.set(id,archiveNext.lipkaOtherSections(e));
   function publicResult(id){
     if(id==='archive-2015-national-morskie-gpp-roczna'&&modernArchiveStatus?.marineGpp2015Status==='installed')id='archive-2015-national-morskie-gpp';
+    if(legionowoUnified&&id===legionowo.oldId)id=legionowo.id;
     const e=event(id);if(e.status!=='finished')fail('Wyniki nie są opublikowane.',404);
-    const linkedSections=historicalEvents.sections(db,id);
+    const showLegionowo=legionowoUnified&&id===legionowo.id;
+    if(showLegionowo)e.notes+=legionowo.note;
+    const savedSections=historicalEvents.sections(db,id);
+    const linkedSections=showLegionowo?archiveNext.legionowo2011Sections(savedSections):savedSections;
     // Keep source-only standings visible without attaching them to member profiles.
     const openSections=openClubResults.get(id);
-    const supplemental=(modernArchiveStatus&&Object.hasOwn(trailingArchiveSections,id))?trailingArchiveSections[id]:[];
+    const supplemental=showLegionowo?trailingArchiveSections[legionowo.oldId]:(modernArchiveStatus&&Object.hasOwn(trailingArchiveSections,id))?trailingArchiveSections[id]:[];
     const sections=[...(openSections??[]),...linkedSections,...supplemental];
     const result={event:e,sections,interclub_sections:historicalEvents.interclubSections(id,linkedSections,db),rows:all(`SELECT p.id AS player_id,p.first_name,p.last_name,r.round_key,r.placing,r.weight_g,d.station,d.sector_points,h.points AS historical_points,h.point_label,h.note AS historical_note,h.source_name
       FROM pzw7_player_results r JOIN pzw7_players p ON p.id=r.player_id LEFT JOIN pzw7_result_detail d ON d.player_id=r.player_id AND d.event_id=r.event_id AND d.round_key=r.round_key LEFT JOIN pzw7_historical_result h ON h.player_id=r.player_id AND h.event_id=r.event_id AND h.round_key=r.round_key WHERE r.event_id=?
@@ -393,7 +429,8 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
               remember(stationByEvent,src.event_id,src.round_key,raw);
             const value=numberInArchiveCell(raw);
             if(!Number.isFinite(value))continue;
-            if(isSectorField(header))remember(sectorByEvent,src.event_id,src.round_key,value);
+            if(isSectorField(header)||(legionowoUnified&&src.event_id===legionowo.id&&/^T[1-3]$/.test(src.round_key)&&h==='miejsce w sektorze'))
+              remember(sectorByEvent,src.event_id,src.round_key,value);
             if(src.round_key==='overall'||value!==src.placing)continue;
             const scope=/^miejsce w podsektorze$/.test(h)?'podsektor':
               /^(?:miejsce w sektorze|miejsce sektorowe)$/.test(h)?'sektor':
@@ -421,7 +458,8 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
               r.historical_points=h.points;r.historical_point_label=h.point_label;
             }
             const scope=placementByEvent.get(e.id)?.get(r.round_key);
-            if(scope?.size===1&&!scope.has('ogólne'))r.placing_scope=[...scope][0];
+            if(legionowoUnified&&e.id===legionowo.id&&/^T[1-3]$/.test(r.round_key)&&r.placing!=null)r.placing_scope='w turze';
+            else if(scope?.size===1&&!scope.has('ogólne'))r.placing_scope=[...scope][0];
           }
         }
         return send(200,c);
@@ -439,7 +477,7 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
       if(p.startsWith('/api/admin/')){
         admin();
         if(m==='GET'&&p==='/api/admin/account-requests')return send(200,all("SELECT id,login,first_name,last_name,status,created_at FROM pzw7_account_requests WHERE status='pending' ORDER BY created_at,id"));
-        if(m==='GET'&&p==='/api/admin/players')return send(200,store.list({search:url.searchParams.get('q')||'',activeOnly:url.searchParams.get('active')==='1'}));
+        if(m==='GET'&&p==='/api/admin/players')return send(200,players({search:url.searchParams.get('q')||'',activeOnly:url.searchParams.get('active')==='1'}));
         if(m==='GET'&&/^\/api\/admin\/players\/[^/]+$/.test(p))return send(200,playerCard(decodeURIComponent(p.split('/')[4])));
         if(m==='GET'&&p==='/api/admin/events')return send(200,events());
         if(m==='GET'&&p==='/api/admin/event'){

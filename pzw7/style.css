@@ -187,3 +187,16 @@ main table:not(.compact-table) th{max-width:125px}
 @media(max-width:350px){
  .profile-filters{grid-template-columns:minmax(0,1fr)}
 }
+
+/* Keep every field in the wide Legionowo archive tables visible on phones. */
+@media(max-width:740px){
+ .result-detail .result-section:has(>.result-table-fit){width:100%}
+ .result-detail .result-table-fit.scroll{width:100%;overflow:visible}
+ .result-detail .result-table-fit table,.result-detail .result-table-fit tbody{display:block;width:100%}
+ .result-detail .result-table-fit thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .result-detail .result-table-fit tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 6px;padding:8px;border-bottom:1px solid var(--line)}
+ .result-detail .result-table-fit tbody tr:last-child{border-bottom:0}
+ .result-detail .result-table-fit .compact-table tbody td{display:block;min-width:0;max-width:none;padding:2px 3px;border:0;text-align:left;white-space:normal;overflow-wrap:normal;font-size:.81rem}
+ .result-detail .result-table-fit .compact-table .result-fit-name{grid-column:span 2;font-weight:700}
+ .result-detail .result-table-fit tbody td::before{display:block;content:attr(data-caption) / "";font-size:.77em;font-weight:700;color:#365246;margin-bottom:2px}
+}

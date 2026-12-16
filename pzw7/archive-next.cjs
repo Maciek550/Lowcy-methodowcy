@@ -1236,7 +1236,65 @@ function withClubVenueEvidence(e){
  const proof=clubVenueEvidence[e.id];
  return proof?{...e,title:proof.title??e.title,venue:proof.venue??e.venue,note:e.note+proof.note}:e;
 }
+const legionowo2011={
+ id:'archive-2011-06-18-zegrze-okreg-spinning',
+ oldId:'archive-2011-06-11-zegrze-okreg-spinning',
+ note:' Protokoły sektorowe podają daty 18–19.06.2011. Starszy wpis z datą 11–12.06.2011 przedstawiał te same zawody.'
+};
+// Sector sheets of 2445.xls, 2447.xls and 2446.xls, in that order.
+const legionowoBibBoat={
+ 1:{
+  "Daniel Sobczak":["20","12"],
+  "Remigiusz Tyszkiewicz":["19","1"],
+  "Marcin Lisowski":["18","17"],
+  "Adam Dąbrowski":["13","8"],
+  "Ireneusz Salonek":["14","13"],
+  "Michejasz Kujanek":["20","16"],
+  "Bartłomiej Majewski":["18","8"],
+  "Henryk Lipski":["28","14"],
+  "Michał Fijałkowski":["8","8"],
+  "Jan Frąckiewicz":["7","15"],
+  "Halina Michalska":["25","3"]
+ },
+ 2:{
+  "Remigiusz Tyszkiewicz":["24","9"],
+  "Michejasz Kujanek":["11","5"],
+  "Marcin Lisowski":["5","11"],
+  "Daniel Sobczak":["16","5"],
+  "Henryk Lipski":["35","16"],
+  "Adam Dąbrowski":["28","14"],
+  "Jan Frąckiewicz":["4","10"],
+  "Bartłomiej Majewski":["26","14"],
+  "Michał Fijałkowski":["7","3"],
+  "Ireneusz Salonek":["15","2"],
+  "Halina Michalska":["29","14"]
+ },
+ 3:{
+  "Marcin Lisowski":["6","17"],
+  "Halina Michalska":["30","3"],
+  "Ireneusz Salonek":["25","14"],
+  "Daniel Sobczak":["1","12"],
+  "Jan Frąckiewicz":["6","8"],
+  "Adam Dąbrowski":["36","6"],
+  "Bartłomiej Majewski":["23","1"],
+  "Michejasz Kujanek":["10","18"],
+  "Michał Fijałkowski":["32","15"],
+  "Henryk Lipski":["11","1"],
+  "Remigiusz Tyszkiewicz":["29","12"]
+ }
+};
+function legionowo2011Sections(sections){
+ return sections.map(s=>{
+  const round=s.label.match(/^Tura ([1-3]) – seniorzy$/)?.[1];
+  if(!round)return s;
+  const cells=c=>[...c.slice(0,4),...(legionowoBibBoat[round][c[1]]??['—','—']),...c.slice(4)];
+  return {...s,headers:['Miejsce w turze',...s.headers.slice(1,4),'Numer startowy','Numer łodzi',...s.headers.slice(4).map(h=>h==='Punkty'?'Punkty za ryby':h)],
+   rows:s.rows.map(r=>({...r,cells:cells(r.cells),...(r.display_cells?{display_cells:cells(r.display_cells)}:{})}))};
+ });
+}
 function expectedArchiveEvent(e){
+ if(e.id===legionowo2011.id)return {...e,sections:legionowo2011Sections(e.sections),
+  supplemental_sections:require('./archive-2024-2025-klub-mucha-spinning.json').legacyDistrictTeams[legionowo2011.oldId]};
  return withClubVenueEvidence(expectedArchiveProjection(e));
 }
 function expectedArchiveProjection(e){
@@ -1481,4 +1539,4 @@ function apply2022to2025(db,store){
  const marineSeason13Status=enrichSeasonMarine13(db,a.events.find(e=>e.id===seasonMarine13));
  return {results,gp,marineGpp2015Status,marineDarlowoStatus,marine2019RoundsStatus,marineNationalRoundStatuses,cadre2025Status,mysliborz2022Status,zegrze2026RoundStatus,nationalMethodFeeder26Status,archivedFeederStatus,archivedFlyStatus,archivedIceStatus,districtSpinningRoundsStatus,nationalSpinningRoundsStatus,fly2013DistrictScheduleStatus,serock21FullStatus,grebow19FullStatus,grebow21FullStatus,flyDistrict23CompletionStatus,jeruzalMarch23CompletionStatus,san24CompletionStatus,fullMiodunski24Status,marineSeason13Status,lipkaStatus,roundPlaces,districtFloatStatus,qualified2016,qualified2017,wksDistrictStatus,zegrze2018october:zegrze2018octoberstatus,wladyslawowo2013,marine2013RoundsStatus,wladyslawowo2015:wladyslawowo2015status,darlowo2016autumn:darlowo2016autumnstatus,darlowo2016:darlowo2016status,darlowek2015:darlowek2015status,...(marine2019?{marine2019}:{})};
 }
-module.exports={verifiedNationalSpinningCompletions,officialIceSupplementalSections,lipkaSources,lipkaOtherSections,districtSupplementalTeamProjections,districtSpinningProjections,iceSeason2018,iceSeason2012,districtIceTeamProjections,qualifiers2016,qualifiers2017,marine2013,verifiedMarine2013,zegrze2018october,wladyslawowo2015,darlowo2016autumn,darlowo2016,darlowek2015,expectedArchiveEvent,completeWladyslawowo2013,confirmedRows,sectionsWithConfirmedNames,addConfirmedNameResults,apply,applyMarine,applyGruntGP,applyPartialGP,applyWieliszew,apply2022to2025};
+module.exports={legionowo2011,legionowo2011Sections,verifiedNationalSpinningCompletions,officialIceSupplementalSections,lipkaSources,lipkaOtherSections,districtSupplementalTeamProjections,districtSpinningProjections,iceSeason2018,iceSeason2012,districtIceTeamProjections,qualifiers2016,qualifiers2017,marine2013,verifiedMarine2013,zegrze2018october,wladyslawowo2015,darlowo2016autumn,darlowo2016,darlowek2015,expectedArchiveEvent,completeWladyslawowo2013,confirmedRows,sectionsWithConfirmedNames,addConfirmedNameResults,apply,applyMarine,applyGruntGP,applyPartialGP,applyWieliszew,apply2022to2025};

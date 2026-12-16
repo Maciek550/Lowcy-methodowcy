@@ -258,7 +258,22 @@ async function resultsView(selected,seq){
       }
       const publishedSections=r.interclub_sections||r.sections;
       if(publishedSections?.length){
-        for(const t of publishedSections)appendSection(t.label,table(t.headers,t.rows.map(x=>[...(x.display_cells||x.cells),x.player_id]),t.headers.length,t.rows.map(x=>x.placing)),/(?:^|\s)(?:I{1,3}|IV|V|\d+)\s+tura\b|\btura\s+(?:I{1,3}|IV|V|\d+)\b/i.test(t.label));
+        for(const t of publishedSections){
+          const grid=table(t.headers,t.rows.map(x=>[...(x.display_cells||x.cells),x.player_id]),t.headers.length,t.rows.map(x=>x.placing));
+          if(r.event.id==='archive-2011-06-18-zegrze-okreg-spinning'){
+            grid.classList.add('result-table-fit');
+            grid.querySelector('table')?.setAttribute('role','table');
+            for(const group of grid.querySelectorAll('thead,tbody'))group.setAttribute('role','rowgroup');
+            for(const row of grid.querySelectorAll('tr'))row.setAttribute('role','row');
+            for(const header of grid.querySelectorAll('th'))header.setAttribute('role','columnheader');
+            for(const cell of grid.querySelectorAll('td')){
+              cell.setAttribute('role','cell');
+              cell.dataset.caption=t.headers[cell.cellIndex];
+              if(cell.cellIndex===1)cell.classList.add('result-fit-name');
+            }
+          }
+          appendSection(t.label,grid,/(?:^|\s)(?:I{1,3}|IV|V|\d+)\s+tura\b|\btura\s+(?:I{1,3}|IV|V|\d+)\b/i.test(t.label));
+        }
         return;
       }
       const byRound=new Map();

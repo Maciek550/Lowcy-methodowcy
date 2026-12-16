@@ -75,9 +75,36 @@ assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rank_only
 assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results WHERE placing=20.5').get().n,4);
 assert.equal(app.db.prepare('PRAGMA foreign_key_check').all().length,0);
 await new Promise(r=>app.server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+app.server.address().port;
-const {sectionsWithConfirmedNames,confirmedRows,expectedArchiveEvent}=require('./archive-next.cjs');
-source.events=source.events.map(expectedArchiveEvent);
+const {sectionsWithConfirmedNames,confirmedRows,expectedArchiveEvent,legionowo2011}=require('./archive-next.cjs');
+source.events=source.events.filter(e=>e.id!==legionowo2011.oldId).map(expectedArchiveEvent);
 const get=async p=>{const r=await fetch(base+p);assert(r.ok,p);return r.json()};
+const legionowo=await get('/api/results?event='+legionowo2011.id);
+assert.deepEqual(await get('/api/results?event='+legionowo2011.oldId),legionowo);
+assert.equal(legionowo.event.event_date,'2011-06-18');
+assert.equal((await get('/api/events')).filter(e=>e.id===legionowo2011.id||e.id===legionowo2011.oldId).length,1);
+assert.deepEqual(legionowo.rows.filter(r=>r.last_name==='Lisowski').map(r=>[r.round_key,r.placing,r.historical_points]),[['overall',4,2930],['T1',13,1110],['T2',17,560],['T3',10,1260]]);
+assert.deepEqual(legionowo.sections[1].rows.find(r=>r.cells[1]==='Marcin Lisowski').cells.slice(3,6),['A','18','17']);
+assert.deepEqual(legionowo.sections.find(t=>t.label==='Klasyfikacja końcowa – drużyny Koła nr 7').rows.map(r=>r.placing),[3,5,15]);
+const legionowoPlayer=legionowo.rows.find(r=>r.last_name==='Lisowski').player_id;
+const legionowoFixtureAccount='fixture-legionowo-2011';
+const legionowoToken='2'.repeat(64),legionowoHash=require('node:crypto').createHash('sha256').update(legionowoToken).digest('hex');
+const originalLegionowoPlayer=app.db.prepare('SELECT active,account_id FROM pzw7_players WHERE id=?').get(legionowoPlayer);
+app.db.prepare('INSERT INTO pzw7_accounts VALUES(?,?,?)').run(legionowoFixtureAccount,legionowoFixtureAccount,'fixture-not-a-password-login');
+app.db.prepare('UPDATE pzw7_players SET active=1,account_id=? WHERE id=?').run(legionowoFixtureAccount,legionowoPlayer);
+app.db.prepare('INSERT INTO pzw7_sessions VALUES(?,?,?,?)').run(legionowoHash,'player',legionowoFixtureAccount,Date.now()+60000);
+try{
+ const response=await fetch(base+'/api/me',{headers:{cookie:'pzw7_session='+legionowoToken}});assert.equal(response.status,200);
+ const profile=await response.json(),history=profile.history.filter(e=>e.id===legionowo2011.id||e.id===legionowo2011.oldId);
+ assert.equal(history.length,1);assert.equal(history[0].id,legionowo2011.id);
+ assert.deepEqual(history[0].results.filter(r=>r.round_key!=='overall').map(r=>[r.round_key,r.placing,r.placing_scope,r.sector_points]),[['T1',13,'w turze',5],['T2',17,'w turze',6],['T3',10,'w turze',4]]);
+ assert.equal(profile.starts,app.store.card(legionowoPlayer).starts-1);
+}finally{
+ app.db.prepare('DELETE FROM pzw7_sessions WHERE token_hash=?').run(legionowoHash);
+ app.db.prepare('UPDATE pzw7_players SET active=?,account_id=? WHERE id=?').run(originalLegionowoPlayer.active,originalLegionowoPlayer.account_id,legionowoPlayer);
+ app.db.prepare('DELETE FROM pzw7_accounts WHERE id=?').run(legionowoFixtureAccount);
+}
+assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results WHERE event_id=?').get(legionowo2011.oldId).n,46);
+
 for(const e of source.events){const v=await get('/api/results?event='+e.id);if(e.id.includes('-national-'))assert.equal(v.event.scope,'national',e.id);if(e.open_sections){assert.deepEqual(v.sections.slice(0,e.open_sections.length),e.open_sections);v.sections=v.sections.slice(e.open_sections.length);if(!e.sections.length)assert.deepEqual(v.rows,[]);}if(e.supplemental_sections){assert.deepEqual(v.sections.slice(-e.supplemental_sections.length),e.supplemental_sections);v.sections=v.sections.slice(0,-e.supplemental_sections.length);}assert.equal(v.sections.length,e.sections.length);for(let i=0;i<e.sections.length;i++){assert.deepEqual(v.sections[i].headers,e.sections[i].headers);assert.deepEqual(v.sections[i].rows.map(x=>x.cells),sectionsWithConfirmedNames(e)[i].rows.map(x=>x.cells));assert(v.sections[i].rows.every(x=>x.player_id&&Object.hasOwn(x,'placing')));}}
 for(const [id,player,expected] of [
  ['archive-2015-10-09-national-mucha-mp-seniorzy','Jakub Ludwiniak',[['overall',136,3120],['T1',111,1800],['T2',118,600],['T3',131,720]]],
@@ -780,6 +807,18 @@ for(const width of [320,390,730,1366]){
  await link.waitFor();assert.equal(await page.locator('.brand-tagline').innerText(),'PORTAL INFORMACYJNO - WYNIKOWY K7.');
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  await link.click();await page.getByRole('heading',{name:'Wyniki 2009-'+rangeYear,exact:true}).waitFor();
+}
+for(const width of [320,390,1366]){
+ const legionowoPage=await browser.newPage({viewport:{width,height:844}});
+ await legionowoPage.goto(base);
+ await legionowoPage.getByRole('button',{name:'Wyniki 2009-'+rangeYear,exact:true}).click();
+ await legionowoPage.locator('select[name=year]').selectOption('2011');
+ await legionowoPage.getByRole('button',{name:/Puchar Prezydenta Miasta Legionowa/}).click();
+ const legionowoTables=legionowoPage.locator('.result-detail .result-table-fit');
+ await legionowoTables.first().locator('tbody').waitFor();
+ assert(await legionowoTables.evaluateAll(xs=>xs.every(e=>e.scrollWidth<=e.clientWidth+1&&e.getBoundingClientRect().right<=innerWidth)));
+ assert.equal(await legionowoPage.locator('td[data-caption="Numer łodzi"]').count(),33);
+ await legionowoPage.close();
 }
 await page.goto(base);await page.getByRole('button',{name:'GPx Koła',exact:true}).click();
 await page.locator('select[name=year]').selectOption('2022');await page.locator('select[name=discipline]').selectOption('Spławik');
@@ -1942,5 +1981,5 @@ assert.deepEqual(zeCheck.map(r=>[r.placing,JSON.parse(r.cells_json)[1]]),[[8,'Do
 assert.equal(app.db.prepare('SELECT placing FROM pzw7_player_results WHERE event_id=? AND player_id=?').get(corrected19.event.id,py19.player_id).placing,5);
 assert.equal(JSON.parse(app.db.prepare('SELECT cells_json FROM pzw7_archive_section_rows WHERE event_id=? AND player_id=?').get(corrected19.event.id,py19.player_id).cells_json)[0],'5');
 assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,10904);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rank_only_rows').get().n,48);
-console.log('PASS archive 10319 results, 939 GP rows, fractional ties, rank-only, Chromium and reimport');
+console.log('PASS archive 10273 unique results, 939 GP rows, fractional ties, rank-only, Chromium and reimport');
 }finally{if(browser)await browser.close();if(app){if(app.server.listening)await new Promise(r=>app.server.close(r));try{app.db.close()}catch{}}fs.rmSync(dir,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exitCode=1});
