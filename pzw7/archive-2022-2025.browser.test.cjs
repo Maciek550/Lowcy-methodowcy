@@ -88,6 +88,12 @@ await new Promise(r=>app.server.listen(0,'127.0.0.1',r));const base='http://127.
 const {sectionsWithConfirmedNames,confirmedRows,expectedArchiveEvent,legionowo2011}=require('./archive-next.cjs');
 source.events=source.events.filter(e=>e.id!==legionowo2011.oldId).map(expectedArchiveEvent);
 const get=async p=>{const r=await fetch(base+p);assert(r.ok,p);return r.json()};
+const katowice2011=await get('/api/results?event=archive-2011-09-24-national-spinning-gpp-puchar-katowic');
+assert.equal(katowice2011.event.scope,'national');
+assert(katowice2011.fit_result_tables&&katowice2011.evidence[0].url.endsWith('gpx-spinning-puchar-katowic-201.pdf'));
+assert.deepEqual(katowice2011.sections.slice(0,3).map(x=>x.rows[0].placing),[27,25,30]);
+assert.deepEqual(katowice2011.rows.map(r=>[r.first_name,r.last_name,r.round_key,r.placing,r.historical_points,r.weight_g]),[['Daniel','Sobczak','overall',36,1170,null],['Jan','Frąckiewicz','overall',84,350,null],['Daniel','Sobczak','T1',26,890,null],['Jan','Frąckiewicz','T1',null,0,null],['Daniel','Sobczak','T2',14,280,null],['Jan','Frąckiewicz','T2',41,350,null]]);
+
 const legionowo=await get('/api/results?event='+legionowo2011.id);
 assert.deepEqual(await get('/api/results?event='+legionowo2011.oldId),legionowo);
 assert.equal(legionowo.event.event_date,'2011-06-18');
@@ -2444,10 +2450,5 @@ assert.equal(app.db.prepare('SELECT placing FROM pzw7_player_results WHERE event
 assert.equal(JSON.parse(app.db.prepare('SELECT cells_json FROM pzw7_archive_section_rows WHERE event_id=? AND player_id=?').get(corrected19.event.id,py19.player_id).cells_json)[0],'5');
 assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,11010);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rank_only_rows').get().n,48);
 
-const katowice2011=await get('/api/results?event=archive-2011-09-24-national-spinning-gpp-puchar-katowic');
-assert.equal(katowice2011.event.scope,'national');
-assert(katowice2011.fit_result_tables&&katowice2011.evidence[0].url.endsWith('gpx-spinning-puchar-katowic-201.pdf'));
-assert.deepEqual(katowice2011.sections.slice(0,3).map(x=>x.rows[0].placing),[27,25,30]);
-assert.deepEqual(katowice2011.rows.map(r=>[r.first_name,r.last_name,r.round_key,r.placing,r.historical_points,r.weight_g]),[['Daniel','Sobczak','overall',36,1170,null],['Jan','Frąckiewicz','overall',84,350,null],['Daniel','Sobczak','T1',26,890,null],['Jan','Frąckiewicz','T1',null,0,null],['Daniel','Sobczak','T2',14,280,null],['Jan','Frąckiewicz','T2',41,350,null]]);
 console.log('PASS archive 10379 unique results, 939 GP rows, fractional ties, rank-only, Chromium and reimport');
 }finally{if(browser)await browser.close();if(app){if(app.server.listening)await new Promise(r=>app.server.close(r));try{app.db.close()}catch{}}fs.rmSync(dir,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exitCode=1});
