@@ -25023,6 +25023,126 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2013-06-27-national-morskie-me-leba",
+      "event_date": "2013-06-27",
+      "title": "Morskie Mistrzostwa Europy – Łeba (27–28.06.2013)",
+      "discipline": "Morskie",
+      "venue": "Łeba, Morze Bałtyckie",
+      "gp": false,
+      "source_url": "https://www.fips-m.org/upload/pdf/resultats/2013/EM_POLEN/2013-EM_Pologne_Leurres%20artificiels.pdf#page=1",
+      "note": "Protokół FIPS-M: tury 27 i 28 czerwca (str. 2–3), klasyfikacje końcowe (str. 1). W finale indywidualnym pozycje z tur sumowano; miejsc sektorowych nie należy z nimi mylić. Piotr Kozak startował w reprezentacji Polska B. Powiązanie z Kołem nr 7: https://pzw.org.pl/pliki/prezentacje/2768/cms/szablony/15315/pliki/druzyna_konger_warszawa_ochota_7.pdf#page=4.",
+      "sections": [
+        {
+          "label": "Tura 1 – klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Ryby [szt.]",
+            "Długość łączna [cm]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Miejsce w sektorze"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "T1",
+              "placing": 23,
+              "weight_g": null,
+              "points": 159,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "23",
+                "Piotr Kozak",
+                "Polska B",
+                "3",
+                "129",
+                "45",
+                "159",
+                "8"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Ryby [szt.]",
+            "Długość łączna [cm]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Miejsce w sektorze"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "T2",
+              "placing": 35,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "35",
+                "Piotr Kozak",
+                "Polska B",
+                "0",
+                "0",
+                "—",
+                "0",
+                "11"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Klasyfikacja końcowa – indywidualna",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Ryby [szt.]",
+            "Długość łączna [cm]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Suma miejsc w turach"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "overall",
+              "placing": 33,
+              "weight_g": null,
+              "points": 159,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "33",
+                "Piotr Kozak",
+                "Polska B",
+                "3",
+                "129",
+                "45",
+                "159",
+                "58"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "marineAdditionalCompletions": [

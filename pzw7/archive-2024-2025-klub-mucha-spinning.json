@@ -17268,6 +17268,92 @@
     ]
   },
   "nationalIceTeamSections": {
+    "archive-2013-06-27-national-morskie-me-leba": [
+      {
+        "label": "Tura 1 – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Ryby [szt.]",
+          "Długość łączna [cm]",
+          "Punkty za ryby",
+          "Suma miejsc sektorowych",
+          "Najdłuższa ryba [cm]"
+        ],
+        "rows": [
+          {
+            "placing": 5,
+            "player_id": null,
+            "cells": [
+              "5",
+              "Polska B",
+              "18",
+              "801",
+              "981",
+              "72",
+              "69"
+            ]
+          }
+        ],
+        "source_url": "https://www.fips-m.org/upload/pdf/resultats/2013/EM_POLEN/2013-EM_Pologne_Leurres%20artificiels.pdf#page=2"
+      },
+      {
+        "label": "Tura 2 – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Ryby [szt.]",
+          "Długość łączna [cm]",
+          "Punkty za ryby",
+          "Suma miejsc sektorowych"
+        ],
+        "rows": [
+          {
+            "placing": 2,
+            "player_id": null,
+            "cells": [
+              "2",
+              "Polska B",
+              "24",
+              "1 012",
+              "1 252",
+              "76"
+            ]
+          }
+        ],
+        "source_url": "https://www.fips-m.org/upload/pdf/resultats/2013/EM_POLEN/2013-EM_Pologne_Leurres%20artificiels.pdf#page=3"
+      },
+      {
+        "label": "Klasyfikacja końcowa – drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Ryby [szt.]",
+          "Długość łączna [cm]",
+          "Punkty za ryby",
+          "Suma miejsc sektorowych",
+          "Suma miejsc w turach",
+          "Najdłuższa ryba [cm]"
+        ],
+        "rows": [
+          {
+            "placing": 4,
+            "player_id": null,
+            "cells": [
+              "4",
+              "Polska B",
+              "42",
+              "1 813",
+              "2 233",
+              "148",
+              "7",
+              "69"
+            ]
+          }
+        ],
+        "source_url": "https://www.fips-m.org/upload/pdf/resultats/2013/EM_POLEN/2013-EM_Pologne_Leurres%20artificiels.pdf#page=1"
+      }
+    ],
     "archive-2012-05-08-national-morskie-mp": [
       {
         "label": "Klasyfikacja indywidualna – międzynarodowa",
