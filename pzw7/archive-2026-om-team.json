@@ -12227,7 +12227,7 @@
       "sections": [],
       "open_sections": [
         {
-          "label": "Opublikowane miejsce drużynowe – Koło nr 7",
+          "label": "Opublikowane miejsce drużynowe",
           "headers": [
             "Miejsce",
             "Drużyna",
@@ -12239,7 +12239,7 @@
               "player_id": null,
               "cells": [
                 "4",
-                "Koło nr 7 Warszawa Ochota",
+                "Nie podano w źródle",
                 "Piotr Kozak, Maciej Fabisiak, Rafał Pykało"
               ]
             }

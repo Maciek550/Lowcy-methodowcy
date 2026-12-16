@@ -1299,7 +1299,8 @@ const ice09Partial=await get('/api/results?event=archive-2009-okreg-podlodowe-mo
 assert.equal(ice09Partial.event.event_date,'2009');
 assert.equal(ice09Partial.event.gp,0);
 assert.deepEqual(ice09Partial.rows,[]);
-assert.deepEqual(ice09Partial.sections[0].rows[0].cells,['4','Koło nr 7 Warszawa Ochota','Piotr Kozak, Maciej Fabisiak, Rafał Pykało']);
+assert.deepEqual(ice09Partial.sections[0].rows[0].cells,['4','Nie podano w źródle','Piotr Kozak, Maciej Fabisiak, Rafał Pykało']);
+assert(ice09Partial.event.notes.includes('bez nazwy drużyny ani numeru koła'));
 const narew12Partial=await get('/api/results?event=archive-2012-okreg-spinning-ndm-puchar-burmistrza');
 assert.equal(narew12Partial.event.scope,'district');
 assert.equal(narew12Partial.event.event_date,'2012');
@@ -1541,6 +1542,8 @@ for (const [id,venue,placing] of [
   const v=await get('/api/results?event='+id);
   assert.equal(v.event.event_date,'2009');assert.equal(v.event.scope,'club');assert.equal(v.event.gp,0);assert.equal(v.event.venue,venue);
   assert.deepEqual(v.rows.map(r=>[r.placing,r.first_name,r.last_name,r.weight_g]),[[placing,'Piotr','Kozak',null]]);
+  assert(v.event.title.includes('biogram Piotra Kozaka'));
+  assert(v.event.notes.includes('afiliacja w tych zawodach nie jest potwierdzona'));
   assert.ok(v.rows[0].player_id);
 }
 const sea15=await get('/api/results?event=archive-2015-05-07-national-morskie');

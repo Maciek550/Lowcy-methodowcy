@@ -1104,6 +1104,10 @@ function withMarineSourceNote(e){
  return extra?{...e,venue:extra.venue??e.venue,note:e.note+extra.note}:e;
 }
 const clubVenueEvidence={
+ 'archive-2009-club-splawik-gpx-wieliszew':{title:'Spławikowe GPx – Wieliszew (2009, biogram Piotra Kozaka)',note:' Biogram nie wskazuje Koła nr 7 jako organizatora; afiliacja w tych zawodach nie jest potwierdzona.'},
+ 'archive-2009-club-splawik-mk':{title:'Spławikowe Mistrzostwa Koła (2009, biogram Piotra Kozaka)',note:' Biogram nie wskazuje Koła nr 7 jako organizatora; afiliacja w tych zawodach nie jest potwierdzona.'},
+ 'archive-2009-club-morskie-mk-wladyslawowo':{title:'Morskie Mistrzostwa Koła – Władysławowo (2009, biogram Piotra Kozaka)',note:' Biogram nie wskazuje Koła nr 7 jako organizatora; afiliacja w tych zawodach nie jest potwierdzona.'},
+ 'archive-2009-okreg-podlodowe-mo':{note:' W biogramie podano skład, ale bez nazwy drużyny ani numeru koła.'},
  'archive-2026-10-10-serock-team':{
   note:' Z relacji Koła: 88 ryb (60 okoni i 28 szczupaków); największy szczupak miał 69,3 cm. Zwycięski team złowił 13 szczupaków, a drugi team 8 szczupaków i 1 okonia.'
  },
@@ -1118,7 +1122,7 @@ const clubVenueEvidence={
 };
 function withClubVenueEvidence(e){
  const proof=clubVenueEvidence[e.id];
- return proof?{...e,venue:proof.venue??e.venue,note:e.note+proof.note}:e;
+ return proof?{...e,title:proof.title??e.title,venue:proof.venue??e.venue,note:e.note+proof.note}:e;
 }
 function expectedArchiveEvent(e){
  if(clubVenueEvidence[e.id])return withClubVenueEvidence(e);
@@ -1323,8 +1327,17 @@ function apply2022to2025(db,store){
   const base=a.events.find(e=>e.id===id);
   if(!base)continue;
   const after=withClubVenueEvidence(base);
-  db.prepare('UPDATE pzw7_event_meta SET venue=?,notes=? WHERE event_id=? AND source_url=? AND gp=? AND venue=? AND notes=?')
-   .run(after.venue,after.note,id,base.source_url,Number(base.gp),base.venue,base.note);
+  db.exec('BEGIN IMMEDIATE');
+  try{
+   const head=db.prepare('SELECT title,event_date,discipline FROM pzw7_player_events WHERE id=?').get(id);
+   if(head?.title===base.title&&head.event_date===base.event_date&&head.discipline===base.discipline){
+    const changed=db.prepare('UPDATE pzw7_event_meta SET venue=?,notes=? WHERE event_id=? AND source_url=? AND gp=? AND venue=? AND notes=?')
+     .run(after.venue,after.note,id,base.source_url,Number(base.gp),base.venue,base.note);
+    if(changed.changes===1&&after.title!==base.title)
+     db.prepare('UPDATE pzw7_player_events SET title=? WHERE id=? AND title=?').run(after.title,id,base.title);
+   }
+   db.exec('COMMIT');
+  }catch(err){db.exec('ROLLBACK');throw err;}
  }
  const cadre2025Base=a.events.find(e=>e.id===cadre2025Id);
  const cadre2025Status=completeMarineProtocol(db,store,cadre2025Base,completedCadre2025(cadre2025Base),4);
