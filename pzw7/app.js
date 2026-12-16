@@ -393,6 +393,26 @@ async function profileView(seq){
   const disciplines=archiveFilterDisciplines(c.history);
   const years=[...new Set(c.history.map(e=>e.event_date.slice(0,4)))].sort().reverse();
   const ranga=[['club','Kołowe (PZW7)'],['district','Okręg Mazowiecki'],['national','Ogólnopolskie'],['international','Międzynarodowe']];
+  function fitProfileTables(){
+    if(seq!==sequence)return;
+    const wrappers=[...main.querySelectorAll('.profile-table')];
+    // Measure real column widths: system fonts and recorded scores vary across devices.
+    for(const wrapper of wrappers)wrapper.classList.remove('profile-fit-grid');
+    if(!matchMedia('(max-width:600px)').matches)return;
+    const overflow=wrappers.filter(wrapper=>wrapper.scrollWidth>wrapper.clientWidth+1);
+    for(const wrapper of overflow)wrapper.classList.add('profile-fit-grid');
+  }
+  let profileWidth=main.clientWidth;
+  const onHistoryResize=()=>{
+    if(seq===sequence&&main.clientWidth!==profileWidth){profileWidth=main.clientWidth;fitProfileTables()}
+  };
+  if('ResizeObserver' in window){
+    const observer=new ResizeObserver(onHistoryResize);
+    observer.observe(main);dispose=()=>observer.disconnect();
+  }else{
+    window.addEventListener('resize',onHistoryResize);dispose=()=>window.removeEventListener('resize',onHistoryResize);
+  }
+  document.fonts?.ready.then(fitProfileTables);
   if(c.history.length){
     const d=select('profile-discipline',[['','Wszystkie'],...disciplines.map(x=>[x,x])],archiveFilterDiscipline(profileFilters.discipline));
     const y=select('profile-year',[['','Wszystkie'],...years.map(x=>[x,x])],profileFilters.year);
@@ -409,6 +429,7 @@ async function profileView(seq){
       count.textContent='Pokazano '+selected.length+' z '+c.history.length+' zawodów.';
       clear.disabled=!d.value&&!y.value&&!r.value;
       historyList.replaceChildren(...(selected.length?selected.map(e=>{if(!cards.has(e.id))cards.set(e.id,historyCard(e));return cards.get(e.id)}):[empty('Brak zawodów pasujących do filtrów.')]));
+      fitProfileTables();
     }
     for(const filter of [d,y,r])filter.addEventListener('change',update);
     update();
@@ -460,6 +481,7 @@ async function profileView(seq){
   }
   if(c.historical_gp?.length)main.append(heading('Klasyfikacje roczne GPx','h3'),profileTable(['Sezon','Dyscyplina','Kategoria','Miejsce / Lp.','Punkty'],c.historical_gp.map(x=>[x.year,x.discipline,x.category,x.placing,x.points])));
   main.append(passwordPanel());
+  fitProfileTables();
 }
 function login(){
   if(location.protocol!=='https:'&&!['127.0.0.1','localhost'].includes(location.hostname)){main.append(heading('Logowanie'),n('p','Logowanie wymaga bezpiecznego połączenia HTTPS.',{class:'error'}),n('a','Przejdź do HTTPS',{href:'https://'+location.host+'/'}));return;}

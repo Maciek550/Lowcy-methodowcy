@@ -112,6 +112,16 @@ const id='archive-2026-05-23-halinow-okreg-method', float='archive-2025-10-04-ko
     return rects.some((r,i)=>i>0&&r.top>rects[0].bottom-2)?[td.textContent]:[];
   }));
   assert.deepEqual(wrapped,[],JSON.stringify({viewport,wrapped}));
+  if(viewport.width===393){
+    await tamarack.locator('th').evaluateAll(cells=>cells.forEach(th=>th.style.paddingInline='22px'));
+    await page.setViewportSize({width:392,height:viewport.height});
+    const adaptive=tamarack.locator('.profile-table.profile-fit-grid');
+    await adaptive.waitFor();
+    assert(await adaptive.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+    await tamarack.locator('th').evaluateAll(cells=>cells.forEach(th=>th.style.removeProperty('padding-inline')));
+    await page.setViewportSize(viewport);
+  }
+
   if(viewport.width<=393){
     const checked=await page.locator('main[data-view=profile] .scroll').evaluateAll(tables=>tables.map(el=>{
       const wrapper=el.getBoundingClientRect();

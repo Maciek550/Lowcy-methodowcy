@@ -168,14 +168,15 @@ main table:not(.compact-table) th{max-width:125px}
  main .profile-history-card .profile-table[data-columns="5"][data-protocol] tbody td[data-caption="Wynik wg protokołu"]{grid-column:span 2}
  main .profile-table:is([data-columns="6"],[data-columns="5"][data-protocol]) tbody td::before{display:block;content:attr(data-caption) / "";font-size:.77em;font-weight:750;color:#365246;white-space:normal;margin-bottom:2px;overflow-wrap:normal}
 }
-@container profile-result (max-width:334px){
- main .profile-table[data-columns="5"] table,
- main .profile-table[data-columns="5"] tbody{display:block}
- main .profile-table[data-columns="5"] thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
- main .profile-table[data-columns="5"] tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px 6px;padding:7px;border-bottom:1px solid var(--line)}
- main .profile-table[data-columns="5"] tbody tr:last-child{border-bottom:0}
- main .profile-table[data-columns="5"] tbody td{display:block;padding:2px 3px;border:0;text-align:left}
- main .profile-table[data-columns="5"] tbody td::before{display:block;content:attr(data-caption) / "";font-size:.77em;font-weight:750;color:#365246;white-space:normal;margin-bottom:2px;overflow-wrap:normal}
+@media(max-width:600px){
+ main .profile-table.profile-fit-grid table,
+ main .profile-table.profile-fit-grid tbody{display:block}
+ main .profile-table.profile-fit-grid thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ main .profile-table.profile-fit-grid tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px 6px;padding:7px;border-bottom:1px solid var(--line)}
+ main .profile-table.profile-fit-grid tbody tr:last-child{border-bottom:0}
+ main .profile-table.profile-fit-grid[data-columns="4"] tbody tr{grid-template-columns:repeat(2,minmax(0,1fr))}
+ main .profile-table.profile-fit-grid tbody td{display:block;padding:2px 3px;border:0;text-align:left}
+ main .profile-table.profile-fit-grid tbody td::before{display:block;content:attr(data-caption) / "";font-size:.77em;font-weight:750;color:#365246;white-space:normal;margin-bottom:2px;overflow-wrap:normal}
 }
 
 .profile-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:8px}
