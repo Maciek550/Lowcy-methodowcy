@@ -703,6 +703,41 @@ function applyVerifiedRoundPlaces(db,event){
 
 // Team rounds from the organizer PDFs. Fields: crew, bib, printed rank, fish, longest cm, fish points, sector points.
 const districtTeamRoundProtocols={
+ 'archive-2021-08-21-okreg-team':[
+  [6061,[
+   [['Daniel Sobczak','Adam Dąbrowski'],19,1,11,'54,6',3690,'1,0'],
+   [['Paweł Kucharczuk','Piotr Kozak'],27,35,7,'21,1',680,'35,0'],
+  ]],
+  [6061,[
+   [['Paweł Kucharczuk','Piotr Kozak'],27,6,15,'45,2',2350,'6,0'],
+   [['Daniel Sobczak','Adam Dąbrowski'],19,33,4,'25,8',620,'33,0'],
+  ]],
+ ],
+ 'archive-2022-08-27-okreg-team':[
+  [6716,[
+   [['Daniel Sobczak','Adam Dąbrowski'],8,2,12,'76,4',3600,'2,0'],
+   [['Piotr Kozak','Monika Urbańska'],10,14,8,'49,2',1960,'14,0'],
+   [['Paweł Kucharczuk','Sebastian Skwarski'],9,16,12,'45,9',1930,'16,0'],
+  ]],
+  [6716,[
+   [['Piotr Kozak','Monika Urbańska'],10,2,15,'75,1',4520,'2,0'],
+   [['Daniel Sobczak','Adam Dąbrowski'],8,27,7,'22,7',760,'27,0'],
+   [['Paweł Kucharczuk','Sebastian Skwarski'],9,34,2,'21,5',220,'34,0'],
+  ]],
+ ],
+ 'archive-2026-09-19-okreg-team':[
+  ['https://om.pzw.pl/brepo/panel_repo/2026/09/21/eijswy/i-zawody-spinningowe-teamow-gpx-okregu-1-tura.pdf',[
+   [['Daniel Sobczak','Adam Dąbrowski'],null,1,6,'70,7',6030,'1'],
+   [['Piotr Kozak','Monika Urbańska'],null,14,8,'68,3',2700,'14'],
+   [['Piotr Anasik','Jan Okolus'],null,46,0,'',0,'50'],
+  ]],
+  ['https://om.pzw.pl/brepo/panel_repo/2026/09/21/bqpuuk/i-zawody-spinningowe-teamow-gpx-okregu-2-tura.pdf',[
+   [['Daniel Sobczak','Adam Dąbrowski'],null,5,5,'64,2',5200,'5'],
+   [['Piotr Kozak','Monika Urbańska'],null,13,15,'54,2',3240,'13'],
+   [['Piotr Anasik','Jan Okolus'],null,44,0,'',0,'50'],
+  ]],
+ ],
+
  "archive-2023-05-06-okreg-team":[
   [7144,[
    [["Daniel Sobczak","Adam Dąbrowski"],26,2,5,"69,3",4550,"2,0"],
@@ -864,17 +899,18 @@ function withDistrictTeamRounds(e){
  const number=s=>Number(s.replace(',','.'));
  const sourceLink=file=>typeof file==='string'?file:'https://ompzw.pl/files/filesfile/1/file-'+file+'.pdf';
  const pages=[...new Set(proof.map(([file])=>sourceLink(file)))];
+ const noBib=proof.every(([,crews])=>crews.every(([,bib])=>bib==null));
  const note=e.note.replace(' W turach protokół podaje punkty sektorowe, zachowane również jako ranking tury zgodnie z konwencją archiwum.','');
- return {...e,note:note+' Miejsca w turach, numery startowe, liczba i długość ryb: '+pages.join(', ')+'. Klasyfikacja końcowa bez zmian.',
+ return {...e,note:note+(noBib?' Długości najdłuższych ryb z protokołów obu tur: ':' Miejsca w turach, numery startowe, liczba i długość ryb: ')+pages.join(', ')+'. Klasyfikacja końcowa bez zmian.',
   sections:e.sections.map((s,i)=>{
    if(!i){
-    const j=s.headers.indexOf('Pkt sektorowe');
+    const j=s.headers.findIndex(h=>h==='Pkt sektorowe'||h==='Pkt rankingowe');
     return {...s,rows:s.rows.map(r=>({...r,sector_points:number(j<0?r.cells.at(-1):r.cells[j])}))};
    }
    const partner=s.headers.indexOf('Partner');
    const [file,crews]=proof[i-1];
    assert.equal(crews.length*2,s.rows.length,e.id);
-   return {...s,headers:['Miejsce',...s.headers.slice(partner-2,partner+1),'Numer startowy','Ryby [szt.]','Najdłuższa [cm]','Punkty za ryby','Punkty sektorowe'],
+   return {...s,headers:['Miejsce',...s.headers.slice(partner-2,partner+1),...(noBib?[]:['Numer startowy']),'Ryby [szt.]','Najdłuższa [cm]','Punkty za ryby','Punkty sektorowe'],
     rows:s.rows.map(r=>{
      const name=r.first_name+' '+r.last_name;
      const checked=crews.find(([names])=>names.includes(name)&&names.includes(r.cells[partner])&&name!==r.cells[partner]);
@@ -883,8 +919,8 @@ function withDistrictTeamRounds(e){
      assert(r.round_key==='T'+i&&r.points===points&&number(r.cells.at(-1))===number(sector),e.id+' '+name);
      const source_ref=sourceLink(file);
      return {...r,placing,sector_points:number(sector),source_ref,
-      note:r.note+' Numer startowy: '+bib+'. Ryby: '+fish+'. Protokół tury: '+source_ref,
-      cells:[String(placing),...r.cells.slice(partner-2,partner+1),String(bib),String(fish),max,String(points),sector]};
+      note:r.note+(noBib?'':' Numer startowy: '+bib+'.')+' Ryby: '+fish+'. Protokół tury: '+source_ref,
+      cells:[String(placing),...r.cells.slice(partner-2,partner+1),...(noBib?[]:[String(bib)]),String(fish),max,String(points),sector]};
     })};
   })};
 }
@@ -896,7 +932,7 @@ function applyDistrictTeamRounds(db,e){
   if(get('SELECT 1 FROM pzw7_archive_migrations WHERE id=?',mig)){db.exec('COMMIT');return 'installed';}
   const head=get('SELECT source_url,notes,gp FROM pzw7_event_meta WHERE event_id=?',id);
   if(!head||head.source_url!==e.source_url||head.notes!==e.note||head.gp!==0||
-   !get('SELECT 1 FROM pzw7_archive_migrations WHERE id=?',id+'-verified-wks-team-v1'))throw Error('district-team-base');
+   (wksDistrictTeams[id]&&!get('SELECT 1 FROM pzw7_archive_migrations WHERE id=?',id+'-verified-wks-team-v1')))throw Error('district-team-base');
   for(const [i,s] of e.sections.entries()){
    const q=get('SELECT label,headers_json FROM pzw7_archive_sections WHERE event_id=? AND seq=?',id,i);
    const rows=all(`SELECT a.player_id,a.seq,a.cells_json,a.round_key,p.first_name,p.last_name,r.placing,r.weight_g,r.source_ref,h.points,h.note,h.source_name,
@@ -951,6 +987,64 @@ const wksSections=(e,original=false)=>{
   })};
  });
 };
+// Source-checked round bib and fish count for the separately entered WKS crew.
+const wksCatchDetails={
+ 'archive-2023-05-06-okreg-team':[[9,2],[9,4]],        // 7144 / 7146
+ 'archive-2023-09-30-okreg-team':[[29,7],[29,9]],      // 7465 / 7466
+ 'archive-2023-10-28-okreg-team':[[25,4],[25,6]],      // 7533
+ 'archive-2024-05-04-okreg-team':[[46,6],[46,9]],      // 7911
+ 'archive-2024-09-28-okreg-team':[[37,2],[37,1]],      // 8167
+ 'archive-2024-10-26-okreg-team':[[26,5],[26,5]],      // 8213
+ 'archive-2025-05-03-okreg-team':[[3,2],[3,1]],        // 8462, both rounds
+ 'archive-2025-09-27-okreg-team':[[20,9],[20,4]],      // 8703 / 8704
+ 'archive-2025-10-25-okreg-team':[[12,1],[12,2]],      // 8788 / 8789
+ 'archive-2026-05-09-okreg-team':[[61,0],[61,0]],      // xTraMarlin 638 / 639
+ 'archive-2026-09-19-okreg-team':[[null,1],[null,4]],   // Okręg I and II round PDFs
+};
+function withWKSCatchDetails(e){
+ const proof=wksCatchDetails[e.id];
+ return wksSections(e).map((s,i)=>{
+  if(!i||!proof)return s;
+  const [bib,fish]=proof[i-1];
+  return {...s,headers:[...s.headers,...(bib==null?[]:['Numer startowy']),'Ryby [szt.]'],
+   rows:s.rows.map(r=>({...r,note:r.note+(bib==null?'':' Numer startowy: '+bib+'.')+' Ryby: '+fish+'.',
+    cells:[...r.cells,...(bib==null?[]:[String(bib)]),String(fish)]}))};
+ });
+}
+function applyWKSCatchDetails(db,e){
+ const base=wksSections(e),expected=withWKSCatchDetails(e),id=e.id,mig=id+'-verified-wks-catch-detail-v1';
+ const get=(q,...a)=>db.prepare(q).get(...a),all=(q,...a)=>db.prepare(q).all(...a),run=(q,...a)=>db.prepare(q).run(...a);
+ db.exec('BEGIN IMMEDIATE');
+ try{
+  if(get('SELECT 1 FROM pzw7_archive_migrations WHERE id=?',mig)){db.exec('COMMIT');return;}
+  if(!get('SELECT 1 FROM pzw7_archive_migrations WHERE id=?',id+'-verified-wks-team-v1'))throw Error('wks-catch-base');
+  for(const [i,s] of base.entries()){
+   if(!i)continue;
+   const q=get('SELECT seq,headers_json FROM pzw7_archive_sections WHERE event_id=? AND label=?',id,s.label);
+   if(!q||q.headers_json!==JSON.stringify(s.headers))throw Error('wks-catch-base');
+   const rows=all(`SELECT a.player_id,a.seq,a.cells_json,a.round_key,p.first_name,p.last_name,r.placing,r.weight_g,r.source_ref,h.points,h.note,h.source_name,d.sector_points
+    FROM pzw7_archive_section_rows a JOIN pzw7_players p ON p.id=a.player_id
+    JOIN pzw7_player_results r USING(event_id,player_id,round_key)
+    JOIN pzw7_historical_result h USING(event_id,player_id,round_key)
+    JOIN pzw7_result_detail d USING(event_id,player_id,round_key)
+    WHERE a.event_id=? AND a.section_seq=? ORDER BY a.seq`,id,q.seq);
+   if(rows.length!==s.rows.length)throw Error('wks-catch-base');
+   for(const [j,x] of rows.entries()){
+    const a=s.rows[j],b=expected[i].rows[j];
+    if(x.seq!==j||x.cells_json!==JSON.stringify(a.cells)||x.round_key!==a.round_key||
+     x.first_name!==a.first_name||x.last_name!==a.last_name||x.source_name!==a.source||x.placing!==a.placing||
+     x.weight_g!==null||x.points!==a.points||x.note!==a.note||x.source_ref!==a.source_ref||x.sector_points!==a.sector_points)throw Error('wks-catch-base');
+    run('UPDATE pzw7_archive_section_rows SET cells_json=? WHERE event_id=? AND section_seq=? AND seq=?',JSON.stringify(b.cells),id,q.seq,j);
+    run('UPDATE pzw7_historical_result SET note=? WHERE event_id=? AND player_id=? AND round_key=?',b.note,id,x.player_id,x.round_key);
+   }
+   run('UPDATE pzw7_archive_sections SET headers_json=? WHERE event_id=? AND seq=?',JSON.stringify(expected[i].headers),id,q.seq);
+  }
+  run('INSERT INTO pzw7_archive_migrations(id) VALUES(?)',mig);
+  db.exec('COMMIT');
+ }catch(err){
+  db.exec('ROLLBACK');if(err.message!=='wks-catch-base')throw err;
+ }
+}
 function applyVerifiedWKSTeams(db,store,e){
  const patch=wksSections(e,true),id=e.id,migration=id+'-verified-wks-team-v1';
  const get=(q,...a)=>db.prepare(q).get(...a),all=(q,...a)=>db.prepare(q).all(...a),run=(q,...a)=>db.prepare(q).run(...a);
@@ -1684,8 +1778,9 @@ function expectedArchiveProjection(e){
 
  if(wksDistrictTeams[e.id]){
   const base=withDistrictTeamRounds(e);
-  return {...base,sections:[...base.sections,...wksSections(e)]};
+  return {...base,sections:[...base.sections,...withWKSCatchDetails(e)]};
  }
+ if(districtTeamRoundProtocols[e.id])return withDistrictTeamRounds(e);
  const qualifier=[...qualifiers2016,...qualifiers2017].find(x=>x.id===e.id);
  if(qualifier)return {...e,sections:qualifier.sections,...(qualifier.open_sections?{open_sections:qualifier.open_sections}:{}),note:qualifier.note};
  const full=[marine2013,darlowo2016,darlowek2015,wladyslawowo2015,darlowo2016autumn,zegrze2018october].find(x=>x.id===e.id);
@@ -1831,6 +1926,7 @@ function apply2022to2025(db,store){
  const qualified2017=qualifiers2017.map(q=>({id:q.id,status:completeMarineProtocol(db,store,a.events.find(e=>e.id===q.id),q,q.sections.reduce((n,t)=>n+t.rows.length,0))}));
  const wksDistrictStatus=a.events.filter(e=>wksDistrictTeams[e.id]).map(e=>({id:e.id,status:applyVerifiedWKSTeams(db,store,e),roundPlaces:fillDocumentedWKSRoundPlaces(db,e)}));
  for(const e of a.events.filter(e=>districtTeamRoundProtocols[e.id]))applyDistrictTeamRounds(db,e);
+ for(const e of a.events.filter(e=>wksCatchDetails[e.id]))applyWKSCatchDetails(db,e);
  const districtFloatStatus=a.events.filter(e=>districtFloatIndividuals[e.id]).map(e=>({id:e.id,status:enrichDistrictFloatProtocol(db,store,e,districtFloatIndividuals[e.id])}));
  const lipkaStatus=darlowo2016status==='installed'?linkLipkaArchive(db,store):'base-unavailable';
  // This is a distinction, not a row with an invented finish position.
