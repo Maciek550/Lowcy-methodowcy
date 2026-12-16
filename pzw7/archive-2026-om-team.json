@@ -10845,6 +10845,1169 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2010-09-25-okreg-morskie-gpx",
+      "event_date": "2010-09-25",
+      "title": "I Morskie Grand Prix Okręgu Mazowieckiego (25–26.09.2010)",
+      "discipline": "Morskie",
+      "venue": "Morze Bałtyckie",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-868.xls",
+      "gp": false,
+      "note": "Arkusz końcowy podaje 25–26 września. Arkusze sektorowe powtarzają datę 25 września przy obu turach. Podano odnotowane wyniki Koła nr 7, bez zawodników startujących z oznaczeniem innych kół. Miejsca w turach są sektorowe.",
+      "sections": [
+        {
+          "label": "Tura 1 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Reprezentacja",
+            "Sektor",
+            "Stanowisko",
+            "Ryby [szt.]",
+            "Długość łączna [cm]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Mateusz",
+              "last_name": "Szabelski",
+              "source": "Szabelski Mateusz",
+              "round_key": "T1 (sektor)",
+              "placing": 3,
+              "weight_g": null,
+              "points": 301,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "3",
+                "Mateusz Szabelski",
+                "k-7",
+                "A",
+                "12",
+                "5",
+                "251",
+                "59,5",
+                "301"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Lisowski",
+              "source": "Lisowski Marcin",
+              "round_key": "T1 (sektor)",
+              "placing": 4,
+              "weight_g": null,
+              "points": 292,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "4",
+                "Marcin Lisowski",
+                "k-7",
+                "A",
+                "7",
+                "5",
+                "242",
+                "54",
+                "292"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Reprezentacja",
+            "Sektor",
+            "Stanowisko",
+            "Ryby [szt.]",
+            "Długość łączna [cm]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Marcin",
+              "last_name": "Lisowski",
+              "source": "Lisowski Marcin",
+              "round_key": "T2 (sektor)",
+              "placing": 3,
+              "weight_g": null,
+              "points": 556,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "3",
+                "Marcin Lisowski",
+                "k-7",
+                "B",
+                "15",
+                "10",
+                "456",
+                "56,2",
+                "556"
+              ]
+            },
+            {
+              "first_name": "Mateusz",
+              "last_name": "Szabelski",
+              "source": "Szabelski Mateusz",
+              "round_key": "T2 (sektor)",
+              "placing": 16,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "16",
+                "Mateusz Szabelski",
+                "k-7",
+                "A",
+                "—",
+                "0",
+                "0",
+                "—",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Klasyfikacja końcowa – wyniki zawodników Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Ryby [szt.]",
+            "Długość łączna [cm]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Suma miejsc sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Marcin",
+              "last_name": "Lisowski",
+              "source": "Lisowski Marcin",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": null,
+              "points": 848,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "4",
+                "Marcin Lisowski",
+                "k-7",
+                "15",
+                "698",
+                "56,2",
+                "848",
+                "7"
+              ]
+            },
+            {
+              "first_name": "Mateusz",
+              "last_name": "Szabelski",
+              "source": "Szabelski Mateusz",
+              "round_key": "overall",
+              "placing": 22,
+              "weight_g": null,
+              "points": 301,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "22",
+                "Mateusz Szabelski",
+                "k-7",
+                "5",
+                "251",
+                "59,5",
+                "301",
+                "19"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2011-08-24-okreg-morskie-gpx",
+      "event_date": "2011-08-24",
+      "title": "Morskie Grand Prix Okręgu Mazowieckiego (24–25.08.2011)",
+      "discipline": "Morskie",
+      "venue": "Morze Bałtyckie",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-871.xls",
+      "gp": false,
+      "note": "Pełny protokół potwierdza relację Koła (https://pzw7.ompzw.pl/artykul/2011-morskie-mo-26-27-03-2011): wyniki są pod nagłówkiem „Eliminacyjne okregowe 2011” i dotyczą osobnych sierpniowych zawodów. Pisownia Andrzej Soszka według relacji; w arkuszu Szoszka. Miejsca w turach są sektorowe.",
+      "sections": [
+        {
+          "label": "Tura 1 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Reprezentacja",
+            "Sektor",
+            "Stanowisko",
+            "Ryby [szt.]",
+            "Długość łączna [cm]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "T1 (sektor)",
+              "placing": 2,
+              "weight_g": null,
+              "points": 334,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "2",
+                "Piotr Kozak",
+                "Koło nr 7 ID",
+                "B",
+                "8",
+                "6",
+                "274",
+                "64,5",
+                "334"
+              ]
+            },
+            {
+              "first_name": "Mateusz",
+              "last_name": "Szabelski",
+              "source": "Szabelski Mateusz",
+              "round_key": "T1 (sektor)",
+              "placing": 3,
+              "weight_g": null,
+              "points": 303,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "3",
+                "Mateusz Szabelski",
+                "Koło nr 7 ID",
+                "A",
+                "11",
+                "6",
+                "243",
+                "42",
+                "303"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Dorant Jacek",
+              "round_key": "T1 (sektor)",
+              "placing": 9,
+              "weight_g": null,
+              "points": 210,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "9",
+                "Jacek Dorant",
+                "Koło nr 7 ID",
+                "B",
+                "14",
+                "4",
+                "170",
+                "45,6",
+                "210"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "Nowakowski Piotr",
+              "round_key": "T1 (sektor)",
+              "placing": 13,
+              "weight_g": null,
+              "points": 153,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "13",
+                "Piotr Nowakowski",
+                "Koło nr 7 IID",
+                "A",
+                "8",
+                "3",
+                "123",
+                "41,3",
+                "153"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "Kujanek Michejasz",
+              "round_key": "T1 (sektor)",
+              "placing": 17,
+              "weight_g": null,
+              "points": 51,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "17",
+                "Michejasz Kujanek",
+                "Koło nr 7 IID",
+                "A",
+                "19",
+                "1",
+                "41",
+                "40,5",
+                "51"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Soszka",
+              "source": "Szoszka Andrzej",
+              "round_key": "T1 (sektor)",
+              "placing": 19,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "19",
+                "Andrzej Soszka",
+                "Koło nr 7 IID",
+                "B",
+                "2",
+                "0",
+                "0",
+                "—",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Reprezentacja",
+            "Sektor",
+            "Stanowisko",
+            "Ryby [szt.]",
+            "Długość łączna [cm]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "Nowakowski Piotr",
+              "round_key": "T2 (sektor)",
+              "placing": 4,
+              "weight_g": null,
+              "points": 382,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "4",
+                "Piotr Nowakowski",
+                "Koło nr 7 IID",
+                "A",
+                "18",
+                "7",
+                "312",
+                "50,8",
+                "382"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Dorant Jacek",
+              "round_key": "T2 (sektor)",
+              "placing": 11,
+              "weight_g": null,
+              "points": 223,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "11",
+                "Jacek Dorant",
+                "Koło nr 7 ID",
+                "B",
+                "1",
+                "4",
+                "183",
+                "52,8",
+                "223"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Soszka",
+              "source": "Szoszka Andrzej",
+              "round_key": "T2 (sektor)",
+              "placing": 13,
+              "weight_g": null,
+              "points": 187,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "13",
+                "Andrzej Soszka",
+                "Koło nr 7 IID",
+                "B",
+                "13",
+                "3",
+                "157",
+                "58",
+                "187"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "Kujanek Michejasz",
+              "round_key": "T2 (sektor)",
+              "placing": 15,
+              "weight_g": null,
+              "points": 173,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "15",
+                "Michejasz Kujanek",
+                "Koło nr 7 IID",
+                "A",
+                "7",
+                "3",
+                "143",
+                "52,2",
+                "173"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "T2 (sektor)",
+              "placing": 16,
+              "weight_g": null,
+              "points": 153,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "16",
+                "Piotr Kozak",
+                "Koło nr 7 ID",
+                "B",
+                "16",
+                "3",
+                "123",
+                "42",
+                "153"
+              ]
+            },
+            {
+              "first_name": "Mateusz",
+              "last_name": "Szabelski",
+              "source": "Szabelski Mateusz",
+              "round_key": "T2 (sektor)",
+              "placing": 17,
+              "weight_g": null,
+              "points": 105,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "17",
+                "Mateusz Szabelski",
+                "Koło nr 7 ID",
+                "A",
+                "5",
+                "2",
+                "85",
+                "45,8",
+                "105"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Klasyfikacja końcowa – wyniki zawodników Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Ryby [szt.]",
+            "Długość łączna [cm]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Suma miejsc sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "Nowakowski Piotr",
+              "round_key": "overall",
+              "placing": 11,
+              "weight_g": null,
+              "points": 535,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "11",
+                "Piotr Nowakowski",
+                "Koło nr 7 IID",
+                "10",
+                "435",
+                "50,8",
+                "535",
+                "17"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "overall",
+              "placing": 17,
+              "weight_g": null,
+              "points": 487,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "17",
+                "Piotr Kozak",
+                "Koło nr 7 ID",
+                "9",
+                "397",
+                "64,5",
+                "487",
+                "18"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Dorant Jacek",
+              "round_key": "overall",
+              "placing": 21,
+              "weight_g": null,
+              "points": 433,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "21",
+                "Jacek Dorant",
+                "Koło nr 7 ID",
+                "8",
+                "353",
+                "52,8",
+                "433",
+                "20"
+              ]
+            },
+            {
+              "first_name": "Mateusz",
+              "last_name": "Szabelski",
+              "source": "Szabelski Mateusz",
+              "round_key": "overall",
+              "placing": 22,
+              "weight_g": null,
+              "points": 408,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "22",
+                "Mateusz Szabelski",
+                "Koło nr 7 ID",
+                "8",
+                "328",
+                "45,8",
+                "408",
+                "20"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "Kujanek Michejasz",
+              "round_key": "overall",
+              "placing": 35,
+              "weight_g": null,
+              "points": 224,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "35",
+                "Michejasz Kujanek",
+                "Koło nr 7 IID",
+                "4",
+                "184",
+                "52,2",
+                "224",
+                "32"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Soszka",
+              "source": "Szoszka Andrzej",
+              "round_key": "overall",
+              "placing": 36,
+              "weight_g": null,
+              "points": 187,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "36",
+                "Andrzej Soszka",
+                "Koło nr 7 IID",
+                "3",
+                "157",
+                "58",
+                "187",
+                "32"
+              ]
+            }
+          ]
+        }
+      ],
+      "open_sections": [
+        {
+          "label": "Klasyfikacja końcowa – drużynowa",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Ryby [szt.]",
+            "Długość łączna [cm]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "placing": 6,
+              "player_id": null,
+              "cells": [
+                "6",
+                "Koło nr 7 ID",
+                "25",
+                "1078",
+                "64,5",
+                "1328",
+                "51"
+              ]
+            },
+            {
+              "placing": 10,
+              "player_id": null,
+              "cells": [
+                "10",
+                "Koło nr 7 IID",
+                "17",
+                "776",
+                "58",
+                "946",
+                "70"
+              ]
+            }
+          ],
+          "source_url": "https://ompzw.pl/files/filesfile/1/file-871.xls"
+        }
+      ]
+    },
+    {
+      "id": "archive-2012-03-24-darlowo-okreg-morskie-mo",
+      "event_date": "2012-03-24",
+      "title": "Morskie Mistrzostwa Okręgu Mazowieckiego – Darłowo (24–25.03.2012)",
+      "discipline": "Morskie",
+      "venue": "Darłowo–Darłówko, Morze Bałtyckie",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-872.xls",
+      "gp": false,
+      "note": "Pełny protokół Okręgu. Według relacji Koła nr 7 (https://pzw7.ompzw.pl/artykul/2012-starty-w-morskich-zawodach-okregowych) Piotr Kozak był jednym z pięciu zawodników Koła w tych zawodach; w oryginale ma reprezentację Konger Żoliborz 2. Znak NK oznacza brak miejsca w klasyfikacji tury, nie brak miejsca w sektorze.",
+      "sections": [
+        {
+          "label": "Tura 1 – klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Sektor",
+            "Stanowisko",
+            "Miejsce w sektorze",
+            "Ryby [szt.]",
+            "Długość łączna [cm]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "Kujanek Michejasz",
+              "round_key": "T1",
+              "placing": 4,
+              "weight_g": null,
+              "points": 626,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "4",
+                "Michejasz Kujanek",
+                "k-7 Warszawa Ochota",
+                "C",
+                "10",
+                "2",
+                "12",
+                "506",
+                "46",
+                "626"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "Nowakowski Piotr",
+              "round_key": "T1",
+              "placing": 5,
+              "weight_g": null,
+              "points": 588,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "5",
+                "Piotr Nowakowski",
+                "k-7 Warszawa Ochota",
+                "A",
+                "3",
+                "2",
+                "11",
+                "478",
+                "47,6",
+                "588"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "T1",
+              "placing": 16,
+              "weight_g": null,
+              "points": 496,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "16",
+                "Piotr Kozak",
+                "Klub Konger Żoliborz 2",
+                "A",
+                "19",
+                "6",
+                "9",
+                "406",
+                "49,5",
+                "496"
+              ]
+            },
+            {
+              "first_name": "Mateusz",
+              "last_name": "Szabelski",
+              "source": "Szabelski Mateusz",
+              "round_key": "T1",
+              "placing": 27,
+              "weight_g": null,
+              "points": 159,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "27",
+                "Mateusz Szabelski",
+                "k-7 Warszawa Ochota",
+                "B",
+                "17",
+                "9",
+                "3",
+                "129",
+                "44,4",
+                "159"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Dorant Jacek",
+              "round_key": "T1",
+              "placing": 43,
+              "weight_g": null,
+              "points": 269,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "43",
+                "Jacek Dorant",
+                "k-7 Warszawa Ochota",
+                "A",
+                "4",
+                "15",
+                "5",
+                "219",
+                "48,2",
+                "269"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Sektor",
+            "Stanowisko",
+            "Miejsce w sektorze",
+            "Ryby [szt.]",
+            "Długość łączna [cm]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "T2",
+              "placing": 2,
+              "weight_g": null,
+              "points": 225,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "2",
+                "Piotr Kozak",
+                "Klub Konger Żoliborz 2",
+                "C",
+                "2",
+                "1",
+                "4",
+                "185",
+                "59,2",
+                "225"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Dorant Jacek",
+              "round_key": "T2",
+              "placing": 23,
+              "weight_g": null,
+              "points": 109,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "23",
+                "Jacek Dorant",
+                "k-7 Warszawa Ochota",
+                "A",
+                "18",
+                "8",
+                "2",
+                "89",
+                "46",
+                "109"
+              ]
+            },
+            {
+              "first_name": "Mateusz",
+              "last_name": "Szabelski",
+              "source": "Szabelski Mateusz",
+              "round_key": "T2",
+              "placing": 38,
+              "weight_g": null,
+              "points": 50,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "38",
+                "Mateusz Szabelski",
+                "k-7 Warszawa Ochota",
+                "B",
+                "6",
+                "13",
+                "1",
+                "40",
+                "40",
+                "50"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "Nowakowski Piotr",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "NK",
+                "Piotr Nowakowski",
+                "k-7 Warszawa Ochota",
+                "A",
+                "12",
+                "21",
+                "0",
+                "0",
+                "—",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "Kujanek Michejasz",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "NK",
+                "Michejasz Kujanek",
+                "k-7 Warszawa Ochota",
+                "C",
+                "9",
+                "21",
+                "0",
+                "0",
+                "—",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Klasyfikacja końcowa – wyniki zawodników Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Ryby [szt.]",
+            "Długość łączna [cm]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Suma miejsc sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": 721,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "3",
+                "Piotr Kozak",
+                "Klub Konger Żoliborz 2",
+                "13",
+                "591",
+                "59,2",
+                "721",
+                "7"
+              ]
+            },
+            {
+              "first_name": "Mateusz",
+              "last_name": "Szabelski",
+              "source": "Szabelski Mateusz",
+              "round_key": "overall",
+              "placing": 32,
+              "weight_g": null,
+              "points": 209,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "32",
+                "Mateusz Szabelski",
+                "k-7 Warszawa Ochota",
+                "4",
+                "169",
+                "44,4",
+                "209",
+                "22"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "Kujanek Michejasz",
+              "round_key": "overall",
+              "placing": 33,
+              "weight_g": null,
+              "points": 626,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "33",
+                "Michejasz Kujanek",
+                "k-7 Warszawa Ochota",
+                "12",
+                "506",
+                "46",
+                "626",
+                "23"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "Nowakowski Piotr",
+              "round_key": "overall",
+              "placing": 34,
+              "weight_g": null,
+              "points": 588,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "34",
+                "Piotr Nowakowski",
+                "k-7 Warszawa Ochota",
+                "11",
+                "478",
+                "47,6",
+                "588",
+                "23"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Dorant Jacek",
+              "round_key": "overall",
+              "placing": 35,
+              "weight_g": null,
+              "points": 378,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "35",
+                "Jacek Dorant",
+                "k-7 Warszawa Ochota",
+                "7",
+                "308",
+                "48,2",
+                "378",
+                "23"
+              ]
+            }
+          ]
+        }
+      ],
+      "open_sections": [
+        {
+          "label": "Tura 1 – klasyfikacja drużynowa",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Ryby [szt.]",
+            "Długość łączna [cm]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "placing": 4,
+              "player_id": null,
+              "cells": [
+                "4",
+                "k-7 Warszawa Ochota",
+                "20",
+                "854",
+                "48,2",
+                "1054",
+                "26"
+              ]
+            }
+          ],
+          "source_url": "https://ompzw.pl/files/filesfile/1/file-872.xls"
+        },
+        {
+          "label": "Tura 2 – klasyfikacja drużynowa",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Ryby [szt.]",
+            "Długość łączna [cm]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "placing": 10,
+              "player_id": null,
+              "cells": [
+                "10",
+                "k-7 Warszawa Ochota",
+                "3",
+                "129",
+                "46",
+                "159",
+                "42"
+              ]
+            }
+          ],
+          "source_url": "https://ompzw.pl/files/filesfile/1/file-872.xls"
+        },
+        {
+          "label": "Klasyfikacja końcowa – drużynowa",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Ryby [szt.]",
+            "Długość łączna [cm]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "placing": 10,
+              "player_id": null,
+              "cells": [
+                "10",
+                "k-7 Warszawa Ochota",
+                "23",
+                "983",
+                "48,2",
+                "1213",
+                "68"
+              ]
+            }
+          ],
+          "source_url": "https://ompzw.pl/files/filesfile/1/file-872.xls"
+        }
+      ]
     }
   ],
   "wladyslawowo2013": {
