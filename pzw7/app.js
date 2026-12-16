@@ -277,7 +277,11 @@ async function resultsView(selected,seq){
               const row=tr[i];if(!row)continue;
               row.classList.add('result-club7');
               const cell=row.querySelector('.rank-name')||row.cells[1]||row.cells[0];
-              cell?.append(document.createTextNode(' '),n('span','Koło 7',{class:'result-club7-label'}));
+              if(cell){
+                const original=n('span');
+                original.append(...cell.childNodes);
+                cell.append(original,document.createTextNode(' '),n('span','Koło 7',{class:'result-club7-label'}));
+              }
             }
           }
           if(r.event.id==='archive-2011-06-18-zegrze-okreg-spinning'||r.fit_result_tables||r.club7_rows){
