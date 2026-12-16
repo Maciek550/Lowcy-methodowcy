@@ -1039,6 +1039,9 @@ assert.equal(nogat17.sections[0].rows[0].placing,29);
 assert.deepEqual(nogat17.rows.filter(r=>r.round_key==='T1').map(r=>[r.last_name,r.placing,r.historical_points]),[['Kucharczuk',68,310],['Sobczak',73,280]]);
 assert.deepEqual(nogat17.sections[2].rows.map(r=>r.cells),[['34','WKS Siódemka Warszawa Ochota','590','71','24,0']]);
 assert.deepEqual(nogat17.sections[4].rows.map(r=>[r.cells[6],...r.cells.slice(-2)]),[['3','92','6'],['2','19','18']]);
+const nogat17Final=nogat17.sections.find(t=>t.rows[0].player_id&&t.label.startsWith('Klasyfikacja końcowa'));
+assert.deepEqual(nogat17Final.rows.map(r=>[r.placing,r.cells[nogat17Final.headers.indexOf('Ryby [szt.]')]]),[[38,'5'],[90,'5']]);
+
 assert.deepEqual(san17.sections[4].headers.slice(-2),['Numer startowy','Numer stanowiska']);
 const spinByYear=[...require('./archive-national-spinning-2016.json').events,...require('./archive-national-spinning-2017.json').events].filter(e=>e.sections.some(s=>s.rows.some(r=>r.round_key==='T1')));
 let roundNumberPairs=0;
@@ -1139,6 +1142,52 @@ for(const [id,final,round1,round2,individual] of [
   assert(v.rows.find(r=>r.round_key==='T1').historical_note.includes('Numer startowy 9'));
  }
  assert.equal(v.rows.find(r=>r.round_key==='overall').placing,individual);
+}
+for(const [id,names] of Object.entries({
+ "archive-2016-05-13-national-spinning-gpp-san": {
+  "Daniel Sobczak": 5
+ },
+ "archive-2016-07-01-national-spinning-gpp-tresta": {
+  "Daniel Sobczak": 7
+ },
+ "archive-2016-08-05-national-spinning-gpp-olsztyn": {
+  "Daniel Sobczak": 22
+ },
+ "archive-2016-08-19-national-spinning-gpp-gorzow": {
+  "Daniel Sobczak": 10
+ },
+ "archive-2016-09-23-national-spinning-gpp-nogat": {
+  "Daniel Sobczak": 12
+ },
+ "archive-2016-10-13-national-spinning-mp-zegrze": {
+  "Daniel Sobczak": 20
+ },
+ "archive-2017-04-28-national-spinning-gpp-san": {
+  "Daniel Sobczak": 13,
+  "Paweł Kucharczuk": 4
+ },
+ "archive-2017-06-23-national-spinning-gpp-orzysz": {
+  "Daniel Sobczak": 15
+ },
+ "archive-2017-07-14-national-spinning-gpp-zabkowice": {
+  "Daniel Sobczak": 18,
+  "Paweł Kucharczuk": 19
+ },
+ "archive-2017-09-15-national-spinning-gpp-barlinek": {
+  "Daniel Sobczak": 16,
+  "Paweł Kucharczuk": 18
+ },
+ "archive-2017-10-05-national-spinning-mp-sulejowski": {
+  "Daniel Sobczak": 17,
+  "Paweł Kucharczuk": 8
+ }
+})){
+ const result=await get('/api/results?event='+id);
+ const final=result.sections.find(t=>t.rows.some(r=>r.player_id&&r.cells[1] in names)&&!t.label.toLowerCase().includes('tura'));
+ assert(final,id);
+ const count=final.headers.indexOf('Ryby [szt.]');
+ assert(count>=0,id);
+ for(const [name,n] of Object.entries(names))assert.equal(final.rows.find(r=>r.cells[1]===name).cells[count],String(n),id+' '+name);
 }
 const earlySpin=source.events.filter(e=>e.id.startsWith('archive-2014-')||e.id.startsWith('archive-2015-')).filter(e=>e.id.includes('national-spinning')&&e.sections.some(s=>s.headers.includes('Numer startowy'))&&e.id!=='archive-2014-09-05-zegrze-national-spinning-gpp');
 assert.equal(earlySpin.length,17);

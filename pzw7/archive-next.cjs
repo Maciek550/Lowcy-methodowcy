@@ -1772,6 +1772,18 @@ const officialSpinningFishCounts={
 };
 const san2015CatchId='archive-2015-05-08-national-spinning-gpp';
 const verifiedSpinningFinalFishCounts={
+ 'archive-2017-05-12-national-spinning-gpp-nogat':{'Daniel Sobczak':[2,3],'Paweł Kucharczuk':[3,2]},
+ 'archive-2016-05-13-national-spinning-gpp-san':{"Daniel Sobczak":[5,0]},
+ 'archive-2016-07-01-national-spinning-gpp-tresta':{"Daniel Sobczak":[5,2]},
+ 'archive-2016-08-05-national-spinning-gpp-olsztyn':{"Daniel Sobczak":[7,15]},
+ 'archive-2016-08-19-national-spinning-gpp-gorzow':{"Daniel Sobczak":[5,5]},
+ 'archive-2016-09-23-national-spinning-gpp-nogat':{"Daniel Sobczak":[6,6]},
+ 'archive-2016-10-13-national-spinning-mp-zegrze':{"Daniel Sobczak":[3,10,7]},
+ 'archive-2017-04-28-national-spinning-gpp-san':{"Daniel Sobczak":[9,4],"Paweł Kucharczuk":[0,4]},
+ 'archive-2017-06-23-national-spinning-gpp-orzysz':{"Daniel Sobczak":[6,9]},
+ 'archive-2017-07-14-national-spinning-gpp-zabkowice':{"Daniel Sobczak":[3,15],"Paweł Kucharczuk":[11,8]},
+ 'archive-2017-09-15-national-spinning-gpp-barlinek':{"Daniel Sobczak":[15,1],"Paweł Kucharczuk":[3,15]},
+ 'archive-2017-10-05-national-spinning-mp-sulejowski':{"Daniel Sobczak":[7,3,7],"Paweł Kucharczuk":[2,4,2]},
  'archive-2014-06-20-national-spinning-gpp-dadaj':{'Jan Frąckiewicz':[7,1],'Remigiusz Tyszkiewicz':[8,6]},
  'archive-2015-05-29-national-spinning-elim-elblaga':{'Daniel Sobczak':[5,6],'Jan Frąckiewicz':[5,4]},
  'archive-2014-08-16-national-spinning-gpp-slawa':{'Jan Frąckiewicz':[1,1]},
@@ -1801,7 +1813,7 @@ function withOfficialSpinningFishCounts(event){
    }
    sums.set(name,counts.reduce((sum,n)=>sum+n,0));
   }
-  return {...event,note:event.note+' W finale pokazano sumy liczby ryb z obu protokołów turowych.',
+  return {...event,note:event.note+(/^archive-201[67]-/.test(event.id)?' W finale pokazano sumy liczby ryb z protokołów poszczególnych tur.':' W finale pokazano sumy liczby ryb z obu protokołów turowych.'),
    sections:event.sections.map(t=>({...t,rows:t.rows.map(r=>{
     const name=r.first_name+' '+r.last_name;
     if(r.round_key!=='overall'||!sums.has(name))return r;
@@ -1992,8 +2004,7 @@ function withVerifiedWarsaw2014FinalCounts(e){
    })};
   })};
 }
-function applyWarsaw2014FinalCounts(db,e){
- const patch=withVerifiedWarsaw2014FinalCounts(e);
+function applyGuardedFinalCounts(db,e,patch){
  const {id}=e, migration=id+'-verified-final-counts-v1';
  const get=(q,...a)=>db.prepare(q).get(...a),all=(q,...a)=>db.prepare(q).all(...a),run=(q,...a)=>db.prepare(q).run(...a);
  db.exec('BEGIN IMMEDIATE');
@@ -2117,14 +2128,20 @@ function apply2022to2025(db,store){
   const rowCount=proof.sections.reduce((n,t)=>n+t.rows.length,0);
   const status=completeMarineProtocol(db,store,baseline,proof,rowCount);
   if(status==='installed'&&hasOfficialSpinningFishCounts(e.id)){
-   return {id:e.id,status:completeMarineProtocol(db,store,proof,withOfficialSpinningFishCounts(proof),rowCount,'-fish-counts-v1')};
+   const final=withOfficialSpinningFishCounts(proof);
+   if(e.id==='archive-2017-05-12-national-spinning-gpp-nogat'){
+    // Preserve independent first-round links; only the final table gains totals.
+    applyGuardedFinalCounts(db,proof,final);
+    return {id:e.id,status};
+   }
+   return {id:e.id,status:completeMarineProtocol(db,store,proof,final,rowCount,'-fish-counts-v1')};
   }
   return {id:e.id,status};
  });
  const nationalSpinningRoundsStatus=verifiedNationalSpinningCompletions.map(x=>{
   const count=x.sections.reduce((sum,s)=>sum+s.rows.length,0);
   const status=completeMarineProtocol(db,store,withVerifiedRoundPlaces(a.events.find(e=>e.id===x.id)),x,count);
-  if(status==='installed'&&x.id==='archive-2014-09-05-zegrze-national-spinning-gpp')applyWarsaw2014FinalCounts(db,x);
+  if(status==='installed'&&x.id==='archive-2014-09-05-zegrze-national-spinning-gpp')applyGuardedFinalCounts(db,x,withVerifiedWarsaw2014FinalCounts(x));
   return {id:x.id,status};
  });
  const archivedFeederStatus=verifiedArchivedFeederCompletions.map(x=>({id:x.id,status:completeMarineProtocol(db,store,a.events.find(e=>e.id===x.id),x,x.sections.reduce((sum,s)=>sum+s.rows.length,0))}));
