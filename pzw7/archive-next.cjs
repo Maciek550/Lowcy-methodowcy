@@ -1008,12 +1008,12 @@ function applyVerifiedNationalMarineProjection(db,e,expected){
 const verifiedNationalMarineRoundRows=require('./archive-national.json').verifiedNationalMarineRoundRows;
 function projectVerifiedNationalMarineRounds(e){
  const proof=verifiedNationalMarineRoundRows[e.id].rounds;
- return {...e,note:e.note+' W protokołach tur rozdzielono miejsca indywidualne i lokalizację w sektorze. Pokazano też drużyny, w których startowali zawodnicy Koła nr 7.',
+ return {...e,note:e.note+' W protokołach tur rozdzielono miejsca indywidualne i lokalizację w sektorze. Pokazano też drużyny, w których startowali zawodnicy Koła nr 7.'+(verifiedNationalMarineRoundRows[e.id].extra_note??''),
   sections:e.sections.map((s,i)=>i===0?s:{...s,label:`Tura ${i} – klasyfikacja indywidualna`,
-   headers:['Miejsce','Zawodnik','Reprezentacja','Stanowisko','Miejsce w sektorze',...s.headers.slice(3)],
+   headers:['Miejsce','Zawodnik','Reprezentacja',verifiedNationalMarineRoundRows[e.id].station_header??'Stanowisko','Miejsce w sektorze',...s.headers.slice(3)],
    rows:s.rows.map(r=>{
     const v=proof[r.round_key][r.source];
-    if(!v||v.sector_points!==r.placing||v.station!==r.cells[2])throw Error('brak-zgodnego-protokołu-tury');
+    if(!v||v.sector_points!==r.placing||(v.legacy_station??v.station)!==r.cells[2])throw Error('brak-zgodnego-protokołu-tury');
     return {...r,placing:v.placing,station:v.station,sector_points:v.sector_points,
      cells:[String(v.placing),r.cells[1],v.team,v.station,r.cells[0],...r.cells.slice(3)]};
    }).sort((a,b)=>a.placing-b.placing)}),

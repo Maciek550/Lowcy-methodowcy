@@ -25472,6 +25472,156 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2015-national-morskie-gpp-roczna",
+      "event_date": "2015",
+      "title": "Morskie Grand Prix Polski 2015 – klasyfikacja końcowa (łowienie z kutrów)",
+      "discipline": "Morskie",
+      "venue": "Klasyfikacja sezonu",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/pnwhpe/19747-pliki-kutry-klasyfikacja-2015.pdf",
+      "gp": false,
+      "note": "Końcowa klasyfikacja Głównego Kapitanatu Sportowego. Pokazano tylko potwierdzonych zawodników Koła nr 7, z reprezentacjami zapisanymi w protokole. To nie jest wcześniejsze zestawienie Okręgu ani GPx Koła.",
+      "sections": [
+        {
+          "label": "Klasyfikacja sezonu – zawodnicy Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty sektorowe",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "Piotr Nowakowski",
+              "round_key": "overall",
+              "placing": 8,
+              "weight_g": null,
+              "points": 3953,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "8",
+                "Piotr Nowakowski",
+                "Okręg Mazowiecki",
+                "40",
+                "3953"
+              ]
+            },
+            {
+              "first_name": "Bartłomiej",
+              "last_name": "Szostakiewicz",
+              "source": "Bartłomiej Szostakiewicz",
+              "round_key": "overall",
+              "placing": 10,
+              "weight_g": null,
+              "points": 4256,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "10",
+                "Bartłomiej Szostakiewicz",
+                "Siódemka Ochota",
+                "48",
+                "4256"
+              ]
+            },
+            {
+              "first_name": "Witold",
+              "last_name": "Janiak",
+              "source": "Witold Janiak",
+              "round_key": "overall",
+              "placing": 15,
+              "weight_g": null,
+              "points": 4155,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "15",
+                "Witold Janiak",
+                "WKS Okręg Mazowiecki",
+                "52",
+                "4155"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr Kozak",
+              "round_key": "overall",
+              "placing": 25,
+              "weight_g": null,
+              "points": 3675,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "25",
+                "Piotr Kozak",
+                "Konger 2 Żoliborz Warszawa",
+                "66",
+                "3675"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Jacek Dorant",
+              "round_key": "overall",
+              "placing": 35,
+              "weight_g": null,
+              "points": 2966,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "35",
+                "Jacek Dorant",
+                "Okręg Mazowiecki",
+                "75",
+                "2966"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Seń",
+              "source": "Marcin Seń",
+              "round_key": "overall",
+              "placing": 51,
+              "weight_g": null,
+              "points": 2680,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "51",
+                "Marcin Seń",
+                "WKS Siódemka Warszawa",
+                "87",
+                "2680"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "Michejasz Kujanek",
+              "round_key": "overall",
+              "placing": 57,
+              "weight_g": null,
+              "points": 2361,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "57",
+                "Michejasz Kujanek",
+                "Okręg Mazowiecki",
+                "92",
+                "2361"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
     "verifiedDarlowo2019RoundRanks": {
@@ -25495,6 +25645,138 @@
       }
     },
     "verifiedNationalMarineRoundRows": {
+    "archive-2014-05-16-national-morskie-mp": {
+      "rounds": {
+        "T1": {
+          "Bartłomiej SZOSTAKIEWICZ": {
+            "placing": 20,
+            "station": "C-8",
+            "sector_points": 3,
+            "team": "WKS SIÓDEMKA Warszawa",
+            "source_page": 9,
+            "legacy_station": "C"
+          },
+          "Piotr NOWAKOWSKI": {
+            "placing": 28,
+            "station": "D-12",
+            "sector_points": 4,
+            "team": "WKS SIÓDEMKA Warszawa",
+            "source_page": 9,
+            "legacy_station": "D"
+          },
+          "Jacek DORANT": {
+            "placing": 38,
+            "station": "F-4",
+            "sector_points": 5,
+            "team": "WKS SIÓDEMKA Warszawa",
+            "source_page": 9,
+            "legacy_station": "F"
+          },
+          "Piotr KOZAK": {
+            "placing": 45,
+            "station": "F-5",
+            "sector_points": 6,
+            "team": "KONGER 2 Żoliborz",
+            "source_page": 10,
+            "legacy_station": "F"
+          },
+          "Michejasz KUJANEK": {
+            "placing": 104,
+            "station": "H-4",
+            "sector_points": 13,
+            "team": "WKS SIÓDEMKA Warszawa",
+            "source_page": 11,
+            "legacy_station": "H"
+          }
+        },
+        "T2": {
+          "Michejasz KUJANEK": {
+            "placing": 5,
+            "station": "G-11",
+            "sector_points": 1,
+            "team": "WKS SIÓDEMKA Warszawa",
+            "source_page": 9,
+            "legacy_station": "G"
+          },
+          "Piotr NOWAKOWSKI": {
+            "placing": 4,
+            "station": "B-10",
+            "sector_points": 1,
+            "team": "WKS SIÓDEMKA Warszawa",
+            "source_page": 9,
+            "legacy_station": "B"
+          },
+          "Piotr KOZAK": {
+            "placing": 44,
+            "station": "G-1",
+            "sector_points": 6,
+            "team": "KONGER 2 Żoliborz",
+            "source_page": 10,
+            "legacy_station": "G"
+          },
+          "Jacek DORANT": {
+            "placing": 75,
+            "station": "C-8",
+            "sector_points": 10,
+            "team": "WKS SIÓDEMKA Warszawa",
+            "source_page": 10,
+            "legacy_station": "C"
+          },
+          "Bartłomiej SZOSTAKIEWICZ": {
+            "placing": 96,
+            "station": "F-13",
+            "sector_points": 12,
+            "team": "WKS SIÓDEMKA Warszawa",
+            "source_page": 11,
+            "legacy_station": "F"
+          }
+        },
+        "T3": {
+          "Piotr NOWAKOWSKI": {
+            "placing": 16,
+            "station": "H-11",
+            "sector_points": 2,
+            "team": "WKS SIÓDEMKA Warszawa",
+            "source_page": 9,
+            "legacy_station": "G"
+          },
+          "Jacek DORANT": {
+            "placing": 20,
+            "station": "A-8",
+            "sector_points": 3,
+            "team": "WKS SIÓDEMKA Warszawa",
+            "source_page": 9,
+            "legacy_station": "A"
+          },
+          "Piotr KOZAK": {
+            "placing": 21,
+            "station": "G-2",
+            "sector_points": 3,
+            "team": "KONGER 2 Żoliborz",
+            "source_page": 9,
+            "legacy_station": "G"
+          },
+          "Bartłomiej SZOSTAKIEWICZ": {
+            "placing": 38,
+            "station": "B-12",
+            "sector_points": 5,
+            "team": "WKS SIÓDEMKA Warszawa",
+            "source_page": 10,
+            "legacy_station": "B"
+          },
+          "Michejasz KUJANEK": {
+            "placing": 75,
+            "station": "C-15",
+            "sector_points": 10,
+            "team": "WKS SIÓDEMKA Warszawa",
+            "source_page": 11,
+            "legacy_station": "C"
+          }
+        }
+      },
+      "station_header": "Karta sektora / stan.",
+      "extra_note": " W III turze Piotr Nowakowski ma sektor G w klasyfikacji tury, a stanowisko H-11 na karcie sektora. Oba arkusze podają ten sam wynik; pozostawiono oba oznaczenia. Protokół I tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/p2k4s4/17615-pliki-pierwsza-tura-morskich-mistrzostw-pols.pdf; II tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/udno4c/17615-pliki-druga-tura-morskich-mistrzostw-polski-.pdf."
+    },
       "archive-2016-05-12-national-morskie-mp": {
         "rounds": {
           "T1": {
@@ -25896,6 +26178,597 @@
       }
     },
   "marineAdditionalCompletions": [
+    {
+      "id": "archive-2015-05-07-national-morskie",
+      "source_url": "https://www.pzw.org.pl/pliki/prezentacje/28/wiadomosci/113286/pliki/protokol_xxxiii_mistrzostw_polski__klasyfikacja_druzynowa_i_indywidualna.pdf",
+      "note": "Pełna klasyfikacja indywidualna z protokołu organizatora potwierdza dodatkowo 8. miejsce Bartłomieja Szostakiewicza i jego trzy wyniki sektorowe. Klasyfikacja drużynowa dotyczy zespołów z udziałem zawodników Koła nr 7. Zachowano pozostałe miejsca i punkty. Punkty za ryby nie są wagą.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Suma miejsc sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Bartłomiej",
+              "last_name": "Szostakiewicz",
+              "source": "Bartłomiej SZOSTAKIEWICZ",
+              "round_key": "overall",
+              "placing": 8,
+              "weight_g": null,
+              "points": 2039,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "8",
+                "Bartłomiej Szostakiewicz",
+                "39",
+                "51,7",
+                "2039",
+                "10"
+              ]
+            },
+            {
+              "first_name": "Witold",
+              "last_name": "Janiak",
+              "source": "Witold JANIAK",
+              "round_key": "overall",
+              "placing": 19,
+              "weight_g": null,
+              "points": 1917,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "19",
+                "Witold Janiak",
+                "36",
+                "60,8",
+                "1917",
+                "14"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "Piotr NOWAKOWSKI",
+              "round_key": "overall",
+              "placing": 21,
+              "weight_g": null,
+              "points": 1316,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "21",
+                "Piotr Nowakowski",
+                "25",
+                "55,7",
+                "1316",
+                "14"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Seń",
+              "source": "Marcin SEŃ",
+              "round_key": "overall",
+              "placing": 22,
+              "weight_g": null,
+              "points": 1742,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "22",
+                "Marcin Seń",
+                "33",
+                "67,2",
+                "1742",
+                "15"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr KOZAK",
+              "round_key": "overall",
+              "placing": 33,
+              "weight_g": null,
+              "points": 1687,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "33",
+                "Piotr Kozak",
+                "32",
+                "52,0",
+                "1687",
+                "19"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "Michejasz KUJANEK",
+              "round_key": "overall",
+              "placing": 84,
+              "weight_g": null,
+              "points": 904,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "84",
+                "Michejasz Kujanek",
+                "17",
+                "49,1",
+                "904",
+                "31"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Jacek DORANT",
+              "round_key": "overall",
+              "placing": 86,
+              "weight_g": null,
+              "points": 1063,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "86",
+                "Jacek Dorant",
+                "20",
+                "53,0",
+                "1063",
+                "33"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Sektor",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Witold",
+              "last_name": "Janiak",
+              "source": "Witold JANIAK",
+              "round_key": "T1",
+              "placing": 1,
+              "weight_g": null,
+              "points": 746,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "1",
+                "Witold Janiak",
+                "E",
+                "14",
+                "51,3",
+                "746"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Seń",
+              "source": "Marcin SEŃ",
+              "round_key": "T1",
+              "placing": 1,
+              "weight_g": null,
+              "points": 671,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "1",
+                "Marcin Seń",
+                "D",
+                "13",
+                "44,5",
+                "671"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "Piotr NOWAKOWSKI",
+              "round_key": "T1",
+              "placing": 2,
+              "weight_g": null,
+              "points": 434,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "2",
+                "Piotr Nowakowski",
+                "A",
+                "8",
+                "55,7",
+                "434"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr KOZAK",
+              "round_key": "T1",
+              "placing": 3,
+              "weight_g": null,
+              "points": 731,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "3",
+                "Piotr Kozak",
+                "B",
+                "14",
+                "52,0",
+                "731"
+              ]
+            },
+            {
+              "first_name": "Bartłomiej",
+              "last_name": "Szostakiewicz",
+              "source": "Bartłomiej SZOSTAKIEWICZ",
+              "round_key": "T1",
+              "placing": 4,
+              "weight_g": null,
+              "points": 829,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "4",
+                "Bartłomiej Szostakiewicz",
+                "F",
+                "16",
+                "43,7",
+                "829"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Jacek DORANT",
+              "round_key": "T1",
+              "placing": 8,
+              "weight_g": null,
+              "points": 557,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "8",
+                "Jacek Dorant",
+                "C",
+                "10",
+                "53,0",
+                "557"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "Michejasz KUJANEK",
+              "round_key": "T1",
+              "placing": 8,
+              "weight_g": null,
+              "points": 267,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "8",
+                "Michejasz Kujanek",
+                "E",
+                "5",
+                "46,6",
+                "267"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Sektor",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Marcin",
+              "last_name": "Seń",
+              "source": "Marcin SEŃ",
+              "round_key": "T2",
+              "placing": 3,
+              "weight_g": null,
+              "points": 592,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "3",
+                "Marcin Seń",
+                "D",
+                "11",
+                "67,2",
+                "592"
+              ]
+            },
+            {
+              "first_name": "Bartłomiej",
+              "last_name": "Szostakiewicz",
+              "source": "Bartłomiej SZOSTAKIEWICZ",
+              "round_key": "T2",
+              "placing": 3,
+              "weight_g": null,
+              "points": 568,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "3",
+                "Bartłomiej Szostakiewicz",
+                "E",
+                "11",
+                "45,3",
+                "568"
+              ]
+            },
+            {
+              "first_name": "Witold",
+              "last_name": "Janiak",
+              "source": "Witold JANIAK",
+              "round_key": "T2",
+              "placing": 4,
+              "weight_g": null,
+              "points": 579,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "4",
+                "Witold Janiak",
+                "A",
+                "11",
+                "50,9",
+                "579"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "Piotr NOWAKOWSKI",
+              "round_key": "T2",
+              "placing": 4,
+              "weight_g": null,
+              "points": 462,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "4",
+                "Piotr Nowakowski",
+                "B",
+                "9",
+                "44,2",
+                "462"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr KOZAK",
+              "round_key": "T2",
+              "placing": 8,
+              "weight_g": null,
+              "points": 376,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "8",
+                "Piotr Kozak",
+                "E",
+                "7",
+                "46,6",
+                "376"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "Michejasz KUJANEK",
+              "round_key": "T2",
+              "placing": 9,
+              "weight_g": null,
+              "points": 478,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "9",
+                "Michejasz Kujanek",
+                "F",
+                "9",
+                "49,1",
+                "478"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Jacek DORANT",
+              "round_key": "T2",
+              "placing": 12,
+              "weight_g": null,
+              "points": 255,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "12",
+                "Jacek Dorant",
+                "C",
+                "5",
+                "41,6",
+                "255"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 3 – wyniki sektorowe zawodników Koła 7",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Sektor",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Bartłomiej",
+              "last_name": "Szostakiewicz",
+              "source": "Bartłomiej SZOSTAKIEWICZ",
+              "round_key": "T3",
+              "placing": 3,
+              "weight_g": null,
+              "points": 642,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "3",
+                "Bartłomiej Szostakiewicz",
+                "E",
+                "12",
+                "51,7",
+                "642"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr KOZAK",
+              "round_key": "T3",
+              "placing": 8,
+              "weight_g": null,
+              "points": 580,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "8",
+                "Piotr Kozak",
+                "E",
+                "11",
+                "47,5",
+                "580"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "Piotr NOWAKOWSKI",
+              "round_key": "T3",
+              "placing": 8,
+              "weight_g": null,
+              "points": 420,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "8",
+                "Piotr Nowakowski",
+                "D",
+                "8",
+                "45,2",
+                "420"
+              ]
+            },
+            {
+              "first_name": "Witold",
+              "last_name": "Janiak",
+              "source": "Witold JANIAK",
+              "round_key": "T3",
+              "placing": 9,
+              "weight_g": null,
+              "points": 592,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "9",
+                "Witold Janiak",
+                "B",
+                "11",
+                "60,8",
+                "592"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Seń",
+              "source": "Marcin SEŃ",
+              "round_key": "T3",
+              "placing": 11,
+              "weight_g": null,
+              "points": 479,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "11",
+                "Marcin Seń",
+                "E",
+                "9",
+                "57,2",
+                "479"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Jacek DORANT",
+              "round_key": "T3",
+              "placing": 13,
+              "weight_g": null,
+              "points": 251,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "13",
+                "Jacek Dorant",
+                "D",
+                "5",
+                "41,0",
+                "251"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "Michejasz KUJANEK",
+              "round_key": "T3",
+              "placing": 14,
+              "weight_g": null,
+              "points": 159,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "14",
+                "Michejasz Kujanek",
+                "F",
+                "3",
+                "43,1",
+                "159"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     {
       "id": "archive-2013-05-09-national-morskie",
       "source_url": "https://pzw7.ompzw.pl/artykul/2013-start-w-morskich-mp",

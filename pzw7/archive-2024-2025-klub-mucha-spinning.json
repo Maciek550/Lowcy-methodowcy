@@ -17278,6 +17278,224 @@
     ]
   },
   "nationalIceTeamSections": {
+    "archive-2014-05-16-national-morskie-mp": [
+      {
+        "label": "Tura 1 – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Ryby [szt.]",
+          "Najdłuższa ryba [cm]",
+          "Punkty za ryby",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 6,
+            "player_id": null,
+            "cells": [
+              "6",
+              "KONGER 2 Żoliborz",
+              "35",
+              "60,2",
+              "1 932",
+              "17"
+            ]
+          },
+          {
+            "placing": 15,
+            "player_id": null,
+            "cells": [
+              "15",
+              "WKS SIÓDEMKA Warszawa",
+              "25",
+              "49,0",
+              "1 345",
+              "22"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/p2k4s4/17615-pliki-pierwsza-tura-morskich-mistrzostw-pols.pdf#page=12"
+      },
+      {
+        "label": "Tura 2 – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Ryby [szt.]",
+          "Najdłuższa ryba [cm]",
+          "Punkty za ryby",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 5,
+            "player_id": null,
+            "cells": [
+              "5",
+              "WKS SIÓDEMKA Warszawa",
+              "44",
+              "55,5",
+              "2 352",
+              "12"
+            ]
+          },
+          {
+            "placing": 22,
+            "player_id": null,
+            "cells": [
+              "22",
+              "KONGER 2 Żoliborz",
+              "42",
+              "59,4",
+              "2 278",
+              "26"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/udno4c/17615-pliki-druga-tura-morskich-mistrzostw-polski-.pdf#page=12"
+      },
+      {
+        "label": "Tura 3 – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Ryby [szt.]",
+          "Najdłuższa ryba [cm]",
+          "Punkty za ryby",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 2,
+            "player_id": null,
+            "cells": [
+              "2",
+              "KONGER 2 Żoliborz",
+              "24",
+              "55,8",
+              "1 309",
+              "11"
+            ]
+          },
+          {
+            "placing": 6,
+            "player_id": null,
+            "cells": [
+              "6",
+              "WKS SIÓDEMKA Warszawa",
+              "22",
+              "51,5",
+              "1 170",
+              "15"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/j2xmdo/17615-pliki-trzecia-tura-morskich-mistrzostw-polsk.pdf#page=13"
+      },
+      {
+        "label": "Klasyfikacja końcowa – drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Ryby [szt.]",
+          "Najdłuższa ryba [cm]",
+          "Punkty za ryby",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 5,
+            "player_id": null,
+            "cells": [
+              "5",
+              "WKS SIÓDEMKA Warszawa",
+              "91",
+              "55,5",
+              "4 867",
+              "49"
+            ]
+          },
+          {
+            "placing": 9,
+            "player_id": null,
+            "cells": [
+              "9",
+              "KONGER 2 Żoliborz",
+              "101",
+              "60,2",
+              "5 519",
+              "54"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/j2xmdo/17615-pliki-trzecia-tura-morskich-mistrzostw-polsk.pdf#page=19"
+      }
+    ],
+    "archive-2015-05-07-national-morskie": [
+      {
+        "label": "Klasyfikacja końcowa – drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Ryby [szt.]",
+          "Najdłuższa ryba [cm]",
+          "Punkty za ryby",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 4,
+            "player_id": null,
+            "cells": [
+              "4",
+              "OKRĘG PZW Mazowiecki II",
+              "95",
+              "69,2",
+              "5 049",
+              "36"
+            ]
+          },
+          {
+            "placing": 5,
+            "player_id": null,
+            "cells": [
+              "5",
+              "WKS SIÓDEMKA Warszawa",
+              "94",
+              "67,2",
+              "4 975",
+              "43"
+            ]
+          },
+          {
+            "placing": 10,
+            "player_id": null,
+            "cells": [
+              "10",
+              "KONGER 2 Żoliborz Warszawa",
+              "94",
+              "58,0",
+              "4 951",
+              "59"
+            ]
+          },
+          {
+            "placing": 24,
+            "player_id": null,
+            "cells": [
+              "24",
+              "OKRĘG PZW Mazowiecki I",
+              "70",
+              "53,0",
+              "3 676",
+              "82"
+            ]
+          }
+        ],
+        "source_url": "https://www.pzw.org.pl/pliki/prezentacje/28/wiadomosci/113286/pliki/protokol_xxxiii_mistrzostw_polski__klasyfikacja_druzynowa_i_indywidualna.pdf#page=5"
+      }
+    ],
     "archive-2016-05-12-national-morskie-mp": [
       {
         "label": "Tura 1 – klasyfikacja drużynowa",
