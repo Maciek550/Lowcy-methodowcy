@@ -1120,7 +1120,7 @@ for(const [id,expected] of [
 }
 for(const [id,final,round1,round2,individual] of [
  ['archive-2013-05-11-national-spinning-gpp-olsztyn',['27','1 130','130,0'],['—','1 000','57,0'],['—','130','73,0'],30],
- ['archive-2013-06-08-national-spinning-gpp-turawa',['NK','—','192,0'],['—','—','96,0'],['—','—','96,0'],null],
+ ['archive-2013-06-08-national-spinning-gpp-turawa',['NK','—','192,0'],['NK','—','96,0'],['—','—','96,0'],null],
  ['archive-2013-08-17-national-spinning-gpp-slubice',['38','1 500','156,0'],['—','1 210','65,0'],['—','290','91,0'],88],
  ['archive-2013-09-21-national-spinning-gpp-uraz',['25','960','106,0'],['—','70','86,0'],['—','890','20,0'],55],
 ]){
@@ -1129,7 +1129,15 @@ for(const [id,final,round1,round2,individual] of [
  assert.equal(v.fit_compact_tables,true);
  const team=v.sections.filter(t=>t.rows[0].player_id===null);
  assert.deepEqual(team.map(t=>[0,2,3].map(i=>t.rows[0].cells[i])),[final,round1,round2]);
- assert(team.every(t=>t.rows[0].cells[1]==='Okręg Mazowiecki II'&&t.source_url.endsWith('#page=7')));
+ assert(team.every((t,i)=>t.rows[0].cells[1]==='Okręg Mazowiecki II'&&(i===1&&id.endsWith('gpp-turawa')?t.source_url.includes('sandacz-turawy-i-turapdf'):t.source_url.endsWith('#page=7'))));
+ if(id.endsWith('gpp-turawa')){
+  const p1=v.sections.find(t=>t.label==='Tura 1 – wynik zawodnika Koła nr 7');
+  const p2=v.sections.find(t=>t.label==='Tura 2 – wynik zawodnika Koła nr 7');
+  assert.deepEqual(p1.headers.slice(-2),['Numer startowy','Numer łodzi']);
+  assert.deepEqual(p1.rows[0].cells.slice(-2),['9','36']);
+  assert.equal(p2.headers.includes('Numer łodzi'),false);
+  assert(v.rows.find(r=>r.round_key==='T1').historical_note.includes('Numer startowy 9'));
+ }
  assert.equal(v.rows.find(r=>r.round_key==='overall').placing,individual);
 }
 const earlySpin=source.events.filter(e=>e.id.startsWith('archive-2014-')||e.id.startsWith('archive-2015-')).filter(e=>e.id.includes('national-spinning')&&e.sections.some(s=>s.headers.includes('Numer startowy'))&&e.id!=='archive-2014-09-05-zegrze-national-spinning-gpp');

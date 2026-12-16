@@ -1669,6 +1669,7 @@ function expectedArchiveEvent(e){
  if(legacy)return legacy;
  if(e.id===legionowo2011.id)return {...e,sections:legionowo2011Sections(e.sections),
   supplemental_sections:require('./archive-2024-2025-klub-mucha-spinning.json').legacyDistrictTeams[legionowo2011.oldId]};
+ if(e.id===turawa2013RoundOne.id)return withVerifiedTurawa2013StartNumbers(withVerifiedRoundPlaces(e));
  return withClubVenueEvidence(expectedArchiveProjection(e));
 }
 
@@ -1970,6 +1971,26 @@ function applyVerifiedHalinowWeights(db,events){
  }catch(e){db.exec('ROLLBACK');throw e;}
 }
 
+const turawa2013RoundOne={id:'archive-2013-06-08-national-spinning-gpp-turawa',source:'https://www.yumpu.com/xx/document/view/36702949/sandacz-turawy-i-turapdf-59927-kb-pzw/2'};
+function withVerifiedTurawa2013StartNumbers(event){
+ const assert=require('node:assert/strict');
+ const {id,source}=turawa2013RoundOne;
+ assert.equal(event.id,id);
+ const sections=event.sections.map(s=>{
+  if(!s.rows.some(r=>r.round_key==='T1'))return s;
+  assert.equal(s.rows.length,1,id);
+  const [r]=s.rows;
+  assert.deepEqual([r.first_name,r.last_name,r.placing,r.weight_g,r.points,...r.cells],
+   ['Remigiusz','Tyszkiewicz',null,null,null,'—','Remigiusz Tyszkiewicz','Okręg Mazowiecki II','','48,0','','B'],id);
+  assert.equal(s.headers[0],'Miejsce w sektorze',id);
+  return {...s,headers:[...s.headers,'Numer startowy','Numer łodzi'],rows:[{...r,source_ref:source,
+    note:'Numer startowy 9, numer łodzi 36. Protokół sektora B, I tura. Pole liczby ryb pozostaje puste.',
+    cells:[...r.cells,'9','36']}]};
+ });
+ return {...event,verifiedResultSourceRefs:true,sections,
+   note:event.note+' Numer startowy i numer łodzi w I turze: protokół sektora B z 8.06.2013, '+source+'.'};
+}
+
 function apply2022to2025(db,store){
  const first=require('./archive-2022-2025-batch1.json'),second=require('./archive-2022-2025-batch2.json'),next=require('./archive-2017-2018.json'),last=require('./archive-2019-2021.json');
  const a={events:[...first.events,...second.events,...next.events,...last.events,...require('./archive-2012-club.json').events,...require('./archive-2026-om-team.json').events,...require('./archive-2019-okreg-splawik-u20.json').events,...require('./archive-2025-okreg-splawik-early.json').events,...require('./archive-2017-2018-okreg-splawik-seniorzy.json').events,...require('./archive-2018-miodunski-towarzyskie.json').events,...require('./archive-2014-plock-puchar-wisly.json').events,...require('./archive-2024-wiosna-klub.json').events,...require('./archive-2023-2024-klub-wiosna-dodatki.json').events,...require('./archive-2024-2025-klub-miodunski-zeranski-wieliszew.json').events,...require('./archive-2024-2025-lasomin-miodunski.json').events,...require('./archive-2024-2025-klub-mucha-spinning.json').events,...require('./archive-2014-2016-okreg-morskie-gpx.json').events,...require('./archive-2026-okreg-method-gpx-season.json').events,...earlyDistrictFloat.events,...require('./archive-2026-club.json').events,...require('./archive-club-recovered.json').events,...districtYouth2023to2025.events,...require('./archive-national.json').events,...require('./archive-national-fly-qualifiers-2025.json').events,...require('./archive-national-fly-legacy.json').events,...require('./archive-national-2026-team-aggregates.json').events,...require('./archive-national-team-2018-2019.json').events,...require('./archive-national-team-2022-gaps.json').events,...require('./archive-national-team-2020-orzysz.json').events,...require('./archive-national-serock-lowy-2020-2025.json').events,...require('./archive-2022-club-serock-spinning-mk.json').events,...require('./archive-national-spinning-legacy.json').events,...require('./archive-national-spinning-2017.json').events,...require('./archive-national-spinning-2016.json').events,...require('./archive-national-spinning-2014.json').events,...require('./archive-national-spinning-2013.json').events,...require('./archive-national-spinning-2012.json').events,...require('./archive-national-spinning-2014-extras.json').events,...require('./archive-national-spinning-2015-extras.json').events,...iceSeason2018.events,...iceSeason2012.events],classifications:[...first.classifications,...second.classifications,...next.classifications,...last.classifications]};
@@ -2016,6 +2037,8 @@ function apply2022to2025(db,store){
  const darlowo2016autumnstatus=completeMarineProtocol(db,store,a.events.find(e=>e.id===darlowo2016autumn.id),darlowo2016autumn,27);
  const zegrze2018octoberstatus=completeMarineProtocol(db,store,a.events.find(e=>e.id===zegrze2018october.id),zegrze2018october,14);
  const roundPlaces=a.events.filter(e=>hasDistrictFloatRoundProof(e.id)||teamRoundPlaces[e.id]||individualRoundPlaces[e.id]||spin2012SectorPlaces[e.id]||historicalSectorPlaceProofs[e.id]).map(e=>({id:e.id,status:applyVerifiedRoundPlaces(db,e)}));
+ const turawa2013Base=withVerifiedRoundPlaces(a.events.find(e=>e.id===turawa2013RoundOne.id));
+ completeMarineProtocol(db,store,turawa2013Base,withVerifiedTurawa2013StartNumbers(turawa2013Base),3,'-verified-first-round-details-v1');
  const wisla2012=withVerifiedRoundPlaces(a.events.find(e=>e.id===wisla2012Id));
  completeMarineProtocol(db,store,wisla2012,withWisla2012Round(wisla2012),6);
  const qualified2016=qualifiers2016.map(q=>({id:q.id,status:completeMarineProtocol(db,store,a.events.find(e=>e.id===q.id),q,q.sections.reduce((n,t)=>n+t.rows.length,0))}));

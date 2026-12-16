@@ -331,7 +331,7 @@
           "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/fsfdhq/14975-pliki-turawa-2013.pdf#page=7"
         },
         {
-          "label": "Tura 1 – wynik drużyny (bez miejsca w protokole)",
+          "label": "Tura 1 – klasyfikacja drużynowa",
           "headers": [
             "Miejsce",
             "Drużyna",
@@ -344,7 +344,7 @@
               "placing": null,
               "player_id": null,
               "cells": [
-                "—",
+                "NK",
                 "Okręg Mazowiecki II",
                 "—",
                 "96,0",
@@ -352,7 +352,7 @@
               ]
             }
           ],
-          "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/fsfdhq/14975-pliki-turawa-2013.pdf#page=7"
+          "source_url": "https://www.yumpu.com/xx/document/view/36702949/sandacz-turawy-i-turapdf-59927-kb-pzw"
         },
         {
           "label": "Tura 2 – wynik drużyny (bez miejsca w protokole)",
