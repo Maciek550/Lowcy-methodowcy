@@ -24879,6 +24879,150 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2009-01-31-national-morskie-darlowo",
+      "event_date": "2009-01-31",
+      "title": "Ogólnopolski Morski Puchar Burmistrza Darłowa (31.01–1.02.2009)",
+      "discipline": "Morskie",
+      "venue": "Darłowo, Morze Bałtyckie",
+      "gp": false,
+      "source_url": "https://pzw7.ompzw.pl/artykul/piotr-kozak",
+      "note": "Relacja z zawodów: https://zmigm.org.pl/wp-content/uploads/2025/06/czasmorza_37.pdf#page=9. Archiwum Koła nr 7 potwierdza miejsce w sektorze; bez numeru tury, wyniku końcowego, wagi ani punktów.",
+      "sections": [
+        {
+          "label": "Wynik sektorowy – numer tury nieznany",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr Kozak",
+              "round_key": "Sektor (tura nieznana)",
+              "placing": 2,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "2",
+                "Piotr Kozak"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2009-09-12-national-morskie-leba",
+      "event_date": "2009-09-12",
+      "title": "Morskie Grand Prix Polski – Puchar Burmistrza Łeby (12–13.09.2009)",
+      "discipline": "Morskie",
+      "venue": "Łeba, Morze Bałtyckie",
+      "gp": false,
+      "source_url": "https://pzw7.ompzw.pl/artykul/piotr-kozak",
+      "note": "Relacja z zawodów: https://pzw-fabryczna.pl/puchar-burmistrza-eby-fabryczna-na-podium/. Archiwum Koła nr 7 potwierdza miejsce w sektorze; bez numeru tury, wyniku końcowego, wagi ani punktów.",
+      "sections": [
+        {
+          "label": "Wynik sektorowy – numer tury nieznany",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr Kozak",
+              "round_key": "Sektor (tura nieznana)",
+              "placing": 3,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "3",
+                "Piotr Kozak"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2010-05-13-national-morskie-mp-darlowo",
+      "event_date": "2010-05-13",
+      "title": "XXVIII Morskie Mistrzostwa Polski – Darłowo (13–16.05.2010)",
+      "discipline": "Morskie",
+      "venue": "Darłowo–Darłówko, Morze Bałtyckie",
+      "gp": false,
+      "source_url": "https://pzw7.ompzw.pl/artykul/piotr-kozak",
+      "note": "Relacja z zawodów: https://www.infodarlowo.pl/artykul/1684.html. Archiwum Koła nr 7 potwierdza miejsce w sektorze; bez numeru tury, wyniku końcowego, wagi ani punktów.",
+      "sections": [
+        {
+          "label": "Wynik sektorowy – numer tury nieznany",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr Kozak",
+              "round_key": "Sektor (tura nieznana)",
+              "placing": 3,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "3",
+                "Piotr Kozak"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2010-national-morskie-leba",
+      "event_date": "2010",
+      "title": "Morskie Grand Prix Polski – Puchar Burmistrza Łeby (wrzesień 2010)",
+      "discipline": "Morskie",
+      "venue": "Łeba, Morze Bałtyckie",
+      "gp": false,
+      "source_url": "https://pzw7.ompzw.pl/artykul/piotr-kozak",
+      "note": "Relacja z zawodów: https://pzw.org.pl/pliki/prezentacje/1562/cms/szablony/8710/pliki/biuletyn_sportowy_2011.pdf#page=12. Potwierdzony jest wrzesień; nie znaleziono protokołu potwierdzającego dokładny dzień. Archiwum Koła nr 7 potwierdza miejsce w sektorze; bez numeru tury, wyniku końcowego, wagi ani punktów.",
+      "sections": [
+        {
+          "label": "Wynik sektorowy – numer tury nieznany",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr Kozak",
+              "round_key": "Sektor (tura nieznana)",
+              "placing": 3,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "3",
+                "Piotr Kozak"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "marineAdditionalCompletions": [

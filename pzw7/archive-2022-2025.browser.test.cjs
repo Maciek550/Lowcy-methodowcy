@@ -70,7 +70,7 @@ for(let i=0;i<2;i++){
  assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results WHERE event_id=?').get(orzycLegacyId).n,8);
  app.db.close();app=null;
 }
-app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,10622);
+app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,10626);
 assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rank_only_rows').get().n,48);
 assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results WHERE placing=20.5').get().n,5);
 assert.equal(app.db.prepare('PRAGMA foreign_key_check').all().length,0);
@@ -878,7 +878,7 @@ app.db.prepare('UPDATE pzw7_players SET active=0,historical=1 WHERE id=?').run(a
 assert.equal(fix(app.db),'corrected');assert.equal(fix(app.db),'corrected');
 assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_players WHERE id=?').get(alias).n,0);
 assert.equal(app.db.prepare('SELECT weight_g FROM pzw7_player_results WHERE player_id=? AND event_id=?').get(zid,ze).weight_g,750);
-assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,10622);
+assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,10626);
 assert.equal(app.db.prepare('PRAGMA foreign_key_check').all().length,0);
 // Administrator-approved identity pairs, no loss of results or source evidence.
 const names=require('./historical-events.cjs'),pairs=names.approvedNames;
@@ -908,7 +908,7 @@ app.db.prepare('DELETE FROM pzw7_player_results WHERE player_id=? AND event_id=?
 assert(names.correctApprovedNames(app.db).some(s=>s.alias==='Marek Srebrnik'&&s.status==='merged'));
 assert(!app.db.prepare('SELECT 1 FROM pzw7_players WHERE id=?').get(alt));
 assert.equal(app.db.prepare('SELECT source_name FROM pzw7_historical_result WHERE player_id=? AND event_id=? AND round_key=?').get(g,old.event_id,old.round_key).source_name,old.source_name);
-assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,10622);
+assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,10626);
 assert.equal(app.db.prepare('PRAGMA foreign_key_check').all().length,0);
 // 2014 GP from the official club archive; preserve missing positions and source values.
 for(const [disc,count] of [['Spławik',36],['Spinning',53],['Podlodowe',29],['Gruntowe',28]]){
@@ -1190,6 +1190,28 @@ for(const [id,count,expected,page] of [
     assert(teamRound.source_url.endsWith('2012_II.pdf#page=9'));
   }
 }
+for(const [id,date,title,venue,rank,source] of [
+  ["archive-2009-01-31-national-morskie-darlowo", "2009-01-31", "Ogólnopolski Morski Puchar Burmistrza Darłowa (31.01–1.02.2009)", "Darłowo, Morze Bałtyckie", 2, "https://zmigm.org.pl/wp-content/uploads/2025/06/czasmorza_37.pdf#page=9"],
+  ["archive-2009-09-12-national-morskie-leba", "2009-09-12", "Morskie Grand Prix Polski – Puchar Burmistrza Łeby (12–13.09.2009)", "Łeba, Morze Bałtyckie", 3, "https://pzw-fabryczna.pl/puchar-burmistrza-eby-fabryczna-na-podium/"],
+  ["archive-2010-05-13-national-morskie-mp-darlowo", "2010-05-13", "XXVIII Morskie Mistrzostwa Polski – Darłowo (13–16.05.2010)", "Darłowo–Darłówko, Morze Bałtyckie", 3, "https://www.infodarlowo.pl/artykul/1684.html"],
+  ["archive-2010-national-morskie-leba", "2010", "Morskie Grand Prix Polski – Puchar Burmistrza Łeby (wrzesień 2010)", "Łeba, Morze Bałtyckie", 3, "https://pzw.org.pl/pliki/prezentacje/1562/cms/szablony/8710/pliki/biuletyn_sportowy_2011.pdf#page=12"]
+]){
+  const result=await get('/api/results?event='+id);
+  assert.equal(result.event.scope,'national',id);
+  assert.equal(result.event.gp,0,id);
+  assert.equal(result.event.event_date,date,id);
+  assert.equal(result.event.title,title,id);
+  assert.equal(result.event.venue,venue,id);
+  assert(result.event.notes.includes(source),id);
+  assert.deepEqual(result.sections.map(s=>s.rows.map(r=>r.cells)),[[[String(rank),'Piotr Kozak']]],id);
+  assert.equal(result.sections[0].headers[0],'Miejsce w sektorze',id);
+  assert.equal(result.rows.length,1,id);
+  assert.equal(result.rows[0].round_key,'Sektor (tura nieznana)',id);
+  assert.equal(result.rows[0].placing,rank,id);
+  assert.equal(result.rows[0].weight_g,null,id);
+  assert.equal(result.rows[0].historical_points,null,id);
+  assert(result.rows[0].player_id,id);
+}
 const mp19=await get('/api/results?event=archive-2019-02-24-national-podlodowe-laczna');
 assert.deepEqual(mp19.sections[0].rows.map(r=>r.placing),[2,17,24,89,115]);
 const mp15=await get('/api/results?event=archive-2015-02-12-national-podlodowe');
@@ -1351,6 +1373,6 @@ assert.deepEqual(zeCheck.map(r=>[r.placing,JSON.parse(r.cells_json)[1]]),[[8,'Do
 
 assert.equal(app.db.prepare('SELECT placing FROM pzw7_player_results WHERE event_id=? AND player_id=?').get(corrected19.event.id,py19.player_id).placing,5);
 assert.equal(JSON.parse(app.db.prepare('SELECT cells_json FROM pzw7_archive_section_rows WHERE event_id=? AND player_id=?').get(corrected19.event.id,py19.player_id).cells_json)[0],'5');
-assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,10622);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rank_only_rows').get().n,48);
-console.log('PASS archive 10037 results, 939 GP rows, fractional ties, rank-only, Chromium and reimport');
+assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,10626);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rank_only_rows').get().n,48);
+console.log('PASS archive 10041 results, 939 GP rows, fractional ties, rank-only, Chromium and reimport');
 }finally{if(browser)await browser.close();if(app){if(app.server.listening)await new Promise(r=>app.server.close(r));try{app.db.close()}catch{}}fs.rmSync(dir,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exitCode=1});
