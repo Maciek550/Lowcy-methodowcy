@@ -264,6 +264,118 @@
           "source_url": "https://www.skala-grudziadz.pl/osagrudziadz/spinning/pliki/wyniki/2011-2_tury.pdf#page=10"
         }
       ]
+    },
+    {
+      "id": "archive-2010-national-spinning-gpp-roczna",
+      "event_date": "2010",
+      "title": "Spinningowe Grand Prix Pucharu Polski 2010 – klasyfikacja końcowa",
+      "discipline": "Spinning",
+      "venue": "Cykl ogólnopolski",
+      "source_url": "https://pzw.org.pl/pliki/prezentacje/4/wiadomosci/33566/pliki/klasyfikacja_indywidualna_spinning_grand_prix_puchar_polski_2010.pdf",
+      "gp": false,
+      "note": "Tabela sezonu przepisana z opublikowanego arkusza PZW. Kolumny zawodów pokazują punkty klasyfikacyjne w poszczególnych turach, nie wagi ani lokaty. Zera zachowano zgodnie z arkuszem, bez wnioskowania o starcie. Kolumny „Razem” i „10 Max” nie były przeliczane.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – reprezentanci WKS Siódemka",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Puchar Sanu",
+            "Sandacz Turawy",
+            "Boleń Odry",
+            "Puchar Katowic",
+            "Puchar Warszawy",
+            "Mistrzostwa Polski",
+            "Punkty razem",
+            "Punkty liczone (10 Max)"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Sobczak Daniel",
+              "round_key": "overall",
+              "placing": 56,
+              "weight_g": null,
+              "points": 112,
+              "point_label": "Punkty klasyfikacyjne GPx",
+              "note": "Punkty w tabeli sezonu, a nie wyniki wagowe ani miejsca w turach.",
+              "cells": [
+                "56",
+                "Daniel Sobczak",
+                "WKS Siódemka Warszawa",
+                "I: 0 · II: 0",
+                "I: 0 · II: 0",
+                "I: 21 · II: 21",
+                "I: 30 · II: 12",
+                "I: 0 · II: 0",
+                "I: 0 · II: 22 · III: 6",
+                "112",
+                "112"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Tyszkiewicz Remigiusz",
+              "round_key": "overall",
+              "placing": 87,
+              "weight_g": null,
+              "points": 56,
+              "point_label": "Punkty klasyfikacyjne GPx",
+              "note": "Punkty w tabeli sezonu, a nie wyniki wagowe ani miejsca w turach.",
+              "cells": [
+                "87",
+                "Remigiusz Tyszkiewicz",
+                "WKS Siódemka Warszawa",
+                "I: 0 · II: 0",
+                "I: 0 · II: 25",
+                "I: 0 · II: 9",
+                "I: 0 · II: 22",
+                "I: 0 · II: 0",
+                "I: 0 · II: 0 · III: 0",
+                "56",
+                "56"
+              ]
+            }
+          ]
+        }
+      ],
+      "open_sections": [
+        {
+          "label": "Klasyfikacja końcowa drużynowa – WKS Siódemka",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Puchar Sanu",
+            "Sandacz Turawy",
+            "Boleń Odry",
+            "Puchar Katowic",
+            "Puchar Warszawy",
+            "Suma miejsc",
+            "Suma punktów sektorowych"
+          ],
+          "rows": [
+            {
+              "placing": 28,
+              "player_id": null,
+              "cells": [
+                "28",
+                "WKS Siódemka Ochota Warszawa",
+                "40. · 188 pkt sekt.",
+                "19. · 150 pkt sekt.",
+                "19. · 85 pkt sekt.",
+                "5. · 67 pkt sekt.",
+                "33. · 169 pkt sekt.",
+                "116",
+                "659"
+              ]
+            }
+          ],
+          "source_url": "https://pzw.org.pl/pliki/prezentacje/4/wiadomosci/33566/pliki/klasyfikacja_druynowa_spinning_grand_prix_puchar_polski_2010.pdf#page=1"
+        }
+      ]
     }
   ]
 }
