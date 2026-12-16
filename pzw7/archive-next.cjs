@@ -1719,6 +1719,7 @@ function legacyCatchSourceProjection(e){
  return null;
 }
 function expectedArchiveEvent(e){
+ if(verifiedNationalTeamCatchCounts[e.id])return withVerifiedNationalTeamCatchCount(e);
  const legacy=legacyCatchSourceProjection(e);
  if(legacy)return legacy;
  if(e.id===legionowo2011.id)return {...e,sections:legionowo2011Sections(e.sections),
@@ -2083,6 +2084,32 @@ function applyGuardedFinalCounts(db,e,patch){
   db.exec('COMMIT');
  }catch(e){db.exec('ROLLBACK');throw e;}
 }
+// Official round tables list team fish counts even when the final protocol omits them.
+const verifiedNationalTeamCatchCounts={
+ 'archive-2018-06-22-national-gpp-orzysz':[4,2],
+ 'archive-2018-07-07-national-gpp-martwa-wisla':[12,10],
+ 'archive-2018-09-14-national-gpp-sandacz-turawy':[0,0],
+ 'archive-2018-09-28-national-spinning-mp-zegrze':[13,9,10],
+ 'archive-2019-06-14-national-dragon-martwa-wisla':[9,12],
+ 'archive-2019-09-06-national-kongera-mysliborz':[2,3],
+ 'archive-2019-10-11-national-sandacz-turawy':[1,0],
+ 'archive-2019-09-19-national-spinning-mp-sulejow':[3,0,6]
+};
+function withVerifiedNationalTeamCatchCount(e){
+ const assert=require('node:assert/strict');
+ const [final,...rounds]=e.sections, counts=verifiedNationalTeamCatchCounts[e.id];
+ const i=final.headers.indexOf('Ryby [szt.]');
+ assert(i>=0&&counts.length===rounds.length&&final.rows.length===2);
+ assert(final.rows.every(r=>r.round_key==='overall'&&r.cells[i]===''&&r.cells[1]==='WKS Siódemka Warszawa'));
+ for(const [j,t] of rounds.entries()){
+  const col=t.headers.indexOf('Ryby [szt.]');
+  assert(col>=0&&t.rows.length===2&&t.rows.every(r=>r.round_key==='T'+(j+1)&&r.cells[col]===String(counts[j])));
+ }
+ const total=String(counts.reduce((sum,n)=>sum+n,0));
+ return {...e,note:e.note.replace('W klasyfikacji końcowej nie podano liczby ryb.',
+  'Liczba ryb w finale to suma z protokołów tur ('+counts.join(' + ')+' = '+total+').'),
+  sections:[{...final,rows:final.rows.map(r=>({...r,cells:r.cells.map((c,j)=>j===i?total:c)}))},...rounds]};
+}
 const turawa2013RoundOne={id:'archive-2013-06-08-national-spinning-gpp-turawa',source:'https://www.yumpu.com/xx/document/view/36702949/sandacz-turawy-i-turapdf-59927-kb-pzw/2'};
 function withVerifiedTurawa2013StartNumbers(event){
  const assert=require('node:assert/strict');
@@ -2201,6 +2228,7 @@ function apply2022to2025(db,store){
   if(status==='installed'&&x.id==='archive-2014-09-05-zegrze-national-spinning-gpp')applyGuardedFinalCounts(db,x,withVerifiedWarsaw2014FinalCounts(x));
   return {id:x.id,status};
  });
+ for(const e of a.events.filter(e=>verifiedNationalTeamCatchCounts[e.id]))applyGuardedFinalCounts(db,e,withVerifiedNationalTeamCatchCount(e));
  const archivedFeederStatus=verifiedArchivedFeederCompletions.map(x=>({id:x.id,status:completeMarineProtocol(db,store,a.events.find(e=>e.id===x.id),x,x.sections.reduce((sum,s)=>sum+s.rows.length,0))}));
  const nationalMethodFeeder26Status=nationalMethodFeeder26Completions.map(x=>({id:x.id,status:completeMarineProtocol(db,store,a.events.find(e=>e.id===x.id),x,x.sections.reduce((sum,s)=>sum+s.rows.length,0))}));
  const serock21FullStatus=completeMarineProtocol(db,store,a.events.find(e=>e.id===serock21Full.id),serock21Full,54);

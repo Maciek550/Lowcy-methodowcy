@@ -1018,6 +1018,24 @@ for(const [id,ranks,sectors] of [
  assert(v.rows.every(r=>r.weight_g===null&&['Dąbrowski','Sobczak'].includes(r.last_name)));
  for(const t of v.sections.filter(t=>t.rows[0].placing===null))assert(t.rows.every(r=>r.cells[0]==='NK'&&r.cells[6]===''));
 }
+for(const [id,counts] of [
+ ['archive-2018-06-22-national-gpp-orzysz',[4,2]],
+ ['archive-2018-07-07-national-gpp-martwa-wisla',[12,10]],
+ ['archive-2018-09-14-national-gpp-sandacz-turawy',[0,0]],
+ ['archive-2018-09-28-national-spinning-mp-zegrze',[13,9,10]],
+ ['archive-2019-06-14-national-dragon-martwa-wisla',[9,12]],
+ ['archive-2019-09-06-national-kongera-mysliborz',[2,3]],
+ ['archive-2019-10-11-national-sandacz-turawy',[1,0]],
+ ['archive-2019-09-19-national-spinning-mp-sulejow',[3,0,6]],
+]){
+ const v=await get('/api/results?event='+id), sums=[counts.reduce((sum,n)=>sum+n,0),...counts];
+ assert.equal(v.sections.length,sums.length);
+ v.sections.forEach((s,j)=>{
+  const i=s.headers.indexOf('Ryby [szt.]');
+  assert(i>=0);
+  assert.deepEqual(s.rows.map(r=>r.cells[i]),[String(sums[j]),String(sums[j])]);
+ });
+}
 for(const [id,final,rounds] of [
  ['archive-2021-05-22-national-spinning-gpp',6,[[5,4780],[19,3000]]],
  ['archive-2021-06-25-national-spinning-gpp',15,[[27,800],[8,3850]]],
