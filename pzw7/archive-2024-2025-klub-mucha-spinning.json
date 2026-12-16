@@ -17278,6 +17278,282 @@
     ]
   },
   "nationalIceTeamSections": {
+    "archive-2017-03-17-national-morskie-gpp": [
+      {
+        "label": "Klasyfikacja końcowa – drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Ryby [szt.]",
+          "Najdłuższa ryba [cm]",
+          "Punkty za ryby",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 1,
+            "player_id": null,
+            "cells": [
+              "1",
+              "Okręg Mazowiecki PZW II",
+              "29",
+              "49,0",
+              "1 521",
+              "10"
+            ]
+          },
+          {
+            "placing": 4,
+            "player_id": null,
+            "cells": [
+              "4",
+              "Okręg Mazowiecki PZW I",
+              "30",
+              "60,0",
+              "1 618",
+              "17"
+            ]
+          },
+          {
+            "placing": 8,
+            "player_id": null,
+            "cells": [
+              "8",
+              "Siódemka Warszawa Ochota",
+              "28",
+              "51,8",
+              "1 464",
+              "24"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/ahourq/23391-pliki-1-gppk-puchar-burmistrza-darlowa-morsk.pdf#page=7"
+      }
+    ],
+    "archive-2017-09-15-national-morskie-gpp": [
+      {
+        "label": "Tura 1 – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Ryby [szt.]",
+          "Najdłuższa ryba [cm]",
+          "Punkty za ryby",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 1,
+            "player_id": null,
+            "cells": [
+              "1",
+              "Okręg Mazowiecki PZW I",
+              "10",
+              "48,8",
+              "535",
+              "11"
+            ]
+          },
+          {
+            "placing": 2,
+            "player_id": null,
+            "cells": [
+              "2",
+              "Okręg Mazowiecki PZW",
+              "10",
+              "52,4",
+              "524",
+              "13"
+            ]
+          },
+          {
+            "placing": 5,
+            "player_id": null,
+            "cells": [
+              "5",
+              "Okręg Mazowiecki PZW II",
+              "10",
+              "54,8",
+              "569",
+              "17"
+            ]
+          },
+          {
+            "placing": 6,
+            "player_id": null,
+            "cells": [
+              "6",
+              "Siódemka Warszawa Ochota",
+              "9",
+              "59,3",
+              "491",
+              "18"
+            ]
+          },
+          {
+            "placing": 9,
+            "player_id": null,
+            "cells": [
+              "9",
+              "Konger 2 Żoliborz Warszawa",
+              "7",
+              "45,0",
+              "369",
+              "31"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/bylrvm/23391-pliki-2-gppk-puchar-burmistrza-darlowa-all.pdf#page=7"
+      },
+      {
+        "label": "Tura 2 – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Ryby [szt.]",
+          "Najdłuższa ryba [cm]",
+          "Punkty za ryby",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 2,
+            "player_id": null,
+            "cells": [
+              "2",
+              "Okręg Mazowiecki PZW",
+              "18",
+              "50,5",
+              "951",
+              "11"
+            ]
+          },
+          {
+            "placing": 3,
+            "player_id": null,
+            "cells": [
+              "3",
+              "Siódemka Warszawa Ochota",
+              "17",
+              "59,4",
+              "951",
+              "12"
+            ]
+          },
+          {
+            "placing": 4,
+            "player_id": null,
+            "cells": [
+              "4",
+              "Okręg Mazowiecki PZW I",
+              "15",
+              "56,4",
+              "823",
+              "19"
+            ]
+          },
+          {
+            "placing": 7,
+            "player_id": null,
+            "cells": [
+              "7",
+              "Okręg Mazowiecki PZW II",
+              "15",
+              "63,2",
+              "829",
+              "22"
+            ]
+          },
+          {
+            "placing": 11,
+            "player_id": null,
+            "cells": [
+              "11",
+              "Konger 2 Żoliborz Warszawa",
+              "9",
+              "54,2",
+              "488",
+              "27"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/bylrvm/23391-pliki-2-gppk-puchar-burmistrza-darlowa-all.pdf#page=14"
+      },
+      {
+        "label": "Klasyfikacja końcowa – drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Ryby [szt.]",
+          "Najdłuższa ryba [cm]",
+          "Punkty za ryby",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 1,
+            "player_id": null,
+            "cells": [
+              "1",
+              "Okręg Mazowiecki PZW",
+              "28",
+              "52,4",
+              "1 475",
+              "24"
+            ]
+          },
+          {
+            "placing": 2,
+            "player_id": null,
+            "cells": [
+              "2",
+              "Siódemka Warszawa Ochota",
+              "26",
+              "59,4",
+              "1 442",
+              "30"
+            ]
+          },
+          {
+            "placing": 3,
+            "player_id": null,
+            "cells": [
+              "3",
+              "Okręg Mazowiecki PZW I",
+              "25",
+              "56,4",
+              "1 358",
+              "30"
+            ]
+          },
+          {
+            "placing": 5,
+            "player_id": null,
+            "cells": [
+              "5",
+              "Okręg Mazowiecki PZW II",
+              "25",
+              "63,2",
+              "1 398",
+              "39"
+            ]
+          },
+          {
+            "placing": 11,
+            "player_id": null,
+            "cells": [
+              "11",
+              "Konger 2 Żoliborz Warszawa",
+              "16",
+              "54,2",
+              "857",
+              "58"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/bylrvm/23391-pliki-2-gppk-puchar-burmistrza-darlowa-all.pdf#page=17"
+      }
+    ],
     "archive-2015-national-morskie-gpp-leba": [
       {
         "label": "Punkty z zestawienia GKS bez potwierdzenia startu",

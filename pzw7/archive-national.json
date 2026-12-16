@@ -25691,6 +25691,112 @@
       }
     },
     "verifiedNationalMarineRoundRows": {
+    "archive-2017-09-15-national-morskie-gpp": {
+      "rounds": {
+        "T1": {
+          "Łukasz NOWAKOWSKI": {
+            "placing": 3,
+            "station": "B",
+            "sector_points": 1,
+            "team": "Okręg Mazowiecki PZW",
+            "source_page": 5
+          },
+          "Jacek DORANT": {
+            "placing": 7,
+            "station": "B",
+            "sector_points": 2,
+            "team": "Siódemka Warszawa Ochota",
+            "source_page": 5
+          },
+          "Piotr KOZAK": {
+            "placing": 5,
+            "station": "D",
+            "sector_points": 2,
+            "team": "Konger 2 Żoliborz Warszawa",
+            "source_page": 5
+          },
+          "Witold JANIAK": {
+            "placing": 9,
+            "station": "D",
+            "sector_points": 3,
+            "team": "Okręg Mazowiecki PZW II",
+            "source_page": 5
+          },
+          "Piotr NOWAKOWSKI": {
+            "placing": 20,
+            "station": "A",
+            "sector_points": 5,
+            "team": "Okręg Mazowiecki PZW I",
+            "source_page": 5
+          },
+          "Marcin SEŃ": {
+            "placing": 18,
+            "station": "C",
+            "sector_points": 5,
+            "team": "Siódemka Warszawa Ochota",
+            "source_page": 5
+          },
+          "Zenon WALECKI": {
+            "placing": 41,
+            "station": "D",
+            "sector_points": 11,
+            "team": "Siódemka Warszawa Ochota",
+            "source_page": 6
+          }
+        },
+        "T2": {
+          "Jacek DORANT": {
+            "placing": 4,
+            "station": "A",
+            "sector_points": 1,
+            "team": "Siódemka Warszawa Ochota",
+            "source_page": 12
+          },
+          "Łukasz NOWAKOWSKI": {
+            "placing": 11,
+            "station": "B",
+            "sector_points": 3,
+            "team": "Okręg Mazowiecki PZW",
+            "source_page": 12
+          },
+          "Zenon WALECKI": {
+            "placing": 9,
+            "station": "D",
+            "sector_points": 3,
+            "team": "Siódemka Warszawa Ochota",
+            "source_page": 12
+          },
+          "Piotr KOZAK": {
+            "placing": 15,
+            "station": "A",
+            "sector_points": 4,
+            "team": "Konger 2 Żoliborz Warszawa",
+            "source_page": 12
+          },
+          "Piotr NOWAKOWSKI": {
+            "placing": 22,
+            "station": "B",
+            "sector_points": 6,
+            "team": "Okręg Mazowiecki PZW I",
+            "source_page": 12
+          },
+          "Marcin SEŃ": {
+            "placing": 32,
+            "station": "C",
+            "sector_points": 8,
+            "team": "Siódemka Warszawa Ochota",
+            "source_page": 12
+          },
+          "Witold JANIAK": {
+            "placing": 47,
+            "station": "B",
+            "sector_points": 12,
+            "team": "Okręg Mazowiecki PZW II",
+            "source_page": 13
+          }
+        }
+      }
+    },
     "archive-2018-03-24-national-morskie-gpp": {
       "rounds": {
         "T1": {

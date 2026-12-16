@@ -1412,6 +1412,18 @@ for (const [id,rounds,teams] of [
   assert.deepEqual(v.sections.slice(rounds?3:2).map(s=>s.rows.map(r=>r.placing)),teams,id);
   assert.equal(v.event.gp,0,id);
 }
+for (const [id,rounds,teams] of [
+ ['archive-2017-03-17-national-morskie-gpp',null,[[1,4,8]]],
+ ['archive-2017-09-15-national-morskie-gpp',[[3,5,7,9,18,20,41],[4,9,11,15,22,32,47]],[[1,2,5,6,9],[2,3,4,7,11],[1,2,3,5,11]]],
+]){
+  const v=await get('/api/results?event='+id);
+  if(rounds){
+   assert.deepEqual(v.sections.slice(1,3).map(s=>s.rows.map(r=>r.placing)),rounds,id);
+   assert(v.rows.filter(r=>r.round_key!=='overall').every(r=>r.player_id&&r.station&&r.sector_points!==null&&r.weight_g===null),id);
+  }
+  assert.deepEqual(v.sections.slice(rounds?3:2).map(s=>s.rows.map(r=>r.placing)),teams,id);
+  assert.equal(v.event.gp,0,id);
+}
 const nie17=await get('/api/results?event=archive-2017-05-19-national-spinning-eliminacje');
 assert.deepEqual(nie17.sections.find(s=>s.label.includes('zawodnicy Koła 7')).rows.map(r=>r.placing),[3,38,null]);
 const fly21j=await get('/api/results?event=archive-2021-06-25-national-mucha-mp-juniorzy');
