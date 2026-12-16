@@ -180,7 +180,8 @@
             "Miejsce",
             "Drużyna",
             "Punkty za ryby",
-            "Punkty sektorowe"
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
           ],
           "rows": [
             {
@@ -190,7 +191,8 @@
                 "37",
                 "WKS SIÓDEMKA Warszawa",
                 "1 050",
-                "171,0"
+                "171,0",
+                "30,3"
               ]
             }
           ],
@@ -378,7 +380,8 @@
             "Miejsce",
             "Drużyna",
             "Punkty za ryby",
-            "Punkty sektorowe"
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
           ],
           "rows": [
             {
@@ -388,11 +391,36 @@
                 "17",
                 "WKS SIÓDEMKA Warszawa",
                 "4 150",
-                "86,0"
+                "86,0",
+                "69,7"
               ]
             }
           ],
           "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/e7s7hf/14974-pliki-dolna-wisla-2012.pdf#page=5"
+        },
+        {
+          "label": "Tura 2 – klasyfikacja drużynowa",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "WKS SIÓDEMKA Warszawa",
+                "3 950",
+                "8,0",
+                "69,7"
+              ]
+            }
+          ],
+          "source_url": "https://www.skala-grudziadz.pl/osagrudziadz/spinning/pliki/wyniki/2012_II.pdf#page=9"
         }
       ]
     },
@@ -576,7 +604,8 @@
             "Miejsce",
             "Drużyna",
             "Punkty za ryby",
-            "Punkty sektorowe"
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
           ],
           "rows": [
             {
@@ -586,7 +615,8 @@
                 "35",
                 "WKS SIÓDEMKA Warszawa",
                 "700",
-                "156,0"
+                "156,0",
+                "20,4"
               ]
             }
           ],
@@ -774,7 +804,8 @@
             "Miejsce",
             "Drużyna",
             "Punkty za ryby",
-            "Punkty sektorowe"
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
           ],
           "rows": [
             {
@@ -784,7 +815,8 @@
                 "26",
                 "WKS SIÓDEMKA Warszawa",
                 "2 150",
-                "138,0"
+                "138,0",
+                "57,9"
               ]
             }
           ],
@@ -972,7 +1004,8 @@
             "Miejsce",
             "Drużyna",
             "Punkty za ryby",
-            "Punkty sektorowe"
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
           ],
           "rows": [
             {
@@ -982,7 +1015,8 @@
                 "5",
                 "WKS SIÓDEMKA Warszawa",
                 "1 300",
-                "54,0"
+                "54,0",
+                "24,2"
               ]
             }
           ],
@@ -1532,7 +1566,8 @@
             "Miejsce",
             "Drużyna",
             "Punkty za ryby",
-            "Punkty sektorowe"
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
           ],
           "rows": [
             {
@@ -1542,7 +1577,8 @@
                 "27",
                 "WKS SIÓDEMKA Warszawa-Ochota",
                 "3 530",
-                "215,5"
+                "215,5",
+                "35,3"
               ]
             }
           ],

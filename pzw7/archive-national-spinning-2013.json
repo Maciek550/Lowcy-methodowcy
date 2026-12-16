@@ -982,7 +982,8 @@
             "Miejsce",
             "Drużyna",
             "Punkty za ryby",
-            "Punkty sektorowe"
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
           ],
           "rows": [
             {
@@ -992,7 +993,8 @@
                 "12",
                 "WKS SIÓDEMKA Warszawa",
                 "1 385",
-                "107,0"
+                "107,0",
+                "40,5"
               ]
             }
           ],

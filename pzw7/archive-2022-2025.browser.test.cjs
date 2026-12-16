@@ -1165,6 +1165,31 @@ assert(narew09.rows[0].player_id);
 const leba12Both=await get('/api/results?event=archive-2012-11-24-leba-national-morskie-gpp');
 assert.deepEqual(leba12Both.sections.map(x=>x.rows[0].cells),[['10','Piotr Kozak','8','—'],['3','Piotr Kozak','6','276']]);
 assert(leba12Both.rows.every(x=>x.player_id&&x.round_key!=='overall'));
+for(const [id,count,expected,page] of [
+  ["archive-2012-05-11-national-spinning-gpp-san", 6, ["37", "WKS SIÓDEMKA Warszawa", "1 050", "171,0", "30,3"], "7"],
+  ["archive-2012-06-09-national-spinning-gpp-dolna-wisla", 6, ["17", "WKS SIÓDEMKA Warszawa", "4 150", "86,0", "69,7"], "5"],
+  ["archive-2012-08-04-national-spinning-gpp-odra", 6, ["35", "WKS SIÓDEMKA Warszawa", "700", "156,0", "20,4"], "5"],
+  ["archive-2012-09-08-national-spinning-gpp-turawa", 6, ["26", "WKS SIÓDEMKA Warszawa", "2 150", "138,0", "57,9"], "5"],
+  ["archive-2012-09-22-national-spinning-gpp-szczecinek", 6, ["5", "WKS SIÓDEMKA Warszawa", "1 300", "54,0", "24,2"], "5"],
+  ["archive-2012-08-17-national-spinning-klubowe-mp-bronislawow", 12, ["27", "WKS SIÓDEMKA Warszawa-Ochota", "3 530", "215,5", "35,3"], "6"],
+  ["archive-2013-05-25-national-spinning-lajkonika", 9, ["12", "WKS SIÓDEMKA Warszawa", "1 385", "107,0", "40,5"], "5"]
+]){
+  const result=await get('/api/results?event='+id);
+  assert.equal(result.event.scope,'national',id);
+  assert.equal(result.event.gp,0,id);
+  const finals=result.sections.filter(s=>s.label==='Klasyfikacja końcowa drużynowa – Koło nr 7');
+  assert.equal(finals.length,1,id);
+  assert(finals[0].source_url.endsWith('#page='+page),id);
+  assert.equal(finals[0].headers.at(-1),'Najdłuższa ryba [cm]',id);
+  assert.equal(finals[0].rows[0].player_id,null,id);
+  assert.deepEqual(finals[0].rows[0].cells,expected,id);
+  assert.equal(result.rows.length,count,id);
+  if(id.endsWith('gpp-dolna-wisla')){
+    const teamRound=result.sections.find(s=>s.label==='Tura 2 – klasyfikacja drużynowa');
+    assert.deepEqual(teamRound.rows,[{placing:2,player_id:null,cells:['2','WKS SIÓDEMKA Warszawa','3 950','8,0','69,7']}]);
+    assert(teamRound.source_url.endsWith('2012_II.pdf#page=9'));
+  }
+}
 const mp19=await get('/api/results?event=archive-2019-02-24-national-podlodowe-laczna');
 assert.deepEqual(mp19.sections[0].rows.map(r=>r.placing),[2,17,24,89,115]);
 const mp15=await get('/api/results?event=archive-2015-02-12-national-podlodowe');
