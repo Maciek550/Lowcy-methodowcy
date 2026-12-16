@@ -1309,6 +1309,17 @@ assert.deepEqual(dar19.sections.map(s=>s.rows.map(r=>r.placing)),[
  [8,30,36,70],[14,22,53,58],[25,28,58,89],[2,3,42,73],[1,2,9],[1,9,21],[1,9,19],[1,8,11]]);
 assert.deepEqual(dar19.rows.filter(r=>r.last_name==='Seń').map(r=>[r.round_key,r.placing,r.sector_points]),[['overall',8,null],['T1',14,3],['T2',28,5],['T3',2,1]]);
 assert(dar19.rows.every(r=>r.player_id&&r.weight_g===null));
+for(const [id,count,plans] of [
+ ['archive-2016-05-12-national-morskie-mp',28,[[18,30,35,40,47,57,85],[1,4,23,49,51,71,81],[7,23,41,45,52,70,85],[7,9,13],[3,7,20],[5,7,17],[5,6,10]]],
+ ['archive-2017-05-18-national-morskie-mp',21,[[3,27,28,35,50,58,61],[37,38,58,60,67,73,82],[4,6,11,19],[2,5,11,24],[3,6,11,22]]],
+ ['archive-2018-05-10-national-morskie-mp',24,[[5,7,20,43,66,87],[3,20,25,68,69,70],[8,33,34,51,60,61],[1,11,15,18],[6,7,9,13],[1,2,3,18],[1,2,10,14]]],
+]){
+ const v=await get('/api/results?event='+id);
+ assert.equal(v.rows.length,count,id);
+ assert.equal(v.event.gp,0,id);
+ assert.deepEqual(v.sections.slice(1).map(s=>s.rows.map(r=>r.placing)),plans,id);
+ assert(v.rows.filter(r=>r.round_key!=='overall').every(r=>r.player_id&&r.station&&r.sector_points!==null&&r.weight_g===null),id);
+}
 const mp19=await get('/api/results?event=archive-2019-02-24-national-podlodowe-laczna');
 assert.deepEqual(mp19.sections[0].rows.map(r=>r.placing),[2,17,24,89,115]);
 const mp15=await get('/api/results?event=archive-2015-02-12-national-podlodowe');

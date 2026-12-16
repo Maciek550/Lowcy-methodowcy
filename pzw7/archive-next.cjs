@@ -959,13 +959,16 @@ function projectVerifiedDarlowo2019(e){
 }
 function applyVerifiedDarlowo2019Rounds(db,e){
  if(e.sections.length!==4)return 'base-unavailable';
- const id=e.id,mig=id+'-verified-round-places-v1',expected=projectVerifiedDarlowo2019(e);
+ return applyVerifiedNationalMarineProjection(db,e,projectVerifiedDarlowo2019(e));
+}
+function applyVerifiedNationalMarineProjection(db,e,expected){
+ const id=e.id,mig=id+'-verified-round-places-v1';
  const get=(q,...a)=>db.prepare(q).get(...a),all=(q,...a)=>db.prepare(q).all(...a),run=(q,...a)=>db.prepare(q).run(...a);
  db.exec('BEGIN IMMEDIATE');
  try{
   if(get('SELECT 1 FROM pzw7_archive_migrations WHERE id=?',mig)){db.exec('COMMIT');return 'installed';}
   const head=get('SELECT source_url,notes FROM pzw7_event_meta WHERE event_id=?',id);
-  if(!head||head.source_url!==e.source_url||head.notes!==e.note)throw Error('darlowo-2019-rounds-event-conflict');
+  if(!head||head.source_url!==e.source_url||head.notes!==e.note)throw Error('national-marine-rounds-event-conflict');
   for(const [i,s] of e.sections.entries()){
    const q=get('SELECT label,headers_json FROM pzw7_archive_sections WHERE event_id=? AND seq=?',id,i);
    const rows=all(`SELECT a.player_id,a.seq,a.cells_json,a.round_key,p.first_name,p.last_name,r.placing,r.weight_g,h.points
@@ -976,7 +979,7 @@ function applyVerifiedDarlowo2019Rounds(db,e){
    if(!q||q.label!==s.label||q.headers_json!==JSON.stringify(s.headers)||rows.length!==s.rows.length||
       !rows.every((r,j)=>{const a=s.rows[j];return r.seq===j&&r.cells_json===JSON.stringify(a.cells)&&r.round_key===a.round_key&&
        r.first_name===a.first_name&&r.last_name===a.last_name&&r.placing===a.placing&&r.weight_g===a.weight_g&&r.points===a.points;}))
-    throw Error('darlowo-2019-rounds-result-conflict');
+    throw Error('national-marine-rounds-result-conflict');
    if(i===0)continue;
    const replacement=expected.sections[i];
    run('UPDATE pzw7_archive_sections SET label=?,headers_json=? WHERE event_id=? AND seq=?',replacement.label,JSON.stringify(replacement.headers),id,i);
@@ -985,10 +988,10 @@ function applyVerifiedDarlowo2019Rounds(db,e){
     const r=rows.find(x=>x.first_name===newrow.first_name&&x.last_name===newrow.last_name);
     if(!r||newrow.sector_points!==r.placing||
      run('UPDATE pzw7_player_results SET placing=? WHERE event_id=? AND player_id=? AND round_key=? AND placing=?',newrow.placing,id,r.player_id,r.round_key,r.placing).changes!==1)
-      throw Error('darlowo-2019-rounds-place-conflict');
+      throw Error('national-marine-rounds-place-conflict');
     const d=get('SELECT station,sector_points FROM pzw7_result_detail WHERE event_id=? AND round_key=? AND player_id=?',id,r.round_key,r.player_id);
     if(d&&(d.station&&d.station!==newrow.station||d.sector_points!=null&&d.sector_points!==newrow.sector_points))
-     throw Error('darlowo-2019-rounds-detail-conflict');
+     throw Error('national-marine-rounds-detail-conflict');
     run(`INSERT INTO pzw7_result_detail(player_id,event_id,round_key,station,sector_points) VALUES(?,?,?,?,?)
       ON CONFLICT(player_id,event_id,round_key) DO UPDATE SET station=excluded.station,sector_points=excluded.sector_points`,
      r.player_id,id,r.round_key,newrow.station,newrow.sector_points);
@@ -999,10 +1002,26 @@ function applyVerifiedDarlowo2019Rounds(db,e){
   run('INSERT INTO pzw7_archive_migrations(id) VALUES(?)',mig);
   db.exec('COMMIT');return 'installed';
  }catch(err){
-  db.exec('ROLLBACK');if(err.message.startsWith('darlowo-2019-rounds-'))return err.message;throw err;
+  db.exec('ROLLBACK');if(err.message.startsWith('national-marine-rounds-'))return err.message;throw err;
  }
 }
+const verifiedNationalMarineRoundRows=require('./archive-national.json').verifiedNationalMarineRoundRows;
+function projectVerifiedNationalMarineRounds(e){
+ const proof=verifiedNationalMarineRoundRows[e.id].rounds;
+ return {...e,note:e.note+' W protokołach tur rozdzielono miejsca indywidualne i lokalizację w sektorze. Pokazano też drużyny, w których startowali zawodnicy Koła nr 7.',
+  sections:e.sections.map((s,i)=>i===0?s:{...s,label:`Tura ${i} – klasyfikacja indywidualna`,
+   headers:['Miejsce','Zawodnik','Reprezentacja','Stanowisko','Miejsce w sektorze',...s.headers.slice(3)],
+   rows:s.rows.map(r=>{
+    const v=proof[r.round_key][r.source];
+    if(!v||v.sector_points!==r.placing||v.station!==r.cells[2])throw Error('brak-zgodnego-protokołu-tury');
+    return {...r,placing:v.placing,station:v.station,sector_points:v.sector_points,
+     cells:[String(v.placing),r.cells[1],v.team,v.station,r.cells[0],...r.cells.slice(3)]};
+   }).sort((a,b)=>a.placing-b.placing)}),
+  supplemental_sections:require('./archive-2024-2025-klub-mucha-spinning.json').nationalIceTeamSections[e.id]
+ };
+}
 function expectedArchiveEvent(e){
+ if(verifiedNationalMarineRoundRows[e.id])return projectVerifiedNationalMarineRounds(e);
  if(e.id==='archive-2019-05-09-national-morskie-mp')return projectVerifiedDarlowo2019(e);
  const marineDarlowo=marineArchiveCompletions.find(x=>x.id===e.id);
  if(marineDarlowo){
@@ -1155,6 +1174,7 @@ function apply2022to2025(db,store){
  const darlowo2019=a.events.find(e=>e.id==='archive-2019-05-09-national-morskie-mp');
  const marine2019=completeDarlowo2019(db,store,darlowo2019);
  const marine2019RoundsStatus=applyVerifiedDarlowo2019Rounds(db,darlowo2019);
+ const marineNationalRoundStatuses=a.events.filter(e=>verifiedNationalMarineRoundRows[e.id]).map(e=>({id:e.id,status:applyVerifiedNationalMarineProjection(db,e,projectVerifiedNationalMarineRounds(e))}));
  const wladyslawowo2013=completeWladyslawowo2013(db,store,a.events.find(e=>e.id===marine2013.id));
  const marine2013RoundsStatus=wladyslawowo2013==='installed'?applyVerifiedMarine2013(db,a.events.find(e=>e.id===marine2013.id)):'base-unavailable';
  const darlowo2016status=completeMarineProtocol(db,store,a.events.find(e=>e.id===darlowo2016.id),darlowo2016,24);
@@ -1188,6 +1208,6 @@ function apply2022to2025(db,store){
  const cadre2025Base=a.events.find(e=>e.id===cadre2025Id);
  const cadre2025Status=completeMarineProtocol(db,store,cadre2025Base,completedCadre2025(cadre2025Base),4);
  const marineSeason13Status=enrichSeasonMarine13(db,a.events.find(e=>e.id===seasonMarine13));
- return {results,gp,marineDarlowoStatus,marine2019RoundsStatus,cadre2025Status,nationalMethodFeeder26Status,fly2013DistrictScheduleStatus,serock21FullStatus,grebow19FullStatus,grebow21FullStatus,flyDistrict23CompletionStatus,jeruzalMarch23CompletionStatus,san24CompletionStatus,fullMiodunski24Status,marineSeason13Status,lipkaStatus,roundPlaces,districtFloatStatus,qualified2016,qualified2017,wksDistrictStatus,zegrze2018october:zegrze2018octoberstatus,wladyslawowo2013,marine2013RoundsStatus,wladyslawowo2015:wladyslawowo2015status,darlowo2016autumn:darlowo2016autumnstatus,darlowo2016:darlowo2016status,darlowek2015:darlowek2015status,...(marine2019?{marine2019}:{})};
+ return {results,gp,marineDarlowoStatus,marine2019RoundsStatus,marineNationalRoundStatuses,cadre2025Status,nationalMethodFeeder26Status,fly2013DistrictScheduleStatus,serock21FullStatus,grebow19FullStatus,grebow21FullStatus,flyDistrict23CompletionStatus,jeruzalMarch23CompletionStatus,san24CompletionStatus,fullMiodunski24Status,marineSeason13Status,lipkaStatus,roundPlaces,districtFloatStatus,qualified2016,qualified2017,wksDistrictStatus,zegrze2018october:zegrze2018octoberstatus,wladyslawowo2013,marine2013RoundsStatus,wladyslawowo2015:wladyslawowo2015status,darlowo2016autumn:darlowo2016autumnstatus,darlowo2016:darlowo2016status,darlowek2015:darlowek2015status,...(marine2019?{marine2019}:{})};
 }
 module.exports={lipkaSources,lipkaOtherSections,districtSupplementalTeamProjections,districtSpinningProjections,iceSeason2018,iceSeason2012,districtIceTeamProjections,qualifiers2016,qualifiers2017,marine2013,verifiedMarine2013,zegrze2018october,wladyslawowo2015,darlowo2016autumn,darlowo2016,darlowek2015,expectedArchiveEvent,completeWladyslawowo2013,confirmedRows,sectionsWithConfirmedNames,addConfirmedNameResults,apply,applyMarine,applyGruntGP,applyPartialGP,applyWieliszew,apply2022to2025};

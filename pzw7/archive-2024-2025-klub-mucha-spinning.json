@@ -17278,6 +17278,646 @@
     ]
   },
   "nationalIceTeamSections": {
+    "archive-2016-05-12-national-morskie-mp": [
+      {
+        "label": "Tura 1 – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Punkty sektorowe",
+          "Punkty za ryby",
+          "Ryby [szt.]",
+          "Najdłuższa ryba [cm]"
+        ],
+        "rows": [
+          {
+            "placing": 7,
+            "player_id": null,
+            "cells": [
+              "7",
+              "Siódemka Warszawa I Team",
+              "17",
+              "1 972",
+              "37",
+              "51,0"
+            ]
+          },
+          {
+            "placing": 9,
+            "player_id": null,
+            "cells": [
+              "9",
+              "Konger 2 Żoliborz",
+              "18",
+              "1 295",
+              "25",
+              "46,5"
+            ]
+          },
+          {
+            "placing": 13,
+            "player_id": null,
+            "cells": [
+              "13",
+              "Siódemka Warszawa II Team",
+              "25",
+              "1 216",
+              "23",
+              "57,8"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/zf8bj1/21272-pliki-xxxiv-miedzynarodowe-morskie-mistrzost.pdf#page=11"
+      },
+      {
+        "label": "Tura 2 – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Punkty sektorowe",
+          "Punkty za ryby",
+          "Ryby [szt.]",
+          "Najdłuższa ryba [cm]"
+        ],
+        "rows": [
+          {
+            "placing": 3,
+            "player_id": null,
+            "cells": [
+              "3",
+              "Siódemka Warszawa I Team",
+              "9",
+              "2 529",
+              "48",
+              "51,6"
+            ]
+          },
+          {
+            "placing": 7,
+            "player_id": null,
+            "cells": [
+              "7",
+              "Konger 2 Żoliborz",
+              "16",
+              "1 539",
+              "30",
+              "47,7"
+            ]
+          },
+          {
+            "placing": 20,
+            "player_id": null,
+            "cells": [
+              "20",
+              "Siódemka Warszawa II Team",
+              "27",
+              "1 879",
+              "36",
+              "50,5"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/zf8bj1/21272-pliki-xxxiv-miedzynarodowe-morskie-mistrzost.pdf#page=23"
+      },
+      {
+        "label": "Tura 3 – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Punkty sektorowe",
+          "Punkty za ryby",
+          "Ryby [szt.]",
+          "Najdłuższa ryba [cm]"
+        ],
+        "rows": [
+          {
+            "placing": 5,
+            "player_id": null,
+            "cells": [
+              "5",
+              "Siódemka Warszawa II Team",
+              "14",
+              "523",
+              "10",
+              "48,6"
+            ]
+          },
+          {
+            "placing": 7,
+            "player_id": null,
+            "cells": [
+              "7",
+              "Konger 2 Żoliborz",
+              "18",
+              "719",
+              "14",
+              "43,0"
+            ]
+          },
+          {
+            "placing": 17,
+            "player_id": null,
+            "cells": [
+              "17",
+              "Siódemka Warszawa I Team",
+              "27",
+              "480",
+              "9",
+              "53,5"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/zf8bj1/21272-pliki-xxxiv-miedzynarodowe-morskie-mistrzost.pdf#page=35"
+      },
+      {
+        "label": "Klasyfikacja końcowa – drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Punkty sektorowe",
+          "Punkty za ryby",
+          "Ryby [szt.]",
+          "Najdłuższa ryba [cm]"
+        ],
+        "rows": [
+          {
+            "placing": 5,
+            "player_id": null,
+            "cells": [
+              "5",
+              "Konger 2 Żoliborz",
+              "52",
+              "3 553",
+              "69",
+              "47,7"
+            ]
+          },
+          {
+            "placing": 6,
+            "player_id": null,
+            "cells": [
+              "6",
+              "Siódemka Warszawa I Team",
+              "53",
+              "4 981",
+              "94",
+              "53,5"
+            ]
+          },
+          {
+            "placing": 10,
+            "player_id": null,
+            "cells": [
+              "10",
+              "Siódemka Warszawa II Team",
+              "66",
+              "3 618",
+              "69",
+              "57,8"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/zf8bj1/21272-pliki-xxxiv-miedzynarodowe-morskie-mistrzost.pdf#page=41"
+      }
+    ],
+    "archive-2017-05-18-national-morskie-mp": [
+      {
+        "label": "Tura 1 – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Punkty sektorowe",
+          "Punkty za ryby",
+          "Ryby [szt.]",
+          "Najdłuższa ryba [cm]"
+        ],
+        "rows": [
+          {
+            "placing": 4,
+            "player_id": null,
+            "cells": [
+              "4",
+              "Okręg Mazowiecki I",
+              "17",
+              "754",
+              "14",
+              "51,5"
+            ]
+          },
+          {
+            "placing": 6,
+            "player_id": null,
+            "cells": [
+              "6",
+              "Okręg Mazowiecki II",
+              "19",
+              "1 023",
+              "18",
+              "60,4"
+            ]
+          },
+          {
+            "placing": 11,
+            "player_id": null,
+            "cells": [
+              "11",
+              "Klub 7 Warszawa Ochota",
+              "24",
+              "885",
+              "16",
+              "56,7"
+            ]
+          },
+          {
+            "placing": 19,
+            "player_id": null,
+            "cells": [
+              "19",
+              "Okręg Mazowiecki III",
+              "38",
+              "531",
+              "10",
+              "48,2"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/ftxzbc/23391-pliki-mpk-xxxv-miedzynarodowe-mistrzostwa-po.pdf#page=9"
+      },
+      {
+        "label": "Tura 2 – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Punkty sektorowe",
+          "Punkty za ryby",
+          "Ryby [szt.]",
+          "Najdłuższa ryba [cm]"
+        ],
+        "rows": [
+          {
+            "placing": 2,
+            "player_id": null,
+            "cells": [
+              "2",
+              "Okręg Mazowiecki III",
+              "15",
+              "1 249",
+              "23",
+              "55,3"
+            ]
+          },
+          {
+            "placing": 5,
+            "player_id": null,
+            "cells": [
+              "5",
+              "Okręg Mazowiecki I",
+              "21",
+              "1 060",
+              "19",
+              "68,2"
+            ]
+          },
+          {
+            "placing": 11,
+            "player_id": null,
+            "cells": [
+              "11",
+              "Okręg Mazowiecki II",
+              "25",
+              "800",
+              "15",
+              "54,5"
+            ]
+          },
+          {
+            "placing": 24,
+            "player_id": null,
+            "cells": [
+              "24",
+              "Klub 7 Warszawa Ochota",
+              "46",
+              "480",
+              "9",
+              "48,5"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/ftxzbc/23391-pliki-mpk-xxxv-miedzynarodowe-mistrzostwa-po.pdf#page=19"
+      },
+      {
+        "label": "Klasyfikacja końcowa – drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Punkty sektorowe",
+          "Punkty za ryby",
+          "Ryby [szt.]",
+          "Najdłuższa ryba [cm]"
+        ],
+        "rows": [
+          {
+            "placing": 3,
+            "player_id": null,
+            "cells": [
+              "3",
+              "Okręg Mazowiecki I",
+              "38",
+              "1 814",
+              "33",
+              "68,2"
+            ]
+          },
+          {
+            "placing": 6,
+            "player_id": null,
+            "cells": [
+              "6",
+              "Okręg Mazowiecki II",
+              "44",
+              "1 823",
+              "33",
+              "60,4"
+            ]
+          },
+          {
+            "placing": 11,
+            "player_id": null,
+            "cells": [
+              "11",
+              "Okręg Mazowiecki III",
+              "53",
+              "1 780",
+              "33",
+              "55,3"
+            ]
+          },
+          {
+            "placing": 22,
+            "player_id": null,
+            "cells": [
+              "22",
+              "Klub 7 Warszawa Ochota",
+              "70",
+              "1 365",
+              "25",
+              "56,7"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/ftxzbc/23391-pliki-mpk-xxxv-miedzynarodowe-mistrzostwa-po.pdf#page=23"
+      }
+    ],
+    "archive-2018-05-10-national-morskie-mp": [
+      {
+        "label": "Tura 1 – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Punkty sektorowe",
+          "Punkty za ryby",
+          "Ryby [szt.]",
+          "Najdłuższa ryba [cm]"
+        ],
+        "rows": [
+          {
+            "placing": 1,
+            "player_id": null,
+            "cells": [
+              "1",
+              "Okręg Mazowiecki PZW 1",
+              "3",
+              "2 679",
+              "52",
+              "50,8"
+            ]
+          },
+          {
+            "placing": 11,
+            "player_id": null,
+            "cells": [
+              "11",
+              "Konger 2 Żoliborz",
+              "18",
+              "1 253",
+              "24",
+              "55,5"
+            ]
+          },
+          {
+            "placing": 15,
+            "player_id": null,
+            "cells": [
+              "15",
+              "Okręg Mazowiecki PZW 3",
+              "22",
+              "1 632",
+              "31",
+              "47,7"
+            ]
+          },
+          {
+            "placing": 18,
+            "player_id": null,
+            "cells": [
+              "18",
+              "Okręg Mazowiecki PZW 2",
+              "24",
+              "1 191",
+              "23",
+              "45,6"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/yf6q7n/25241-pliki-morze-kutry-xxxvi-mp-2018.pdf#page=11"
+      },
+      {
+        "label": "Tura 2 – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Punkty sektorowe",
+          "Punkty za ryby",
+          "Ryby [szt.]",
+          "Najdłuższa ryba [cm]"
+        ],
+        "rows": [
+          {
+            "placing": 6,
+            "player_id": null,
+            "cells": [
+              "6",
+              "Okręg Mazowiecki PZW 1",
+              "14",
+              "1 558",
+              "30",
+              "52,0"
+            ]
+          },
+          {
+            "placing": 7,
+            "player_id": null,
+            "cells": [
+              "7",
+              "Konger 2 Żoliborz",
+              "14",
+              "1 511",
+              "29",
+              "49,3"
+            ]
+          },
+          {
+            "placing": 9,
+            "player_id": null,
+            "cells": [
+              "9",
+              "Okręg Mazowiecki PZW 3",
+              "18",
+              "1 592",
+              "30",
+              "51,7"
+            ]
+          },
+          {
+            "placing": 13,
+            "player_id": null,
+            "cells": [
+              "13",
+              "Okręg Mazowiecki PZW 2",
+              "21",
+              "1 197",
+              "23",
+              "49,2"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/yf6q7n/25241-pliki-morze-kutry-xxxvi-mp-2018.pdf#page=23"
+      },
+      {
+        "label": "Tura 3 – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Punkty sektorowe",
+          "Punkty za ryby",
+          "Ryby [szt.]",
+          "Najdłuższa ryba [cm]"
+        ],
+        "rows": [
+          {
+            "placing": 1,
+            "player_id": null,
+            "cells": [
+              "1",
+              "Konger 2 Żoliborz",
+              "9",
+              "1 806",
+              "34",
+              "54,1"
+            ]
+          },
+          {
+            "placing": 2,
+            "player_id": null,
+            "cells": [
+              "2",
+              "Okręg Mazowiecki PZW 1",
+              "12",
+              "2 448",
+              "46",
+              "55,1"
+            ]
+          },
+          {
+            "placing": 3,
+            "player_id": null,
+            "cells": [
+              "3",
+              "Okręg Mazowiecki PZW 2",
+              "14",
+              "2 109",
+              "40",
+              "52,0"
+            ]
+          },
+          {
+            "placing": 18,
+            "player_id": null,
+            "cells": [
+              "18",
+              "Okręg Mazowiecki PZW 3",
+              "24",
+              "1 655",
+              "31",
+              "59,0"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/yf6q7n/25241-pliki-morze-kutry-xxxvi-mp-2018.pdf#page=35"
+      },
+      {
+        "label": "Klasyfikacja końcowa – drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Punkty sektorowe",
+          "Punkty za ryby",
+          "Ryby [szt.]",
+          "Najdłuższa ryba [cm]"
+        ],
+        "rows": [
+          {
+            "placing": 1,
+            "player_id": null,
+            "cells": [
+              "1",
+              "Okręg Mazowiecki PZW 1",
+              "29",
+              "6 685",
+              "128",
+              "55,1"
+            ]
+          },
+          {
+            "placing": 2,
+            "player_id": null,
+            "cells": [
+              "2",
+              "Konger 2 Żoliborz",
+              "41",
+              "4 570",
+              "87",
+              "55,5"
+            ]
+          },
+          {
+            "placing": 10,
+            "player_id": null,
+            "cells": [
+              "10",
+              "Okręg Mazowiecki PZW 2",
+              "59",
+              "4 497",
+              "86",
+              "52,0"
+            ]
+          },
+          {
+            "placing": 14,
+            "player_id": null,
+            "cells": [
+              "14",
+              "Okręg Mazowiecki PZW 3",
+              "64",
+              "4 879",
+              "92",
+              "59,0"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/yf6q7n/25241-pliki-morze-kutry-xxxvi-mp-2018.pdf#page=41"
+      }
+    ],
     "archive-2019-05-09-national-morskie-mp": [
       {
         "label": "Tura 1 – klasyfikacja drużynowa",
