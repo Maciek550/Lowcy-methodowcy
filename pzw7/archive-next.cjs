@@ -1029,6 +1029,14 @@ function apply2022to2025(db,store){
  const wksDistrictStatus=a.events.filter(e=>wksDistrictTeams[e.id]).map(e=>({id:e.id,status:applyVerifiedWKSTeams(db,store,e),roundPlaces:fillDocumentedWKSRoundPlaces(db,e)}));
  const districtFloatStatus=a.events.filter(e=>districtFloatIndividuals[e.id]).map(e=>({id:e.id,status:enrichDistrictFloatProtocol(db,store,e,districtFloatIndividuals[e.id])}));
  const lipkaStatus=darlowo2016status==='installed'?linkLipkaArchive(db,store):'base-unavailable';
+ // This is a distinction, not a row with an invented finish position.
+ if(lipkaStatus==='installed'){
+  const previous=darlowo2016.note.replace(' Jeden wynik pozostawiono bez powiązania z profilem zawodnika.','');
+  db.prepare('UPDATE pzw7_event_meta SET notes=? WHERE event_id=? AND source_url=? AND notes=?')
+    .run(previous+' Nagrodę Fair Play otrzymał Łukasz Nowakowski z Koła nr 7 (relacja Okręgu: https://ompzw.pl/files/filesfile/1/file-1528.pdf#page=4).',
+      darlowo2016.id,darlowo2016.source_url,previous);
+ }
+
  const fullMiodunski24Status=completeMarineProtocol(db,store,a.events.find(e=>e.id===fullMiodunski24.id),fullMiodunski24,40);
  const san24CompletionStatus=completeMarineProtocol(db,store,a.events.find(e=>e.id===san24Completion.id),san24Completion,6);
  const jeruzalMarch23CompletionStatus=completeMarineProtocol(db,store,a.events.find(e=>e.id===jeruzalMarch23Completion.id),jeruzalMarch23Completion,8);

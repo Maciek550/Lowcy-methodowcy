@@ -10809,6 +10809,42 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2016-okreg-morskie-ranking-dziesieciolecia",
+      "event_date": "2016",
+      "title": "Morskie Mistrzostwa Okręgu Mazowieckiego – klasyfikacja dziesięciolecia (2016)",
+      "discipline": "Morskie",
+      "venue": "Darłowo (podsumowanie)",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-1528.pdf#page=4",
+      "gp": false,
+      "note": "Podsumowanie dziesięciu edycji opublikowane w relacji z X Morskich Mistrzostw Okręgu. To osobna klasyfikacja, nie wynik zawodów z 8–10 kwietnia 2016 r.",
+      "sections": [
+        {
+          "label": "Klasyfikacja dziesięciolecia – wynik Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr Kozak",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "3",
+                "Piotr Kozak"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "wladyslawowo2013": {
