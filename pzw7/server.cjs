@@ -318,6 +318,7 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
     'archive-2013-09-21-national-spinning-gpp-uraz',
   ]);
   const recentProofCards=new Map(require('./archive-zegrze-open-teams.json').events.map(e=>[e.id,e.source_url]));
+  recentProofCards.set('archive-morskie-okreg-gpx-2017-2018-po-mo', 'https://ompzw.pl/files/filesfile/1/file-4163.pdf');
   recentProofCards.set('archive-2011-09-24-national-spinning-gpp-puchar-katowic', 'https://katowice.pzw.pl/brepo/panel_repo/2023/05/26/mo2rjg/46395-pliki-zawody-gpx-spinning-puchar-katowic-201.pdf');
   compactHistoricalTeamCards.add('archive-2011-09-24-national-spinning-gpp-puchar-katowic');
   function publicResult(id){
@@ -354,7 +355,7 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
     if(recentProofCards.has(id)){
       const url=recentProofCards.get(id);
       if(/^https:\/\/(?:ompzw\.pl|xtramarlin\.pl|katowice\.pzw\.pl)\//.test(url))result.evidence=[{label:'Źródło wyników (PDF)',url}];
-      if(/^archive-\d{4}-okreg-spinning-/.test(id))result.fit_result_tables=true;
+      if(id==='archive-morskie-okreg-gpx-2017-2018-po-mo'||/^archive-\d{4}-okreg-spinning-/.test(id))result.fit_result_tables=true;
     }
     if(worldIce){
       result.fit_result_tables=true;
