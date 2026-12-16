@@ -17278,6 +17278,208 @@
     ]
   },
   "nationalIceTeamSections": {
+    "archive-2019-05-09-national-morskie-mp": [
+      {
+        "label": "Tura 1 – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Punkty sektorowe",
+          "Punkty za ryby",
+          "Ryby [szt.]",
+          "Najdłuższa ryba [cm]"
+        ],
+        "rows": [
+          {
+            "placing": 1,
+            "player_id": null,
+            "cells": [
+              "1",
+              "Okręg Mazowiecki PZW 1",
+              "9",
+              "1 739",
+              "33",
+              "62,0"
+            ]
+          },
+          {
+            "placing": 2,
+            "player_id": null,
+            "cells": [
+              "2",
+              "Konger 2 Żoliborz",
+              "10",
+              "1 931",
+              "36",
+              "56,8"
+            ]
+          },
+          {
+            "placing": 9,
+            "player_id": null,
+            "cells": [
+              "9",
+              "Okręg Mazowiecki PZW 3",
+              "21",
+              "1 276",
+              "25",
+              "55,0"
+            ]
+          }
+        ],
+        "source_url": "https://opzw.bydgoszcz.pl/index.php?option=com_phocadownload&view=category&download=292:xxxvii-miedzynarodowe-morskie-mistrzostwa-polski-2019-pod-patronatem-burmistrza-darlowa-o-puchar-dragona-i-tura&id=11:do-pobrania-2019-r&Itemid=132#page=10"
+      },
+      {
+        "label": "Tura 2 – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Punkty sektorowe",
+          "Punkty za ryby",
+          "Ryby [szt.]",
+          "Najdłuższa ryba [cm]"
+        ],
+        "rows": [
+          {
+            "placing": 1,
+            "player_id": null,
+            "cells": [
+              "1",
+              "Okręg Mazowiecki PZW 1",
+              "8",
+              "2 159",
+              "41",
+              "61,0"
+            ]
+          },
+          {
+            "placing": 9,
+            "player_id": null,
+            "cells": [
+              "9",
+              "Konger 2 Żoliborz",
+              "21",
+              "1 592",
+              "29",
+              "55,3"
+            ]
+          },
+          {
+            "placing": 21,
+            "player_id": null,
+            "cells": [
+              "21",
+              "Okręg Mazowiecki PZW 3",
+              "31",
+              "1 211",
+              "23",
+              "52,0"
+            ]
+          }
+        ],
+        "source_url": "https://opzw.bydgoszcz.pl/index.php?option=com_phocadownload&view=category&download=293:xxxvii-miedzynarodowe-morskie-mistrzostwa-polski-2019-pod-patronatem-burmistrza-darlowa-o-puchar-dragona-ii-tura&id=11:do-pobrania-2019-r&Itemid=132#page=12"
+      },
+      {
+        "label": "Tura 3 – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Punkty sektorowe",
+          "Punkty za ryby",
+          "Ryby [szt.]",
+          "Najdłuższa ryba [cm]"
+        ],
+        "rows": [
+          {
+            "placing": 1,
+            "player_id": null,
+            "cells": [
+              "1",
+              "Okręg Mazowiecki PZW 1",
+              "9",
+              "2 349",
+              "45",
+              "51,5"
+            ]
+          },
+          {
+            "placing": 9,
+            "player_id": null,
+            "cells": [
+              "9",
+              "Okręg Mazowiecki PZW 3",
+              "20",
+              "1 581",
+              "30",
+              "50,5"
+            ]
+          },
+          {
+            "placing": 19,
+            "player_id": null,
+            "cells": [
+              "19",
+              "Konger 2 Żoliborz",
+              "29",
+              "1 245",
+              "24",
+              "50,5"
+            ]
+          }
+        ],
+        "source_url": "https://opzw.bydgoszcz.pl/index.php?option=com_phocadownload&view=category&download=294:xxxvii-miedzynarodowe-morskie-mistrzostwa-polski-2019-pod-patronatem-burmistrza-darlowa-o-puchar-dragona-iii-tura&id=11:do-pobrania-2019-r&Itemid=132#page=10"
+      },
+      {
+        "label": "Klasyfikacja końcowa – drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Punkty sektorowe",
+          "Punkty za ryby",
+          "Ryby [szt.]",
+          "Najdłuższa ryba [cm]"
+        ],
+        "rows": [
+          {
+            "placing": 1,
+            "player_id": null,
+            "cells": [
+              "1",
+              "Okręg Mazowiecki PZW 1",
+              "26",
+              "6 247",
+              "119",
+              "62,0"
+            ]
+          },
+          {
+            "placing": 8,
+            "player_id": null,
+            "cells": [
+              "8",
+              "Konger 2 Żoliborz",
+              "60",
+              "4 768",
+              "89",
+              "56,8"
+            ]
+          },
+          {
+            "placing": 11,
+            "player_id": null,
+            "cells": [
+              "11",
+              "Okręg Mazowiecki PZW 3",
+              "72",
+              "4 068",
+              "78",
+              "55,0"
+            ]
+          }
+        ],
+        "source_url": "https://opzw.bydgoszcz.pl/index.php?option=com_phocadownload&view=category&download=294:xxxvii-miedzynarodowe-morskie-mistrzostwa-polski-2019-pod-patronatem-burmistrza-darlowa-o-puchar-dragona-iii-tura&id=11:do-pobrania-2019-r&Itemid=132#page=16"
+      }
+    ],
     "archive-2013-05-09-national-morskie": [
       {
         "label": "Klasyfikacja drużynowa – WKS Siódemka",

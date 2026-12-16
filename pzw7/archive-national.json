@@ -25474,6 +25474,26 @@
       ]
     }
   ],
+    "verifiedDarlowo2019RoundRanks": {
+      "T1": {
+        "Piotr NOWAKOWSKI": 53,
+        "Łukasz NOWAKOWSKI": 58,
+        "Marcin SEŃ": 14,
+        "Piotr KOZAK": 22
+      },
+      "T2": {
+        "Marcin SEŃ": 28,
+        "Piotr NOWAKOWSKI": 58,
+        "Łukasz NOWAKOWSKI": 89,
+        "Piotr KOZAK": 25
+      },
+      "T3": {
+        "Marcin SEŃ": 2,
+        "Łukasz NOWAKOWSKI": 42,
+        "Piotr NOWAKOWSKI": 3,
+        "Piotr KOZAK": 73
+      }
+    },
   "marineAdditionalCompletions": [
     {
       "id": "archive-2013-05-09-national-morskie",

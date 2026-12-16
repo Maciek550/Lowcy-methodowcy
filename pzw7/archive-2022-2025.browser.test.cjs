@@ -44,7 +44,7 @@ for(let i=0;i<2;i++){
  app=createApp(upgradeOpts);
  const r=app.db.prepare('SELECT player_id,cells_json FROM pzw7_archive_section_rows WHERE event_id=? ORDER BY section_seq,seq').all(darlowoSource.id);
  assert.equal(r[0].player_id,darlowoPlayerId);
- assert.deepEqual(r.map(x=>JSON.parse(x.cells_json)),fullSections.flatMap(s=>s.rows.map(x=>x.cells)));
+ assert.deepEqual(r.map(x=>JSON.parse(x.cells_json)),require('./archive-next.cjs').expectedArchiveEvent(darlowoOriginal).sections.flatMap(s=>s.rows.map(x=>x.cells)));
  assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results WHERE event_id=?').get(darlowoSource.id).n,16);
  assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rows').get().n,upgradeGpCount);
  assert.deepEqual(app.db.prepare('PRAGMA foreign_key_check').all(),[]);
@@ -1303,6 +1303,12 @@ const mkSea12=await get('/api/results?event=archive-2012-morskie-mk');
 assert.equal(mkSea12.event.venue,'Darłówek, Morze Bałtyckie');
 assert(mkSea12.event.notes.includes('pojedynczego dorsza ponad 14 kg'));
 assert(mkSea12.rows.every(r=>r.weight_g===null));
+const dar19=await get('/api/results?event=archive-2019-05-09-national-morskie-mp');
+assert.equal(dar19.event.gp,0);
+assert.deepEqual(dar19.sections.map(s=>s.rows.map(r=>r.placing)),[
+ [8,30,36,70],[14,22,53,58],[25,28,58,89],[2,3,42,73],[1,2,9],[1,9,21],[1,9,19],[1,8,11]]);
+assert.deepEqual(dar19.rows.filter(r=>r.last_name==='Seń').map(r=>[r.round_key,r.placing,r.sector_points]),[['overall',8,null],['T1',14,3],['T2',28,5],['T3',2,1]]);
+assert(dar19.rows.every(r=>r.player_id&&r.weight_g===null));
 const mp19=await get('/api/results?event=archive-2019-02-24-national-podlodowe-laczna');
 assert.deepEqual(mp19.sections[0].rows.map(r=>r.placing),[2,17,24,89,115]);
 const mp15=await get('/api/results?event=archive-2015-02-12-national-podlodowe');
