@@ -3926,6 +3926,69 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2013-national-mucha-gpp",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/kq7cpo/14977-pliki-klasyfikacja-muchowa-gpx-2013.pdf",
+      "note": "Starty w Kole nr 7 potwierdza relacja o Mistrzostwach Koła 2013: https://pzw7.ompzw.pl/artykul/2013-muchowe-mo-i-mk-31-05-01-06-2013. Wyciąg z opublikowanego protokołu, bez dopisywania miejsc sektorowych, jeśli protokół podaje wyłącznie punkty. Dołączono odrębny, opublikowany wynik sezonu drużyny WTP Okręg Mazowiecki bez przeliczania historycznego GPx.",
+      "sections": [
+        {
+          "label": "Klasyfikacja – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Leszek",
+              "last_name": "Mularczyk",
+              "source": "Leszek MULARCZYK",
+              "round_key": "overall",
+              "placing": 159,
+              "weight_g": null,
+              "points": 1940,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "159",
+                "Leszek Mularczyk",
+                "1940",
+                "579,5",
+                "29,5"
+              ]
+            }
+          ]
+        }
+      ],
+      "supplemental_sections": [
+        {
+          "label": "Klasyfikacja drużynowa sezonu",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Pkt za ryby",
+            "Punkty sektorowe",
+            "Punkty klasyfikacji"
+          ],
+          "rows": [
+            {
+              "placing": 47,
+              "player_id": null,
+              "cells": [
+                "47",
+                "WTP Okręg Mazowiecki",
+                "4380",
+                "1767,5",
+                "191"
+              ],
+              "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/kq7cpo/14977-pliki-klasyfikacja-muchowa-gpx-2013.pdf#page=6"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,54 @@
+{
+  "events": [
+    {
+      "id": "archive-2013-national-mucha-gpp-dwuletnia-2012-2013",
+      "event_date": "2013",
+      "title": "Muchowa klasyfikacja GPx Polski seniorów 2012–2013",
+      "discipline": "Mucha",
+      "venue": "",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/14mlzp/14977-pliki-klasyfikacja-muchowa-gp-20122013.pdf#page=5",
+      "note": "Wyciąg z opublikowanej klasyfikacji dwuletniej, bez przeliczania historycznego GPx i bez dopisywania odrębnych startów w 2012 r. Przynależność Leszka Mularczyka do Koła 7 w 2013 r. potwierdzają Muchowe Mistrzostwa Koła: https://pzw7.ompzw.pl/artykul/2013-muchowe-mo-i-mk-31-05-01-06-2013.",
+      "sections": [
+        {
+          "label": "Klasyfikacja łączna – zawodnik Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "2012 – pkt za ryby",
+            "2012 – punkty sektorowe",
+            "2013 – pkt za ryby",
+            "2013 – punkty sektorowe",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Leszek",
+              "last_name": "Mularczyk",
+              "source": "MULARCZYK Leszek",
+              "round_key": "overall",
+              "placing": 115,
+              "weight_g": null,
+              "points": 6240,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "115",
+                "Leszek Mularczyk",
+                "4300",
+                "566,5",
+                "1940",
+                "579,5",
+                "6240",
+                "1146",
+                "35,2"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
