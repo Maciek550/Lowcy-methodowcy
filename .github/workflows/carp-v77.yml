@@ -146,6 +146,28 @@ jobs:
           (cd public && sha256sum app.js index.html sw.js style.css) > ../old.sha
           python - <<'PY'
           from pathlib import Path
+          # Extend the existing authenticated storage transaction, not the catch/timer data.
+          production=Path('../production-v76/api.php')
+          import hashlib
+          with Path('../old.sha').open('a') as out:out.write(hashlib.sha256(production.read_bytes()).hexdigest()+'  api.php\n')
+          anchor="if($u['role']!=='admin')fail('Brak uprawnień administratora.',403);"
+          action="""if($a==='spinka'){
+              $count=(int)($s['users'][$key]['spinkaCount']??0);
+              if(!array_key_exists('count',$in))return ['count'=>$count];
+              $next=$in['count'];$expected=$in['expected']??null;
+              if(!is_int($next)||$next<0||$next>99999||!is_int($expected)||$expected<0||$expected>99999)fail('Nieprawidłowa liczba spinek.',400);
+              if($expected!==$count)fail('Licznik zmienił się na innym urządzeniu. Zamknij okno i spróbuj ponownie.',409);
+              $s['users'][$key]['spinkaCount']=$next;
+              return ['count'=>$next];
+          }
+          """
+          for source,dest in [(Path('public/api.php'),Path('public/api.php')),(production,Path('../production-v76/api-v77.php'))]:
+              code=source.read_text()
+              assert code.count(anchor)==1
+              guard=code.index("if($u['mustChange'])fail")
+              assert guard<code.index(anchor) and code.index("if(!$u)fail")<guard
+              assert "if($a==='spinka')" not in code
+              dest.write_text(code.replace(anchor,action+anchor,1))
           js=Path('public/app.js');s=js.read_text()
           assert s.count("const VERSION='76'")==1
           js.write_text(s.replace("const VERSION='76'","const VERSION='77'",1)+'\n'+Path('../carp-release/v77-compact.js').read_text())
@@ -158,6 +180,8 @@ jobs:
           grep -Fq 'app.js?v=77' public/index.html
           grep -Fq 'style.css?v=77' public/index.html
           grep -Fq 'carp-minutnik-77' public/sw.js
+          php -l public/api.php
+          php -l ../production-v76/api-v77.php
           export CARP_DATA_DIR="$(mktemp -d)"
           php setup.php > "$CARP_DATA_DIR/initial"
           php -S localhost:8790 -t public >/tmp/carp-v76.log 2>&1 &
@@ -192,7 +216,24 @@ jobs:
               clean=browser.new_context(viewport={'width':390,'height':760},is_mobile=True,has_touch=True,service_workers='block',timezone_id='Europe/Warsaw')
               csrf=clean.request.get(api+'state').json()['csrf']
               assert clean.request.post(api+'login',data={'name':'Admin1','password':'LocalAdminV76Test'},headers={'X-CSRF-Token':csrf}).ok
-              q=clean.new_page();q.goto(root);expect(q.locator('.v77-spinka')).to_contain_text('2 szt.');assert q.evaluate('overallWeight()===5000')
+              q=clean.new_page();q.goto(root);expect(q.locator('.v77-spinka')).to_contain_text('2 szt.');assert q.evaluate('overallWeight()===0')
+              assert p.evaluate('overallWeight()===5000&&state.timers[0].running')
+              assert call('spinka',{}).json()['count']==2
+              assert call('spinka',{'count':-1,'expected':2}).status==400
+              assert call('spinka',{'count':3,'expected':1}).status==409
+              stranger=browser.new_context()
+              def stranger_call(action,data):
+                  token=stranger.request.get(api+'state').json()['csrf']
+                  return stranger.request.post(api+action,data=data,headers={'X-CSRF-Token':token})
+              assert stranger_call('spinka',{}).status==401
+              assert stranger_call('register',{'name':'angler77','password':'LocalAnglerV77Test'}).ok
+              assert call('status',{'name':'angler77','status':'approved'}).ok
+              assert stranger_call('login',{'name':'angler77','password':'LocalAnglerV77Test'}).ok
+              assert stranger_call('spinka',{}).json()['count']==0
+              assert stranger_call('spinka',{'count':4,'expected':0}).json()['count']==4
+              assert call('spinka',{}).json()['count']==2
+              stranger.close()
+              print('PASS V77 server: same-account persistence, isolated accounts, auth, invalid count and stale-write rejection; catches remain device-local')
               clean.close()
               def manage():p.locator("nav [data-tab=events]").tap()
               def card(name):return p.locator('.v74-event').filter(has_text=name)
@@ -229,7 +270,7 @@ jobs:
               browser.close()
               print('PASS V76: no native dialogs, cancel, Escape, delete persisted, unrelated event retained, five viewport sizes, safe text and no page errors')
           PY
-      - name: Publish only verified V77 frontend files to SMALL2
+      - name: Publish only verified V77 files to SMALL2
         env:
           SSHPASS: ${{ secrets.SMALL2_SSH_PASSWORD }}
         run: |
@@ -242,8 +283,9 @@ jobs:
           temp=$(sshpass -e ssh -o ConnectTimeout=20 "$peer" 'mktemp -d "$HOME/.carp-v77.XXXXXXXX"')
           [[ "$temp" =~ ^/(usr/)?home/lowcymethodowcy/\.carp-v77\.[[:alnum:]]+$ ]]
           cd Carp-OCLOCK-1.02/public
-          sha256sum app.js index.html sw.js style.css > ../../new.sha
-          sshpass -e scp app.js index.html sw.js style.css ../../old.sha ../../new.sha "$peer:$temp/"
+          cp ../../production-v76/api-v77.php api.php
+          sha256sum app.js index.html sw.js style.css api.php > ../../new.sha
+          sshpass -e scp app.js index.html sw.js style.css api.php ../../old.sha ../../new.sha "$peer:$temp/"
           sshpass -e ssh "$peer" "sh -s -- '$temp'" <<'REMOTE'
           set -eu
           tmp=$1
@@ -263,8 +305,8 @@ jobs:
             exit 1
           fi
           mkdir "$tmp/backup"
-          cp -p app.js index.html sw.js style.css "$tmp/backup/"
-          for file in app.js style.css index.html sw.js; do
+          cp -p app.js index.html sw.js style.css api.php "$tmp/backup/"
+          for file in api.php app.js style.css index.html sw.js; do
             chmod 644 "$tmp/$file"
             mv "$tmp/$file" "$file" || { cp -p "$tmp/backup/"* .; exit 1; }
           done
@@ -273,6 +315,7 @@ jobs:
           REMOTE
           base=https://carp-oclock.lowcymethodowcy.smallhost.pl
           while read -r sum file; do
+            [ "$file" != api.php ] || continue
             actual=$(curl --retry 2 -fsS "$base/$file?v=77" | sha256sum | awk '{print $1}')
             test "$actual" = "$sum"
             echo "HTTPS verified: $file"
