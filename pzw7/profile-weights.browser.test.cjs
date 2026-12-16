@@ -149,6 +149,37 @@ const id='archive-2026-05-23-halinow-okreg-method', float='archive-2025-10-04-ko
   const shown=()=>page.locator('.profile-history-card').evaluateAll(cards=>cards.map(x=>x.dataset.profileEvent));
   const expectShown=async (y,d,r)=>
     assert.deepEqual(await shown(),data.history.filter(e=>(!y||e.event_date.startsWith(y))&&(!d||e.discipline===d)&&(!r||e.scope===r)).map(e=>e.id));
+  const puchaly='archive-2010-12-18-puchaly';
+  await year.selectOption('2010');await expectShown('2010','','');
+  const puchalyCard=page.locator('[data-profile-event="'+puchaly+'"]');
+  const localLink=puchalyCard.getByRole('link',{name:'Wyniki na PZW7',exact:true});
+  await localLink.waitFor();
+  assert.equal(await localLink.getAttribute('href'),'/?wyniki='+puchaly);
+  assert.equal(await puchalyCard.getByRole('link',{name:'Źródło wyników',exact:true}).getAttribute('href'),'https://pzw7.pl.tl/Wyniki-dyscyplina-podlodowa.htm');
+  assert(await puchalyCard.locator('.profile-result-links').evaluate(e=>{
+    const a=e.getBoundingClientRect();return [...e.querySelectorAll('a')].every(l=>{const b=l.getBoundingClientRect();return b.left>=a.left&&b.right<=a.right;});
+  }));
+  await localLink.click();
+  await page.getByRole('heading',{name:/Żwirownia Puchały.*18\.12\.2010/}).waitFor();
+  await page.locator('.result-detail .result-section').first().waitFor();
+  assert.equal(new URL(page.url()).searchParams.get('wyniki'),puchaly);
+  await page.getByRole('button',{name:'← Wróć do moich startów',exact:true}).click();
+  await localLink.waitFor();
+  assert.equal(await year.inputValue(),'2010');
+  await page.waitForFunction(()=>document.activeElement?.textContent==='Wyniki na PZW7');
+  assert.equal(new URL(page.url()).searchParams.has('wyniki'),false);
+  if(viewport.width===393){
+    const guest=await browser.newPage({viewport});
+    assert.equal((await guest.request.get(base+'/api/me')).status(),403);
+    await guest.goto(base+'/?wyniki='+puchaly);
+    await guest.getByRole('heading',{name:/Żwirownia Puchały.*18\.12\.2010/}).waitFor();
+    await guest.locator('.result-detail .result-section').first().waitFor();
+    await guest.reload();
+    await guest.getByRole('heading',{name:/Żwirownia Puchały.*18\.12\.2010/}).waitFor();
+    assert.equal(await guest.locator('[data-view=profile]').isVisible(),false);
+    await guest.close();
+  }
+
   await year.selectOption('2017');await expectShown('2017','','');
   await discipline.selectOption('Spławik');await expectShown('2017','Spławik','');
   await rank.selectOption('district');await expectShown('2017','Spławik','district');

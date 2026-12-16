@@ -200,3 +200,7 @@ main table:not(.compact-table) th{max-width:125px}
  .result-detail .result-table-fit .compact-table .result-fit-name{grid-column:span 2;font-weight:700}
  .result-detail .result-table-fit tbody td::before{display:block;content:attr(data-caption) / "";font-size:.77em;font-weight:700;color:#365246;margin-bottom:2px}
 }
+
+/* Keep the event and protocol links together on short and narrow cards. */
+.profile-result-links{display:flex;flex-wrap:wrap;column-gap:16px;row-gap:7px;align-items:center;margin-top:8px}
+.profile-internal-results{font-weight:700;text-underline-offset:.18em}

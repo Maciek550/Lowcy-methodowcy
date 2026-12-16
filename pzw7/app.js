@@ -20,6 +20,15 @@ const backControl=$('app-back'),routeMarker='pzw7-nav-1';
 let route=null,restoring=false;
 const validViews=new Set(['home','events','results','gp','points','profile','admin','login','register','signup']);
 function readRoute(state){return state?.app===routeMarker&&validViews.has(state.view)&&Number.isInteger(state.depth)&&state.depth>=0?state:null}
+function routeUrl(view,opts={}){
+  const u=new URL(location.href);
+  if(view==='results'&&opts.event)u.searchParams.set('wyniki',opts.event);else u.searchParams.delete('wyniki');
+  return u.pathname+u.search+u.hash;
+}
+function directResultId(){
+  const event=new URL(location.href).searchParams.get('wyniki');
+  return event&&/^[a-zA-Z0-9._-]{1,100}$/.test(event)?event:null;
+}
 function routeOptions(opts){return { ...(typeof opts.event==='string'&&opts.event?{event:opts.event}:{}),...(typeof opts.tab==='string'&&opts.tab?{tab:opts.tab}:{}) }}
 function sameRoute(a,view,opts){return a?.view===view&&JSON.stringify(a.opts)===JSON.stringify(opts)}
 function saveRoute(changes={}){
@@ -131,13 +140,13 @@ async function render(view,opts={},mode='push',state=null){
   if(mode==='restore'&&state){
     route={...state,view,opts};
     resultFilters={...route.resultFilters};gpFilters={...route.gpFilters};calendarFilter=route.calendarFilter||'';profileFilters={...emptyProfileFilters(),...route.profileFilters};
-    history.replaceState(route,'');
+    history.replaceState(route,'',routeUrl(view,opts));
   }else if(!route||mode==='replace'||!sameRoute(route,view,opts)){
     if(route&&!restoring)saveRoute({scroll:window.scrollY});
     const push=!!route&&mode!=='replace';
     const old=route;
     route=newRoute(view,opts,push?old.depth+1:(old?.depth||0),push?old:old?.parent);
-    if(push)history.pushState(route,'');else history.replaceState(route,'');
+    if(push)history.pushState(route,'',routeUrl(view,opts));else history.replaceState(route,'',routeUrl(view,opts));
   }
   const scroll=mode==='restore'?route.scroll||0:0,focus=mode==='restore'?route.returnFocus:null;
   restoring=true;
@@ -237,7 +246,7 @@ async function resultsView(selected,seq){
   async function show(id){
     const token=++generation;
     const fromList=route?.parent?.view==='results'&&!route.parent.opts?.event;
-    const backButton=button(fromList||!route?.depth?'← Powrót do listy zawodów':'← Wstecz',()=>goBack('results'));
+    const backButton=button(route?.parent?.view==='profile'?'← Wróć do moich startów':fromList||!route?.depth?'← Powrót do listy zawodów':'← Wstecz',()=>goBack('results'));
     const detailTitle=e=>e?.title+(e?.event_date?' · '+date(e.event_date):'');
     const title=heading(rows.find(e=>e.id===id)?detailTitle(rows.find(e=>e.id===id)):'Wyniki zawodów');
     const resultBody=box('card',info('Odczyt wyników…'));
@@ -350,6 +359,7 @@ function profileTable(headers,rows){
 async function profileView(seq){
   const c=await api('/api/me');if(seq!==sequence)return;main.append(heading(c.profile.first_name+' '+c.profile.last_name),box('card metric',n('strong',c.starts),info('Starty w zawodach')),heading('Aktualne zapisy','h3'),profileTable(['Data','Zawody','Status'],c.current_registrations.map(r=>[date(r.event_date),r.title,label(r.registration_status)])),heading('Historia','h3'));
   const historyList=box('profile-history-list');
+  const published=new Set(events.filter(e=>e.status==='finished').map(e=>e.id));
   const disciplines=archiveFilterDisciplines(c.history);
   const years=[...new Set(c.history.map(e=>e.event_date.slice(0,4)))].sort().reverse();
   const ranga=[['club','Kołowe (PZW7)'],['district','Okręg Mazowiecki'],['national','Ogólnopolskie']];
@@ -401,8 +411,20 @@ async function profileView(seq){
     }
     const detail=[e.discipline,e.venue,e.registration_status?label(e.registration_status):null].filter(Boolean).join(' · ');
     const source=typeof e.source_url==='string'&&/^https?:\/\//i.test(e.source_url)?e.source_url:null;
+    const links=[];
+    if(published.has(e.id)&&e.results.length){
+      const result=n('a','Wyniki na PZW7',{href:routeUrl('results',{event:e.id}),class:'profile-internal-results','data-result-id':e.id});
+      result.addEventListener('click',click=>{
+        if(click.defaultPrevented||click.button!==0||click.metaKey||click.ctrlKey||click.shiftKey||click.altKey)return;
+        click.preventDefault();
+        saveRoute({returnFocus:e.id,scroll:window.scrollY});
+        render('results',{event:e.id});
+      });
+      links.push(result);
+    }
+    if(source)links.push(sourceLink('Źródło wyników',source));
     const card=box('card profile-history-card',heading(eventName(e),'h3'),info(detail),grid,
-      ...(source?[n('a','Źródło wyników',{href:source,target:'_blank',rel:'noopener noreferrer'})]:[]));
+      ...(links.length?[box('profile-result-links',...links)]:[]));
     card.dataset.profileEvent=e.id;
     return card;
   }
@@ -551,4 +573,10 @@ async function adminView(tab,seq,eventId){
 $('brand-home').addEventListener('click',()=>render('home'));
 nav.addEventListener('click',e=>{const b=e.target.closest('button[data-view]');if(b)render(b.dataset.view)});
 $('account-button').addEventListener('click',async()=>{try{if(session.role==='guest')await render('login');else{await api('/api/logout',{});profileFilters=emptyProfileFilters();await loadSession();await render('home',{},'replace')}}catch(e){main.prepend(n('p',e.message,{class:'error'}))}});
-loadSession().then(()=>{if(sequence)return;const state=readRoute(history.state);return state?render(state.view,state.opts,'restore',state):render('home',{},'replace')}).catch(e=>main.replaceChildren(n('p',e.message,{class:'error'})));
+loadSession().then(()=>{
+  if(sequence)return;
+  const state=readRoute(history.state);
+  if(state)return render(state.view,state.opts,'restore',state);
+  const event=directResultId();
+  return event?render('results',{event},'replace'):render('home',{},'replace');
+}).catch(e=>main.replaceChildren(n('p',e.message,{class:'error'})));
