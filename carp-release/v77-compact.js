@@ -25,14 +25,16 @@ function v77HomeTools(){
   const byTitle=(pattern)=>buttons.find(b=>pattern.test(b.querySelector('strong')?.textContent.trim()||''));
   const bf=byTitle(/^BF(?:\s|$)/i),st=byTitle(/^(?:JESIOTR|ASIOTR)(?:\s|$)/i),nb=byTitle(/^NIC NIE/i),kb=byTitle(/^KULKA/i);
   if(!bf||!st||!nb||!kb)return;
-  const row=bf.parentElement;
-  const actions=nb.parentElement;
-  if(st.parentElement!==row||kb.parentElement!==actions)return;
-  row.classList.add('v77-tools');
-  if(actions!==row){
-    row.append(nb,kb);
-    if(!actions.children.length)actions.remove();
+  const fishPanel=bf.parentElement;
+  const row=nb.parentElement;
+  if(st.parentElement!==fishPanel||kb.parentElement!==row)return;
+  if(fishPanel!==row){
+    if(fishPanel.parentElement!==row)return;
+    row.insertBefore(bf,fishPanel);
+    row.insertBefore(st,fishPanel);
+    if(!fishPanel.children.length)fishPanel.remove();
   }
+  row.classList.add('v77-tools');
   bf.classList.add('v77-bf');st.classList.add('v77-sturgeon');
   let tile=row.querySelector('.v77-spinka');
   if(!tile){
