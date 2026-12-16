@@ -1292,7 +1292,26 @@ function legionowo2011Sections(sections){
    rows:s.rows.map(r=>({...r,cells:cells(r.cells),...(r.display_cells?{display_cells:cells(r.display_cells)}:{})}))};
  });
 }
+const legacyCatchSourceIds=['archive-2011-rozan-okreg-spinning','archive-2010-okreg-splawik-roczna'];
+function legacyCatchSourceProjection(e){
+ if(e.id===legacyCatchSourceIds[0]){
+  const sections=e.sections.map(t=>t.label==='Seniorzy – sektor B'?{...t,headers:[...t.headers,'Informacja z relacji'],
+   rows:[...t.rows.map(r=>({...r,cells:[...r.cells,'—']})),{
+    first_name:'Adam',last_name:'Dąbrowski',source:'Dąbrowski Adam',round_key:'T1',placing:null,weight_g:null,
+    points:null,point_label:'',note:'Bez ryby; relacja nie podaje miejsca.',cells:['—','Adam Dąbrowski','Bez ryby'] }]}:t);
+  return {...e,sections,note:'Wyciąg z opublikowanej relacji Koła nr 7: miejsca seniorów w sektorach i klasyfikacja juniorów. Relacja potwierdza start Adama Dąbrowskiego bez ryby, ale nie podaje jego miejsca, dziennej daty zawodów ani wag.'};
+ }
+ if(e.id===legacyCatchSourceIds[1]){
+  const captions=['I – Kanał Żerański','II – łowisko niepotwierdzone','III – Zalew Wykrot','V – Kanał Żerański'];
+  const sections=e.sections.map(t=>({...t,headers:[...t.headers.slice(0,2),
+   ...captions.flatMap(x=>[x+' [g]',x+' – miejsce w sektorze']),...t.headers.slice(-2)]}));
+  return {...e,sections,note:e.note+' Opisy pierwszych trzech startów sprawdzono w arkuszach po II i III eliminacjach (https://ompzw.pl/files/filesfile/1/file-530.xls i https://ompzw.pl/files/filesfile/1/file-531.xls). Karta końcowa mylnie przesuwa nazwy II i III o jeden start; ostatni ujęty start ma numer V. Arkusze nie wskazują łowiska II eliminacji. Nie dopisano wyniku IV eliminacji.'};
+ }
+ return null;
+}
 function expectedArchiveEvent(e){
+ const legacy=legacyCatchSourceProjection(e);
+ if(legacy)return legacy;
  if(e.id===legionowo2011.id)return {...e,sections:legionowo2011Sections(e.sections),
   supplemental_sections:require('./archive-2024-2025-klub-mucha-spinning.json').legacyDistrictTeams[legionowo2011.oldId]};
  return withClubVenueEvidence(expectedArchiveProjection(e));
@@ -1450,6 +1469,11 @@ function apply2022to2025(db,store){
   }
   return events.apply(db,store,{events:[e]},e.id+'-source-v1',1,e.sections.reduce((n,t)=>n+t.rows.length,0));
  })}));
+ for(const id of legacyCatchSourceIds){
+  const before=a.events.find(e=>e.id===id);
+  const proof=legacyCatchSourceProjection(before);
+  completeMarineProtocol(db,store,before,proof,proof.sections.reduce((n,t)=>n+t.rows.length,0));
+ }
  const marineGpp2015Status=unifyMarineGpp2015(db,store,a.events.find(e=>e.id===oldMarineGpp2015));
  const fly2013DistrictScheduleStatus=applyVerifiedFly2013DistrictSchedule(db,a.events.find(e=>e.id===fly2013DistrictSchedule.id));
  applyVerifiedHalinowWeights(db,a.events);
