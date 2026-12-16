@@ -1640,6 +1640,42 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2016-10-21-okreg-mucha-iii-gpx-san",
+      "event_date": "2016-10-21",
+      "title": "III eliminacyjne zawody muchowe GPx Okręgu Mazowieckiego – San (21–23.10.2016)",
+      "discipline": "Mucha",
+      "venue": "Rzeka San, okolice Leska",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-234.pdf#page=6",
+      "note": "Oficjalny Informator Okręgu wymienia trzy miejsca na podium i opisuje dwie tury, bez opublikowanych indywidualnych miejsc, wag ani punktów w turach. Przynależność Jakuba Ludwiniaka do Koła 7 w 2016 r. potwierdza także relacja z Muchowych Mistrzostw Okręgu w Informatorze z czerwca 2016 r. Nie przeliczano GPx.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – reprezentanci Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Jakub Ludwiniak",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "1",
+                "Jakub Ludwiniak"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
