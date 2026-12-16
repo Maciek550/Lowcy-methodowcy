@@ -1,0 +1,1477 @@
+{
+  "events": [
+    {
+      "id": "archive-2022-05-07-serock-spinning-mk",
+      "event_date": "2022-05-07",
+      "title": "Spinningowe Indywidualne Mistrzostwa Koła nr 7 – Serock (07.05.2022)",
+      "discipline": "Spinning",
+      "venue": "Serock",
+      "gp": true,
+      "source_url": "https://pzw7.ompzw.pl/artykul/07-05-2022-spinningowe-indywidualne-mistrzostwa-kola",
+      "note": "Obie tury i sumy wszystkich 25 zawodników z dwóch zdjęć protokołu. Punkty za ryby nie są wagą. Zdjęcie pierwszej strony ucina kolumnę z miejscem w zawodach; nie przepisano numerów porządkowych jako miejsc. Dwie widoczne lokaty na stronie 2 zachowano ex aequo. Miejsca w turach podano tak jak na zdjęciu. Historyczna klasyfikacja GPx 2022 pozostaje bez przeliczenia.",
+      "sections": [
+        {
+          "label": "Tura 1",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Nr łodzi",
+            "Pkt za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Ernest",
+              "last_name": "Domagała",
+              "source": "Domagała Ernest",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "T1",
+              "placing": 3,
+              "weight_g": null,
+              "points": 1050,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "3",
+                "Ernest Domagała",
+                "1",
+                "1050"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Dorant Jacek",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "T1",
+              "placing": 8,
+              "weight_g": null,
+              "points": 360,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "8",
+                "Jacek Dorant",
+                "Łódź pryw.",
+                "360"
+              ]
+            },
+            {
+              "first_name": "Tomasz",
+              "last_name": "Kordys",
+              "source": "Kordys Tomasz",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "T1",
+              "placing": 15,
+              "weight_g": null,
+              "points": 80,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "15",
+                "Tomasz Kordys",
+                "Łódź pryw.",
+                "80"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Błażejewski",
+              "source": "Błażejewski Marcin",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "T1",
+              "placing": 16,
+              "weight_g": null,
+              "points": 60,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "16",
+                "Marcin Błażejewski",
+                "Łódź pryw.",
+                "60"
+              ]
+            },
+            {
+              "first_name": "Michał",
+              "last_name": "Sulej",
+              "source": "Sulej Michał",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "T1",
+              "placing": 1,
+              "weight_g": null,
+              "points": 2450,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "1",
+                "Michał Sulej",
+                "2",
+                "2450"
+              ]
+            },
+            {
+              "first_name": "Michał",
+              "last_name": "Kozłowski",
+              "source": "Kozłowski Michał",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "T1",
+              "placing": 27,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "27",
+                "Michał Kozłowski",
+                "2",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Dąbrowski Adam",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "T1",
+              "placing": 2,
+              "weight_g": null,
+              "points": 1660,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "2",
+                "Adam Dąbrowski",
+                "8",
+                "1660"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Sobczak Daniel",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "T1",
+              "placing": 4,
+              "weight_g": null,
+              "points": 1000,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "4",
+                "Daniel Sobczak",
+                "Łódź pryw.",
+                "1000"
+              ]
+            },
+            {
+              "first_name": "Wiktor",
+              "last_name": "Korniluk",
+              "source": "Kormiluk Wiktor",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "T1",
+              "placing": 27,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "Nazwisko zapisane jako Kormiluk w protokole i Korniluk w klasyfikacji rocznej z wynikiem z II tury tych samych zawodów: https://pzw7.ompzw.pl/photos/w800/articlephoto/52/photo-266050.jpg ",
+              "cells": [
+                "27",
+                "Wiktor Korniluk",
+                "7",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "Urbańska Monika",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "T1",
+              "placing": 27,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "27",
+                "Monika Urbańska",
+                "Łódź pryw.",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Tyszkiewicz Remigiusz",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "T1",
+              "placing": 5,
+              "weight_g": null,
+              "points": 700,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "5",
+                "Remigiusz Tyszkiewicz",
+                "5",
+                "700"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Anasik",
+              "source": "Anasik Piotr",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "T1",
+              "placing": 6,
+              "weight_g": null,
+              "points": 540,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "6",
+                "Piotr Anasik",
+                "Łódź pryw.",
+                "540"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Wilk",
+              "source": "Wilk Paweł",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "T1",
+              "placing": 7,
+              "weight_g": null,
+              "points": 480,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "7",
+                "Paweł Wilk",
+                "4",
+                "480"
+              ]
+            },
+            {
+              "first_name": "Artur",
+              "last_name": "Kaliszewski",
+              "source": "Kaliszewski Artur",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "T1",
+              "placing": 27,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "27",
+                "Artur Kaliszewski",
+                "6",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "Skwarski Sebastian",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "T1",
+              "placing": 27,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "27",
+                "Sebastian Skwarski",
+                "8",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Bogdan",
+              "last_name": "Puk",
+              "source": "Puk Bogdan",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "T1",
+              "placing": 9,
+              "weight_g": null,
+              "points": 320,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "9",
+                "Bogdan Puk",
+                "Łódź pryw.",
+                "320"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "T1",
+              "placing": 27,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "27",
+                "Piotr Kozak",
+                "1",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Elert",
+              "source": "Elert Paweł",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "T1",
+              "placing": 10,
+              "weight_g": null,
+              "points": 200,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "10",
+                "Paweł Elert",
+                "9",
+                "200"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Frąckiewicz Jan",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "T1",
+              "placing": 11,
+              "weight_g": null,
+              "points": 140,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "11",
+                "Jan Frąckiewicz",
+                "Łódź pryw.",
+                "140"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Dorant",
+              "source": "Dorant Andrzej",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "T1",
+              "placing": 12,
+              "weight_g": null,
+              "points": 140,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "12",
+                "Andrzej Dorant",
+                "Łódź pryw.",
+                "140"
+              ]
+            },
+            {
+              "first_name": "Sławomir",
+              "last_name": "Królikowski",
+              "source": "Królikowski Sławomir",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "T1",
+              "placing": 13,
+              "weight_g": null,
+              "points": 140,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "13",
+                "Sławomir Królikowski",
+                "6",
+                "140"
+              ]
+            },
+            {
+              "first_name": "Hubert",
+              "last_name": "Muszyński",
+              "source": "Muszyński Hubert",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "T1",
+              "placing": 14,
+              "weight_g": null,
+              "points": 120,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "14",
+                "Hubert Muszyński",
+                "9",
+                "120"
+              ]
+            },
+            {
+              "first_name": "Ireneusz",
+              "last_name": "Jakubowski",
+              "source": "Jakubowski Ireneusz",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "T1",
+              "placing": 27,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "27",
+                "Ireneusz Jakubowski",
+                "Łódź pryw.",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Waldemar",
+              "last_name": "Kukuła",
+              "source": "Kukuła Waldemar",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253763.jpg",
+              "round_key": "T1",
+              "placing": 27,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "27",
+                "Waldemar Kukuła",
+                "4",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Witold",
+              "last_name": "Janiak",
+              "source": "Janiak Witold",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253763.jpg",
+              "round_key": "T1",
+              "placing": 27,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "27",
+                "Witold Janiak",
+                "3",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Nr łodzi",
+            "Pkt za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Ernest",
+              "last_name": "Domagała",
+              "source": "Domagała Ernest",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "T2",
+              "placing": 10,
+              "weight_g": null,
+              "points": 60,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "10",
+                "Ernest Domagała",
+                "1",
+                "60"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Dorant Jacek",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "T2",
+              "placing": 6,
+              "weight_g": null,
+              "points": 480,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "6",
+                "Jacek Dorant",
+                "Łódź pryw.",
+                "480"
+              ]
+            },
+            {
+              "first_name": "Tomasz",
+              "last_name": "Kordys",
+              "source": "Kordys Tomasz",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "T2",
+              "placing": 1,
+              "weight_g": null,
+              "points": 1670,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "1",
+                "Tomasz Kordys",
+                "Łódź pryw.",
+                "1670"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Błażejewski",
+              "source": "Błażejewski Marcin",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "T2",
+              "placing": 3,
+              "weight_g": null,
+              "points": 1610,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "3",
+                "Marcin Błażejewski",
+                "Łódź pryw.",
+                "1610"
+              ]
+            },
+            {
+              "first_name": "Michał",
+              "last_name": "Sulej",
+              "source": "Sulej Michał",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "T2",
+              "placing": 27,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "27",
+                "Michał Sulej",
+                "2",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Michał",
+              "last_name": "Kozłowski",
+              "source": "Kozłowski Michał",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "T2",
+              "placing": 2,
+              "weight_g": null,
+              "points": 1650,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "2",
+                "Michał Kozłowski",
+                "2",
+                "1650"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Dąbrowski Adam",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "T2",
+              "placing": 27,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "27",
+                "Adam Dąbrowski",
+                "Łódź pryw.",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Sobczak Daniel",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "T2",
+              "placing": 27,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "27",
+                "Daniel Sobczak",
+                "Łódź pryw.",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Wiktor",
+              "last_name": "Korniluk",
+              "source": "Kormiluk Wiktor",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "T2",
+              "placing": 4,
+              "weight_g": null,
+              "points": 900,
+              "point_label": "Punkty za ryby",
+              "note": "Nazwisko zapisane jako Kormiluk w protokole i Korniluk w klasyfikacji rocznej z wynikiem z II tury tych samych zawodów: https://pzw7.ompzw.pl/photos/w800/articlephoto/52/photo-266050.jpg ",
+              "cells": [
+                "4",
+                "Wiktor Korniluk",
+                "7",
+                "900"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "Urbańska Monika",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "T2",
+              "placing": 5,
+              "weight_g": null,
+              "points": 850,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "5",
+                "Monika Urbańska",
+                "4",
+                "850"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Tyszkiewicz Remigiusz",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "T2",
+              "placing": 27,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "27",
+                "Remigiusz Tyszkiewicz",
+                "4",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Anasik",
+              "source": "Anasik Piotr",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "T2",
+              "placing": 27,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "27",
+                "Piotr Anasik",
+                "Łódź pryw.",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Wilk",
+              "source": "Wilk Paweł",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "T2",
+              "placing": 27,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "27",
+                "Paweł Wilk",
+                "5",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Artur",
+              "last_name": "Kaliszewski",
+              "source": "Kaliszewski Artur",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "T2",
+              "placing": 7,
+              "weight_g": null,
+              "points": 160,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "7",
+                "Artur Kaliszewski",
+                "6",
+                "160"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "Skwarski Sebastian",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "T2",
+              "placing": 8,
+              "weight_g": null,
+              "points": 160,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "8",
+                "Sebastian Skwarski",
+                "8",
+                "160"
+              ]
+            },
+            {
+              "first_name": "Bogdan",
+              "last_name": "Puk",
+              "source": "Puk Bogdan",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "T2",
+              "placing": 27,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "27",
+                "Bogdan Puk",
+                "Łódź pryw.",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "T2",
+              "placing": 9,
+              "weight_g": null,
+              "points": 60,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "9",
+                "Piotr Kozak",
+                "1",
+                "60"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Elert",
+              "source": "Elert Paweł",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "T2",
+              "placing": 27,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "27",
+                "Paweł Elert",
+                "9",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Frąckiewicz Jan",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "T2",
+              "placing": 27,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "27",
+                "Jan Frąckiewicz",
+                "Łódź pryw.",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Dorant",
+              "source": "Dorant Andrzej",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "T2",
+              "placing": 27,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "27",
+                "Andrzej Dorant",
+                "Łódź pryw.",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Sławomir",
+              "last_name": "Królikowski",
+              "source": "Królikowski Sławomir",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "T2",
+              "placing": 27,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "27",
+                "Sławomir Królikowski",
+                "6",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Hubert",
+              "last_name": "Muszyński",
+              "source": "Muszyński Hubert",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "T2",
+              "placing": 27,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "27",
+                "Hubert Muszyński",
+                "9",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Ireneusz",
+              "last_name": "Jakubowski",
+              "source": "Jakubowski Ireneusz",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "T2",
+              "placing": 27,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "27",
+                "Ireneusz Jakubowski",
+                "Łódź pryw.",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Waldemar",
+              "last_name": "Kukuła",
+              "source": "Kukuła Waldemar",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253763.jpg",
+              "round_key": "T2",
+              "placing": 27,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "27",
+                "Waldemar Kukuła",
+                "5",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Witold",
+              "last_name": "Janiak",
+              "source": "Janiak Witold",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253763.jpg",
+              "round_key": "T2",
+              "placing": 27,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "27",
+                "Witold Janiak",
+                "Łódź pryw.",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Klasyfikacja końcowa – dane czytelne w protokole",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Pkt za ryby w I turze",
+            "Pkt za ryby w II turze",
+            "Suma miejsc z tur",
+            "Razem pkt za ryby",
+            "Adnotacja"
+          ],
+          "rows": [
+            {
+              "first_name": "Ernest",
+              "last_name": "Domagała",
+              "source": "Domagała Ernest",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 1110,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce końcowe niewidoczne. Suma miejsc z obu tur: 13.",
+              "cells": [
+                "—",
+                "Ernest Domagała",
+                "1050",
+                "60",
+                "13",
+                "1110",
+                "Miejsce ucięte na zdjęciu"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Dorant Jacek",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 840,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce końcowe niewidoczne. Suma miejsc z obu tur: 14.",
+              "cells": [
+                "—",
+                "Jacek Dorant",
+                "360",
+                "480",
+                "14",
+                "840",
+                "Miejsce ucięte na zdjęciu"
+              ]
+            },
+            {
+              "first_name": "Tomasz",
+              "last_name": "Kordys",
+              "source": "Kordys Tomasz",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 1750,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce końcowe niewidoczne. Suma miejsc z obu tur: 16.",
+              "cells": [
+                "—",
+                "Tomasz Kordys",
+                "80",
+                "1670",
+                "16",
+                "1750",
+                "Miejsce ucięte na zdjęciu"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Błażejewski",
+              "source": "Błażejewski Marcin",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 1670,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce końcowe niewidoczne. Suma miejsc z obu tur: 19.",
+              "cells": [
+                "—",
+                "Marcin Błażejewski",
+                "60",
+                "1610",
+                "19",
+                "1670",
+                "Miejsce ucięte na zdjęciu"
+              ]
+            },
+            {
+              "first_name": "Michał",
+              "last_name": "Sulej",
+              "source": "Sulej Michał",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 2450,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce końcowe niewidoczne. Suma miejsc z obu tur: 28.",
+              "cells": [
+                "—",
+                "Michał Sulej",
+                "2450",
+                "0",
+                "28",
+                "2450",
+                "Miejsce ucięte na zdjęciu"
+              ]
+            },
+            {
+              "first_name": "Michał",
+              "last_name": "Kozłowski",
+              "source": "Kozłowski Michał",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 1650,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce końcowe niewidoczne. Suma miejsc z obu tur: 29.",
+              "cells": [
+                "—",
+                "Michał Kozłowski",
+                "0",
+                "1650",
+                "29",
+                "1650",
+                "Miejsce ucięte na zdjęciu; Szcz."
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Dąbrowski Adam",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 1660,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce końcowe niewidoczne. Suma miejsc z obu tur: 29.",
+              "cells": [
+                "—",
+                "Adam Dąbrowski",
+                "1660",
+                "0",
+                "29",
+                "1660",
+                "Miejsce ucięte na zdjęciu; Szcz."
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Sobczak Daniel",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 1000,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce końcowe niewidoczne. Suma miejsc z obu tur: 31.",
+              "cells": [
+                "—",
+                "Daniel Sobczak",
+                "1000",
+                "0",
+                "31",
+                "1000",
+                "Miejsce ucięte na zdjęciu"
+              ]
+            },
+            {
+              "first_name": "Wiktor",
+              "last_name": "Korniluk",
+              "source": "Kormiluk Wiktor",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 900,
+              "point_label": "Punkty za ryby",
+              "note": "Nazwisko zapisane jako Kormiluk w protokole i Korniluk w klasyfikacji rocznej z wynikiem z II tury tych samych zawodów: https://pzw7.ompzw.pl/photos/w800/articlephoto/52/photo-266050.jpg Miejsce końcowe niewidoczne. Suma miejsc z obu tur: 31.",
+              "cells": [
+                "—",
+                "Wiktor Korniluk",
+                "0",
+                "900",
+                "31",
+                "900",
+                "Miejsce ucięte na zdjęciu"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "Urbańska Monika",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 850,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce końcowe niewidoczne. Suma miejsc z obu tur: 32.",
+              "cells": [
+                "—",
+                "Monika Urbańska",
+                "0",
+                "850",
+                "32",
+                "850",
+                "Miejsce ucięte na zdjęciu"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "Tyszkiewicz Remigiusz",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 700,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce końcowe niewidoczne. Suma miejsc z obu tur: 32.",
+              "cells": [
+                "—",
+                "Remigiusz Tyszkiewicz",
+                "700",
+                "0",
+                "32",
+                "700",
+                "Miejsce ucięte na zdjęciu"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Anasik",
+              "source": "Anasik Piotr",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 540,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce końcowe niewidoczne. Suma miejsc z obu tur: 33.",
+              "cells": [
+                "—",
+                "Piotr Anasik",
+                "540",
+                "0",
+                "33",
+                "540",
+                "Miejsce ucięte na zdjęciu"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Wilk",
+              "source": "Wilk Paweł",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 480,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce końcowe niewidoczne. Suma miejsc z obu tur: 34.",
+              "cells": [
+                "—",
+                "Paweł Wilk",
+                "480",
+                "0",
+                "34",
+                "480",
+                "Miejsce ucięte na zdjęciu"
+              ]
+            },
+            {
+              "first_name": "Artur",
+              "last_name": "Kaliszewski",
+              "source": "Kaliszewski Artur",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 160,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce końcowe niewidoczne. Suma miejsc z obu tur: 34.",
+              "cells": [
+                "—",
+                "Artur Kaliszewski",
+                "0",
+                "160",
+                "34",
+                "160",
+                "Miejsce ucięte na zdjęciu"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "Skwarski Sebastian",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 160,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce końcowe niewidoczne. Suma miejsc z obu tur: 35.",
+              "cells": [
+                "—",
+                "Sebastian Skwarski",
+                "0",
+                "160",
+                "35",
+                "160",
+                "Miejsce ucięte na zdjęciu"
+              ]
+            },
+            {
+              "first_name": "Bogdan",
+              "last_name": "Puk",
+              "source": "Puk Bogdan",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 320,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce końcowe niewidoczne. Suma miejsc z obu tur: 36.",
+              "cells": [
+                "—",
+                "Bogdan Puk",
+                "320",
+                "0",
+                "36",
+                "320",
+                "Miejsce ucięte na zdjęciu"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 60,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce końcowe niewidoczne. Suma miejsc z obu tur: 36.",
+              "cells": [
+                "—",
+                "Piotr Kozak",
+                "0",
+                "60",
+                "36",
+                "60",
+                "Miejsce ucięte na zdjęciu"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Elert",
+              "source": "Elert Paweł",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 200,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce końcowe niewidoczne. Suma miejsc z obu tur: 37.",
+              "cells": [
+                "—",
+                "Paweł Elert",
+                "200",
+                "0",
+                "37",
+                "200",
+                "Miejsce ucięte na zdjęciu"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Frąckiewicz Jan",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 140,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce końcowe niewidoczne. Suma miejsc z obu tur: 38.",
+              "cells": [
+                "—",
+                "Jan Frąckiewicz",
+                "140",
+                "0",
+                "38",
+                "140",
+                "Miejsce ucięte na zdjęciu"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Dorant",
+              "source": "Dorant Andrzej",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 140,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce końcowe niewidoczne. Suma miejsc z obu tur: 39.",
+              "cells": [
+                "—",
+                "Andrzej Dorant",
+                "140",
+                "0",
+                "39",
+                "140",
+                "Miejsce ucięte na zdjęciu"
+              ]
+            },
+            {
+              "first_name": "Sławomir",
+              "last_name": "Królikowski",
+              "source": "Królikowski Sławomir",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 140,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce końcowe niewidoczne. Suma miejsc z obu tur: 40.",
+              "cells": [
+                "—",
+                "Sławomir Królikowski",
+                "140",
+                "0",
+                "40",
+                "140",
+                "Miejsce ucięte na zdjęciu"
+              ]
+            },
+            {
+              "first_name": "Hubert",
+              "last_name": "Muszyński",
+              "source": "Muszyński Hubert",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 120,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce końcowe niewidoczne. Suma miejsc z obu tur: 41.",
+              "cells": [
+                "—",
+                "Hubert Muszyński",
+                "120",
+                "0",
+                "41",
+                "120",
+                "Miejsce ucięte na zdjęciu"
+              ]
+            },
+            {
+              "first_name": "Ireneusz",
+              "last_name": "Jakubowski",
+              "source": "Jakubowski Ireneusz",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253764.jpg",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce końcowe niewidoczne. Suma miejsc z obu tur: 54.",
+              "cells": [
+                "—",
+                "Ireneusz Jakubowski",
+                "0",
+                "0",
+                "54",
+                "0",
+                "Miejsce ucięte na zdjęciu"
+              ]
+            },
+            {
+              "first_name": "Waldemar",
+              "last_name": "Kukuła",
+              "source": "Kukuła Waldemar",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253763.jpg",
+              "round_key": "overall",
+              "placing": 23,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce ex aequo. Suma miejsc z obu tur: 54.",
+              "cells": [
+                "23",
+                "Waldemar Kukuła",
+                "0",
+                "0",
+                "54",
+                "0",
+                ""
+              ]
+            },
+            {
+              "first_name": "Witold",
+              "last_name": "Janiak",
+              "source": "Janiak Witold",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/articlephoto/49/photo-253763.jpg",
+              "round_key": "overall",
+              "placing": 23,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce ex aequo. Suma miejsc z obu tur: 54.",
+              "cells": [
+                "23",
+                "Witold Janiak",
+                "0",
+                "0",
+                "54",
+                "0",
+                ""
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
