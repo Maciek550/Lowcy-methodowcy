@@ -1,0 +1,112 @@
+name: Carp V80 larger plus tile below the lost-fish count
+on:
+  push:
+    branches: [carp-oclock-small2]
+    paths: ['.github/workflows/carp-v80.yml', 'carp-release/v80-build.py', 'carp-release/v80-test.py']
+permissions:
+  contents: read
+concurrency: carp-oclock-production
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read exact live V79 frontend and prepare isolated test backend
+        run: |
+          set -euo pipefail
+          unzip -q carp-release/Carp-OCLOCK-V1.02.zip
+          mkdir production-v79
+          base=https://carp-oclock.lowcymethodowcy.smallhost.pl
+          for file in app.js index.html sw.js style.css; do
+            curl --retry 2 -fsS "$base/$file?v=79" -o "production-v79/$file"
+            cp "production-v79/$file" "Carp-OCLOCK-1.02/public/$file"
+          done
+          cd Carp-OCLOCK-1.02
+          grep -Fq "const VERSION='79'" public/app.js
+          grep -Fq "Carp O'CLOCK V79" public/index.html
+          grep -Fq "carp-minutnik-79" public/sw.js
+          (cd public && sha256sum app.js index.html sw.js style.css) > ../old.sha
+          python -m pip install -q playwright
+      - name: Fetch current API for isolated tests only
+        env:
+          SSHPASS: ${{ secrets.SMALL2_SSH_PASSWORD }}
+        run: |
+          set -euo pipefail
+          command -v sshpass || sudo apt-get -qq install -y sshpass
+          mkdir -p ~/.ssh
+          ssh-keyscan -T 15 -t ed25519 s3.small.pl > ~/.ssh/known_hosts 2>/dev/null
+          test "$(ssh-keygen -lf ~/.ssh/known_hosts -E sha256 | awk '{print $2}')" = 'SHA256:mr4Xcr1WrWoINIWGI2KwI3c/KI94+L2hL4FVeCsphh8'
+          sshpass -e scp "lowcymethodowcy@s3.small.pl:domains/carp-oclock.lowcymethodowcy.smallhost.pl/public_html/api.php" production-v79/api.php
+          cd Carp-OCLOCK-1.02
+          python - <<'PY'
+          from pathlib import Path
+          local=Path('public/api.php').read_text().splitlines()[1]
+          lines=Path('../production-v79/api.php').read_text().splitlines(keepends=True)
+          assert lines[1].startswith('require ') and local.startswith('require ')
+          lines[1]=local+'\n'
+          Path('public/api.php').write_text(''.join(lines))
+          PY
+          php -l public/api.php
+      - name: Verify plus and minus on mobile and across devices
+        run: |
+          set -euo pipefail
+          cd Carp-OCLOCK-1.02
+          python ../carp-release/v80-build.py
+          node --check public/app.js
+          node --check public/sw.js
+          export CARP_DATA_DIR="$(mktemp -d)"
+          php setup.php > "$CARP_DATA_DIR/initial"
+          php -S localhost:8788 -t public >/tmp/carp-v80.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do curl -fsS 'http://localhost:8788/api.php?a=state' >/dev/null 2>&1 && break; sleep 1; done
+          python ../carp-release/v80-test.py
+      - name: Publish only verified V80 files to SMALL2
+        env:
+          SSHPASS: ${{ secrets.SMALL2_SSH_PASSWORD }}
+        run: |
+          set -euo pipefail
+          command -v sshpass || sudo apt-get -qq install -y sshpass
+          mkdir -p ~/.ssh
+          ssh-keyscan -T 15 -t ed25519 s3.small.pl > ~/.ssh/known_hosts 2>/dev/null
+          test "$(ssh-keygen -lf ~/.ssh/known_hosts -E sha256 | awk '{print $2}')" = 'SHA256:mr4Xcr1WrWoINIWGI2KwI3c/KI94+L2hL4FVeCsphh8'
+          peer=lowcymethodowcy@s3.small.pl
+          temp=$(sshpass -e ssh -o ConnectTimeout=20 "$peer" 'mktemp -d "$HOME/.carp-v80.XXXXXXXX"')
+          [[ "$temp" =~ ^/(usr/)?home/lowcymethodowcy/\.carp-v80\.[[:alnum:]]+$ ]]
+          cd Carp-OCLOCK-1.02/public
+          sha256sum app.js index.html sw.js style.css > ../../new.sha
+          sshpass -e scp app.js index.html sw.js style.css ../../old.sha ../../new.sha "$peer:$temp/"
+          sshpass -e ssh "$peer" "sh -s -- '$temp'" <<'REMOTE'
+          set -eu
+          tmp=$1
+          cd "$HOME/domains/carp-oclock.lowcymethodowcy.smallhost.pl/public_html"
+          verify() {
+            while read -r hash file; do
+              [ "$(sha256 -q "$file")" = "$hash" ] || return 1
+            done < "$1"
+          }
+          if verify "$tmp/new.sha"; then echo "V80 already installed"; exit 0; fi
+          if ! verify "$tmp/old.sha"; then
+            echo "Live frontend baseline differs; refusing overwrite"
+            while read -r hash file; do
+              actual=$(sha256 -q "$file" 2>/dev/null || echo MISSING)
+              if [ "$actual" != "$hash" ]; then printf 'MISMATCH %s expected=%s actual=%s\n' "$file" "$hash" "$actual"; fi
+            done < "$tmp/old.sha"
+            exit 1
+          fi
+          mkdir "$tmp/backup"
+          cp -p app.js index.html sw.js style.css "$tmp/backup/"
+          for file in app.js style.css index.html sw.js; do
+            chmod 644 "$tmp/$file"
+            mv "$tmp/$file" "$file" || { cp -p "$tmp/backup/"* .; exit 1; }
+          done
+          verify "$tmp/new.sha" || { cp -p "$tmp/backup/"* .; exit 1; }
+          echo "V80 deployed; user data and assets untouched"
+          REMOTE
+          base=https://carp-oclock.lowcymethodowcy.smallhost.pl
+          while read -r sum file; do
+            actual=$(curl --retry 2 -fsS "$base/$file?v=80" | sha256sum | awk '{print $1}')
+            test "$actual" = "$sum"
+            echo "HTTPS verified: $file"
+          done < ../../new.sha
+          curl -fsS "$base/api.php?a=state" | python -c 'import json,sys; d=json.load(sys.stdin); assert d["user"] is None and d["csrf"]'
