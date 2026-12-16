@@ -424,7 +424,22 @@ function completeMarineProtocol(db,store,e,protocol,expectedRows){
      const canFill=protocol.fillVerifiedStatistics===true&&existing.weight_g===null&&existing.points===null&&(Number.isFinite(r.weight_g)||(protocol.fillVerifiedFishPointsWithoutWeight===true&&r.weight_g===null))&&Number.isFinite(r.points);
      const correctPrintedPlace=protocol.verifiedRoundPlacementCorrections?.some(c=>c.round_key===r.round_key&&/^T[1-9]$/.test(r.round_key)&&c.first_name===r.first_name&&c.last_name===r.last_name&&
        Number.isInteger(c.verified)&&c.verified>0&&c.verified===r.placing&&c.previous===existing.placing);
-     if((existing.placing!==r.placing&&!fillKnownPlace&&!correctPrintedPlace)||(!canFill&&existing.weight_g!==r.weight_g)||(existing.points!==null&&existing.points!==r.points))throw Error('marine-protocol-source-conflict');
+     // A printed interim table is not the final. Accept a different final only when the
+     // exact former values and independently sourced final values match this row's proof.
+     const correctPrintedOverall=r.round_key==='overall'&&protocol.verifiedOverallCorrections?.some(c=>
+      c.first_name===r.first_name&&c.last_name===r.last_name&&c.previous_placing===existing.placing&&c.previous_points===existing.points&&
+      c.verified_placing===r.placing&&c.verified_points===r.points&&Number.isFinite(r.points)&&
+      (r.placing===null||Number.isInteger(r.placing)&&r.placing>0)&&r.source_ref===c.source_ref&&
+      typeof c.source_ref==='string'&&c.source_ref.startsWith(protocol.source_url+'#page=')&&
+      r.point_label===existing.point_label&&r.weight_g===existing.weight_g);
+     if((existing.placing!==r.placing&&!fillKnownPlace&&!correctPrintedPlace&&!correctPrintedOverall)||(!canFill&&existing.weight_g!==r.weight_g)||
+      (existing.points!==null&&existing.points!==r.points&&!correctPrintedOverall))throw Error('marine-protocol-source-conflict');
+     if(correctPrintedOverall){
+      if(run('UPDATE pzw7_player_results SET placing=? WHERE event_id=? AND player_id=? AND round_key=? AND placing IS ?',
+       r.placing,id,pid,r.round_key,existing.placing).changes!==1||
+       run('UPDATE pzw7_historical_result SET points=? WHERE event_id=? AND player_id=? AND round_key=? AND points IS ?',
+        r.points,id,pid,r.round_key,existing.points).changes!==1)throw Error('marine-protocol-source-conflict');
+     }
      if(canFill){
       run('UPDATE pzw7_player_results SET weight_g=?,source_ref=? WHERE event_id=? AND player_id=? AND round_key=?',r.weight_g,r.source_ref??protocol.source_url,id,pid,r.round_key);
       run('UPDATE pzw7_historical_result SET points=?,point_label=?,note=? WHERE event_id=? AND player_id=? AND round_key=?',r.points,r.point_label,r.note,id,pid,r.round_key);

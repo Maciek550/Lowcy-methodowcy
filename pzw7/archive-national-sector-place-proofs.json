@@ -2042,6 +2042,1008 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2024-05-10-national-mucha-ropa",
+      "source_url": "https://gks.pzw.pl/uploaded_files/1715706668_1715607738wyniki-eliminacyjne-zawody-muchowe-do-gpp-2025.pdf",
+      "note": "Potwierdzenie przynależności do Koła 7: protokoły OMPZW https://ompzw.pl/files/filesfile/1/file-7434.pdf, https://ompzw.pl/files/filesfile/1/file-7974.pdf i https://ompzw.pl/files/filesfile/1/file-8783.pdf. NK oznacza niesklasyfikowanego. Pozostawiono brak punktów za ryby tam, gdzie protokół nie podaje wartości. Audyt protokołów wykazał, że poprzednio jako finał pokazano klasyfikację po II turach. Podano wszystkie trzy odrębne tury oraz oficjalny finał; miejsce w turze i miejsce w sektorze to różne wartości. Skład Okręgu: Uladzimir Leuchyk, Marek Krawiecki i Mieszko Łabędziewski. Przynależność Uladzimira Leuchyka do Koła 7 w tym sezonie potwierdzają imienny protokół Mistrzostw Koła 7: https://pzw7.ompzw.pl/artykul/muchowe-wyniki-gpx-i-mistrzostw-kola-2024.",
+      "verifiedResultSourceRefs": true,
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Mieszko",
+              "last_name": "Łabędziewski",
+              "source": "Mieszko ŁABĘDZIEWSKI",
+              "round_key": "overall",
+              "placing": 41,
+              "weight_g": null,
+              "points": 48,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "41",
+                "Mieszko Łabędziewski",
+                "2940",
+                "48",
+                "32"
+              ],
+              "source_ref": "https://gks.pzw.pl/uploaded_files/1715706668_1715607738wyniki-eliminacyjne-zawody-muchowe-do-gpp-2025.pdf#page=33",
+              "sector_points": 48
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Marek KRAWIECKI",
+              "round_key": "overall",
+              "placing": 50,
+              "weight_g": null,
+              "points": 54,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "50",
+                "Marek Krawiecki",
+                "910",
+                "54",
+                "27"
+              ],
+              "source_ref": "https://gks.pzw.pl/uploaded_files/1715706668_1715607738wyniki-eliminacyjne-zawody-muchowe-do-gpp-2025.pdf#page=33",
+              "sector_points": 54
+            },
+            {
+              "first_name": "Uladzimir",
+              "last_name": "Leuchyk",
+              "source": "ULADZIMIER Leuchyk",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 60,
+              "point_label": "Punkty sektorowe",
+              "note": "Niesklasyfikowany według protokołu.",
+              "cells": [
+                "NK",
+                "Uladzimir Leuchyk",
+                "—",
+                "60",
+                "—"
+              ],
+              "source_ref": "https://gks.pzw.pl/uploaded_files/1715706668_1715607738wyniki-eliminacyjne-zawody-muchowe-do-gpp-2025.pdf#page=33",
+              "sector_points": 60
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Stanowisko",
+            "Miejsce w sektorze",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "first_name": "Mieszko",
+              "last_name": "Łabędziewski",
+              "source": "Mieszko ŁABĘDZIEWSKI",
+              "round_key": "T1",
+              "placing": 18,
+              "weight_g": null,
+              "points": 8,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "18",
+                "Mieszko Łabędziewski",
+                "B 19",
+                "8",
+                "2940",
+                "8",
+                "32",
+                "3"
+              ],
+              "source_ref": "https://gks.pzw.pl/uploaded_files/1715706668_1715607738wyniki-eliminacyjne-zawody-muchowe-do-gpp-2025.pdf#page=4",
+              "sector_points": 8
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Marek KRAWIECKI",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 20,
+              "point_label": "Punkty sektorowe",
+              "note": "Niesklasyfikowany według protokołu.",
+              "cells": [
+                "NK",
+                "Marek Krawiecki",
+                "C 9",
+                "NK",
+                "—",
+                "20",
+                "—",
+                "—"
+              ],
+              "source_ref": "https://gks.pzw.pl/uploaded_files/1715706668_1715607738wyniki-eliminacyjne-zawody-muchowe-do-gpp-2025.pdf#page=6",
+              "sector_points": 20
+            },
+            {
+              "first_name": "Uladzimir",
+              "last_name": "Leuchyk",
+              "source": "ULADZIMIER Leuchyk",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 20,
+              "point_label": "Punkty sektorowe",
+              "note": "Niesklasyfikowany według protokołu.",
+              "cells": [
+                "NK",
+                "Uladzimir Leuchyk",
+                "A 19",
+                "NK",
+                "—",
+                "20",
+                "—",
+                "—"
+              ],
+              "source_ref": "https://gks.pzw.pl/uploaded_files/1715706668_1715607738wyniki-eliminacyjne-zawody-muchowe-do-gpp-2025.pdf#page=6",
+              "sector_points": 20
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Stanowisko",
+            "Miejsce w sektorze",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Marek KRAWIECKI",
+              "round_key": "T2",
+              "placing": 32,
+              "weight_g": null,
+              "points": 14,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "32",
+                "Marek Krawiecki",
+                "A 11",
+                "14",
+                "910",
+                "14",
+                "27",
+                "1"
+              ],
+              "source_ref": "https://gks.pzw.pl/uploaded_files/1715706668_1715607738wyniki-eliminacyjne-zawody-muchowe-do-gpp-2025.pdf#page=14",
+              "sector_points": 14
+            },
+            {
+              "first_name": "Mieszko",
+              "last_name": "Łabędziewski",
+              "source": "Mieszko ŁABĘDZIEWSKI",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 20,
+              "point_label": "Punkty sektorowe",
+              "note": "Niesklasyfikowany według protokołu.",
+              "cells": [
+                "NK",
+                "Mieszko Łabędziewski",
+                "C 16",
+                "NK",
+                "—",
+                "20",
+                "—",
+                "—"
+              ],
+              "source_ref": "https://gks.pzw.pl/uploaded_files/1715706668_1715607738wyniki-eliminacyjne-zawody-muchowe-do-gpp-2025.pdf#page=15",
+              "sector_points": 20
+            },
+            {
+              "first_name": "Uladzimir",
+              "last_name": "Leuchyk",
+              "source": "ULADZIMIER Leuchyk",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 20,
+              "point_label": "Punkty sektorowe",
+              "note": "Niesklasyfikowany według protokołu.",
+              "cells": [
+                "NK",
+                "Uladzimir Leuchyk",
+                "B 16",
+                "NK",
+                "—",
+                "20",
+                "—",
+                "—"
+              ],
+              "source_ref": "https://gks.pzw.pl/uploaded_files/1715706668_1715607738wyniki-eliminacyjne-zawody-muchowe-do-gpp-2025.pdf#page=15",
+              "sector_points": 20
+            }
+          ]
+        },
+        {
+          "label": "Tura 3 – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Stanowisko",
+            "Miejsce w sektorze",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "first_name": "Mieszko",
+              "last_name": "Łabędziewski",
+              "source": "Mieszko ŁABĘDZIEWSKI",
+              "round_key": "T3",
+              "placing": null,
+              "weight_g": null,
+              "points": 20,
+              "point_label": "Punkty sektorowe",
+              "note": "Niesklasyfikowany według protokołu.",
+              "cells": [
+                "NK",
+                "Mieszko Łabędziewski",
+                "A 4",
+                "NK",
+                "—",
+                "20",
+                "—",
+                "—"
+              ],
+              "source_ref": "https://gks.pzw.pl/uploaded_files/1715706668_1715607738wyniki-eliminacyjne-zawody-muchowe-do-gpp-2025.pdf#page=27",
+              "sector_points": 20
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Marek KRAWIECKI",
+              "round_key": "T3",
+              "placing": null,
+              "weight_g": null,
+              "points": 20,
+              "point_label": "Punkty sektorowe",
+              "note": "Niesklasyfikowany według protokołu.",
+              "cells": [
+                "NK",
+                "Marek Krawiecki",
+                "B 13",
+                "NK",
+                "—",
+                "20",
+                "—",
+                "—"
+              ],
+              "source_ref": "https://gks.pzw.pl/uploaded_files/1715706668_1715607738wyniki-eliminacyjne-zawody-muchowe-do-gpp-2025.pdf#page=28",
+              "sector_points": 20
+            },
+            {
+              "first_name": "Uladzimir",
+              "last_name": "Leuchyk",
+              "source": "ULADZIMIER Leuchyk",
+              "round_key": "T3",
+              "placing": null,
+              "weight_g": null,
+              "points": 20,
+              "point_label": "Punkty sektorowe",
+              "note": "Niesklasyfikowany według protokołu.",
+              "cells": [
+                "NK",
+                "Uladzimir Leuchyk",
+                "C 19",
+                "NK",
+                "—",
+                "20",
+                "—",
+                "—"
+              ],
+              "source_ref": "https://gks.pzw.pl/uploaded_files/1715706668_1715607738wyniki-eliminacyjne-zawody-muchowe-do-gpp-2025.pdf#page=29",
+              "sector_points": 20
+            }
+          ]
+        }
+      ],
+      "supplemental_sections": [
+        {
+          "label": "Klasyfikacja drużynowa – Okręg Mazowiecki PZW",
+          "headers": [
+            "Etap",
+            "Miejsce",
+            "Drużyna",
+            "Pkt za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "placing": 13,
+              "player_id": null,
+              "cells": [
+                "Tura I",
+                "13",
+                "Okręg Mazowiecki PZW",
+                "2940",
+                "48"
+              ],
+              "source_url": "https://gks.pzw.pl/uploaded_files/1715706668_1715607738wyniki-eliminacyjne-zawody-muchowe-do-gpp-2025.pdf#page=8"
+            },
+            {
+              "placing": 17,
+              "player_id": null,
+              "cells": [
+                "Tura II",
+                "17",
+                "Okręg Mazowiecki PZW",
+                "910",
+                "54"
+              ],
+              "source_url": "https://gks.pzw.pl/uploaded_files/1715706668_1715607738wyniki-eliminacyjne-zawody-muchowe-do-gpp-2025.pdf#page=17"
+            },
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "Tura III",
+                "NK",
+                "Okręg Mazowiecki PZW",
+                "—",
+                "60"
+              ],
+              "source_url": "https://gks.pzw.pl/uploaded_files/1715706668_1715607738wyniki-eliminacyjne-zawody-muchowe-do-gpp-2025.pdf#page=30"
+            },
+            {
+              "placing": 17,
+              "player_id": null,
+              "cells": [
+                "Po II turach",
+                "17",
+                "Okręg Mazowiecki PZW",
+                "3850",
+                "102"
+              ],
+              "source_url": "https://gks.pzw.pl/uploaded_files/1715706668_1715607738wyniki-eliminacyjne-zawody-muchowe-do-gpp-2025.pdf#page=22"
+            },
+            {
+              "placing": 17,
+              "player_id": null,
+              "cells": [
+                "Finał",
+                "17",
+                "Okręg Mazowiecki PZW",
+                "3850",
+                "162"
+              ],
+              "source_url": "https://gks.pzw.pl/uploaded_files/1715706668_1715607738wyniki-eliminacyjne-zawody-muchowe-do-gpp-2025.pdf#page=35"
+            }
+          ]
+        }
+      ],
+      "includeVerifiedSectorPoints": true,
+      "verifiedRoundPlacementCorrections": [
+        {
+          "round_key": "T1",
+          "first_name": "Mieszko",
+          "last_name": "Łabędziewski",
+          "previous": 8,
+          "verified": 18
+        },
+        {
+          "round_key": "T2",
+          "first_name": "Marek",
+          "last_name": "Krawiecki",
+          "previous": 14,
+          "verified": 32
+        }
+      ],
+      "verifiedOverallCorrections": [
+        {
+          "first_name": "Mieszko",
+          "last_name": "Łabędziewski",
+          "previous_placing": 34,
+          "previous_points": 28,
+          "verified_placing": 41,
+          "verified_points": 48,
+          "source_ref": "https://gks.pzw.pl/uploaded_files/1715706668_1715607738wyniki-eliminacyjne-zawody-muchowe-do-gpp-2025.pdf#page=33"
+        },
+        {
+          "first_name": "Marek",
+          "last_name": "Krawiecki",
+          "previous_placing": 47,
+          "previous_points": 34,
+          "verified_placing": 50,
+          "verified_points": 54,
+          "source_ref": "https://gks.pzw.pl/uploaded_files/1715706668_1715607738wyniki-eliminacyjne-zawody-muchowe-do-gpp-2025.pdf#page=33"
+        }
+      ]
+    },
+    {
+      "id": "archive-2024-05-24-national-mucha-san",
+      "source_url": "https://gks.pzw.pl/uploaded_files/1716852153_1716802925eliminacyjne-zawody-muchowe-do-gpp-2025-r-puchar-s.pdf",
+      "note": "Potwierdzenie przynależności do Koła 7: protokoły OMPZW https://ompzw.pl/files/filesfile/1/file-7434.pdf, https://ompzw.pl/files/filesfile/1/file-7974.pdf i https://ompzw.pl/files/filesfile/1/file-8783.pdf. NK oznacza niesklasyfikowanego. Pozostawiono brak punktów za ryby tam, gdzie protokół nie podaje wartości. Audyt protokołów wykazał, że poprzednio jako finał pokazano klasyfikację po II turach. Podano wszystkie trzy odrębne tury oraz oficjalny finał; miejsce w turze i miejsce w sektorze to różne wartości. Skład Okręgu: Uladzimir Leuchyk, Marek Krawiecki i Mieszko Łabędziewski. Przynależność Uladzimira Leuchyka do Koła 7 w tym sezonie potwierdzają imienny protokół Mistrzostw Koła 7: https://pzw7.ompzw.pl/artykul/muchowe-wyniki-gpx-i-mistrzostw-kola-2024.",
+      "verifiedResultSourceRefs": true,
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Uladzimir",
+              "last_name": "Leuchyk",
+              "source": "ULADZIMIER Leuchyk",
+              "round_key": "overall",
+              "placing": 14,
+              "weight_g": null,
+              "points": 23,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "14",
+                "Uladzimir Leuchyk",
+                "2580",
+                "23",
+                "29"
+              ],
+              "source_ref": "https://gks.pzw.pl/uploaded_files/1716852153_1716802925eliminacyjne-zawody-muchowe-do-gpp-2025-r-puchar-s.pdf#page=22",
+              "sector_points": 23
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Marek KRAWIECKI",
+              "round_key": "overall",
+              "placing": 16,
+              "weight_g": null,
+              "points": 24,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "16",
+                "Marek Krawiecki",
+                "4360",
+                "24",
+                "46,1"
+              ],
+              "source_ref": "https://gks.pzw.pl/uploaded_files/1716852153_1716802925eliminacyjne-zawody-muchowe-do-gpp-2025-r-puchar-s.pdf#page=22",
+              "sector_points": 24
+            },
+            {
+              "first_name": "Mieszko",
+              "last_name": "Łabędziewski",
+              "source": "Mieszko ŁABĘDZIEWSKI",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 45,
+              "point_label": "Punkty sektorowe",
+              "note": "Niesklasyfikowany według protokołu.",
+              "cells": [
+                "NK",
+                "Mieszko Łabędziewski",
+                "—",
+                "45",
+                "—"
+              ],
+              "source_ref": "https://gks.pzw.pl/uploaded_files/1716852153_1716802925eliminacyjne-zawody-muchowe-do-gpp-2025-r-puchar-s.pdf#page=23",
+              "sector_points": 45
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Stanowisko",
+            "Miejsce w sektorze",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "first_name": "Uladzimir",
+              "last_name": "Leuchyk",
+              "source": "ULADZIMIER Leuchyk",
+              "round_key": "T1",
+              "placing": 6,
+              "weight_g": null,
+              "points": 2,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "6",
+                "Uladzimir Leuchyk",
+                "B 8",
+                "2",
+                "1940",
+                "2",
+                "29",
+                "2"
+              ],
+              "source_ref": "https://gks.pzw.pl/uploaded_files/1716852153_1716802925eliminacyjne-zawody-muchowe-do-gpp-2025-r-puchar-s.pdf#page=4",
+              "sector_points": 2
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Marek KRAWIECKI",
+              "round_key": "T1",
+              "placing": 10,
+              "weight_g": null,
+              "points": 4,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "10",
+                "Marek Krawiecki",
+                "A 5",
+                "4",
+                "1510",
+                "4",
+                "46,1",
+                "1"
+              ],
+              "source_ref": "https://gks.pzw.pl/uploaded_files/1716852153_1716802925eliminacyjne-zawody-muchowe-do-gpp-2025-r-puchar-s.pdf#page=4",
+              "sector_points": 4
+            },
+            {
+              "first_name": "Mieszko",
+              "last_name": "Łabędziewski",
+              "source": "Mieszko ŁABĘDZIEWSKI",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 15,
+              "point_label": "Punkty sektorowe",
+              "note": "Niesklasyfikowany według protokołu.",
+              "cells": [
+                "NK",
+                "Mieszko Łabędziewski",
+                "C 4",
+                "NK",
+                "—",
+                "15",
+                "—",
+                "—"
+              ],
+              "source_ref": "https://gks.pzw.pl/uploaded_files/1716852153_1716802925eliminacyjne-zawody-muchowe-do-gpp-2025-r-puchar-s.pdf#page=5",
+              "sector_points": 15
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Stanowisko",
+            "Miejsce w sektorze",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "first_name": "Mieszko",
+              "last_name": "Łabędziewski",
+              "source": "Mieszko ŁABĘDZIEWSKI",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 15,
+              "point_label": "Punkty sektorowe",
+              "note": "Niesklasyfikowany według protokołu.",
+              "cells": [
+                "NK",
+                "Mieszko Łabędziewski",
+                "A 13",
+                "NK",
+                "—",
+                "15",
+                "—",
+                "—"
+              ],
+              "source_ref": "https://gks.pzw.pl/uploaded_files/1716852153_1716802925eliminacyjne-zawody-muchowe-do-gpp-2025-r-puchar-s.pdf#page=11",
+              "sector_points": 15
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Marek KRAWIECKI",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 15,
+              "point_label": "Punkty sektorowe",
+              "note": "Niesklasyfikowany według protokołu.",
+              "cells": [
+                "NK",
+                "Marek Krawiecki",
+                "B 11",
+                "NK",
+                "—",
+                "15",
+                "—",
+                "—"
+              ],
+              "source_ref": "https://gks.pzw.pl/uploaded_files/1716852153_1716802925eliminacyjne-zawody-muchowe-do-gpp-2025-r-puchar-s.pdf#page=11",
+              "sector_points": 15
+            },
+            {
+              "first_name": "Uladzimir",
+              "last_name": "Leuchyk",
+              "source": "ULADZIMIER Leuchyk",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 15,
+              "point_label": "Punkty sektorowe",
+              "note": "Niesklasyfikowany według protokołu.",
+              "cells": [
+                "NK",
+                "Uladzimir Leuchyk",
+                "C 3",
+                "NK",
+                "—",
+                "15",
+                "—",
+                "—"
+              ],
+              "source_ref": "https://gks.pzw.pl/uploaded_files/1716852153_1716802925eliminacyjne-zawody-muchowe-do-gpp-2025-r-puchar-s.pdf#page=11",
+              "sector_points": 15
+            }
+          ]
+        },
+        {
+          "label": "Tura 3 – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Stanowisko",
+            "Miejsce w sektorze",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Marek KRAWIECKI",
+              "round_key": "T3",
+              "placing": 14,
+              "weight_g": null,
+              "points": 5,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "14",
+                "Marek Krawiecki",
+                "C 3",
+                "5",
+                "2850",
+                "5",
+                "30,5",
+                "3"
+              ],
+              "source_ref": "https://gks.pzw.pl/uploaded_files/1716852153_1716802925eliminacyjne-zawody-muchowe-do-gpp-2025-r-puchar-s.pdf#page=19",
+              "sector_points": 5
+            },
+            {
+              "first_name": "Uladzimir",
+              "last_name": "Leuchyk",
+              "source": "ULADZIMIER Leuchyk",
+              "round_key": "T3",
+              "placing": 18,
+              "weight_g": null,
+              "points": 6,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "18",
+                "Uladzimir Leuchyk",
+                "A 9",
+                "6",
+                "640",
+                "6",
+                "18",
+                "1"
+              ],
+              "source_ref": "https://gks.pzw.pl/uploaded_files/1716852153_1716802925eliminacyjne-zawody-muchowe-do-gpp-2025-r-puchar-s.pdf#page=19",
+              "sector_points": 6
+            },
+            {
+              "first_name": "Mieszko",
+              "last_name": "Łabędziewski",
+              "source": "Mieszko ŁABĘDZIEWSKI",
+              "round_key": "T3",
+              "placing": null,
+              "weight_g": null,
+              "points": 15,
+              "point_label": "Punkty sektorowe",
+              "note": "Niesklasyfikowany według protokołu.",
+              "cells": [
+                "NK",
+                "Mieszko Łabędziewski",
+                "B 1",
+                "NK",
+                "—",
+                "15",
+                "—",
+                "—"
+              ],
+              "source_ref": "https://gks.pzw.pl/uploaded_files/1716852153_1716802925eliminacyjne-zawody-muchowe-do-gpp-2025-r-puchar-s.pdf#page=20",
+              "sector_points": 15
+            }
+          ]
+        }
+      ],
+      "supplemental_sections": [
+        {
+          "label": "Klasyfikacja drużynowa – Okręg Mazowiecki PZW",
+          "headers": [
+            "Etap",
+            "Miejsce",
+            "Drużyna",
+            "Pkt za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "placing": 3,
+              "player_id": null,
+              "cells": [
+                "Tura I",
+                "3",
+                "Okręg Mazowiecki PZW",
+                "3450",
+                "21"
+              ],
+              "source_url": "https://gks.pzw.pl/uploaded_files/1716852153_1716802925eliminacyjne-zawody-muchowe-do-gpp-2025-r-puchar-s.pdf#page=6"
+            },
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "Tura II",
+                "NK",
+                "Okręg Mazowiecki PZW",
+                "—",
+                "45"
+              ],
+              "source_url": "https://gks.pzw.pl/uploaded_files/1716852153_1716802925eliminacyjne-zawody-muchowe-do-gpp-2025-r-puchar-s.pdf#page=12"
+            },
+            {
+              "placing": 6,
+              "player_id": null,
+              "cells": [
+                "Tura III",
+                "6",
+                "Okręg Mazowiecki PZW",
+                "3490",
+                "26"
+              ],
+              "source_url": "https://gks.pzw.pl/uploaded_files/1716852153_1716802925eliminacyjne-zawody-muchowe-do-gpp-2025-r-puchar-s.pdf#page=21"
+            },
+            {
+              "placing": 9,
+              "player_id": null,
+              "cells": [
+                "Po II turach",
+                "9",
+                "Okręg Mazowiecki PZW",
+                "3450",
+                "66"
+              ],
+              "source_url": "https://gks.pzw.pl/uploaded_files/1716852153_1716802925eliminacyjne-zawody-muchowe-do-gpp-2025-r-puchar-s.pdf#page=15"
+            },
+            {
+              "placing": 10,
+              "player_id": null,
+              "cells": [
+                "Finał",
+                "10",
+                "Okręg Mazowiecki PZW",
+                "6940",
+                "92"
+              ],
+              "source_url": "https://gks.pzw.pl/uploaded_files/1716852153_1716802925eliminacyjne-zawody-muchowe-do-gpp-2025-r-puchar-s.pdf#page=24"
+            }
+          ]
+        }
+      ],
+      "includeVerifiedSectorPoints": true,
+      "verifiedRoundPlacementCorrections": [
+        {
+          "round_key": "T1",
+          "first_name": "Marek",
+          "last_name": "Krawiecki",
+          "previous": 4,
+          "verified": 10
+        }
+      ],
+      "verifiedOverallCorrections": [
+        {
+          "first_name": "Marek",
+          "last_name": "Krawiecki",
+          "previous_placing": 21,
+          "previous_points": 19,
+          "verified_placing": 16,
+          "verified_points": 24,
+          "source_ref": "https://gks.pzw.pl/uploaded_files/1716852153_1716802925eliminacyjne-zawody-muchowe-do-gpp-2025-r-puchar-s.pdf#page=22"
+        },
+        {
+          "first_name": "Mieszko",
+          "last_name": "Łabędziewski",
+          "previous_placing": null,
+          "previous_points": 30,
+          "verified_placing": null,
+          "verified_points": 45,
+          "source_ref": "https://gks.pzw.pl/uploaded_files/1716852153_1716802925eliminacyjne-zawody-muchowe-do-gpp-2025-r-puchar-s.pdf#page=23"
+        }
+      ]
+    },
+    {
+      "id": "archive-2024-national-mucha-eliminacje-klasyfikacja",
+      "source_url": "https://gks.pzw.pl/uploaded_files/1716821116_1716802961klasyfikacja-muchowa-eliminacji-gpp.pdf",
+      "note": "Potwierdzenie przynależności do Koła 7: protokoły OMPZW https://ompzw.pl/files/filesfile/1/file-7434.pdf, https://ompzw.pl/files/filesfile/1/file-7974.pdf i https://ompzw.pl/files/filesfile/1/file-8783.pdf. Klasyfikacja obejmuje oba trzyturowe Puchary. W tabeli drużynowej 27 punktów klasyfikacji to suma opublikowanych miejsc drużyny: 17 i 10.",
+      "verifiedResultSourceRefs": true,
+      "sections": [
+        {
+          "label": "Klasyfikacja łączna – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Punkty klasyfikacji"
+          ],
+          "rows": [
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Marek KRAWIECKI",
+              "round_key": "overall",
+              "placing": 36,
+              "weight_g": null,
+              "points": 78,
+              "point_label": "Punkty klasyfikacji",
+              "note": "",
+              "cells": [
+                "36",
+                "Marek Krawiecki",
+                "5270",
+                "78"
+              ],
+              "source_ref": "https://gks.pzw.pl/uploaded_files/1716821116_1716802961klasyfikacja-muchowa-eliminacji-gpp.pdf#page=2"
+            },
+            {
+              "first_name": "Uladzimir",
+              "last_name": "Leuchyk",
+              "source": "ULADZIMIER Leuchyk",
+              "round_key": "overall",
+              "placing": 42,
+              "weight_g": null,
+              "points": 83,
+              "point_label": "Punkty klasyfikacji",
+              "note": "",
+              "cells": [
+                "42",
+                "Uladzimir Leuchyk",
+                "2580",
+                "83"
+              ],
+              "source_ref": "https://gks.pzw.pl/uploaded_files/1716821116_1716802961klasyfikacja-muchowa-eliminacji-gpp.pdf#page=2"
+            },
+            {
+              "first_name": "Mieszko",
+              "last_name": "Łabędziewski",
+              "source": "Mieszko ŁABĘDZIEWSKI",
+              "round_key": "overall",
+              "placing": 49,
+              "weight_g": null,
+              "points": 93,
+              "point_label": "Punkty klasyfikacji",
+              "note": "",
+              "cells": [
+                "49",
+                "Mieszko Łabędziewski",
+                "2940",
+                "93"
+              ],
+              "source_ref": "https://gks.pzw.pl/uploaded_files/1716821116_1716802961klasyfikacja-muchowa-eliminacji-gpp.pdf#page=2"
+            }
+          ]
+        }
+      ],
+      "supplemental_sections": [
+        {
+          "label": "Klasyfikacja drużynowa – Okręg Mazowiecki PZW",
+          "headers": [
+            "Etap",
+            "Miejsce",
+            "Drużyna",
+            "Pkt za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "placing": 17,
+              "player_id": null,
+              "cells": [
+                "Puchar Ropy",
+                "17",
+                "Okręg Mazowiecki PZW",
+                "3850",
+                "162"
+              ],
+              "source_url": "https://gks.pzw.pl/uploaded_files/1716821116_1716802961klasyfikacja-muchowa-eliminacji-gpp.pdf#page=4"
+            },
+            {
+              "placing": 10,
+              "player_id": null,
+              "cells": [
+                "Puchar Sanu",
+                "10",
+                "Okręg Mazowiecki PZW",
+                "6940",
+                "92"
+              ],
+              "source_url": "https://gks.pzw.pl/uploaded_files/1716821116_1716802961klasyfikacja-muchowa-eliminacji-gpp.pdf#page=4"
+            },
+            {
+              "placing": 14,
+              "player_id": null,
+              "cells": [
+                "Finał",
+                "14",
+                "Okręg Mazowiecki PZW",
+                "10790",
+                "254"
+              ],
+              "source_url": "https://gks.pzw.pl/uploaded_files/1716821116_1716802961klasyfikacja-muchowa-eliminacji-gpp.pdf#page=4"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
