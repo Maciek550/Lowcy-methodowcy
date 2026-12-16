@@ -1020,7 +1020,78 @@ function projectVerifiedNationalMarineRounds(e){
   supplemental_sections:require('./archive-2024-2025-klub-mucha-spinning.json').nationalIceTeamSections[e.id]
  };
 }
+const oldMarineGpp2015='archive-2015-national-morskie-gpp';
+const duplicateMarineGpp2015=require('./archive-national.json').officialMarineGpp2015;
+function officialMarine2015(e){
+ return {...duplicateMarineGpp2015,id:e.id,title:e.title,
+  note:duplicateMarineGpp2015.note+' Relacja Koła podaje 24. miejsce Piotra Kozaka, a końcowy protokół GKS 25. Przyjęto miejsce z protokołu GKS. Relacja Koła: '+e.source_url};
+}
+function unifyMarineGpp2015(db,store,e){
+ const official=officialMarine2015(e),dup=duplicateMarineGpp2015,mig=e.id+'-one-official-season-v1';
+ const get=(q,...a)=>db.prepare(q).get(...a),all=(q,...a)=>db.prepare(q).all(...a),run=(q,...a)=>db.prepare(q).run(...a);
+ const check=(v)=>{if(!v)throw Error('marine-gpp-2015-source-conflict');};
+ const snapshot=(x)=>{
+  const event=get('SELECT * FROM pzw7_player_events WHERE id=?',x.id);
+  const meta=get('SELECT * FROM pzw7_event_meta WHERE event_id=?',x.id);
+  const table=all('SELECT * FROM pzw7_archive_sections WHERE event_id=?',x.id);
+  const rows=all(`SELECT a.player_id,a.seq,a.section_seq,a.cells_json,p.first_name,p.last_name,r.round_key,r.placing,r.weight_g,r.source_ref,
+    h.source_name,h.points,h.point_label,h.note FROM pzw7_archive_section_rows a JOIN pzw7_players p ON p.id=a.player_id
+    JOIN pzw7_player_results r USING(event_id,player_id,round_key) JOIN pzw7_historical_result h USING(event_id,player_id,round_key)
+    WHERE a.event_id=? ORDER BY a.seq`,x.id);
+  const s=x.sections[0];
+  check(event?.title===x.title&&event.event_date===x.event_date&&event.discipline===x.discipline&&event.status==='finished'&&
+   meta?.source_url===x.source_url&&meta.venue===x.venue&&meta.notes===x.note&&meta.gp===0&&
+   (get('SELECT scope FROM pzw7_event_scope WHERE event_id=?',x.id)?.scope??'national')==='national'&&
+   table.length===1&&table[0].seq===0&&table[0].label===s.label&&table[0].headers_json===JSON.stringify(s.headers)&&
+   rows.length===s.rows.length&&get('SELECT count(*) n FROM pzw7_player_results WHERE event_id=?',x.id).n===rows.length&&
+   rows.every((r,i)=>{
+    const a=s.rows[i];return r.seq===i&&r.section_seq===0&&r.cells_json===JSON.stringify(a.cells)&&r.source_ref===x.source_url&&
+      r.first_name===a.first_name&&r.last_name===a.last_name&&r.round_key===a.round_key&&r.placing===a.placing&&r.weight_g===a.weight_g&&
+      r.points===(a.points??null)&&r.point_label===(a.point_label??null)&&r.note===(a.note||'')&&r.source_name===a.source;
+   }));
+  return rows;
+ };
+ db.exec('BEGIN IMMEDIATE');
+ try{
+  if(get('SELECT 1 FROM pzw7_archive_migrations WHERE id=?',mig)){db.exec('COMMIT');return 'installed';}
+  const before=snapshot(e);
+  const duplicate=get('SELECT 1 FROM pzw7_player_events WHERE id=?',dup.id)?snapshot(dup):null;
+  if(duplicate)for(const t of ['pzw7_player_registrations','pzw7_signup_requests','pzw7_gp_points','pzw7_result_detail'])
+   check(!get('SELECT 1 FROM '+t+' WHERE event_id=?',dup.id));
+  const table=official.sections[0];
+  run('DELETE FROM pzw7_archive_section_rows WHERE event_id=?',e.id);
+  check(run('UPDATE pzw7_archive_sections SET label=?,headers_json=? WHERE event_id=? AND seq=0',table.label,JSON.stringify(table.headers),e.id).changes===1);
+  for(const [i,r] of table.rows.entries()){
+   const matches=all('SELECT id FROM pzw7_players WHERE first_name=? AND last_name=?',r.first_name,r.last_name);
+   check(matches.length===1);
+   const id=matches[0].id,old=before.find(x=>x.player_id===id);
+   if(duplicate)check(duplicate.some(x=>x.player_id===id));
+   if(old){
+    check(old.placing===r.placing||r.first_name==='Piotr'&&r.last_name==='Kozak'&&old.placing===24&&r.placing===25);
+    check(run('UPDATE pzw7_player_results SET placing=?,source_ref=? WHERE event_id=? AND player_id=? AND round_key=?',r.placing,official.source_url,e.id,id,r.round_key).changes===1);
+    check(run('UPDATE pzw7_historical_result SET source_name=?,points=?,point_label=?,note=? WHERE event_id=? AND player_id=? AND round_key=?',r.source,r.points,r.point_label,r.note,e.id,id,r.round_key).changes===1);
+   }else{
+    store.setResult({player_id:id,event_id:e.id,round_key:r.round_key,placing:r.placing,weight_g:r.weight_g,source_ref:official.source_url});
+    run('INSERT INTO pzw7_historical_result VALUES(?,?,?,?,?,?,?)',id,e.id,r.round_key,r.source,r.points,r.point_label,r.note);
+   }
+   run('INSERT INTO pzw7_archive_section_rows VALUES(?,?,?,?,?,?)',e.id,0,i,id,r.round_key,JSON.stringify(r.cells));
+  }
+  check(run('UPDATE pzw7_event_meta SET venue=?,source_url=?,notes=? WHERE event_id=?',official.venue,official.source_url,official.note,e.id).changes===1);
+  snapshot(official);
+  if(duplicate){
+   for(const t of ['pzw7_archive_section_rows','pzw7_archive_sections','pzw7_historical_result','pzw7_player_results','pzw7_event_meta','pzw7_event_scope'])
+    run('DELETE FROM '+t+' WHERE event_id=?',dup.id);
+   check(run('DELETE FROM pzw7_player_events WHERE id=?',dup.id).changes===1);
+  }
+  run('INSERT INTO pzw7_archive_migrations(id) VALUES(?)',mig);
+  db.exec('COMMIT');return 'installed';
+ }catch(err){
+  db.exec('ROLLBACK');if(err.message==='marine-gpp-2015-source-conflict')return err.message;throw err;
+ }
+}
+
 function expectedArchiveEvent(e){
+ if(e.id===oldMarineGpp2015)return officialMarine2015(e);
  if(verifiedNationalMarineRoundRows[e.id])return projectVerifiedNationalMarineRounds(e);
  if(e.id==='archive-2019-05-09-national-morskie-mp')return projectVerifiedDarlowo2019(e);
  const marineDarlowo=marineArchiveCompletions.find(x=>x.id===e.id);
@@ -1156,6 +1227,7 @@ function apply2022to2025(db,store){
   }
   return events.apply(db,store,{events:[e]},e.id+'-source-v1',1,e.sections.reduce((n,t)=>n+t.rows.length,0));
  })}));
+ const marineGpp2015Status=unifyMarineGpp2015(db,store,a.events.find(e=>e.id===oldMarineGpp2015));
  const fly2013DistrictScheduleStatus=applyVerifiedFly2013DistrictSchedule(db,a.events.find(e=>e.id===fly2013DistrictSchedule.id));
  applyVerifiedHalinowWeights(db,a.events);
  // Location explicitly confirmed by the Okręg's event gallery:
@@ -1208,6 +1280,6 @@ function apply2022to2025(db,store){
  const cadre2025Base=a.events.find(e=>e.id===cadre2025Id);
  const cadre2025Status=completeMarineProtocol(db,store,cadre2025Base,completedCadre2025(cadre2025Base),4);
  const marineSeason13Status=enrichSeasonMarine13(db,a.events.find(e=>e.id===seasonMarine13));
- return {results,gp,marineDarlowoStatus,marine2019RoundsStatus,marineNationalRoundStatuses,cadre2025Status,nationalMethodFeeder26Status,fly2013DistrictScheduleStatus,serock21FullStatus,grebow19FullStatus,grebow21FullStatus,flyDistrict23CompletionStatus,jeruzalMarch23CompletionStatus,san24CompletionStatus,fullMiodunski24Status,marineSeason13Status,lipkaStatus,roundPlaces,districtFloatStatus,qualified2016,qualified2017,wksDistrictStatus,zegrze2018october:zegrze2018octoberstatus,wladyslawowo2013,marine2013RoundsStatus,wladyslawowo2015:wladyslawowo2015status,darlowo2016autumn:darlowo2016autumnstatus,darlowo2016:darlowo2016status,darlowek2015:darlowek2015status,...(marine2019?{marine2019}:{})};
+ return {results,gp,marineGpp2015Status,marineDarlowoStatus,marine2019RoundsStatus,marineNationalRoundStatuses,cadre2025Status,nationalMethodFeeder26Status,fly2013DistrictScheduleStatus,serock21FullStatus,grebow19FullStatus,grebow21FullStatus,flyDistrict23CompletionStatus,jeruzalMarch23CompletionStatus,san24CompletionStatus,fullMiodunski24Status,marineSeason13Status,lipkaStatus,roundPlaces,districtFloatStatus,qualified2016,qualified2017,wksDistrictStatus,zegrze2018october:zegrze2018octoberstatus,wladyslawowo2013,marine2013RoundsStatus,wladyslawowo2015:wladyslawowo2015status,darlowo2016autumn:darlowo2016autumnstatus,darlowo2016:darlowo2016status,darlowek2015:darlowek2015status,...(marine2019?{marine2019}:{})};
 }
 module.exports={lipkaSources,lipkaOtherSections,districtSupplementalTeamProjections,districtSpinningProjections,iceSeason2018,iceSeason2012,districtIceTeamProjections,qualifiers2016,qualifiers2017,marine2013,verifiedMarine2013,zegrze2018october,wladyslawowo2015,darlowo2016autumn,darlowo2016,darlowek2015,expectedArchiveEvent,completeWladyslawowo2013,confirmedRows,sectionsWithConfirmedNames,addConfirmedNameResults,apply,applyMarine,applyGruntGP,applyPartialGP,applyWieliszew,apply2022to2025};

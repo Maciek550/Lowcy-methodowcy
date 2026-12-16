@@ -233,6 +233,7 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
   for(const key of ['wladyslawowo2015','darlowo2016autumn','zegrze2018october'])if(modernArchiveStatus?.[key]==='installed')openClubResults.set(archiveNext[key].id,archiveNext[key].open_sections);
   if(modernArchiveStatus?.lipkaStatus==='installed')for(const [id,e] of archiveNext.lipkaSources)openClubResults.set(id,archiveNext.lipkaOtherSections(e));
   function publicResult(id){
+    if(id==='archive-2015-national-morskie-gpp-roczna'&&modernArchiveStatus?.marineGpp2015Status==='installed')id='archive-2015-national-morskie-gpp';
     const e=event(id);if(e.status!=='finished')fail('Wyniki nie są opublikowane.',404);
     const linkedSections=historicalEvents.sections(db,id);
     // Keep source-only standings visible without attaching them to member profiles.

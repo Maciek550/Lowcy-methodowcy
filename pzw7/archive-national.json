@@ -25472,156 +25472,6 @@
           ]
         }
       ]
-    },
-    {
-      "id": "archive-2015-national-morskie-gpp-roczna",
-      "event_date": "2015",
-      "title": "Morskie Grand Prix Polski 2015 – klasyfikacja końcowa (łowienie z kutrów)",
-      "discipline": "Morskie",
-      "venue": "Klasyfikacja sezonu",
-      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/pnwhpe/19747-pliki-kutry-klasyfikacja-2015.pdf",
-      "gp": false,
-      "note": "Końcowa klasyfikacja Głównego Kapitanatu Sportowego. Pokazano tylko potwierdzonych zawodników Koła nr 7, z reprezentacjami zapisanymi w protokole. To nie jest wcześniejsze zestawienie Okręgu ani GPx Koła.",
-      "sections": [
-        {
-          "label": "Klasyfikacja sezonu – zawodnicy Koła nr 7",
-          "headers": [
-            "Miejsce",
-            "Zawodnik",
-            "Reprezentacja",
-            "Punkty sektorowe",
-            "Punkty za ryby"
-          ],
-          "rows": [
-            {
-              "first_name": "Piotr",
-              "last_name": "Nowakowski",
-              "source": "Piotr Nowakowski",
-              "round_key": "overall",
-              "placing": 8,
-              "weight_g": null,
-              "points": 3953,
-              "point_label": "Punkty za ryby",
-              "note": "",
-              "cells": [
-                "8",
-                "Piotr Nowakowski",
-                "Okręg Mazowiecki",
-                "40",
-                "3953"
-              ]
-            },
-            {
-              "first_name": "Bartłomiej",
-              "last_name": "Szostakiewicz",
-              "source": "Bartłomiej Szostakiewicz",
-              "round_key": "overall",
-              "placing": 10,
-              "weight_g": null,
-              "points": 4256,
-              "point_label": "Punkty za ryby",
-              "note": "",
-              "cells": [
-                "10",
-                "Bartłomiej Szostakiewicz",
-                "Siódemka Ochota",
-                "48",
-                "4256"
-              ]
-            },
-            {
-              "first_name": "Witold",
-              "last_name": "Janiak",
-              "source": "Witold Janiak",
-              "round_key": "overall",
-              "placing": 15,
-              "weight_g": null,
-              "points": 4155,
-              "point_label": "Punkty za ryby",
-              "note": "",
-              "cells": [
-                "15",
-                "Witold Janiak",
-                "WKS Okręg Mazowiecki",
-                "52",
-                "4155"
-              ]
-            },
-            {
-              "first_name": "Piotr",
-              "last_name": "Kozak",
-              "source": "Piotr Kozak",
-              "round_key": "overall",
-              "placing": 25,
-              "weight_g": null,
-              "points": 3675,
-              "point_label": "Punkty za ryby",
-              "note": "",
-              "cells": [
-                "25",
-                "Piotr Kozak",
-                "Konger 2 Żoliborz Warszawa",
-                "66",
-                "3675"
-              ]
-            },
-            {
-              "first_name": "Jacek",
-              "last_name": "Dorant",
-              "source": "Jacek Dorant",
-              "round_key": "overall",
-              "placing": 35,
-              "weight_g": null,
-              "points": 2966,
-              "point_label": "Punkty za ryby",
-              "note": "",
-              "cells": [
-                "35",
-                "Jacek Dorant",
-                "Okręg Mazowiecki",
-                "75",
-                "2966"
-              ]
-            },
-            {
-              "first_name": "Marcin",
-              "last_name": "Seń",
-              "source": "Marcin Seń",
-              "round_key": "overall",
-              "placing": 51,
-              "weight_g": null,
-              "points": 2680,
-              "point_label": "Punkty za ryby",
-              "note": "",
-              "cells": [
-                "51",
-                "Marcin Seń",
-                "WKS Siódemka Warszawa",
-                "87",
-                "2680"
-              ]
-            },
-            {
-              "first_name": "Michejasz",
-              "last_name": "Kujanek",
-              "source": "Michejasz Kujanek",
-              "round_key": "overall",
-              "placing": 57,
-              "weight_g": null,
-              "points": 2361,
-              "point_label": "Punkty za ryby",
-              "note": "",
-              "cells": [
-                "57",
-                "Michejasz Kujanek",
-                "Okręg Mazowiecki",
-                "92",
-                "2361"
-              ]
-            }
-          ]
-        }
-      ]
     }
   ],
     "verifiedDarlowo2019RoundRanks": {
@@ -27537,4 +27387,155 @@
       ]
     }
   ]
+,
+  "officialMarineGpp2015": {
+    "id": "archive-2015-national-morskie-gpp-roczna",
+    "event_date": "2015",
+    "title": "Morskie Grand Prix Polski 2015 – klasyfikacja końcowa (łowienie z kutrów)",
+    "discipline": "Morskie",
+    "venue": "Klasyfikacja sezonu",
+    "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/pnwhpe/19747-pliki-kutry-klasyfikacja-2015.pdf",
+    "gp": false,
+    "note": "Końcowa klasyfikacja Głównego Kapitanatu Sportowego. Pokazano tylko potwierdzonych zawodników Koła nr 7, z reprezentacjami zapisanymi w protokole. To nie jest wcześniejsze zestawienie Okręgu ani GPx Koła.",
+    "sections": [
+      {
+        "label": "Klasyfikacja sezonu – zawodnicy Koła nr 7",
+        "headers": [
+          "Miejsce",
+          "Zawodnik",
+          "Reprezentacja",
+          "Punkty sektorowe",
+          "Punkty za ryby"
+        ],
+        "rows": [
+          {
+            "first_name": "Piotr",
+            "last_name": "Nowakowski",
+            "source": "Piotr Nowakowski",
+            "round_key": "overall",
+            "placing": 8,
+            "weight_g": null,
+            "points": 3953,
+            "point_label": "Punkty za ryby",
+            "note": "",
+            "cells": [
+              "8",
+              "Piotr Nowakowski",
+              "Okręg Mazowiecki",
+              "40",
+              "3953"
+            ]
+          },
+          {
+            "first_name": "Bartłomiej",
+            "last_name": "Szostakiewicz",
+            "source": "Bartłomiej Szostakiewicz",
+            "round_key": "overall",
+            "placing": 10,
+            "weight_g": null,
+            "points": 4256,
+            "point_label": "Punkty za ryby",
+            "note": "",
+            "cells": [
+              "10",
+              "Bartłomiej Szostakiewicz",
+              "Siódemka Ochota",
+              "48",
+              "4256"
+            ]
+          },
+          {
+            "first_name": "Witold",
+            "last_name": "Janiak",
+            "source": "Witold Janiak",
+            "round_key": "overall",
+            "placing": 15,
+            "weight_g": null,
+            "points": 4155,
+            "point_label": "Punkty za ryby",
+            "note": "",
+            "cells": [
+              "15",
+              "Witold Janiak",
+              "WKS Okręg Mazowiecki",
+              "52",
+              "4155"
+            ]
+          },
+          {
+            "first_name": "Piotr",
+            "last_name": "Kozak",
+            "source": "Piotr Kozak",
+            "round_key": "overall",
+            "placing": 25,
+            "weight_g": null,
+            "points": 3675,
+            "point_label": "Punkty za ryby",
+            "note": "",
+            "cells": [
+              "25",
+              "Piotr Kozak",
+              "Konger 2 Żoliborz Warszawa",
+              "66",
+              "3675"
+            ]
+          },
+          {
+            "first_name": "Jacek",
+            "last_name": "Dorant",
+            "source": "Jacek Dorant",
+            "round_key": "overall",
+            "placing": 35,
+            "weight_g": null,
+            "points": 2966,
+            "point_label": "Punkty za ryby",
+            "note": "",
+            "cells": [
+              "35",
+              "Jacek Dorant",
+              "Okręg Mazowiecki",
+              "75",
+              "2966"
+            ]
+          },
+          {
+            "first_name": "Marcin",
+            "last_name": "Seń",
+            "source": "Marcin Seń",
+            "round_key": "overall",
+            "placing": 51,
+            "weight_g": null,
+            "points": 2680,
+            "point_label": "Punkty za ryby",
+            "note": "",
+            "cells": [
+              "51",
+              "Marcin Seń",
+              "WKS Siódemka Warszawa",
+              "87",
+              "2680"
+            ]
+          },
+          {
+            "first_name": "Michejasz",
+            "last_name": "Kujanek",
+            "source": "Michejasz Kujanek",
+            "round_key": "overall",
+            "placing": 57,
+            "weight_g": null,
+            "points": 2361,
+            "point_label": "Punkty za ryby",
+            "note": "",
+            "cells": [
+              "57",
+              "Michejasz Kujanek",
+              "Okręg Mazowiecki",
+              "92",
+              "2361"
+            ]
+          }
+        ]
+      }
+    ]
+  }
 }
