@@ -583,7 +583,7 @@ assert.equal(season22.event.scope,'district');assert.equal(season22.event.gp,0);
 await page.getByRole('button',{name:'Spławikowe Mistrzostwa Koła nr 7 – Kanał Grunwaldzki',exact:true}).click();
 await page.getByRole('heading',{name:'Tura 3',exact:true}).waitFor();assert.equal(await page.locator('main tbody tr').count(),60);
 assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-for(const [year,disc,title,count] of [['2023','Karp','Karpiowe GPx Koła nr 7 – Wapnica',63],['2023','Karp','Karpiowe Mistrzostwa Koła – łowisko u Sokołów',63],['2024','Podlodowe','Podlodowe Mistrzostwa Koła – jezioro Brajnickie',30]]){
+for(const [year,disc,title,count] of [['2023','Karpiowe','Karpiowe GPx Koła nr 7 – Wapnica',63],['2023','Karpiowe','Karpiowe Mistrzostwa Koła – łowisko u Sokołów',63],['2024','Podlodowe','Podlodowe Mistrzostwa Koła – jezioro Brajnickie',30]]){
  await page.goto(base);await page.getByRole('button',{name:/^Wyniki 2009-\d{4}$/}).click();
  await page.locator('select[name=year]').selectOption(year);await page.locator('select[name=discipline]').selectOption(disc);
  await page.getByRole('button',{name:title,exact:true}).click();await page.getByRole('heading',{name:'Klasyfikacja końcowa',exact:true}).waitFor();assert.equal(await page.locator('main tbody tr').count(),count);

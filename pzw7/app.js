@@ -109,11 +109,11 @@ function eventSelect(rows,selected=''){return select('event_id',rows.map(e=>[e.i
 const eventScopes=[['club','PZW7'],['district','Okręg Mazowiecki'],['national','Ogólnopolskie']];
 function selectFilter(rows,defaultYear='',defaultDiscipline='',defaultScope=''){
   const years=[...new Set(rows.map(e=>e.event_date.slice(0,4)))].sort().reverse();
-  const disciplines=[...new Set(rows.map(e=>e.discipline))].sort((a,b)=>a.localeCompare(b,'pl'));
+  const disciplines=archiveFilterDisciplines(rows);
   const y=select('year',[['','Wszystkie lata'],...years.map(x=>[x,x])],defaultYear);
-  const d=select('discipline',[['','Wszystkie dyscypliny'],...disciplines.map(x=>[x,x])],defaultDiscipline);
+  const d=select('discipline',[['','Wszystkie dyscypliny'],...disciplines.map(x=>[x,x])],archiveFilterDiscipline(defaultDiscipline));
   const scope=select('scope',[['','Wszystkie poziomy'],...eventScopes],defaultScope);
-  return {y,d,scope,ui:box('toolbar',field('Poziom zawodów',scope),field('Rok',y),field('Dyscyplina',d)),filter:()=>rows.filter(e=>(!scope.value||(e.scope||'club')===scope.value)&&(!y.value||e.event_date.startsWith(y.value))&&(!d.value||e.discipline===d.value))};
+  return {y,d,scope,ui:box('toolbar',field('Poziom zawodów',scope),field('Rok',y),field('Dyscyplina',d)),filter:()=>rows.filter(e=>(!scope.value||(e.scope||'club')===scope.value)&&(!y.value||e.event_date.startsWith(y.value))&&(!d.value||archiveFilterDiscipline(e.discipline)===d.value))};
 }
 function eventCard(e){
   const c=box('card event',box('actions',n('span',label(e.status),{class:'tag'}),...(e.gp?[n('span','Grand Prix Koła',{class:'tag gp'})]:[])),heading(e.title,'h3'),n('p',date(e.event_date)+' · '+e.discipline),info(e.venue||'Łowisko nieokreślone'));
@@ -163,6 +163,15 @@ async function render(view,opts={},mode='push',state=null){
 }
 const standardDisciplines=['Spinning','Pstrągi','Method feeder','Spławik','Impreza dla dzieci'];
 const disciplineKey=s=>String(s||'').trim().toLocaleLowerCase('pl').replace(/\s+/g,' ');
+// Equivalent historical labels share a filter; discipline, scoring and GP data remain untouched.
+const archiveDisciplineAliases=new Map([
+  ['karp','Karpiowe'],['karpiowe','Karpiowe'],
+  ['mucha','Mucha'],['muchowe','Mucha'],
+  ['method feeder','Method feeder']
+]);
+const archiveFilterDiscipline=value=>archiveDisciplineAliases.get(disciplineKey(value))??String(value??'').trim();
+const archiveFilterDisciplines=rows=>[...new Set(rows.map(e=>archiveFilterDiscipline(e.discipline)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pl'));
+
 function calendarView(rows){
   const standard=standardDisciplines.slice();
   const keys=new Set(standard.map(disciplineKey));
@@ -326,11 +335,11 @@ function profileTable(headers,rows){
 async function profileView(seq){
   const c=await api('/api/me');if(seq!==sequence)return;main.append(heading(c.profile.first_name+' '+c.profile.last_name),box('card metric',n('strong',c.starts),info('Starty w zawodach')),heading('Aktualne zapisy','h3'),profileTable(['Data','Zawody','Status'],c.current_registrations.map(r=>[date(r.event_date),r.title,label(r.registration_status)])),heading('Historia','h3'));
   const historyList=box('profile-history-list');
-  const disciplines=[...new Set(c.history.map(e=>e.discipline).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pl'));
+  const disciplines=archiveFilterDisciplines(c.history);
   const years=[...new Set(c.history.map(e=>e.event_date.slice(0,4)))].sort().reverse();
   const ranga=[['club','Kołowe (PZW7)'],['district','Okręg Mazowiecki'],['national','Ogólnopolskie']];
   if(c.history.length){
-    const d=select('profile-discipline',[['','Wszystkie'],...disciplines.map(x=>[x,x])],profileFilters.discipline);
+    const d=select('profile-discipline',[['','Wszystkie'],...disciplines.map(x=>[x,x])],archiveFilterDiscipline(profileFilters.discipline));
     const y=select('profile-year',[['','Wszystkie'],...years.map(x=>[x,x])],profileFilters.year);
     const r=select('profile-scope',[['','Wszystkie rangi'],...ranga],profileFilters.scope);
     const count=n('p','',{class:'muted',role:'status'});
@@ -341,7 +350,7 @@ async function profileView(seq){
     const cards=new Map();
     function update(){
       profileFilters={discipline:d.value,year:y.value,scope:r.value};saveRoute({profileFilters:{...profileFilters}});
-      const selected=c.history.filter(e=>(!d.value||e.discipline===d.value)&&(!y.value||e.event_date.startsWith(y.value))&&(!r.value||e.scope===r.value));
+      const selected=c.history.filter(e=>(!d.value||archiveFilterDiscipline(e.discipline)===d.value)&&(!y.value||e.event_date.startsWith(y.value))&&(!r.value||e.scope===r.value));
       count.textContent='Pokazano '+selected.length+' z '+c.history.length+' zawodów.';
       clear.disabled=!d.value&&!y.value&&!r.value;
       historyList.replaceChildren(...(selected.length?selected.map(e=>{if(!cards.has(e.id))cards.set(e.id,historyCard(e));return cards.get(e.id)}):[empty('Brak zawodów pasujących do filtrów.')]));
