@@ -361,6 +361,60 @@ const districtSpinningProjections={...require('./archive-2015-okreg-spinning-tea
 const districtIceTeamProjections={...iceSeason2012.teamProjections,...require('./archive-2014-2017-okreg-podlodowe-teams.json'),...iceSeason2018.teamProjections};
 const qualifiers2016=require('./archive-national-spinning-2016-qualifier-completions.json').events;
 const qualifiers2017=require('./archive-national-spinning-2017-qualifier-completions.json').events;
+// Each pair gives the number recorded and the PDF page of the round classification.
+const qualifierFishCounts={
+  "archive-2016-05-06-national-spinning-eliminacje": {
+    "Remigiusz Tyszkiewicz": [[6, 3], [8, 9]],
+    "Jan Frąckiewicz": [[3, 3], [5, 10]],
+    "Paweł Kucharczuk": [[3, 3], [4, 10]],
+    "Adam Dąbrowski": [[5, 3], [1, 10]]
+  },
+  "archive-2016-06-10-national-spinning-eliminacje": {
+    "Paweł Kucharczuk": [[2, 4], [1, 10]],
+    "Jan Frąckiewicz": [[1, 4], [1, 10]],
+    "Remigiusz Tyszkiewicz": [[0, 4], [0, 10]],
+    "Adam Dąbrowski": [[0, 5], [0, 10]]
+  },
+  "archive-2016-10-01-national-spinning-eliminacje": {
+    "Paweł Kucharczuk": [[2, 3], [1, 7]],
+    "Jan Frąckiewicz": [[0, 3], [0, 7]]
+  },
+  "archive-2017-05-19-national-spinning-eliminacje": {
+    "Adam Dąbrowski": [[5, 3], [5, 8]],
+    "Remigiusz Tyszkiewicz": [[1, 3], [0, 8]],
+    "Jan Frąckiewicz": [[0, 4], [0, 9]]
+  },
+  "archive-2017-06-09-national-spinning-eliminacje": {
+    "Jan Frąckiewicz": [[2, 3], [2, 8]],
+    "Adam Dąbrowski": [[1, 3], [1, 8]],
+    "Remigiusz Tyszkiewicz": [[0, 4], [1, 8]]
+  },
+  "archive-2017-09-30-national-spinning-eliminacje": {
+    "Jan Frąckiewicz": [[10, 3], [11, 7]],
+    "Adam Dąbrowski": [[8, 3], [10, 7]]
+  }
+};
+function withQualifierFishCounts(event){
+ const proof=qualifierFishCounts[event.id];
+ if(!proof)return event;
+ const assert=require('node:assert/strict');
+ assert.equal(event.sections.length,3,event.id);
+ const pages=Array.from(new Set(Object.values(proof).flatMap(rounds=>rounds.map(([,page])=>page)))).sort((a,b)=>a-b);
+ return {...event,note:event.note+' Liczba ryb pochodzi z protokołów tur (str. '+pages.join(', ')+'); w finale podano sumę obu tur. NK oznacza brak klasyfikacji, również przy potwierdzonych zerach.',
+  sections:event.sections.map((s,i)=>({
+   ...s,headers:[...s.headers,'Ryby [szt.]'],
+   rows:s.rows.map(r=>{
+    const rounds=proof[r.first_name+' '+r.last_name];
+    assert.equal(r.round_key,i===0?'overall':'T'+i,event.id);
+    assert(rounds?.length===2&&rounds.every(([n,page])=>Number.isInteger(n)&&n>=0&&Number.isInteger(page)&&page>0),event.id+' '+r.source);
+    const count=i===0?rounds[0][0]+rounds[1][0]:rounds[i-1][0];
+    assert.equal(count===0,r.points===0,event.id+' '+r.source);
+    return {...r,cells:[...r.cells,String(count)]};
+   })
+  }))
+ };
+}
+
 const fullMiodunski24=require('./archive-2024-2025-lasomin-miodunski.json').miodunski;
 const san24Completion=require('./archive-2024-2025-klub-mucha-spinning.json').san24Completion;
 const jeruzalMarch23Completion=require('./archive-2024-2025-klub-mucha-spinning.json').jeruzalMarch23Completion;
@@ -1889,7 +1943,7 @@ function expectedArchiveProjection(e){
  }
  if(districtTeamRoundProtocols[e.id])return withDistrictTeamRounds(e);
  const qualifier=[...qualifiers2016,...qualifiers2017].find(x=>x.id===e.id);
- if(qualifier)return {...e,sections:qualifier.sections,...(qualifier.open_sections?{open_sections:qualifier.open_sections}:{}),note:qualifier.note};
+ if(qualifier){const projected=withQualifierFishCounts(qualifier);return {...e,sections:projected.sections,...(projected.open_sections?{open_sections:projected.open_sections}:{}),note:projected.note};}
  const full=[marine2013,darlowo2016,darlowek2015,wladyslawowo2015,darlowo2016autumn,zegrze2018october].find(x=>x.id===e.id);
  const open=districtSupplementalTeamProjections[e.id]??districtSpinningProjections[e.id]??districtIceTeamProjections[e.id]??require('./archive-2026-om-team.json').teamProjections[e.id];
  const districtFloat=districtFloatIndividuals[e.id];
@@ -2101,6 +2155,9 @@ function apply2022to2025(db,store){
  completeMarineProtocol(db,store,wisla2012,withWisla2012Round(wisla2012),6);
  const qualified2016=qualifiers2016.map(q=>({id:q.id,status:completeMarineProtocol(db,store,a.events.find(e=>e.id===q.id),q,q.sections.reduce((n,t)=>n+t.rows.length,0))}));
  const qualified2017=qualifiers2017.map(q=>({id:q.id,status:completeMarineProtocol(db,store,a.events.find(e=>e.id===q.id),q,q.sections.reduce((n,t)=>n+t.rows.length,0))}));
+ for(const q of [...qualifiers2016,...qualifiers2017].filter(q=>qualifierFishCounts[q.id])){
+  completeMarineProtocol(db,store,q,withQualifierFishCounts(q),q.sections.reduce((n,t)=>n+t.rows.length,0),'-verified-qualifier-fish-counts-v1');
+ }
  const wksDistrictStatus=a.events.filter(e=>wksDistrictTeams[e.id]).map(e=>({id:e.id,status:applyVerifiedWKSTeams(db,store,e),roundPlaces:fillDocumentedWKSRoundPlaces(db,e)}));
  for(const e of a.events.filter(e=>districtTeamRoundProtocols[e.id]))applyDistrictTeamRounds(db,e);
  for(const e of a.events.filter(e=>wksCatchDetails[e.id]))applyWKSCatchDetails(db,e);
@@ -2182,4 +2239,4 @@ function apply2022to2025(db,store){
  const marineSeason13Status=enrichSeasonMarine13(db,a.events.find(e=>e.id===seasonMarine13));
  return {results,gp,marineGpp2015Status,marineDarlowoStatus,marine2019RoundsStatus,marineNationalRoundStatuses,cadre2025Status,mysliborz2022Status,zegrze2026RoundStatus,nationalMethodFeeder26Status,archivedFeederStatus,archivedFlyStatus,archivedIceStatus,districtSpinningRoundsStatus,nationalSpinningDetailStatuses,nationalSpinningRoundsStatus,fly2013DistrictScheduleStatus,serock21FullStatus,grebow19FullStatus,grebow21FullStatus,flyDistrict23CompletionStatus,jeruzalMarch23CompletionStatus,san24CompletionStatus,fullMiodunski24Status,marineSeason13Status,lipkaStatus,roundPlaces,districtFloatStatus,qualified2016,qualified2017,wksDistrictStatus,zegrze2018october:zegrze2018octoberstatus,wladyslawowo2013,marine2013RoundsStatus,wladyslawowo2015:wladyslawowo2015status,darlowo2016autumn:darlowo2016autumnstatus,darlowo2016:darlowo2016status,darlowek2015:darlowek2015status,...(marine2019?{marine2019}:{})};
 }
-module.exports={projectNationalSpinningDetails,legionowo2011,legionowo2011Sections,verifiedNationalSpinningCompletions,officialIceSupplementalSections,lipkaSources,lipkaOtherSections,districtSupplementalTeamProjections,districtSpinningProjections,iceSeason2018,iceSeason2012,districtIceTeamProjections,qualifiers2016,qualifiers2017,marine2013,verifiedMarine2013,zegrze2018october,wladyslawowo2015,darlowo2016autumn,darlowo2016,darlowek2015,expectedArchiveEvent,completeWladyslawowo2013,confirmedRows,sectionsWithConfirmedNames,addConfirmedNameResults,apply,applyMarine,applyGruntGP,applyPartialGP,applyWieliszew,apply2022to2025};
+module.exports={projectNationalSpinningDetails,legionowo2011,legionowo2011Sections,verifiedNationalSpinningCompletions,officialIceSupplementalSections,lipkaSources,lipkaOtherSections,districtSupplementalTeamProjections,districtSpinningProjections,iceSeason2018,iceSeason2012,districtIceTeamProjections,qualifiers2016,qualifiers2017,qualifierFishCounts,marine2013,verifiedMarine2013,zegrze2018october,wladyslawowo2015,darlowo2016autumn,darlowo2016,darlowek2015,expectedArchiveEvent,completeWladyslawowo2013,confirmedRows,sectionsWithConfirmedNames,addConfirmedNameResults,apply,applyMarine,applyGruntGP,applyPartialGP,applyWieliszew,apply2022to2025};

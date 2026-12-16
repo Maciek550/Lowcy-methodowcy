@@ -277,6 +277,7 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
     if(verifiedSpinDetails.has(e.id)&&e.open_sections)openClubResults.set(e.id,archiveNext.projectNationalSpinningDetails(e).open_sections);
   }
   const compactHistoricalTeamCards = new Set([
+    ...Object.keys(archiveNext.qualifierFishCounts),
     'archive-2014-09-05-zegrze-national-spinning-gpp',
     'archive-2012-05-11-national-spinning-gpp-san',
     'archive-2012-06-09-national-spinning-gpp-dolna-wisla',

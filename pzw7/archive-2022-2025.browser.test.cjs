@@ -531,6 +531,26 @@ for(const e of k2017){
  k2017TeamCount+=e.open_sections.flatMap(t=>t.rows).length;
 }
 assert.deepEqual([k2017TeamCount,k2017RoundPlaces],[10,12]);
+const qualifierCatchCounts=[
+ [[14,8,7,6],[3,3,6,5],[8,5,4,1]],
+ [[3,2,0,0],[2,1,0,0],[1,1,0,0]],
+ [[3,0],[2,0],[1,0]],
+ [[10,1,0],[5,1,0],[5,0,0]],
+ [[4,2,1],[2,1,0],[2,1,1]],
+ [[21,18],[10,8],[11,10]]
+];
+let qualifierCountIndex=0;
+for(const e of [...k2016,...k2017].filter(e=>e.sections.length===3)){
+ const v=await get('/api/results?event='+e.id);
+ assert.deepEqual(e.sections.map(s=>{
+  const section=v.sections.find(t=>t.rows.some(r=>r.player_id)&&t.label===s.label);
+  assert.deepEqual(section.headers,[...s.headers,'Ryby [szt.]']);
+  for(const [i,r] of section.rows.entries())assert.deepEqual(r.cells.slice(0,-1),s.rows[i].cells);
+  return section.rows.map(r=>Number(r.cells.at(-1)));
+ }),qualifierCatchCounts[qualifierCountIndex++]);
+}
+assert.equal(qualifierCountIndex,6);
+
 assert.deepEqual(k2017[3].open_sections[0].rows[0].cells,['4','WKS SIÓDEMKA Warszawa','17','119','8','48','4','34','5','37']);
 const confirmedIds=new Map();
 let numberConfirmed=0;
