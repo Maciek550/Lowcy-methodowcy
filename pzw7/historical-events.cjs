@@ -27,6 +27,9 @@ function apply(db,store,batch=data,batchId=migration,expectedEvents=12,expectedR
    const conflicts=db.prepare('SELECT id FROM pzw7_player_events WHERE id=? OR (length(?)=10 AND event_date=? AND discipline=?)').all(e.id,e.event_date,e.event_date,e.discipline);
    // Only documented pairs on the same day and discipline may coexist.
    const documentedSeparateEvents={
+    // The undated import formerly mislabeled 11 June is retained reversibly;
+    // the separate national competition is dated 11 June by its own protocols.
+    '2011-06-11|Spinning':new Set(['archive-2011-06-11-zegrze-okreg-spinning','archive-2011-06-11-national-spinning-gpp-dolna-wisla']),
     '2022-04-09|Spławik':new Set(['archive-2022-04-09-zeranski','archive-2022-04-09-kobialka-okreg-splawik']),
     '2021-06-25|Mucha':new Set(['archive-2021-06-25-national-mucha-mp-juniorzy','archive-2021-06-25-national-mucha-mp-seniorzy']),
     '2024-05-30|Mucha':new Set(['archive-2024-05-30-san-mk','archive-2024-05-30-okreg-mucha']),

@@ -1,0 +1,269 @@
+{
+  "events": [
+    {
+      "id": "archive-2011-06-11-national-spinning-gpp-dolna-wisla",
+      "event_date": "2011-06-11",
+      "title": "Spinningowe GP Polski: Puchar Dolnej Wisły (11–12.06.2011)",
+      "discipline": "Spinning",
+      "venue": "Wisła – Grudziądz i Jezioro Wieczno – Ryńsk",
+      "source_url": "https://www.skala-grudziadz.pl/osagrudziadz/spinning/pliki/wyniki/2011-2_tury.pdf",
+      "gp": false,
+      "note": "Oficjalne protokoły Okręgu PZW w Toruniu. Pokazano tylko zawodników Koła nr 7 i drużynę WKS Siódemka. W I i II turze podano miejsca sektorowe; w odnalezionych arkuszach nie ma osobnych lokat indywidualnych w całej turze. Punkty za ryby nie są wagą.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – reprezentanci Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty za ryby",
+            "Suma punktów sektorowych",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "overall",
+              "placing": 14,
+              "weight_g": null,
+              "points": 3350,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "14",
+                "Jan Frąckiewicz",
+                "WKS Siódemka Warszawa",
+                "3 350",
+                "31,0",
+                "33,2"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": null,
+              "point_label": "Punkty za ryby",
+              "note": "Niesklasyfikowany według protokołu końcowego.",
+              "cells": [
+                "NK",
+                "Daniel Sobczak",
+                "WKS Siódemka Warszawa",
+                "—",
+                "84,5",
+                "—"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – 11 czerwca",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Sektor",
+            "Łowisko",
+            "Numer startowy",
+            "Numer łodzi",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "T1",
+              "placing": 6,
+              "weight_g": null,
+              "points": 2290,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "6",
+                "Jan Frąckiewicz",
+                "A",
+                "Wisła – Grudziądz",
+                "43",
+                "—",
+                "11",
+                "33,2",
+                "2 290",
+                "6,0"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": null,
+              "point_label": "Punkty za ryby",
+              "note": "Protokół sektorowy nie podaje lokaty ani punktów za ryby.",
+              "cells": [
+                "—",
+                "Daniel Sobczak",
+                "B",
+                "Jezioro Wieczno – Ryńsk",
+                "85",
+                "14",
+                "—",
+                "—",
+                "—",
+                "45,5"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – 12 czerwca",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Sektor",
+            "Łowisko",
+            "Numer startowy",
+            "Numer łodzi",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "T2",
+              "placing": 25,
+              "weight_g": null,
+              "points": 1060,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "25",
+                "Jan Frąckiewicz",
+                "B",
+                "Jezioro Wieczno – Ryńsk",
+                "43",
+                "15",
+                "10",
+                "22,8",
+                "1 060",
+                "25,0"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": null,
+              "point_label": "Punkty za ryby",
+              "note": "Protokół sektorowy nie podaje lokaty ani punktów za ryby.",
+              "cells": [
+                "—",
+                "Daniel Sobczak",
+                "A",
+                "Wisła – Grudziądz",
+                "85",
+                "—",
+                "—",
+                "—",
+                "—",
+                "39,0"
+              ]
+            }
+          ]
+        }
+      ],
+      "open_sections": [
+        {
+          "label": "Klasyfikacja końcowa drużynowa – WKS Siódemka",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Suma punktów sektorowych",
+            "Najdłuższa ryba [cm]",
+            "Punkty do GPx (źródłowe)"
+          ],
+          "rows": [
+            {
+              "placing": 28,
+              "player_id": null,
+              "cells": [
+                "28",
+                "WKS Siódemka Warszawa",
+                "3 350",
+                "115,5",
+                "33,2",
+                "28,0"
+              ]
+            }
+          ],
+          "source_url": "https://www.skala-grudziadz.pl/osagrudziadz/spinning/pliki/wyniki/2011-2_tury.pdf#page=16"
+        },
+        {
+          "label": "Tura 1 – klasyfikacja drużynowa WKS Siódemka",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Suma punktów sektorowych",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "placing": 24,
+              "player_id": null,
+              "cells": [
+                "24",
+                "WKS Siódemka Warszawa",
+                "2 290",
+                "51,5",
+                "33,2"
+              ]
+            }
+          ],
+          "source_url": "https://www.skala-grudziadz.pl/osagrudziadz/spinning/pliki/wyniki/2011-2_tury.pdf#page=5"
+        },
+        {
+          "label": "Tura 2 – klasyfikacja drużynowa WKS Siódemka",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Suma punktów sektorowych",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "placing": 30,
+              "player_id": null,
+              "cells": [
+                "30",
+                "WKS Siódemka Warszawa",
+                "1 060",
+                "64,0",
+                "22,8"
+              ]
+            }
+          ],
+          "source_url": "https://www.skala-grudziadz.pl/osagrudziadz/spinning/pliki/wyniki/2011-2_tury.pdf#page=10"
+        }
+      ]
+    }
+  ]
+}
