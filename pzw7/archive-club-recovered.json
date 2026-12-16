@@ -42625,6 +42625,108 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2025-11-08-wda-mucha-klub",
+      "event_date": "2025-11-08",
+      "title": "Muchowe GPx Koła nr 7 – Wda (8–11.11.2025)",
+      "discipline": "Mucha",
+      "venue": "Rzeka Wda",
+      "source_url": "https://pzw7.ompzw.pl/news/gpx-muchowe-8-11-listopada-wda",
+      "gp": true,
+      "note": "Relacja Koła podaje 5 sklasyfikowanych miejsc i 6 startujących. Andrei Anpilau złowił największą rybę (43 cm) i zdobył Puchar Prezesa. Rozegrano dwie tury; relacja nie zawiera klubowych tabel tur, punktów ani rezultatu szóstego zawodnika. Klasyfikację Koła zachowano oddzielnie od wyników Okręgu.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – wyniki Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Robert",
+              "last_name": "Mularczyk",
+              "source": "Robert Mularczyk",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "1",
+                "Robert Mularczyk",
+                "—"
+              ]
+            },
+            {
+              "first_name": "Uladzimir",
+              "last_name": "Leuchyk",
+              "source": "Uladzimir Leuchyk",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "2",
+                "Uladzimir Leuchyk",
+                "—"
+              ]
+            },
+            {
+              "first_name": "Andrei",
+              "last_name": "Anpilau",
+              "source": "Andrei Anpilau",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Największa ryba zawodów, Puchar Prezesa.",
+              "cells": [
+                "3",
+                "Andrei Anpilau",
+                "43"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Marek Krawiecki",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "4",
+                "Marek Krawiecki",
+                "—"
+              ]
+            },
+            {
+              "first_name": "Mieszko",
+              "last_name": "Łabędziewski",
+              "source": "Mieszko Łabędziewski",
+              "round_key": "overall",
+              "placing": 5,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "5",
+                "Mieszko Łabędziewski",
+                "—"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
