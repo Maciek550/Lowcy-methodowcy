@@ -1103,7 +1103,25 @@ function withMarineSourceNote(e){
  const extra=marineVenueSourceNotes[e.id];
  return extra?{...e,venue:extra.venue??e.venue,note:e.note+extra.note}:e;
 }
+const clubVenueEvidence={
+ 'archive-2026-10-10-serock-team':{
+  note:' Z relacji Koła: 88 ryb (60 okoni i 28 szczupaków); największy szczupak miał 69,3 cm. Zwycięski team złowił 13 szczupaków, a drugi team 8 szczupaków i 1 okonia.'
+ },
+ 'archive-2015-04-25-morskie-mk':{
+  venue:'Morze Bałtyckie – Darłówek',
+  note:' Miejscowość podaje kołowy wykaz podium (https://pzw7.ompzw.pl/artykul/podium-zawodow-mistrzowskich-i-gp); podium zgadza się z protokołem zawodów.'
+ },
+ 'archive-2017-01-14-podlodowe-mk':{
+  venue:'Jezioro Dziekanowskie',
+  note:' Łowisko potwierdzają kołowy wykaz podium (https://pzw7.ompzw.pl/artykul/podium-zawodow-mistrzowskich-i-gp) i galeria z 14.01.2017 (https://pzw7.ompzw.pl/galeria/2017-mk-lod-dziekanow-14-01-2017).'
+ }
+};
+function withClubVenueEvidence(e){
+ const proof=clubVenueEvidence[e.id];
+ return proof?{...e,venue:proof.venue??e.venue,note:e.note+proof.note}:e;
+}
 function expectedArchiveEvent(e){
+ if(clubVenueEvidence[e.id])return withClubVenueEvidence(e);
  if(e.id===oldMarineGpp2015)return officialMarine2015(e);
  if(verifiedNationalMarineRoundRows[e.id])return withMarineSourceNote(projectVerifiedNationalMarineRounds(e));
  if(e.id==='archive-2019-05-09-national-morskie-mp')return projectVerifiedDarlowo2019(e);
@@ -1300,6 +1318,13 @@ function apply2022to2025(db,store){
   const after=withMarineSourceNote(before);
   db.prepare('UPDATE pzw7_event_meta SET venue=?,notes=? WHERE event_id=? AND source_url=? AND venue=? AND notes=?')
    .run(after.venue,after.note,id,before.source_url,before.venue,before.note);
+ }
+ for(const id of Object.keys(clubVenueEvidence)){
+  const base=a.events.find(e=>e.id===id);
+  if(!base)continue;
+  const after=withClubVenueEvidence(base);
+  db.prepare('UPDATE pzw7_event_meta SET venue=?,notes=? WHERE event_id=? AND source_url=? AND gp=? AND venue=? AND notes=?')
+   .run(after.venue,after.note,id,base.source_url,Number(base.gp),base.venue,base.note);
  }
  const cadre2025Base=a.events.find(e=>e.id===cadre2025Id);
  const cadre2025Status=completeMarineProtocol(db,store,cadre2025Base,completedCadre2025(cadre2025Base),4);

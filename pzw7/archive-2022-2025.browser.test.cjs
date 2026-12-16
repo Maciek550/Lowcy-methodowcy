@@ -594,7 +594,7 @@ await page.locator('select[name=year]').selectOption('2026');await page.locator(
 await page.getByRole('button',{name:'Teamowe GPx Koła nr 7 – Serock',exact:true}).click();
 await page.getByRole('heading',{name:'Klasyfikacja końcowa – wyniki teamów',exact:true}).waitFor();
 assert.equal(await page.locator('main tbody tr').count(),18);
-const team=await get('/api/results?event=archive-2026-10-10-serock-team');assert.equal(team.rows.length,18);assert(team.rows.every(x=>x.weight_g===null));assert.equal(team.rows.filter(x=>x.placing===1&&x.historical_points===12250).length,2);
+const team=await get('/api/results?event=archive-2026-10-10-serock-team');assert(team.event.notes.includes('88 ryb (60 okoni i 28 szczupaków)'));assert(team.event.notes.includes('69,3 cm'));assert.equal(team.rows.length,18);assert(team.rows.every(x=>x.weight_g===null));assert.equal(team.rows.filter(x=>x.placing===1&&x.historical_points===12250).length,2);
 assert.equal((await get('/api/gp?year=2026&discipline=Spinning%20teamowy')).rows.length,0);
 assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
 for(const [year,disc,title,count] of [['2022','Feeder',"Feederowe Mistrzostwa Koła nr 7 – Zalew Wykrot",45],['2023','Spinning',"Spinningowe Indywidualne Mistrzostwa Koła nr 7 – Serock",66]]){
@@ -950,7 +950,12 @@ const mk15=await get('/api/results?event=archive-2015-06-13-miodunski-mk');for(c
 assert(mk15.rows.some(r=>r.round_key==='T3'&&r.last_name==='Dorant'&&r.first_name==='Andrzej'&&r.weight_g===null));
 assert(!(await get('/api/events')).find(e=>e.id==='archive-2015-11-14-brzoze').gp);
 for(const [d,n] of [['Spławik',36],['Spinning',49],['Gruntowe',34]])assert.equal((await get('/api/gp?year=2015&discipline='+encodeURIComponent(d))).archive.reduce((s,c)=>s+c.rows.length,0),n);
-const marine15=await get('/api/results?event=archive-2015-04-25-morskie-mk');assert.equal(marine15.rows.length,51);assert(marine15.rows.every(r=>r.weight_g===null));
+const marine15=await get('/api/results?event=archive-2015-04-25-morskie-mk');assert.equal(marine15.event.venue,'Morze Bałtyckie – Darłówek');assert(marine15.event.notes.includes('opis podaje 26–27 kwietnia'));
+const ice17mk=await get('/api/results?event=archive-2017-01-14-podlodowe-mk');
+assert.equal(ice17mk.event.venue,'Jezioro Dziekanowskie');assert.equal(ice17mk.event.event_date,'2017-01-14');
+assert(ice17mk.event.notes.includes('galeria z 14.01.2017'));
+assert.deepEqual(ice17mk.rows.filter(r=>r.last_name==='Fabisiak').map(r=>[r.round_key,r.placing,r.weight_g,r.historical_points]),[['overall',1,null,2585],['T1',1,null,1990],['T2',3,null,595]]);
+assert.equal(marine15.rows.length,51);assert(marine15.rows.every(r=>r.weight_g===null));
 const m16=await get('/api/results?event=archive-2016-04-16-darlowek-mk');for(const k of ['overall','T1','T2'])assert.equal(m16.rows.filter(r=>r.round_key===k).length,17);assert(m16.rows.every(r=>r.weight_g===null));for(const [d,n] of [['Spławik',36],['Spinning',38],['Gruntowe',33]])assert.equal((await get('/api/gp?year=2016&discipline='+encodeURIComponent(d))).archive.reduce((s,c)=>s+c.rows.length,0),n);assert((await get('/api/gp?year=2016&discipline=Sp%C5%82awik')).archive.flatMap(c=>c.rows).some(r=>r.cells.includes('90,5')));
 for(const [id,rounds,count] of [['archive-2016-05-28-miodunski-mk',['overall','T1','T2','T3'],21],['archive-2016-05-21-serock-mk',['overall','T1','T2'],34],['archive-2016-01-23-dziekanow-mk',['overall','T1','T2'],22]]){const v=await get('/api/results?event='+id);for(const k of rounds)assert.equal(v.rows.filter(r=>r.round_key===k).length,count);}const ice16=await get('/api/results?event=archive-2016-01-23-dziekanow-mk');assert.equal(ice16.rows.filter(r=>r.round_key==='T1'&&r.placing===12.5).length,2);const mk16=await get('/api/results?event=archive-2016-05-28-miodunski-mk');assert.equal(mk16.rows.filter(r=>r.round_key==='T3'&&r.placing===2.5).length,2);const bug16=await get('/api/results?event=archive-2016-07-01-bug-mk');assert.equal(bug16.rows.find(r=>r.first_name==='Maciej'&&r.last_name==='Fabisiak').weight_g,17460);const plock16=await get('/api/results?event=archive-2016-09-03-plock-puchar');assert.equal(plock16.rows.length,5);
 for(const [id,count] of [['archive-2017-01-14-podlodowe-mk',17],['archive-2017-05-13-morskie-mk',18],['archive-2017-05-27-zegrze-mk',35]]){const v=await get('/api/results?event='+id);for(const k of ['overall','T1','T2'])assert.equal(v.rows.filter(r=>r.round_key===k).length,count);}const gp17=await get('/api/gp?year=2017&discipline=Sp%C5%82awik');assert.equal(gp17.archive.reduce((s,c)=>s+c.rows.length,0),28);assert.equal(gp17.archive.flatMap(c=>c.rows).filter(r=>r.player_id===null).length,2);const f17=await get('/api/gp?year=2017&discipline=Gruntowe');assert.equal(f17.archive[0].rows.length,20);assert.equal(f17.archive[0].rows.filter(r=>r.player_id===null).length,1);const s17=await get('/api/results?event=archive-2017-05-06-serock');assert.equal(s17.rows.filter(r=>r.placing===null).length,18);
@@ -968,7 +973,7 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
  await page.getByRole('button',{name:'Podlodowe Mistrzostwa Koła',exact:true}).click();
  await page.getByRole('heading',{name:'Podlodowe Mistrzostwa Koła · 14.01.2017',exact:true}).waitFor();
  await page.getByRole('heading',{name:'Klasyfikacja końcowa',exact:true}).waitFor();
- assert.equal(await page.locator('.result-detail .card > p.muted').first().textContent(),'Podlodowe · Nie podano w protokole');
+ assert.equal(await page.locator('.result-detail .card > p.muted').first().textContent(),'Podlodowe · Jezioro Dziekanowskie');
  assert.equal(await page.locator('.result-detail tbody tr').count(),51);
  const geometry=await page.locator('.result-rounds > .result-section').evaluateAll(sections=>sections.map(s=>{
    const h=s.querySelector('h3').getBoundingClientRect(),t=s.querySelector('.scroll').getBoundingClientRect();
