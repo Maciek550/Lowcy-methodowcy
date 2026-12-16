@@ -1,0 +1,606 @@
+{
+  "events": [
+    {
+      "id": "archive-2024-11-10-national-spinning-puchar-zegrze",
+      "event_date": "2024-11-10",
+      "title": "Puchar Zalewu Zegrzyńskiego – otwarte spinningowe zawody teamów (10.11.2024)",
+      "discipline": "Spinning teamowy",
+      "venue": "Zalew Zegrzyński (Zegrze–Dębe)",
+      "gp": false,
+      "source_url": "https://xtramarlin.pl/wyniki/pdf/wyniki455.pdf",
+      "note": "Jedna tura z łodzi, więc jej miejsce jest wynikiem końcowym. Punktacja długościowa, nie waga: 1 cm = 1 pkt, długość zaokrąglana w górę. K7 przy nazwisku oznacza zawodnika Koła 7 w teamie o innej nazwie, nie zgłoszenie teamu jako Koło 7. Wiersz MIKADO w protokole nie zawiera prawdziwych nazwisk.",
+      "open_sections": [
+        {
+          "label": "Klasyfikacja końcowa – pełny protokół jednej tury",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Skład",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Ryby [szt.]",
+            "Najdłuższa [cm]",
+            "Koło"
+          ],
+          "source_url": "https://xtramarlin.pl/wyniki/pdf/wyniki455.pdf",
+          "rows": [
+            {
+              "cells": [
+                "1",
+                "Gold Team Reaktywacja",
+                "Cygler Hubert / Mamaj Piotr",
+                "458",
+                "1",
+                "9",
+                "61,7",
+                "—"
+              ],
+              "placing": 1,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "2",
+                "Zadzior JMC Adventure",
+                "Bondarenko Paweł / Ratyński Roman",
+                "285",
+                "2",
+                "5",
+                "77,1",
+                "—"
+              ],
+              "placing": 2,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "3",
+                "Warszawa Ochota V",
+                "Piotr Anasik / Jan Okolus",
+                "249",
+                "3",
+                "5",
+                "72,6",
+                "7"
+              ],
+              "placing": 3,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "4",
+                "Art & Wilqu Team",
+                "Wilk Wojciech / Artur Woźniak (K7)",
+                "225",
+                "4",
+                "4",
+                "66,4",
+                "—"
+              ],
+              "placing": 4,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "5",
+                "Team JP Skorpiony",
+                "Nowicki Piotr / Nikiel Jakub",
+                "190",
+                "5",
+                "6",
+                "73,5",
+                "—"
+              ],
+              "placing": 5,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "6",
+                "BLACK TEAM",
+                "Zaborowski Józef / Brzezowski Michał",
+                "177",
+                "6",
+                "6",
+                "55,8",
+                "—"
+              ],
+              "placing": 6,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "7",
+                "MDG",
+                "Gródkowski Michał / Gródkowski Daniel",
+                "175",
+                "7",
+                "4",
+                "80,2",
+                "—"
+              ],
+              "placing": 7,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "8",
+                "TEAM MROCZKI",
+                "Mroczkowski Marcin / Wronka Kacper",
+                "175",
+                "8",
+                "3",
+                "64,3",
+                "—"
+              ],
+              "placing": 8,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "9",
+                "Team JAR-TOM",
+                "Ząbczyński Tomasz / Lasota Jarosław",
+                "172",
+                "9",
+                "3",
+                "62,4",
+                "—"
+              ],
+              "placing": 9,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "10",
+                "SOCHO TEAM",
+                "Jaworski Patryk / Wilamowski Maciej",
+                "166",
+                "10",
+                "3",
+                "67,7",
+                "—"
+              ],
+              "placing": 10,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "11",
+                "MYSZOMIARKI",
+                "Ponichtera Edyta / Ponichtera Maciej",
+                "164",
+                "11",
+                "3",
+                "72,3",
+                "—"
+              ],
+              "placing": 11,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "12",
+                "Konsekwencja Legionowo",
+                "Tosiak Tomasz / Szeligowski Piotr",
+                "147",
+                "12",
+                "3",
+                "75,3",
+                "—"
+              ],
+              "placing": 12,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "13",
+                "GT Team",
+                "Gzula Szymon / Topolski Wojciech",
+                "135",
+                "13",
+                "3",
+                "61,7",
+                "—"
+              ],
+              "placing": 13,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "14",
+                "ROBINSON",
+                "Daniel Sobczak (K7) / Adam Dąbrowski (K7)",
+                "132",
+                "14",
+                "2",
+                "82,7",
+                "—"
+              ],
+              "placing": 14,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "15",
+                "WildRiver.pl",
+                "Marczyszyn Wojciech / Kacprzak Jakub",
+                "130",
+                "15",
+                "2",
+                "82,3",
+                "—"
+              ],
+              "placing": 15,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "16",
+                "BOLOSQUAD",
+                "Cherubin Grzegorz / Kociszewski Arkadiusz",
+                "110",
+                "16",
+                "2",
+                "61,4",
+                "—"
+              ],
+              "placing": 16,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "17",
+                "DE-JOT TEAM",
+                "Lupa Józef / Grzywna Dariusz",
+                "106",
+                "17",
+                "2",
+                "54,2",
+                "—"
+              ],
+              "placing": 17,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "18",
+                "613 TEAM",
+                "Sławiński Maciej / Pierzchanowski Roman",
+                "96",
+                "18",
+                "2",
+                "73,5",
+                "—"
+              ],
+              "placing": 18,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "19",
+                "SAMI SWOI",
+                "Drywulski Robert / Chmielewski Leszek",
+                "82",
+                "19",
+                "2",
+                "59,4",
+                "—"
+              ],
+              "placing": 19,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "20",
+                "OKOŃ Narew",
+                "Wójtowicz Łukasz / Dobrowolski Adam",
+                "79",
+                "20",
+                "1",
+                "79,0",
+                "—"
+              ],
+              "placing": 20,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "21",
+                "Bad Boys",
+                "Wojciechowski Paweł / Stankiewicz Rafał",
+                "73",
+                "21",
+                "2",
+                "50,7",
+                "—"
+              ],
+              "placing": 21,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "22",
+                "Team Bez Strachu",
+                "Kesling Robert / Jerzak Radosław",
+                "59",
+                "22",
+                "1",
+                "58,1",
+                "—"
+              ],
+              "placing": 22,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "23",
+                "Eldorado",
+                "Czajkowski Radosław / Kołodziejek Piotr",
+                "51",
+                "23",
+                "1",
+                "51,0",
+                "—"
+              ],
+              "placing": 23,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "24",
+                "ROBINSON 2",
+                "Kozieł Piotr / Pustuła Mateusz",
+                "51",
+                "24",
+                "1",
+                "50,7",
+                "—"
+              ],
+              "placing": 24,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "25",
+                "GoldenBoys",
+                "Szeligowski Piotr / Ignaszewski Michał",
+                "47",
+                "25",
+                "1",
+                "46,2",
+                "—"
+              ],
+              "placing": 25,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "26",
+                "Jebucki i Syn",
+                "Kosewski Dariusz / Ciruk Łukasz",
+                "46",
+                "26",
+                "1",
+                "45,9",
+                "—"
+              ],
+              "placing": 26,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "27",
+                "Perkoz Team",
+                "Stępień Piotr / Siejbik Marek",
+                "34",
+                "27",
+                "1",
+                "33,1",
+                "—"
+              ],
+              "placing": 27,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "28",
+                "Żaba",
+                "Motyczyński Tomasz / Zawadzki Zbigniew",
+                "0",
+                "32",
+                "0",
+                "—",
+                "—"
+              ],
+              "placing": 28,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "28",
+                "CRAZY GYM TEACHERS",
+                "Plechawski Piotr / Kolasza Robert",
+                "0",
+                "32",
+                "0",
+                "—",
+                "—"
+              ],
+              "placing": 28,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "28",
+                "MIKADO",
+                "—",
+                "0",
+                "32",
+                "0",
+                "—",
+                "—"
+              ],
+              "placing": 28,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "28",
+                "TEAM SPINMAD",
+                "Olędzki Adam / Kisieliński Rafał",
+                "0",
+                "32",
+                "0",
+                "—",
+                "—"
+              ],
+              "placing": 28,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "28",
+                "KOŁO 4 WARSZAWA PRAGA POŁUDNIE",
+                "Putek Rafał / Tys Hubert",
+                "0",
+                "32",
+                "0",
+                "—",
+                "—"
+              ],
+              "placing": 28,
+              "player_id": null
+            }
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "label": "Wyniki zawodników Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Team",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Ryby [szt.]",
+            "Najdłuższa [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Anasik",
+              "source": "Anasik Piotr",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": 249,
+              "point_label": "Punkty teamu za ryby",
+              "station": "13",
+              "sector_points": 3,
+              "note": "Wynik teamu z jedynej tury.",
+              "cells": [
+                "3",
+                "Piotr Anasik",
+                "Warszawa Ochota V",
+                "249",
+                "3",
+                "5",
+                "72,6"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Okolus",
+              "source": "Okolus Jan",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": 249,
+              "point_label": "Punkty teamu za ryby",
+              "station": "13",
+              "sector_points": 3,
+              "note": "Wynik teamu z jedynej tury.",
+              "cells": [
+                "3",
+                "Jan Okolus",
+                "Warszawa Ochota V",
+                "249",
+                "3",
+                "5",
+                "72,6"
+              ]
+            },
+            {
+              "first_name": "Artur",
+              "last_name": "Woźniak",
+              "source": "Woźniak Artur",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": null,
+              "points": 225,
+              "point_label": "Punkty teamu za ryby",
+              "station": "2",
+              "sector_points": 4,
+              "note": "Wynik teamu z jedynej tury.",
+              "cells": [
+                "4",
+                "Artur Woźniak",
+                "Art & Wilqu Team",
+                "225",
+                "4",
+                "4",
+                "66,4"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Sobczak Daniel",
+              "round_key": "overall",
+              "placing": 14,
+              "weight_g": null,
+              "points": 132,
+              "point_label": "Punkty teamu za ryby",
+              "station": "10",
+              "sector_points": 14,
+              "note": "Wynik teamu z jedynej tury.",
+              "cells": [
+                "14",
+                "Daniel Sobczak",
+                "ROBINSON",
+                "132",
+                "14",
+                "2",
+                "82,7"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Dąbrowski Adam",
+              "round_key": "overall",
+              "placing": 14,
+              "weight_g": null,
+              "points": 132,
+              "point_label": "Punkty teamu za ryby",
+              "station": "10",
+              "sector_points": 14,
+              "note": "Wynik teamu z jedynej tury.",
+              "cells": [
+                "14",
+                "Adam Dąbrowski",
+                "ROBINSON",
+                "132",
+                "14",
+                "2",
+                "82,7"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
