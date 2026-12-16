@@ -70,7 +70,7 @@ for(let i=0;i<2;i++){
  assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results WHERE event_id=?').get(orzycLegacyId).n,8);
  app.db.close();app=null;
 }
-app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,10903);
+app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,10904);
 assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rank_only_rows').get().n,48);
 assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results WHERE placing=20.5').get().n,5);
 assert.equal(app.db.prepare('PRAGMA foreign_key_check').all().length,0);
@@ -696,6 +696,12 @@ for(const [id,venue,count,note] of [
  assert.equal(v.sections[0].rows.length,count);
  assert(v.event.notes.includes(note==='s. 57'?'#page=57':note));
 }
+const school22=await get('/api/results?event=archive-2022-09-10-szkolki-okreg-splawik');
+const school23=await get('/api/results?event=archive-2023-09-03-szkolki-okreg-splawik');
+assert.deepEqual([school22.event.scope,school22.event.event_date,school22.event.venue,school22.event.gp],['district','2022-09-10','Kanał Żerański – Kobiałka',0]);
+assert.deepEqual(school22.rows.map(r=>[r.first_name,r.last_name,r.placing,r.weight_g,r.player_id]),[['Bartosz','Koper',1,null,school23.rows.find(r=>r.last_name==='Koper').player_id]]);
+assert.deepEqual(school22.sections[0].rows[0].cells,['1','Bartosz Koper','—','—']);
+assert(school22.event.notes.includes('file-6676.pdf#page=4'));
 const zegrzeMp26=await get('/api/results?event=archive-2026-10-01-national-spinning-mp');
 assert.equal(zegrzeMp26.event.scope,'national');assert.equal(zegrzeMp26.event.gp,0);
 assert.deepEqual(zegrzeMp26.sections.map(s=>s.rows.map(r=>r.placing)),[[12,12],[15,15],[30,30],[8,8]]);
@@ -800,7 +806,7 @@ assert.equal(await page.locator('main tbody tr').count(),27);
 assert.match(await page.locator('main table').first().textContent(),/Dębski Szynon/);
 await page.goto(base);await page.getByRole('button',{name:/^Wyniki 2009-\d{4}$/}).click();
 await page.locator('select[name=year]').selectOption('2022');await page.locator('select[name=discipline]').selectOption('Spławik');
-const buttons=page.getByRole('button',{name:'Otwórz wyniki',exact:true});assert.equal(await buttons.count(),7);for(const id of ['archive-2022-03-27-okreg-splawik','archive-2022-09-11-okreg-splawik','archive-2022-okreg-splawik-roczna'])assert.equal(await page.locator('[data-result-id='+id+']').count(),1);
+const buttons=page.getByRole('button',{name:'Otwórz wyniki',exact:true});assert.equal(await buttons.count(),8);for(const id of ['archive-2022-03-27-okreg-splawik','archive-2022-09-10-szkolki-okreg-splawik','archive-2022-09-11-okreg-splawik','archive-2022-okreg-splawik-roczna'])assert.equal(await page.locator('[data-result-id='+id+']').count(),1);
 const season22=await get('/api/results?event=archive-2022-okreg-splawik-roczna');
 assert.equal(season22.event.scope,'district');assert.equal(season22.event.gp,0);assert.deepEqual(season22.rows.map(r=>[r.first_name,r.last_name,r.placing,r.weight_g,r.historical_points]),[['Maciej','Fabisiak',1,14100,6]]);
 await page.getByRole('button',{name:'Spławikowe Mistrzostwa Koła nr 7 – Kanał Grunwaldzki',exact:true}).click();
@@ -1101,7 +1107,7 @@ app.db.prepare('UPDATE pzw7_players SET active=0,historical=1 WHERE id=?').run(a
 assert.equal(fix(app.db),'corrected');assert.equal(fix(app.db),'corrected');
 assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_players WHERE id=?').get(alias).n,0);
 assert.equal(app.db.prepare('SELECT weight_g FROM pzw7_player_results WHERE player_id=? AND event_id=?').get(zid,ze).weight_g,750);
-assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,10903);
+assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,10904);
 assert.equal(app.db.prepare('PRAGMA foreign_key_check').all().length,0);
 // Administrator-approved identity pairs, no loss of results or source evidence.
 const names=require('./historical-events.cjs'),pairs=names.approvedNames;
@@ -1131,7 +1137,7 @@ app.db.prepare('DELETE FROM pzw7_player_results WHERE player_id=? AND event_id=?
 assert(names.correctApprovedNames(app.db).some(s=>s.alias==='Marek Srebrnik'&&s.status==='merged'));
 assert(!app.db.prepare('SELECT 1 FROM pzw7_players WHERE id=?').get(alt));
 assert.equal(app.db.prepare('SELECT source_name FROM pzw7_historical_result WHERE player_id=? AND event_id=? AND round_key=?').get(g,old.event_id,old.round_key).source_name,old.source_name);
-assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,10903);
+assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,10904);
 assert.equal(app.db.prepare('PRAGMA foreign_key_check').all().length,0);
 // 2014 GP from the official club archive; preserve missing positions and source values.
 for(const [disc,count] of [['Spławik',36],['Spinning',53],['Podlodowe',29],['Gruntowe',28]]){
@@ -1847,6 +1853,6 @@ assert.deepEqual(zeCheck.map(r=>[r.placing,JSON.parse(r.cells_json)[1]]),[[8,'Do
 
 assert.equal(app.db.prepare('SELECT placing FROM pzw7_player_results WHERE event_id=? AND player_id=?').get(corrected19.event.id,py19.player_id).placing,5);
 assert.equal(JSON.parse(app.db.prepare('SELECT cells_json FROM pzw7_archive_section_rows WHERE event_id=? AND player_id=?').get(corrected19.event.id,py19.player_id).cells_json)[0],'5');
-assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,10903);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rank_only_rows').get().n,48);
-console.log('PASS archive 10318 results, 939 GP rows, fractional ties, rank-only, Chromium and reimport');
+assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,10904);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rank_only_rows').get().n,48);
+console.log('PASS archive 10319 results, 939 GP rows, fractional ties, rank-only, Chromium and reimport');
 }finally{if(browser)await browser.close();if(app){if(app.server.listening)await new Promise(r=>app.server.close(r));try{app.db.close()}catch{}}fs.rmSync(dir,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exitCode=1});

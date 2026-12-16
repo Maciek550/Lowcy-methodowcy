@@ -1,6 +1,46 @@
 {
   "events": [
     {
+      "id": "archive-2022-09-10-szkolki-okreg-splawik",
+      "event_date": "2022-09-10",
+      "title": "Spławikowe Mistrzostwa Szkółek Wędkarskich Okręgu Mazowieckiego – Kobiałka",
+      "discipline": "Spławik",
+      "venue": "Kanał Żerański – Kobiałka",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-7550.pdf#page=15",
+      "note": "Okręgowe sprawozdanie publikuje miejsce w kategorii, nie podaje wagi ani stanowiska. Oryginalna lista startowa potwierdza pełną nazwę Koła nr 7 Warszawa Ochota: https://ompzw.pl/files/filesfile/1/file-6676.pdf#page=4. W sprawozdaniu przy właściwym numerze koła wpisano inną dzielnicę. Nie publikowano wyników osób występujących wyłącznie na liście startowej.",
+      "sections": [
+        {
+          "label": "Klasyfikacja indywidualna – miejsce w kategorii",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Waga [g]",
+            "Stanowisko"
+          ],
+          "rows": [
+            {
+              "first_name": "Bartosz",
+              "last_name": "Koper",
+              "source": "Koper BARTOSZ",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "Miejsce w odrębnej kategorii. Niedostępne dane pozostawiono puste.",
+              "cells": [
+                "1",
+                "Bartosz Koper",
+                "—",
+                "—"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "archive-2023-09-03-szkolki-okreg-splawik",
       "event_date": "2023-09-03",
       "title": "Spławikowe Mistrzostwa Szkółek Wędkarskich Okręgu Mazowieckiego – Kobiałka",
