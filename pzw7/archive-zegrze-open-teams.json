@@ -1676,6 +1676,537 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2021-okreg-spinning-gpx-sezon",
+      "event_date": "2021",
+      "title": "Spinningowe GPx Okręgu Mazowieckiego 2021 – klasyfikacja końcowa",
+      "discipline": "Spinning",
+      "venue": "Cykl Okręgu Mazowieckiego",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-6205.pdf",
+      "note": "Klasyfikacja sezonu opublikowana przez Okręg po mistrzostwach i dwóch eliminacjach, nie nowy start ani przeliczenie GPx. Punkty za ryby nie są wagą. Adam Dąbrowski widnieje w wykazie jako NK, bez miejsca. Szczegóły etapów są w protokole źródłowym.",
+      "sections": [
+        {
+          "label": "Klasyfikacja seniorów – reprezentanci Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "KUCHARCZUK Paweł",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": 3820,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "1",
+                "Paweł Kucharczuk",
+                "3 820",
+                "22,0",
+                "32,1"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": 6380,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "2",
+                "Daniel Sobczak",
+                "6 380",
+                "31,0",
+                "58,8"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "TYSZKIEWICZ Remigiusz",
+              "round_key": "overall",
+              "placing": 25,
+              "weight_g": null,
+              "points": 2200,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "25",
+                "Remigiusz Tyszkiewicz",
+                "2 200",
+                "67,0",
+                "22,6"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "overall",
+              "placing": 83,
+              "weight_g": null,
+              "points": 680,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "83",
+                "Jan Frąckiewicz",
+                "680",
+                "110,0",
+                "22,1"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "SKWARSKI Sebastian",
+              "round_key": "overall",
+              "placing": 90,
+              "weight_g": null,
+              "points": 740,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "90",
+                "Sebastian Skwarski",
+                "740",
+                "119,0",
+                "23,6"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "Nieklasyfikowany (NK) w protokole.",
+              "cells": [
+                "NK",
+                "Adam Dąbrowski",
+                "—",
+                "138,0",
+                "—"
+              ]
+            }
+          ]
+        }
+      ],
+      "open_sections": [
+        {
+          "label": "Klasyfikacja drużynowa – Koło 7",
+          "headers": [
+            "Miejsce",
+            "Koło",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Punkty drużynowe"
+          ],
+          "source_url": "https://ompzw.pl/files/filesfile/1/file-6205.pdf#page=7",
+          "rows": [
+            {
+              "cells": [
+                "8",
+                "Koło 7 Warszawa Ochota",
+                "8 360",
+                "258,0",
+                "31,0"
+              ],
+              "placing": 8,
+              "player_id": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2021-okreg-spinning-dwuletnia-2019-2021",
+      "event_date": "2021",
+      "title": "Spinningowa klasyfikacja dwuletnia Okręgu Mazowieckiego – sezony 2019 i 2021",
+      "discipline": "Spinning",
+      "venue": "Cykl Okręgu Mazowieckiego",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-6183.pdf",
+      "note": "Opublikowane zestawienie dwuletnie sezonów 2019 i 2021, z niepełnym bilansem sezonu 2021 (po I eliminacji). Nie zastępuje końcowej tabeli GPx 2021 ani nie zmienia naliczeń. Punkty za ryby nie są wagą.",
+      "sections": [
+        {
+          "label": "Klasyfikacja seniorów – reprezentanci Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Koło",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "KUCHARCZUK Paweł",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": 7120,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "2",
+                "Paweł Kucharczuk",
+                "Koło 7 II",
+                "7 120",
+                "82,0",
+                "32,1"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "overall",
+              "placing": 6,
+              "weight_g": null,
+              "points": 8000,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "6",
+                "Daniel Sobczak",
+                "Koło 7 I",
+                "8 000",
+                "93,0",
+                "58,8"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "overall",
+              "placing": 39,
+              "weight_g": null,
+              "points": 6180,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "39",
+                "Adam Dąbrowski",
+                "Koło 7 I",
+                "6 180",
+                "172,0",
+                "45,8"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "SKWARSKI Sebastian",
+              "round_key": "overall",
+              "placing": 44,
+              "weight_g": null,
+              "points": 5200,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "44",
+                "Sebastian Skwarski",
+                "Koło 7",
+                "5 200",
+                "181,5",
+                "26,2"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "URBAŃSKA Monika",
+              "round_key": "overall",
+              "placing": 51,
+              "weight_g": null,
+              "points": 4460,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "51",
+                "Monika Urbańska",
+                "Koło 7 II",
+                "4 460",
+                "191,0",
+                "68,5"
+              ]
+            },
+            {
+              "first_name": "Karol",
+              "last_name": "Mazurek",
+              "source": "MAZUREK Karol",
+              "round_key": "overall",
+              "placing": 60,
+              "weight_g": null,
+              "points": 3540,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "60",
+                "Karol Mazurek",
+                "Koło 7",
+                "3 540",
+                "198,0",
+                "57,1"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "overall",
+              "placing": 67,
+              "weight_g": null,
+              "points": 2560,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "67",
+                "Jan Frąckiewicz",
+                "Koło 7 I",
+                "2 560",
+                "208,0",
+                "23,6"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "TYSZKIEWICZ Remigiusz",
+              "round_key": "overall",
+              "placing": 86,
+              "weight_g": null,
+              "points": 1440,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "86",
+                "Remigiusz Tyszkiewicz",
+                "Koło 7",
+                "1 440",
+                "233,0",
+                "22,6"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "overall",
+              "placing": 92,
+              "weight_g": null,
+              "points": 2720,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "92",
+                "Piotr Kozak",
+                "Koło 7 II",
+                "2 720",
+                "239,0",
+                "46,2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2022-okreg-spinning-dwuletnia-2021-2022",
+      "event_date": "2022",
+      "title": "Spinningowa klasyfikacja dwuletnia Okręgu Mazowieckiego – sezony 2021 i 2022",
+      "discipline": "Spinning",
+      "venue": "Cykl Okręgu Mazowieckiego",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-6850.pdf",
+      "note": "Klasyfikacja dwuletnia Okręgu opublikowana po II eliminacji w sezonie 2022. Zachowano oryginalne miejsca i punkty bez przeliczeń. Jest to podsumowanie, a nie osobny start; punkty za ryby nie są wagą.",
+      "sections": [
+        {
+          "label": "Klasyfikacja seniorów – reprezentanci Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Koło",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "KUCHARCZUK Paweł",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": 8250,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "1",
+                "Paweł Kucharczuk",
+                "Koło 7 II",
+                "8 250",
+                "49,0",
+                "60,0"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "overall",
+              "placing": 8,
+              "weight_g": null,
+              "points": 14000,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "8",
+                "Daniel Sobczak",
+                "Koło 7 I",
+                "14 000",
+                "84,0",
+                "58,8"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "TYSZKIEWICZ Remigiusz",
+              "round_key": "overall",
+              "placing": 21,
+              "weight_g": null,
+              "points": 9940,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "21",
+                "Remigiusz Tyszkiewicz",
+                "Koło 7",
+                "9 940",
+                "136,0",
+                "61,6"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "overall",
+              "placing": 36,
+              "weight_g": null,
+              "points": 7570,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "36",
+                "Adam Dąbrowski",
+                "Koło 7 I",
+                "7 570",
+                "171,0",
+                "63,2"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "overall",
+              "placing": 37,
+              "weight_g": null,
+              "points": 5270,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "37",
+                "Jan Frąckiewicz",
+                "Koło 7 I",
+                "5 270",
+                "172,0",
+                "67,3"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "overall",
+              "placing": 46,
+              "weight_g": null,
+              "points": 4260,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "46",
+                "Piotr Kozak",
+                "Koło 7 II",
+                "4 260",
+                "185,0",
+                "80,6"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "URBAŃSKA Monika",
+              "round_key": "overall",
+              "placing": 57,
+              "weight_g": null,
+              "points": 4620,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "57",
+                "Monika Urbańska",
+                "Koło 7 II",
+                "4 620",
+                "205,0",
+                "62,0"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "SKWARSKI Sebastian",
+              "round_key": "overall",
+              "placing": 66,
+              "weight_g": null,
+              "points": 2740,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "66",
+                "Sebastian Skwarski",
+                "Koło 7",
+                "2 740",
+                "215,0",
+                "26,7"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

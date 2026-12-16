@@ -317,6 +317,7 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
     'archive-2013-08-17-national-spinning-gpp-slubice',
     'archive-2013-09-21-national-spinning-gpp-uraz',
   ]);
+  const recentProofCards=new Map(require('./archive-zegrze-open-teams.json').events.map(e=>[e.id,e.source_url]));
   function publicResult(id){
     if(id==='archive-2015-national-morskie-gpp-roczna'&&modernArchiveStatus?.marineGpp2015Status==='installed')id='archive-2015-national-morskie-gpp';
     if(legionowoUnified&&id===legionowo.oldId)id=legionowo.id;
@@ -348,6 +349,11 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
     const result={event:e,sections,...(club7Rows?{club7_rows:club7Rows}:{}),...(kobialka15?{interclub_excerpt:true,interclub_organizer_source:kobialkaArchive.organizer_source_url}:{}),...((compactHistoricalTeamCards.has(id)||id==='archive-2012-06-09-national-spinning-gpp-dolna-wisla')?{fit_compact_tables:true}:{}),...(districtTeamRounds?{district_team_rounds:true}:{}),...(verifiedSpinDetails.has(id)||compactHistoricalTeamCards.has(id)||districtTeamRounds||['archive-2023-11-11-miedzykolowe-spinning-puchar-zegrze','archive-2011-06-11-national-spinning-gpp-dolna-wisla','archive-2010-national-spinning-gpp-roczna','archive-2012-06-09-national-spinning-gpp-dolna-wisla'].includes(id)?{fit_result_tables:true}:{}),interclub_sections:interclub,rows:all(`SELECT p.id AS player_id,p.first_name,p.last_name,r.round_key,r.placing,r.weight_g,d.station,d.sector_points,h.points AS historical_points,h.point_label,h.note AS historical_note,h.source_name
       FROM pzw7_player_results r JOIN pzw7_players p ON p.id=r.player_id LEFT JOIN pzw7_result_detail d ON d.player_id=r.player_id AND d.event_id=r.event_id AND d.round_key=r.round_key LEFT JOIN pzw7_historical_result h ON h.player_id=r.player_id AND h.event_id=r.event_id AND h.round_key=r.round_key WHERE r.event_id=?
       ORDER BY CASE WHEN r.round_key='overall' THEN 0 ELSE 1 END,r.round_key,r.placing IS NULL,r.placing,p.last_name,p.first_name`,id).map(r=>({...r,display_name:r.source_name?historicalEvents.approvedDisplay([r.source_name],r.first_name,r.last_name)?.[0]:null}))};
+    if(recentProofCards.has(id)){
+      const url=recentProofCards.get(id);
+      if(/^https:\/\/(?:ompzw\.pl|xtramarlin\.pl)\//.test(url))result.evidence=[{label:'Źródło wyników (PDF)',url}];
+      if(/^archive-\d{4}-okreg-spinning-/.test(id))result.fit_result_tables=true;
+    }
     if(worldIce){
       result.fit_result_tables=true;
       result.fit_compact_tables=true;
