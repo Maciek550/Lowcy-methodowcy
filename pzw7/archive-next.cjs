@@ -1197,6 +1197,21 @@ function withMarineSourceNote(e){
  return extra?{...e,venue:extra.venue??e.venue,note:e.note+extra.note}:e;
 }
 const clubVenueEvidence={
+ 'archive-2014-06-21-muchowe-mk':{
+  venue:'Lesko',
+  note:' Miejscowość podaje sprawozdanie Okręgu (https://ompzw.pl/files/filesfile/1/file-3642.pdf#page=57), a relacja Koła potwierdza, że mistrzostwa kołowe rozegrano razem z okręgowymi.'
+ },
+ 'archive-2014-06-21-muchowe-okreg-mo':{
+  venue:'Lesko',
+  note:' Miejscowość podaje sprawozdanie Okręgu (https://ompzw.pl/files/filesfile/1/file-3642.pdf#page=57). Dokument przy 3. miejscu Roberta Mularczyka podaje Koło nr 4; relacja Koła nr 7 wskazuje go jako zawodnika własnej drużyny. To rozbieżność źródeł; zachowano oryginalną tabelę i jej opis.'
+ },
+ 'archive-2016-08-06-dogrywka-karpiowa':{
+  venue:'Halinów',
+  note:' Halinów potwierdza kołowy wykaz wyników (https://pzw7.ompzw.pl/artykul/2016-wyniki-gruntowe), który linkuje do protokołu z 6 sierpnia. Największego karpia o wadze 6 880 g złowił Łukasz Szczotek.'
+ },
+ 'archive-2017-09-03-karpie':{
+  note:' Największego karpia o wadze 7 600 g złowił Henryk Lipski. W relacji i kołowym wykazie nie podano łowiska.'
+ },
  'archive-2009-club-splawik-gpx-wieliszew':{title:'Spławikowe GPx – Wieliszew (2009, biogram Piotra Kozaka)',note:' Biogram nie wskazuje Koła nr 7 jako organizatora; afiliacja w tych zawodach nie jest potwierdzona.'},
  'archive-2009-club-splawik-mk':{title:'Spławikowe Mistrzostwa Koła (2009, biogram Piotra Kozaka)',note:' Biogram nie wskazuje Koła nr 7 jako organizatora; afiliacja w tych zawodach nie jest potwierdzona.'},
  'archive-2009-club-morskie-mk-wladyslawowo':{title:'Morskie Mistrzostwa Koła – Władysławowo (2009, biogram Piotra Kozaka)',note:' Biogram nie wskazuje Koła nr 7 jako organizatora; afiliacja w tych zawodach nie jest potwierdzona.'},
@@ -1218,7 +1233,9 @@ function withClubVenueEvidence(e){
  return proof?{...e,title:proof.title??e.title,venue:proof.venue??e.venue,note:e.note+proof.note}:e;
 }
 function expectedArchiveEvent(e){
- if(clubVenueEvidence[e.id])return withClubVenueEvidence(e);
+ return withClubVenueEvidence(expectedArchiveProjection(e));
+}
+function expectedArchiveProjection(e){
  if(e.id===oldMarineGpp2015)return officialMarine2015(e);
  if(verifiedNationalMarineRoundRows[e.id])return withMarineSourceNote(projectVerifiedNationalMarineRounds(e));
  if(e.id==='archive-2019-05-09-national-morskie-mp')return projectVerifiedDarlowo2019(e);

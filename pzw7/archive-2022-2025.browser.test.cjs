@@ -685,6 +685,17 @@ assert.deepEqual(flyLegacy13.rows.map(r=>[r.placing,r.historical_points,r.player
 assert.deepEqual(flyLegacy13.sections[0].rows[0].cells,['115','Leszek Mularczyk','4300','566,5','1940','579,5','6240','1146','35,2']);
 assert.deepEqual(flyAnnual13.rows.map(r=>[r.placing,r.historical_points]),[[159,1940]]);
 assert.deepEqual(flyAnnual13.sections[1].rows.map(r=>[r.placing,r.player_id,...r.cells.slice(2)]),[[47,null,'4380','1767,5','191']]);
+for(const [id,venue,count,note] of [
+ ['archive-2014-06-21-muchowe-mk','Lesko',3,'s. 57'],
+ ['archive-2014-06-21-muchowe-okreg-mo','Lesko',2,'Koło nr 4'],
+ ['archive-2016-08-06-dogrywka-karpiowa','Halinów',14,'6 880 g'],
+ ['archive-2017-09-03-karpie','Nie podano w protokole',6,'7 600 g']
+]){
+ const v=await get('/api/results?event='+id);
+ assert.equal(v.event.venue,venue);
+ assert.equal(v.sections[0].rows.length,count);
+ assert(v.event.notes.includes(note==='s. 57'?'#page=57':note));
+}
 const zegrzeMp26=await get('/api/results?event=archive-2026-10-01-national-spinning-mp');
 assert.equal(zegrzeMp26.event.scope,'national');assert.equal(zegrzeMp26.event.gp,0);
 assert.deepEqual(zegrzeMp26.sections.map(s=>s.rows.map(r=>r.placing)),[[12,12],[15,15],[30,30],[8,8]]);
