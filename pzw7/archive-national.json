@@ -25472,6 +25472,202 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2015-national-morskie-gpp-leba",
+      "event_date": "2015",
+      "title": "Morskie Grand Prix Polski – Puchar Burmistrza Łeby (2015)",
+      "discipline": "Morskie",
+      "venue": "Morze Bałtyckie – Łeba",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-889.pdf",
+      "gp": false,
+      "note": "Arkusz Okręgu podaje punkty za ryby z dwóch tur w Łebie, a klasyfikacja sezonu GKS potwierdza punkty sektorowe (https://gks.pzw.pl/brepo/panel_repo/2023/10/03/pnwhpe/19747-pliki-kutry-klasyfikacja-2015.pdf). Nie odnaleziono miejsc indywidualnych, miejsc końcowych ani dokładnego terminu. Terminarz wymieniał dwa możliwe terminy (https://pzwradom.pl/wp-content/uploads/2014/12/terminarz_imprez_miedzynarodowych_i_krajowych_na_2015_rok_15122014.pdf#page=3). Same punkty sektorowe bez punktów za ryby nie potwierdzają startu. Dla Michejasza Kujanka w II turze GKS podaje 16 pkt sektorowych, a arkusz Okręgu 15.",
+      "sections": [
+        {
+          "label": "Tura 1 – wyniki zawodników Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "Piotr NOWAKOWSKI",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 304,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "sector_points": 3,
+              "cells": [
+                "—",
+                "Piotr Nowakowski",
+                "304",
+                "3"
+              ]
+            },
+            {
+              "first_name": "Bartłomiej",
+              "last_name": "Szostakiewicz",
+              "source": "Bartłomiej SZOSTAKIEWICZ",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 279,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "sector_points": 4,
+              "cells": [
+                "—",
+                "Bartłomiej Szostakiewicz",
+                "279",
+                "4"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr KOZAK",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 213,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "sector_points": 5,
+              "cells": [
+                "—",
+                "Piotr Kozak",
+                "213",
+                "5"
+              ]
+            },
+            {
+              "first_name": "Witold",
+              "last_name": "Janiak",
+              "source": "Witold JANIAK",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 107,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "sector_points": 12,
+              "cells": [
+                "—",
+                "Witold Janiak",
+                "107",
+                "12"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "Michejasz KUJANEK",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 109,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "sector_points": 13,
+              "cells": [
+                "—",
+                "Michejasz Kujanek",
+                "109",
+                "13"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Jacek DORANT",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 56,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "sector_points": 14,
+              "cells": [
+                "—",
+                "Jacek Dorant",
+                "56",
+                "14"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki zawodników Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Witold",
+              "last_name": "Janiak",
+              "source": "Witold JANIAK",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 161,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "sector_points": 8,
+              "cells": [
+                "—",
+                "Witold Janiak",
+                "161",
+                "8"
+              ]
+            },
+            {
+              "first_name": "Bartłomiej",
+              "last_name": "Szostakiewicz",
+              "source": "Bartłomiej SZOSTAKIEWICZ",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 53,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "sector_points": 12,
+              "cells": [
+                "—",
+                "Bartłomiej Szostakiewicz",
+                "53",
+                "12"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Jacek DORANT",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 52,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "sector_points": 13,
+              "cells": [
+                "—",
+                "Jacek Dorant",
+                "52",
+                "13"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
     "verifiedDarlowo2019RoundRanks": {
@@ -26503,6 +26699,198 @@
       }
     },
   "marineAdditionalCompletions": [
+    {
+      "id": "archive-2015-national-morskie-gpp-leba",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-889.pdf",
+      "note": "Arkusz Okręgu podaje punkty za ryby z dwóch tur w Łebie, a klasyfikacja sezonu GKS potwierdza punkty sektorowe (https://gks.pzw.pl/brepo/panel_repo/2023/10/03/pnwhpe/19747-pliki-kutry-klasyfikacja-2015.pdf). Nie odnaleziono miejsc indywidualnych, miejsc końcowych ani dokładnego terminu. Terminarz wymieniał dwa możliwe terminy (https://pzwradom.pl/wp-content/uploads/2014/12/terminarz_imprez_miedzynarodowych_i_krajowych_na_2015_rok_15122014.pdf#page=3). Same punkty sektorowe bez punktów za ryby nie potwierdzają startu. Dla Michejasza Kujanka w II turze GKS podaje 16 pkt sektorowych, a arkusz Okręgu 15.",
+      "sections": [
+        {
+          "label": "Tura 1 – wyniki zawodników Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "Piotr NOWAKOWSKI",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 304,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "sector_points": 3,
+              "cells": [
+                "—",
+                "Piotr Nowakowski",
+                "304",
+                "3"
+              ]
+            },
+            {
+              "first_name": "Bartłomiej",
+              "last_name": "Szostakiewicz",
+              "source": "Bartłomiej SZOSTAKIEWICZ",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 279,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "sector_points": 4,
+              "cells": [
+                "—",
+                "Bartłomiej Szostakiewicz",
+                "279",
+                "4"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr KOZAK",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 213,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "sector_points": 5,
+              "cells": [
+                "—",
+                "Piotr Kozak",
+                "213",
+                "5"
+              ]
+            },
+            {
+              "first_name": "Witold",
+              "last_name": "Janiak",
+              "source": "Witold JANIAK",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 107,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "sector_points": 12,
+              "cells": [
+                "—",
+                "Witold Janiak",
+                "107",
+                "12"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "Michejasz KUJANEK",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 109,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "sector_points": 13,
+              "cells": [
+                "—",
+                "Michejasz Kujanek",
+                "109",
+                "13"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Jacek DORANT",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 56,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "sector_points": 14,
+              "cells": [
+                "—",
+                "Jacek Dorant",
+                "56",
+                "14"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki zawodników Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Witold",
+              "last_name": "Janiak",
+              "source": "Witold JANIAK",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 161,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "sector_points": 8,
+              "cells": [
+                "—",
+                "Witold Janiak",
+                "161",
+                "8"
+              ]
+            },
+            {
+              "first_name": "Bartłomiej",
+              "last_name": "Szostakiewicz",
+              "source": "Bartłomiej SZOSTAKIEWICZ",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 53,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "sector_points": 12,
+              "cells": [
+                "—",
+                "Bartłomiej Szostakiewicz",
+                "53",
+                "12"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Jacek DORANT",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 52,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "sector_points": 13,
+              "cells": [
+                "—",
+                "Jacek Dorant",
+                "52",
+                "13"
+              ]
+            }
+          ]
+        }
+      ],
+      "includeVerifiedSectorPoints": true
+    },
     {
       "id": "archive-2015-05-07-national-morskie",
       "source_url": "https://www.pzw.org.pl/pliki/prezentacje/28/wiadomosci/113286/pliki/protokol_xxxiii_mistrzostw_polski__klasyfikacja_druzynowa_i_indywidualna.pdf",

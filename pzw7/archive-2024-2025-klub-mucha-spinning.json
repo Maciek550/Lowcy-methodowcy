@@ -17278,6 +17278,76 @@
     ]
   },
   "nationalIceTeamSections": {
+    "archive-2015-national-morskie-gpp-leba": [
+      {
+        "label": "Punkty z zestawienia GKS bez potwierdzenia startu",
+        "headers": [
+          "Miejsce",
+          "Zawodnik",
+          "Tura",
+          "Punkty za ryby",
+          "Punkty sektorowe (GKS)"
+        ],
+        "rows": [
+          {
+            "placing": null,
+            "player_id": null,
+            "cells": [
+              "—",
+              "Marcin Seń",
+              "1",
+              "—",
+              "16"
+            ]
+          },
+          {
+            "placing": null,
+            "player_id": null,
+            "cells": [
+              "—",
+              "Piotr Kozak",
+              "2",
+              "—",
+              "15"
+            ]
+          },
+          {
+            "placing": null,
+            "player_id": null,
+            "cells": [
+              "—",
+              "Piotr Nowakowski",
+              "2",
+              "—",
+              "15"
+            ]
+          },
+          {
+            "placing": null,
+            "player_id": null,
+            "cells": [
+              "—",
+              "Michejasz Kujanek",
+              "2",
+              "—",
+              "16"
+            ]
+          },
+          {
+            "placing": null,
+            "player_id": null,
+            "cells": [
+              "—",
+              "Marcin Seń",
+              "2",
+              "—",
+              "16"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/pnwhpe/19747-pliki-kutry-klasyfikacja-2015.pdf"
+      }
+    ],
     "archive-2018-03-24-national-morskie-gpp": [
       {
         "label": "Tura 1 – klasyfikacja drużynowa",
