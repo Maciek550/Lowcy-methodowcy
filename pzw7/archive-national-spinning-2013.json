@@ -1625,6 +1625,338 @@
           "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/gtqwk0/14975-pliki-spinningowa-klasyfikacja-gp-elim-2013.pdf#page=4"
         }
       ]
+    },
+    {
+      "id": "archive-2013-06-22-national-spinning-puchar-katowic",
+      "event_date": "2013-06-22",
+      "title": "Spinningowe eliminacje GPx: Puchar Katowic (22–23.06.2013)",
+      "discipline": "Spinning",
+      "venue": "Zbiorniki Paprocany i Dziećkowice",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/ca5f2m/17613-pliki-puchar-katowic-eliminacje.pdf",
+      "gp": false,
+      "note": "Wyciąg Siódemki z oficjalnych protokołów. Tury odbyły się 22 i 23 czerwca. Klasyfikacje indywidualne: I tura str. 3–4, II tura str. 8–9, finał str. 11–13. Jan Frąckiewicz zdobył 170 i 90 punktów za ryby i złowił po jednej rybie w każdej turze. NK to brak klasyfikacji, nie miejsce. Wynik drużynowy pochodzi z protokołu zgłoszonego składu Jana Frąckiewicza i Daniela Sobczaka (str. 16); Adam Dąbrowski startował indywidualnie. Punkty za ryby nie są wagą. Nie przeliczano GPx.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – wyniki Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]",
+            "Sektor"
+          ],
+          "rows": [
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "overall",
+              "placing": 28,
+              "weight_g": null,
+              "points": 260,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "28",
+                "Jan Frąckiewicz",
+                "260",
+                "35,0",
+                "23,4",
+                "2",
+                ""
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": null,
+              "point_label": "Punkty za ryby",
+              "note": "NK według protokołu.",
+              "cells": [
+                "NK",
+                "Adam Dąbrowski",
+                "",
+                "60,0",
+                "",
+                "",
+                ""
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": null,
+              "point_label": "Punkty za ryby",
+              "note": "NK według protokołu.",
+              "cells": [
+                "NK",
+                "Daniel Sobczak",
+                "",
+                "60,0",
+                "",
+                "",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]",
+            "Sektor",
+            "Miejsce w sektorze",
+            "Numer startowy",
+            "Numer łodzi"
+          ],
+          "rows": [
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "T1",
+              "placing": 28,
+              "weight_g": null,
+              "points": 170,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "28",
+                "Jan Frąckiewicz",
+                "170",
+                "18,0",
+                "23,4",
+                "1",
+                "B",
+                "18",
+                "18",
+                "11"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": null,
+              "point_label": "Punkty za ryby",
+              "note": "NK według protokołu.",
+              "cells": [
+                "NK",
+                "Adam Dąbrowski",
+                "",
+                "30,0",
+                "",
+                "",
+                "A",
+                "",
+                "23",
+                "4"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": null,
+              "point_label": "Punkty za ryby",
+              "note": "NK według protokołu.",
+              "cells": [
+                "NK",
+                "Daniel Sobczak",
+                "",
+                "30,0",
+                "",
+                "",
+                "A",
+                "",
+                "24",
+                "10"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]",
+            "Sektor",
+            "Miejsce w sektorze",
+            "Numer startowy",
+            "Numer łodzi"
+          ],
+          "rows": [
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "T2",
+              "placing": 33,
+              "weight_g": null,
+              "points": 90,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "33",
+                "Jan Frąckiewicz",
+                "90",
+                "17,0",
+                "19,4",
+                "1",
+                "A",
+                "17",
+                "18",
+                "8"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": null,
+              "point_label": "Punkty za ryby",
+              "note": "NK według protokołu.",
+              "cells": [
+                "NK",
+                "Adam Dąbrowski",
+                "",
+                "30,0",
+                "",
+                "",
+                "B",
+                "",
+                "23",
+                "8"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": null,
+              "point_label": "Punkty za ryby",
+              "note": "NK według protokołu.",
+              "cells": [
+                "NK",
+                "Daniel Sobczak",
+                "",
+                "30,0",
+                "",
+                "",
+                "B",
+                "",
+                "24",
+                "1"
+              ]
+            }
+          ]
+        }
+      ],
+      "open_sections": [
+        {
+          "label": "Klasyfikacja końcowa drużynowa – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "placing": 21,
+              "player_id": null,
+              "cells": [
+                "21",
+                "WKS SIÓDEMKA Warszawa",
+                "260",
+                "95,0",
+                "23,4"
+              ]
+            }
+          ],
+          "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/ca5f2m/17613-pliki-puchar-katowic-eliminacje.pdf#page=14"
+        },
+        {
+          "label": "Tura 1 – klasyfikacja drużynowa",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "placing": 17,
+              "player_id": null,
+              "cells": [
+                "17",
+                "WKS SIÓDEMKA Warszawa",
+                "170",
+                "48,0",
+                "23,4"
+              ]
+            }
+          ],
+          "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/ca5f2m/17613-pliki-puchar-katowic-eliminacje.pdf#page=5"
+        },
+        {
+          "label": "Tura 2 – klasyfikacja drużynowa",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "placing": 21,
+              "player_id": null,
+              "cells": [
+                "21",
+                "WKS SIÓDEMKA Warszawa",
+                "90",
+                "47,0",
+                "19,4"
+              ]
+            }
+          ],
+          "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/ca5f2m/17613-pliki-puchar-katowic-eliminacje.pdf#page=10"
+        }
+      ]
     }
   ]
 }
