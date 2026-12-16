@@ -579,6 +579,14 @@ for (const [date,ranks,totals] of [
  const wk=v.rows.filter(r=>r.first_name==='Wiktor'&&r.last_name==='Korniluk');
  assert.deepEqual(wk.map(r=>[r.round_key,r.placing,r.historical_points]),[['overall',null,900],['T1',27,0],['T2',4,900]]);
 }
+{
+ const v=await get('/api/results?event=archive-2018-06-15-national-feeder-mp');
+ assert.deepEqual([v.event.scope,v.event.event_date,v.event.venue,v.event.gp],['national','2018-06-15','Sicina – Pyrzyce',0]);
+ assert.deepEqual(v.sections.map(s=>s.rows.map(r=>r.placing)),[[57],[42],[54]]);
+ assert.deepEqual(v.sections.slice(1).map(s=>s.rows[0].cells.slice(2)),[['C-12','1725','11','11'],['D-2','1185','14','14']]);
+ assert.deepEqual(v.rows.map(r=>[r.round_key,r.placing,r.weight_g,r.sector_points]),[['overall',57,2910,25],['T1',42,1725,11],['T2',54,1185,14]]);
+ assert.equal(new Set(v.rows.map(r=>r.player_id)).size,1);assert(v.rows.every(r=>r.player_id&&r.first_name==='Maciej'&&r.last_name==='Fabisiak'));
+}
 const zegrzeMp26=await get('/api/results?event=archive-2026-10-01-national-spinning-mp');
 assert.equal(zegrzeMp26.event.scope,'national');assert.equal(zegrzeMp26.event.gp,0);
 assert.deepEqual(zegrzeMp26.sections.map(s=>s.rows.map(r=>r.placing)),[[12,12],[15,15],[30,30],[8,8]]);

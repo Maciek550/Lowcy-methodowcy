@@ -46,5 +46,129 @@
       ["T2", "Łukasz Lawrence", "A 2", "1940", "2", 2],
       ["T3", "Łukasz Lawrence", "A 9", "2060", "5", 5]
     ]
-  }
+  },
+  "verifiedArchivedFeederCompletions": [
+    {
+      "id": "archive-2018-06-15-national-feeder-mp",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/eq7bro/25242-pliki-feeder-mp-2018.pdf",
+      "note": "Udział Macieja Fabisiaka w Kole nr 7 w tym sezonie dokumentuje protokół OMPZW https://ompzw.pl/files/filesfile/1/file-4112.pdf. Miejsca w całych turach z tabel klasyfikacji indywidualnej (s. 6 i 15); klasyfikację końcową i wyniki sektorowe zachowano.",
+      "verifiedResultSourceRefs": true,
+      "includeVerifiedSectorPoints": true,
+      "verifiedRoundPlacementCorrections": [
+        {
+          "round_key": "T1",
+          "first_name": "Maciej",
+          "last_name": "Fabisiak",
+          "previous": 11,
+          "verified": 42
+        },
+        {
+          "round_key": "T2",
+          "first_name": "Maciej",
+          "last_name": "Fabisiak",
+          "previous": 14,
+          "verified": 54
+        }
+      ],
+      "sections": [
+        {
+          "label": "Klasyfikacja – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Waga [g]",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "overall",
+              "placing": 57,
+              "weight_g": 2910,
+              "points": 25,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "57",
+                "Maciej Fabisiak",
+                "2910",
+                "25"
+              ],
+              "sector_points": 25
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – klasyfikacja indywidualna, zawodnicy Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Stanowisko",
+            "Waga [g]",
+            "Miejsce w sektorze",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "T1",
+              "placing": 42,
+              "weight_g": 1725,
+              "points": 11,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 42. Miejsce w sektorze: 11. Protokół: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/eq7bro/25242-pliki-feeder-mp-2018.pdf#page=6",
+              "cells": [
+                "42",
+                "Maciej Fabisiak",
+                "C-12",
+                "1725",
+                "11",
+                "11"
+              ],
+              "sector_points": 11,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/eq7bro/25242-pliki-feeder-mp-2018.pdf#page=6"
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – klasyfikacja indywidualna, zawodnicy Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Stanowisko",
+            "Waga [g]",
+            "Miejsce w sektorze",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "T2",
+              "placing": 54,
+              "weight_g": 1185,
+              "points": 14,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 54. Miejsce w sektorze: 14. Protokół: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/eq7bro/25242-pliki-feeder-mp-2018.pdf#page=15",
+              "cells": [
+                "54",
+                "Maciej Fabisiak",
+                "D-2",
+                "1185",
+                "14",
+                "14"
+              ],
+              "sector_points": 14,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/eq7bro/25242-pliki-feeder-mp-2018.pdf#page=15"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
