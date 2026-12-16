@@ -1769,7 +1769,38 @@ const officialSpinningFishCounts={
  'archive-2015-09-04-national-spinning-gpp':{T1:1,T2:4},
  'archive-2015-10-01-national-spinning-mp':{T1:0,T2:1,T3:1},
 };
+const san2015CatchId='archive-2015-05-08-national-spinning-gpp';
+const dadaj2014CatchId='archive-2014-06-20-national-spinning-gpp-dadaj';
+const hasOfficialSpinningFishCounts=id=>officialSpinningFishCounts[id]||id===san2015CatchId||id===dadaj2014CatchId;
 function withOfficialSpinningFishCounts(event){
+ if(event.id===san2015CatchId){
+  // The GKS report has a blank count beside NK in the first round.
+  return {...event,note:event.note+' Protokół GKS potwierdza 7 ryb w II turze. W I nie podaje liczby ryb; nie obliczano sumy.',
+   sections:event.sections.map(t=>({...t,headers:[...t.headers,'Ryby [szt.]'],
+    rows:t.rows.map(r=>({...r,cells:[...r.cells,r.round_key==='T2'?'7':'—']}))}))};
+ }
+ if(event.id===dadaj2014CatchId){
+  const assert=require('node:assert/strict');
+  const sums=new Map();
+  for(const t of event.sections){
+   const column=t.headers.indexOf('Ryby [szt.]');
+   for(const r of t.rows.filter(r=>r.round_key!=='overall')){
+    const name=r.first_name+' '+r.last_name;
+    const value=r.cells[column];
+    assert(/^[1-9]\d*$/.test(value));
+    sums.set(name,(sums.get(name)??0)+Number(value));
+   }
+  }
+  assert.deepEqual(Object.fromEntries(sums),{'Jan Frąckiewicz':8,'Remigiusz Tyszkiewicz':14});
+  return {...event,note:event.note+' W finale pokazano sumy liczby ryb z obu protokołów turowych.',
+   sections:event.sections.map(t=>({...t,rows:t.rows.map(r=>{
+    if(r.round_key!=='overall')return r;
+    const cells=[...r.cells],i=t.headers.indexOf('Ryby [szt.]');
+    assert.equal(cells[i],'');
+    cells[i]=String(sums.get(r.first_name+' '+r.last_name));
+    return {...r,cells};
+   })}))};
+ }
  const counts=officialSpinningFishCounts[event.id];
  if(!counts)return event;
  const assert=require('node:assert/strict');
@@ -2006,7 +2037,7 @@ function apply2022to2025(db,store){
   const proof=projectNationalSpinningDetails(e), baseline=earlyNationalSpinningNumbers[e.id]?withVerifiedRoundPlaces(e):e;
   const rowCount=proof.sections.reduce((n,t)=>n+t.rows.length,0);
   const status=completeMarineProtocol(db,store,baseline,proof,rowCount);
-  if(status==='installed'&&officialSpinningFishCounts[e.id]){
+  if(status==='installed'&&hasOfficialSpinningFishCounts(e.id)){
    return {id:e.id,status:completeMarineProtocol(db,store,proof,withOfficialSpinningFishCounts(proof),rowCount,'-fish-counts-v1')};
   }
   return {id:e.id,status};
