@@ -9,9 +9,11 @@ const historical=require('./historical.cjs');
 const historicalEvents=require('./historical-events.cjs');
 const archiveNext=require('./archive-next.cjs');
 const VERSION='PZW7 0.1.38';
-const eventScopes=new Set(['club','district','national']);
+const eventScopes=new Set(['club','district','national','international']);
+const tamarack=require('./archive-international.json').events.find(e=>e.id==='archive-2025-02-15-international-podlodowe-tamarack');
 function inferScope(e){
   const id=String(e.id||''),title=String(e.title||'');
+  if(/(?:^|[-_])international(?:[-_]|$)/i.test(id))return 'international';
   // The archival identifier marks the competition level even when a district organizes it.
   if(/(?:^|[-_])national(?:[-_]|$)/i.test(id))return 'national';
   if(/(?:^|[-_])(?:okreg|district)(?:[-_]|$)/i.test(id)||/\b(?:mistrzostw\S*|gpx?|puchar\S*|zawod\S*|eliminacj\S*)\s+(?:okręgu|OM\b)/i.test(title))return 'district';
@@ -45,7 +47,7 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
   );
   CREATE TABLE IF NOT EXISTS pzw7_event_scope (
     event_id TEXT PRIMARY KEY REFERENCES pzw7_player_events(id),
-    scope TEXT NOT NULL CHECK(scope IN('club','district','national'))
+    scope TEXT NOT NULL CHECK(scope IN('club','district','national','international'))
   );
   CREATE TABLE IF NOT EXISTS pzw7_gp_rules(
     year INTEGER NOT NULL, discipline TEXT NOT NULL, direction TEXT NOT NULL CHECK(direction IN('asc','desc')),
@@ -72,6 +74,20 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
     name TEXT NOT NULL,contact TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'pending',
     player_id TEXT REFERENCES pzw7_players(id),created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
   );`);
+  // Older databases have a three-value CHECK constraint. Keep every stored scope.
+  db.exec('BEGIN IMMEDIATE');
+  try{
+    if(!get("SELECT sql FROM sqlite_master WHERE name='pzw7_event_scope'").sql.includes("'international'")){
+      db.exec(`CREATE TABLE pzw7_event_scope_upgrade (
+        event_id TEXT PRIMARY KEY REFERENCES pzw7_player_events(id),
+        scope TEXT NOT NULL CHECK(scope IN('club','district','national','international'))
+      );
+      INSERT INTO pzw7_event_scope_upgrade SELECT event_id,scope FROM pzw7_event_scope;
+      DROP TABLE pzw7_event_scope;
+      ALTER TABLE pzw7_event_scope_upgrade RENAME TO pzw7_event_scope;`);
+    }
+    db.exec('COMMIT');
+  }catch(e){db.exec('ROLLBACK');throw e;}
   archiveImport.schema(db);
   const archiveStatus=importArchive?archiveImport.applyArchive(db,store).status:null;
   historical.schema(db);
@@ -312,7 +328,9 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
     // Keep source-only standings visible without attaching them to member profiles.
     const openSections=openClubResults.get(id);
     const supplemental=showLegionowo?trailingArchiveSections[legionowo.oldId]:(modernArchiveStatus&&Object.hasOwn(trailingArchiveSections,id))?trailingArchiveSections[id]:[];
-    const sections=[...(openSections??[]),...linkedSections,...supplemental];
+    const worldIce=id===tamarack.id&&linkedSections.length===3;
+    const sections=[...(openSections??[]),...linkedSections,...supplemental,
+      ...(worldIce?tamarack.supplemental_sections:[])];
     const districtTeamRounds=savedSections.some(s=>s.headers[0]==='Miejsce'&&s.headers.includes('Ryby [szt.]')&&(s.headers.includes('Numer startowy')||(id==='archive-2026-09-19-okreg-team'&&s.headers.includes('Najdłuższa [cm]'))));
     const kobialka15=id===kobialkaArchive.id;
     const interclub=kobialka15&&openSections?.length&&linkedSections.length===1
@@ -329,6 +347,11 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
     const result={event:e,sections,...(club7Rows?{club7_rows:club7Rows}:{}),...(kobialka15?{interclub_excerpt:true,interclub_organizer_source:kobialkaArchive.organizer_source_url}:{}),...((compactHistoricalTeamCards.has(id)||id==='archive-2012-06-09-national-spinning-gpp-dolna-wisla')?{fit_compact_tables:true}:{}),...(districtTeamRounds?{district_team_rounds:true}:{}),...(verifiedSpinDetails.has(id)||compactHistoricalTeamCards.has(id)||districtTeamRounds||['archive-2011-06-11-national-spinning-gpp-dolna-wisla','archive-2010-national-spinning-gpp-roczna','archive-2012-06-09-national-spinning-gpp-dolna-wisla'].includes(id)?{fit_result_tables:true}:{}),interclub_sections:interclub,rows:all(`SELECT p.id AS player_id,p.first_name,p.last_name,r.round_key,r.placing,r.weight_g,d.station,d.sector_points,h.points AS historical_points,h.point_label,h.note AS historical_note,h.source_name
       FROM pzw7_player_results r JOIN pzw7_players p ON p.id=r.player_id LEFT JOIN pzw7_result_detail d ON d.player_id=r.player_id AND d.event_id=r.event_id AND d.round_key=r.round_key LEFT JOIN pzw7_historical_result h ON h.player_id=r.player_id AND h.event_id=r.event_id AND h.round_key=r.round_key WHERE r.event_id=?
       ORDER BY CASE WHEN r.round_key='overall' THEN 0 ELSE 1 END,r.round_key,r.placing IS NULL,r.placing,p.last_name,p.first_name`,id).map(r=>({...r,display_name:r.source_name?historicalEvents.approvedDisplay([r.source_name],r.first_name,r.last_name)?.[0]:null}))};
+    if(worldIce){
+      result.fit_result_tables=true;
+      result.fit_compact_tables=true;
+      result.evidence=tamarack.sections.map(s=>({label:s.label.split(' · ')[0]+' (PDF)',url:s.source_url}));
+    }
     if(id===archiveImport.data.id){
       // The club's published ten-person table for 05.09.2026 only.
       // Reuse the open result rows; do not attach new starts, change profiles, or award GPx.

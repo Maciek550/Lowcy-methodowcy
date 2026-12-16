@@ -115,7 +115,7 @@ const playerOptions=rows=>[['','Wybierz zawodnika'],...rows.map(p=>[p.id,p.last_
 function playerSelect(rows,selected=''){const e=select('player_id',playerOptions(rows),selected);e.required=true;return e}
 const eventName=e=>date(e.event_date)+' · '+e.title;
 function eventSelect(rows,selected=''){return select('event_id',rows.map(e=>[e.id,eventName(e)]),selected)}
-const eventScopes=[['club','PZW7'],['district','Okręg Mazowiecki'],['national','Ogólnopolskie']];
+const eventScopes=[['club','PZW7'],['district','Okręg Mazowiecki'],['national','Ogólnopolskie'],['international','Międzynarodowe']];
 function selectFilter(rows,defaultYear='',defaultDiscipline='',defaultScope=''){
   const years=[...new Set(rows.map(e=>e.event_date.slice(0,4)))].sort().reverse();
   const disciplines=archiveFilterDisciplines(rows);
@@ -254,10 +254,10 @@ async function resultsView(selected,seq){
     main.replaceChildren(detail);window.scrollTo({top:0,behavior:'instant'});backButton.focus({preventScroll:true});
     try{const r=await api('/api/results?event='+encodeURIComponent(id));if(seq!==sequence||token!==generation)return;
       title.textContent=detailTitle(r.event);
-      resultBody.replaceChildren(info(r.event.discipline+(r.event.venue?' · '+r.event.venue:'')));
+      resultBody.replaceChildren(info([r.event.scope==='international'?'Międzynarodowe':null,r.event.discipline,r.event.venue].filter(Boolean).join(' · ')));
       const schoolVenueSource='https://om.pzw.pl/szczegoly-artykulu/mistrzostwa-szkolek-okregu-mazowieckiego-pzw-16052026r-kobialka_uXO7sZjQ5gKIZ8kc0y6K';
       let notes=r.event.notes;
-      const evidence=[];
+      const evidence=(r.evidence||[]).map(({label,url})=>[label,url]);
       if(id==='archive-2026-05-16-szkolki-okreg-splawik'&&notes?.includes(schoolVenueSource)){
         notes=notes.replace(' Miejsce potwierdzone w relacji Okręgu: '+schoolVenueSource,'');
         evidence.push(['Relacja organizatora i potwierdzenie łowiska',schoolVenueSource]);
@@ -392,7 +392,7 @@ async function profileView(seq){
   const published=new Set(events.filter(e=>e.status==='finished').map(e=>e.id));
   const disciplines=archiveFilterDisciplines(c.history);
   const years=[...new Set(c.history.map(e=>e.event_date.slice(0,4)))].sort().reverse();
-  const ranga=[['club','Kołowe (PZW7)'],['district','Okręg Mazowiecki'],['national','Ogólnopolskie']];
+  const ranga=[['club','Kołowe (PZW7)'],['district','Okręg Mazowiecki'],['national','Ogólnopolskie'],['international','Międzynarodowe']];
   if(c.history.length){
     const d=select('profile-discipline',[['','Wszystkie'],...disciplines.map(x=>[x,x])],archiveFilterDiscipline(profileFilters.discipline));
     const y=select('profile-year',[['','Wszystkie'],...years.map(x=>[x,x])],profileFilters.year);

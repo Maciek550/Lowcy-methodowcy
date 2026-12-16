@@ -1,11 +1,21 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os');
-const {chromium}=require('playwright'),{createApp,VERSION}=require('./server.cjs'),first=require('./archive-2022-2025-batch1.json'),second=require('./archive-2022-2025-batch2.json'),next=require('./archive-2017-2018.json'),last=require('./archive-2019-2021.json'),source={events:[...first.events,...second.events,...next.events,...last.events,...require('./archive-2012-club.json').events,...require('./archive-2026-om-team.json').events,...require('./archive-2019-okreg-splawik-u20.json').events,...require('./archive-2025-okreg-splawik-early.json').events,...require('./archive-2017-2018-okreg-splawik-seniorzy.json').events,...require('./archive-2018-miodunski-towarzyskie.json').events,...require('./archive-2014-plock-puchar-wisly.json').events,...require('./archive-2024-wiosna-klub.json').events,...require('./archive-2023-2024-klub-wiosna-dodatki.json').events,...require('./archive-2024-2025-klub-miodunski-zeranski-wieliszew.json').events,...require('./archive-2024-2025-lasomin-miodunski.json').events,...require('./archive-2024-2025-klub-mucha-spinning.json').events,...require('./archive-2014-2016-okreg-morskie-gpx.json').events,...require('./archive-2026-okreg-method-gpx-season.json').events,...require('./archive-2011-2013-okreg-splawik.json').events,...require('./archive-2026-club.json').events,...require('./archive-club-recovered.json').events,...require('./archive-2015-kobialka-interclub.json').events,...require('./archive-2023-2025-okreg-szkolki.json').events,...require('./archive-national.json').events,...require('./archive-national-fly-qualifiers-2025.json').events,...require('./archive-national-fly-legacy.json').events,...require('./archive-national-2026-team-aggregates.json').events,...require('./archive-national-team-2018-2019.json').events,...require('./archive-national-team-2022-gaps.json').events,...require('./archive-national-team-2020-orzysz.json').events,...require('./archive-national-serock-lowy-2020-2025.json').events,...require('./archive-2022-club-serock-spinning-mk.json').events,...require('./archive-national-spinning-legacy.json').events,...require('./archive-national-spinning-2017.json').events,...require('./archive-national-spinning-2016.json').events,...require('./archive-national-spinning-2014.json').events,...require('./archive-national-spinning-2013.json').events,...require('./archive-national-spinning-2012.json').events,...require('./archive-national-spinning-2014-extras.json').events,...require('./archive-national-spinning-2015-extras.json').events,...require('./archive-2018-okreg-podlodowe-season.json').events,...require('./archive-2011-2013-okreg-podlodowe.json').events],classifications:[...first.classifications,...next.classifications,...last.classifications]};
+const {chromium}=require('playwright'),{createApp,VERSION}=require('./server.cjs'),first=require('./archive-2022-2025-batch1.json'),second=require('./archive-2022-2025-batch2.json'),next=require('./archive-2017-2018.json'),last=require('./archive-2019-2021.json'),source={events:[...first.events,...second.events,...next.events,...last.events,...require('./archive-2012-club.json').events,...require('./archive-2026-om-team.json').events,...require('./archive-2019-okreg-splawik-u20.json').events,...require('./archive-2025-okreg-splawik-early.json').events,...require('./archive-2017-2018-okreg-splawik-seniorzy.json').events,...require('./archive-2018-miodunski-towarzyskie.json').events,...require('./archive-2014-plock-puchar-wisly.json').events,...require('./archive-2024-wiosna-klub.json').events,...require('./archive-2023-2024-klub-wiosna-dodatki.json').events,...require('./archive-2024-2025-klub-miodunski-zeranski-wieliszew.json').events,...require('./archive-2024-2025-lasomin-miodunski.json').events,...require('./archive-2024-2025-klub-mucha-spinning.json').events,...require('./archive-2014-2016-okreg-morskie-gpx.json').events,...require('./archive-2026-okreg-method-gpx-season.json').events,...require('./archive-2011-2013-okreg-splawik.json').events,...require('./archive-2026-club.json').events,...require('./archive-club-recovered.json').events,...require('./archive-2015-kobialka-interclub.json').events,...require('./archive-2023-2025-okreg-szkolki.json').events,...require('./archive-national.json').events,...require('./archive-international.json').events,...require('./archive-national-fly-qualifiers-2025.json').events,...require('./archive-national-fly-legacy.json').events,...require('./archive-national-2026-team-aggregates.json').events,...require('./archive-national-team-2018-2019.json').events,...require('./archive-national-team-2022-gaps.json').events,...require('./archive-national-team-2020-orzysz.json').events,...require('./archive-national-serock-lowy-2020-2025.json').events,...require('./archive-2022-club-serock-spinning-mk.json').events,...require('./archive-national-spinning-legacy.json').events,...require('./archive-national-spinning-2017.json').events,...require('./archive-national-spinning-2016.json').events,...require('./archive-national-spinning-2014.json').events,...require('./archive-national-spinning-2013.json').events,...require('./archive-national-spinning-2012.json').events,...require('./archive-national-spinning-2014-extras.json').events,...require('./archive-national-spinning-2015-extras.json').events,...require('./archive-2018-okreg-podlodowe-season.json').events,...require('./archive-2011-2013-okreg-podlodowe.json').events],classifications:[...first.classifications,...next.classifications,...last.classifications]};
 (async()=>{const dir=fs.mkdtempSync(path.join(os.tmpdir(),'pzw7-modern-')),dbFile=path.join(dir,'db');let app,browser;
 const opts={dbFile,adminPassword:'test-modern-123',secure:false,importArchive:true,importNext:true,importMarine:true,importGruntGP:true,importPartialGP:true,importWieliszew:true,import2022to2025:true};
 try{
 // Reopen a legacy database and prove that the migration changes only the
 // mixed trout event's category, not its results or another event at the same fishery.
+const legacyScopeOpts={dbFile:path.join(dir,'scope-db'),adminPassword:opts.adminPassword,secure:false};
+let legacyScopeApp=createApp(legacyScopeOpts);
+legacyScopeApp.store.upsertEvent({id:'scope-fixture',title:'Zawody testowe',event_date:'2026-03-01',discipline:'Spławik',status:'finished'});
+legacyScopeApp.db.exec("DROP TABLE pzw7_event_scope; CREATE TABLE pzw7_event_scope (event_id TEXT PRIMARY KEY REFERENCES pzw7_player_events(id),scope TEXT NOT NULL CHECK(scope IN('club','district','national'))); INSERT INTO pzw7_event_scope VALUES('scope-fixture','district');");
+legacyScopeApp.db.close();
+legacyScopeApp=createApp(legacyScopeOpts);
+assert.equal(legacyScopeApp.db.prepare('SELECT scope FROM pzw7_event_scope').get().scope,'district');
+legacyScopeApp.db.exec("UPDATE pzw7_event_scope SET scope='international' WHERE event_id='scope-fixture'");
+assert.deepEqual(legacyScopeApp.db.prepare('PRAGMA foreign_key_check').all(),[]);
+legacyScopeApp.db.close();
 const migrationOpts={dbFile:path.join(dir,'trout-db'),adminPassword:opts.adminPassword,secure:false};
 let troutLegacyApp=createApp(migrationOpts);
 troutLegacyApp.store.upsertEvent({id:'trout-fixture',title:'Spinning kontra mucha – Nowodwory',event_date:'2026-12-01',discipline:'Towarzyskie',status:'finished'});
@@ -70,7 +80,7 @@ for(let i=0;i<2;i++){
  assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results WHERE event_id=?').get(orzycLegacyId).n,8);
  app.db.close();app=null;
 }
-app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,10931);
+app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,10934);
 assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rank_only_rows').get().n,48);
 assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results WHERE placing=20.5').get().n,4);
 assert.equal(app.db.prepare('PRAGMA foreign_key_check').all().length,0);
@@ -104,6 +114,33 @@ try{
  app.db.prepare('DELETE FROM pzw7_accounts WHERE id=?').run(legionowoFixtureAccount);
 }
 assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results WHERE event_id=?').get(legionowo2011.oldId).n,46);
+const worldIceId='archive-2025-02-15-international-podlodowe-tamarack';
+const worldIce=await get('/api/results?event='+worldIceId);
+assert.equal(worldIce.event.scope,'international');assert.equal(worldIce.event.gp,0);
+assert.deepEqual(worldIce.rows.map(r=>[r.round_key,r.placing,r.weight_g,r.historical_points]),[['overall',16,6956,9],['T1',40,2377,8],['T2',2,4579,1]]);
+assert.equal(new Set(worldIce.rows.map(r=>r.player_id)).size,1);
+assert.deepEqual(worldIce.sections.at(-1).rows.map(r=>r.cells),[
+ ['I tura','Polska','9','14697','40'],['II tura','Polska','2','16904','14'],['Finał','Polska','5','31601','54']
+]);
+assert.equal(new Set(worldIce.evidence.map(x=>new URL(x.url).pathname)).size,3);
+const icePlayer=worldIce.rows[0].player_id,iceFixture='fixture-world-ice';
+const iceToken='3'.repeat(64),iceHash=require('node:crypto').createHash('sha256').update(iceToken).digest('hex');
+const originalIcePlayer=app.db.prepare('SELECT active,account_id FROM pzw7_players WHERE id=?').get(icePlayer);
+app.db.prepare('INSERT INTO pzw7_accounts VALUES(?,?,?)').run(iceFixture,iceFixture,'fixture-not-a-password-login');
+app.db.prepare('UPDATE pzw7_players SET active=1,account_id=? WHERE id=?').run(iceFixture,icePlayer);
+app.db.prepare('INSERT INTO pzw7_sessions VALUES(?,?,?,?)').run(iceHash,'player',iceFixture,Date.now()+60000);
+try{
+ const response=await fetch(base+'/api/me',{headers:{cookie:'pzw7_session='+iceToken}});assert.equal(response.status,200);
+ const profile=await response.json(),e=profile.history.find(e=>e.id===worldIceId);
+ assert.equal(e.scope,'international');
+ assert.deepEqual(e.results.filter(r=>r.round_key!=='overall').map(r=>[r.round_key,r.placing,r.placing_scope,r.station,r.sector_points]),
+  [['T1',40,'w turze','D-3',8],['T2',2,'w turze','C-3',1]]);
+ assert.equal(e.results.find(r=>r.round_key==='overall').sector_points,9);
+}finally{
+ app.db.prepare('DELETE FROM pzw7_sessions WHERE token_hash=?').run(iceHash);
+ app.db.prepare('UPDATE pzw7_players SET active=?,account_id=? WHERE id=?').run(originalIcePlayer.active,originalIcePlayer.account_id,icePlayer);
+ app.db.prepare('DELETE FROM pzw7_accounts WHERE id=?').run(iceFixture);
+}
 const rozan=await get('/api/results?event=archive-2011-rozan-okreg-spinning');
 assert.equal(rozan.event.event_date,'2011');
 const adamRozan=rozan.rows.find(r=>r.first_name==='Adam'&&r.last_name==='Dąbrowski');
@@ -862,6 +899,20 @@ for(const [id,links] of [
 await page.goto(base);
 await page.getByRole('button',{name:'Wyniki 2009-'+rangeYear,exact:true}).click();
 await page.locator('select[name=discipline]').selectOption('Pstrągi');
+await page.locator('select[name=discipline]').selectOption('');
+await page.locator('select[name=scope]').selectOption('international');
+assert.equal(await page.locator('main .card.event').count(),1);
+await page.locator('[data-result-id="'+worldIceId+'"]').click();
+for(const link of worldIce.evidence){
+ const a=page.getByRole('link',{name:link.label,exact:true});
+ await a.waitFor({state:'visible'});assert.equal(await a.getAttribute('href'),link.url);
+}
+assert.equal(await page.locator('main .result-section').count(),4);
+assert(await page.locator('main .result-section').last().innerText().then(s=>s.includes('Reprezentacja Polski')));
+assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+await page.getByRole('button',{name:'← Powrót do listy zawodów'}).click();
+await page.locator('select[name=scope]').selectOption('');
+await page.locator('select[name=discipline]').selectOption('Pstrągi');
 const troutCards=page.locator('main .card.event');
 assert.equal(await troutCards.count(),5);
 assert((await troutCards.allTextContents()).every(t=>t.includes('Spinning kontra mucha')&&t.includes('Pstrągi')));
@@ -1396,7 +1447,7 @@ app.db.prepare('UPDATE pzw7_players SET active=0,historical=1 WHERE id=?').run(a
 assert.equal(fix(app.db),'corrected');assert.equal(fix(app.db),'corrected');
 assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_players WHERE id=?').get(alias).n,0);
 assert.equal(app.db.prepare('SELECT weight_g FROM pzw7_player_results WHERE player_id=? AND event_id=?').get(zid,ze).weight_g,750);
-assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,10931);
+assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,10934);
 assert.equal(app.db.prepare('PRAGMA foreign_key_check').all().length,0);
 // Administrator-approved identity pairs, no loss of results or source evidence.
 const names=require('./historical-events.cjs'),pairs=names.approvedNames;
@@ -1426,7 +1477,7 @@ app.db.prepare('DELETE FROM pzw7_player_results WHERE player_id=? AND event_id=?
 assert(names.correctApprovedNames(app.db).some(s=>s.alias==='Marek Srebrnik'&&s.status==='merged'));
 assert(!app.db.prepare('SELECT 1 FROM pzw7_players WHERE id=?').get(alt));
 assert.equal(app.db.prepare('SELECT source_name FROM pzw7_historical_result WHERE player_id=? AND event_id=? AND round_key=?').get(g,old.event_id,old.round_key).source_name,old.source_name);
-assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,10931);
+assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,10934);
 assert.equal(app.db.prepare('PRAGMA foreign_key_check').all().length,0);
 // 2014 GP from the official club archive; preserve missing positions and source values.
 for(const [disc,count] of [['Spławik',36],['Spinning',53],['Podlodowe',29],['Gruntowe',28]]){
@@ -2328,6 +2379,6 @@ assert.deepEqual(zeCheck.map(r=>[r.placing,JSON.parse(r.cells_json)[1]]),[[8,'Do
 
 assert.equal(app.db.prepare('SELECT placing FROM pzw7_player_results WHERE event_id=? AND player_id=?').get(corrected19.event.id,py19.player_id).placing,5);
 assert.equal(JSON.parse(app.db.prepare('SELECT cells_json FROM pzw7_archive_section_rows WHERE event_id=? AND player_id=?').get(corrected19.event.id,py19.player_id).cells_json)[0],'5');
-assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,10931);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rank_only_rows').get().n,48);
-console.log('PASS archive 10300 unique results, 939 GP rows, fractional ties, rank-only, Chromium and reimport');
+assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,10934);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rank_only_rows').get().n,48);
+console.log('PASS archive 10303 unique results, 939 GP rows, fractional ties, rank-only, Chromium and reimport');
 }finally{if(browser)await browser.close();if(app){if(app.server.listening)await new Promise(r=>app.server.close(r));try{app.db.close()}catch{}}fs.rmSync(dir,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exitCode=1});
