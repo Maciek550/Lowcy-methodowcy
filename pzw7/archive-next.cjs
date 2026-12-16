@@ -1774,6 +1774,8 @@ const verifiedSpinningFinalFishCounts={
  'archive-2014-06-20-national-spinning-gpp-dadaj':{'Jan Frąckiewicz':[7,1],'Remigiusz Tyszkiewicz':[8,6]},
  'archive-2015-05-29-national-spinning-elim-elblaga':{'Daniel Sobczak':[5,6],'Jan Frąckiewicz':[5,4]},
  'archive-2014-08-16-national-spinning-gpp-slawa':{'Jan Frąckiewicz':[1,1]},
+ 'archive-2014-08-08-national-spinning-klubowe-mp-grudziadz':{'Daniel Sobczak':[6,3,1],'Remigiusz Tyszkiewicz':[4,1,5],'Marcin Lisowski':[3,3,1]},
+ 'archive-2015-05-15-national-spinning-elim-lajkonika':{'Daniel Sobczak':[1,1]},
  'archive-2014-05-09-national-spinning-gpp-san':{'Jan Frąckiewicz':[1,2]},
  'archive-2014-07-04-national-spinning-gpp-mietkow':{'Jan Frąckiewicz':[6,4]},
  'archive-2014-09-26-national-spinning-mp-przeczyce-paprocany-dzieckowice':{'Remigiusz Tyszkiewicz':[18,1,3]},

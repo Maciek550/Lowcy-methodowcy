@@ -1099,6 +1099,8 @@ assert.deepEqual(dadajFinal2014.rows.map(r=>[r.placing,r.cells[dadajFinal2014.he
 for(const [id,expected] of [
  ['archive-2015-05-29-national-spinning-elim-elblaga',[[12,'11'],[33,'9'],[58,'']]],
  ['archive-2014-08-16-national-spinning-gpp-slawa',[[58,'2'],[91,'']]],
+ ['archive-2014-08-08-national-spinning-klubowe-mp-grudziadz',[[22,'10'],[38,'10'],[40,'7']]],
+ ['archive-2015-05-15-national-spinning-elim-lajkonika',[[13,'2'],[null,''],[null,'']]],
  ['archive-2014-05-09-national-spinning-gpp-san',[[82,'3'],[94,'']]],
  ['archive-2014-07-04-national-spinning-gpp-mietkow',[[61,''],[96,'10']]],
  ['archive-2014-09-26-national-spinning-mp-przeczyce-paprocany-dzieckowice',[[77,'22'],[131,'']]],
