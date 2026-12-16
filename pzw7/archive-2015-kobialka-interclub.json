@@ -1,0 +1,85 @@
+{
+  "events": [
+    {
+      "id": "archive-2015-03-21-miedzykolowe-splawik",
+      "event_date": "2015-03-21",
+      "title": "Międzykołowe zawody spławikowe – Kobiałka (wyciąg)",
+      "discipline": "Spławik",
+      "venue": "Kanał Żerański – Kobiałka",
+      "source_url": "https://pzw7.ompzw.pl/artykul/2015-splawik-miedzykolowe-21-03-2015",
+      "gp": false,
+      "note": "Niepełne wyniki: relacja podaje tylko dwa miejsca indywidualne i dwa drużynowe. Wystartowało pięć drużyn z kół 1, 4, 6, 7 i 13; organizowało Koło nr 13 Legionowo. Potwierdzony skład Koła 7: Sylwia Murasicka, Eryk Szczęsny, Jan Pułtorak, Eryk Szmel i Maciej Fabisiak. Relacja nie podaje wyników pozostałych zawodników.",
+      "open_sections": [
+        {
+          "label": "Wyciąg z klasyfikacji drużynowej",
+          "headers": [
+            "Miejsce",
+            "Drużyna"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "1",
+                "Koło nr 13 Legionowo"
+              ],
+              "placing": 1,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "4",
+                "Koło nr 7 Warszawa Ochota"
+              ],
+              "placing": 4,
+              "player_id": null
+            }
+          ],
+          "source_url": "https://pzw7.ompzw.pl/artykul/2015-splawik-miedzykolowe-21-03-2015"
+        }
+      ],
+      "sections": [
+        {
+          "label": "Wyciąg z klasyfikacji indywidualnej",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Koło",
+            "Waga [g]",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej Fabisiak",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": 2490,
+              "points": null,
+              "point_label": null,
+              "note": "Drugie miejsce indywidualnie, 2 490 g. Punktów sektorowych nie podano w relacji.",
+              "cells": [
+                "2",
+                "Maciej Fabisiak",
+                "Koło nr 7 Warszawa Ochota",
+                "2490",
+                "—"
+              ]
+            }
+          ]
+        }
+      ],
+      "external_winner": {
+        "cells": [
+          "1",
+          "Dariusz Bogucki",
+          "—",
+          "2650",
+          "1"
+        ],
+        "placing": 1,
+        "player_id": null
+      }
+    }
+  ]
+}
