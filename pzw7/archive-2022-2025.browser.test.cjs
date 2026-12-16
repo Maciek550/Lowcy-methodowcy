@@ -1374,6 +1374,17 @@ for(const [id,teamSections,expected] of [
  assert.equal(v.sections.slice(0,teamSections).filter(s=>s.rows.every(r=>r.player_id===null)).length,teamSections);
  for(const section of v.sections.filter(s=>s.label.startsWith('Juniorzy – tura')))assert(section.headers.includes('Numer podsektora')&&!section.headers.includes('Miejsce w turze'));
 }
+const warsaw14=await get('/api/results?event=archive-2014-09-05-zegrze-national-spinning-gpp');
+assert.deepEqual(warsaw14.rows.map(r=>[r.last_name,r.round_key,r.placing,r.sector_points,r.historical_points]),[
+ ['Frąckiewicz','overall',85,80,900],['Tyszkiewicz','overall',87,81,870],
+ ['Tyszkiewicz','T1',79,40,590],['Frąckiewicz','T1',90,45,220],
+ ['Frąckiewicz','T2',69,35,680],['Tyszkiewicz','T2',82,41,280]
+]);
+assert.deepEqual(warsaw14.sections.slice(-3).map(s=>s.rows[0].cells),[
+ ['36','WKS Siódemka Warszawa','22,7','810','85'],
+ ['35','WKS Siódemka Warszawa','25,7','960','76'],
+ ['36','WKS Siódemka Warszawa','25,7','1770','161']
+]);
 const spin12Proof=require('./archive-national-spinning-2012-round-places.json').events;
 let historicRoundPlaces=0,unclassifiedRounds=0;
 for(const [id,entries] of Object.entries(spin12Proof)){

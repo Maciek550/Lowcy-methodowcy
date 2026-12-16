@@ -216,6 +216,9 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
   const trailingArchiveSections={...supplementals.old2019Unlinked,...supplementals.verifiedFly2014Team,...supplementals.legacyDistrictTeams,...supplementals.nationalIceTeamSections};
   for(const [id,sections] of Object.entries(archiveNext.officialIceSupplementalSections))
     if(modernArchiveStatus?.archivedIceStatus?.some(s=>s.id===id&&s.status==='installed'))trailingArchiveSections[id]=sections;
+  for(const x of archiveNext.verifiedNationalSpinningCompletions)
+    if(modernArchiveStatus?.nationalSpinningRoundsStatus?.some(s=>s.id===x.id&&s.status==='installed')&&x.supplemental_sections)
+      trailingArchiveSections[x.id]=x.supplemental_sections;
   for(const x of require('./archive-national-sector-place-proofs.json').verifiedArchivedFlyCompletions)
     if(modernArchiveStatus?.archivedFlyStatus?.some(s=>s.id===x.id&&s.status==='installed')&&x.supplemental_sections)
       trailingArchiveSections[x.id]=x.supplemental_sections;

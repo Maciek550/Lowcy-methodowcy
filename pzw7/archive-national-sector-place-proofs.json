@@ -12919,5 +12919,307 @@
         }
       ]
     }
+  ],
+  "verifiedNationalSpinningCompletions": [
+    {
+      "id": "archive-2014-09-05-zegrze-national-spinning-gpp",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-691.pdf",
+      "note": "Wyciąg z opublikowanego protokołu, tylko udokumentowane wyniki zawodników Koła 7. Klasyfikacja cyklu: https://gks.pzw.pl/sport/wyniki-i-klasyfikacje-gpp-i-mp/archiwum/archiwum-zawodow-spinningowych/2014 . Przynależność zawodników udokumentowana w tym samym sezonie: https://ompzw.pl/files/filesfile/1/file-716.pdf . Drużyna WKS Siódemka Warszawa zajęła 36. miejsce. Uzupełniono indywidualne miejsca w turach i klasyfikację drużyny osobno w obu turach oraz w finale. Numer startowy i numer łodzi odczytano z protokołu sektora; nie są stanowiskiem.",
+      "verifiedResultSourceRefs": true,
+      "includeVerifiedSectorPoints": true,
+      "verifiedRoundPlacementCorrections": [
+        {
+          "first_name": "Jan",
+          "last_name": "Frąckiewicz",
+          "round_key": "T1",
+          "previous": 45,
+          "verified": 90
+        },
+        {
+          "first_name": "Remigiusz",
+          "last_name": "Tyszkiewicz",
+          "round_key": "T1",
+          "previous": 40,
+          "verified": 79
+        },
+        {
+          "first_name": "Remigiusz",
+          "last_name": "Tyszkiewicz",
+          "round_key": "T2",
+          "previous": 41,
+          "verified": 82
+        },
+        {
+          "first_name": "Jan",
+          "last_name": "Frąckiewicz",
+          "round_key": "T2",
+          "previous": 35,
+          "verified": 69
+        }
+      ],
+      "sections": [
+        {
+          "label": "Seniorzy – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Koło / klub",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Suma miejsc sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "overall",
+              "placing": 85,
+              "weight_g": null,
+              "points": 900,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "85",
+                "Jan Frąckiewicz",
+                "WKS SIÓDEMKA Warszawa",
+                "23,3",
+                "900",
+                "80,0"
+              ],
+              "sector_points": 80
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "TYSZKIEWICZ Remigiusz",
+              "round_key": "overall",
+              "placing": 87,
+              "weight_g": null,
+              "points": 870,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "87",
+                "Remigiusz Tyszkiewicz",
+                "WKS SIÓDEMKA Warszawa",
+                "25,7",
+                "870",
+                "81,0"
+              ],
+              "sector_points": 81
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – tura 1 – klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Koło / klub",
+            "Sektor",
+            "Miejsce w sektorze",
+            "Numer startowy",
+            "Numer łodzi",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "TYSZKIEWICZ Remigiusz",
+              "round_key": "T1",
+              "placing": 79,
+              "weight_g": null,
+              "points": 590,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 79. Miejsce w sektorze B: 40. Numer startowy: 21. Numer łodzi: 20. Protokół tury: https://ompzw.pl/files/filesfile/1/file-691.pdf#page=6; protokół sektora: https://ompzw.pl/files/filesfile/1/file-691.pdf#page=4",
+              "cells": [
+                "79",
+                "Remigiusz Tyszkiewicz",
+                "WKS SIÓDEMKA Warszawa",
+                "B",
+                "40",
+                "21",
+                "20",
+                "7",
+                "21,8",
+                "590"
+              ],
+              "sector_points": 40,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-691.pdf#page=6"
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "T1",
+              "placing": 90,
+              "weight_g": null,
+              "points": 220,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 90. Miejsce w sektorze A: 45. Numer startowy: 48. Numer łodzi: 19. Protokół tury: https://ompzw.pl/files/filesfile/1/file-691.pdf#page=6; protokół sektora: https://ompzw.pl/files/filesfile/1/file-691.pdf#page=2",
+              "cells": [
+                "90",
+                "Jan Frąckiewicz",
+                "WKS SIÓDEMKA Warszawa",
+                "A",
+                "45",
+                "48",
+                "19",
+                "2",
+                "22,7",
+                "220"
+              ],
+              "sector_points": 45,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-691.pdf#page=6"
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – tura 2 – klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Koło / klub",
+            "Sektor",
+            "Miejsce w sektorze",
+            "Numer startowy",
+            "Numer łodzi",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "T2",
+              "placing": 69,
+              "weight_g": null,
+              "points": 680,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 69. Miejsce w sektorze B: 35. Numer startowy: 48. Numer łodzi: 23. Protokół tury: https://ompzw.pl/files/filesfile/1/file-691.pdf#page=13; protokół sektora: https://ompzw.pl/files/filesfile/1/file-691.pdf#page=11",
+              "cells": [
+                "69",
+                "Jan Frąckiewicz",
+                "WKS SIÓDEMKA Warszawa",
+                "B",
+                "35",
+                "48",
+                "23",
+                "6",
+                "23,3",
+                "680"
+              ],
+              "sector_points": 35,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-691.pdf#page=13"
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "TYSZKIEWICZ Remigiusz",
+              "round_key": "T2",
+              "placing": 82,
+              "weight_g": null,
+              "points": 280,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 82. Miejsce w sektorze A: 41. Numer startowy: 21. Numer łodzi: 22. Protokół tury: https://ompzw.pl/files/filesfile/1/file-691.pdf#page=13; protokół sektora: https://ompzw.pl/files/filesfile/1/file-691.pdf#page=9",
+              "cells": [
+                "82",
+                "Remigiusz Tyszkiewicz",
+                "WKS SIÓDEMKA Warszawa",
+                "A",
+                "41",
+                "21",
+                "22",
+                "2",
+                "25,7",
+                "280"
+              ],
+              "sector_points": 41,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-691.pdf#page=13"
+            }
+          ]
+        }
+      ],
+      "supplemental_sections": [
+        {
+          "label": "Tura 1 – klasyfikacja drużynowa",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Suma miejsc sektorowych"
+          ],
+          "rows": [
+            {
+              "placing": 36,
+              "player_id": null,
+              "cells": [
+                "36",
+                "WKS Siódemka Warszawa",
+                "22,7",
+                "810",
+                "85"
+              ]
+            }
+          ],
+          "source_url": "https://ompzw.pl/files/filesfile/1/file-691.pdf#page=7"
+        },
+        {
+          "label": "Tura 2 – klasyfikacja drużynowa",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Suma miejsc sektorowych"
+          ],
+          "rows": [
+            {
+              "placing": 35,
+              "player_id": null,
+              "cells": [
+                "35",
+                "WKS Siódemka Warszawa",
+                "25,7",
+                "960",
+                "76"
+              ]
+            }
+          ],
+          "source_url": "https://ompzw.pl/files/filesfile/1/file-691.pdf#page=14"
+        },
+        {
+          "label": "Klasyfikacja końcowa – drużyny",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Suma miejsc sektorowych"
+          ],
+          "rows": [
+            {
+              "placing": 36,
+              "player_id": null,
+              "cells": [
+                "36",
+                "WKS Siódemka Warszawa",
+                "25,7",
+                "1770",
+                "161"
+              ]
+            }
+          ],
+          "source_url": "https://ompzw.pl/files/filesfile/1/file-691.pdf#page=21"
+        }
+      ]
+    }
   ]
 }
