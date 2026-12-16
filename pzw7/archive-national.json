@@ -24839,6 +24839,111 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2009-06-13-okreg-spinning-nowy-dwor",
+      "event_date": "2009-06-13",
+      "title": "Spinningowe eliminacje Okręgu Mazowieckiego – Puchar Burmistrza Nowego Dworu Mazowieckiego",
+      "discipline": "Spinning",
+      "venue": "Narew – Nowy Dwór Mazowiecki (z brzegu)",
+      "gp": false,
+      "source_url": "https://www.nowydwormaz.pl/plik%2C9%2C14%2Cfn-4-vii-2009-pdf.pdf#page=10",
+      "note": "Wyniki Koła 7 z relacji współorganizatora. Relacja określa zawody jako I eliminacje, a wcześniejszy terminarz jako II. Wynik indywidualny dotyczy sektora D juniorów, nie klasyfikacji seniorów.",
+      "sections": [
+        {
+          "label": "Juniorzy – sektor D",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam Dąbrowski",
+              "round_key": "T1",
+              "placing": 1,
+              "weight_g": null,
+              "points": 565,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "1",
+                "Adam Dąbrowski",
+                "Koło nr 7 Warszawa Ochota",
+                "565"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "marineAdditionalCompletions": [
+    {
+      "id": "archive-2012-11-24-leba-national-morskie-gpp",
+      "source_url": "https://pzw7.ompzw.pl/artykul/2012-morskie-gpp-leba-24-25-11-2012",
+      "note": "Wyniki obu tur z relacji zawodnika. Brak miejsca w klasyfikacji tych zawodów; 10. miejsce Piotra Kozaka w cyklu jest w osobnej klasyfikacji rocznej.",
+      "sections": [
+        {
+          "label": "Tura 1 – wynik sektorowy",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Ryby [szt.]",
+            "Suma długości ryb [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr Kozak",
+              "round_key": "T1",
+              "placing": 10,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "10",
+                "Piotr Kozak",
+                "8",
+                "—"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wynik sektorowy",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Ryby [szt.]",
+            "Suma długości ryb [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr Kozak",
+              "round_key": "T2",
+              "placing": 3,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "3",
+                "Piotr Kozak",
+                "6",
+                "276"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "marineDarlowoCompletions": [

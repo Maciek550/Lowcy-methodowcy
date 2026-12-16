@@ -16889,6 +16889,30 @@
   ]
 ,
   "legacyDistrictTeams": {
+    "archive-2009-06-13-okreg-spinning-nowy-dwor": [
+      {
+        "label": "Klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Koło",
+          "Punkty za ryby",
+          "Suma zajętych miejsc"
+        ],
+        "rows": [
+          {
+            "placing": 3,
+            "player_id": null,
+            "cells": [
+              "3",
+              "Koło nr 7 Warszawa Ochota",
+              "905",
+              "58"
+            ]
+          }
+        ],
+        "source_url": "https://www.nowydwormaz.pl/plik%2C9%2C14%2Cfn-4-vii-2009-pdf.pdf#page=10"
+      }
+    ],
     "archive-2010-05-16-zegrze-okreg": [
       {
         "label": "Klasyfikacja drużynowa – Koło nr 7",
