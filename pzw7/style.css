@@ -206,14 +206,15 @@ main table:not(.compact-table) th{max-width:125px}
 .profile-internal-results{font-weight:700;text-underline-offset:.18em}
 
 /* The district team finals retain all source columns without desktop scrolling. */
-@media(min-width:1200px){
- .result-detail .result-table-fit-team table{width:100%;table-layout:fixed;font-size:13px}
- .result-detail .result-table-fit-team table th{font-size:11.5px;padding-inline:4px}
+@media(min-width:1320px){
+ .result-detail .result-table-fit-team table{width:100%;table-layout:fixed;font-size:12px}
+ .result-detail .result-table-fit-team table th{font-size:11px;padding-inline:3px}
+ .result-detail .result-table-fit-team table th.rank-place,.result-detail .result-table-fit-team table th:first-child:has(+.rank-place){width:60px}
  .result-detail .result-table-fit-team table th .column-label{width:auto;max-width:none;min-width:0}
  .result-detail .result-table-fit-team .compact-table tbody td{min-width:0;padding-inline:4px;white-space:normal;overflow-wrap:normal}
  .result-detail .result-table-fit-team .compact-table tbody td.rank-name{min-width:0}
 }
-@media(min-width:741px) and (max-width:1199px){
+@media(min-width:741px) and (max-width:1319px){
  .result-detail .result-section:has(>.result-table-fit-team){width:100%}
  .result-detail .result-table-fit-team.scroll{width:100%;overflow:visible}
  .result-detail .result-table-fit-team table,.result-detail .result-table-fit-team tbody{display:block;width:100%}
