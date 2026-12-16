@@ -1,0 +1,359 @@
+{
+  "events": [
+    {
+      "id": "archive-2023-09-03-szkolki-okreg-splawik",
+      "event_date": "2023-09-03",
+      "title": "Spławikowe Mistrzostwa Szkółek Wędkarskich Okręgu Mazowieckiego – Kobiałka",
+      "discipline": "Spławik",
+      "venue": "Kanał Żerański – Kobiałka",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-7366.pdf#page=4",
+      "note": "Wyciąg Koła nr 7 z oficjalnej klasyfikacji kadetów U-14. Zapis NK pozostawiono bez miejsca i wagi.",
+      "sections": [
+        {
+          "label": "U-14 – klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Podsektor",
+            "Stanowisko",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Radosław",
+              "last_name": "Zakrzewski",
+              "source": "ZAKRZEWSKI RADOSŁAW",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": 1775,
+              "points": 1,
+              "point_label": "Punkty sektorowe",
+              "note": "Protokół: https://ompzw.pl/files/filesfile/1/file-7366.pdf#page=4",
+              "cells": [
+                "1",
+                "Radosław Zakrzewski",
+                "2",
+                "24",
+                "1775",
+                "1,0"
+              ]
+            },
+            {
+              "first_name": "Bartosz",
+              "last_name": "Koper",
+              "source": "KOPER BARTOSZ",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 14,
+              "point_label": "Punkty sektorowe",
+              "note": "NK w protokole; nie przypisano miejsca ani wagi. Protokół: https://ompzw.pl/files/filesfile/1/file-7366.pdf#page=4",
+              "cells": [
+                "NK",
+                "Bartosz Koper",
+                "1",
+                "1",
+                "—",
+                "14,0"
+              ]
+            },
+            {
+              "first_name": "Tristan",
+              "last_name": "Brych",
+              "source": "BRYCH TRISTAN",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 14,
+              "point_label": "Punkty sektorowe",
+              "note": "NK w protokole; nie przypisano miejsca ani wagi. Protokół: https://ompzw.pl/files/filesfile/1/file-7366.pdf#page=4",
+              "cells": [
+                "NK",
+                "Tristan Brych",
+                "1",
+                "3",
+                "—",
+                "14,0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2025-06-08-dzien-dziecka-okreg-splawik",
+      "event_date": "2025-06-08",
+      "title": "Okręgowy Dzień Dziecka – zawody spławikowe w Kobiałce",
+      "discipline": "Spławik",
+      "venue": "Kanał Żerański – Kobiałka",
+      "gp": false,
+      "source_url": "https://om.pzw.pl/sport/komunikatywynikiklasyfikacje/splawik/wyniki/archiwa",
+      "note": "Wyciąg Koła nr 7 z protokołów sektorów B i D. Protokół podaje punkty za ryby, nie wagę. Miejsce dotyczy sektora. Wyniku NK nie zastąpiono numerem porządkowym.",
+      "sections": [
+        {
+          "label": "Sektor B – I tura",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Sektor",
+            "Stanowisko",
+            "Pkt za ryby",
+            "Punkty karne",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Hubert",
+              "last_name": "Jabłoński",
+              "source": "JABŁOŃSKI HUBERT",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "NK w protokole; nie przypisano miejsca. Protokół: https://ompzw.pl/files/filesfile/1/file-8543.pdf#page=1",
+              "cells": [
+                "NK",
+                "Hubert Jabłoński",
+                "B",
+                "23",
+                "0",
+                "0",
+                "28,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Sektor D – I tura",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Sektor",
+            "Stanowisko",
+            "Pkt za ryby",
+            "Punkty karne",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Dawid",
+              "last_name": "Kiedrowski",
+              "source": "KIEDROWSKI DAWID",
+              "round_key": "T1",
+              "placing": 7,
+              "weight_g": null,
+              "points": 95,
+              "point_label": "Punkty za ryby",
+              "note": "Protokół: https://ompzw.pl/files/filesfile/1/file-8545.pdf#page=1",
+              "cells": [
+                "7",
+                "Dawid Kiedrowski",
+                "D",
+                "23",
+                "95",
+                "0",
+                "7,5"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2025-09-06-szkolki-okreg-splawik",
+      "event_date": "2025-09-06",
+      "title": "Spławikowe Mistrzostwa Szkółek Wędkarskich Okręgu Mazowieckiego – Kobiałka",
+      "discipline": "Spławik",
+      "venue": "Kanał Żerański – Kobiałka",
+      "gp": false,
+      "source_url": "https://om.pzw.pl/sport/komunikatywynikiklasyfikacje/splawik/wyniki/archiwa",
+      "note": "Wyciąg Koła nr 7 z klasyfikacji U-12, U-14, U-16 i drużynowej. Indywidualnie protokoły podają punkty za ryby, a protokół drużynowy podaje sumę w gramach. Oryginały wszystkich kategorii są w archiwum Okręgu.",
+      "sections": [
+        {
+          "label": "U-12 – klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Sektor",
+            "Stanowisko",
+            "Pkt za ryby",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Jan",
+              "last_name": "Dzięgielewski",
+              "source": "DZIĘGIELEWSKI JAN",
+              "round_key": "overall",
+              "placing": 14,
+              "weight_g": null,
+              "points": 490,
+              "point_label": "Punkty za ryby",
+              "note": "Protokół: https://ompzw.pl/files/filesfile/1/file-8668.pdf#page=1",
+              "cells": [
+                "14",
+                "Jan Dzięgielewski",
+                "C2",
+                "24",
+                "490",
+                "8,0"
+              ]
+            },
+            {
+              "first_name": "Dawid",
+              "last_name": "Kiedrowski",
+              "source": "KIEDROWSKI DAWID",
+              "round_key": "overall",
+              "placing": 20,
+              "weight_g": null,
+              "points": 430,
+              "point_label": "Punkty za ryby",
+              "note": "Protokół: https://ompzw.pl/files/filesfile/1/file-8668.pdf#page=1",
+              "cells": [
+                "20",
+                "Dawid Kiedrowski",
+                "C2",
+                "25",
+                "430",
+                "11,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "U-14 – klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Sektor",
+            "Stanowisko",
+            "Pkt za ryby",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Filip",
+              "last_name": "Przychodzki",
+              "source": "PRZYCHODZKI FILIP",
+              "round_key": "overall",
+              "placing": 8,
+              "weight_g": null,
+              "points": 775,
+              "point_label": "Punkty za ryby",
+              "note": "Protokół: https://ompzw.pl/files/filesfile/1/file-8669.pdf#page=1",
+              "cells": [
+                "8",
+                "Filip Przychodzki",
+                "B2",
+                "37",
+                "775",
+                "4,0"
+              ]
+            },
+            {
+              "first_name": "Hubert",
+              "last_name": "Jabłoński",
+              "source": "JABŁOŃSKI HUBERT",
+              "round_key": "overall",
+              "placing": 32,
+              "weight_g": null,
+              "points": 185,
+              "point_label": "Punkty za ryby",
+              "note": "Protokół: https://ompzw.pl/files/filesfile/1/file-8669.pdf#page=1",
+              "cells": [
+                "32",
+                "Hubert Jabłoński",
+                "B1",
+                "15",
+                "185",
+                "17,0"
+              ]
+            },
+            {
+              "first_name": "Mikołaj",
+              "last_name": "Mikołajczuk",
+              "source": "MIKOŁAJCZUK MIKOŁAJ",
+              "round_key": "overall",
+              "placing": 37,
+              "weight_g": null,
+              "points": 65,
+              "point_label": "Punkty za ryby",
+              "note": "Protokół: https://ompzw.pl/files/filesfile/1/file-8669.pdf#page=1",
+              "cells": [
+                "37",
+                "Mikołaj Mikołajczuk",
+                "B2",
+                "23",
+                "65",
+                "19,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "U-16 – klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Sektor",
+            "Stanowisko",
+            "Pkt za ryby",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Ignacy",
+              "last_name": "Ślimkowski",
+              "source": "ŚLIMKOWSKI IGNACY",
+              "round_key": "overall",
+              "placing": 32,
+              "weight_g": null,
+              "points": 100,
+              "point_label": "Punkty za ryby",
+              "note": "Protokół: https://ompzw.pl/files/filesfile/1/file-8670.pdf#page=1",
+              "cells": [
+                "32",
+                "Ignacy Ślimkowski",
+                "A2",
+                "25",
+                "100",
+                "16,0"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "teams": {
+    "archive-2025-09-06-szkolki-okreg-splawik": [
+      {
+        "label": "Klasyfikacja drużynowa – Koło nr 7",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Zawodnicy",
+          "Waga [g]",
+          "Suma punktów sektorowych"
+        ],
+        "rows": [
+          {
+            "placing": 18,
+            "player_id": null,
+            "cells": [
+              "18",
+              "Koło 7 Warszawa Ochota",
+              "Ignacy Ślimkowski, Mikołaj Mikołajczuk, Dawid Kiedrowski",
+              "595",
+              "46,0"
+            ]
+          }
+        ],
+        "source_url": "https://ompzw.pl/files/filesfile/1/file-8671.pdf#page=2"
+      }
+    ]
+  }
+}
