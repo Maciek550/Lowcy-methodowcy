@@ -1132,6 +1132,7 @@ for(const [id,counts] of [
  assert.deepEqual(c.rows.map(r=>[r.first_name,r.last_name,r.placing,r.weight_g]),[['Jerzy','Adamkiewicz',15,1525]]); }
 { const c=await get('/api/results?event=archive-2023-11-11-miedzykolowe-spinning-puchar-zegrze');
  assert.equal(c.sections[0].rows.length,42);
+ assert.equal(c.fit_result_tables,true);
  assert.equal(c.sections[0].rows[5].placing,6);
  assert(c.sections[0].rows[5].cells[2].includes('Dąbowski Adam'));
  assert.deepEqual(c.rows.map(r=>r.last_name).sort(),['Sobczak','Woźniak']); }
