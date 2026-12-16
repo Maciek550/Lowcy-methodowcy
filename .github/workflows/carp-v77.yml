@@ -2,7 +2,7 @@ name: Carp V77 compact action tiles
 on:
   push:
     branches: [carp-oclock-small2]
-    paths: ['.github/workflows/carp-v77.yml']
+    paths: ['.github/workflows/carp-v77.yml', 'carp-release/v77-compact.js', 'carp-release/v77-compact.css', 'carp-release/v77-test.py']
 permissions:
   contents: read
 concurrency: carp-oclock-production
