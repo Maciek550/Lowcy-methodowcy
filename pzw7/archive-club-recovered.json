@@ -42727,6 +42727,160 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2018-09-08-zlota-luska-szczesliwice",
+      "event_date": "2018-09-08",
+      "title": "Złota Łuska – zawody na Szczęśliwicach",
+      "discipline": "Spławik",
+      "venue": "Jeziorko Szczęśliwickie",
+      "gp": false,
+      "source_url": "https://pzw7.ompzw.pl/photos/w800/galleryphoto/53/photo-199713.jpg",
+      "note": "Data 8 września widnieje na protokole; galeria Koła podaje 9 września. Zachowano wszystkie 13 nieskreślonych stanowisk. Nie uzupełniano niepewnych nazwisk ani wagi zwycięzcy (na arkuszu jest dodatkowy dopisek). Brak przypisanego miejsca pozostawiono jako kreskę. Wyniki nie są powiązane z profilami.",
+      "sections": [],
+      "open_sections": [
+        {
+          "label": "Klasyfikacja z protokołu",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Stanowisko",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "1",
+                "Zapis niepewny",
+                "6",
+                "—"
+              ],
+              "placing": 1,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "2",
+                "Zapis niepewny",
+                "3",
+                "320"
+              ],
+              "placing": 2,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "3",
+                "Zapis niepewny",
+                "13",
+                "240"
+              ],
+              "placing": 3,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "4",
+                "Lipska Asia",
+                "4",
+                "170"
+              ],
+              "placing": 4,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "5",
+                "Kozak Kinga",
+                "2",
+                "90"
+              ],
+              "placing": 5,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "6",
+                "Domański Konrad",
+                "11",
+                "60"
+              ],
+              "placing": 6,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "7",
+                "Zapis niepewny",
+                "1",
+                "40"
+              ],
+              "placing": 7,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "8",
+                "Koper Bartek",
+                "7",
+                "35"
+              ],
+              "placing": 8,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "9",
+                "Pacholski Łukasz",
+                "10",
+                "20"
+              ],
+              "placing": 9,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "—",
+                "Domańska Natalia",
+                "5",
+                "0"
+              ],
+              "placing": null,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "—",
+                "Lipski Jakub",
+                "8",
+                "0"
+              ],
+              "placing": null,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "—",
+                "Domański Adrian",
+                "9",
+                "0"
+              ],
+              "placing": null,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "—",
+                "Zapis niepewny",
+                "12",
+                "0"
+              ],
+              "placing": null,
+              "player_id": null
+            }
+          ]
+        }
+      ]
     }
   ]
 }

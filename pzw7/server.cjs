@@ -364,6 +364,7 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
     if(id==='archive-2017-11-25-okreg-morskie-gpx-darlowo'||id==='archive-2017-10-05-okreg-mucha-iii-gpx-san')result.fit_result_tables=true;
     if(id==='archive-2017-11-25-okreg-morskie-gpx-darlowo')result.evidence=[{label:'Relacja Okręgu (PDF)',url:'https://ompzw.pl/files/filesfile/1/file-4166.pdf#page=3'},{label:'Wyniki w klasyfikacji dwuletniej (PDF)',url:'https://ompzw.pl/files/filesfile/1/file-4163.pdf'}];
     if(id==='archive-2019-06-09-zeranski-okreg-mucha'&&e.source_url==='https://ompzw.pl/files/filesfile/1/file-5055.pdf'){result.fit_result_tables=true;result.evidence=[{label:'Protokół zawodów (PDF)',url:e.source_url}];}
+    if(id==='archive-2018-09-08-zlota-luska-szczesliwice'&&e.source_url==='https://pzw7.ompzw.pl/photos/w800/galleryphoto/53/photo-199713.jpg'){result.fit_result_tables=true;result.evidence=[{label:'Zdjęcie protokołu',url:e.source_url},{label:'Galeria Koła nr 7',url:'https://pzw7.ompzw.pl/galeria/zlota-luska-szczesliwic-09-09-2018r'}];}
     if(confirmedFinalSeason){result.fit_result_tables=true;result.evidence=[{label:'Klasyfikacja końcowa (PDF)',url:finalSeason.source_url}];}
     if(worldIce){
       result.fit_result_tables=true;
