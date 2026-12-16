@@ -1718,7 +1718,9 @@ function legacyCatchSourceProjection(e){
  }
  return null;
 }
+const spin2019Final=require('./archive-2019-okreg-spinning-season-final.json');
 function expectedArchiveEvent(e){
+ if(spin2019Final[e.id])return {...e,...spin2019Final[e.id]};
  if(verifiedNationalTeamCatchCounts[e.id])return withVerifiedNationalTeamCatchCount(e);
  const legacy=legacyCatchSourceProjection(e);
  if(legacy)return legacy;
@@ -2205,6 +2207,7 @@ function apply2022to2025(db,store){
  const mysliborz2022Status=completeMarineProtocol(db,store,a.events.find(e=>e.id===mysliborz2022Verified.id),mysliborz2022Verified,6);
  const zegrze2026RoundStatus=completeMarineProtocol(db,store,a.events.find(e=>e.id===zegrze2026Rounds.id),zegrze2026Rounds,8);
  const archivedFlyStatus=verifiedArchivedFlyCompletions.map(x=>({id:x.id,status:completeMarineProtocol(db,store,withVerifiedRoundPlaces(a.events.find(e=>e.id===x.id)),x,x.sections.reduce((sum,s)=>sum+s.rows.length,0))}));
+ for(const q of Object.values(spin2019Final)){const e=a.events.find(e=>e.id===q.id);if(e)completeMarineProtocol(db,store,e,q,q.sections.reduce((n,s)=>n+s.rows.length,0),'-district-season-final-v1');}
  const archivedIceStatus=verifiedArchivedIceCompletions.map(x=>({id:x.id,status:completeMarineProtocol(db,store,withVerifiedRoundPlaces(a.events.find(e=>e.id===x.id)),x,x.sections.reduce((sum,s)=>sum+s.rows.length,0))}));
  const districtSpinningRoundsStatus=verifiedDistrictSpinningRoundCompletions.map(x=>({id:x.id,status:completeMarineProtocol(db,store,withVerifiedRoundPlaces(a.events.find(e=>e.id===x.id)),x,x.sections.reduce((sum,s)=>sum+s.rows.length,0))}));
  const nationalSpinningDetailStatuses=a.events.filter(e=>nationalSpinningDetailedRounds[e.id]||earlyNationalSpinningNumbers[e.id]).map(e=>{

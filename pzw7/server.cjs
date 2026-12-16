@@ -289,6 +289,7 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
   if(modernArchiveStatus)for(const q of archiveNext.qualifiers2017)if(q.open_sections&&modernArchiveStatus.qualified2017?.some(r=>r.id===q.id&&r.status==='installed'))openClubResults.set(q.id,q.open_sections);
   if(modernArchiveStatus)for(const [eventId,sections] of Object.entries({...archiveNext.districtIceTeamProjections,...archiveNext.districtSpinningProjections,...archiveNext.districtSupplementalTeamProjections}))openClubResults.set(eventId,sections);
   if(modernArchiveStatus)for(const [eventId,sections] of Object.entries(require('./archive-2026-om-team.json').teamProjections))openClubResults.set(eventId,sections);
+  const spin2019Final=require('./archive-2019-okreg-spinning-season-final.json');
   if(modernArchiveStatus?.wladyslawowo2013==='installed')openClubResults.set(archiveNext.marine2013.id,(modernArchiveStatus?.marine2013RoundsStatus==='installed'?archiveNext.verifiedMarine2013:archiveNext.marine2013).open_sections);
   if(modernArchiveStatus?.darlowo2016==='installed')openClubResults.set(archiveNext.darlowo2016.id,archiveNext.darlowo2016.open_sections);
   if(modernArchiveStatus?.darlowek2015==='installed')openClubResults.set(archiveNext.darlowek2015.id,archiveNext.darlowek2015.open_sections);
@@ -330,7 +331,9 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
     const savedSections=historicalEvents.sections(db,id);
     const linkedSections=showLegionowo?archiveNext.legionowo2011Sections(savedSections):savedSections;
     // Keep source-only standings visible without attaching them to member profiles.
-    const openSections=openClubResults.get(id);
+    const finalSeason=spin2019Final[id];
+    const confirmedFinalSeason=finalSeason&&e.source_url===finalSeason.source_url;
+    const openSections=(confirmedFinalSeason&&finalSeason.open_sections)||openClubResults.get(id);
     const supplemental=showLegionowo?trailingArchiveSections[legionowo.oldId]:(modernArchiveStatus&&Object.hasOwn(trailingArchiveSections,id))?trailingArchiveSections[id]:[];
     const worldIce=id===tamarack.id&&linkedSections.length===3;
     const sections=[...(openSections??[]),...linkedSections,...supplemental,
@@ -343,10 +346,10 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
       :historicalEvents.interclubSections(id,linkedSections,db);
     // Compare the representation recorded for this particular start, not current
     // membership or the destination of a historical player link.
-    const interclubSources=new Set(['archive-2019-10-19-okreg-spinning-ii-gpx-zegrze','archive-2024-11-10-national-spinning-puchar-zegrze','archive-2019-05-11-okreg-splawik-puchar-prezesa-zo-halinow','archive-2012-03-31-petla-miedzykolowe','archive-2013-02-16-miedzykolowe','archive-2014-04-05-miedzykolowe-splawik','archive-2017-03-25-krolewski-miedzykolowe','archive-2018-08-26-serock-miedzykolowe']);
+    const interclubSources=new Set(['archive-2019-okreg-spinning-gpx','archive-2019-10-19-okreg-spinning-ii-gpx-zegrze','archive-2024-11-10-national-spinning-puchar-zegrze','archive-2019-05-11-okreg-splawik-puchar-prezesa-zo-halinow','archive-2012-03-31-petla-miedzykolowe','archive-2013-02-16-miedzykolowe','archive-2014-04-05-miedzykolowe-splawik','archive-2017-03-25-krolewski-miedzykolowe','archive-2018-08-26-serock-miedzykolowe']);
     const club7Rows=(interclubSources.has(id)||(kobialka15&&interclub))?(interclub??sections).map(section=>{
       const column=section.headers.findIndex(h=>/^(?:Koło|Nr koła|PZW nr|Drużyna)$/i.test(h));
-      if(id==='archive-2019-10-19-okreg-spinning-ii-gpx-zegrze')return section.rows.flatMap((row,i)=>/^Koło 7 Warszawa Ochota(?:\s|$)/.test(String(row.cells[column]??''))?[i]:[]);
+      if(id==='archive-2019-okreg-spinning-gpx'&&confirmedFinalSeason||id==='archive-2019-10-19-okreg-spinning-ii-gpx-zegrze')return section.rows.flatMap((row,i)=>/^Koło 7 Warszawa Ochota(?:\s|$)/.test(String(row.cells[column]??''))?[i]:[]);
       if(id==='archive-2019-05-11-okreg-splawik-puchar-prezesa-zo-halinow')return section.rows.flatMap((row,i)=>row.cells[column]==='Koło 7 Warszawa Ochota'?[i]:[]);
       return column<0?[]:section.rows.flatMap((row,i)=>/^\s*(?:(?:koło\s+)?(?:pzw\s+)?nr\.?\s+)?7(?:\s|$)/i.test(String(row.cells[column]??''))?[i]:[]);
     }):null;
@@ -358,6 +361,7 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
       if(/^https:\/\/(?:ompzw\.pl|xtramarlin\.pl|katowice\.pzw\.pl)\//.test(url))result.evidence=[{label:'Źródło wyników (PDF)',url}];
       if(id==='archive-2019-10-19-okreg-spinning-ii-gpx-zegrze'||id==='archive-morskie-okreg-gpx-2017-2018-po-mo'||/^archive-\d{4}-okreg-spinning-/.test(id))result.fit_result_tables=true;
     }
+    if(confirmedFinalSeason){result.fit_result_tables=true;result.evidence=[{label:'Klasyfikacja końcowa (PDF)',url:finalSeason.source_url}];}
     if(worldIce){
       result.fit_result_tables=true;
       result.fit_compact_tables=true;

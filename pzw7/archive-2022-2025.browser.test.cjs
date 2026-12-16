@@ -1081,7 +1081,14 @@ assert(wda25club.rows.length===5&&wda25club.rows.every(r=>r.player_id&&r.round_k
 const spin=await get('/api/results?event=archive-2019-06-01-okreg-spinning');assert(spin.rows.every(r=>r.weight_g===null));assert(spin.rows.some(r=>r.round_key==='overall'&&r.last_name==='Brych'&&r.placing===2&&r.historical_points===1960));assert(spin.rows.some(r=>r.round_key==='T2'&&r.last_name==='Kozak'&&r.historical_points===null));
 assert.deepEqual(spin.sections.slice(0,4).map(t=>t.rows.map(r=>r.cells.slice(2,4))),[[['9 400','145,0'],['6 520','169,0']],[['4 840','25,0'],['2 220','55,0']],[['1 980','62,0'],['2 220','76,0']],[['2 340','44,0'],['2 320','52,0']]]);
 const spin2019gp=await get('/api/results?event=archive-2019-okreg-spinning-gpx');
-assert.deepEqual(spin2019gp.sections[0].rows.map(r=>r.cells.slice(2)),[['11 340','185,0','4,0'],['8 160','213,0','10,0']]);
+assert.equal(spin2019gp.event.source_url,'https://ompzw.pl/files/filesfile/1/file-5235.pdf');
+assert.equal(spin2019gp.sections[0].rows.length,14);
+assert.deepEqual(spin2019gp.sections[0].rows.slice(1,3).map(r=>r.cells.slice(2)),[['16 880','231,0','7'],['14 850','254,0','12']]);
+assert.deepEqual(spin2019gp.club7_rows[0],[1,2]);
+const duospin2019=await get('/api/results?event=archive-2019-okreg-spinning-dwuletnia');
+assert.equal(duospin2019.event.source_url,'https://ompzw.pl/files/filesfile/1/file-5234.pdf');
+assert.equal(duospin2019.rows.find(r=>r.last_name==='Sobczak').historical_points,10100);
+assert.equal(spin2019gp.rows.find(r=>r.last_name==='Dąbrowski').historical_points,6180);
 const oct2018=await get('/api/results?event=archive-2018-10-13-zegrze-okreg-spinning-gpx');
 assert.deepEqual(oct2018.rows.filter(r=>r.round_key==='overall').map(r=>r.placing).sort((a,b)=>a-b),[1,4,34,39,49,52]);
 assert.deepEqual(oct2018.rows.filter(r=>['Szmel','Wilkowski'].includes(r.last_name)).map(r=>[r.round_key,r.placing]).sort((a,b)=>a[1]-b[1]),[['T1',1],['T1',6]]);
