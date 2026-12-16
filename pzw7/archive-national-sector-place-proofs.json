@@ -170,5 +170,525 @@
         }
       ]
     }
+  ],
+  "verifiedArchivedFlyCompletions": [
+    {
+      "id": "archive-2024-10-17-national-mucha-mp",
+      "source_url": "https://gks.pzw.pl/uploaded_files/1729472432_1729432619koncowa.pdf",
+      "note": "Wyciąg z protokołu organizatora. Protokół końcowy podaje punkty sektorowe tur; brakujące wartości pozostawiono puste. Przynależność potwierdza protokół Mistrzostw Koła 7: https://pzw7.ompzw.pl/artykul/muchowe-wyniki-gpx-i-mistrzostw-kola-2024. Dołączono oryginalne protokoły tur. Pierwszą turę opublikowano indywidualnie; dla II i III zachowano miejsca sektorowe. 32. miejsce Jakuba Ludwiniaka po II turach (9 970 pkt za ryby i 28 pkt sektorowych) to wynik narastający, nie miejsce w samej II turze.",
+      "verifiedResultSourceRefs": true,
+      "includeVerifiedSectorPoints": true,
+      "verifiedRoundPlacementCorrections": [
+        {
+          "first_name": "Jakub",
+          "last_name": "Ludwiniak",
+          "round_key": "T1",
+          "previous": 13,
+          "verified": 37
+        }
+      ],
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Jakub LUDWINIAK",
+              "round_key": "overall",
+              "placing": 36,
+              "weight_g": null,
+              "points": 13880,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "36",
+                "Jakub Ludwiniak",
+                "39",
+                "13880",
+                "45"
+              ],
+              "sector_points": 45
+            },
+            {
+              "first_name": "Uladzimir",
+              "last_name": "Leuchyk",
+              "source": "Uladzimir LEUCHYK",
+              "round_key": "overall",
+              "placing": 133,
+              "weight_g": null,
+              "points": 880,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "133",
+                "Uladzimir Leuchyk",
+                "25,2",
+                "880",
+                "128"
+              ],
+              "sector_points": 128
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 (18.10.2024) – wyniki zawodników Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Stanowisko",
+            "Miejsce w sektorze",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Ryby punktowane"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Jakub LUDWINIAK",
+              "round_key": "T1",
+              "placing": 37,
+              "weight_g": null,
+              "points": 6180,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 37. Miejsce w sektorze: 13. Protokół: https://gks.pzw.pl/brepo/panel_repo/2024/10/19/ermpb9/47-mmp-1-tura.pdf#page=9",
+              "cells": [
+                "37",
+                "Jakub Ludwiniak",
+                "B 33",
+                "13",
+                "39",
+                "6180",
+                "13",
+                "6"
+              ],
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2024/10/19/ermpb9/47-mmp-1-tura.pdf#page=9",
+              "sector_points": 13
+            },
+            {
+              "first_name": "Uladzimir",
+              "last_name": "Leuchyk",
+              "source": "Uladzimir LEUCHYK",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": null,
+              "point_label": "Punkty za ryby",
+              "note": "NK w protokole tury; zachowano naliczone punkty sektorowe. Protokół: https://gks.pzw.pl/brepo/panel_repo/2024/10/19/ermpb9/47-mmp-1-tura.pdf#page=14",
+              "cells": [
+                "NK",
+                "Uladzimir Leuchyk",
+                "C 27",
+                "NK",
+                "—",
+                "—",
+                "46",
+                "—"
+              ],
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2024/10/19/ermpb9/47-mmp-1-tura.pdf#page=14",
+              "sector_points": 46
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 (19.10.2024) – wyniki zawodników Koła 7",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Stanowisko",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Ryby punktowane"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Jakub LUDWINIAK",
+              "round_key": "T2",
+              "placing": 15,
+              "weight_g": null,
+              "points": 3790,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w sektorze: 15. Brak publikacji odrębnego miejsca w całej tej turze. Protokół: https://gks.pzw.pl/brepo/panel_repo/2024/10/19/clmfa7/tura-2-calosc.pdf#page=1",
+              "cells": [
+                "15",
+                "Jakub Ludwiniak",
+                "A 42",
+                "33,3",
+                "3790",
+                "15",
+                "4"
+              ],
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2024/10/19/clmfa7/tura-2-calosc.pdf#page=1",
+              "sector_points": 15
+            },
+            {
+              "first_name": "Uladzimir",
+              "last_name": "Leuchyk",
+              "source": "Uladzimir LEUCHYK",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": null,
+              "point_label": "Punkty za ryby",
+              "note": "NK w protokole tury; zachowano naliczone punkty sektorowe. Protokół: https://gks.pzw.pl/brepo/panel_repo/2024/10/19/clmfa7/tura-2-calosc.pdf#page=4",
+              "cells": [
+                "NK",
+                "Uladzimir Leuchyk",
+                "B 15",
+                "—",
+                "—",
+                "46",
+                "—"
+              ],
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2024/10/19/clmfa7/tura-2-calosc.pdf#page=4",
+              "sector_points": 46
+            }
+          ]
+        },
+        {
+          "label": "Tura 3 (20.10.2024) – wyniki zawodników Koła 7",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Stanowisko",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Ryby punktowane"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Jakub LUDWINIAK",
+              "round_key": "T3",
+              "placing": 17,
+              "weight_g": null,
+              "points": 3910,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w sektorze: 17. Brak publikacji odrębnego miejsca w całej tej turze. Protokół: https://gks.pzw.pl/brepo/panel_repo/2024/10/20/kznaiu/seniorzy-3-tura.pdf#page=5",
+              "cells": [
+                "17",
+                "Jakub Ludwiniak",
+                "C 19",
+                "31,3",
+                "3910",
+                "17",
+                "4"
+              ],
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2024/10/20/kznaiu/seniorzy-3-tura.pdf#page=5",
+              "sector_points": 17
+            },
+            {
+              "first_name": "Uladzimir",
+              "last_name": "Leuchyk",
+              "source": "Uladzimir LEUCHYK",
+              "round_key": "T3",
+              "placing": 36,
+              "weight_g": null,
+              "points": 880,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w sektorze: 36. Brak publikacji odrębnego miejsca w całej tej turze. Protokół: https://gks.pzw.pl/brepo/panel_repo/2024/10/20/kznaiu/seniorzy-3-tura.pdf#page=2",
+              "cells": [
+                "36",
+                "Uladzimir Leuchyk",
+                "A 38",
+                "25,2",
+                "880",
+                "36",
+                "1"
+              ],
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2024/10/20/kznaiu/seniorzy-3-tura.pdf#page=2",
+              "sector_points": 36
+            }
+          ]
+        }
+      ],
+      "supplemental_sections": [
+        {
+          "label": "Klasyfikacja drużynowa – Okręg Mazowiecki PZW",
+          "headers": [
+            "Etap",
+            "Miejsce",
+            "Drużyna",
+            "Pkt za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "placing": 36,
+              "player_id": null,
+              "cells": [
+                "Po I turze",
+                "36",
+                "Okręg Mazowiecki PZW",
+                "6180",
+                "105"
+              ],
+              "source_url": "https://gks.pzw.pl/brepo/panel_repo/2024/10/19/ermpb9/47-mmp-1-tura.pdf#page=17"
+            },
+            {
+              "placing": 38,
+              "player_id": null,
+              "cells": [
+                "Po II turach",
+                "38",
+                "Okręg Mazowiecki PZW",
+                "9970",
+                "212"
+              ],
+              "source_url": "https://gks.pzw.pl/brepo/panel_repo/2024/10/19/clmfa7/tura-2-calosc.pdf#page=16"
+            },
+            {
+              "placing": 36,
+              "player_id": null,
+              "cells": [
+                "Finał",
+                "36",
+                "Okręg Mazowiecki PZW",
+                "14760",
+                "311"
+              ],
+              "source_url": "https://gks.pzw.pl/brepo/panel_repo/2024/10/20/kznaiu/seniorzy-3-tura.pdf#page=14"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2022-10-06-national-mucha-mp",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/vxna0r/29668-pliki-muchowe-mistrzostwa-polski-seniorow-20.pdf",
+      "note": "Potwierdzenie przynależności do Koła 7: protokoły OMPZW https://ompzw.pl/files/filesfile/1/file-6584.pdf i https://ompzw.pl/files/filesfile/1/file-6857.pdf. NK oznacza niesklasyfikowanie w danej turze. Dołączono oryginalną klasyfikację indywidualną każdej tury i wyniki drużyny Okręgu Mazowieckiego. Miejsca w turach nie są punktami sektorowymi.",
+      "verifiedResultSourceRefs": true,
+      "includeVerifiedSectorPoints": true,
+      "verifiedRoundPlacementCorrections": [
+        {
+          "first_name": "Marek",
+          "last_name": "Krawiecki",
+          "round_key": "T1",
+          "previous": 37,
+          "verified": 107
+        }
+      ],
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Marek KRAWIECKI",
+              "round_key": "overall",
+              "placing": 131,
+              "weight_g": null,
+              "points": 940,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "131",
+                "Marek Krawiecki",
+                "940",
+                "127"
+              ],
+              "sector_points": 127
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Stanowisko",
+            "Miejsce w sektorze",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Ryby punktowane"
+          ],
+          "rows": [
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Marek KRAWIECKI",
+              "round_key": "T1",
+              "placing": 107,
+              "weight_g": null,
+              "points": 940,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 107. Miejsce w sektorze: 37. Protokół: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/vxna0r/29668-pliki-muchowe-mistrzostwa-polski-seniorow-20.pdf#page=8",
+              "cells": [
+                "107",
+                "Marek Krawiecki",
+                "B 14",
+                "37",
+                "27,2",
+                "940",
+                "37",
+                "1"
+              ],
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/vxna0r/29668-pliki-muchowe-mistrzostwa-polski-seniorow-20.pdf#page=8",
+              "sector_points": 37
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Stanowisko",
+            "Miejsce w sektorze",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Ryby punktowane"
+          ],
+          "rows": [
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Marek KRAWIECKI",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": null,
+              "point_label": "Punkty za ryby",
+              "note": "NK w protokole całej tury; zachowano naliczone punkty sektorowe. Protokół: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/vxna0r/29668-pliki-muchowe-mistrzostwa-polski-seniorow-20.pdf#page=18",
+              "cells": [
+                "NK",
+                "Marek Krawiecki",
+                "A 1",
+                "NK",
+                "—",
+                "—",
+                "45",
+                "—"
+              ],
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/vxna0r/29668-pliki-muchowe-mistrzostwa-polski-seniorow-20.pdf#page=18",
+              "sector_points": 45
+            }
+          ]
+        },
+        {
+          "label": "Tura 3 – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Stanowisko",
+            "Miejsce w sektorze",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Ryby punktowane"
+          ],
+          "rows": [
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Marek KRAWIECKI",
+              "round_key": "T3",
+              "placing": null,
+              "weight_g": null,
+              "points": null,
+              "point_label": "Punkty za ryby",
+              "note": "NK w protokole całej tury; zachowano naliczone punkty sektorowe. Protokół: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/vxna0r/29668-pliki-muchowe-mistrzostwa-polski-seniorow-20.pdf#page=38",
+              "cells": [
+                "NK",
+                "Marek Krawiecki",
+                "C 4",
+                "NK",
+                "—",
+                "—",
+                "45",
+                "—"
+              ],
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/vxna0r/29668-pliki-muchowe-mistrzostwa-polski-seniorow-20.pdf#page=38",
+              "sector_points": 45
+            }
+          ]
+        }
+      ],
+      "supplemental_sections": [
+        {
+          "label": "Klasyfikacja drużynowa – Okręg Mazowiecki PZW",
+          "headers": [
+            "Etap",
+            "Miejsce",
+            "Drużyna",
+            "Pkt za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "placing": 36,
+              "player_id": null,
+              "cells": [
+                "Tura I",
+                "36",
+                "Okręg Mazowiecki PZW w Warszawie",
+                "1910",
+                "113"
+              ],
+              "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/vxna0r/29668-pliki-muchowe-mistrzostwa-polski-seniorow-20.pdf#page=10"
+            },
+            {
+              "placing": 39,
+              "player_id": null,
+              "cells": [
+                "Tura II",
+                "39",
+                "Okręg Mazowiecki PZW w Warszawie",
+                "850",
+                "129,5"
+              ],
+              "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/vxna0r/29668-pliki-muchowe-mistrzostwa-polski-seniorow-20.pdf#page=20"
+            },
+            {
+              "placing": 34,
+              "player_id": null,
+              "cells": [
+                "Tura III",
+                "34",
+                "Okręg Mazowiecki PZW w Warszawie",
+                "3120",
+                "94,5"
+              ],
+              "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/vxna0r/29668-pliki-muchowe-mistrzostwa-polski-seniorow-20.pdf#page=39"
+            },
+            {
+              "placing": 38,
+              "player_id": null,
+              "cells": [
+                "Finał",
+                "38",
+                "Okręg Mazowiecki PZW w Warszawie",
+                "5880",
+                "337"
+              ],
+              "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/vxna0r/29668-pliki-muchowe-mistrzostwa-polski-seniorow-20.pdf#page=46"
+            }
+          ]
+        }
+      ]
+    }
   ]
 }

@@ -587,6 +587,28 @@ for (const [date,ranks,totals] of [
  assert.deepEqual(v.rows.map(r=>[r.round_key,r.placing,r.weight_g,r.sector_points]),[['overall',57,2910,25],['T1',42,1725,11],['T2',54,1185,14]]);
  assert.equal(new Set(v.rows.map(r=>r.player_id)).size,1);assert(v.rows.every(r=>r.player_id&&r.first_name==='Maciej'&&r.last_name==='Fabisiak'));
 }
+{
+ const v=await get('/api/results?event=archive-2024-10-17-national-mucha-mp');
+ assert.deepEqual([v.event.scope,v.event.event_date,v.event.venue,v.event.gp],['national','2024-10-17','Rzeka Łupawa',0]);
+ assert.deepEqual(v.sections.map(s=>s.rows.map(r=>r.placing)),[[36,133],[37,null],[15,null],[17,36],[36,38,36]]);
+ assert.deepEqual(v.sections.slice(1,4).map(s=>s.rows.map(r=>r.cells.at(-1))),[['6','—'],['4','—'],['4','1']]);
+ assert.equal(v.sections[1].headers[0],'Miejsce w turze');
+ assert.deepEqual(v.sections.slice(2,4).map(s=>s.headers[0]),['Miejsce w sektorze','Miejsce w sektorze']);
+ assert.equal(v.sections[1].rows[1].cells[0],'NK');assert.equal(v.sections[2].rows[1].cells[0],'NK');
+ assert.deepEqual(v.sections[4].rows.map(r=>r.cells.slice(3)),[['6180','105'],['9970','212'],['14760','311']]);
+ assert.deepEqual(v.rows.map(r=>r.sector_points),[45,128,13,46,15,46,17,36]);
+ assert.equal(v.rows.length,8);assert(v.rows.every(r=>r.player_id&&r.weight_g===null));
+}
+{
+ const v=await get('/api/results?event=archive-2022-10-06-national-mucha-mp');
+ assert.deepEqual([v.event.scope,v.event.event_date,v.event.venue,v.event.gp],['national','2022-10-06','Zbiornik Myczkowce i rzeka San',0]);
+ assert.deepEqual(v.sections.map(s=>s.rows.map(r=>r.placing)),[[131],[107],[null],[null],[36,39,34,38]]);
+ assert.deepEqual(v.sections[1].rows[0].cells,['107','Marek Krawiecki','B 14','37','27,2','940','37','1']);
+ assert.deepEqual(v.sections[4].rows.map(r=>r.cells.slice(3)),[['1910','113'],['850','129,5'],['3120','94,5'],['5880','337']]);
+ assert(v.sections[4].rows.every(r=>r.player_id===null));
+ assert.deepEqual(v.rows.map(r=>r.sector_points),[127,37,45,45]);
+ assert.equal(v.rows.length,4);assert(v.rows.every(r=>r.player_id&&r.weight_g===null));
+}
 const zegrzeMp26=await get('/api/results?event=archive-2026-10-01-national-spinning-mp');
 assert.equal(zegrzeMp26.event.scope,'national');assert.equal(zegrzeMp26.event.gp,0);
 assert.deepEqual(zegrzeMp26.sections.map(s=>s.rows.map(r=>r.placing)),[[12,12],[15,15],[30,30],[8,8]]);
@@ -1231,12 +1253,14 @@ for(const [id,entries] of Object.entries(otherSectorProof)){
  for(const [round,name,station,fishPts,printed,expected] of entries){
   const [first,last]=name.split(' '),row=live.rows.find(r=>r.round_key===round&&r.first_name===first&&r.last_name===last);
   assert(row?.player_id,id+' '+name);
-  assert.equal(row.placing,expected,id+' '+name);
+  const isLupawa=id==='archive-2024-10-17-national-mucha-mp', isWholeRound=isLupawa&&round==='T1';
+  assert.equal(row.placing,isWholeRound&&name==='Jakub Ludwiniak'?37:expected,id+' '+name);
   assert.equal(row.historical_points,/^[0-9]/.test(fishPts)?Number(fishPts.replace(/ /g,'')):null);
-  const sec=live.sections.find(s=>s.label.startsWith('Tura '+round.slice(1)+' –'));
-  assert.equal(sec.headers[0],'Miejsce w sektorze');
+  const sec=live.sections.find(s=>s.label.startsWith('Tura '+round.slice(1)+(isLupawa?' (':' –')));
+  assert.equal(sec.headers[0],isWholeRound?'Miejsce w turze':'Miejsce w sektorze');
   const c=sec.rows.find(r=>r.cells[1]===name).cells;
-  assert.equal(c[0],expected===null?'—':String(expected).replace('.',','));
+  if(isWholeRound)assert.equal(c[0],expected===null?'NK':'37');
+  assert.equal(c[sec.headers.indexOf('Miejsce w sektorze')],expected===null?(isLupawa?'NK':'—'):String(expected).replace('.',','));
   assert.equal(c[sec.headers.indexOf('Stanowisko')>=0?sec.headers.indexOf('Stanowisko'):sec.headers.indexOf('Sektor')],station);
   assert.equal(c[sec.headers.indexOf('Punkty sektorowe')],printed);
   if(expected===null)unrankedSectorStarts++;else exactSectorPlaces++;

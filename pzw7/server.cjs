@@ -214,6 +214,9 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
   }
   const supplementals=require('./archive-2024-2025-klub-mucha-spinning.json');
   const trailingArchiveSections={...supplementals.old2019Unlinked,...supplementals.verifiedFly2014Team,...supplementals.legacyDistrictTeams,...supplementals.nationalIceTeamSections};
+  for(const x of require('./archive-national-sector-place-proofs.json').verifiedArchivedFlyCompletions)
+    if(modernArchiveStatus?.archivedFlyStatus?.some(s=>s.id===x.id&&s.status==='installed')&&x.supplemental_sections)
+      trailingArchiveSections[x.id]=x.supplemental_sections;
   const openClubResults=new Map([...require('./archive-2024-2025-klub-mucha-spinning.json').events,...require('./archive-2024-2025-lasomin-miodunski.json').events,...require('./archive-2024-2025-klub-miodunski-zeranski-wieliszew.json').events,...require('./archive-2023-2024-klub-wiosna-dodatki.json').events,...require('./archive-2024-wiosna-klub.json').events,...require('./archive-2014-2016-okreg-morskie-gpx.json').events,...require('./archive-2014-plock-puchar-wisly.json').events,...require('./archive-2026-club.json').events,...require('./archive-club-recovered.json').events,...require('./archive-2026-om-team.json').events,...require('./archive-national-spinning-2017.json').events,...require('./archive-national-spinning-2014.json').events,...require('./archive-national-spinning-2013.json').events,...require('./archive-national-spinning-2012.json').events,...require('./archive-national-spinning-2014-extras.json').events,...require('./archive-national-spinning-2015-extras.json').events,...archiveNext.iceSeason2018.events,...archiveNext.iceSeason2012.events].filter(e=>e.open_sections).map(e=>[e.id,e.open_sections]));
    if(modernArchiveStatus?.grebow19FullStatus==='installed'){
     const e=require('./archive-2024-2025-klub-mucha-spinning.json').grebow19Full;
