@@ -125,7 +125,7 @@ const id='archive-2026-05-23-halinow-okreg-method', float='archive-2025-10-04-ko
       }
       return {scroll:el.scrollWidth-el.clientWidth,worst,table:el.closest('.card')?.querySelector('h3')?.textContent};
     }).filter(r=>r.scroll>1||r.worst));
-    assert.deepEqual(checked,[],JSON.stringify(checked.slice(0,8)));
+    assert.deepEqual(checked,[],JSON.stringify({viewport,issues:checked.slice(0,8)}));
     const columns=await sep24.locator('thead th').allTextContents();
     assert.deepEqual(columns,['Tura','Miejsce','Stanowisko','Pkt sektorowe','Waga']);
   }

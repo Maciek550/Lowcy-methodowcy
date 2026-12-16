@@ -168,7 +168,7 @@ main table:not(.compact-table) th{max-width:125px}
  main .profile-history-card .profile-table[data-columns="5"][data-protocol] tbody td[data-caption="Wynik wg protokołu"]{grid-column:span 2}
  main .profile-table:is([data-columns="6"],[data-columns="5"][data-protocol]) tbody td::before{display:block;content:attr(data-caption) / "";font-size:.77em;font-weight:750;color:#365246;white-space:normal;margin-bottom:2px;overflow-wrap:normal}
 }
-@container profile-result (max-width:294px){
+@container profile-result (max-width:334px){
  main .profile-table[data-columns="5"] table,
  main .profile-table[data-columns="5"] tbody{display:block}
  main .profile-table[data-columns="5"] thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
