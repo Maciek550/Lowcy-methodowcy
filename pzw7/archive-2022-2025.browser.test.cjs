@@ -866,6 +866,9 @@ for(const [year,disc,title,id,count,heading] of [['2018','Podlodowe','Podlodowe 
  const events=await get('/api/events');assert(!events.find(e=>e.id===id).gp);
 }
 const ice=await get('/api/results?event=archive-2018-03-04-okreg-podlodowe');assert(ice.rows.some(r=>r.round_key==='overall'&&r.last_name==='Fabisiak'&&r.placing===1&&r.weight_g===2925));
+assert.deepEqual(ice.rows.filter(r=>r.round_key==='T1').map(r=>[r.last_name,r.placing,r.sector_points,r.weight_g]),[['Fabisiak',1,1,1395],['Wilk',16,6,715],['Miłoński',24,8,295],['Frąckiewicz',33,11.5,225],['Pykało',39,13,210],['Kozak',40,14,205]]);
+assert.deepEqual(ice.rows.filter(r=>r.round_key==='T2').map(r=>[r.last_name,r.placing,r.sector_points,r.weight_g]),[['Fabisiak',1,1,1530],['Miłoński',10,4,635],['Kozak',11,4,420],['Wilk',13,5,615],['Pykało',14,5,350],['Frąckiewicz',24,9,540]]);
+assert.match(ice.event.venue,/Brajnickie.*Ciechomickie/);
 const ice2018=require('./archive-2018-okreg-podlodowe-season.json');
 const iceSeason=await get('/api/results?event='+ice2018.events[0].id);
 assert.equal(iceSeason.event.scope,'district');assert.equal(iceSeason.event.gp,0);
@@ -1341,10 +1344,18 @@ assert.equal(cadre19.event.scope,'national');
 assert.equal(cadre19.event.gp,0);
 assert.deepEqual(cadre19.sections[0].rows.map(r=>r.cells),[["13", "Maciej Fabisiak", "8720", "89,5"], ["15", "Kamil Miłoński", "12395", "94,5"], ["38", "Marek Komar", "5465", "135,5"], ["49", "Rafał Pykało", "4865", "149,5"], ["149", "Piotr Kozak", "3615", "219"]]);
 assert(cadre19.rows.every(r=>r.player_id),'All five cadre results are tied to confirmed profiles');
-for(const [id,n,expected] of [["archive-2011-01-08-rosnowo-national-podlodowe", 3, [[["11", "Okręg Mazowiecki 4"]]]], ["archive-2011-02-18-czorsztyn-national-podlodowe", 4, [[["8", "Okręg Mazowiecki 4", "29", "Maciej Fabisiak, Rafał Pykało, Szymon Gzula"]], [["1", "Okręg Mazowiecki 4", "Maciej Fabisiak, Rafał Pykało, Szymon Gzula"]], [["2", "Okręg Mazowiecki 4", "Maciej Fabisiak, Rafał Pykało, Szymon Gzula"]], [["6", "Okręg Mazowiecki 4", "Maciej Fabisiak, Rafał Pykało, Szymon Gzula"]]]]]){
+for(const [id,n,expected] of [["archive-2011-01-08-rosnowo-national-podlodowe", 3, [[["11", "Okręg Mazowiecki 4", "1180", "42", "2295", "36", "1530", "3475", "78"]]]], ["archive-2011-02-18-czorsztyn-national-podlodowe", 4, [[["8", "Okręg Mazowiecki 4", "29", "Maciej Fabisiak, Rafał Pykało, Szymon Gzula"]], [["1", "Okręg Mazowiecki 4", "Maciej Fabisiak, Rafał Pykało, Szymon Gzula"]], [["2", "Okręg Mazowiecki 4", "Maciej Fabisiak, Rafał Pykało, Szymon Gzula"]], [["6", "Okręg Mazowiecki 4", "Maciej Fabisiak, Rafał Pykało, Szymon Gzula"]]]]]){
  const v=await get('/api/results?event='+id);
  assert.deepEqual(v.sections.slice(n).map(s=>s.rows.map(r=>r.cells)),expected);
 }
+const rosnowo11=await get('/api/results?event=archive-2011-01-08-rosnowo-national-podlodowe');
+assert.deepEqual(rosnowo11.rows.map(r=>[r.round_key,r.last_name,r.placing,r.weight_g,r.sector_points]),[
+ ['overall','Pykało',3,2210,8],['overall','Fabisiak',13,1265,14],
+ ['T1','Pykało',5,680,5],['T1','Fabisiak',9,500,9],
+ ['T2','Pykało',3,1530,3],['T2','Fabisiak',5,765,5]
+]);
+assert.equal(rosnowo11.sections[1].headers[0],'Miejsce w sektorze');
+assert.equal(rosnowo11.sections[3].source_url,rosnowo11.event.source_url+'#page=4');
 const spin12Proof=require('./archive-national-spinning-2012-round-places.json').events;
 let historicRoundPlaces=0,unclassifiedRounds=0;
 for(const [id,entries] of Object.entries(spin12Proof)){

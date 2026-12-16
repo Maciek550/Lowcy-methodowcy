@@ -8450,6 +8450,761 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2011-01-08-rosnowo-national-podlodowe",
+      "source_url": "https://pzw.org.pl/pliki/prezentacje/28/wiadomosci/40347/pliki/zawody_podlodowe_gpx_koszalin.pdf",
+      "note": "Wyniki naszych zawodników według oficjalnego protokołu organizatora PZW Koszalin. Przynależność potwierdza relacja Koła 7: https://spec61.ompzw.pl/artykul/podlodowe-mistrzostwa-polski-2011-koszalin. Protokół podaje miejsca w sektorach poszczególnych tur i końcową klasyfikację zawodów; nie zastępowano miejsc w turach miejscem końcowym. Daty tur 8–9.01 podano według relacji; protokół obejmuje wydarzenie od 7.01.",
+      "fillVerifiedStatistics": true,
+      "includeVerifiedSectorPoints": true,
+      "verifiedResultSourceRefs": true,
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Sektor / nr",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał Pykało",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": 2210,
+              "points": 8,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "3",
+                "Rafał Pykało",
+                "A 14 / B 14",
+                "2210",
+                "8"
+              ],
+              "sector_points": 8,
+              "source_ref": "https://pzw.org.pl/pliki/prezentacje/28/wiadomosci/40347/pliki/zawody_podlodowe_gpx_koszalin.pdf#page=1"
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej Fabisiak",
+              "round_key": "overall",
+              "placing": 13,
+              "weight_g": 1265,
+              "points": 14,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "13",
+                "Maciej Fabisiak",
+                "C 14 / A 14",
+                "1265",
+                "14"
+              ],
+              "sector_points": 14,
+              "source_ref": "https://pzw.org.pl/pliki/prezentacje/28/wiadomosci/40347/pliki/zawody_podlodowe_gpx_koszalin.pdf#page=1"
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Sektor / nr",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał Pykało",
+              "round_key": "T1",
+              "placing": 5,
+              "weight_g": 680,
+              "points": 5,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "5",
+                "Rafał Pykało",
+                "A 14",
+                "680",
+                "5"
+              ],
+              "sector_points": 5,
+              "source_ref": "https://pzw.org.pl/pliki/prezentacje/28/wiadomosci/40347/pliki/zawody_podlodowe_gpx_koszalin.pdf#page=1"
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej Fabisiak",
+              "round_key": "T1",
+              "placing": 9,
+              "weight_g": 500,
+              "points": 9,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "9",
+                "Maciej Fabisiak",
+                "C 14",
+                "500",
+                "9"
+              ],
+              "sector_points": 9,
+              "source_ref": "https://pzw.org.pl/pliki/prezentacje/28/wiadomosci/40347/pliki/zawody_podlodowe_gpx_koszalin.pdf#page=1"
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki sektorowe",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Sektor / nr",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał Pykało",
+              "round_key": "T2",
+              "placing": 3,
+              "weight_g": 1530,
+              "points": 3,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "3",
+                "Rafał Pykało",
+                "B 14",
+                "1530",
+                "3"
+              ],
+              "sector_points": 3,
+              "source_ref": "https://pzw.org.pl/pliki/prezentacje/28/wiadomosci/40347/pliki/zawody_podlodowe_gpx_koszalin.pdf#page=1"
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej Fabisiak",
+              "round_key": "T2",
+              "placing": 5,
+              "weight_g": 765,
+              "points": 5,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "cells": [
+                "5",
+                "Maciej Fabisiak",
+                "A 14",
+                "765",
+                "5"
+              ],
+              "sector_points": 5,
+              "source_ref": "https://pzw.org.pl/pliki/prezentacje/28/wiadomosci/40347/pliki/zawody_podlodowe_gpx_koszalin.pdf#page=1"
+            }
+          ]
+        }
+      ],
+      "supplemental_sections": [
+        {
+          "label": "Klasyfikacja drużynowa zawodów w Rosnowie",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Waga I tury [g]",
+            "Pkt sektorowe I tury",
+            "Waga II tury [g]",
+            "Pkt sektorowe II tury",
+            "Najlepsza waga II tury [g]",
+            "Łączna waga [g]",
+            "Suma punktów sektorowych"
+          ],
+          "rows": [
+            {
+              "placing": 11,
+              "player_id": null,
+              "cells": [
+                "11",
+                "Okręg Mazowiecki 4",
+                "1180",
+                "42",
+                "2295",
+                "36",
+                "1530",
+                "3475",
+                "78"
+              ]
+            }
+          ],
+          "source_url": "https://pzw.org.pl/pliki/prezentacje/28/wiadomosci/40347/pliki/zawody_podlodowe_gpx_koszalin.pdf#page=4"
+        }
+      ]
+    },
+    {
+      "id": "archive-2018-03-04-okreg-podlodowe",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-4113.pdf#page=17",
+      "note": "Wyniki reprezentantów Koła nr 7, niepełna klasyfikacja całych zawodów okręgowych. Nie wliczać do GPx Koła. Data 04.03.2018 według końcowego protokołu indywidualnego (str. 17–18). Nagłówek końcowy podaje jezioro Brajnickie, protokoły sektorowe Ciechomickie; część nagłówków II tury podaje 04.04.2018. Zachowano wyniki bez rozstrzygania rozbieżności lokalizacji i daty II tury. Uzupełniono zajęte miejsca w całych turach zgodnie z osobnymi klasyfikacjami indywidualnymi (str. 4–5 i 12–13).",
+      "includeVerifiedSectorPoints": true,
+      "verifiedResultSourceRefs": true,
+      "verifiedRoundPlacementCorrections": [
+        {
+          "first_name": "Paweł",
+          "last_name": "Wilk",
+          "round_key": "T1",
+          "previous": 6,
+          "verified": 16
+        },
+        {
+          "first_name": "Kamil",
+          "last_name": "Miłoński",
+          "round_key": "T1",
+          "previous": 8,
+          "verified": 24
+        },
+        {
+          "first_name": "Piotr",
+          "last_name": "Kozak",
+          "round_key": "T1",
+          "previous": 14,
+          "verified": 40
+        },
+        {
+          "first_name": "Rafał",
+          "last_name": "Pykało",
+          "round_key": "T1",
+          "previous": 13,
+          "verified": 39
+        },
+        {
+          "first_name": "Jan",
+          "last_name": "Frąckiewicz",
+          "round_key": "T1",
+          "previous": 11.5,
+          "verified": 33
+        },
+        {
+          "first_name": "Paweł",
+          "last_name": "Wilk",
+          "round_key": "T2",
+          "previous": 5,
+          "verified": 13
+        },
+        {
+          "first_name": "Kamil",
+          "last_name": "Miłoński",
+          "round_key": "T2",
+          "previous": 4,
+          "verified": 10
+        },
+        {
+          "first_name": "Piotr",
+          "last_name": "Kozak",
+          "round_key": "T2",
+          "previous": 4,
+          "verified": 11
+        },
+        {
+          "first_name": "Rafał",
+          "last_name": "Pykało",
+          "round_key": "T2",
+          "previous": 5,
+          "verified": 14
+        },
+        {
+          "first_name": "Jan",
+          "last_name": "Frąckiewicz",
+          "round_key": "T2",
+          "previous": 9,
+          "verified": 24
+        }
+      ],
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – reprezentanci Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Drużyna",
+            "T1 sektor",
+            "T1 waga [g]",
+            "T1 miejsce w sektorze",
+            "T2 sektor",
+            "T2 waga [g]",
+            "T2 miejsce w sektorze",
+            "Waga [g]",
+            "Suma miejsc"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Fabisiak Maciej",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": 2925,
+              "points": 2,
+              "point_label": "Suma miejsc",
+              "note": "Wynik okręgowy – 54 zawodników.",
+              "cells": [
+                "1",
+                "Fabisiak Maciej",
+                "IId",
+                "A",
+                "1395",
+                "1,0",
+                "A",
+                "1530",
+                "1,0",
+                "2925",
+                "2,0"
+              ],
+              "sector_points": 2
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Wilk",
+              "source": "Wilk Paweł",
+              "round_key": "overall",
+              "placing": 10,
+              "weight_g": 1330,
+              "points": 11,
+              "point_label": "Suma miejsc",
+              "note": "Wynik okręgowy – 54 zawodników.",
+              "cells": [
+                "10",
+                "Wilk Paweł",
+                "Id",
+                "A",
+                "715",
+                "6,0",
+                "B",
+                "615",
+                "5,0",
+                "1330",
+                "11,0"
+              ],
+              "sector_points": 11
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "Miłoński Kamil",
+              "round_key": "overall",
+              "placing": 14,
+              "weight_g": 930,
+              "points": 12,
+              "point_label": "Suma miejsc",
+              "note": "Wynik okręgowy – 54 zawodników.",
+              "cells": [
+                "14",
+                "Miłoński Kamil",
+                "IId",
+                "B",
+                "295",
+                "8,0",
+                "B",
+                "635",
+                "4,0",
+                "930",
+                "12,0"
+              ],
+              "sector_points": 12
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "overall",
+              "placing": 24,
+              "weight_g": 625,
+              "points": 18,
+              "point_label": "Suma miejsc",
+              "note": "Wynik okręgowy – 54 zawodników.",
+              "cells": [
+                "24",
+                "Kozak Piotr",
+                "Id",
+                "C",
+                "205",
+                "14,0",
+                "C",
+                "420",
+                "4,0",
+                "625",
+                "18,0"
+              ],
+              "sector_points": 18
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Pykało Rafał",
+              "round_key": "overall",
+              "placing": 25,
+              "weight_g": 560,
+              "points": 18,
+              "point_label": "Suma miejsc",
+              "note": "Wynik okręgowy – 54 zawodników.",
+              "cells": [
+                "25",
+                "Pykało Rafał",
+                "IId",
+                "C",
+                "210",
+                "13,0",
+                "C",
+                "350",
+                "5,0",
+                "560",
+                "18,0"
+              ],
+              "sector_points": 18
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Frąckiewicz Jan",
+              "round_key": "overall",
+              "placing": 28,
+              "weight_g": 765,
+              "points": 20.5,
+              "point_label": "Suma miejsc",
+              "note": "Wynik okręgowy – 54 zawodników.",
+              "cells": [
+                "28",
+                "Frąckiewicz Jan",
+                "Id",
+                "B",
+                "225",
+                "11,5",
+                "A",
+                "540",
+                "9,0",
+                "765",
+                "20,5"
+              ],
+              "sector_points": 20.5
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – reprezentanci Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Drużyna",
+            "Sektor",
+            "Miejsce w sektorze",
+            "Numer startowy",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Fabisiak Maciej",
+              "round_key": "T1",
+              "placing": 1,
+              "weight_g": 1395,
+              "points": null,
+              "point_label": null,
+              "note": "Miejsce w całej turze: 1. Miejsce w sektorze A: 1. Numer startowy: 12. Protokół tury: https://ompzw.pl/files/filesfile/1/file-4113.pdf#page=4; protokół sektora: https://ompzw.pl/files/filesfile/1/file-4113.pdf#page=1",
+              "cells": [
+                "1",
+                "Fabisiak Maciej",
+                "IId",
+                "A",
+                "1",
+                "12",
+                "1395",
+                "1"
+              ],
+              "sector_points": 1,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-4113.pdf#page=4"
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Wilk",
+              "source": "Wilk Paweł",
+              "round_key": "T1",
+              "placing": 16,
+              "weight_g": 715,
+              "points": null,
+              "point_label": null,
+              "note": "Miejsce w całej turze: 16. Miejsce w sektorze A: 6. Numer startowy: 13. Protokół tury: https://ompzw.pl/files/filesfile/1/file-4113.pdf#page=4; protokół sektora: https://ompzw.pl/files/filesfile/1/file-4113.pdf#page=1",
+              "cells": [
+                "16",
+                "Wilk Paweł",
+                "Id",
+                "A",
+                "6",
+                "13",
+                "715",
+                "6"
+              ],
+              "sector_points": 6,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-4113.pdf#page=4"
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "Miłoński Kamil",
+              "round_key": "T1",
+              "placing": 24,
+              "weight_g": 295,
+              "points": null,
+              "point_label": null,
+              "note": "Miejsce w całej turze: 24. Miejsce w sektorze B: 8. Numer startowy: 12. Protokół tury: https://ompzw.pl/files/filesfile/1/file-4113.pdf#page=4; protokół sektora: https://ompzw.pl/files/filesfile/1/file-4113.pdf#page=2",
+              "cells": [
+                "24",
+                "Miłoński Kamil",
+                "IId",
+                "B",
+                "8",
+                "12",
+                "295",
+                "8"
+              ],
+              "sector_points": 8,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-4113.pdf#page=4"
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Frąckiewicz Jan",
+              "round_key": "T1",
+              "placing": 33,
+              "weight_g": 225,
+              "points": null,
+              "point_label": null,
+              "note": "Miejsce w całej turze: 33. Miejsce w sektorze B: 11,5. Numer startowy: 13. Protokół tury: https://ompzw.pl/files/filesfile/1/file-4113.pdf#page=5; protokół sektora: https://ompzw.pl/files/filesfile/1/file-4113.pdf#page=2",
+              "cells": [
+                "33",
+                "Frąckiewicz Jan",
+                "Id",
+                "B",
+                "11,5",
+                "13",
+                "225",
+                "11,5"
+              ],
+              "sector_points": 11.5,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-4113.pdf#page=5"
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Pykało Rafał",
+              "round_key": "T1",
+              "placing": 39,
+              "weight_g": 210,
+              "points": null,
+              "point_label": null,
+              "note": "Miejsce w całej turze: 39. Miejsce w sektorze C: 13. Numer startowy: 12. Protokół tury: https://ompzw.pl/files/filesfile/1/file-4113.pdf#page=5; protokół sektora: https://ompzw.pl/files/filesfile/1/file-4113.pdf#page=3",
+              "cells": [
+                "39",
+                "Pykało Rafał",
+                "IId",
+                "C",
+                "13",
+                "12",
+                "210",
+                "13"
+              ],
+              "sector_points": 13,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-4113.pdf#page=5"
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "T1",
+              "placing": 40,
+              "weight_g": 205,
+              "points": null,
+              "point_label": null,
+              "note": "Miejsce w całej turze: 40. Miejsce w sektorze C: 14. Numer startowy: 13. Protokół tury: https://ompzw.pl/files/filesfile/1/file-4113.pdf#page=5; protokół sektora: https://ompzw.pl/files/filesfile/1/file-4113.pdf#page=3",
+              "cells": [
+                "40",
+                "Kozak Piotr",
+                "Id",
+                "C",
+                "14",
+                "13",
+                "205",
+                "14"
+              ],
+              "sector_points": 14,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-4113.pdf#page=5"
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – reprezentanci Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Drużyna",
+            "Sektor",
+            "Miejsce w sektorze",
+            "Numer startowy",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Fabisiak Maciej",
+              "round_key": "T2",
+              "placing": 1,
+              "weight_g": 1530,
+              "points": null,
+              "point_label": null,
+              "note": "Miejsce w całej turze: 1. Miejsce w sektorze A: 1. Numer startowy: 12. Protokół tury: https://ompzw.pl/files/filesfile/1/file-4113.pdf#page=12; protokół sektora: https://ompzw.pl/files/filesfile/1/file-4113.pdf#page=9",
+              "cells": [
+                "1",
+                "Fabisiak Maciej",
+                "IId",
+                "A",
+                "1",
+                "12",
+                "1530",
+                "1"
+              ],
+              "sector_points": 1,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-4113.pdf#page=12"
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "Miłoński Kamil",
+              "round_key": "T2",
+              "placing": 10,
+              "weight_g": 635,
+              "points": null,
+              "point_label": null,
+              "note": "Miejsce w całej turze: 10. Miejsce w sektorze B: 4. Numer startowy: 12. Protokół tury: https://ompzw.pl/files/filesfile/1/file-4113.pdf#page=12; protokół sektora: https://ompzw.pl/files/filesfile/1/file-4113.pdf#page=10",
+              "cells": [
+                "10",
+                "Miłoński Kamil",
+                "IId",
+                "B",
+                "4",
+                "12",
+                "635",
+                "4"
+              ],
+              "sector_points": 4,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-4113.pdf#page=12"
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "T2",
+              "placing": 11,
+              "weight_g": 420,
+              "points": null,
+              "point_label": null,
+              "note": "Miejsce w całej turze: 11. Miejsce w sektorze C: 4. Numer startowy: 13. Protokół tury: https://ompzw.pl/files/filesfile/1/file-4113.pdf#page=12; protokół sektora: https://ompzw.pl/files/filesfile/1/file-4113.pdf#page=11",
+              "cells": [
+                "11",
+                "Kozak Piotr",
+                "Id",
+                "C",
+                "4",
+                "13",
+                "420",
+                "4"
+              ],
+              "sector_points": 4,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-4113.pdf#page=12"
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Wilk",
+              "source": "Wilk Paweł",
+              "round_key": "T2",
+              "placing": 13,
+              "weight_g": 615,
+              "points": null,
+              "point_label": null,
+              "note": "Miejsce w całej turze: 13. Miejsce w sektorze B: 5. Numer startowy: 13. Protokół tury: https://ompzw.pl/files/filesfile/1/file-4113.pdf#page=12; protokół sektora: https://ompzw.pl/files/filesfile/1/file-4113.pdf#page=10",
+              "cells": [
+                "13",
+                "Wilk Paweł",
+                "Id",
+                "B",
+                "5",
+                "13",
+                "615",
+                "5"
+              ],
+              "sector_points": 5,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-4113.pdf#page=12"
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Pykało Rafał",
+              "round_key": "T2",
+              "placing": 14,
+              "weight_g": 350,
+              "points": null,
+              "point_label": null,
+              "note": "Miejsce w całej turze: 14. Miejsce w sektorze C: 5. Numer startowy: 12. Protokół tury: https://ompzw.pl/files/filesfile/1/file-4113.pdf#page=12; protokół sektora: https://ompzw.pl/files/filesfile/1/file-4113.pdf#page=11",
+              "cells": [
+                "14",
+                "Pykało Rafał",
+                "IId",
+                "C",
+                "5",
+                "12",
+                "350",
+                "5"
+              ],
+              "sector_points": 5,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-4113.pdf#page=12"
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Frąckiewicz Jan",
+              "round_key": "T2",
+              "placing": 24,
+              "weight_g": 540,
+              "points": null,
+              "point_label": null,
+              "note": "Miejsce w całej turze: 24. Miejsce w sektorze A: 9. Numer startowy: 13. Protokół tury: https://ompzw.pl/files/filesfile/1/file-4113.pdf#page=12; protokół sektora: https://ompzw.pl/files/filesfile/1/file-4113.pdf#page=9",
+              "cells": [
+                "24",
+                "Frąckiewicz Jan",
+                "Id",
+                "A",
+                "9",
+                "13",
+                "540",
+                "9"
+              ],
+              "sector_points": 9,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-4113.pdf#page=12"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
