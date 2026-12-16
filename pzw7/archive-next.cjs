@@ -809,6 +809,52 @@ const districtTeamRoundProtocols={
    [["Paweł Elert","Tomasz Kordys"],15,34,0,"",0,"44,0"],
   ]],
  ],
+ "archive-2023-09-30-okreg-team":[
+  [7465,[
+   [["Daniel Sobczak","Adam Dąbrowski"],40,5,9,"55,3",4150,"5"],
+   [["Piotr Kozak","Monika Urbańska"],12,7,8,"53,7",3350,"7"],
+   [["Jan Frąckiewicz","Remigiusz Tyszkiewicz"],27,33,3,"47,5",970,"33"],
+   [["Paweł Kucharczuk","Sebastian Skwarski"],26,40,3,"27,3",580,"40"],
+  ]],
+  [7466,[
+   [["Daniel Sobczak","Adam Dąbrowski"],40,1,6,"67,0",5680,"1"],
+   [["Piotr Kozak","Monika Urbańska"],12,19,4,"57,2",1690,"19"],
+   [["Jan Frąckiewicz","Remigiusz Tyszkiewicz"],27,38,6,"23,4",840,"38"],
+   [["Paweł Kucharczuk","Sebastian Skwarski"],26,48,1,"24,4",200,"48"],
+  ]],
+ ],
+ "archive-2025-05-03-okreg-team":[
+  [8462,[
+   [["Piotr Kozak","Monika Urbańska"],2,12,12,"45,1",2690,"12"],
+   [["Daniel Sobczak","Adam Dąbrowski"],6,4,3,"78,7",4000,"4"],
+   [["Paweł Elert","Tomasz Kordys"],48,24,2,"63,7",1630,"24"],
+   [["Paweł Kucharczuk","Michał Kozłowski"],29,35,2,"49,3",870,"35"],
+   [["Piotr Anasik","Jan Okolus"],34,53,0,"",0,"60"],
+  ]],
+  [8462,[
+   [["Piotr Kozak","Monika Urbańska"],2,19,9,"32,4",2060,"19"],
+   [["Daniel Sobczak","Adam Dąbrowski"],6,40,3,"30,9",840,"40"],
+   [["Paweł Elert","Tomasz Kordys"],48,20,3,"55,0",1820,"20"],
+   [["Paweł Kucharczuk","Michał Kozłowski"],29,12,2,"63,5",2500,"12"],
+   [["Piotr Anasik","Jan Okolus"],34,56,0,"",0,"60"],
+  ]],
+ ],
+ "archive-2026-05-09-okreg-team":[
+  ["https://xtramarlin.pl/wyniki/pdf/wyniki638.pdf",[
+   [["Piotr Kozak","Monika Urbańska"],15,27,6,"23,2",860,"27,0"],
+   [["Piotr Anasik","Jan Okolus"],38,51,0,"",0,"62,0"],
+   [["Daniel Sobczak","Adam Dąbrowski"],19,33,2,"28,3",500,"33,0"],
+   [["Jan Frąckiewicz","Remigiusz Tyszkiewicz"],59,41,1,"23,7",180,"41,0"],
+   [["Piotr Nowakowski","Robert Zieliński"],37,51,0,"",0,"62,0"],
+  ]],
+  ["https://xtramarlin.pl/wyniki/pdf/wyniki639.pdf",[
+   [["Piotr Kozak","Monika Urbańska"],15,33,2,"23,1",280,"33,0"],
+   [["Piotr Anasik","Jan Okolus"],38,1,2,"74,8",3350,"1,0"],
+   [["Daniel Sobczak","Adam Dąbrowski"],19,32,2,"22,3",300,"32,0"],
+   [["Jan Frąckiewicz","Remigiusz Tyszkiewicz"],59,47,0,"",0,"62,0"],
+   [["Piotr Nowakowski","Robert Zieliński"],37,47,0,"",0,"62,0"],
+  ]],
+ ],
 };
 
 function withDistrictTeamRounds(e){
@@ -816,24 +862,29 @@ function withDistrictTeamRounds(e){
  if(!proof)return e;
  const assert=require('node:assert/strict');
  const number=s=>Number(s.replace(',','.'));
- const sourceLink=file=>'https://ompzw.pl/files/filesfile/1/file-'+file+'.pdf';
+ const sourceLink=file=>typeof file==='string'?file:'https://ompzw.pl/files/filesfile/1/file-'+file+'.pdf';
  const pages=[...new Set(proof.map(([file])=>sourceLink(file)))];
- return {...e,note:e.note+' Miejsca w turach, numery startowe, liczba i długość ryb: '+pages.join(', ')+'. Klasyfikacja końcowa bez zmian.',
+ const note=e.note.replace(' W turach protokół podaje punkty sektorowe, zachowane również jako ranking tury zgodnie z konwencją archiwum.','');
+ return {...e,note:note+' Miejsca w turach, numery startowe, liczba i długość ryb: '+pages.join(', ')+'. Klasyfikacja końcowa bez zmian.',
   sections:e.sections.map((s,i)=>{
-   if(!i)return {...s,rows:s.rows.map(r=>({...r,sector_points:number(r.cells.at(-1))}))};
+   if(!i){
+    const j=s.headers.indexOf('Pkt sektorowe');
+    return {...s,rows:s.rows.map(r=>({...r,sector_points:number(j<0?r.cells.at(-1):r.cells[j])}))};
+   }
+   const partner=s.headers.indexOf('Partner');
    const [file,crews]=proof[i-1];
    assert.equal(crews.length*2,s.rows.length,e.id);
-   return {...s,headers:['Miejsce',...s.headers.slice(0,3),'Numer startowy','Ryby [szt.]',s.headers[3],'Punkty za ryby',s.headers[5]],
+   return {...s,headers:['Miejsce',...s.headers.slice(partner-2,partner+1),'Numer startowy','Ryby [szt.]','Najdłuższa [cm]','Punkty za ryby','Punkty sektorowe'],
     rows:s.rows.map(r=>{
      const name=r.first_name+' '+r.last_name;
-     const checked=crews.find(([names])=>names.includes(name)&&names.includes(r.cells[2])&&name!==r.cells[2]);
+     const checked=crews.find(([names])=>names.includes(name)&&names.includes(r.cells[partner])&&name!==r.cells[partner]);
      assert(checked,e.id+' '+name);
      const [,bib,placing,fish,max,points,sector]=checked;
-     assert(r.round_key==='T'+i&&r.points===points&&number(r.cells[5])===number(sector),e.id+' '+name);
+     assert(r.round_key==='T'+i&&r.points===points&&number(r.cells.at(-1))===number(sector),e.id+' '+name);
      const source_ref=sourceLink(file);
      return {...r,placing,sector_points:number(sector),source_ref,
       note:r.note+' Numer startowy: '+bib+'. Ryby: '+fish+'. Protokół tury: '+source_ref,
-      cells:[String(placing),...r.cells.slice(0,3),String(bib),String(fish),max,String(points),sector]};
+      cells:[String(placing),...r.cells.slice(partner-2,partner+1),String(bib),String(fish),max,String(points),sector]};
     })};
   })};
 }
