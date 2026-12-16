@@ -1356,6 +1356,24 @@ assert.deepEqual(rosnowo11.rows.map(r=>[r.round_key,r.last_name,r.placing,r.weig
 ]);
 assert.equal(rosnowo11.sections[1].headers[0],'Miejsce w sektorze');
 assert.equal(rosnowo11.sections[3].source_url,rosnowo11.event.source_url+'#page=4');
+for(const [id,teamSections,expected] of [
+ ['archive-2014-06-28-zegrze-okreg-spinning-mo',3,[
+  ['Lisowski',[[13,5,1080],[5,2,1320]]],['Sobczak',[[4,2,1630],[38,13,620]]]
+ ]],
+ ['archive-2015-06-27-zegrze-okreg-spinning-mo',4,[
+  ['Kozak',[[9,3,750],[2,1,1310],[24,8,370]]]
+ ]],
+ ['archive-2016-06-04-zegrze-okreg-spinning-mo',5,[
+  ['Sobczak',[[60,24,270],[15,5.5,170],[16,6,790]]],['Kozak',[[63,25,260],[15,5.5,170],[26,9,580]]]
+ ]]
+]){
+ const v=await get('/api/results?event='+id);
+ for(const [name,rows] of expected)assert.deepEqual(v.rows.filter(r=>r.last_name===name&&r.round_key!=='overall').map(r=>[r.placing,r.sector_points,r.historical_points]),rows);
+ const round=v.sections.find(s=>s.label==='Seniorzy – tura 1 – klasyfikacja indywidualna');
+ assert.deepEqual(round.headers.slice(3,7),['Sektor','Miejsce w sektorze','Numer startowy','Numer łodzi']);
+ assert.equal(v.sections.slice(0,teamSections).filter(s=>s.rows.every(r=>r.player_id===null)).length,teamSections);
+ for(const section of v.sections.filter(s=>s.label.startsWith('Juniorzy – tura')))assert(section.headers.includes('Numer podsektora')&&!section.headers.includes('Miejsce w turze'));
+}
 const spin12Proof=require('./archive-national-spinning-2012-round-places.json').events;
 let historicRoundPlaces=0,unclassifiedRounds=0;
 for(const [id,entries] of Object.entries(spin12Proof)){

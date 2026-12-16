@@ -9206,5 +9206,3718 @@
         }
       ]
     }
+  ],
+  "verifiedDistrictSpinningRoundCompletions": [
+    {
+      "id": "archive-2014-06-28-zegrze-okreg-spinning-mo",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-689.pdf",
+      "note": "Wyciąg z opublikowanego protokołu, tylko udokumentowane wyniki zawodników Koła 7. Protokół końcowy podaje wyniki I i III tury. Drużyny Team Gunki 7 Warszawa Ochota II i III zajęły odpowiednio 1. i 3. miejsce. Dalsze protokoły: https://ompzw.pl/files/filesfile/1/file-690.pdf. W odrębnych protokołach seniorów odczytano miejsca w całych turach. U juniorów zachowano udokumentowane miejsca sektorowe. Numer startowy oraz numer łodzi (u juniorów: numer podsektora) przekazano zgodnie z podpisami kolumn w protokole, nie jako stanowisko.",
+      "verifiedResultSourceRefs": true,
+      "includeVerifiedSectorPoints": true,
+      "verifiedRoundPlacementCorrections": [
+        {
+          "first_name": "Michejasz",
+          "last_name": "Kujanek",
+          "round_key": "T1",
+          "previous": 7,
+          "verified": 20
+        },
+        {
+          "first_name": "Remigiusz",
+          "last_name": "Tyszkiewicz",
+          "round_key": "T1",
+          "previous": 33,
+          "verified": 97
+        },
+        {
+          "first_name": "Jan",
+          "last_name": "Frąckiewicz",
+          "round_key": "T1",
+          "previous": 46,
+          "verified": 133
+        },
+        {
+          "first_name": "Daniel",
+          "last_name": "Sobczak",
+          "round_key": "T1",
+          "previous": 2,
+          "verified": 4
+        },
+        {
+          "first_name": "Piotr",
+          "last_name": "Kozak",
+          "round_key": "T1",
+          "previous": 7,
+          "verified": 21
+        },
+        {
+          "first_name": "Paweł",
+          "last_name": "Kucharczuk",
+          "round_key": "T1",
+          "previous": 20,
+          "verified": 60
+        },
+        {
+          "first_name": "Monika",
+          "last_name": "Urbańska",
+          "round_key": "T1",
+          "previous": 33.5,
+          "verified": 98
+        },
+        {
+          "first_name": "Marcin",
+          "last_name": "Lisowski",
+          "round_key": "T1",
+          "previous": 5,
+          "verified": 13
+        },
+        {
+          "first_name": "Michał",
+          "last_name": "Fijałkowski",
+          "round_key": "T1",
+          "previous": 19,
+          "verified": 55
+        },
+        {
+          "first_name": "Tomasz",
+          "last_name": "Sadowski",
+          "round_key": "T1",
+          "previous": 29,
+          "verified": 84
+        },
+        {
+          "first_name": "Adam",
+          "last_name": "Dąbrowski",
+          "round_key": "T1",
+          "previous": 35,
+          "verified": 102
+        },
+        {
+          "first_name": "Witold",
+          "last_name": "Janiak",
+          "round_key": "T1",
+          "previous": 41,
+          "verified": 121
+        },
+        {
+          "first_name": "Tomasz",
+          "last_name": "Sadowski",
+          "round_key": "T3",
+          "previous": 6,
+          "verified": 17
+        },
+        {
+          "first_name": "Piotr",
+          "last_name": "Kozak",
+          "round_key": "T3",
+          "previous": 8,
+          "verified": 23
+        },
+        {
+          "first_name": "Daniel",
+          "last_name": "Sobczak",
+          "round_key": "T3",
+          "previous": 13,
+          "verified": 38
+        },
+        {
+          "first_name": "Monika",
+          "last_name": "Urbańska",
+          "round_key": "T3",
+          "previous": 20,
+          "verified": 59
+        },
+        {
+          "first_name": "Paweł",
+          "last_name": "Gałaj",
+          "round_key": "T3",
+          "previous": 34,
+          "verified": 101
+        },
+        {
+          "first_name": "Adam",
+          "last_name": "Dąbrowski",
+          "round_key": "T3",
+          "previous": 41.5,
+          "verified": 122
+        },
+        {
+          "first_name": "Marcin",
+          "last_name": "Lisowski",
+          "round_key": "T3",
+          "previous": 2,
+          "verified": 5
+        },
+        {
+          "first_name": "Witold",
+          "last_name": "Janiak",
+          "round_key": "T3",
+          "previous": 7,
+          "verified": 21
+        },
+        {
+          "first_name": "Jan",
+          "last_name": "Frąckiewicz",
+          "round_key": "T3",
+          "previous": 10,
+          "verified": 30
+        },
+        {
+          "first_name": "Michał",
+          "last_name": "Fijałkowski",
+          "round_key": "T3",
+          "previous": 26,
+          "verified": 78
+        },
+        {
+          "first_name": "Remigiusz",
+          "last_name": "Tyszkiewicz",
+          "round_key": "T3",
+          "previous": 10,
+          "verified": 28
+        },
+        {
+          "first_name": "Michejasz",
+          "last_name": "Kujanek",
+          "round_key": "T3",
+          "previous": 17,
+          "verified": 49
+        },
+        {
+          "first_name": "Halina",
+          "last_name": "Michalska",
+          "round_key": "T3",
+          "previous": 22,
+          "verified": 64
+        },
+        {
+          "first_name": "Paweł",
+          "last_name": "Kucharczuk",
+          "round_key": "T3",
+          "previous": 46.5,
+          "verified": 136
+        }
+      ],
+      "sections": [
+        {
+          "label": "Seniorzy – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Koło / klub",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Suma miejsc sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Marcin",
+              "last_name": "Lisowski",
+              "source": "LISOWSKI Marcin",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": 2400,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "3",
+                "Marcin Lisowski",
+                "Team Gunki 7 Warszawa Ochota II",
+                "55,1",
+                "2 400",
+                "7,0"
+              ],
+              "sector_points": 7
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "overall",
+              "placing": 8,
+              "weight_g": null,
+              "points": 2250,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "8",
+                "Daniel Sobczak",
+                "Team Gunki 7 Warszawa Ochota II",
+                "52,6",
+                "2 250",
+                "15,0"
+              ],
+              "sector_points": 15
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "overall",
+              "placing": 11,
+              "weight_g": null,
+              "points": 1250,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "11",
+                "Piotr Kozak",
+                "Team Gunki 7 Warszawa Ochota III",
+                "28,6",
+                "1 250",
+                "15,0"
+              ],
+              "sector_points": 15
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "KUJANEK Michejasz",
+              "round_key": "overall",
+              "placing": 17,
+              "weight_g": null,
+              "points": 1350,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "17",
+                "Michejasz Kujanek",
+                "Team Gunki 7 Warszawa Ochota III",
+                "28,2",
+                "1 350",
+                "24,0"
+              ],
+              "sector_points": 24
+            },
+            {
+              "first_name": "Tomasz",
+              "last_name": "Sadowski",
+              "source": "SADOWSKI Tomasz",
+              "round_key": "overall",
+              "placing": 39,
+              "weight_g": null,
+              "points": 1240,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "39",
+                "Tomasz Sadowski",
+                "Koło 7 Warszawa Ochota",
+                "35,2",
+                "1 240",
+                "35,0"
+              ],
+              "sector_points": 35
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "TYSZKIEWICZ Remigiusz",
+              "round_key": "overall",
+              "placing": 56,
+              "weight_g": null,
+              "points": 1070,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "56",
+                "Remigiusz Tyszkiewicz",
+                "Team Gunki 7 Warszawa Ochota II",
+                "28,6",
+                "1 070",
+                "43,0"
+              ],
+              "sector_points": 43
+            },
+            {
+              "first_name": "Michał",
+              "last_name": "Fijałkowski",
+              "source": "FIJAŁKOWSKI Michał",
+              "round_key": "overall",
+              "placing": 62,
+              "weight_g": null,
+              "points": 740,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "62",
+                "Michał Fijałkowski",
+                "Team Gunki 7 Warszawa Ochota",
+                "21,0",
+                "740",
+                "45,0"
+              ],
+              "sector_points": 45
+            },
+            {
+              "first_name": "Witold",
+              "last_name": "Janiak",
+              "source": "JANIAK Witold",
+              "round_key": "overall",
+              "placing": 65,
+              "weight_g": null,
+              "points": 660,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "65",
+                "Witold Janiak",
+                "Team Gunki 7 Warszawa Ochota III",
+                "22,2",
+                "660",
+                "48,0"
+              ],
+              "sector_points": 48
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "URBAŃSKA Monika",
+              "round_key": "overall",
+              "placing": 75,
+              "weight_g": null,
+              "points": 570,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "75",
+                "Monika Urbańska",
+                "Team Gunki 7 Warszawa Ochota",
+                "25,4",
+                "570",
+                "53,5"
+              ],
+              "sector_points": 53.5
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "overall",
+              "placing": 82,
+              "weight_g": null,
+              "points": 520,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "82",
+                "Jan Frąckiewicz",
+                "Team Gunki 7 Warszawa Ochota I",
+                "23,5",
+                "520",
+                "56,0"
+              ],
+              "sector_points": 56
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "KUCHARCZUK Paweł",
+              "round_key": "overall",
+              "placing": 103,
+              "weight_g": null,
+              "points": 410,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "103",
+                "Paweł Kucharczuk",
+                "Team Gunki 7 Warszawa Ochota I",
+                "19,7",
+                "410",
+                "66,5"
+              ],
+              "sector_points": 66.5
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "overall",
+              "placing": 123,
+              "weight_g": null,
+              "points": 350,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "123",
+                "Adam Dąbrowski",
+                "Team Gunki 7 Warszawa Ochota I",
+                "22,3",
+                "350",
+                "76,5"
+              ],
+              "sector_points": 76.5
+            },
+            {
+              "first_name": "Halina",
+              "last_name": "Michalska",
+              "source": "MICHALSKA Halina",
+              "round_key": "overall",
+              "placing": 124,
+              "weight_g": null,
+              "points": 520,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "124",
+                "Halina Michalska",
+                "Team Gunki 7 Warszawa Ochota",
+                "22,7",
+                "520",
+                "77,0"
+              ],
+              "sector_points": 77
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Gałaj",
+              "source": "GAŁAJ Paweł",
+              "round_key": "overall",
+              "placing": 145,
+              "weight_g": null,
+              "points": 180,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "145",
+                "Paweł Gałaj",
+                "Team Gunki 7 Warszawa Ochota",
+                "20,1",
+                "180",
+                "89,0"
+              ],
+              "sector_points": 89
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Koło / klub",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Suma miejsc sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szmel",
+              "source": "SZMEL Eryk",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": null,
+              "points": 320,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "4",
+                "Eryk Szmel",
+                "Team Gunki 7 Warszawa Ochota III",
+                "24,6",
+                "320",
+                "15,0"
+              ],
+              "sector_points": 15
+            },
+            {
+              "first_name": "Eryk",
+              "last_name": "Szczęsny",
+              "source": "SZCZĘSNY Eryk",
+              "round_key": "overall",
+              "placing": 9,
+              "weight_g": null,
+              "points": 310,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "9",
+                "Eryk Szczęsny",
+                "Team Gunki 7 Warszawa Ochota II",
+                "23,5",
+                "310",
+                "30,0"
+              ],
+              "sector_points": 30
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Piotrowski",
+              "source": "PIOTROWSKI Maciej",
+              "round_key": "overall",
+              "placing": 10,
+              "weight_g": null,
+              "points": 280,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "10",
+                "Maciej Piotrowski",
+                "Team Gunki 7 Warszawa Ochota I",
+                "22,2",
+                "280",
+                "31,0"
+              ],
+              "sector_points": 31
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – tura 1 – klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Koło / klub",
+            "Sektor",
+            "Miejsce w sektorze",
+            "Numer startowy",
+            "Numer łodzi",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "T1",
+              "placing": 4,
+              "weight_g": null,
+              "points": 1630,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 4. Miejsce w sektorze B: 2. Numer startowy: 46. Numer łodzi: 15. Protokół: https://ompzw.pl/files/filesfile/1/file-690.pdf#page=9; protokół sektora: https://ompzw.pl/files/filesfile/1/file-690.pdf#page=3",
+              "cells": [
+                "4",
+                "Daniel Sobczak",
+                "Team Gunki 7 Warszawa Ochota II",
+                "B",
+                "2",
+                "46",
+                "15",
+                "8",
+                "52,6",
+                "1 630"
+              ],
+              "sector_points": 2,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-690.pdf#page=9"
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Lisowski",
+              "source": "LISOWSKI Marcin",
+              "round_key": "T1",
+              "placing": 13,
+              "weight_g": null,
+              "points": 1080,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 13. Miejsce w sektorze C: 5. Numer startowy: 49. Numer łodzi: 4. Protokół: https://ompzw.pl/files/filesfile/1/file-690.pdf#page=9; protokół sektora: https://ompzw.pl/files/filesfile/1/file-690.pdf#page=5",
+              "cells": [
+                "13",
+                "Marcin Lisowski",
+                "Team Gunki 7 Warszawa Ochota II",
+                "C",
+                "5",
+                "49",
+                "4",
+                "8",
+                "29,1",
+                "1 080"
+              ],
+              "sector_points": 5,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-690.pdf#page=9"
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "KUJANEK Michejasz",
+              "round_key": "T1",
+              "placing": 20,
+              "weight_g": null,
+              "points": 720,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 20. Miejsce w sektorze A: 7. Numer startowy: 42. Numer łodzi: 17. Protokół: https://ompzw.pl/files/filesfile/1/file-690.pdf#page=9; protokół sektora: https://ompzw.pl/files/filesfile/1/file-690.pdf#page=1",
+              "cells": [
+                "20",
+                "Michejasz Kujanek",
+                "Team Gunki 7 Warszawa Ochota III",
+                "A",
+                "7",
+                "42",
+                "17",
+                "4",
+                "28,2",
+                "720"
+              ],
+              "sector_points": 7,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-690.pdf#page=9"
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "T1",
+              "placing": 21,
+              "weight_g": null,
+              "points": 490,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 21. Miejsce w sektorze B: 7. Numer startowy: 38. Numer łodzi: 10. Protokół: https://ompzw.pl/files/filesfile/1/file-690.pdf#page=9; protokół sektora: https://ompzw.pl/files/filesfile/1/file-690.pdf#page=3",
+              "cells": [
+                "21",
+                "Piotr Kozak",
+                "Team Gunki 7 Warszawa Ochota III",
+                "B",
+                "7",
+                "38",
+                "10",
+                "3",
+                "28,6",
+                "490"
+              ],
+              "sector_points": 7,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-690.pdf#page=9"
+            },
+            {
+              "first_name": "Michał",
+              "last_name": "Fijałkowski",
+              "source": "FIJAŁKOWSKI Michał",
+              "round_key": "T1",
+              "placing": 55,
+              "weight_g": null,
+              "points": 540,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 55. Miejsce w sektorze C: 19. Numer startowy: 22. Numer łodzi: 10. Protokół: https://ompzw.pl/files/filesfile/1/file-690.pdf#page=10; protokół sektora: https://ompzw.pl/files/filesfile/1/file-690.pdf#page=5",
+              "cells": [
+                "55",
+                "Michał Fijałkowski",
+                "Team Gunki 7 Warszawa Ochota",
+                "C",
+                "19",
+                "22",
+                "10",
+                "6",
+                "20,1",
+                "540"
+              ],
+              "sector_points": 19,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-690.pdf#page=10"
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "KUCHARCZUK Paweł",
+              "round_key": "T1",
+              "placing": 60,
+              "weight_g": null,
+              "points": 320,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 60. Miejsce w sektorze B: 20. Numer startowy: 49. Numer łodzi: 13. Protokół: https://ompzw.pl/files/filesfile/1/file-690.pdf#page=11; protokół sektora: https://ompzw.pl/files/filesfile/1/file-690.pdf#page=3",
+              "cells": [
+                "60",
+                "Paweł Kucharczuk",
+                "Team Gunki 7 Warszawa Ochota I",
+                "B",
+                "20",
+                "49",
+                "13",
+                "4",
+                "19,7",
+                "320"
+              ],
+              "sector_points": 20,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-690.pdf#page=11"
+            },
+            {
+              "first_name": "Tomasz",
+              "last_name": "Sadowski",
+              "source": "SADOWSKI Tomasz",
+              "round_key": "T1",
+              "placing": 84,
+              "weight_g": null,
+              "points": 370,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 84. Miejsce w sektorze C: 29. Numer startowy: 48. Numer łodzi: 6. Protokół: https://ompzw.pl/files/filesfile/1/file-690.pdf#page=11; protokół sektora: https://ompzw.pl/files/filesfile/1/file-690.pdf#page=5",
+              "cells": [
+                "84",
+                "Tomasz Sadowski",
+                "Koło 7 Warszawa Ochota",
+                "C",
+                "29",
+                "48",
+                "6",
+                "3",
+                "27,0",
+                "370"
+              ],
+              "sector_points": 29,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-690.pdf#page=11"
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "TYSZKIEWICZ Remigiusz",
+              "round_key": "T1",
+              "placing": 97,
+              "weight_g": null,
+              "points": 220,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 97. Miejsce w sektorze A: 33. Numer startowy: 29. Numer łodzi: 10. Protokół: https://ompzw.pl/files/filesfile/1/file-690.pdf#page=12; protokół sektora: https://ompzw.pl/files/filesfile/1/file-690.pdf#page=2",
+              "cells": [
+                "97",
+                "Remigiusz Tyszkiewicz",
+                "Team Gunki 7 Warszawa Ochota II",
+                "A",
+                "33",
+                "29",
+                "10",
+                "2",
+                "20,6",
+                "220"
+              ],
+              "sector_points": 33,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-690.pdf#page=12"
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "URBAŃSKA Monika",
+              "round_key": "T1",
+              "placing": 98,
+              "weight_g": null,
+              "points": 130,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 98. Miejsce w sektorze B: 33,5. Numer startowy: 48. Numer łodzi: 2. Protokół: https://ompzw.pl/files/filesfile/1/file-690.pdf#page=12; protokół sektora: https://ompzw.pl/files/filesfile/1/file-690.pdf#page=4",
+              "cells": [
+                "98",
+                "Monika Urbańska",
+                "Team Gunki 7 Warszawa Ochota",
+                "B",
+                "33,5",
+                "48",
+                "2",
+                "1",
+                "21,6",
+                "130"
+              ],
+              "sector_points": 33.5,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-690.pdf#page=12"
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "T1",
+              "placing": 102,
+              "weight_g": null,
+              "points": 220,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 102. Miejsce w sektorze C: 35. Numer startowy: 33. Numer łodzi: 8. Protokół: https://ompzw.pl/files/filesfile/1/file-690.pdf#page=12; protokół sektora: https://ompzw.pl/files/filesfile/1/file-690.pdf#page=6",
+              "cells": [
+                "102",
+                "Adam Dąbrowski",
+                "Team Gunki 7 Warszawa Ochota I",
+                "C",
+                "35",
+                "33",
+                "8",
+                "2",
+                "22,3",
+                "220"
+              ],
+              "sector_points": 35,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-690.pdf#page=12"
+            },
+            {
+              "first_name": "Witold",
+              "last_name": "Janiak",
+              "source": "JANIAK Witold",
+              "round_key": "T1",
+              "placing": 121,
+              "weight_g": null,
+              "points": 160,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 121. Miejsce w sektorze C: 41. Numer startowy: 37. Numer łodzi: 24. Protokół: https://ompzw.pl/files/filesfile/1/file-690.pdf#page=13; protokół sektora: https://ompzw.pl/files/filesfile/1/file-690.pdf#page=6",
+              "cells": [
+                "121",
+                "Witold Janiak",
+                "Team Gunki 7 Warszawa Ochota III",
+                "C",
+                "41",
+                "37",
+                "24",
+                "2",
+                "19,6",
+                "160"
+              ],
+              "sector_points": 41,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-690.pdf#page=13"
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "T1",
+              "placing": 133,
+              "weight_g": null,
+              "points": 90,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 133. Miejsce w sektorze A: 46. Numer startowy: 35. Numer łodzi: 1. Protokół: https://ompzw.pl/files/filesfile/1/file-690.pdf#page=13; protokół sektora: https://ompzw.pl/files/filesfile/1/file-690.pdf#page=2",
+              "cells": [
+                "133",
+                "Jan Frąckiewicz",
+                "Team Gunki 7 Warszawa Ochota I",
+                "A",
+                "46",
+                "35",
+                "1",
+                "1",
+                "19,2",
+                "90"
+              ],
+              "sector_points": 46,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-690.pdf#page=13"
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy – tura 1 – sektor D",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło / klub",
+            "Sektor",
+            "Numer startowy",
+            "Numer podsektora",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szmel",
+              "source": "SZMEL Eryk",
+              "round_key": "T1",
+              "placing": 4,
+              "weight_g": null,
+              "points": 190,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w sektorze: 4. Numer startowy: 6. Numer podsektora: 3. Protokół: https://ompzw.pl/files/filesfile/1/file-690.pdf#page=7",
+              "cells": [
+                "4",
+                "Eryk Szmel",
+                "Team Gunki 7 Warszawa Ochota III",
+                "D",
+                "6",
+                "3",
+                "1",
+                "24,6",
+                "190"
+              ],
+              "sector_points": 4,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-690.pdf#page=7"
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – tura 3 – klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Koło / klub",
+            "Sektor",
+            "Miejsce w sektorze",
+            "Numer startowy",
+            "Numer łodzi",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Marcin",
+              "last_name": "Lisowski",
+              "source": "LISOWSKI Marcin",
+              "round_key": "T3",
+              "placing": 5,
+              "weight_g": null,
+              "points": 1320,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 5. Miejsce w sektorze B: 2. Numer startowy: 28. Numer łodzi: 9. Protokół: https://ompzw.pl/files/filesfile/1/file-689.pdf#page=8; protokół sektora: https://ompzw.pl/files/filesfile/1/file-689.pdf#page=3",
+              "cells": [
+                "5",
+                "Marcin Lisowski",
+                "Team Gunki 7 Warszawa Ochota II",
+                "B",
+                "2",
+                "28",
+                "9",
+                "4",
+                "55,1",
+                "1 320"
+              ],
+              "sector_points": 2,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-689.pdf#page=8"
+            },
+            {
+              "first_name": "Tomasz",
+              "last_name": "Sadowski",
+              "source": "SADOWSKI Tomasz",
+              "round_key": "T3",
+              "placing": 17,
+              "weight_g": null,
+              "points": 870,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 17. Miejsce w sektorze A: 6. Numer startowy: 42. Numer łodzi: 23. Protokół: https://ompzw.pl/files/filesfile/1/file-689.pdf#page=8; protokół sektora: https://ompzw.pl/files/filesfile/1/file-689.pdf#page=1",
+              "cells": [
+                "17",
+                "Tomasz Sadowski",
+                "Koło 7 Warszawa Ochota",
+                "A",
+                "6",
+                "42",
+                "23",
+                "5",
+                "35,2",
+                "870"
+              ],
+              "sector_points": 6,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-689.pdf#page=8"
+            },
+            {
+              "first_name": "Witold",
+              "last_name": "Janiak",
+              "source": "JANIAK Witold",
+              "round_key": "T3",
+              "placing": 21,
+              "weight_g": null,
+              "points": 500,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 21. Miejsce w sektorze B: 7. Numer startowy: 16. Numer łodzi: 25. Protokół: https://ompzw.pl/files/filesfile/1/file-689.pdf#page=8; protokół sektora: https://ompzw.pl/files/filesfile/1/file-689.pdf#page=3",
+              "cells": [
+                "21",
+                "Witold Janiak",
+                "Team Gunki 7 Warszawa Ochota III",
+                "B",
+                "7",
+                "16",
+                "25",
+                "4",
+                "22,2",
+                "500"
+              ],
+              "sector_points": 7,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-689.pdf#page=8"
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "T3",
+              "placing": 23,
+              "weight_g": null,
+              "points": 760,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 23. Miejsce w sektorze A: 8. Numer startowy: 13. Numer łodzi: 2. Protokół: https://ompzw.pl/files/filesfile/1/file-689.pdf#page=8; protokół sektora: https://ompzw.pl/files/filesfile/1/file-689.pdf#page=1",
+              "cells": [
+                "23",
+                "Piotr Kozak",
+                "Team Gunki 7 Warszawa Ochota III",
+                "A",
+                "8",
+                "13",
+                "2",
+                "8",
+                "21,6",
+                "760"
+              ],
+              "sector_points": 8,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-689.pdf#page=8"
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "TYSZKIEWICZ Remigiusz",
+              "round_key": "T3",
+              "placing": 28,
+              "weight_g": null,
+              "points": 850,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 28. Miejsce w sektorze C: 10. Numer startowy: 43. Numer łodzi: 9. Protokół: https://ompzw.pl/files/filesfile/1/file-689.pdf#page=9; protokół sektora: https://ompzw.pl/files/filesfile/1/file-689.pdf#page=5",
+              "cells": [
+                "28",
+                "Remigiusz Tyszkiewicz",
+                "Team Gunki 7 Warszawa Ochota II",
+                "C",
+                "10",
+                "43",
+                "9",
+                "7",
+                "28,6",
+                "850"
+              ],
+              "sector_points": 10,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-689.pdf#page=9"
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "T3",
+              "placing": 30,
+              "weight_g": null,
+              "points": 430,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 30. Miejsce w sektorze B: 10. Numer startowy: 40. Numer łodzi: 1. Protokół: https://ompzw.pl/files/filesfile/1/file-689.pdf#page=9; protokół sektora: https://ompzw.pl/files/filesfile/1/file-689.pdf#page=3",
+              "cells": [
+                "30",
+                "Jan Frąckiewicz",
+                "Team Gunki 7 Warszawa Ochota I",
+                "B",
+                "10",
+                "40",
+                "1",
+                "3",
+                "23,5",
+                "430"
+              ],
+              "sector_points": 10,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-689.pdf#page=9"
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "T3",
+              "placing": 38,
+              "weight_g": null,
+              "points": 620,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 38. Miejsce w sektorze A: 13. Numer startowy: 25. Numer łodzi: 27. Protokół: https://ompzw.pl/files/filesfile/1/file-689.pdf#page=9; protokół sektora: https://ompzw.pl/files/filesfile/1/file-689.pdf#page=1",
+              "cells": [
+                "38",
+                "Daniel Sobczak",
+                "Team Gunki 7 Warszawa Ochota II",
+                "A",
+                "13",
+                "25",
+                "27",
+                "4",
+                "24,5",
+                "620"
+              ],
+              "sector_points": 13,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-689.pdf#page=9"
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "KUJANEK Michejasz",
+              "round_key": "T3",
+              "placing": 49,
+              "weight_g": null,
+              "points": 630,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 49. Miejsce w sektorze C: 17. Numer startowy: 51. Numer łodzi: 13. Protokół: https://ompzw.pl/files/filesfile/1/file-689.pdf#page=9; protokół sektora: https://ompzw.pl/files/filesfile/1/file-689.pdf#page=5",
+              "cells": [
+                "49",
+                "Michejasz Kujanek",
+                "Team Gunki 7 Warszawa Ochota III",
+                "C",
+                "17",
+                "51",
+                "13",
+                "5",
+                "26,3",
+                "630"
+              ],
+              "sector_points": 17,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-689.pdf#page=9"
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "URBAŃSKA Monika",
+              "round_key": "T3",
+              "placing": 59,
+              "weight_g": null,
+              "points": 440,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 59. Miejsce w sektorze A: 20. Numer startowy: 43. Numer łodzi: 14. Protokół: https://ompzw.pl/files/filesfile/1/file-689.pdf#page=10; protokół sektora: https://ompzw.pl/files/filesfile/1/file-689.pdf#page=1",
+              "cells": [
+                "59",
+                "Monika Urbańska",
+                "Team Gunki 7 Warszawa Ochota",
+                "A",
+                "20",
+                "43",
+                "14",
+                "4",
+                "25,4",
+                "440"
+              ],
+              "sector_points": 20,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-689.pdf#page=10"
+            },
+            {
+              "first_name": "Halina",
+              "last_name": "Michalska",
+              "source": "MICHALSKA Halina",
+              "round_key": "T3",
+              "placing": 64,
+              "weight_g": null,
+              "points": 520,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 64. Miejsce w sektorze C: 22. Numer startowy: 25. Numer łodzi: 6. Protokół: https://ompzw.pl/files/filesfile/1/file-689.pdf#page=10; protokół sektora: https://ompzw.pl/files/filesfile/1/file-689.pdf#page=5",
+              "cells": [
+                "64",
+                "Halina Michalska",
+                "Team Gunki 7 Warszawa Ochota",
+                "C",
+                "22",
+                "25",
+                "6",
+                "4",
+                "22,7",
+                "520"
+              ],
+              "sector_points": 22,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-689.pdf#page=10"
+            },
+            {
+              "first_name": "Michał",
+              "last_name": "Fijałkowski",
+              "source": "FIJAŁKOWSKI Michał",
+              "round_key": "T3",
+              "placing": 78,
+              "weight_g": null,
+              "points": 200,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 78. Miejsce w sektorze B: 26. Numer startowy: 48. Numer łodzi: 26. Protokół: https://ompzw.pl/files/filesfile/1/file-689.pdf#page=10; protokół sektora: https://ompzw.pl/files/filesfile/1/file-689.pdf#page=3",
+              "cells": [
+                "78",
+                "Michał Fijałkowski",
+                "Team Gunki 7 Warszawa Ochota",
+                "B",
+                "26",
+                "48",
+                "26",
+                "2",
+                "21,0",
+                "200"
+              ],
+              "sector_points": 26,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-689.pdf#page=10"
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Gałaj",
+              "source": "GAŁAJ Paweł",
+              "round_key": "T3",
+              "placing": 101,
+              "weight_g": null,
+              "points": 180,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 101. Miejsce w sektorze A: 34. Numer startowy: 48. Numer łodzi: 9. Protokół: https://ompzw.pl/files/filesfile/1/file-689.pdf#page=11; protokół sektora: https://ompzw.pl/files/filesfile/1/file-689.pdf#page=2",
+              "cells": [
+                "101",
+                "Paweł Gałaj",
+                "Team Gunki 7 Warszawa Ochota",
+                "A",
+                "34",
+                "48",
+                "9",
+                "2",
+                "20,1",
+                "180"
+              ],
+              "sector_points": 34,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-689.pdf#page=11"
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "T3",
+              "placing": 122,
+              "weight_g": null,
+              "points": 130,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 122. Miejsce w sektorze A: 41,5. Numer startowy: 38. Numer łodzi: 21. Protokół: https://ompzw.pl/files/filesfile/1/file-689.pdf#page=12; protokół sektora: https://ompzw.pl/files/filesfile/1/file-689.pdf#page=2",
+              "cells": [
+                "122",
+                "Adam Dąbrowski",
+                "Team Gunki 7 Warszawa Ochota I",
+                "A",
+                "41,5",
+                "38",
+                "21",
+                "1",
+                "21,1",
+                "130"
+              ],
+              "sector_points": 41.5,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-689.pdf#page=12"
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "KUCHARCZUK Paweł",
+              "round_key": "T3",
+              "placing": 136,
+              "weight_g": null,
+              "points": 90,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 136. Miejsce w sektorze C: 46,5. Numer startowy: 40. Numer łodzi: 16. Protokół: https://ompzw.pl/files/filesfile/1/file-689.pdf#page=12; protokół sektora: https://ompzw.pl/files/filesfile/1/file-689.pdf#page=6",
+              "cells": [
+                "136",
+                "Paweł Kucharczuk",
+                "Team Gunki 7 Warszawa Ochota I",
+                "C",
+                "46,5",
+                "40",
+                "16",
+                "1",
+                "19,6",
+                "90"
+              ],
+              "sector_points": 46.5,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-689.pdf#page=12"
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy – tura 3 – sektor D",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło / klub",
+            "Sektor",
+            "Numer startowy",
+            "Numer podsektora",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szczęsny",
+              "source": "SZCZĘSNY Eryk",
+              "round_key": "T3",
+              "placing": 2,
+              "weight_g": null,
+              "points": 310,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w sektorze: 2. Numer startowy: 17. Numer podsektora: 30. Protokół: https://ompzw.pl/files/filesfile/1/file-689.pdf#page=7",
+              "cells": [
+                "2",
+                "Eryk Szczęsny",
+                "Team Gunki 7 Warszawa Ochota II",
+                "D",
+                "17",
+                "30",
+                "3",
+                "23,5",
+                "310"
+              ],
+              "sector_points": 2,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-689.pdf#page=7"
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Piotrowski",
+              "source": "PIOTROWSKI Maciej",
+              "round_key": "T3",
+              "placing": 3,
+              "weight_g": null,
+              "points": 280,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w sektorze: 3. Numer startowy: 9. Numer podsektora: 14. Protokół: https://ompzw.pl/files/filesfile/1/file-689.pdf#page=7",
+              "cells": [
+                "3",
+                "Maciej Piotrowski",
+                "Team Gunki 7 Warszawa Ochota I",
+                "D",
+                "9",
+                "14",
+                "2",
+                "22,2",
+                "280"
+              ],
+              "sector_points": 3,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-689.pdf#page=7"
+            },
+            {
+              "first_name": "Eryk",
+              "last_name": "Szmel",
+              "source": "SZMEL Eryk",
+              "round_key": "T3",
+              "placing": 11,
+              "weight_g": null,
+              "points": 130,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w sektorze: 11. Numer startowy: 23. Numer podsektora: 31. Protokół: https://ompzw.pl/files/filesfile/1/file-689.pdf#page=7",
+              "cells": [
+                "11",
+                "Eryk Szmel",
+                "Team Gunki 7 Warszawa Ochota III",
+                "D",
+                "23",
+                "31",
+                "1",
+                "21,3",
+                "130"
+              ],
+              "sector_points": 11,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-689.pdf#page=7"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2015-06-27-zegrze-okreg-spinning-mo",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-698.pdf",
+      "note": "Wyciąg z wypełnionych protokołów. Pokazano tylko udokumentowane wyniki Koła 7; przy pustej rubryce połowu nie przypisywano startu. Pozostałe protokoły: https://ompzw.pl/files/filesfile/1/file-694.pdf, https://ompzw.pl/files/filesfile/1/file-696.pdf, https://ompzw.pl/files/filesfile/1/file-695.pdf W odrębnych protokołach seniorów odczytano miejsca w całych turach. U juniorów zachowano udokumentowane miejsca sektorowe. Numer startowy oraz numer łodzi (u juniorów: numer podsektora) przekazano zgodnie z podpisami kolumn w protokole, nie jako stanowisko.",
+      "verifiedResultSourceRefs": true,
+      "includeVerifiedSectorPoints": true,
+      "verifiedRoundPlacementCorrections": [
+        {
+          "first_name": "Remigiusz",
+          "last_name": "Tyszkiewicz",
+          "round_key": "T1",
+          "previous": 11,
+          "verified": 31
+        },
+        {
+          "first_name": "Michejasz",
+          "last_name": "Kujanek",
+          "round_key": "T1",
+          "previous": 15,
+          "verified": 43
+        },
+        {
+          "first_name": "Piotr",
+          "last_name": "Zimniewicz",
+          "round_key": "T1",
+          "previous": 19,
+          "verified": 55
+        },
+        {
+          "first_name": "Monika",
+          "last_name": "Urbańska",
+          "round_key": "T1",
+          "previous": 47.5,
+          "verified": 109
+        },
+        {
+          "first_name": "Adam",
+          "last_name": "Dąbrowski",
+          "round_key": "T1",
+          "previous": 23,
+          "verified": 68
+        },
+        {
+          "first_name": "Jan",
+          "last_name": "Frąckiewicz",
+          "round_key": "T1",
+          "previous": 34,
+          "verified": 95
+        },
+        {
+          "first_name": "Piotr",
+          "last_name": "Kozak",
+          "round_key": "T1",
+          "previous": 3,
+          "verified": 9
+        },
+        {
+          "first_name": "Sylwia",
+          "last_name": "Murasicka",
+          "round_key": "T1",
+          "previous": 8,
+          "verified": 24
+        },
+        {
+          "first_name": "Daniel",
+          "last_name": "Sobczak",
+          "round_key": "T1",
+          "previous": 19,
+          "verified": 57
+        },
+        {
+          "first_name": "Piotr",
+          "last_name": "Kozak",
+          "round_key": "T2",
+          "previous": 1,
+          "verified": 2
+        },
+        {
+          "first_name": "Daniel",
+          "last_name": "Sobczak",
+          "round_key": "T2",
+          "previous": 3,
+          "verified": 7
+        },
+        {
+          "first_name": "Jan",
+          "last_name": "Frąckiewicz",
+          "round_key": "T2",
+          "previous": 20,
+          "verified": 58
+        },
+        {
+          "first_name": "Monika",
+          "last_name": "Urbańska",
+          "round_key": "T2",
+          "previous": 25,
+          "verified": 72
+        },
+        {
+          "first_name": "Remigiusz",
+          "last_name": "Tyszkiewicz",
+          "round_key": "T2",
+          "previous": 28,
+          "verified": 78
+        },
+        {
+          "first_name": "Sylwia",
+          "last_name": "Murasicka",
+          "round_key": "T2",
+          "previous": 31,
+          "verified": 84
+        },
+        {
+          "first_name": "Piotr",
+          "last_name": "Zimniewicz",
+          "round_key": "T2",
+          "previous": 17,
+          "verified": 51
+        },
+        {
+          "first_name": "Adam",
+          "last_name": "Dąbrowski",
+          "round_key": "T3",
+          "previous": 16,
+          "verified": 46
+        },
+        {
+          "first_name": "Jerzy",
+          "last_name": "Tokarski",
+          "round_key": "T3",
+          "previous": 21,
+          "verified": 61
+        },
+        {
+          "first_name": "Sylwia",
+          "last_name": "Murasicka",
+          "round_key": "T3",
+          "previous": 44,
+          "verified": 117
+        },
+        {
+          "first_name": "Daniel",
+          "last_name": "Sobczak",
+          "round_key": "T3",
+          "previous": 4,
+          "verified": 11
+        },
+        {
+          "first_name": "Piotr",
+          "last_name": "Kozak",
+          "round_key": "T3",
+          "previous": 8,
+          "verified": 24
+        },
+        {
+          "first_name": "Monika",
+          "last_name": "Urbańska",
+          "round_key": "T3",
+          "previous": 2,
+          "verified": 6
+        },
+        {
+          "first_name": "Remigiusz",
+          "last_name": "Tyszkiewicz",
+          "round_key": "T3",
+          "previous": 30,
+          "verified": 89
+        }
+      ],
+      "sections": [
+        {
+          "label": "Seniorzy – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Koło / klub",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Suma miejsc sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": 2430,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "1",
+                "Piotr Kozak",
+                "Koło 7 Warszawa Ochota III",
+                "50,3",
+                "2 430",
+                "12,0"
+              ],
+              "sector_points": 12
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "overall",
+              "placing": 5,
+              "weight_g": null,
+              "points": 1820,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "5",
+                "Daniel Sobczak",
+                "Koło 7 Warszawa Ochota I",
+                "28,7",
+                "1 820",
+                "26,0"
+              ],
+              "sector_points": 26
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "TYSZKIEWICZ Remigiusz",
+              "round_key": "overall",
+              "placing": 45,
+              "weight_g": null,
+              "points": 860,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "45",
+                "Remigiusz Tyszkiewicz",
+                "Koło 7 Warszawa Ochota I",
+                "22,6",
+                "860",
+                "69,0"
+              ],
+              "sector_points": 69
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "URBAŃSKA Monika",
+              "round_key": "overall",
+              "placing": 55,
+              "weight_g": null,
+              "points": 1250,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "55",
+                "Monika Urbańska",
+                "Koło 7 Warszawa Ochota",
+                "30,2",
+                "1 250",
+                "74,5"
+              ],
+              "sector_points": 74.5
+            },
+            {
+              "first_name": "Sylwia",
+              "last_name": "Murasicka",
+              "source": "MURASICKA Sylwia",
+              "round_key": "overall",
+              "placing": 71,
+              "weight_g": null,
+              "points": 510,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "71",
+                "Sylwia Murasicka",
+                "Koło 7 Warszawa Ochota",
+                "28,0",
+                "510",
+                "83,0"
+              ],
+              "sector_points": 83
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "ZIMNIEWICZ Piotr",
+              "round_key": "overall",
+              "placing": 84,
+              "weight_g": null,
+              "points": 470,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "84",
+                "Piotr Zimniewicz",
+                "Koło 7 Warszawa Ochota II",
+                "30,7",
+                "470",
+                "90,0"
+              ],
+              "sector_points": 90
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "overall",
+              "placing": 90,
+              "weight_g": null,
+              "points": 660,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "90",
+                "Adam Dąbrowski",
+                "Koło 7 Warszawa Ochota I",
+                "21,3",
+                "660",
+                "93,0"
+              ],
+              "sector_points": 93
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "overall",
+              "placing": 110,
+              "weight_g": null,
+              "points": 360,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "110",
+                "Jan Frąckiewicz",
+                "Koło 7 Warszawa Ochota II",
+                "20,6",
+                "360",
+                "109,0"
+              ],
+              "sector_points": 109
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "KUJANEK Michejasz",
+              "round_key": "overall",
+              "placing": 129,
+              "weight_g": null,
+              "points": 510,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "129",
+                "Michejasz Kujanek",
+                "Koło 7 Warszawa Ochota III",
+                "29,1",
+                "510",
+                "123,0"
+              ],
+              "sector_points": 123
+            },
+            {
+              "first_name": "Jerzy",
+              "last_name": "Tokarski",
+              "source": "TOKARSKI Jerzy",
+              "round_key": "overall",
+              "placing": 134,
+              "weight_g": null,
+              "points": 410,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "134",
+                "Jerzy Tokarski",
+                "Koło 7 Warszawa Ochota III",
+                "22,2",
+                "410",
+                "129,0"
+              ],
+              "sector_points": 129
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Koło / klub",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Suma miejsc sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szczęsny",
+              "source": "SZCZĘSNY Eryk",
+              "round_key": "overall",
+              "placing": 10,
+              "weight_g": null,
+              "points": 110,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "10",
+                "Eryk Szczęsny",
+                "Koło 7 Warszawa Ochota I",
+                "20,7",
+                "110",
+                "57,0"
+              ],
+              "sector_points": 57
+            },
+            {
+              "first_name": "Eryk",
+              "last_name": "Szmel",
+              "source": "SZMEL Eryk",
+              "round_key": "overall",
+              "placing": 11,
+              "weight_g": null,
+              "points": 230,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "11",
+                "Eryk Szmel",
+                "Koło 7 Warszawa Ochota II",
+                "27,0",
+                "230",
+                "58,0"
+              ],
+              "sector_points": 58
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – tura 1 – klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Koło / klub",
+            "Sektor",
+            "Miejsce w sektorze",
+            "Numer startowy",
+            "Numer łodzi",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "T1",
+              "placing": 9,
+              "weight_g": null,
+              "points": 750,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 9. Miejsce w sektorze C: 3. Numer startowy: 31. Numer łodzi: 24. Protokół: https://ompzw.pl/files/filesfile/1/file-694.pdf#page=8; protokół sektora: https://ompzw.pl/files/filesfile/1/file-694.pdf#page=5",
+              "cells": [
+                "9",
+                "Piotr Kozak",
+                "Koło 7 Warszawa Ochota III",
+                "C",
+                "3",
+                "31",
+                "24",
+                "7",
+                "23,2",
+                "750"
+              ],
+              "sector_points": 3,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-694.pdf#page=8"
+            },
+            {
+              "first_name": "Sylwia",
+              "last_name": "Murasicka",
+              "source": "MURASICKA Sylwia",
+              "round_key": "T1",
+              "placing": 24,
+              "weight_g": null,
+              "points": 320,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 24. Miejsce w sektorze C: 8. Numer startowy: 12. Numer łodzi: 27. Protokół: https://ompzw.pl/files/filesfile/1/file-694.pdf#page=8; protokół sektora: https://ompzw.pl/files/filesfile/1/file-694.pdf#page=5",
+              "cells": [
+                "24",
+                "Sylwia Murasicka",
+                "Koło 7 Warszawa Ochota",
+                "C",
+                "8",
+                "12",
+                "27",
+                "2",
+                "28,0",
+                "320"
+              ],
+              "sector_points": 8,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-694.pdf#page=8"
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "TYSZKIEWICZ Remigiusz",
+              "round_key": "T1",
+              "placing": 31,
+              "weight_g": null,
+              "points": 590,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 31. Miejsce w sektorze A: 11. Numer startowy: 20. Numer łodzi: 1. Protokół: https://ompzw.pl/files/filesfile/1/file-694.pdf#page=9; protokół sektora: https://ompzw.pl/files/filesfile/1/file-694.pdf#page=1",
+              "cells": [
+                "31",
+                "Remigiusz Tyszkiewicz",
+                "Koło 7 Warszawa Ochota I",
+                "A",
+                "11",
+                "20",
+                "1",
+                "5",
+                "22,6",
+                "590"
+              ],
+              "sector_points": 11,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-694.pdf#page=9"
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "KUJANEK Michejasz",
+              "round_key": "T1",
+              "placing": 43,
+              "weight_g": null,
+              "points": 510,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 43. Miejsce w sektorze A: 15. Numer startowy: 30. Numer łodzi: 27. Protokół: https://ompzw.pl/files/filesfile/1/file-694.pdf#page=9; protokół sektora: https://ompzw.pl/files/filesfile/1/file-694.pdf#page=1",
+              "cells": [
+                "43",
+                "Michejasz Kujanek",
+                "Koło 7 Warszawa Ochota III",
+                "A",
+                "15",
+                "30",
+                "27",
+                "3",
+                "29,1",
+                "510"
+              ],
+              "sector_points": 15,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-694.pdf#page=9"
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "ZIMNIEWICZ Piotr",
+              "round_key": "T1",
+              "placing": 55,
+              "weight_g": null,
+              "points": 380,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 55. Miejsce w sektorze A: 19. Numer startowy: 50. Numer łodzi: 12. Protokół: https://ompzw.pl/files/filesfile/1/file-694.pdf#page=9; protokół sektora: https://ompzw.pl/files/filesfile/1/file-694.pdf#page=1",
+              "cells": [
+                "55",
+                "Piotr Zimniewicz",
+                "Koło 7 Warszawa Ochota II",
+                "A",
+                "19",
+                "50",
+                "12",
+                "2",
+                "30,7",
+                "380"
+              ],
+              "sector_points": 19,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-694.pdf#page=9"
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "T1",
+              "placing": 57,
+              "weight_g": null,
+              "points": 140,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 57. Miejsce w sektorze C: 19. Numer startowy: 34. Numer łodzi: 27. Protokół: https://ompzw.pl/files/filesfile/1/file-694.pdf#page=9; protokół sektora: https://ompzw.pl/files/filesfile/1/file-694.pdf#page=5",
+              "cells": [
+                "57",
+                "Daniel Sobczak",
+                "Koło 7 Warszawa Ochota I",
+                "C",
+                "19",
+                "34",
+                "27",
+                "2",
+                "18,7",
+                "140"
+              ],
+              "sector_points": 19,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-694.pdf#page=9"
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "T1",
+              "placing": 68,
+              "weight_g": null,
+              "points": 160,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 68. Miejsce w sektorze B: 23. Numer startowy: 28. Numer łodzi: 6. Protokół: https://ompzw.pl/files/filesfile/1/file-694.pdf#page=10; protokół sektora: https://ompzw.pl/files/filesfile/1/file-694.pdf#page=3",
+              "cells": [
+                "68",
+                "Adam Dąbrowski",
+                "Koło 7 Warszawa Ochota I",
+                "B",
+                "23",
+                "28",
+                "6",
+                "2",
+                "20,7",
+                "160"
+              ],
+              "sector_points": 23,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-694.pdf#page=10"
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "T1",
+              "placing": 95,
+              "weight_g": null,
+              "points": 70,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 95. Miejsce w sektorze B: 34. Numer startowy: 3. Numer łodzi: 14. Protokół: https://ompzw.pl/files/filesfile/1/file-694.pdf#page=11; protokół sektora: https://ompzw.pl/files/filesfile/1/file-694.pdf#page=4",
+              "cells": [
+                "95",
+                "Jan Frąckiewicz",
+                "Koło 7 Warszawa Ochota II",
+                "B",
+                "34",
+                "3",
+                "14",
+                "1",
+                "18,1",
+                "70"
+              ],
+              "sector_points": 34,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-694.pdf#page=11"
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "URBAŃSKA Monika",
+              "round_key": "T1",
+              "placing": 109,
+              "weight_g": null,
+              "points": 70,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 109. Miejsce w sektorze A: 47,5. Numer startowy: 54. Numer łodzi: 14. Protokół: https://ompzw.pl/files/filesfile/1/file-694.pdf#page=11; protokół sektora: https://ompzw.pl/files/filesfile/1/file-694.pdf#page=2",
+              "cells": [
+                "109",
+                "Monika Urbańska",
+                "Koło 7 Warszawa Ochota",
+                "A",
+                "47,5",
+                "54",
+                "14",
+                "1",
+                "18,1",
+                "70"
+              ],
+              "sector_points": 47.5,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-694.pdf#page=11"
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – tura 2 – klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Koło / klub",
+            "Sektor",
+            "Miejsce w sektorze",
+            "Numer startowy",
+            "Numer łodzi",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "T2",
+              "placing": 2,
+              "weight_g": null,
+              "points": 1310,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 2. Miejsce w sektorze A: 1. Numer startowy: 55. Numer łodzi: 6. Protokół: https://ompzw.pl/files/filesfile/1/file-696.pdf#page=8; protokół sektora: https://ompzw.pl/files/filesfile/1/file-696.pdf#page=1",
+              "cells": [
+                "2",
+                "Piotr Kozak",
+                "Koło 7 Warszawa Ochota III",
+                "A",
+                "1",
+                "55",
+                "6",
+                "6",
+                "50,3",
+                "1 310"
+              ],
+              "sector_points": 1,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-696.pdf#page=8"
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "T2",
+              "placing": 7,
+              "weight_g": null,
+              "points": 870,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 7. Miejsce w sektorze A: 3. Numer startowy: 11. Numer łodzi: 3. Protokół: https://ompzw.pl/files/filesfile/1/file-696.pdf#page=8; protokół sektora: https://ompzw.pl/files/filesfile/1/file-696.pdf#page=1",
+              "cells": [
+                "7",
+                "Daniel Sobczak",
+                "Koło 7 Warszawa Ochota I",
+                "A",
+                "3",
+                "11",
+                "3",
+                "7",
+                "26,8",
+                "870"
+              ],
+              "sector_points": 3,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-696.pdf#page=8"
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "ZIMNIEWICZ Piotr",
+              "round_key": "T2",
+              "placing": 51,
+              "weight_g": null,
+              "points": 90,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 51. Miejsce w sektorze C: 17. Numer startowy: 51. Numer łodzi: 13. Protokół: https://ompzw.pl/files/filesfile/1/file-696.pdf#page=9; protokół sektora: https://ompzw.pl/files/filesfile/1/file-696.pdf#page=5",
+              "cells": [
+                "51",
+                "Piotr Zimniewicz",
+                "Koło 7 Warszawa Ochota II",
+                "C",
+                "17",
+                "51",
+                "13",
+                "1",
+                "20,0",
+                "90"
+              ],
+              "sector_points": 17,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-696.pdf#page=9"
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "T2",
+              "placing": 58,
+              "weight_g": null,
+              "points": 290,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 58. Miejsce w sektorze A: 20. Numer startowy: 14. Numer łodzi: 18. Protokół: https://ompzw.pl/files/filesfile/1/file-696.pdf#page=10; protokół sektora: https://ompzw.pl/files/filesfile/1/file-696.pdf#page=1",
+              "cells": [
+                "58",
+                "Jan Frąckiewicz",
+                "Koło 7 Warszawa Ochota II",
+                "A",
+                "20",
+                "14",
+                "18",
+                "3",
+                "20,6",
+                "290"
+              ],
+              "sector_points": 20,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-696.pdf#page=10"
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "URBAŃSKA Monika",
+              "round_key": "T2",
+              "placing": 72,
+              "weight_g": null,
+              "points": 150,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 72. Miejsce w sektorze B: 25. Numer startowy: 17. Numer łodzi: 8. Protokół: https://ompzw.pl/files/filesfile/1/file-696.pdf#page=10; protokół sektora: https://ompzw.pl/files/filesfile/1/file-696.pdf#page=3",
+              "cells": [
+                "72",
+                "Monika Urbańska",
+                "Koło 7 Warszawa Ochota",
+                "B",
+                "25",
+                "17",
+                "8",
+                "1",
+                "22,6",
+                "150"
+              ],
+              "sector_points": 25,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-696.pdf#page=10"
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "TYSZKIEWICZ Remigiusz",
+              "round_key": "T2",
+              "placing": 78,
+              "weight_g": null,
+              "points": 140,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 78. Miejsce w sektorze B: 28. Numer startowy: 38. Numer łodzi: 14. Protokół: https://ompzw.pl/files/filesfile/1/file-696.pdf#page=10; protokół sektora: https://ompzw.pl/files/filesfile/1/file-696.pdf#page=3",
+              "cells": [
+                "78",
+                "Remigiusz Tyszkiewicz",
+                "Koło 7 Warszawa Ochota I",
+                "B",
+                "28",
+                "38",
+                "14",
+                "2",
+                "18,1",
+                "140"
+              ],
+              "sector_points": 28,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-696.pdf#page=10"
+            },
+            {
+              "first_name": "Sylwia",
+              "last_name": "Murasicka",
+              "source": "MURASICKA Sylwia",
+              "round_key": "T2",
+              "placing": 84,
+              "weight_g": null,
+              "points": 120,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 84. Miejsce w sektorze B: 31. Numer startowy: 32. Numer łodzi: 28. Protokół: https://ompzw.pl/files/filesfile/1/file-696.pdf#page=10; protokół sektora: https://ompzw.pl/files/filesfile/1/file-696.pdf#page=4",
+              "cells": [
+                "84",
+                "Sylwia Murasicka",
+                "Koło 7 Warszawa Ochota",
+                "B",
+                "31",
+                "32",
+                "28",
+                "2",
+                "18,2",
+                "120"
+              ],
+              "sector_points": 31,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-696.pdf#page=10"
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy – tura 2 – sektor D",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło / klub",
+            "Sektor",
+            "Numer startowy",
+            "Numer podsektora",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szmel",
+              "source": "SZMEL Eryk",
+              "round_key": "T2",
+              "placing": 4,
+              "weight_g": null,
+              "points": 230,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w sektorze: 4. Numer startowy: 3. Numer podsektora: 32. Protokół: https://ompzw.pl/files/filesfile/1/file-696.pdf#page=7",
+              "cells": [
+                "4",
+                "Eryk Szmel",
+                "Koło 7 Warszawa Ochota II",
+                "D",
+                "3",
+                "32",
+                "1",
+                "27,0",
+                "230"
+              ],
+              "sector_points": 4,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-696.pdf#page=7"
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – tura 3 – klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Koło / klub",
+            "Sektor",
+            "Miejsce w sektorze",
+            "Numer startowy",
+            "Numer łodzi",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "URBAŃSKA Monika",
+              "round_key": "T3",
+              "placing": 6,
+              "weight_g": null,
+              "points": 1030,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 6. Miejsce w sektorze C: 2. Numer startowy: 49. Numer łodzi: 22. Protokół: https://ompzw.pl/files/filesfile/1/file-695.pdf#page=8; protokół sektora: https://ompzw.pl/files/filesfile/1/file-695.pdf#page=5",
+              "cells": [
+                "6",
+                "Monika Urbańska",
+                "Koło 7 Warszawa Ochota",
+                "C",
+                "2",
+                "49",
+                "22",
+                "7",
+                "30,2",
+                "1 030"
+              ],
+              "sector_points": 2,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-695.pdf#page=8"
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "T3",
+              "placing": 11,
+              "weight_g": null,
+              "points": 810,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 11. Miejsce w sektorze B: 4. Numer startowy: 55. Numer łodzi: 10. Protokół: https://ompzw.pl/files/filesfile/1/file-695.pdf#page=8; protokół sektora: https://ompzw.pl/files/filesfile/1/file-695.pdf#page=3",
+              "cells": [
+                "11",
+                "Daniel Sobczak",
+                "Koło 7 Warszawa Ochota I",
+                "B",
+                "4",
+                "55",
+                "10",
+                "5",
+                "28,7",
+                "810"
+              ],
+              "sector_points": 4,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-695.pdf#page=8"
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "T3",
+              "placing": 24,
+              "weight_g": null,
+              "points": 370,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 24. Miejsce w sektorze B: 8. Numer startowy: 52. Numer łodzi: 8. Protokół: https://ompzw.pl/files/filesfile/1/file-695.pdf#page=8; protokół sektora: https://ompzw.pl/files/filesfile/1/file-695.pdf#page=3",
+              "cells": [
+                "24",
+                "Piotr Kozak",
+                "Koło 7 Warszawa Ochota III",
+                "B",
+                "8",
+                "52",
+                "8",
+                "3",
+                "22,6",
+                "370"
+              ],
+              "sector_points": 8,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-695.pdf#page=8"
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "T3",
+              "placing": 46,
+              "weight_g": null,
+              "points": 500,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 46. Miejsce w sektorze A: 16. Numer startowy: 2. Numer łodzi: 18. Protokół: https://ompzw.pl/files/filesfile/1/file-695.pdf#page=9; protokół sektora: https://ompzw.pl/files/filesfile/1/file-695.pdf#page=1",
+              "cells": [
+                "46",
+                "Adam Dąbrowski",
+                "Koło 7 Warszawa Ochota I",
+                "A",
+                "16",
+                "2",
+                "18",
+                "6",
+                "21,3",
+                "500"
+              ],
+              "sector_points": 16,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-695.pdf#page=9"
+            },
+            {
+              "first_name": "Jerzy",
+              "last_name": "Tokarski",
+              "source": "TOKARSKI Jerzy",
+              "round_key": "T3",
+              "placing": 61,
+              "weight_g": null,
+              "points": 410,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 61. Miejsce w sektorze A: 21. Numer startowy: 27. Numer łodzi: 14. Protokół: https://ompzw.pl/files/filesfile/1/file-695.pdf#page=10; protokół sektora: https://ompzw.pl/files/filesfile/1/file-695.pdf#page=1",
+              "cells": [
+                "61",
+                "Jerzy Tokarski",
+                "Koło 7 Warszawa Ochota III",
+                "A",
+                "21",
+                "27",
+                "14",
+                "3",
+                "22,2",
+                "410"
+              ],
+              "sector_points": 21,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-695.pdf#page=10"
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "TYSZKIEWICZ Remigiusz",
+              "round_key": "T3",
+              "placing": 89,
+              "weight_g": null,
+              "points": 130,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 89. Miejsce w sektorze C: 30. Numer startowy: 7. Numer łodzi: 1. Protokół: https://ompzw.pl/files/filesfile/1/file-695.pdf#page=11; protokół sektora: https://ompzw.pl/files/filesfile/1/file-695.pdf#page=5",
+              "cells": [
+                "89",
+                "Remigiusz Tyszkiewicz",
+                "Koło 7 Warszawa Ochota I",
+                "C",
+                "30",
+                "7",
+                "1",
+                "1",
+                "21,2",
+                "130"
+              ],
+              "sector_points": 30,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-695.pdf#page=11"
+            },
+            {
+              "first_name": "Sylwia",
+              "last_name": "Murasicka",
+              "source": "MURASICKA Sylwia",
+              "round_key": "T3",
+              "placing": 117,
+              "weight_g": null,
+              "points": 70,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 117. Miejsce w sektorze A: 44. Numer startowy: 3. Numer łodzi: 20. Protokół: https://ompzw.pl/files/filesfile/1/file-695.pdf#page=11; protokół sektora: https://ompzw.pl/files/filesfile/1/file-695.pdf#page=2",
+              "cells": [
+                "117",
+                "Sylwia Murasicka",
+                "Koło 7 Warszawa Ochota",
+                "A",
+                "44",
+                "3",
+                "20",
+                "1",
+                "18,2",
+                "70"
+              ],
+              "sector_points": 44,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-695.pdf#page=11"
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy – tura 3 – sektor D",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło / klub",
+            "Sektor",
+            "Numer startowy",
+            "Numer podsektora",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szczęsny",
+              "source": "SZCZĘSNY Eryk",
+              "round_key": "T3",
+              "placing": 3,
+              "weight_g": null,
+              "points": 110,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w sektorze: 3. Numer startowy: 11. Numer podsektora: 1. Protokół: https://ompzw.pl/files/filesfile/1/file-695.pdf#page=7",
+              "cells": [
+                "3",
+                "Eryk Szczęsny",
+                "Koło 7 Warszawa Ochota I",
+                "D",
+                "11",
+                "1",
+                "1",
+                "20,7",
+                "110"
+              ],
+              "sector_points": 3,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-695.pdf#page=7"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2016-06-04-zegrze-okreg-spinning-mo",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-700.pdf",
+      "note": "Wyciąg z wypełnionych protokołów. Pokazano tylko udokumentowane wyniki Koła 7; przy pustej rubryce połowu nie przypisywano startu. W odrębnych protokołach seniorów odczytano miejsca w całych turach. U juniorów zachowano udokumentowane miejsca sektorowe. Numer startowy oraz numer łodzi (u juniorów: numer podsektora) przekazano zgodnie z podpisami kolumn w protokole, nie jako stanowisko.",
+      "verifiedResultSourceRefs": true,
+      "includeVerifiedSectorPoints": true,
+      "verifiedRoundPlacementCorrections": [
+        {
+          "first_name": "Adam",
+          "last_name": "Dąbrowski",
+          "round_key": "T1",
+          "previous": 22,
+          "verified": 56
+        },
+        {
+          "first_name": "Piotr",
+          "last_name": "Kozak",
+          "round_key": "T1",
+          "previous": 25,
+          "verified": 63
+        },
+        {
+          "first_name": "Sylwia",
+          "last_name": "Murasicka",
+          "round_key": "T1",
+          "previous": 7,
+          "verified": 19
+        },
+        {
+          "first_name": "Piotr",
+          "last_name": "Zimniewicz",
+          "round_key": "T1",
+          "previous": 13,
+          "verified": 37
+        },
+        {
+          "first_name": "Ernest",
+          "last_name": "Domagała",
+          "round_key": "T1",
+          "previous": 14,
+          "verified": 40
+        },
+        {
+          "first_name": "Daniel",
+          "last_name": "Sobczak",
+          "round_key": "T1",
+          "previous": 24,
+          "verified": 60
+        },
+        {
+          "first_name": "Jerzy",
+          "last_name": "Tokarski",
+          "round_key": "T1",
+          "previous": 39,
+          "verified": 91
+        },
+        {
+          "first_name": "Monika",
+          "last_name": "Urbańska",
+          "round_key": "T1",
+          "previous": 7,
+          "verified": 21
+        },
+        {
+          "first_name": "Remigiusz",
+          "last_name": "Tyszkiewicz",
+          "round_key": "T2",
+          "previous": 13,
+          "verified": 37
+        },
+        {
+          "first_name": "Ernest",
+          "last_name": "Domagała",
+          "round_key": "T2",
+          "previous": 15,
+          "verified": 42
+        },
+        {
+          "first_name": "Paweł",
+          "last_name": "Kucharczuk",
+          "round_key": "T2",
+          "previous": 49,
+          "verified": 104
+        },
+        {
+          "first_name": "Monika",
+          "last_name": "Urbańska",
+          "round_key": "T2",
+          "previous": 13,
+          "verified": 38
+        },
+        {
+          "first_name": "Adam",
+          "last_name": "Dąbrowski",
+          "round_key": "T2",
+          "previous": 28,
+          "verified": 67
+        },
+        {
+          "first_name": "Jan",
+          "last_name": "Frąckiewicz",
+          "round_key": "T2",
+          "previous": 30,
+          "verified": 71
+        },
+        {
+          "first_name": "Piotr",
+          "last_name": "Kozak",
+          "round_key": "T2",
+          "previous": 5.5,
+          "verified": 15
+        },
+        {
+          "first_name": "Daniel",
+          "last_name": "Sobczak",
+          "round_key": "T2",
+          "previous": 5.5,
+          "verified": 15
+        },
+        {
+          "first_name": "Daniel",
+          "last_name": "Sobczak",
+          "round_key": "T3",
+          "previous": 6,
+          "verified": 16
+        },
+        {
+          "first_name": "Jerzy",
+          "last_name": "Tokarski",
+          "round_key": "T3",
+          "previous": 10,
+          "verified": 28
+        },
+        {
+          "first_name": "Monika",
+          "last_name": "Urbańska",
+          "round_key": "T3",
+          "previous": 31,
+          "verified": 75
+        },
+        {
+          "first_name": "Jan",
+          "last_name": "Frąckiewicz",
+          "round_key": "T3",
+          "previous": 33.5,
+          "verified": 79
+        },
+        {
+          "first_name": "Piotr",
+          "last_name": "Kozak",
+          "round_key": "T3",
+          "previous": 9,
+          "verified": 26
+        },
+        {
+          "first_name": "Remigiusz",
+          "last_name": "Tyszkiewicz",
+          "round_key": "T3",
+          "previous": 26,
+          "verified": 65
+        },
+        {
+          "first_name": "Paweł",
+          "last_name": "Kucharczuk",
+          "round_key": "T3",
+          "previous": 30.5,
+          "verified": 73
+        },
+        {
+          "first_name": "Adam",
+          "last_name": "Dąbrowski",
+          "round_key": "T3",
+          "previous": 3,
+          "verified": 9
+        }
+      ],
+      "sections": [
+        {
+          "label": "Seniorzy – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Koło / klub",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Suma miejsc sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "overall",
+              "placing": 9,
+              "weight_g": null,
+              "points": 1230,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "9",
+                "Daniel Sobczak",
+                "Koło 7 Warszawa Ochota I",
+                "24,7",
+                "1 230",
+                "35,5"
+              ],
+              "sector_points": 35.5
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "overall",
+              "placing": 11,
+              "weight_g": null,
+              "points": 1010,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "11",
+                "Piotr Kozak",
+                "Koło 7 Warszawa Ochota II",
+                "23,2",
+                "1 010",
+                "39,5"
+              ],
+              "sector_points": 39.5
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "URBAŃSKA Monika",
+              "round_key": "overall",
+              "placing": 16,
+              "weight_g": null,
+              "points": 820,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "16",
+                "Monika Urbańska",
+                "Koło 7 Warszawa Ochota",
+                "24,0",
+                "820",
+                "51,0"
+              ],
+              "sector_points": 51
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "overall",
+              "placing": 19,
+              "weight_g": null,
+              "points": 780,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "19",
+                "Adam Dąbrowski",
+                "Koło 7 Warszawa Ochota I",
+                "25,4",
+                "780",
+                "53,0"
+              ],
+              "sector_points": 53
+            },
+            {
+              "first_name": "Ernest",
+              "last_name": "Domagała",
+              "source": "DOMAGAŁA Ernest",
+              "round_key": "overall",
+              "placing": 47,
+              "weight_g": null,
+              "points": 940,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "47",
+                "Ernest Domagała",
+                "Koło 7 Warszawa Ochota II",
+                "22,0",
+                "940",
+                "86,0"
+              ],
+              "sector_points": 86
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "TYSZKIEWICZ Remigiusz",
+              "round_key": "overall",
+              "placing": 64,
+              "weight_g": null,
+              "points": 730,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "64",
+                "Remigiusz Tyszkiewicz",
+                "Koło 7 Warszawa Ochota I",
+                "28,1",
+                "730",
+                "96,0"
+              ],
+              "sector_points": 96
+            },
+            {
+              "first_name": "Jerzy",
+              "last_name": "Tokarski",
+              "source": "TOKARSKI Jerzy",
+              "round_key": "overall",
+              "placing": 76,
+              "weight_g": null,
+              "points": 660,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "76",
+                "Jerzy Tokarski",
+                "Koło 7 Warszawa Ochota",
+                "25,4",
+                "660",
+                "106,0"
+              ],
+              "sector_points": 106
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "overall",
+              "placing": 103,
+              "weight_g": null,
+              "points": 310,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "103",
+                "Jan Frąckiewicz",
+                "Koło 7 Warszawa Ochota II",
+                "21,0",
+                "310",
+                "120,5"
+              ],
+              "sector_points": 120.5
+            },
+            {
+              "first_name": "Sylwia",
+              "last_name": "Murasicka",
+              "source": "MURASICKA Sylwia",
+              "round_key": "overall",
+              "placing": 104,
+              "weight_g": null,
+              "points": 880,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "104",
+                "Sylwia Murasicka",
+                "Koło 7 Warszawa Ochota",
+                "22,8",
+                "880",
+                "121,0"
+              ],
+              "sector_points": 121
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "ZIMNIEWICZ Piotr",
+              "round_key": "overall",
+              "placing": 111,
+              "weight_g": null,
+              "points": 620,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "111",
+                "Piotr Zimniewicz",
+                "Koło 7 Warszawa Ochota",
+                "20,7",
+                "620",
+                "128,0"
+              ],
+              "sector_points": 128
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "KUCHARCZUK Paweł",
+              "round_key": "overall",
+              "placing": 135,
+              "weight_g": null,
+              "points": 220,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "135",
+                "Paweł Kucharczuk",
+                "Koło 7 Warszawa Ochota",
+                "22,3",
+                "220",
+                "136,5"
+              ],
+              "sector_points": 136.5
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Koło / klub",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Suma miejsc sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szmel",
+              "source": "SZMEL Eryk",
+              "round_key": "overall",
+              "placing": 7,
+              "weight_g": null,
+              "points": 400,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "7",
+                "Eryk Szmel",
+                "Koło 7 Warszawa Ochota II",
+                "25,3",
+                "400",
+                "65,0"
+              ],
+              "sector_points": 65
+            },
+            {
+              "first_name": "Eryk",
+              "last_name": "Szczęsny",
+              "source": "SZCZĘSNY Eryk",
+              "round_key": "overall",
+              "placing": 16,
+              "weight_g": null,
+              "points": 250,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "16",
+                "Eryk Szczęsny",
+                "Koło 7 Warszawa Ochota I",
+                "27,5",
+                "250",
+                "73,0"
+              ],
+              "sector_points": 73
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – tura 1 – klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Koło / klub",
+            "Sektor",
+            "Miejsce w sektorze",
+            "Numer startowy",
+            "Numer łodzi",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Sylwia",
+              "last_name": "Murasicka",
+              "source": "MURASICKA Sylwia",
+              "round_key": "T1",
+              "placing": 19,
+              "weight_g": null,
+              "points": 880,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 19. Miejsce w sektorze B: 7. Numer startowy: 53. Numer łodzi: 11. Protokół: https://ompzw.pl/files/filesfile/1/file-700.pdf#page=5; protokół sektora: https://ompzw.pl/files/filesfile/1/file-700.pdf#page=2",
+              "cells": [
+                "19",
+                "Sylwia Murasicka",
+                "Koło 7 Warszawa Ochota",
+                "B",
+                "7",
+                "53",
+                "11",
+                "8",
+                "22,8",
+                "880"
+              ],
+              "sector_points": 7,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-700.pdf#page=5"
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "URBAŃSKA Monika",
+              "round_key": "T1",
+              "placing": 21,
+              "weight_g": null,
+              "points": 170,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 21. Miejsce w sektorze C: 7. Numer startowy: 39. Numer łodzi: 2. Protokół: https://ompzw.pl/files/filesfile/1/file-700.pdf#page=5; protokół sektora: https://ompzw.pl/files/filesfile/1/file-700.pdf#page=3",
+              "cells": [
+                "21",
+                "Monika Urbańska",
+                "Koło 7 Warszawa Ochota",
+                "C",
+                "7",
+                "39",
+                "2",
+                "1",
+                "24,0",
+                "170"
+              ],
+              "sector_points": 7,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-700.pdf#page=5"
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "ZIMNIEWICZ Piotr",
+              "round_key": "T1",
+              "placing": 37,
+              "weight_g": null,
+              "points": 620,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 37. Miejsce w sektorze B: 13. Numer startowy: 29. Numer łodzi: 20. Protokół: https://ompzw.pl/files/filesfile/1/file-700.pdf#page=6; protokół sektora: https://ompzw.pl/files/filesfile/1/file-700.pdf#page=2",
+              "cells": [
+                "37",
+                "Piotr Zimniewicz",
+                "Koło 7 Warszawa Ochota",
+                "B",
+                "13",
+                "29",
+                "20",
+                "8",
+                "20,7",
+                "620"
+              ],
+              "sector_points": 13,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-700.pdf#page=6"
+            },
+            {
+              "first_name": "Ernest",
+              "last_name": "Domagała",
+              "source": "DOMAGAŁA Ernest",
+              "round_key": "T1",
+              "placing": 40,
+              "weight_g": null,
+              "points": 540,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 40. Miejsce w sektorze B: 14. Numer startowy: 5. Numer łodzi: 19. Protokół: https://ompzw.pl/files/filesfile/1/file-700.pdf#page=6; protokół sektora: https://ompzw.pl/files/filesfile/1/file-700.pdf#page=2",
+              "cells": [
+                "40",
+                "Ernest Domagała",
+                "Koło 7 Warszawa Ochota II",
+                "B",
+                "14",
+                "5",
+                "19",
+                "6",
+                "20,5",
+                "540"
+              ],
+              "sector_points": 14,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-700.pdf#page=6"
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "T1",
+              "placing": 56,
+              "weight_g": null,
+              "points": 330,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 56. Miejsce w sektorze A: 22. Numer startowy: 50. Numer łodzi: 21. Protokół: https://ompzw.pl/files/filesfile/1/file-700.pdf#page=6; protokół sektora: https://ompzw.pl/files/filesfile/1/file-700.pdf#page=1",
+              "cells": [
+                "56",
+                "Adam Dąbrowski",
+                "Koło 7 Warszawa Ochota I",
+                "A",
+                "22",
+                "50",
+                "21",
+                "3",
+                "21,9",
+                "330"
+              ],
+              "sector_points": 22,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-700.pdf#page=6"
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "T1",
+              "placing": 60,
+              "weight_g": null,
+              "points": 270,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 60. Miejsce w sektorze B: 24. Numer startowy: 50. Numer łodzi: 9. Protokół: https://ompzw.pl/files/filesfile/1/file-700.pdf#page=7; protokół sektora: https://ompzw.pl/files/filesfile/1/file-700.pdf#page=2",
+              "cells": [
+                "60",
+                "Daniel Sobczak",
+                "Koło 7 Warszawa Ochota I",
+                "B",
+                "24",
+                "50",
+                "9",
+                "3",
+                "22,0",
+                "270"
+              ],
+              "sector_points": 24,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-700.pdf#page=7"
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "T1",
+              "placing": 63,
+              "weight_g": null,
+              "points": 260,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 63. Miejsce w sektorze A: 25. Numer startowy: 28. Numer łodzi: 26. Protokół: https://ompzw.pl/files/filesfile/1/file-700.pdf#page=7; protokół sektora: https://ompzw.pl/files/filesfile/1/file-700.pdf#page=1",
+              "cells": [
+                "63",
+                "Piotr Kozak",
+                "Koło 7 Warszawa Ochota II",
+                "A",
+                "25",
+                "28",
+                "26",
+                "2",
+                "21,6",
+                "260"
+              ],
+              "sector_points": 25,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-700.pdf#page=7"
+            },
+            {
+              "first_name": "Jerzy",
+              "last_name": "Tokarski",
+              "source": "TOKARSKI Jerzy",
+              "round_key": "T1",
+              "placing": 91,
+              "weight_g": null,
+              "points": 70,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 91. Miejsce w sektorze B: 39. Numer startowy: 7. Numer łodzi: 19. Protokół: https://ompzw.pl/files/filesfile/1/file-700.pdf#page=8; protokół sektora: https://ompzw.pl/files/filesfile/1/file-700.pdf#page=2",
+              "cells": [
+                "91",
+                "Jerzy Tokarski",
+                "Koło 7 Warszawa Ochota",
+                "B",
+                "39",
+                "7",
+                "19",
+                "1",
+                "18,8",
+                "70"
+              ],
+              "sector_points": 39,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-700.pdf#page=8"
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – tura 2 – klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Koło / klub",
+            "Sektor",
+            "Miejsce w sektorze",
+            "Numer startowy",
+            "Numer łodzi",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "T2",
+              "placing": 15,
+              "weight_g": null,
+              "points": 170,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 15. Miejsce w sektorze C: 5,5. Numer startowy: 2. Numer łodzi: 19. Protokół: https://ompzw.pl/files/filesfile/1/file-700.pdf#page=16; protokół sektora: https://ompzw.pl/files/filesfile/1/file-700.pdf#page=14",
+              "cells": [
+                "15",
+                "Piotr Kozak",
+                "Koło 7 Warszawa Ochota II",
+                "C",
+                "5,5",
+                "2",
+                "19",
+                "1",
+                "23,2",
+                "170"
+              ],
+              "sector_points": 5.5,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-700.pdf#page=16"
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "T2",
+              "placing": 15,
+              "weight_g": null,
+              "points": 170,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 15. Miejsce w sektorze C: 5,5. Numer startowy: 52. Numer łodzi: 25. Protokół: https://ompzw.pl/files/filesfile/1/file-700.pdf#page=16; protokół sektora: https://ompzw.pl/files/filesfile/1/file-700.pdf#page=14",
+              "cells": [
+                "15",
+                "Daniel Sobczak",
+                "Koło 7 Warszawa Ochota I",
+                "C",
+                "5,5",
+                "52",
+                "25",
+                "1",
+                "23,2",
+                "170"
+              ],
+              "sector_points": 5.5,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-700.pdf#page=16"
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "TYSZKIEWICZ Remigiusz",
+              "round_key": "T2",
+              "placing": 37,
+              "weight_g": null,
+              "points": 560,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 37. Miejsce w sektorze A: 13. Numer startowy: 27. Numer łodzi: 23. Protokół: https://ompzw.pl/files/filesfile/1/file-700.pdf#page=17; protokół sektora: https://ompzw.pl/files/filesfile/1/file-700.pdf#page=12",
+              "cells": [
+                "37",
+                "Remigiusz Tyszkiewicz",
+                "Koło 7 Warszawa Ochota I",
+                "A",
+                "13",
+                "27",
+                "23",
+                "4",
+                "28,1",
+                "560"
+              ],
+              "sector_points": 13,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-700.pdf#page=17"
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "URBAŃSKA Monika",
+              "round_key": "T2",
+              "placing": 38,
+              "weight_g": null,
+              "points": 480,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 38. Miejsce w sektorze B: 13. Numer startowy: 56. Numer łodzi: 15. Protokół: https://ompzw.pl/files/filesfile/1/file-700.pdf#page=17; protokół sektora: https://ompzw.pl/files/filesfile/1/file-700.pdf#page=13",
+              "cells": [
+                "38",
+                "Monika Urbańska",
+                "Koło 7 Warszawa Ochota",
+                "B",
+                "13",
+                "56",
+                "15",
+                "4",
+                "22,8",
+                "480"
+              ],
+              "sector_points": 13,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-700.pdf#page=17"
+            },
+            {
+              "first_name": "Ernest",
+              "last_name": "Domagała",
+              "source": "DOMAGAŁA Ernest",
+              "round_key": "T2",
+              "placing": 42,
+              "weight_g": null,
+              "points": 400,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 42. Miejsce w sektorze A: 15. Numer startowy: 25. Numer łodzi: 25. Protokół: https://ompzw.pl/files/filesfile/1/file-700.pdf#page=17; protokół sektora: https://ompzw.pl/files/filesfile/1/file-700.pdf#page=12",
+              "cells": [
+                "42",
+                "Ernest Domagała",
+                "Koło 7 Warszawa Ochota II",
+                "A",
+                "15",
+                "25",
+                "25",
+                "4",
+                "22,0",
+                "400"
+              ],
+              "sector_points": 15,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-700.pdf#page=17"
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "T2",
+              "placing": 67,
+              "weight_g": null,
+              "points": 240,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 67. Miejsce w sektorze B: 28. Numer startowy: 41. Numer łodzi: 9. Protokół: https://ompzw.pl/files/filesfile/1/file-700.pdf#page=18; protokół sektora: https://ompzw.pl/files/filesfile/1/file-700.pdf#page=13",
+              "cells": [
+                "67",
+                "Adam Dąbrowski",
+                "Koło 7 Warszawa Ochota I",
+                "B",
+                "28",
+                "41",
+                "9",
+                "2",
+                "24,0",
+                "240"
+              ],
+              "sector_points": 28,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-700.pdf#page=18"
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "T2",
+              "placing": 71,
+              "weight_g": null,
+              "points": 220,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 71. Miejsce w sektorze B: 30. Numer startowy: 21. Numer łodzi: 15. Protokół: https://ompzw.pl/files/filesfile/1/file-700.pdf#page=18; protokół sektora: https://ompzw.pl/files/filesfile/1/file-700.pdf#page=13",
+              "cells": [
+                "71",
+                "Jan Frąckiewicz",
+                "Koło 7 Warszawa Ochota II",
+                "B",
+                "30",
+                "21",
+                "15",
+                "2",
+                "21,0",
+                "220"
+              ],
+              "sector_points": 30,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-700.pdf#page=18"
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "KUCHARCZUK Paweł",
+              "round_key": "T2",
+              "placing": 104,
+              "weight_g": null,
+              "points": 70,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 104. Miejsce w sektorze A: 49. Numer startowy: 14. Numer łodzi: 1. Protokół: https://ompzw.pl/files/filesfile/1/file-700.pdf#page=19; protokół sektora: https://ompzw.pl/files/filesfile/1/file-700.pdf#page=12",
+              "cells": [
+                "104",
+                "Paweł Kucharczuk",
+                "Koło 7 Warszawa Ochota",
+                "A",
+                "49",
+                "14",
+                "1",
+                "1",
+                "18,1",
+                "70"
+              ],
+              "sector_points": 49,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-700.pdf#page=19"
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy – tura 2 – sektor D",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło / klub",
+            "Sektor",
+            "Numer startowy",
+            "Numer podsektora",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szmel",
+              "source": "SZMEL Eryk",
+              "round_key": "T2",
+              "placing": 1,
+              "weight_g": null,
+              "points": 400,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w sektorze: 1. Numer startowy: 12. Numer podsektora: 6. Protokół: https://ompzw.pl/files/filesfile/1/file-700.pdf#page=15",
+              "cells": [
+                "1",
+                "Eryk Szmel",
+                "Koło 7 Warszawa Ochota II",
+                "D",
+                "12",
+                "6",
+                "2",
+                "25,3",
+                "400"
+              ],
+              "sector_points": 1,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-700.pdf#page=15"
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – tura 3 – klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Koło / klub",
+            "Sektor",
+            "Miejsce w sektorze",
+            "Numer startowy",
+            "Numer łodzi",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "T3",
+              "placing": 9,
+              "weight_g": null,
+              "points": 210,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 9. Miejsce w sektorze C: 3. Numer startowy: 45. Numer łodzi: 22. Protokół: https://ompzw.pl/files/filesfile/1/file-700.pdf#page=32; protokół sektora: https://ompzw.pl/files/filesfile/1/file-700.pdf#page=30",
+              "cells": [
+                "9",
+                "Adam Dąbrowski",
+                "Koło 7 Warszawa Ochota I",
+                "C",
+                "3",
+                "45",
+                "22",
+                "1",
+                "25,4",
+                "210"
+              ],
+              "sector_points": 3,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-700.pdf#page=32"
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "T3",
+              "placing": 16,
+              "weight_g": null,
+              "points": 790,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 16. Miejsce w sektorze A: 6. Numer startowy: 37. Numer łodzi: 7. Protokół: https://ompzw.pl/files/filesfile/1/file-700.pdf#page=32; protokół sektora: https://ompzw.pl/files/filesfile/1/file-700.pdf#page=28",
+              "cells": [
+                "16",
+                "Daniel Sobczak",
+                "Koło 7 Warszawa Ochota I",
+                "A",
+                "6",
+                "37",
+                "7",
+                "5",
+                "24,7",
+                "790"
+              ],
+              "sector_points": 6,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-700.pdf#page=32"
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "T3",
+              "placing": 26,
+              "weight_g": null,
+              "points": 580,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 26. Miejsce w sektorze B: 9. Numer startowy: 11. Numer łodzi: 29. Protokół: https://ompzw.pl/files/filesfile/1/file-700.pdf#page=32; protokół sektora: https://ompzw.pl/files/filesfile/1/file-700.pdf#page=29",
+              "cells": [
+                "26",
+                "Piotr Kozak",
+                "Koło 7 Warszawa Ochota II",
+                "B",
+                "9",
+                "11",
+                "29",
+                "6",
+                "22,7",
+                "580"
+              ],
+              "sector_points": 9,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-700.pdf#page=32"
+            },
+            {
+              "first_name": "Jerzy",
+              "last_name": "Tokarski",
+              "source": "TOKARSKI Jerzy",
+              "round_key": "T3",
+              "placing": 28,
+              "weight_g": null,
+              "points": 590,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 28. Miejsce w sektorze A: 10. Numer startowy: 6. Numer łodzi: 4. Protokół: https://ompzw.pl/files/filesfile/1/file-700.pdf#page=33; protokół sektora: https://ompzw.pl/files/filesfile/1/file-700.pdf#page=28",
+              "cells": [
+                "28",
+                "Jerzy Tokarski",
+                "Koło 7 Warszawa Ochota",
+                "A",
+                "10",
+                "6",
+                "4",
+                "5",
+                "25,4",
+                "590"
+              ],
+              "sector_points": 10,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-700.pdf#page=33"
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "TYSZKIEWICZ Remigiusz",
+              "round_key": "T3",
+              "placing": 65,
+              "weight_g": null,
+              "points": 170,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 65. Miejsce w sektorze B: 26. Numer startowy: 12. Numer łodzi: 22. Protokół: https://ompzw.pl/files/filesfile/1/file-700.pdf#page=34; protokół sektora: https://ompzw.pl/files/filesfile/1/file-700.pdf#page=29",
+              "cells": [
+                "65",
+                "Remigiusz Tyszkiewicz",
+                "Koło 7 Warszawa Ochota I",
+                "B",
+                "26",
+                "12",
+                "22",
+                "1",
+                "23,7",
+                "170"
+              ],
+              "sector_points": 26,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-700.pdf#page=34"
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "KUCHARCZUK Paweł",
+              "round_key": "T3",
+              "placing": 73,
+              "weight_g": null,
+              "points": 150,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 73. Miejsce w sektorze B: 30,5. Numer startowy: 9. Numer łodzi: 3. Protokół: https://ompzw.pl/files/filesfile/1/file-700.pdf#page=34; protokół sektora: https://ompzw.pl/files/filesfile/1/file-700.pdf#page=29",
+              "cells": [
+                "73",
+                "Paweł Kucharczuk",
+                "Koło 7 Warszawa Ochota",
+                "B",
+                "30,5",
+                "9",
+                "3",
+                "1",
+                "22,3",
+                "150"
+              ],
+              "sector_points": 30.5,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-700.pdf#page=34"
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "URBAŃSKA Monika",
+              "round_key": "T3",
+              "placing": 75,
+              "weight_g": null,
+              "points": 170,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 75. Miejsce w sektorze A: 31. Numer startowy: 44. Numer łodzi: 15. Protokół: https://ompzw.pl/files/filesfile/1/file-700.pdf#page=34; protokół sektora: https://ompzw.pl/files/filesfile/1/file-700.pdf#page=28",
+              "cells": [
+                "75",
+                "Monika Urbańska",
+                "Koło 7 Warszawa Ochota",
+                "A",
+                "31",
+                "44",
+                "15",
+                "1",
+                "23,2",
+                "170"
+              ],
+              "sector_points": 31,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-700.pdf#page=34"
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "T3",
+              "placing": 79,
+              "weight_g": null,
+              "points": 90,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 79. Miejsce w sektorze A: 33,5. Numer startowy: 1. Numer łodzi: 16. Protokół: https://ompzw.pl/files/filesfile/1/file-700.pdf#page=34; protokół sektora: https://ompzw.pl/files/filesfile/1/file-700.pdf#page=28",
+              "cells": [
+                "79",
+                "Jan Frąckiewicz",
+                "Koło 7 Warszawa Ochota II",
+                "A",
+                "33,5",
+                "1",
+                "16",
+                "1",
+                "19,8",
+                "90"
+              ],
+              "sector_points": 33.5,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-700.pdf#page=34"
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy – tura 3 – sektor D",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Koło / klub",
+            "Sektor",
+            "Numer startowy",
+            "Numer podsektora",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szczęsny",
+              "source": "SZCZĘSNY Eryk",
+              "round_key": "T3",
+              "placing": 9,
+              "weight_g": null,
+              "points": 250,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w sektorze: 9. Numer startowy: 33. Numer podsektora: 32. Protokół: https://ompzw.pl/files/filesfile/1/file-700.pdf#page=31",
+              "cells": [
+                "9",
+                "Eryk Szczęsny",
+                "Koło 7 Warszawa Ochota I",
+                "D",
+                "33",
+                "32",
+                "1",
+                "27,5",
+                "250"
+              ],
+              "sector_points": 9,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-700.pdf#page=31"
+            }
+          ]
+        }
+      ]
+    }
   ]
 }
