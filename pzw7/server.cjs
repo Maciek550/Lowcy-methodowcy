@@ -278,6 +278,8 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
   }
   const compactHistoricalTeamCards = new Set([
     ...Object.keys(archiveNext.qualifierFishCounts),
+    'archive-2014-04-05-miedzykolowe-splawik',
+    'archive-2024-11-08-wda-mucha-klub',
     'archive-2014-09-05-zegrze-national-spinning-gpp',
     'archive-2012-05-11-national-spinning-gpp-san',
     'archive-2012-06-09-national-spinning-gpp-dolna-wisla',

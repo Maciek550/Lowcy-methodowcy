@@ -42105,6 +42105,526 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2014-04-05-miedzykolowe-splawik",
+      "event_date": "2014-04-05",
+      "title": "Spławikowy sześciomecz międzykołowy (05.04.2014)",
+      "discipline": "Spławik",
+      "venue": "Nie podano w relacji Koła",
+      "source_url": "https://pzw7.ompzw.pl/artykul/2014-miedzykolowe-splawikowe-05-04-2014-r",
+      "gp": false,
+      "note": "Relacja Koła podaje 6 drużyn i 36 wierszy sektorowych; w czterech nie ma wyniku liczbowego. Zachowano oryginalną pisownię. Nie podano miejsc ogólnych zawodników ani składów drużyn, dlatego nie przypisano indywidualnych wyników do kont. Dwie drużyny Koła 7 zajęły 5. i 6. miejsce.",
+      "open_sections": [
+        {
+          "label": "Klasyfikacja drużynowa – wszystkie koła",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "1",
+                "Koło nr 6 Wola",
+                "16"
+              ],
+              "placing": 1,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "2",
+                "Koło nr 4 Praga Południe",
+                "18"
+              ],
+              "placing": 2,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "3",
+                "Koło nr 13 Legionowo",
+                "18"
+              ],
+              "placing": 3,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "4",
+                "Koło nr 1 Śródmieście",
+                "21"
+              ],
+              "placing": 4,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "5",
+                "Koło nr 7 II dr Ochota",
+                "25"
+              ],
+              "placing": 5,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "6",
+                "Koło nr 7 I dr Ochota",
+                "26"
+              ],
+              "placing": 6,
+              "player_id": null
+            }
+          ],
+          "source_url": "https://pzw7.ompzw.pl/artykul/2014-miedzykolowe-splawikowe-05-04-2014-r"
+        },
+        {
+          "label": "Wyniki indywidualne – wszystkie sektory",
+          "headers": [
+            "Miejsce w sektorze",
+            "Sektor",
+            "Zawodnik",
+            "Wynik ze źródła"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "1",
+                "A",
+                "Kurek Mariusz",
+                "2990"
+              ],
+              "placing": 1,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "2",
+                "A",
+                "Mackiewicz Tomasz",
+                "2670"
+              ],
+              "placing": 2,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "3",
+                "A",
+                "Zieliński Mateusz",
+                "—"
+              ],
+              "placing": 3,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "4",
+                "A",
+                "Grzegorzewski Tomasz",
+                "—"
+              ],
+              "placing": 4,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "5",
+                "A",
+                "Kubicki Roman",
+                "1350"
+              ],
+              "placing": 5,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "6",
+                "A",
+                "Murasicka Sylwia",
+                "1320"
+              ],
+              "placing": 6,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "1",
+                "B",
+                "Fic Paweł",
+                "3230"
+              ],
+              "placing": 1,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "2",
+                "B",
+                "Krzyszycha Andrzej",
+                "3040"
+              ],
+              "placing": 2,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "3",
+                "B",
+                "Pytkowski Piotr",
+                "3010"
+              ],
+              "placing": 3,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "4",
+                "B",
+                "Grzelak Piotr",
+                "1400"
+              ],
+              "placing": 4,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "5",
+                "B",
+                "Maluchnik Wiesław",
+                "1310"
+              ],
+              "placing": 5,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "6",
+                "B",
+                "Szmel Eryk",
+                "250"
+              ],
+              "placing": 6,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "1",
+                "C",
+                "Gutowski Olin",
+                "2600"
+              ],
+              "placing": 1,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "2",
+                "C",
+                "Zimniewicz Piotr",
+                "2590"
+              ],
+              "placing": 2,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "3",
+                "C",
+                "Komar Marek",
+                "2530"
+              ],
+              "placing": 3,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "4",
+                "C",
+                "Kubicki Adrian",
+                "2200"
+              ],
+              "placing": 4,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "5",
+                "C",
+                "Lipski Henryk",
+                "1600"
+              ],
+              "placing": 5,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "6",
+                "C",
+                "Konopka Filip",
+                "1340"
+              ],
+              "placing": 6,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "1",
+                "D",
+                "Owczarczuk Agnieszka",
+                "2460"
+              ],
+              "placing": 1,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "2",
+                "D",
+                "Szubierajski Krzysztof",
+                "1860"
+              ],
+              "placing": 2,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "3",
+                "D",
+                "Rzepczyński Jakub",
+                "1800"
+              ],
+              "placing": 3,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "4",
+                "D",
+                "Wroniewicz Krzysztof",
+                "1690"
+              ],
+              "placing": 4,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "5",
+                "D",
+                "Dorant Andrzej",
+                "1430"
+              ],
+              "placing": 5,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "6",
+                "D",
+                "Dejnacki Maciej",
+                "1320"
+              ],
+              "placing": 6,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "1",
+                "E",
+                "Bogucki Dariusz",
+                "—"
+              ],
+              "placing": 1,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "2",
+                "E",
+                "Zielony Grzegorz",
+                "2540"
+              ],
+              "placing": 2,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "3",
+                "E",
+                "Kąkol Maciej",
+                "—"
+              ],
+              "placing": 3,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "4",
+                "E",
+                "Wroniewcz Krzysztof",
+                "1690"
+              ],
+              "placing": 4,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "5",
+                "E",
+                "Kozak Piotr",
+                "1180"
+              ],
+              "placing": 5,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "6",
+                "E",
+                "Kwiatkowski Tomasz",
+                "1170"
+              ],
+              "placing": 6,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "1",
+                "F",
+                "Podobas Marek",
+                "1720"
+              ],
+              "placing": 1,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "2",
+                "F",
+                "Zieliński Adam",
+                "1130"
+              ],
+              "placing": 2,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "3",
+                "F",
+                "Wilk Paweł",
+                "1120"
+              ],
+              "placing": 3,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "4",
+                "F",
+                "Wycech Jarosław",
+                "970"
+              ],
+              "placing": 4,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "5",
+                "F",
+                "Goszczyński Marek",
+                "900"
+              ],
+              "placing": 5,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "6",
+                "F",
+                "Szczęsny Eryk",
+                "720"
+              ],
+              "placing": 6,
+              "player_id": null
+            }
+          ],
+          "source_url": "https://pzw7.ompzw.pl/artykul/2014-miedzykolowe-splawikowe-05-04-2014-r"
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "archive-2024-11-08-wda-mucha-klub",
+      "event_date": "2024-11-08",
+      "title": "Muchowe GPx Koła nr 7 – Wda (8–11.11.2024)",
+      "discipline": "Mucha",
+      "venue": "Rzeka Wda",
+      "source_url": "https://pzw7.ompzw.pl/news/grand-prix-muchowe-wda",
+      "gp": true,
+      "note": "Opublikowane podium Koła nr 7: trzech z siedmiu startujących. Relacja potwierdza dwie tury, lecz bez osobnych wyników, miejsc lub punktów w turach. Robert Mularczyk złowił 24 lipienie. To odrębna klasyfikacja kołowa w ramach zawodów Okręgu, bez przeliczania historycznego GPx.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – podium Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Lipienie [szt.]"
+          ],
+          "rows": [
+            {
+              "first_name": "Robert",
+              "last_name": "Mularczyk",
+              "source": "Robert Mularczyk",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "24 lipienie w obu turach łącznie.",
+              "cells": [
+                "1",
+                "Robert Mularczyk",
+                "24"
+              ]
+            },
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Jakub Ludwiniak",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "2",
+                "Jakub Ludwiniak",
+                "—"
+              ]
+            },
+            {
+              "first_name": "Uladzimir",
+              "last_name": "Leuchyk",
+              "source": "Uladzimir Leuchyk",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "3",
+                "Uladzimir Leuchyk",
+                "—"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -34,6 +34,8 @@ function apply(db,store,batch=data,batchId=migration,expectedEvents=12,expectedR
     '2013-06-22|Spinning':new Set(['archive-2013-06-22-zegrze-okreg-spinning-mo','archive-2013-06-22-national-spinning-puchar-katowic']),
     '2022-04-09|Spławik':new Set(['archive-2022-04-09-zeranski','archive-2022-04-09-kobialka-okreg-splawik']),
     '2021-06-25|Mucha':new Set(['archive-2021-06-25-national-mucha-mp-juniorzy','archive-2021-06-25-national-mucha-mp-seniorzy']),
+    // Wda: the club's published podium is distinct from the Okręg results.
+    '2024-11-08|Mucha':new Set(['archive-2024-11-08-wda-mucha-klub','archive-2024-11-08-okreg-mucha']),
     '2024-05-30|Mucha':new Set(['archive-2024-05-30-san-mk','archive-2024-05-30-okreg-mucha']),
     '2014-06-21|Mucha':new Set(['archive-2014-06-21-muchowe-mk','archive-2014-06-21-muchowe-okreg-mo']),
     '2016-09-03|Spławik':new Set(['archive-2016-09-03-plock-puchar','archive-2016-09-03-szczesliwickie-dzieci']),
