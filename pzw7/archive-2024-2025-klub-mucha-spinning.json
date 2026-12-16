@@ -17278,6 +17278,246 @@
     ]
   },
   "nationalIceTeamSections": {
+    "archive-2017-10-20-national-morskie-gpp": [
+      {
+        "label": "Tura 1 – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Ryby [szt.]",
+          "Najdłuższa ryba [cm]",
+          "Punkty za ryby",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 1,
+            "player_id": null,
+            "cells": [
+              "1",
+              "Okręg Mazowiecki PZW I",
+              "34",
+              "51,3",
+              "1 816",
+              "16"
+            ]
+          },
+          {
+            "placing": 6,
+            "player_id": null,
+            "cells": [
+              "6",
+              "Okręg Mazowiecki PZW II",
+              "22",
+              "48,0",
+              "1 139",
+              "25"
+            ]
+          },
+          {
+            "placing": 7,
+            "player_id": null,
+            "cells": [
+              "7",
+              "Siódemka Warszawa Ochota",
+              "25",
+              "56,5",
+              "1 313",
+              "26"
+            ]
+          },
+          {
+            "placing": 9,
+            "player_id": null,
+            "cells": [
+              "9",
+              "Okręg Mazowiecki PZW III",
+              "20",
+              "54,5",
+              "1 067",
+              "30"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/taafgr/23391-pliki-3-gppk-zawody-morskie-z-kutrow-gpp-201.pdf#page=6"
+      },
+      {
+        "label": "Tura 2 – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Ryby [szt.]",
+          "Najdłuższa ryba [cm]",
+          "Punkty za ryby",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 1,
+            "player_id": null,
+            "cells": [
+              "1",
+              "Okręg Mazowiecki PZW I",
+              "21",
+              "51,5",
+              "1 119",
+              "15"
+            ]
+          },
+          {
+            "placing": 2,
+            "player_id": null,
+            "cells": [
+              "2",
+              "Okręg Mazowiecki PZW III",
+              "20",
+              "48,2",
+              "1 049",
+              "18"
+            ]
+          },
+          {
+            "placing": 3,
+            "player_id": null,
+            "cells": [
+              "3",
+              "Siódemka Warszawa Ochota",
+              "19",
+              "49,5",
+              "1 005",
+              "18"
+            ]
+          },
+          {
+            "placing": 4,
+            "player_id": null,
+            "cells": [
+              "4",
+              "Okręg Mazowiecki PZW II",
+              "18",
+              "59,5",
+              "992",
+              "20"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/taafgr/23391-pliki-3-gppk-zawody-morskie-z-kutrow-gpp-201.pdf#page=12"
+      },
+      {
+        "label": "Klasyfikacja końcowa – drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Ryby [szt.]",
+          "Najdłuższa ryba [cm]",
+          "Punkty za ryby",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 1,
+            "player_id": null,
+            "cells": [
+              "1",
+              "Okręg Mazowiecki PZW I",
+              "55",
+              "51,5",
+              "2 935",
+              "31"
+            ]
+          },
+          {
+            "placing": 2,
+            "player_id": null,
+            "cells": [
+              "2",
+              "Siódemka Warszawa Ochota",
+              "44",
+              "56,5",
+              "2 318",
+              "44"
+            ]
+          },
+          {
+            "placing": 3,
+            "player_id": null,
+            "cells": [
+              "3",
+              "Okręg Mazowiecki PZW II",
+              "40",
+              "59,5",
+              "2 131",
+              "45"
+            ]
+          },
+          {
+            "placing": 5,
+            "player_id": null,
+            "cells": [
+              "5",
+              "Okręg Mazowiecki PZW III",
+              "40",
+              "54,5",
+              "2 116",
+              "48"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/taafgr/23391-pliki-3-gppk-zawody-morskie-z-kutrow-gpp-201.pdf#page=14"
+      }
+    ],
+    "archive-2019-10-04-national-morskie-gpp": [
+      {
+        "label": "Klasyfikacja końcowa – drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Ryby [szt.]",
+          "Najdłuższa ryba [cm]",
+          "Punkty za ryby",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 5,
+            "player_id": null,
+            "cells": [
+              "5",
+              "Okręg Mazowiecki PZW 1",
+              "26",
+              "53,8",
+              "1 362",
+              "22"
+            ]
+          },
+          {
+            "placing": 15,
+            "player_id": null,
+            "cells": [
+              "15",
+              "Konger 2 Żoliborz",
+              "22",
+              "54,6",
+              "1 169",
+              "31"
+            ]
+          },
+          {
+            "placing": 16,
+            "player_id": null,
+            "cells": [
+              "16",
+              "Okręg Mazowiecki PZW 3",
+              "19",
+              "49,5",
+              "1 003",
+              "33"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/tljyxh/26819-pliki-morze-kutry-2-gpp-2019-wladyslawowo.pdf#page=7"
+      }
+    ],
     "archive-2014-05-16-national-morskie-mp": [
       {
         "label": "Tura 1 – klasyfikacja drużynowa",

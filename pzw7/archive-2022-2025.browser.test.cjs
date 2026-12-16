@@ -1380,6 +1380,13 @@ const sea12=await get('/api/results?event=archive-2012-08-31-national-morskie-gp
 assert.equal(sea12.sections[0].rows[0].placing,3);
 const w19=await get('/api/results?event=archive-2019-10-04-national-morskie-gpp');
 assert.deepEqual(w19.sections[0].rows.map(r=>r.placing),[1,41,50,56]);
+assert.deepEqual(w19.sections.slice(2).map(s=>s.rows.map(r=>r.placing)),[[5,15,16]]);
+const w17=await get('/api/results?event=archive-2017-10-20-national-morskie-gpp');
+assert.deepEqual(w17.sections.map(s=>s.rows.map(r=>r.placing)),[
+ [5,10,12,13,16,40,48],[13,18,22,24,26,44,47],[3,5,12,19,23,26,35],
+ [1,6,7,9],[1,2,3,4],[1,2,3,5]
+]);
+assert(w17.rows.filter(r=>r.round_key!=='overall').every(r=>r.player_id&&r.station&&r.sector_points!==null&&r.weight_g===null));
 const nie17=await get('/api/results?event=archive-2017-05-19-national-spinning-eliminacje');
 assert.deepEqual(nie17.sections.find(s=>s.label.includes('zawodnicy Koła 7')).rows.map(r=>r.placing),[3,38,null]);
 const fly21j=await get('/api/results?event=archive-2021-06-25-national-mucha-mp-juniorzy');
