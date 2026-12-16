@@ -1770,8 +1770,15 @@ const officialSpinningFishCounts={
  'archive-2015-10-01-national-spinning-mp':{T1:0,T2:1,T3:1},
 };
 const san2015CatchId='archive-2015-05-08-national-spinning-gpp';
-const dadaj2014CatchId='archive-2014-06-20-national-spinning-gpp-dadaj';
-const hasOfficialSpinningFishCounts=id=>officialSpinningFishCounts[id]||id===san2015CatchId||id===dadaj2014CatchId;
+const verifiedSpinningFinalFishCounts={
+ 'archive-2014-06-20-national-spinning-gpp-dadaj':{'Jan Frąckiewicz':[7,1],'Remigiusz Tyszkiewicz':[8,6]},
+ 'archive-2015-05-29-national-spinning-elim-elblaga':{'Daniel Sobczak':[5,6],'Jan Frąckiewicz':[5,4]},
+ 'archive-2014-08-16-national-spinning-gpp-slawa':{'Jan Frąckiewicz':[1,1]},
+ 'archive-2014-05-09-national-spinning-gpp-san':{'Jan Frąckiewicz':[1,2]},
+ 'archive-2014-07-04-national-spinning-gpp-mietkow':{'Jan Frąckiewicz':[6,4]},
+ 'archive-2014-09-26-national-spinning-mp-przeczyce-paprocany-dzieckowice':{'Remigiusz Tyszkiewicz':[18,1,3]},
+};
+const hasOfficialSpinningFishCounts=id=>officialSpinningFishCounts[id]||id===san2015CatchId||verifiedSpinningFinalFishCounts[id];
 function withOfficialSpinningFishCounts(event){
  if(event.id===san2015CatchId){
   // The GKS report has a blank count beside NK in the first round.
@@ -1779,25 +1786,25 @@ function withOfficialSpinningFishCounts(event){
    sections:event.sections.map(t=>({...t,headers:[...t.headers,'Ryby [szt.]'],
     rows:t.rows.map(r=>({...r,cells:[...r.cells,r.round_key==='T2'?'7':'—']}))}))};
  }
- if(event.id===dadaj2014CatchId){
+ const finalFish=verifiedSpinningFinalFishCounts[event.id];
+ if(finalFish){
   const assert=require('node:assert/strict');
   const sums=new Map();
-  for(const t of event.sections){
-   const column=t.headers.indexOf('Ryby [szt.]');
-   for(const r of t.rows.filter(r=>r.round_key!=='overall')){
-    const name=r.first_name+' '+r.last_name;
-    const value=r.cells[column];
-    assert(/^[1-9]\d*$/.test(value));
-    sums.set(name,(sums.get(name)??0)+Number(value));
+  for(const [name,counts] of Object.entries(finalFish)){
+   for(const [i,count] of counts.entries()){
+    const section=event.sections.find(t=>t.rows.some(r=>r.round_key==='T'+(i+1)));
+    const row=section.rows.find(r=>r.first_name+' '+r.last_name===name);
+    assert.equal(row.cells[section.headers.indexOf('Ryby [szt.]')],String(count),event.id+' '+name);
    }
+   sums.set(name,counts.reduce((sum,n)=>sum+n,0));
   }
-  assert.deepEqual(Object.fromEntries(sums),{'Jan Frąckiewicz':8,'Remigiusz Tyszkiewicz':14});
   return {...event,note:event.note+' W finale pokazano sumy liczby ryb z obu protokołów turowych.',
    sections:event.sections.map(t=>({...t,rows:t.rows.map(r=>{
-    if(r.round_key!=='overall')return r;
+    const name=r.first_name+' '+r.last_name;
+    if(r.round_key!=='overall'||!sums.has(name))return r;
     const cells=[...r.cells],i=t.headers.indexOf('Ryby [szt.]');
     assert.equal(cells[i],'');
-    cells[i]=String(sums.get(r.first_name+' '+r.last_name));
+    cells[i]=String(sums.get(name));
     return {...r,cells};
    })}))};
  }

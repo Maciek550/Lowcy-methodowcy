@@ -1096,6 +1096,17 @@ for(const [id,ranks,points] of [
 const dadajCatch2014=await get('/api/results?event=archive-2014-06-20-national-spinning-gpp-dadaj');
 const dadajFinal2014=dadajCatch2014.sections.find(t=>t.label==='Klasyfikacja końcowa – wyniki Koła nr 7');
 assert.deepEqual(dadajFinal2014.rows.map(r=>[r.placing,r.cells[dadajFinal2014.headers.indexOf('Ryby [szt.]')]]),[[5,'14'],[25,'8']]);
+for(const [id,expected] of [
+ ['archive-2015-05-29-national-spinning-elim-elblaga',[[12,'11'],[33,'9'],[58,'']]],
+ ['archive-2014-08-16-national-spinning-gpp-slawa',[[58,'2'],[91,'']]],
+ ['archive-2014-05-09-national-spinning-gpp-san',[[82,'3'],[94,'']]],
+ ['archive-2014-07-04-national-spinning-gpp-mietkow',[[61,''],[96,'10']]],
+ ['archive-2014-09-26-national-spinning-mp-przeczyce-paprocany-dzieckowice',[[77,'22'],[131,'']]],
+]){
+ const v=await get('/api/results?event='+id);
+ const t=v.sections.find(t=>t.label.startsWith('Klasyfikacja końcowa – wyniki'));
+ assert.deepEqual(t.rows.map(r=>[r.placing,r.cells[t.headers.indexOf('Ryby [szt.]')]]),expected);
+}
 const earlySpin=source.events.filter(e=>e.id.startsWith('archive-2014-')||e.id.startsWith('archive-2015-')).filter(e=>e.id.includes('national-spinning')&&e.sections.some(s=>s.headers.includes('Numer startowy'))&&e.id!=='archive-2014-09-05-zegrze-national-spinning-gpp');
 assert.equal(earlySpin.length,17);
 let earlyBib=0,earlyPositions=0;
