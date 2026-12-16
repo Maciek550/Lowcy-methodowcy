@@ -689,6 +689,792 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2019-10-04-national-mucha-mp",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/dst5o7/26815-pliki-mucha-seniorzy-mp-2019-slupsk.pdf",
+      "note": "Wyciągi z dwóch protokołów; źródło juniorów: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/p8rwmf/26815-pliki-mucha-juniorzy-mp-2019-slupsk.pdf. Przynależność do Koła 7 w tym sezonie dokumentuje relacja OMPZW: https://ompzw.pl/files/filesfile/1/file-5504.pdf#page=4. Innych uczestników nie przeniesiono. NK oznacza niesklasyfikowanie w danej turze. Dołączono osobne klasyfikacje tur: miejsca indywidualne, punkty sektorowe, statystyki połowu i klasyfikację drużyny Okręgu Mazowieckiego. Nie zmieniono wyników końcowych seniorów ani juniorów.",
+      "verifiedResultSourceRefs": true,
+      "includeVerifiedSectorPoints": true,
+      "verifiedRoundPlacementCorrections": [
+        {
+          "first_name": "Marek",
+          "last_name": "Krawiecki",
+          "round_key": "T1",
+          "previous": 39,
+          "verified": 115
+        },
+        {
+          "first_name": "Marek",
+          "last_name": "Krawiecki",
+          "round_key": "T3",
+          "previous": 32,
+          "verified": 96
+        }
+      ],
+      "sections": [
+        {
+          "label": "Seniorzy – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Marek KRAWIECKI",
+              "round_key": "overall",
+              "placing": 145,
+              "weight_g": null,
+              "points": 3910,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "145",
+                "Marek Krawiecki",
+                "3910",
+                "125",
+                "32"
+              ],
+              "sector_points": 125
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – tura 1",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Stanowisko",
+            "Miejsce w sektorze",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby punktowane"
+          ],
+          "rows": [
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Marek KRAWIECKI",
+              "round_key": "T1",
+              "placing": 115,
+              "weight_g": null,
+              "points": 2850,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 115. Miejsce w sektorze: 39. Protokół: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/dst5o7/26815-pliki-mucha-seniorzy-mp-2019-slupsk.pdf#page=9",
+              "cells": [
+                "115",
+                "Marek Krawiecki",
+                "C 29",
+                "39",
+                "2850",
+                "39",
+                "28,2",
+                "3"
+              ],
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/dst5o7/26815-pliki-mucha-seniorzy-mp-2019-slupsk.pdf#page=9",
+              "sector_points": 39
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – tura 2",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Stanowisko",
+            "Miejsce w sektorze",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby punktowane"
+          ],
+          "rows": [
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Marek KRAWIECKI",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "NK w protokole całej tury; zachowano punkty sektorowe. Protokół: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/dst5o7/26815-pliki-mucha-seniorzy-mp-2019-slupsk.pdf#page=23",
+              "cells": [
+                "NK",
+                "Marek Krawiecki",
+                "A 17",
+                "NK",
+                "0",
+                "54",
+                "—",
+                "0"
+              ],
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/dst5o7/26815-pliki-mucha-seniorzy-mp-2019-slupsk.pdf#page=23",
+              "sector_points": 54
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – tura 3",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Stanowisko",
+            "Miejsce w sektorze",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby punktowane"
+          ],
+          "rows": [
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Marek KRAWIECKI",
+              "round_key": "T3",
+              "placing": 96,
+              "weight_g": null,
+              "points": 1060,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 96. Miejsce w sektorze: 32. Protokół: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/dst5o7/26815-pliki-mucha-seniorzy-mp-2019-slupsk.pdf#page=35",
+              "cells": [
+                "96",
+                "Marek Krawiecki",
+                "B 39",
+                "32",
+                "1060",
+                "32",
+                "32",
+                "1"
+              ],
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/dst5o7/26815-pliki-mucha-seniorzy-mp-2019-slupsk.pdf#page=35",
+              "sector_points": 32
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Łukasz",
+              "last_name": "Lawrence",
+              "source": "Łukasz LAWRENCE",
+              "round_key": "overall",
+              "placing": 18,
+              "weight_g": null,
+              "points": 12830,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "18",
+                "Łukasz Lawrence",
+                "12830",
+                "48",
+                "37"
+              ],
+              "sector_points": 48,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/p8rwmf/26815-pliki-mucha-juniorzy-mp-2019-slupsk.pdf#page=4"
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy – tura 1",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Stanowisko",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby punktowane"
+          ],
+          "rows": [
+            {
+              "first_name": "Łukasz",
+              "last_name": "Lawrence",
+              "source": "Łukasz LAWRENCE",
+              "round_key": "T1",
+              "placing": 16,
+              "weight_g": null,
+              "points": 5430,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 16. Miejsce w sektorze: 16. Protokół: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/p8rwmf/26815-pliki-mucha-juniorzy-mp-2019-slupsk.pdf#page=1",
+              "cells": [
+                "16",
+                "Łukasz Lawrence",
+                "A 11",
+                "5430",
+                "16",
+                "35,2",
+                "6"
+              ],
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/p8rwmf/26815-pliki-mucha-juniorzy-mp-2019-slupsk.pdf#page=1",
+              "sector_points": 16
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy – tura 2",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Stanowisko",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby punktowane"
+          ],
+          "rows": [
+            {
+              "first_name": "Łukasz",
+              "last_name": "Lawrence",
+              "source": "Łukasz LAWRENCE",
+              "round_key": "T2",
+              "placing": 16,
+              "weight_g": null,
+              "points": 4400,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 16. Miejsce w sektorze: 16. Protokół: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/p8rwmf/26815-pliki-mucha-juniorzy-mp-2019-slupsk.pdf#page=2",
+              "cells": [
+                "16",
+                "Łukasz Lawrence",
+                "A 17",
+                "4400",
+                "16",
+                "29,3",
+                "5"
+              ],
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/p8rwmf/26815-pliki-mucha-juniorzy-mp-2019-slupsk.pdf#page=2",
+              "sector_points": 16
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy – tura 3",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Stanowisko",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby punktowane"
+          ],
+          "rows": [
+            {
+              "first_name": "Łukasz",
+              "last_name": "Lawrence",
+              "source": "Łukasz LAWRENCE",
+              "round_key": "T3",
+              "placing": 16,
+              "weight_g": null,
+              "points": 3000,
+              "point_label": "Punkty za ryby",
+              "note": "Miejsce w całej turze: 16. Miejsce w sektorze: 16. Protokół: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/p8rwmf/26815-pliki-mucha-juniorzy-mp-2019-slupsk.pdf#page=3",
+              "cells": [
+                "16",
+                "Łukasz Lawrence",
+                "A 4",
+                "3000",
+                "16",
+                "37",
+                "3"
+              ],
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/p8rwmf/26815-pliki-mucha-juniorzy-mp-2019-slupsk.pdf#page=3",
+              "sector_points": 16
+            }
+          ]
+        }
+      ],
+      "supplemental_sections": [
+        {
+          "label": "Seniorzy – klasyfikacja drużynowa Okręgu Mazowieckiego",
+          "headers": [
+            "Etap",
+            "Miejsce",
+            "Drużyna",
+            "Pkt za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "placing": 36,
+              "player_id": null,
+              "cells": [
+                "Tura I",
+                "36",
+                "Okręg Mazowiecki PZW",
+                "10640",
+                "107,5"
+              ],
+              "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/dst5o7/26815-pliki-mucha-seniorzy-mp-2019-slupsk.pdf#page=12"
+            },
+            {
+              "placing": 44,
+              "player_id": null,
+              "cells": [
+                "Tura II",
+                "44",
+                "Okręg Mazowiecki PZW",
+                "2580",
+                "138"
+              ],
+              "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/dst5o7/26815-pliki-mucha-seniorzy-mp-2019-slupsk.pdf#page=26"
+            },
+            {
+              "placing": 35,
+              "player_id": null,
+              "cells": [
+                "Tura III",
+                "35",
+                "Okręg Mazowiecki PZW",
+                "3820",
+                "112"
+              ],
+              "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/dst5o7/26815-pliki-mucha-seniorzy-mp-2019-slupsk.pdf#page=38"
+            },
+            {
+              "placing": 43,
+              "player_id": null,
+              "cells": [
+                "Finał",
+                "43",
+                "Okręg Mazowiecki PZW",
+                "17040",
+                "357,5"
+              ],
+              "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/dst5o7/26815-pliki-mucha-seniorzy-mp-2019-slupsk.pdf#page=48"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2015-10-09-national-mucha-mp-seniorzy",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/5opete/19744-pliki-muchowe-mistrzostwa-polski-seniorow.pdf",
+      "note": "Odrębne miejsca ogólne i sektorowe z protokołów. Skład Okręgu Mazowieckiego nie jest klasyfikacją drużynową samego Koła 7. Brak pomiaru długości w I i II turze pozostawiono bez uzupełniania. Koło nr 7 Warszawa Ochota w tym sezonie potwierdza trzecie miejsce w Mistrzostwach Okręgu w oficjalnym sprawozdaniu: https://ompzw.pl/files/filesfile/1/file-3642.pdf#page=59. Na MP wystąpił w barwach Okręgu Mazowieckiego. Dołączono wynik drużyny Okręgu Mazowieckiego z Jakubem Ludwiniakiem w składzie. Miejsca i punkty indywidualne pozostają bez zmian. W III turze protokół końcowy podaje punkty drużyny, ale nie jej odrębne miejsce w tej turze.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – reprezentant Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Suma miejsc w sektorach",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Jakub LUDWINIAK",
+              "round_key": "overall",
+              "placing": 136,
+              "weight_g": null,
+              "points": 3120,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "136",
+                "Jakub Ludwiniak",
+                "3120",
+                "122,0",
+                "31,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – reprezentant Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Stanowisko",
+            "Miejsce w sektorze",
+            "Punkty za ryby",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Jakub LUDWINIAK",
+              "round_key": "T1",
+              "placing": 111,
+              "weight_g": null,
+              "points": 1800,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "111",
+                "Jakub Ludwiniak",
+                "A-41",
+                "37,5",
+                "1800",
+                "—",
+                "6"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – reprezentant Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Stanowisko",
+            "Miejsce w sektorze",
+            "Punkty za ryby",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Jakub LUDWINIAK",
+              "round_key": "T2",
+              "placing": 118,
+              "weight_g": null,
+              "points": 600,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "118",
+                "Jakub Ludwiniak",
+                "B-24",
+                "40,5",
+                "600",
+                "—",
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 3 – reprezentant Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Stanowisko",
+            "Miejsce w sektorze",
+            "Punkty za ryby",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Jakub LUDWINIAK",
+              "round_key": "T3",
+              "placing": 131,
+              "weight_g": null,
+              "points": 720,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "131",
+                "Jakub Ludwiniak",
+                "C-10",
+                "44,0",
+                "720",
+                "31,0",
+                "1"
+              ]
+            }
+          ]
+        }
+      ],
+      "supplemental_sections": [
+        {
+          "label": "Klasyfikacja drużynowa – Okręg Mazowiecki PZW",
+          "headers": [
+            "Etap",
+            "Miejsce",
+            "Drużyna",
+            "Pkt za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "placing": 33,
+              "player_id": null,
+              "cells": [
+                "Tura I",
+                "33",
+                "Okręg Mazowiecki PZW (skład z Jakubem Ludwiniakiem)",
+                "4960",
+                "106,5"
+              ],
+              "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/5opete/19744-pliki-muchowe-mistrzostwa-polski-seniorow.pdf#page=11"
+            },
+            {
+              "placing": 42,
+              "player_id": null,
+              "cells": [
+                "Tura II",
+                "42",
+                "Okręg Mazowiecki PZW (skład z Jakubem Ludwiniakiem)",
+                "3600",
+                "114,5"
+              ],
+              "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/5opete/19744-pliki-muchowe-mistrzostwa-polski-seniorow.pdf#page=24"
+            },
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "Tura III",
+                "—",
+                "Okręg Mazowiecki PZW (skład z Jakubem Ludwiniakiem)",
+                "1740",
+                "135,5"
+              ],
+              "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/5opete/19744-pliki-muchowe-mistrzostwa-polski-seniorow.pdf#page=56"
+            },
+            {
+              "placing": 40,
+              "player_id": null,
+              "cells": [
+                "Po II turach",
+                "40",
+                "Okręg Mazowiecki PZW (skład z Jakubem Ludwiniakiem)",
+                "8560",
+                "221"
+              ],
+              "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/5opete/19744-pliki-muchowe-mistrzostwa-polski-seniorow.pdf#page=35"
+            },
+            {
+              "placing": 48,
+              "player_id": null,
+              "cells": [
+                "Finał",
+                "48",
+                "Okręg Mazowiecki PZW (skład z Jakubem Ludwiniakiem)",
+                "10300",
+                "356,5"
+              ],
+              "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/5opete/19744-pliki-muchowe-mistrzostwa-polski-seniorow.pdf#page=56"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2017-08-25-national-mucha-mp-seniorzy",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/r3p1fc/23387-pliki-mps-41-muchowe-mistrzostwa-polski-seni.pdf",
+      "note": "Miejsca ogólne tur i punkty sektorowe pochodzą z odrębnych kolumn protokołu. Zachowano 44,5 punktu sektorowego w II turze. Przynależność Jakuba Ludwiniaka do Koła 7 w 2017 r. potwierdza relacja o MO: https://ompzw.pl/files/filesfile/1/file-3718.pdf#page=8. Dołączono wynik drużyny Okręgu Mazowieckiego z Jakubem Ludwiniakiem w składzie. Miejsca i punkty indywidualne pozostają bez zmian.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – reprezentant Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Suma miejsc w sektorach",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Jakub LUDWINIAK",
+              "round_key": "overall",
+              "placing": 134,
+              "weight_g": null,
+              "points": 3500,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "134",
+                "Jakub Ludwiniak",
+                "3500",
+                "120,5",
+                "44,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – reprezentant Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Stanowisko",
+            "Punkty sektorowe",
+            "Punkty za ryby",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Jakub LUDWINIAK",
+              "round_key": "T1",
+              "placing": 127,
+              "weight_g": null,
+              "points": 1380,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "127",
+                "Jakub Ludwiniak",
+                "A-46",
+                "43",
+                "1380",
+                "29,1",
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – reprezentant Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Stanowisko",
+            "Punkty sektorowe",
+            "Punkty za ryby",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Jakub LUDWINIAK",
+              "round_key": "T2",
+              "placing": 132,
+              "weight_g": null,
+              "points": 620,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "132",
+                "Jakub Ludwiniak",
+                "B-34",
+                "44,5",
+                "620",
+                "25,3",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 3 – reprezentant Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Stanowisko",
+            "Punkty sektorowe",
+            "Punkty za ryby",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Jakub LUDWINIAK",
+              "round_key": "T3",
+              "placing": 98,
+              "weight_g": null,
+              "points": 1500,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "98",
+                "Jakub Ludwiniak",
+                "C-17",
+                "33",
+                "1500",
+                "44,0",
+                "2"
+              ]
+            }
+          ]
+        }
+      ],
+      "supplemental_sections": [
+        {
+          "label": "Klasyfikacja drużynowa – Okręg Mazowiecki PZW",
+          "headers": [
+            "Etap",
+            "Miejsce",
+            "Drużyna",
+            "Pkt za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "placing": 42,
+              "player_id": null,
+              "cells": [
+                "Tura I",
+                "42",
+                "Okręg Mazowiecki PZW (skład z Jakubem Ludwiniakiem)",
+                "4040",
+                "113"
+              ],
+              "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/r3p1fc/23387-pliki-mps-41-muchowe-mistrzostwa-polski-seni.pdf#page=13"
+            },
+            {
+              "placing": 35,
+              "player_id": null,
+              "cells": [
+                "Tura II",
+                "35",
+                "Okręg Mazowiecki PZW (skład z Jakubem Ludwiniakiem)",
+                "5140",
+                "105,5"
+              ],
+              "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/r3p1fc/23387-pliki-mps-41-muchowe-mistrzostwa-polski-seni.pdf#page=25"
+            },
+            {
+              "placing": 36,
+              "player_id": null,
+              "cells": [
+                "Tura III",
+                "36",
+                "Okręg Mazowiecki PZW (skład z Jakubem Ludwiniakiem)",
+                "3180",
+                "103"
+              ],
+              "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/r3p1fc/23387-pliki-mps-41-muchowe-mistrzostwa-polski-seni.pdf#page=38"
+            },
+            {
+              "placing": 43,
+              "player_id": null,
+              "cells": [
+                "Finał",
+                "43",
+                "Okręg Mazowiecki PZW (skład z Jakubem Ludwiniakiem)",
+                "12360",
+                "321,5"
+              ],
+              "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/r3p1fc/23387-pliki-mps-41-muchowe-mistrzostwa-polski-seni.pdf#page=48"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

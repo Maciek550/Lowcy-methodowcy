@@ -609,6 +609,30 @@ for (const [date,ranks,totals] of [
  assert.deepEqual(v.rows.map(r=>r.sector_points),[127,37,45,45]);
  assert.equal(v.rows.length,4);assert(v.rows.every(r=>r.player_id&&r.weight_g===null));
 }
+{
+ const v=await get('/api/results?event=archive-2019-10-04-national-mucha-mp');
+ assert.deepEqual([v.event.scope,v.event.event_date,v.event.venue,v.event.gp],['national','2019-10-04','Rzeka Łupawa',0]);
+ assert.deepEqual(v.sections.map(s=>s.rows.map(r=>r.placing)),[[145],[115],[null],[96],[18],[16],[16],[16],[36,44,35,43]]);
+ assert.deepEqual(v.sections.slice(1,4).map(s=>s.rows[0].cells.slice(2)),[
+  ['C 29','39','2850','39','28,2','3'],['A 17','NK','0','54','—','0'],['B 39','32','1060','32','32','1']]);
+ assert.deepEqual(v.sections.slice(5,8).map(s=>s.rows[0].cells.at(-1)),['6','5','3']);
+ assert.deepEqual(v.sections[8].rows.map(r=>r.cells.slice(3)),[['10640','107,5'],['2580','138'],['3820','112'],['17040','357,5']]);
+ assert(v.sections[8].rows.every(r=>r.player_id===null));
+ assert.deepEqual(v.rows.filter(r=>r.last_name==='Krawiecki').map(r=>r.sector_points),[125,39,54,32]);
+ assert.deepEqual(v.rows.filter(r=>r.last_name==='Lawrence').map(r=>r.sector_points),[48,16,16,16]);
+ assert.equal(v.rows.length,8);assert(v.rows.every(r=>r.player_id&&r.weight_g===null));
+}
+for(const [date,id,places,ranks,scores] of [
+ ['2015-10-09','archive-2015-10-09-national-mucha-mp-seniorzy',[136,111,118,131],[33,42,null,40,48],[['4960','106,5'],['3600','114,5'],['1740','135,5'],['8560','221'],['10300','356,5']]],
+ ['2017-08-25','archive-2017-08-25-national-mucha-mp-seniorzy',[134,127,132,98],[42,35,36,43],[['4040','113'],['5140','105,5'],['3180','103'],['12360','321,5']]]
+]){
+ const v=await get('/api/results?event='+id);
+ assert.deepEqual([v.event.scope,v.event.event_date,v.event.gp],['national',date,0]);
+ assert.deepEqual(v.rows.map(r=>r.placing),places);assert.equal(v.sections.length,5);
+ assert.deepEqual(v.sections[4].rows.map(r=>r.placing),ranks);
+ assert.deepEqual(v.sections[4].rows.map(r=>r.cells.slice(3)),scores);
+ assert(v.sections[4].rows.every(r=>r.player_id===null));
+}
 const zegrzeMp26=await get('/api/results?event=archive-2026-10-01-national-spinning-mp');
 assert.equal(zegrzeMp26.event.scope,'national');assert.equal(zegrzeMp26.event.gp,0);
 assert.deepEqual(zegrzeMp26.sections.map(s=>s.rows.map(r=>r.placing)),[[12,12],[15,15],[30,30],[8,8]]);
