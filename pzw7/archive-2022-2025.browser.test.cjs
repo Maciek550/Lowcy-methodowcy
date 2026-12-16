@@ -647,6 +647,18 @@ for(const [date,individual,team] of [
  assert(teamRows.every(r=>r.player_id===null));
  if(date.startsWith('2023'))assert.equal(teamRows[1].cells[1],'NK');
 }
+for(const [id,individual,team] of [
+ ['archive-2023-05-26-national-mucha-eliminacje-dynow',[[33,38],[null,null],[9,null],[24,null]],[[null,'—','45'],[9,'1760','33'],[6,'3970','26'],[11,'1760','78'],[11,'5730','104']]],
+ ['archive-2023-07-07-national-mucha-eliminacje-raba',[[15,42],[5,null],[35,null],[14,18]],[[3,'8030','21'],[9,'4570','34'],[1,'8050','12'],[5,'12600','55'],[3,'20650','67']]],
+ ['archive-2023-national-mucha-eliminacje-2024-klasyfikacja',[[29,40]],[[11,'5730','104'],[3,'20650','67'],[7,'26380','171']]]
+]){
+ const v=await get('/api/results?event='+id);
+ assert.deepEqual(v.sections.slice(0,-1).map(s=>s.rows.map(r=>r.placing)),individual);
+ const t=v.sections.at(-1).rows;
+ assert.deepEqual(t.map(r=>[r.placing,...r.cells.slice(3)]),team);
+ assert(t.every(r=>r.player_id===null));
+ assert(!v.rows.some(r=>r.last_name==='Zając'));
+}
 const zegrzeMp26=await get('/api/results?event=archive-2026-10-01-national-spinning-mp');
 assert.equal(zegrzeMp26.event.scope,'national');assert.equal(zegrzeMp26.event.gp,0);
 assert.deepEqual(zegrzeMp26.sections.map(s=>s.rows.map(r=>r.placing)),[[12,12],[15,15],[30,30],[8,8]]);

@@ -3044,6 +3044,693 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2023-05-26-national-mucha-eliminacje-dynow",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/4pzl1f/31004-pliki-dynow-eliminacyjne-zawody-muchowe-gpp-.pdf",
+      "note": "Oryginalna klasyfikacja indywidualna w trzech turach; NK pozostaje NK, bez zamiany punktów sektorowych na miejsca. Przynależność do Koła nr 7 w tym samym sezonie potwierdzają imienne protokoły OMPZW: https://ompzw.pl/files/filesfile/1/file-7434.pdf oraz https://ompzw.pl/files/filesfile/1/file-7561.pdf. W protokole krajowym zawodnicy występują w barwach Okręgu Mazowieckiego. Dołączono wynik drużyny Okręgu Mazowieckiego. Startowali w niej Jakub Ludwiniak, Marek Krawiecki oraz Grzegorz Zając z Koła 23 Zielonka (protokół MO: https://ompzw.pl/files/filesfile/1/file-7434.pdf#page=1).",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – reprezentanci Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Suma punktów sektorowych",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "KRAWIECKI Marek",
+              "round_key": "overall",
+              "placing": 33,
+              "weight_g": null,
+              "points": 1760,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "33",
+                "Marek Krawiecki",
+                "1760",
+                "33",
+                "25,8"
+              ]
+            },
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "LUDWINIAK Jakub",
+              "round_key": "overall",
+              "placing": 38,
+              "weight_g": null,
+              "points": 880,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "38",
+                "Jakub Ludwiniak",
+                "880",
+                "38",
+                "25,5"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – reprezentanci Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Stanowisko",
+            "Punkty sektorowe",
+            "Punkty za ryby",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "KRAWIECKI Marek",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "NK: nieklasyfikowany w turze.",
+              "cells": [
+                "NK",
+                "Marek Krawiecki",
+                "C-12",
+                "15",
+                "0",
+                "—",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "LUDWINIAK Jakub",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "NK: nieklasyfikowany w turze.",
+              "cells": [
+                "NK",
+                "Jakub Ludwiniak",
+                "B-5",
+                "15",
+                "0",
+                "—",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – reprezentanci Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Stanowisko",
+            "Punkty sektorowe",
+            "Punkty za ryby",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "KRAWIECKI Marek",
+              "round_key": "T2",
+              "placing": 9,
+              "weight_g": null,
+              "points": 1760,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "9",
+                "Marek Krawiecki",
+                "A-2",
+                "3",
+                "1760",
+                "25,8",
+                "2"
+              ]
+            },
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "LUDWINIAK Jakub",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "NK: nieklasyfikowany w turze.",
+              "cells": [
+                "NK",
+                "Jakub Ludwiniak",
+                "C-3",
+                "15",
+                "0",
+                "—",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 3 – reprezentanci Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Stanowisko",
+            "Punkty sektorowe",
+            "Punkty za ryby",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "LUDWINIAK Jakub",
+              "round_key": "T3",
+              "placing": 24,
+              "weight_g": null,
+              "points": 880,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "24",
+                "Jakub Ludwiniak",
+                "A-9",
+                "8",
+                "880",
+                "25,5",
+                "1"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "KRAWIECKI Marek",
+              "round_key": "T3",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "NK: nieklasyfikowany w turze.",
+              "cells": [
+                "NK",
+                "Marek Krawiecki",
+                "B-1",
+                "15",
+                "0",
+                "—",
+                "0"
+              ]
+            }
+          ]
+        }
+      ],
+      "supplemental_sections": [
+        {
+          "label": "Klasyfikacja drużynowa – Okręg Mazowiecki PZW",
+          "headers": [
+            "Etap",
+            "Miejsce",
+            "Drużyna",
+            "Pkt za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "Tura I",
+                "NK",
+                "PZW Mazowiecki (Jakub Ludwiniak i Marek Krawiecki w składzie)",
+                "—",
+                "45"
+              ],
+              "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/4pzl1f/31004-pliki-dynow-eliminacyjne-zawody-muchowe-gpp-.pdf#page=7"
+            },
+            {
+              "placing": 9,
+              "player_id": null,
+              "cells": [
+                "Tura II",
+                "9",
+                "PZW Mazowiecki (Jakub Ludwiniak i Marek Krawiecki w składzie)",
+                "1760",
+                "33"
+              ],
+              "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/4pzl1f/31004-pliki-dynow-eliminacyjne-zawody-muchowe-gpp-.pdf#page=14"
+            },
+            {
+              "placing": 6,
+              "player_id": null,
+              "cells": [
+                "Tura III",
+                "6",
+                "PZW Mazowiecki (Jakub Ludwiniak i Marek Krawiecki w składzie)",
+                "3970",
+                "26"
+              ],
+              "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/4pzl1f/31004-pliki-dynow-eliminacyjne-zawody-muchowe-gpp-.pdf#page=24"
+            },
+            {
+              "placing": 11,
+              "player_id": null,
+              "cells": [
+                "Po II turach",
+                "11",
+                "PZW Mazowiecki (Jakub Ludwiniak i Marek Krawiecki w składzie)",
+                "1760",
+                "78"
+              ],
+              "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/4pzl1f/31004-pliki-dynow-eliminacyjne-zawody-muchowe-gpp-.pdf#page=17"
+            },
+            {
+              "placing": 11,
+              "player_id": null,
+              "cells": [
+                "Finał",
+                "11",
+                "PZW Mazowiecki (Jakub Ludwiniak i Marek Krawiecki w składzie)",
+                "5730",
+                "104"
+              ],
+              "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/4pzl1f/31004-pliki-dynow-eliminacyjne-zawody-muchowe-gpp-.pdf#page=27"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2023-07-07-national-mucha-eliminacje-raba",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/yrnxrg/31151-pliki-eliminacyjne-zawody-muchowe-do-gpp-202.pdf",
+      "note": "Oryginalna klasyfikacja indywidualna w trzech turach; NK pozostaje NK, bez zamiany punktów sektorowych na miejsca. Przynależność do Koła nr 7 w tym samym sezonie potwierdzają imienne protokoły OMPZW: https://ompzw.pl/files/filesfile/1/file-7434.pdf oraz https://ompzw.pl/files/filesfile/1/file-7561.pdf. W protokole krajowym zawodnicy występują w barwach Okręgu Mazowieckiego. Dołączono wynik drużyny Okręgu Mazowieckiego. Startowali w niej Jakub Ludwiniak, Marek Krawiecki oraz Grzegorz Zając z Koła 23 Zielonka (protokół MO: https://ompzw.pl/files/filesfile/1/file-7434.pdf#page=1).",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – reprezentanci Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Suma punktów sektorowych",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "LUDWINIAK Jakub",
+              "round_key": "overall",
+              "placing": 15,
+              "weight_g": null,
+              "points": 7540,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "15",
+                "Jakub Ludwiniak",
+                "7540",
+                "21",
+                "46,8"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "KRAWIECKI Marek",
+              "round_key": "overall",
+              "placing": 42,
+              "weight_g": null,
+              "points": 1630,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "42",
+                "Marek Krawiecki",
+                "1630",
+                "38",
+                "50,1"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – reprezentanci Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Stanowisko",
+            "Punkty sektorowe",
+            "Punkty za ryby",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "LUDWINIAK Jakub",
+              "round_key": "T1",
+              "placing": 5,
+              "weight_g": null,
+              "points": 4120,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "5",
+                "Jakub Ludwiniak",
+                "B-2",
+                "2",
+                "4120",
+                "33,0",
+                "4"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "KRAWIECKI Marek",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "NK: nieklasyfikowany w turze.",
+              "cells": [
+                "NK",
+                "Marek Krawiecki",
+                "C-14",
+                "16",
+                "0",
+                "—",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – reprezentanci Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Stanowisko",
+            "Punkty sektorowe",
+            "Punkty za ryby",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "LUDWINIAK Jakub",
+              "round_key": "T2",
+              "placing": 35,
+              "weight_g": null,
+              "points": 880,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "35",
+                "Jakub Ludwiniak",
+                "C-9",
+                "14",
+                "880",
+                "26,0",
+                "1"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "KRAWIECKI Marek",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "NK: nieklasyfikowany w turze.",
+              "cells": [
+                "NK",
+                "Marek Krawiecki",
+                "A-4",
+                "16",
+                "0",
+                "—",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 3 – reprezentanci Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Stanowisko",
+            "Punkty sektorowe",
+            "Punkty za ryby",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "LUDWINIAK Jakub",
+              "round_key": "T3",
+              "placing": 14,
+              "weight_g": null,
+              "points": 2540,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "14",
+                "Jakub Ludwiniak",
+                "A-8",
+                "5",
+                "2540",
+                "46,8",
+                "2"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "KRAWIECKI Marek",
+              "round_key": "T3",
+              "placing": 18,
+              "weight_g": null,
+              "points": 1630,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "18",
+                "Marek Krawiecki",
+                "B-11",
+                "6",
+                "1630",
+                "50,1",
+                "1"
+              ]
+            }
+          ]
+        }
+      ],
+      "supplemental_sections": [
+        {
+          "label": "Klasyfikacja drużynowa – Okręg Mazowiecki PZW",
+          "headers": [
+            "Etap",
+            "Miejsce",
+            "Drużyna",
+            "Pkt za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "placing": 3,
+              "player_id": null,
+              "cells": [
+                "Tura I",
+                "3",
+                "PZW Mazowiecki (Jakub Ludwiniak i Marek Krawiecki w składzie)",
+                "8030",
+                "21"
+              ],
+              "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/yrnxrg/31151-pliki-eliminacyjne-zawody-muchowe-do-gpp-202.pdf#page=7"
+            },
+            {
+              "placing": 9,
+              "player_id": null,
+              "cells": [
+                "Tura II",
+                "9",
+                "PZW Mazowiecki (Jakub Ludwiniak i Marek Krawiecki w składzie)",
+                "4570",
+                "34"
+              ],
+              "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/yrnxrg/31151-pliki-eliminacyjne-zawody-muchowe-do-gpp-202.pdf#page=14"
+            },
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "Tura III",
+                "1",
+                "PZW Mazowiecki (Jakub Ludwiniak i Marek Krawiecki w składzie)",
+                "8050",
+                "12"
+              ],
+              "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/yrnxrg/31151-pliki-eliminacyjne-zawody-muchowe-do-gpp-202.pdf#page=24"
+            },
+            {
+              "placing": 5,
+              "player_id": null,
+              "cells": [
+                "Po II turach",
+                "5",
+                "PZW Mazowiecki (Jakub Ludwiniak i Marek Krawiecki w składzie)",
+                "12600",
+                "55"
+              ],
+              "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/yrnxrg/31151-pliki-eliminacyjne-zawody-muchowe-do-gpp-202.pdf#page=17"
+            },
+            {
+              "placing": 3,
+              "player_id": null,
+              "cells": [
+                "Finał",
+                "3",
+                "PZW Mazowiecki (Jakub Ludwiniak i Marek Krawiecki w składzie)",
+                "20650",
+                "67"
+              ],
+              "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/yrnxrg/31151-pliki-eliminacyjne-zawody-muchowe-do-gpp-202.pdf#page=27"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2023-national-mucha-eliminacje-2024-klasyfikacja",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/phvh2i/31151-pliki-klasyfikacja-muchowa-eliminacji-gpp.pdf",
+      "note": "Opublikowana klasyfikacja po dwóch zawodach, nie odrębne miejsca w zawodach. Nie przeliczano historycznej punktacji. Przynależność do Koła nr 7 w tym samym sezonie potwierdzają imienne protokoły OMPZW: https://ompzw.pl/files/filesfile/1/file-7434.pdf oraz https://ompzw.pl/files/filesfile/1/file-7561.pdf. W protokole krajowym zawodnicy występują w barwach Okręgu Mazowieckiego. Dołączono wynik drużyny Okręgu Mazowieckiego. Startowali w niej Jakub Ludwiniak, Marek Krawiecki oraz Grzegorz Zając z Koła 23 Zielonka (protokół MO: https://ompzw.pl/files/filesfile/1/file-7434.pdf#page=1). 14 punktów klasyfikacji drużynowej to suma dwóch lokat wydrukowanych w protokole (11 i 3).",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – reprezentanci Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Suma punktów sektorowych",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "LUDWINIAK Jakub",
+              "round_key": "overall",
+              "placing": 29,
+              "weight_g": null,
+              "points": 8420,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "29",
+                "Jakub Ludwiniak",
+                "8420",
+                "59",
+                "46,8"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "KRAWIECKI Marek",
+              "round_key": "overall",
+              "placing": 40,
+              "weight_g": null,
+              "points": 3390,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "40",
+                "Marek Krawiecki",
+                "3390",
+                "71",
+                "50,1"
+              ]
+            }
+          ]
+        }
+      ],
+      "supplemental_sections": [
+        {
+          "label": "Klasyfikacja drużynowa – Okręg Mazowiecki PZW",
+          "headers": [
+            "Etap",
+            "Miejsce",
+            "Drużyna",
+            "Pkt za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "placing": 11,
+              "player_id": null,
+              "cells": [
+                "Puchar Sanu, Dynów",
+                "11",
+                "PZW Mazowiecki (Jakub Ludwiniak i Marek Krawiecki w składzie)",
+                "5730",
+                "104"
+              ],
+              "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/phvh2i/31151-pliki-klasyfikacja-muchowa-eliminacji-gpp.pdf#page=3"
+            },
+            {
+              "placing": 3,
+              "player_id": null,
+              "cells": [
+                "Puchar Raby",
+                "3",
+                "PZW Mazowiecki (Jakub Ludwiniak i Marek Krawiecki w składzie)",
+                "20650",
+                "67"
+              ],
+              "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/phvh2i/31151-pliki-klasyfikacja-muchowa-eliminacji-gpp.pdf#page=3"
+            },
+            {
+              "placing": 7,
+              "player_id": null,
+              "cells": [
+                "Finał",
+                "7",
+                "PZW Mazowiecki (Jakub Ludwiniak i Marek Krawiecki w składzie)",
+                "26380",
+                "171"
+              ],
+              "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/phvh2i/31151-pliki-klasyfikacja-muchowa-eliminacji-gpp.pdf#page=3"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
