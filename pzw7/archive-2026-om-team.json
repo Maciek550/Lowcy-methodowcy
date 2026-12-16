@@ -12314,6 +12314,160 @@
       ]
     }
   ],
+    "wladyslawowo2013Verified": {
+      "event_date": "2013-03-23",
+      "rounds": {
+        "T1": {
+          "SZOSTAKIEWICZ Bartłomiej": [
+            18,
+            17,
+            6
+          ],
+          "DORANT Jacek": [
+            30,
+            14,
+            10
+          ],
+          "NOWAKOWSKI Piotr": [
+            5,
+            3,
+            2
+          ],
+          "KOZAK Piotr": [
+            35,
+            18,
+            12
+          ],
+          "KUJANEK Michejsza": [
+            7,
+            13,
+            3
+          ],
+          "ZDANEWICZ Paweł": [
+            19,
+            6,
+            7
+          ]
+        },
+        "T2": {
+          "NOWAKOWSKI Piotr": [
+            3,
+            19,
+            1
+          ],
+          "KOZAK Piotr": [
+            15,
+            5,
+            5
+          ],
+          "SZOSTAKIEWICZ Bartłomiej": [
+            16,
+            8,
+            6
+          ],
+          "KUJANEK Michejsza": [
+            31,
+            7,
+            11
+          ],
+          "DORANT Jacek": [
+            8,
+            3,
+            3
+          ],
+          "ZDANEWICZ Paweł": [
+            23,
+            7,
+            8
+          ]
+        }
+      },
+      "team_rounds": [
+        {
+          "label": "Tura 1 – klasyfikacja drużynowa",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Ryby [szt.]",
+            "Długość łączna [cm]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Koło 7 W-wa Ochota II",
+                "39",
+                "1 702",
+                "58,2",
+                "2 092",
+                "15"
+              ]
+            },
+            {
+              "placing": 5,
+              "player_id": null,
+              "cells": [
+                "5",
+                "Koło 7 W-wa Ochota I",
+                "35",
+                "1 514",
+                "54,2",
+                "1 864",
+                "25"
+              ]
+            }
+          ],
+          "source_url": "https://ompzw.pl/files/filesfile/1/file-874.pdf#page=6"
+        },
+        {
+          "label": "Tura 2 – klasyfikacja drużynowa",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Ryby [szt.]",
+            "Długość łączna [cm]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Koło 7 W-wa Ochota II",
+                "46",
+                "2 050",
+                "52,7",
+                "2 510",
+                "15"
+              ]
+            },
+            {
+              "placing": 4,
+              "player_id": null,
+              "cells": [
+                "4",
+                "Koło 7 W-wa Ochota I",
+                "47",
+                "2 072",
+                "54,3",
+                "2 542",
+                "19"
+              ]
+            }
+          ],
+          "source_url": "https://ompzw.pl/files/filesfile/1/file-874.pdf#page=12"
+        }
+      ],
+      "note": "Władysławowo, 23–24.03.2013. Daty obu tur i finału potwierdza protokół Okręgu (str. 4, 10 i 13) oraz https://ompzw.pl/files/filesfile/1/file-3642.pdf#page=56. W tytule relacji Koła widnieje 16.03.2013, ale relacja opisuje te same wyniki i składy drużyn. Pokazano osobno miejsce w turze i miejsce w sektorze; klasyfikacje końcowe bez zmian."
+    },
   "wladyslawowo2013": {
     "id": "archive-2013-03-16-okreg-wladyslawowo-morskie-mo",
     "source_url": "https://ompzw.pl/files/filesfile/1/file-874.pdf#page=13",

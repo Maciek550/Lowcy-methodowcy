@@ -227,7 +227,7 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
   if(modernArchiveStatus)for(const q of archiveNext.qualifiers2017)if(q.open_sections&&modernArchiveStatus.qualified2017?.some(r=>r.id===q.id&&r.status==='installed'))openClubResults.set(q.id,q.open_sections);
   if(modernArchiveStatus)for(const [eventId,sections] of Object.entries({...archiveNext.districtIceTeamProjections,...archiveNext.districtSpinningProjections,...archiveNext.districtSupplementalTeamProjections}))openClubResults.set(eventId,sections);
   if(modernArchiveStatus)for(const [eventId,sections] of Object.entries(require('./archive-2026-om-team.json').teamProjections))openClubResults.set(eventId,sections);
-  if(modernArchiveStatus?.wladyslawowo2013==='installed')openClubResults.set(archiveNext.marine2013.id,archiveNext.marine2013.open_sections);
+  if(modernArchiveStatus?.wladyslawowo2013==='installed')openClubResults.set(archiveNext.marine2013.id,(modernArchiveStatus?.marine2013RoundsStatus==='installed'?archiveNext.verifiedMarine2013:archiveNext.marine2013).open_sections);
   if(modernArchiveStatus?.darlowo2016==='installed')openClubResults.set(archiveNext.darlowo2016.id,archiveNext.darlowo2016.open_sections);
   if(modernArchiveStatus?.darlowek2015==='installed')openClubResults.set(archiveNext.darlowek2015.id,archiveNext.darlowek2015.open_sections);
   for(const key of ['wladyslawowo2015','darlowo2016autumn','zegrze2018october'])if(modernArchiveStatus?.[key]==='installed')openClubResults.set(archiveNext[key].id,archiveNext[key].open_sections);

@@ -6,7 +6,17 @@ function apply(db,store){
  const gp2012=historical.apply(db,store,{events:[],classifications:data.classifications},'historical-2012-gp-batch1',0,0,139);
  return {brzoze,gp2012};
 }
-function applyMarine(db,store){return events.apply(db,store,require('./archive-2012-marine.json'),'historical-2012-marine',1,20);}
+function applyMarine(db,store){
+ const batch=require('./archive-2012-marine.json');
+ const state=events.apply(db,store,batch,'historical-2012-marine',1,20);
+ if(state==='installed'){
+  const e=batch.events[0];
+  db.prepare("UPDATE pzw7_event_meta SET venue=?,notes=? WHERE event_id=? AND source_url=? AND venue='' AND notes=?")
+   .run(e.venue,e.note,e.id,e.source_url,
+    '8–9 czerwca 2012 r. Zachowano długość i punktację źródłową. Nie przeliczano długości na wagę. Warianty nazwisk zachowano bez niepotwierdzonego scalania.');
+ }
+ return state;
+}
 function applyGruntGP(db,store){return historical.apply(db,store,require('./archive-2012-grunt-gp.json'),'historical-2012-grunt-gp',0,0,37);}
 function applyPartialGP(db,store){return historical.apply(db,store,require('./archive-2012-spin-partial.json'),'historical-2012-spin-partial3',0,0,40);}
 // Source: published final classification, both rounds, 18 April 2026.
@@ -273,7 +283,67 @@ function addConfirmedNameResults(db,store,e){
  }
 }
 
-const marine2013=require('./archive-2026-om-team.json').wladyslawowo2013;
+const {wladyslawowo2013:marine2013,wladyslawowo2013Verified}=require('./archive-2026-om-team.json');
+const verifiedMarine2013={
+ ...marine2013,event_date:wladyslawowo2013Verified.event_date,note:wladyslawowo2013Verified.note,
+ open_sections:[...wladyslawowo2013Verified.team_rounds,...marine2013.open_sections],
+ sections:marine2013.sections.map((s,i)=>{
+  if(i===0)return s;
+  return {...s,label:`Tura ${i} – klasyfikacja indywidualna`,
+   headers:['Miejsce',...s.headers.slice(1,4),'Stanowisko','Miejsce w sektorze',...s.headers.slice(4)],
+   rows:s.rows.map(r=>{
+    const [placing,station,sector_points]=wladyslawowo2013Verified.rounds[r.round_key][r.source];
+    return {...r,placing,station:String(station),sector_points,cells:[String(placing),...r.cells.slice(1,4),String(station),String(sector_points),...r.cells.slice(4)]};
+   }).sort((a,b)=>a.placing-b.placing)};
+ })
+};
+function applyVerifiedMarine2013(db,e){
+ const id=marine2013.id,mig=id+'-verified-rounds-and-date-v1';
+ const get=(q,...a)=>db.prepare(q).get(...a),all=(q,...a)=>db.prepare(q).all(...a),run=(q,...a)=>db.prepare(q).run(...a);
+ db.exec('BEGIN IMMEDIATE');
+ try{
+  if(get('SELECT 1 FROM pzw7_archive_migrations WHERE id=?',mig)){db.exec('COMMIT');return 'installed';}
+  const head=get('SELECT e.event_date,m.source_url,m.notes FROM pzw7_player_events e JOIN pzw7_event_meta m ON m.event_id=e.id WHERE e.id=?',id);
+  if(!head||head.event_date!==e.event_date||head.source_url!==marine2013.source_url||head.notes!==marine2013.note||
+     get('SELECT 1 FROM pzw7_player_events WHERE id<>? AND event_date=? AND discipline=?',id,verifiedMarine2013.event_date,e.discipline))
+   throw Error('marine-2013-rounds-event-conflict');
+  for(const [i,s] of marine2013.sections.entries()){
+   const q=get('SELECT label,headers_json FROM pzw7_archive_sections WHERE event_id=? AND seq=?',id,i);
+   const rows=all(`SELECT a.player_id,a.seq,a.cells_json,a.round_key,p.first_name,p.last_name,r.placing,r.weight_g,h.points,h.source_name
+    FROM pzw7_archive_section_rows a JOIN pzw7_players p ON p.id=a.player_id
+    JOIN pzw7_player_results r USING(event_id,player_id,round_key)
+    JOIN pzw7_historical_result h USING(event_id,player_id,round_key)
+    WHERE a.event_id=? AND a.section_seq=? ORDER BY a.seq`,id,i);
+   if(!q||q.label!==s.label||q.headers_json!==JSON.stringify(s.headers)||rows.length!==s.rows.length||
+      !rows.every((r,j)=>{const a=s.rows[j];return r.seq===j&&r.cells_json===JSON.stringify(a.cells)&&r.round_key===a.round_key&&
+       r.first_name===a.first_name&&r.last_name===a.last_name&&r.placing===a.placing&&r.weight_g===a.weight_g&&r.points===a.points;}))
+    throw Error('marine-2013-rounds-result-conflict');
+   if(i===0)continue; // Retain every existing final row.
+   const replacement=verifiedMarine2013.sections[i];
+   run('UPDATE pzw7_archive_sections SET label=?,headers_json=? WHERE event_id=? AND seq=?',replacement.label,JSON.stringify(replacement.headers),id,i);
+   run('DELETE FROM pzw7_archive_section_rows WHERE event_id=? AND section_seq=?',id,i);
+   for(const [j,newrow] of replacement.rows.entries()){
+    const r=rows.find(x=>x.first_name===newrow.first_name&&x.last_name===newrow.last_name);
+    if(!r||newrow.sector_points!==r.placing||
+     run('UPDATE pzw7_player_results SET placing=? WHERE event_id=? AND player_id=? AND round_key=? AND placing=?',newrow.placing,id,r.player_id,r.round_key,r.placing).changes!==1)
+     throw Error('marine-2013-rounds-place-conflict');
+    const d=get('SELECT station,sector_points FROM pzw7_result_detail WHERE event_id=? AND round_key=? AND player_id=?',id,r.round_key,r.player_id);
+    if(d&&(d.station&&d.station!==newrow.station||d.sector_points!=null&&d.sector_points!==newrow.sector_points))
+     throw Error('marine-2013-rounds-detail-conflict');
+    run(`INSERT INTO pzw7_result_detail(player_id,event_id,round_key,station,sector_points) VALUES(?,?,?,?,?)
+      ON CONFLICT(player_id,event_id,round_key) DO UPDATE SET station=excluded.station,sector_points=excluded.sector_points`,
+     r.player_id,id,r.round_key,newrow.station,newrow.sector_points);
+    run('INSERT INTO pzw7_archive_section_rows VALUES(?,?,?,?,?,?)',id,i,j,r.player_id,r.round_key,JSON.stringify(newrow.cells));
+   }
+  }
+  run('UPDATE pzw7_player_events SET event_date=? WHERE id=?',verifiedMarine2013.event_date,id);
+  run('UPDATE pzw7_event_meta SET notes=? WHERE event_id=?',verifiedMarine2013.note,id);
+  run('INSERT INTO pzw7_archive_migrations(id) VALUES(?)',mig);
+  db.exec('COMMIT');return 'installed';
+ }catch(err){
+  db.exec('ROLLBACK');if(err.message.startsWith('marine-2013-rounds-'))return err.message;throw err;
+ }
+}
 const marine2013Migration='archive-2013-marine-wladyslawowo-protocol-v1';
 const darlowo2016=require('./archive-2026-om-team.json').darlowo2016;
 const darlowek2015=require('./archive-2026-om-team.json').darlowek2015;
@@ -882,6 +952,7 @@ function expectedArchiveEvent(e){
   const supplemental=nationalIceTeamSections[e.id]??legacyDistrictTeams[e.id];
   return {...e,...marineDarlowo,completedMarineProtocol:true,...(supplemental?{supplemental_sections:supplemental}:{})};
  }
+ if(e.id===marine2013.id)return {...e,...verifiedMarine2013,completedMarineProtocol:true};
  if(e.id===cadre2025Id)return completedCadre2025(e);
  const mf26=nationalMethodFeeder26Completions.find(x=>x.id===e.id);
  if(mf26)return {...e,...mf26,completedMarineProtocol:true};
@@ -1025,6 +1096,7 @@ function apply2022to2025(db,store){
  addSzolucha2013(db,store);
  const marine2019=completeDarlowo2019(db,store,a.events.find(e=>e.id==='archive-2019-05-09-national-morskie-mp'));
  const wladyslawowo2013=completeWladyslawowo2013(db,store,a.events.find(e=>e.id===marine2013.id));
+ const marine2013RoundsStatus=wladyslawowo2013==='installed'?applyVerifiedMarine2013(db,a.events.find(e=>e.id===marine2013.id)):'base-unavailable';
  const darlowo2016status=completeMarineProtocol(db,store,a.events.find(e=>e.id===darlowo2016.id),darlowo2016,24);
  const darlowek2015status=completeMarineProtocol(db,store,a.events.find(e=>e.id===darlowek2015.id),darlowek2015,18);
  const wladyslawowo2015status=completeMarineProtocol(db,store,a.events.find(e=>e.id===wladyslawowo2015.id),wladyslawowo2015,27);
@@ -1056,6 +1128,6 @@ function apply2022to2025(db,store){
  const cadre2025Base=a.events.find(e=>e.id===cadre2025Id);
  const cadre2025Status=completeMarineProtocol(db,store,cadre2025Base,completedCadre2025(cadre2025Base),4);
  const marineSeason13Status=enrichSeasonMarine13(db,a.events.find(e=>e.id===seasonMarine13));
- return {results,gp,marineDarlowoStatus,cadre2025Status,nationalMethodFeeder26Status,fly2013DistrictScheduleStatus,serock21FullStatus,grebow19FullStatus,grebow21FullStatus,flyDistrict23CompletionStatus,jeruzalMarch23CompletionStatus,san24CompletionStatus,fullMiodunski24Status,marineSeason13Status,lipkaStatus,roundPlaces,districtFloatStatus,qualified2016,qualified2017,wksDistrictStatus,zegrze2018october:zegrze2018octoberstatus,wladyslawowo2013,wladyslawowo2015:wladyslawowo2015status,darlowo2016autumn:darlowo2016autumnstatus,darlowo2016:darlowo2016status,darlowek2015:darlowek2015status,...(marine2019?{marine2019}:{})};
+ return {results,gp,marineDarlowoStatus,cadre2025Status,nationalMethodFeeder26Status,fly2013DistrictScheduleStatus,serock21FullStatus,grebow19FullStatus,grebow21FullStatus,flyDistrict23CompletionStatus,jeruzalMarch23CompletionStatus,san24CompletionStatus,fullMiodunski24Status,marineSeason13Status,lipkaStatus,roundPlaces,districtFloatStatus,qualified2016,qualified2017,wksDistrictStatus,zegrze2018october:zegrze2018octoberstatus,wladyslawowo2013,marine2013RoundsStatus,wladyslawowo2015:wladyslawowo2015status,darlowo2016autumn:darlowo2016autumnstatus,darlowo2016:darlowo2016status,darlowek2015:darlowek2015status,...(marine2019?{marine2019}:{})};
 }
-module.exports={lipkaSources,lipkaOtherSections,districtSupplementalTeamProjections,districtSpinningProjections,iceSeason2018,iceSeason2012,districtIceTeamProjections,qualifiers2016,qualifiers2017,marine2013,zegrze2018october,wladyslawowo2015,darlowo2016autumn,darlowo2016,darlowek2015,expectedArchiveEvent,completeWladyslawowo2013,confirmedRows,sectionsWithConfirmedNames,addConfirmedNameResults,apply,applyMarine,applyGruntGP,applyPartialGP,applyWieliszew,apply2022to2025};
+module.exports={lipkaSources,lipkaOtherSections,districtSupplementalTeamProjections,districtSpinningProjections,iceSeason2018,iceSeason2012,districtIceTeamProjections,qualifiers2016,qualifiers2017,marine2013,verifiedMarine2013,zegrze2018october,wladyslawowo2015,darlowo2016autumn,darlowo2016,darlowek2015,expectedArchiveEvent,completeWladyslawowo2013,confirmedRows,sectionsWithConfirmedNames,addConfirmedNameResults,apply,applyMarine,applyGruntGP,applyPartialGP,applyWieliszew,apply2022to2025};

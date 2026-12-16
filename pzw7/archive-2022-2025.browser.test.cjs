@@ -1292,6 +1292,17 @@ assert.deepEqual(narew12Partial.rows,[]);
 assert.deepEqual(narew12Partial.sections[0].rows.map(r=>r.cells),[
  ['2','Koło 7 Warszawa Ochota IV','550','43,5'],['3','Koło 7 Warszawa Ochota III','1 220','65,0'],
  ['5','Koło 7 Warszawa Ochota I','470','76,0'],['11','Koło 7 Warszawa Ochota II','350','111,0']]);
+const wl13=await get('/api/results?event=archive-2013-03-16-okreg-wladyslawowo-morskie-mo');
+assert.equal(wl13.event.event_date,'2013-03-23');
+assert.equal(wl13.event.gp,0);
+assert.deepEqual(wl13.sections.map(s=>s.rows.map(r=>r.placing)),[[1,5],[2,4],[1,5],[2,12,15,18,21,26],[5,7,18,19,30,35],[3,8,15,16,23,31]]);
+assert.deepEqual(wl13.rows.filter(r=>r.last_name==='Nowakowski').map(r=>[r.round_key,r.placing,r.sector_points,r.station??'']),[['overall',2,null,''],['T1',5,2,'3'],['T2',3,1,'19']]);
+assert(wl13.event.notes.includes('file-3642.pdf'));
+assert.equal(wl13.rows.length,18);
+const mkSea12=await get('/api/results?event=archive-2012-morskie-mk');
+assert.equal(mkSea12.event.venue,'Darłówek, Morze Bałtyckie');
+assert(mkSea12.event.notes.includes('pojedynczego dorsza ponad 14 kg'));
+assert(mkSea12.rows.every(r=>r.weight_g===null));
 const mp19=await get('/api/results?event=archive-2019-02-24-national-podlodowe-laczna');
 assert.deepEqual(mp19.sections[0].rows.map(r=>r.placing),[2,17,24,89,115]);
 const mp15=await get('/api/results?event=archive-2015-02-12-national-podlodowe');
