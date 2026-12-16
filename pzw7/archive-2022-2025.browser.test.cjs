@@ -72,7 +72,7 @@ for(let i=0;i<2;i++){
 }
 app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,10904);
 assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_historical_gp_rank_only_rows').get().n,48);
-assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results WHERE placing=20.5').get().n,5);
+assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results WHERE placing=20.5').get().n,4);
 assert.equal(app.db.prepare('PRAGMA foreign_key_check').all().length,0);
 await new Promise(r=>app.server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+app.server.address().port;
 const {sectionsWithConfirmedNames,confirmedRows,expectedArchiveEvent}=require('./archive-next.cjs');
@@ -1637,7 +1637,30 @@ const mp19=await get('/api/results?event=archive-2019-02-24-national-podlodowe-l
 assert.deepEqual(mp19.sections[0].rows.map(r=>r.placing),[2,17,24,89,115]);
 const mp15=await get('/api/results?event=archive-2015-02-12-national-podlodowe');
 assert.deepEqual(mp15.sections[0].rows.map(r=>r.placing),[52,69,70,72,111]);
-assert.equal(mp15.sections[1].rows.find(r=>r.cells[1]==='Piotr Zimniewicz').placing,20.5);
+const zimMp15=mp15.sections[1].rows.find(r=>r.cells[1]==='Piotr Zimniewicz');
+assert.equal(zimMp15.placing,100);
+assert.deepEqual(zimMp15.cells,['100','Piotr Zimniewicz','D','20,5','15','155','20.5']);
+for(const [date,expected] of [
+ ['2015-02-12',[[32,7,1060],[95,19,50],[74,15,1825]]],
+ ['2016-01-14',[[75,16,0],[85,17,175],[41,9,2500]]],
+ ['2016-01-28',[[14,3,225],[70,14.5,115],[58,12,2170]]],
+ ['2017-01-26',[[51,11,555],[33,7,1290],[23,5,1195]]],
+ ['2017-02-09',[[29,6,40],[57,12.5,0],[51,11,105]]],
+ ['2019-02-07',[[8,2,1130],[64,13,75],[4,1,1730]]],
+ ['2019-02-21',[[45,10,535],[5,1,940],[47,10,1125]]]
+]){
+ const v=await get('/api/results?event=archive-'+date+'-national-podlodowe');
+ assert.deepEqual(v.rows.filter(r=>r.first_name==='Maciej'&&r.last_name==='Fabisiak'&&r.round_key!=='overall').map(r=>[r.round_key,r.placing,r.sector_points,r.weight_g]),expected.map((r,i)=>['T'+(i+1),...r]));
+ assert(v.sections.slice(1,4).every(s=>s.headers[0]==='Miejsce w turze'));
+ assert.equal(v.sections.filter(s=>s.label.startsWith('Drużynowa')||s.label.includes('drużynowa')).length,4);
+ if(date==='2016-01-14'){
+  const t=v.sections[2];const row=t.rows.find(r=>r.cells[1]==='Rafał Pykało');
+  assert.equal(row.cells[t.headers.indexOf('Miejsce w sektorze')],'5');
+  assert.equal(row.cells[t.headers.indexOf('Pkt sektorowe')],'6');
+  assert.equal(row.cells[t.headers.indexOf('Punkty karne')],'5');
+ }
+ if(date==='2016-01-28'||date.startsWith('2017'))assert(v.sections.slice(1,4).every(s=>!s.headers.includes('Miejsce w sektorze')));
+}
 const mp16=await get('/api/results?event=archive-2016-01-31-national-podlodowe-laczna');
 assert.deepEqual(mp16.sections[0].rows.map(r=>r.placing),[20,32,60,64,65,69]);
 const mp17=await get('/api/results?event=archive-2017-02-12-national-podlodowe-laczna');

@@ -4541,6 +4541,3915 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2015-02-12-national-podlodowe",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf",
+      "note": "Wyciąg dla zawodników Koła nr 7, miejsca i wyniki z protokołu organizatora. Potwierdzenie przynależności: protokół wymienia drużynę KONGER Warszawa Ochota 7. Miejsca w turach odczytano z odrębnych klasyfikacji indywidualnych. Miejsce i punkty w sektorze pokazano oddzielnie.",
+      "includeVerifiedSectorPoints": true,
+      "verifiedResultSourceRefs": true,
+      "verifiedRoundPlacementCorrections": [
+        {
+          "first_name": "Piotr",
+          "last_name": "Kozak",
+          "round_key": "T1",
+          "previous": 3,
+          "verified": 15
+        },
+        {
+          "first_name": "Maciej",
+          "last_name": "Fabisiak",
+          "round_key": "T1",
+          "previous": 7,
+          "verified": 32
+        },
+        {
+          "first_name": "Rafał",
+          "last_name": "Pykało",
+          "round_key": "T1",
+          "previous": 18,
+          "verified": 87
+        },
+        {
+          "first_name": "Piotr",
+          "last_name": "Zimniewicz",
+          "round_key": "T1",
+          "previous": 20.5,
+          "verified": 100
+        },
+        {
+          "first_name": "Jacek",
+          "last_name": "Dorant",
+          "round_key": "T1",
+          "previous": 23,
+          "verified": 112
+        },
+        {
+          "first_name": "Rafał",
+          "last_name": "Pykało",
+          "round_key": "T2",
+          "previous": 10,
+          "verified": 47
+        },
+        {
+          "first_name": "Piotr",
+          "last_name": "Zimniewicz",
+          "round_key": "T2",
+          "previous": 13,
+          "verified": 63
+        },
+        {
+          "first_name": "Jacek",
+          "last_name": "Dorant",
+          "round_key": "T2",
+          "previous": 17,
+          "verified": 83
+        },
+        {
+          "first_name": "Maciej",
+          "last_name": "Fabisiak",
+          "round_key": "T2",
+          "previous": 19,
+          "verified": 95
+        },
+        {
+          "first_name": "Piotr",
+          "last_name": "Kozak",
+          "round_key": "T2",
+          "previous": 21,
+          "verified": 102
+        },
+        {
+          "first_name": "Piotr",
+          "last_name": "Zimniewicz",
+          "round_key": "T3",
+          "previous": 2,
+          "verified": 10
+        },
+        {
+          "first_name": "Rafał",
+          "last_name": "Pykało",
+          "round_key": "T3",
+          "previous": 13,
+          "verified": 62
+        },
+        {
+          "first_name": "Maciej",
+          "last_name": "Fabisiak",
+          "round_key": "T3",
+          "previous": 15,
+          "verified": 74
+        },
+        {
+          "first_name": "Piotr",
+          "last_name": "Kozak",
+          "round_key": "T3",
+          "previous": 17,
+          "verified": 84
+        },
+        {
+          "first_name": "Jacek",
+          "last_name": "Dorant",
+          "round_key": "T3",
+          "previous": 23,
+          "verified": 112
+        }
+      ],
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Sektor",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "Piotr ZIMNIEWICZ",
+              "round_key": "overall",
+              "placing": 52,
+              "weight_g": 645,
+              "points": 35.5,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "52",
+                "Piotr Zimniewicz",
+                "D / A / B",
+                "645",
+                "35.5"
+              ],
+              "sector_points": 35.5
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał PYKAŁO",
+              "round_key": "overall",
+              "placing": 69,
+              "weight_g": 4570,
+              "points": 41,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "69",
+                "Rafał Pykało",
+                "A / B / E",
+                "4570",
+                "41"
+              ],
+              "sector_points": 41
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "overall",
+              "placing": 70,
+              "weight_g": 2935,
+              "points": 41,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "70",
+                "Maciej Fabisiak",
+                "B / E / C",
+                "2935",
+                "41"
+              ],
+              "sector_points": 41
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr KOZAK",
+              "round_key": "overall",
+              "placing": 72,
+              "weight_g": 1375,
+              "points": 41,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "72",
+                "Piotr Kozak",
+                "C / D / A",
+                "1375",
+                "41"
+              ],
+              "sector_points": 41
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Jacek DORANT",
+              "round_key": "overall",
+              "placing": 111,
+              "weight_g": 1190,
+              "points": 63,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "111",
+                "Jacek Dorant",
+                "E / C / D",
+                "1190",
+                "63"
+              ],
+              "sector_points": 63
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 (13.02.2015) – wyniki zawodników Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Sektor",
+            "Miejsce w sektorze",
+            "Numer startowy",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr KOZAK",
+              "round_key": "T1",
+              "placing": 15,
+              "weight_g": 1110,
+              "points": 3,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 15. Miejsce w sektorze C: 3. Numer zawodnika: 15. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf#page=6; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf#page=3",
+              "cells": [
+                "15",
+                "Piotr Kozak",
+                "C",
+                "3",
+                "15",
+                "1110",
+                "3"
+              ],
+              "sector_points": 3,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf#page=6"
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "T1",
+              "placing": 32,
+              "weight_g": 1060,
+              "points": 7,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 32. Miejsce w sektorze B: 7. Numer zawodnika: 15. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf#page=6; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf#page=2",
+              "cells": [
+                "32",
+                "Maciej Fabisiak",
+                "B",
+                "7",
+                "15",
+                "1060",
+                "7"
+              ],
+              "sector_points": 7,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf#page=6"
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał PYKAŁO",
+              "round_key": "T1",
+              "placing": 87,
+              "weight_g": 555,
+              "points": 18,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 87. Miejsce w sektorze A: 18. Numer zawodnika: 15. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf#page=8; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf#page=1",
+              "cells": [
+                "87",
+                "Rafał Pykało",
+                "A",
+                "18",
+                "15",
+                "555",
+                "18"
+              ],
+              "sector_points": 18,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf#page=8"
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "Piotr ZIMNIEWICZ",
+              "round_key": "T1",
+              "placing": 100,
+              "weight_g": 155,
+              "points": 20.5,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 100. Miejsce w sektorze D: 20,5. Numer zawodnika: 15. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf#page=8; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf#page=4",
+              "cells": [
+                "100",
+                "Piotr Zimniewicz",
+                "D",
+                "20,5",
+                "15",
+                "155",
+                "20.5"
+              ],
+              "sector_points": 20.5,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf#page=8"
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Jacek DORANT",
+              "round_key": "T1",
+              "placing": 112,
+              "weight_g": 75,
+              "points": 23,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 112. Miejsce w sektorze E: 23. Numer zawodnika: 15. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf#page=8; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf#page=5",
+              "cells": [
+                "112",
+                "Jacek Dorant",
+                "E",
+                "23",
+                "15",
+                "75",
+                "23"
+              ],
+              "sector_points": 23,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf#page=8"
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 (14.02.2015) – wyniki zawodników Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Sektor",
+            "Miejsce w sektorze",
+            "Numer startowy",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał PYKAŁO",
+              "round_key": "T2",
+              "placing": 47,
+              "weight_g": 1715,
+              "points": 10,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 47. Miejsce w sektorze B: 10. Numer zawodnika: 15. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf#page=20; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf#page=15",
+              "cells": [
+                "47",
+                "Rafał Pykało",
+                "B",
+                "10",
+                "15",
+                "1715",
+                "10"
+              ],
+              "sector_points": 10,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf#page=20"
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "Piotr ZIMNIEWICZ",
+              "round_key": "T2",
+              "placing": 63,
+              "weight_g": 185,
+              "points": 13,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 63. Miejsce w sektorze A: 13. Numer zawodnika: 15. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf#page=20; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf#page=14",
+              "cells": [
+                "63",
+                "Piotr Zimniewicz",
+                "A",
+                "13",
+                "15",
+                "185",
+                "13"
+              ],
+              "sector_points": 13,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf#page=20"
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Jacek DORANT",
+              "round_key": "T2",
+              "placing": 83,
+              "weight_g": 95,
+              "points": 17,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 83. Miejsce w sektorze C: 17. Numer zawodnika: 15. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf#page=21; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf#page=16",
+              "cells": [
+                "83",
+                "Jacek Dorant",
+                "C",
+                "17",
+                "15",
+                "95",
+                "17"
+              ],
+              "sector_points": 17,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf#page=21"
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "T2",
+              "placing": 95,
+              "weight_g": 50,
+              "points": 19,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 95. Miejsce w sektorze E: 19. Numer zawodnika: 15. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf#page=21; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf#page=18",
+              "cells": [
+                "95",
+                "Maciej Fabisiak",
+                "E",
+                "19",
+                "15",
+                "50",
+                "19"
+              ],
+              "sector_points": 19,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf#page=21"
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr KOZAK",
+              "round_key": "T2",
+              "placing": 102,
+              "weight_g": 105,
+              "points": 21,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 102. Miejsce w sektorze D: 21. Numer zawodnika: 15. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf#page=21; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf#page=17",
+              "cells": [
+                "102",
+                "Piotr Kozak",
+                "D",
+                "21",
+                "15",
+                "105",
+                "21"
+              ],
+              "sector_points": 21,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf#page=21"
+            }
+          ]
+        },
+        {
+          "label": "Tura 3 (15.02.2015) – wyniki zawodników Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Sektor",
+            "Miejsce w sektorze",
+            "Numer startowy",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "Piotr ZIMNIEWICZ",
+              "round_key": "T3",
+              "placing": 10,
+              "weight_g": 305,
+              "points": 2,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 10. Miejsce w sektorze B: 2. Numer zawodnika: 15. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf#page=32; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf#page=28",
+              "cells": [
+                "10",
+                "Piotr Zimniewicz",
+                "B",
+                "2",
+                "15",
+                "305",
+                "2"
+              ],
+              "sector_points": 2,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf#page=32"
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał PYKAŁO",
+              "round_key": "T3",
+              "placing": 62,
+              "weight_g": 2300,
+              "points": 13,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 62. Miejsce w sektorze E: 13. Numer zawodnika: 15. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf#page=33; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf#page=31",
+              "cells": [
+                "62",
+                "Rafał Pykało",
+                "E",
+                "13",
+                "15",
+                "2300",
+                "13"
+              ],
+              "sector_points": 13,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf#page=33"
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "T3",
+              "placing": 74,
+              "weight_g": 1825,
+              "points": 15,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 74. Miejsce w sektorze C: 15. Numer zawodnika: 15. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf#page=33; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf#page=29",
+              "cells": [
+                "74",
+                "Maciej Fabisiak",
+                "C",
+                "15",
+                "15",
+                "1825",
+                "15"
+              ],
+              "sector_points": 15,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf#page=33"
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr KOZAK",
+              "round_key": "T3",
+              "placing": 84,
+              "weight_g": 160,
+              "points": 17,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 84. Miejsce w sektorze A: 17. Numer zawodnika: 15. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf#page=34; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf#page=27",
+              "cells": [
+                "84",
+                "Piotr Kozak",
+                "A",
+                "17",
+                "15",
+                "160",
+                "17"
+              ],
+              "sector_points": 17,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf#page=34"
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Jacek DORANT",
+              "round_key": "T3",
+              "placing": 112,
+              "weight_g": 1020,
+              "points": 23,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 112. Miejsce w sektorze D: 23. Numer zawodnika: 15. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf#page=34; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf#page=30",
+              "cells": [
+                "112",
+                "Jacek Dorant",
+                "D",
+                "23",
+                "15",
+                "1020",
+                "23"
+              ],
+              "sector_points": 23,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf#page=34"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2016-01-14-national-podlodowe",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf",
+      "note": "Wyciąg dla zawodników Koła nr 7, miejsca i wyniki z protokołu organizatora. Potwierdzenie przynależności: https://pzw7.ompzw.pl/artykul/2016-lod-mistrzostwa-kola-23-01-2016 oraz przynależność Rafała Pykały potwierdzona w protokole z 2015: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf. Miejsca w turach odczytano z odrębnych klasyfikacji indywidualnych. Miejsce i punkty w sektorze pokazano oddzielnie. Piotr Zimniewicz startował w barwach WKS Petro-Spin Płock, jak zapisano w protokole; wynik przypisano potwierdzonemu zawodnikowi, nie drużynie Koła.",
+      "includeVerifiedSectorPoints": true,
+      "verifiedResultSourceRefs": true,
+      "verifiedRoundPlacementCorrections": [
+        {
+          "first_name": "Piotr",
+          "last_name": "Kozak",
+          "round_key": "T1",
+          "previous": 6,
+          "verified": 28
+        },
+        {
+          "first_name": "Rafał",
+          "last_name": "Pykało",
+          "round_key": "T1",
+          "previous": 12,
+          "verified": 58
+        },
+        {
+          "first_name": "Maciej",
+          "last_name": "Fabisiak",
+          "round_key": "T1",
+          "previous": 16,
+          "verified": 75
+        },
+        {
+          "first_name": "Kamil",
+          "last_name": "Miłoński",
+          "round_key": "T1",
+          "previous": 17,
+          "verified": 87
+        },
+        {
+          "first_name": "Marek",
+          "last_name": "Komar",
+          "round_key": "T1",
+          "previous": 18,
+          "verified": 90
+        },
+        {
+          "first_name": "Piotr",
+          "last_name": "Zimniewicz",
+          "round_key": "T1",
+          "previous": 20,
+          "verified": 100
+        },
+        {
+          "first_name": "Marek",
+          "last_name": "Komar",
+          "round_key": "T2",
+          "previous": 2,
+          "verified": 6
+        },
+        {
+          "first_name": "Rafał",
+          "last_name": "Pykało",
+          "round_key": "T2",
+          "previous": 6,
+          "verified": 26
+        },
+        {
+          "first_name": "Piotr",
+          "last_name": "Kozak",
+          "round_key": "T2",
+          "previous": 7,
+          "verified": 31
+        },
+        {
+          "first_name": "Piotr",
+          "last_name": "Zimniewicz",
+          "round_key": "T2",
+          "previous": 8,
+          "verified": 39
+        },
+        {
+          "first_name": "Maciej",
+          "last_name": "Fabisiak",
+          "round_key": "T2",
+          "previous": 17,
+          "verified": 85
+        },
+        {
+          "first_name": "Kamil",
+          "last_name": "Miłoński",
+          "round_key": "T2",
+          "previous": 25,
+          "verified": 102
+        },
+        {
+          "first_name": "Maciej",
+          "last_name": "Fabisiak",
+          "round_key": "T3",
+          "previous": 9,
+          "verified": 41
+        },
+        {
+          "first_name": "Rafał",
+          "last_name": "Pykało",
+          "round_key": "T3",
+          "previous": 10.5,
+          "verified": 49
+        },
+        {
+          "first_name": "Piotr",
+          "last_name": "Zimniewicz",
+          "round_key": "T3",
+          "previous": 12,
+          "verified": 59
+        },
+        {
+          "first_name": "Piotr",
+          "last_name": "Kozak",
+          "round_key": "T3",
+          "previous": 13,
+          "verified": 64
+        },
+        {
+          "first_name": "Kamil",
+          "last_name": "Miłoński",
+          "round_key": "T3",
+          "previous": 14,
+          "verified": 69
+        },
+        {
+          "first_name": "Marek",
+          "last_name": "Komar",
+          "round_key": "T3",
+          "previous": 15,
+          "verified": 72
+        }
+      ],
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Sektor",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr KOZAK",
+              "round_key": "overall",
+              "placing": 32,
+              "weight_g": 2895,
+              "points": 26,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "32",
+                "Piotr Kozak",
+                "A-5 / E-5 / B-5",
+                "2895",
+                "26"
+              ],
+              "sector_points": 26
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał PYKAŁO",
+              "round_key": "overall",
+              "placing": 42,
+              "weight_g": 2615,
+              "points": 28.5,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "42",
+                "Rafał Pykało",
+                "E-5 / B-5 / D-5",
+                "2615",
+                "28.5"
+              ],
+              "sector_points": 28.5
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Komar",
+              "source": "Marek KOMAR",
+              "round_key": "overall",
+              "placing": 59,
+              "weight_g": 2770,
+              "points": 35,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "59",
+                "Marek Komar",
+                "D-5 / C-5 / C-5",
+                "2770",
+                "35"
+              ],
+              "sector_points": 35
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "Piotr ZIMNIEWICZ",
+              "round_key": "overall",
+              "placing": 77,
+              "weight_g": 1800,
+              "points": 40,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "77",
+                "Piotr Zimniewicz",
+                "D-12 / A-12 / E-12",
+                "1800",
+                "40"
+              ],
+              "sector_points": 40
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "overall",
+              "placing": 82,
+              "weight_g": 2675,
+              "points": 42,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "82",
+                "Maciej Fabisiak",
+                "C-5 / A-5 / A-5",
+                "2675",
+                "42"
+              ],
+              "sector_points": 42
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "Kamil MIŁOŃSKI",
+              "round_key": "overall",
+              "placing": 99,
+              "weight_g": 1545,
+              "points": 56,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "99",
+                "Kamil Miłoński",
+                "B-5 / D-5 / E-5",
+                "1545",
+                "56"
+              ],
+              "sector_points": 56
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki zawodników Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Sektor",
+            "Miejsce w sektorze",
+            "Nr zawodnika",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr KOZAK",
+              "round_key": "T1",
+              "placing": 28,
+              "weight_g": 280,
+              "points": 6,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 28. Miejsce w sektorze A: 6. Numer zawodnika: 5. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=7; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=1",
+              "cells": [
+                "28",
+                "Piotr Kozak",
+                "A",
+                "6",
+                "5",
+                "280",
+                "6"
+              ],
+              "sector_points": 6,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=7"
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał PYKAŁO",
+              "round_key": "T1",
+              "placing": 58,
+              "weight_g": 75,
+              "points": 12,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 58. Miejsce w sektorze E: 12. Numer zawodnika: 5. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=8; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=5",
+              "cells": [
+                "58",
+                "Rafał Pykało",
+                "E",
+                "12",
+                "5",
+                "75",
+                "12"
+              ],
+              "sector_points": 12,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=8"
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "T1",
+              "placing": 75,
+              "weight_g": 0,
+              "points": 16,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 75. Miejsce w sektorze C: 12. Numer zawodnika: 5. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=9; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=3",
+              "cells": [
+                "75",
+                "Maciej Fabisiak",
+                "C",
+                "12",
+                "5",
+                "0",
+                "16"
+              ],
+              "sector_points": 16,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=9"
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "Kamil MIŁOŃSKI",
+              "round_key": "T1",
+              "placing": 87,
+              "weight_g": 55,
+              "points": 17,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 87. Miejsce w sektorze B: 17. Numer zawodnika: 5. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=9; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=2",
+              "cells": [
+                "87",
+                "Kamil Miłoński",
+                "B",
+                "17",
+                "5",
+                "55",
+                "17"
+              ],
+              "sector_points": 17,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=9"
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Komar",
+              "source": "Marek KOMAR",
+              "round_key": "T1",
+              "placing": 90,
+              "weight_g": 15,
+              "points": 18,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 90. Miejsce w sektorze D: 18. Numer zawodnika: 5. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=9; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=4",
+              "cells": [
+                "90",
+                "Marek Komar",
+                "D",
+                "18",
+                "5",
+                "15",
+                "18"
+              ],
+              "sector_points": 18,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=9"
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "Piotr ZIMNIEWICZ",
+              "round_key": "T1",
+              "placing": 100,
+              "weight_g": 0,
+              "points": 20,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 100. Miejsce w sektorze D: 20. Numer zawodnika: 12. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=9; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=4",
+              "cells": [
+                "100",
+                "Piotr Zimniewicz",
+                "D",
+                "20",
+                "12",
+                "0",
+                "20"
+              ],
+              "sector_points": 20,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=9"
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki zawodników Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Sektor",
+            "Miejsce w sektorze",
+            "Nr zawodnika",
+            "Waga [g]",
+            "Pkt sektorowe",
+            "Punkty karne"
+          ],
+          "rows": [
+            {
+              "first_name": "Marek",
+              "last_name": "Komar",
+              "source": "Marek KOMAR",
+              "round_key": "T2",
+              "placing": 6,
+              "weight_g": 1145,
+              "points": 2,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 6. Miejsce w sektorze C: 2. Numer zawodnika: 5. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=19; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=16",
+              "cells": [
+                "6",
+                "Marek Komar",
+                "C",
+                "2",
+                "5",
+                "1145",
+                "2",
+                "0"
+              ],
+              "sector_points": 2,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=19"
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał PYKAŁO",
+              "round_key": "T2",
+              "placing": 26,
+              "weight_g": 880,
+              "points": 6,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 26. Miejsce w sektorze B: 5. Numer zawodnika: 5. Punkty karne według protokołu: 5. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=20; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=15",
+              "cells": [
+                "26",
+                "Rafał Pykało",
+                "B",
+                "5",
+                "5",
+                "880",
+                "6",
+                "5"
+              ],
+              "sector_points": 6,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=20"
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr KOZAK",
+              "round_key": "T2",
+              "placing": 31,
+              "weight_g": 1185,
+              "points": 7,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 31. Miejsce w sektorze E: 7. Numer zawodnika: 5. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=20; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=18",
+              "cells": [
+                "31",
+                "Piotr Kozak",
+                "E",
+                "7",
+                "5",
+                "1185",
+                "7",
+                "0"
+              ],
+              "sector_points": 7,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=20"
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "Piotr ZIMNIEWICZ",
+              "round_key": "T2",
+              "placing": 39,
+              "weight_g": 375,
+              "points": 8,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 39. Miejsce w sektorze A: 8. Numer zawodnika: 12. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=20; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=14",
+              "cells": [
+                "39",
+                "Piotr Zimniewicz",
+                "A",
+                "8",
+                "12",
+                "375",
+                "8",
+                "0"
+              ],
+              "sector_points": 8,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=20"
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "T2",
+              "placing": 85,
+              "weight_g": 175,
+              "points": 17,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 85. Miejsce w sektorze A: 17. Numer zawodnika: 5. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=22; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=14",
+              "cells": [
+                "85",
+                "Maciej Fabisiak",
+                "A",
+                "17",
+                "5",
+                "175",
+                "17",
+                "0"
+              ],
+              "sector_points": 17,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=22"
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "Kamil MIŁOŃSKI",
+              "round_key": "T2",
+              "placing": 102,
+              "weight_g": 115,
+              "points": 25,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 102. Miejsce w sektorze D: 20. Numer zawodnika: 5. Punkty karne według protokołu: 5. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=23; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=17",
+              "cells": [
+                "102",
+                "Kamil Miłoński",
+                "D",
+                "20",
+                "5",
+                "115",
+                "25",
+                "5"
+              ],
+              "sector_points": 25,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=23"
+            }
+          ]
+        },
+        {
+          "label": "Tura 3 – wyniki zawodników Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Sektor",
+            "Miejsce w sektorze",
+            "Nr zawodnika",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "T3",
+              "placing": 41,
+              "weight_g": 2500,
+              "points": 9,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 41. Miejsce w sektorze A: 9. Numer zawodnika: 5. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=33; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=27",
+              "cells": [
+                "41",
+                "Maciej Fabisiak",
+                "A",
+                "9",
+                "5",
+                "2500",
+                "9"
+              ],
+              "sector_points": 9,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=33"
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał PYKAŁO",
+              "round_key": "T3",
+              "placing": 49,
+              "weight_g": 1660,
+              "points": 10.5,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 49. Miejsce w sektorze D: 10. Numer zawodnika: 5. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=33; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=30",
+              "cells": [
+                "49",
+                "Rafał Pykało",
+                "D",
+                "10",
+                "5",
+                "1660",
+                "10.5"
+              ],
+              "sector_points": 10.5,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=33"
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "Piotr ZIMNIEWICZ",
+              "round_key": "T3",
+              "placing": 59,
+              "weight_g": 1425,
+              "points": 12,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 59. Miejsce w sektorze E: 12. Numer zawodnika: 12. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=34; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=31",
+              "cells": [
+                "59",
+                "Piotr Zimniewicz",
+                "E",
+                "12",
+                "12",
+                "1425",
+                "12"
+              ],
+              "sector_points": 12,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=34"
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr KOZAK",
+              "round_key": "T3",
+              "placing": 64,
+              "weight_g": 1430,
+              "points": 13,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 64. Miejsce w sektorze B: 13. Numer zawodnika: 5. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=34; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=28",
+              "cells": [
+                "64",
+                "Piotr Kozak",
+                "B",
+                "13",
+                "5",
+                "1430",
+                "13"
+              ],
+              "sector_points": 13,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=34"
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "Kamil MIŁOŃSKI",
+              "round_key": "T3",
+              "placing": 69,
+              "weight_g": 1375,
+              "points": 14,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 69. Miejsce w sektorze E: 14. Numer zawodnika: 5. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=34; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=31",
+              "cells": [
+                "69",
+                "Kamil Miłoński",
+                "E",
+                "14",
+                "5",
+                "1375",
+                "14"
+              ],
+              "sector_points": 14,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=34"
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Komar",
+              "source": "Marek KOMAR",
+              "round_key": "T3",
+              "placing": 72,
+              "weight_g": 1610,
+              "points": 15,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 72. Miejsce w sektorze C: 15. Numer zawodnika: 5. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=34; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=29",
+              "cells": [
+                "72",
+                "Marek Komar",
+                "C",
+                "15",
+                "5",
+                "1610",
+                "15"
+              ],
+              "sector_points": 15,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/nyqxpi/19761-pliki-mistrzostwa-polski-w-wedkarstwie-podlo.pdf#page=34"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2016-01-28-national-podlodowe",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf",
+      "note": "Wyciąg dla zawodników Koła nr 7, miejsca i wyniki z protokołu organizatora. Potwierdzenie przynależności: https://pzw7.ompzw.pl/artykul/2016-lod-mistrzostwa-kola-23-01-2016 oraz przynależność Rafała Pykały potwierdzona w protokole z 2015: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/hqit8l/19746-pliki-puchar-gr-pzw-suwalki-2015.pdf. Miejsca w turach odczytano z odrębnych klasyfikacji indywidualnych. Protokół sektorowy nie podaje osobnej kolumny z miejscem w sektorze; zachowano oryginalne punkty sektorowe. Piotr Zimniewicz startował w barwach WKS Petro-Spin Płock, jak zapisano w protokole; wynik przypisano potwierdzonemu zawodnikowi, nie drużynie Koła.",
+      "includeVerifiedSectorPoints": true,
+      "verifiedResultSourceRefs": true,
+      "verifiedRoundPlacementCorrections": [
+        {
+          "first_name": "Rafał",
+          "last_name": "Pykało",
+          "round_key": "T1",
+          "previous": 1,
+          "verified": 5
+        },
+        {
+          "first_name": "Maciej",
+          "last_name": "Fabisiak",
+          "round_key": "T1",
+          "previous": 3,
+          "verified": 14
+        },
+        {
+          "first_name": "Piotr",
+          "last_name": "Zimniewicz",
+          "round_key": "T1",
+          "previous": 7.5,
+          "verified": 35
+        },
+        {
+          "first_name": "Piotr",
+          "last_name": "Kozak",
+          "round_key": "T1",
+          "previous": 13.5,
+          "verified": 66
+        },
+        {
+          "first_name": "Kamil",
+          "last_name": "Miłoński",
+          "round_key": "T1",
+          "previous": 13.5,
+          "verified": 64
+        },
+        {
+          "first_name": "Marek",
+          "last_name": "Komar",
+          "round_key": "T1",
+          "previous": 16,
+          "verified": 77
+        },
+        {
+          "first_name": "Kamil",
+          "last_name": "Miłoński",
+          "round_key": "T2",
+          "previous": 4,
+          "verified": 16
+        },
+        {
+          "first_name": "Rafał",
+          "last_name": "Pykało",
+          "round_key": "T2",
+          "previous": 6,
+          "verified": 28
+        },
+        {
+          "first_name": "Marek",
+          "last_name": "Komar",
+          "round_key": "T2",
+          "previous": 7,
+          "verified": 35
+        },
+        {
+          "first_name": "Piotr",
+          "last_name": "Kozak",
+          "round_key": "T2",
+          "previous": 8,
+          "verified": 37
+        },
+        {
+          "first_name": "Piotr",
+          "last_name": "Zimniewicz",
+          "round_key": "T2",
+          "previous": 12,
+          "verified": 60
+        },
+        {
+          "first_name": "Maciej",
+          "last_name": "Fabisiak",
+          "round_key": "T2",
+          "previous": 14.5,
+          "verified": 70
+        },
+        {
+          "first_name": "Kamil",
+          "last_name": "Miłoński",
+          "round_key": "T3",
+          "previous": 4,
+          "verified": 16
+        },
+        {
+          "first_name": "Piotr",
+          "last_name": "Kozak",
+          "round_key": "T3",
+          "previous": 7.5,
+          "verified": 35
+        },
+        {
+          "first_name": "Rafał",
+          "last_name": "Pykało",
+          "round_key": "T3",
+          "previous": 10,
+          "verified": 50
+        },
+        {
+          "first_name": "Marek",
+          "last_name": "Komar",
+          "round_key": "T3",
+          "previous": 11,
+          "verified": 52
+        },
+        {
+          "first_name": "Maciej",
+          "last_name": "Fabisiak",
+          "round_key": "T3",
+          "previous": 12,
+          "verified": 58
+        },
+        {
+          "first_name": "Piotr",
+          "last_name": "Zimniewicz",
+          "round_key": "T3",
+          "previous": 12,
+          "verified": 60
+        }
+      ],
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Sektor",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał PYKAŁO",
+              "round_key": "overall",
+              "placing": 17,
+              "weight_g": 2300,
+              "points": 17,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "17",
+                "Rafał Pykało",
+                "B-2 / C-2 / C-2",
+                "2300",
+                "17"
+              ],
+              "sector_points": 17
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "Kamil MIŁOŃSKI",
+              "round_key": "overall",
+              "placing": 23,
+              "weight_g": 4340,
+              "points": 21.5,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "23",
+                "Kamil Miłoński",
+                "A-2 / E-2 / E-2",
+                "4340",
+                "21.5"
+              ],
+              "sector_points": 21.5
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr KOZAK",
+              "round_key": "overall",
+              "placing": 48,
+              "weight_g": 2635,
+              "points": 29,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "48",
+                "Piotr Kozak",
+                "E-2 / D-2 / A-2",
+                "2635",
+                "29"
+              ],
+              "sector_points": 29
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "overall",
+              "placing": 51,
+              "weight_g": 2510,
+              "points": 29.5,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "51",
+                "Maciej Fabisiak",
+                "C-2 / B-2 / D-2",
+                "2510",
+                "29.5"
+              ],
+              "sector_points": 29.5
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "Piotr ZIMNIEWICZ",
+              "round_key": "overall",
+              "placing": 62,
+              "weight_g": 1780,
+              "points": 31.5,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "62",
+                "Piotr Zimniewicz",
+                "A-15 / A-15 / C-15",
+                "1780",
+                "31.5"
+              ],
+              "sector_points": 31.5
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Komar",
+              "source": "Marek KOMAR",
+              "round_key": "overall",
+              "placing": 69,
+              "weight_g": 2425,
+              "points": 34,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "69",
+                "Marek Komar",
+                "D-2 / A-2 / B-2",
+                "2425",
+                "34"
+              ],
+              "sector_points": 34
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki zawodników Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Sektor",
+            "Nr zawodnika",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał PYKAŁO",
+              "round_key": "T1",
+              "placing": 5,
+              "weight_g": 305,
+              "points": 1,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 5. Numer zawodnika: 2. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=6; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=2",
+              "cells": [
+                "5",
+                "Rafał Pykało",
+                "B",
+                "2",
+                "305",
+                "1"
+              ],
+              "sector_points": 1,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=6"
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "T1",
+              "placing": 14,
+              "weight_g": 225,
+              "points": 3,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 14. Numer zawodnika: 2. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=6; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=3",
+              "cells": [
+                "14",
+                "Maciej Fabisiak",
+                "C",
+                "2",
+                "225",
+                "3"
+              ],
+              "sector_points": 3,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=6"
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "Piotr ZIMNIEWICZ",
+              "round_key": "T1",
+              "placing": 35,
+              "weight_g": 395,
+              "points": 7.5,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 35. Numer zawodnika: 15. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=7; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=1",
+              "cells": [
+                "35",
+                "Piotr Zimniewicz",
+                "A",
+                "15",
+                "395",
+                "7.5"
+              ],
+              "sector_points": 7.5,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=7"
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "Kamil MIŁOŃSKI",
+              "round_key": "T1",
+              "placing": 64,
+              "weight_g": 280,
+              "points": 13.5,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 64. Numer zawodnika: 2. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=8; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=1",
+              "cells": [
+                "64",
+                "Kamil Miłoński",
+                "A",
+                "2",
+                "280",
+                "13.5"
+              ],
+              "sector_points": 13.5,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=8"
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr KOZAK",
+              "round_key": "T1",
+              "placing": 66,
+              "weight_g": 25,
+              "points": 13.5,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 66. Numer zawodnika: 2. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=8; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=5",
+              "cells": [
+                "66",
+                "Piotr Kozak",
+                "E",
+                "2",
+                "25",
+                "13.5"
+              ],
+              "sector_points": 13.5,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=8"
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Komar",
+              "source": "Marek KOMAR",
+              "round_key": "T1",
+              "placing": 77,
+              "weight_g": 0,
+              "points": 16,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 77. Numer zawodnika: 2. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=8; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=4",
+              "cells": [
+                "77",
+                "Marek Komar",
+                "D",
+                "2",
+                "0",
+                "16"
+              ],
+              "sector_points": 16,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=8"
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki zawodników Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Sektor",
+            "Nr zawodnika",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "Kamil MIŁOŃSKI",
+              "round_key": "T2",
+              "placing": 16,
+              "weight_g": 920,
+              "points": 4,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 16. Numer zawodnika: 2. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=17; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=16",
+              "cells": [
+                "16",
+                "Kamil Miłoński",
+                "E",
+                "2",
+                "920",
+                "4"
+              ],
+              "sector_points": 4,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=17"
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał PYKAŁO",
+              "round_key": "T2",
+              "placing": 28,
+              "weight_g": 450,
+              "points": 6,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 28. Numer zawodnika: 2. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=18; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=14",
+              "cells": [
+                "28",
+                "Rafał Pykało",
+                "C",
+                "2",
+                "450",
+                "6"
+              ],
+              "sector_points": 6,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=18"
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Komar",
+              "source": "Marek KOMAR",
+              "round_key": "T2",
+              "placing": 35,
+              "weight_g": 100,
+              "points": 7,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 35. Numer zawodnika: 2. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=18; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=12",
+              "cells": [
+                "35",
+                "Marek Komar",
+                "A",
+                "2",
+                "100",
+                "7"
+              ],
+              "sector_points": 7,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=18"
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr KOZAK",
+              "round_key": "T2",
+              "placing": 37,
+              "weight_g": 620,
+              "points": 8,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 37. Numer zawodnika: 2. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=18; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=15",
+              "cells": [
+                "37",
+                "Piotr Kozak",
+                "D",
+                "2",
+                "620",
+                "8"
+              ],
+              "sector_points": 8,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=18"
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "Piotr ZIMNIEWICZ",
+              "round_key": "T2",
+              "placing": 60,
+              "weight_g": 75,
+              "points": 12,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 60. Numer zawodnika: 15. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=19; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=12",
+              "cells": [
+                "60",
+                "Piotr Zimniewicz",
+                "A",
+                "15",
+                "75",
+                "12"
+              ],
+              "sector_points": 12,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=19"
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "T2",
+              "placing": 70,
+              "weight_g": 115,
+              "points": 14.5,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 70. Numer zawodnika: 2. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=19; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=13",
+              "cells": [
+                "70",
+                "Maciej Fabisiak",
+                "B",
+                "2",
+                "115",
+                "14.5"
+              ],
+              "sector_points": 14.5,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=19"
+            }
+          ]
+        },
+        {
+          "label": "Tura 3 – wyniki zawodników Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Sektor",
+            "Nr zawodnika",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "Kamil MIŁOŃSKI",
+              "round_key": "T3",
+              "placing": 16,
+              "weight_g": 3140,
+              "points": 4,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 16. Numer zawodnika: 2. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=28; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=27",
+              "cells": [
+                "16",
+                "Kamil Miłoński",
+                "E",
+                "2",
+                "3140",
+                "4"
+              ],
+              "sector_points": 4,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=28"
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr KOZAK",
+              "round_key": "T3",
+              "placing": 35,
+              "weight_g": 1990,
+              "points": 7.5,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 35. Numer zawodnika: 2. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=29; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=23",
+              "cells": [
+                "35",
+                "Piotr Kozak",
+                "A",
+                "2",
+                "1990",
+                "7.5"
+              ],
+              "sector_points": 7.5,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=29"
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał PYKAŁO",
+              "round_key": "T3",
+              "placing": 50,
+              "weight_g": 1545,
+              "points": 10,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 50. Numer zawodnika: 2. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=29; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=25",
+              "cells": [
+                "50",
+                "Rafał Pykało",
+                "C",
+                "2",
+                "1545",
+                "10"
+              ],
+              "sector_points": 10,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=29"
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Komar",
+              "source": "Marek KOMAR",
+              "round_key": "T3",
+              "placing": 52,
+              "weight_g": 2325,
+              "points": 11,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 52. Numer zawodnika: 2. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=29; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=24",
+              "cells": [
+                "52",
+                "Marek Komar",
+                "B",
+                "2",
+                "2325",
+                "11"
+              ],
+              "sector_points": 11,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=29"
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "T3",
+              "placing": 58,
+              "weight_g": 2170,
+              "points": 12,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 58. Numer zawodnika: 2. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=30; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=26",
+              "cells": [
+                "58",
+                "Maciej Fabisiak",
+                "D",
+                "2",
+                "2170",
+                "12"
+              ],
+              "sector_points": 12,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=30"
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "Piotr ZIMNIEWICZ",
+              "round_key": "T3",
+              "placing": 60,
+              "weight_g": 1310,
+              "points": 12,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 60. Numer zawodnika: 15. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=30; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=25",
+              "cells": [
+                "60",
+                "Piotr Zimniewicz",
+                "C",
+                "15",
+                "1310",
+                "12"
+              ],
+              "sector_points": 12,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/11cqn4/19761-pliki-ogolnopolskie-zawody-podlodowe-ii-edyc.pdf#page=30"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2017-01-26-national-podlodowe",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/kfopzb/23390-pliki-i-zawody-podlodowe-w-cyklu-o-mistrzost.pdf",
+      "note": "Wyciąg dla zawodników Koła nr 7, miejsca i wyniki z protokołu organizatora. Potwierdzenie przynależności: https://pzw7.ompzw.pl/artykul/2016-lod-mistrzostwa-kola-23-01-2016 oraz protokoły Okręgu Mazowieckiego 2017/2018, opublikowane w archiwum OM. Miejsca w turach odczytano z odrębnych klasyfikacji indywidualnych. Protokół sektorowy nie podaje osobnej kolumny z miejscem w sektorze; zachowano oryginalne punkty sektorowe.",
+      "includeVerifiedSectorPoints": true,
+      "verifiedResultSourceRefs": true,
+      "verifiedRoundPlacementCorrections": [
+        {
+          "first_name": "Maciej",
+          "last_name": "Fabisiak",
+          "round_key": "T1",
+          "previous": 11,
+          "verified": 51
+        },
+        {
+          "first_name": "Rafał",
+          "last_name": "Pykało",
+          "round_key": "T1",
+          "previous": 14,
+          "verified": 70
+        },
+        {
+          "first_name": "Kamil",
+          "last_name": "Miłoński",
+          "round_key": "T1",
+          "previous": 15,
+          "verified": 72
+        },
+        {
+          "first_name": "Marek",
+          "last_name": "Komar",
+          "round_key": "T1",
+          "previous": 17,
+          "verified": 84
+        },
+        {
+          "first_name": "Kamil",
+          "last_name": "Miłoński",
+          "round_key": "T2",
+          "previous": 2,
+          "verified": 8
+        },
+        {
+          "first_name": "Maciej",
+          "last_name": "Fabisiak",
+          "round_key": "T2",
+          "previous": 7,
+          "verified": 33
+        },
+        {
+          "first_name": "Rafał",
+          "last_name": "Pykało",
+          "round_key": "T2",
+          "previous": 11,
+          "verified": 52
+        },
+        {
+          "first_name": "Marek",
+          "last_name": "Komar",
+          "round_key": "T2",
+          "previous": 17,
+          "verified": 85
+        },
+        {
+          "first_name": "Kamil",
+          "last_name": "Miłoński",
+          "round_key": "T3",
+          "previous": 2,
+          "verified": 8
+        },
+        {
+          "first_name": "Maciej",
+          "last_name": "Fabisiak",
+          "round_key": "T3",
+          "previous": 5,
+          "verified": 23
+        },
+        {
+          "first_name": "Rafał",
+          "last_name": "Pykało",
+          "round_key": "T3",
+          "previous": 6,
+          "verified": 26
+        },
+        {
+          "first_name": "Marek",
+          "last_name": "Komar",
+          "round_key": "T3",
+          "previous": 13,
+          "verified": 65
+        }
+      ],
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Sektor",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "Kamil MIŁOŃSKI",
+              "round_key": "overall",
+              "placing": 18,
+              "weight_g": 4540,
+              "points": 19,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "18",
+                "Kamil Miłoński",
+                "D-2 / D-2 / C-2",
+                "4540",
+                "19"
+              ],
+              "sector_points": 19
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "overall",
+              "placing": 30,
+              "weight_g": 3040,
+              "points": 23,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "30",
+                "Maciej Fabisiak",
+                "E-2 / E-2 / A-2",
+                "3040",
+                "23"
+              ],
+              "sector_points": 23
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał PYKAŁO",
+              "round_key": "overall",
+              "placing": 56,
+              "weight_g": 2560,
+              "points": 31,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "56",
+                "Rafał Pykało",
+                "C-2 / C-2 / D-2",
+                "2560",
+                "31"
+              ],
+              "sector_points": 31
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Komar",
+              "source": "Marek KOMAR",
+              "round_key": "overall",
+              "placing": 86,
+              "weight_g": 375,
+              "points": 47,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "86",
+                "Marek Komar",
+                "A-2 / B-2 / E-2",
+                "375",
+                "47"
+              ],
+              "sector_points": 47
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki zawodników Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Sektor",
+            "Nr zawodnika",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "T1",
+              "placing": 51,
+              "weight_g": 555,
+              "points": 11,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 51. Numer zawodnika: 2. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/kfopzb/23390-pliki-i-zawody-podlodowe-w-cyklu-o-mistrzost.pdf#page=7; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/kfopzb/23390-pliki-i-zawody-podlodowe-w-cyklu-o-mistrzost.pdf#page=5",
+              "cells": [
+                "51",
+                "Maciej Fabisiak",
+                "E",
+                "2",
+                "555",
+                "11"
+              ],
+              "sector_points": 11,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/kfopzb/23390-pliki-i-zawody-podlodowe-w-cyklu-o-mistrzost.pdf#page=7"
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał PYKAŁO",
+              "round_key": "T1",
+              "placing": 70,
+              "weight_g": 110,
+              "points": 14,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 70. Numer zawodnika: 2. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/kfopzb/23390-pliki-i-zawody-podlodowe-w-cyklu-o-mistrzost.pdf#page=8; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/kfopzb/23390-pliki-i-zawody-podlodowe-w-cyklu-o-mistrzost.pdf#page=3",
+              "cells": [
+                "70",
+                "Rafał Pykało",
+                "C",
+                "2",
+                "110",
+                "14"
+              ],
+              "sector_points": 14,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/kfopzb/23390-pliki-i-zawody-podlodowe-w-cyklu-o-mistrzost.pdf#page=8"
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "Kamil MIŁOŃSKI",
+              "round_key": "T1",
+              "placing": 72,
+              "weight_g": 145,
+              "points": 15,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 72. Numer zawodnika: 2. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/kfopzb/23390-pliki-i-zawody-podlodowe-w-cyklu-o-mistrzost.pdf#page=8; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/kfopzb/23390-pliki-i-zawody-podlodowe-w-cyklu-o-mistrzost.pdf#page=4",
+              "cells": [
+                "72",
+                "Kamil Miłoński",
+                "D",
+                "2",
+                "145",
+                "15"
+              ],
+              "sector_points": 15,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/kfopzb/23390-pliki-i-zawody-podlodowe-w-cyklu-o-mistrzost.pdf#page=8"
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Komar",
+              "source": "Marek KOMAR",
+              "round_key": "T1",
+              "placing": 84,
+              "weight_g": 0,
+              "points": 17,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 84. Numer zawodnika: 2. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/kfopzb/23390-pliki-i-zawody-podlodowe-w-cyklu-o-mistrzost.pdf#page=9; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/kfopzb/23390-pliki-i-zawody-podlodowe-w-cyklu-o-mistrzost.pdf#page=1",
+              "cells": [
+                "84",
+                "Marek Komar",
+                "A",
+                "2",
+                "0",
+                "17"
+              ],
+              "sector_points": 17,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/kfopzb/23390-pliki-i-zawody-podlodowe-w-cyklu-o-mistrzost.pdf#page=9"
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki zawodników Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Sektor",
+            "Nr zawodnika",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "Kamil MIŁOŃSKI",
+              "round_key": "T2",
+              "placing": 8,
+              "weight_g": 2565,
+              "points": 2,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 8. Numer zawodnika: 2. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/kfopzb/23390-pliki-i-zawody-podlodowe-w-cyklu-o-mistrzost.pdf#page=17; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/kfopzb/23390-pliki-i-zawody-podlodowe-w-cyklu-o-mistrzost.pdf#page=15",
+              "cells": [
+                "8",
+                "Kamil Miłoński",
+                "D",
+                "2",
+                "2565",
+                "2"
+              ],
+              "sector_points": 2,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/kfopzb/23390-pliki-i-zawody-podlodowe-w-cyklu-o-mistrzost.pdf#page=17"
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "T2",
+              "placing": 33,
+              "weight_g": 1290,
+              "points": 7,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 33. Numer zawodnika: 2. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/kfopzb/23390-pliki-i-zawody-podlodowe-w-cyklu-o-mistrzost.pdf#page=18; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/kfopzb/23390-pliki-i-zawody-podlodowe-w-cyklu-o-mistrzost.pdf#page=16",
+              "cells": [
+                "33",
+                "Maciej Fabisiak",
+                "E",
+                "2",
+                "1290",
+                "7"
+              ],
+              "sector_points": 7,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/kfopzb/23390-pliki-i-zawody-podlodowe-w-cyklu-o-mistrzost.pdf#page=18"
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał PYKAŁO",
+              "round_key": "T2",
+              "placing": 52,
+              "weight_g": 1155,
+              "points": 11,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 52. Numer zawodnika: 2. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/kfopzb/23390-pliki-i-zawody-podlodowe-w-cyklu-o-mistrzost.pdf#page=18; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/kfopzb/23390-pliki-i-zawody-podlodowe-w-cyklu-o-mistrzost.pdf#page=14",
+              "cells": [
+                "52",
+                "Rafał Pykało",
+                "C",
+                "2",
+                "1155",
+                "11"
+              ],
+              "sector_points": 11,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/kfopzb/23390-pliki-i-zawody-podlodowe-w-cyklu-o-mistrzost.pdf#page=18"
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Komar",
+              "source": "Marek KOMAR",
+              "round_key": "T2",
+              "placing": 85,
+              "weight_g": 110,
+              "points": 17,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 85. Numer zawodnika: 2. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/kfopzb/23390-pliki-i-zawody-podlodowe-w-cyklu-o-mistrzost.pdf#page=20; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/kfopzb/23390-pliki-i-zawody-podlodowe-w-cyklu-o-mistrzost.pdf#page=13",
+              "cells": [
+                "85",
+                "Marek Komar",
+                "B",
+                "2",
+                "110",
+                "17"
+              ],
+              "sector_points": 17,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/kfopzb/23390-pliki-i-zawody-podlodowe-w-cyklu-o-mistrzost.pdf#page=20"
+            }
+          ]
+        },
+        {
+          "label": "Tura 3 – wyniki zawodników Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Sektor",
+            "Nr zawodnika",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "Kamil MIŁOŃSKI",
+              "round_key": "T3",
+              "placing": 8,
+              "weight_g": 1830,
+              "points": 2,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 8. Numer zawodnika: 2. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/kfopzb/23390-pliki-i-zawody-podlodowe-w-cyklu-o-mistrzost.pdf#page=28; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/kfopzb/23390-pliki-i-zawody-podlodowe-w-cyklu-o-mistrzost.pdf#page=25",
+              "cells": [
+                "8",
+                "Kamil Miłoński",
+                "C",
+                "2",
+                "1830",
+                "2"
+              ],
+              "sector_points": 2,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/kfopzb/23390-pliki-i-zawody-podlodowe-w-cyklu-o-mistrzost.pdf#page=28"
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "T3",
+              "placing": 23,
+              "weight_g": 1195,
+              "points": 5,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 23. Numer zawodnika: 2. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/kfopzb/23390-pliki-i-zawody-podlodowe-w-cyklu-o-mistrzost.pdf#page=28; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/kfopzb/23390-pliki-i-zawody-podlodowe-w-cyklu-o-mistrzost.pdf#page=23",
+              "cells": [
+                "23",
+                "Maciej Fabisiak",
+                "A",
+                "2",
+                "1195",
+                "5"
+              ],
+              "sector_points": 5,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/kfopzb/23390-pliki-i-zawody-podlodowe-w-cyklu-o-mistrzost.pdf#page=28"
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał PYKAŁO",
+              "round_key": "T3",
+              "placing": 26,
+              "weight_g": 1295,
+              "points": 6,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 26. Numer zawodnika: 2. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/kfopzb/23390-pliki-i-zawody-podlodowe-w-cyklu-o-mistrzost.pdf#page=28; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/kfopzb/23390-pliki-i-zawody-podlodowe-w-cyklu-o-mistrzost.pdf#page=26",
+              "cells": [
+                "26",
+                "Rafał Pykało",
+                "D",
+                "2",
+                "1295",
+                "6"
+              ],
+              "sector_points": 6,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/kfopzb/23390-pliki-i-zawody-podlodowe-w-cyklu-o-mistrzost.pdf#page=28"
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Komar",
+              "source": "Marek KOMAR",
+              "round_key": "T3",
+              "placing": 65,
+              "weight_g": 265,
+              "points": 13,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 65. Numer zawodnika: 2. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/kfopzb/23390-pliki-i-zawody-podlodowe-w-cyklu-o-mistrzost.pdf#page=30; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/kfopzb/23390-pliki-i-zawody-podlodowe-w-cyklu-o-mistrzost.pdf#page=27",
+              "cells": [
+                "65",
+                "Marek Komar",
+                "E",
+                "2",
+                "265",
+                "13"
+              ],
+              "sector_points": 13,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/kfopzb/23390-pliki-i-zawody-podlodowe-w-cyklu-o-mistrzost.pdf#page=30"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2017-02-09-national-podlodowe",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/09wwh3/23390-pliki-ii-zawody-podlodowe-w-cyklu-o-mistrzos.pdf",
+      "note": "Wyciąg dla zawodników Koła nr 7, miejsca i wyniki z protokołu organizatora. Potwierdzenie przynależności: https://pzw7.ompzw.pl/artykul/2016-lod-mistrzostwa-kola-23-01-2016 oraz protokoły Okręgu Mazowieckiego 2017/2018, opublikowane w archiwum OM. Miejsca w turach odczytano z odrębnych klasyfikacji indywidualnych. Protokół sektorowy nie podaje osobnej kolumny z miejscem w sektorze; zachowano oryginalne punkty sektorowe.",
+      "includeVerifiedSectorPoints": true,
+      "verifiedResultSourceRefs": true,
+      "verifiedRoundPlacementCorrections": [
+        {
+          "first_name": "Maciej",
+          "last_name": "Fabisiak",
+          "round_key": "T1",
+          "previous": 6,
+          "verified": 29
+        },
+        {
+          "first_name": "Rafał",
+          "last_name": "Pykało",
+          "round_key": "T1",
+          "previous": 7,
+          "verified": 32
+        },
+        {
+          "first_name": "Kamil",
+          "last_name": "Miłoński",
+          "round_key": "T1",
+          "previous": 9.5,
+          "verified": 42
+        },
+        {
+          "first_name": "Marek",
+          "last_name": "Komar",
+          "round_key": "T1",
+          "previous": 14,
+          "verified": 69
+        },
+        {
+          "first_name": "Rafał",
+          "last_name": "Pykało",
+          "round_key": "T2",
+          "previous": 8,
+          "verified": 39
+        },
+        {
+          "first_name": "Kamil",
+          "last_name": "Miłoński",
+          "round_key": "T2",
+          "previous": 10,
+          "verified": 47
+        },
+        {
+          "first_name": "Marek",
+          "last_name": "Komar",
+          "round_key": "T2",
+          "previous": 12,
+          "verified": 55
+        },
+        {
+          "first_name": "Maciej",
+          "last_name": "Fabisiak",
+          "round_key": "T2",
+          "previous": 12.5,
+          "verified": 57
+        },
+        {
+          "first_name": "Kamil",
+          "last_name": "Miłoński",
+          "round_key": "T3",
+          "previous": 2,
+          "verified": 8
+        },
+        {
+          "first_name": "Maciej",
+          "last_name": "Fabisiak",
+          "round_key": "T3",
+          "previous": 11,
+          "verified": 51
+        },
+        {
+          "first_name": "Rafał",
+          "last_name": "Pykało",
+          "round_key": "T3",
+          "previous": 12.5,
+          "verified": 55
+        },
+        {
+          "first_name": "Marek",
+          "last_name": "Komar",
+          "round_key": "T3",
+          "previous": 14.5,
+          "verified": 72
+        }
+      ],
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Sektor",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "Kamil MIŁOŃSKI",
+              "round_key": "overall",
+              "placing": 30,
+              "weight_g": 1795,
+              "points": 21.5,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "30",
+                "Kamil Miłoński",
+                "B-10 / D-10 / A-10",
+                "1795",
+                "21.5"
+              ],
+              "sector_points": 21.5
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał PYKAŁO",
+              "round_key": "overall",
+              "placing": 52,
+              "weight_g": 315,
+              "points": 27.5,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "52",
+                "Rafał Pykało",
+                "D-10 / A-10 / C-10",
+                "315",
+                "27.5"
+              ],
+              "sector_points": 27.5
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "overall",
+              "placing": 55,
+              "weight_g": 145,
+              "points": 29.5,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "55",
+                "Maciej Fabisiak",
+                "E-10 / E-10 / E-10",
+                "145",
+                "29.5"
+              ],
+              "sector_points": 29.5
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Komar",
+              "source": "Marek KOMAR",
+              "round_key": "overall",
+              "placing": 73,
+              "weight_g": 95,
+              "points": 40.5,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "73",
+                "Marek Komar",
+                "A-10 / B-10 / B-10",
+                "95",
+                "40.5"
+              ],
+              "sector_points": 40.5
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki zawodników Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Sektor",
+            "Nr zawodnika",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "T1",
+              "placing": 29,
+              "weight_g": 40,
+              "points": 6,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 29. Numer zawodnika: 10. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/09wwh3/23390-pliki-ii-zawody-podlodowe-w-cyklu-o-mistrzos.pdf#page=7; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/09wwh3/23390-pliki-ii-zawody-podlodowe-w-cyklu-o-mistrzos.pdf#page=5",
+              "cells": [
+                "29",
+                "Maciej Fabisiak",
+                "E",
+                "10",
+                "40",
+                "6"
+              ],
+              "sector_points": 6,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/09wwh3/23390-pliki-ii-zawody-podlodowe-w-cyklu-o-mistrzos.pdf#page=7"
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał PYKAŁO",
+              "round_key": "T1",
+              "placing": 32,
+              "weight_g": 250,
+              "points": 7,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 32. Numer zawodnika: 10. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/09wwh3/23390-pliki-ii-zawody-podlodowe-w-cyklu-o-mistrzos.pdf#page=7; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/09wwh3/23390-pliki-ii-zawody-podlodowe-w-cyklu-o-mistrzos.pdf#page=4",
+              "cells": [
+                "32",
+                "Rafał Pykało",
+                "D",
+                "10",
+                "250",
+                "7"
+              ],
+              "sector_points": 7,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/09wwh3/23390-pliki-ii-zawody-podlodowe-w-cyklu-o-mistrzos.pdf#page=7"
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "Kamil MIŁOŃSKI",
+              "round_key": "T1",
+              "placing": 42,
+              "weight_g": 150,
+              "points": 9.5,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 42. Numer zawodnika: 10. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/09wwh3/23390-pliki-ii-zawody-podlodowe-w-cyklu-o-mistrzos.pdf#page=7; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/09wwh3/23390-pliki-ii-zawody-podlodowe-w-cyklu-o-mistrzos.pdf#page=2",
+              "cells": [
+                "42",
+                "Kamil Miłoński",
+                "B",
+                "10",
+                "150",
+                "9.5"
+              ],
+              "sector_points": 9.5,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/09wwh3/23390-pliki-ii-zawody-podlodowe-w-cyklu-o-mistrzos.pdf#page=7"
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Komar",
+              "source": "Marek KOMAR",
+              "round_key": "T1",
+              "placing": 69,
+              "weight_g": 0,
+              "points": 14,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 69. Numer zawodnika: 10. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/09wwh3/23390-pliki-ii-zawody-podlodowe-w-cyklu-o-mistrzos.pdf#page=8; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/09wwh3/23390-pliki-ii-zawody-podlodowe-w-cyklu-o-mistrzos.pdf#page=1",
+              "cells": [
+                "69",
+                "Marek Komar",
+                "A",
+                "10",
+                "0",
+                "14"
+              ],
+              "sector_points": 14,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/09wwh3/23390-pliki-ii-zawody-podlodowe-w-cyklu-o-mistrzos.pdf#page=8"
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki zawodników Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Sektor",
+            "Nr zawodnika",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał PYKAŁO",
+              "round_key": "T2",
+              "placing": 39,
+              "weight_g": 65,
+              "points": 8,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 39. Numer zawodnika: 10. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/09wwh3/23390-pliki-ii-zawody-podlodowe-w-cyklu-o-mistrzos.pdf#page=17; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/09wwh3/23390-pliki-ii-zawody-podlodowe-w-cyklu-o-mistrzos.pdf#page=11",
+              "cells": [
+                "39",
+                "Rafał Pykało",
+                "A",
+                "10",
+                "65",
+                "8"
+              ],
+              "sector_points": 8,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/09wwh3/23390-pliki-ii-zawody-podlodowe-w-cyklu-o-mistrzos.pdf#page=17"
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "Kamil MIŁOŃSKI",
+              "round_key": "T2",
+              "placing": 47,
+              "weight_g": 90,
+              "points": 10,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 47. Numer zawodnika: 10. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/09wwh3/23390-pliki-ii-zawody-podlodowe-w-cyklu-o-mistrzos.pdf#page=17; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/09wwh3/23390-pliki-ii-zawody-podlodowe-w-cyklu-o-mistrzos.pdf#page=14",
+              "cells": [
+                "47",
+                "Kamil Miłoński",
+                "D",
+                "10",
+                "90",
+                "10"
+              ],
+              "sector_points": 10,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/09wwh3/23390-pliki-ii-zawody-podlodowe-w-cyklu-o-mistrzos.pdf#page=17"
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Komar",
+              "source": "Marek KOMAR",
+              "round_key": "T2",
+              "placing": 55,
+              "weight_g": 95,
+              "points": 12,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 55. Numer zawodnika: 10. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/09wwh3/23390-pliki-ii-zawody-podlodowe-w-cyklu-o-mistrzos.pdf#page=18; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/09wwh3/23390-pliki-ii-zawody-podlodowe-w-cyklu-o-mistrzos.pdf#page=12",
+              "cells": [
+                "55",
+                "Marek Komar",
+                "B",
+                "10",
+                "95",
+                "12"
+              ],
+              "sector_points": 12,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/09wwh3/23390-pliki-ii-zawody-podlodowe-w-cyklu-o-mistrzos.pdf#page=18"
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "T2",
+              "placing": 57,
+              "weight_g": 0,
+              "points": 12.5,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 57. Numer zawodnika: 10. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/09wwh3/23390-pliki-ii-zawody-podlodowe-w-cyklu-o-mistrzos.pdf#page=18; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/09wwh3/23390-pliki-ii-zawody-podlodowe-w-cyklu-o-mistrzos.pdf#page=15",
+              "cells": [
+                "57",
+                "Maciej Fabisiak",
+                "E",
+                "10",
+                "0",
+                "12.5"
+              ],
+              "sector_points": 12.5,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/09wwh3/23390-pliki-ii-zawody-podlodowe-w-cyklu-o-mistrzos.pdf#page=18"
+            }
+          ]
+        },
+        {
+          "label": "Tura 3 – wyniki zawodników Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Sektor",
+            "Nr zawodnika",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "Kamil MIŁOŃSKI",
+              "round_key": "T3",
+              "placing": 8,
+              "weight_g": 1555,
+              "points": 2,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 8. Numer zawodnika: 10. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/09wwh3/23390-pliki-ii-zawody-podlodowe-w-cyklu-o-mistrzos.pdf#page=26; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/09wwh3/23390-pliki-ii-zawody-podlodowe-w-cyklu-o-mistrzos.pdf#page=21",
+              "cells": [
+                "8",
+                "Kamil Miłoński",
+                "A",
+                "10",
+                "1555",
+                "2"
+              ],
+              "sector_points": 2,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/09wwh3/23390-pliki-ii-zawody-podlodowe-w-cyklu-o-mistrzos.pdf#page=26"
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "T3",
+              "placing": 51,
+              "weight_g": 105,
+              "points": 11,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 51. Numer zawodnika: 10. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/09wwh3/23390-pliki-ii-zawody-podlodowe-w-cyklu-o-mistrzos.pdf#page=27; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/09wwh3/23390-pliki-ii-zawody-podlodowe-w-cyklu-o-mistrzos.pdf#page=25",
+              "cells": [
+                "51",
+                "Maciej Fabisiak",
+                "E",
+                "10",
+                "105",
+                "11"
+              ],
+              "sector_points": 11,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/09wwh3/23390-pliki-ii-zawody-podlodowe-w-cyklu-o-mistrzos.pdf#page=27"
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał PYKAŁO",
+              "round_key": "T3",
+              "placing": 55,
+              "weight_g": 0,
+              "points": 12.5,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 55. Numer zawodnika: 10. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/09wwh3/23390-pliki-ii-zawody-podlodowe-w-cyklu-o-mistrzos.pdf#page=28; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/09wwh3/23390-pliki-ii-zawody-podlodowe-w-cyklu-o-mistrzos.pdf#page=23",
+              "cells": [
+                "55",
+                "Rafał Pykało",
+                "C",
+                "10",
+                "0",
+                "12.5"
+              ],
+              "sector_points": 12.5,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/09wwh3/23390-pliki-ii-zawody-podlodowe-w-cyklu-o-mistrzos.pdf#page=28"
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Komar",
+              "source": "Marek KOMAR",
+              "round_key": "T3",
+              "placing": 72,
+              "weight_g": 0,
+              "points": 14.5,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 72. Numer zawodnika: 10. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/09wwh3/23390-pliki-ii-zawody-podlodowe-w-cyklu-o-mistrzos.pdf#page=28; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/09wwh3/23390-pliki-ii-zawody-podlodowe-w-cyklu-o-mistrzos.pdf#page=22",
+              "cells": [
+                "72",
+                "Marek Komar",
+                "B",
+                "10",
+                "0",
+                "14.5"
+              ],
+              "sector_points": 14.5,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/09wwh3/23390-pliki-ii-zawody-podlodowe-w-cyklu-o-mistrzos.pdf#page=28"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2019-02-07-national-podlodowe",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/esckcw/26818-pliki-podlodowe-1-mp-2019-puchar-graffa.pdf",
+      "note": "Wyciąg dla zawodników Koła 7. Datę przyjęto z oficjalnej klasyfikacji łącznej GKS (https://gks.pzw.pl/brepo/panel_repo/2023/10/03/r1wdnb/26818-pliki-klasyfikacja-podlodowych-mp-2019.pdf); protokół Pucharu Graffa ma w nagłówkach „stycznia”. Zawodnicy Koła: https://pzw7.ompzw.pl/artykul/2019-podlodowe-mistrzostwa-kola-nr-7-02-02-2019r-jezioro-brajnickie. Miejsca w turach odczytano z odrębnych klasyfikacji indywidualnych. Miejsce i punkty w sektorze pokazano oddzielnie.",
+      "includeVerifiedSectorPoints": true,
+      "verifiedResultSourceRefs": true,
+      "verifiedRoundPlacementCorrections": [
+        {
+          "first_name": "Marek",
+          "last_name": "Komar",
+          "round_key": "T1",
+          "previous": 1,
+          "verified": 4
+        },
+        {
+          "first_name": "Maciej",
+          "last_name": "Fabisiak",
+          "round_key": "T1",
+          "previous": 2,
+          "verified": 8
+        },
+        {
+          "first_name": "Piotr",
+          "last_name": "Kozak",
+          "round_key": "T1",
+          "previous": 12,
+          "verified": 59
+        },
+        {
+          "first_name": "Kamil",
+          "last_name": "Miłoński",
+          "round_key": "T1",
+          "previous": 18,
+          "verified": 89
+        },
+        {
+          "first_name": "Kamil",
+          "last_name": "Miłoński",
+          "round_key": "T2",
+          "previous": 3,
+          "verified": 13
+        },
+        {
+          "first_name": "Marek",
+          "last_name": "Komar",
+          "round_key": "T2",
+          "previous": 9,
+          "verified": 41
+        },
+        {
+          "first_name": "Maciej",
+          "last_name": "Fabisiak",
+          "round_key": "T2",
+          "previous": 13,
+          "verified": 64
+        },
+        {
+          "first_name": "Piotr",
+          "last_name": "Kozak",
+          "round_key": "T2",
+          "previous": 20,
+          "verified": 98
+        },
+        {
+          "first_name": "Maciej",
+          "last_name": "Fabisiak",
+          "round_key": "T3",
+          "previous": 1,
+          "verified": 4
+        },
+        {
+          "first_name": "Kamil",
+          "last_name": "Miłoński",
+          "round_key": "T3",
+          "previous": 4,
+          "verified": 20
+        },
+        {
+          "first_name": "Marek",
+          "last_name": "Komar",
+          "round_key": "T3",
+          "previous": 12,
+          "verified": 59
+        },
+        {
+          "first_name": "Piotr",
+          "last_name": "Kozak",
+          "round_key": "T3",
+          "previous": 19,
+          "verified": 91
+        }
+      ],
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Sektor",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": 2935,
+              "points": 16,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "4",
+                "Maciej Fabisiak",
+                "D-18 / E-18 / D-18",
+                "2935",
+                "16"
+              ],
+              "sector_points": 16
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Komar",
+              "source": "Marek KOMAR",
+              "round_key": "overall",
+              "placing": 19,
+              "weight_g": 3095,
+              "points": 22,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "19",
+                "Marek Komar",
+                "C-18 / A-18 / E-18",
+                "3095",
+                "22"
+              ],
+              "sector_points": 22
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "Kamil MIŁOŃSKI",
+              "round_key": "overall",
+              "placing": 28,
+              "weight_g": 3480,
+              "points": 25,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "28",
+                "Kamil Miłoński",
+                "A-18 / D-18 / B-18",
+                "3480",
+                "25"
+              ],
+              "sector_points": 25
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr KOZAK",
+              "round_key": "overall",
+              "placing": 98,
+              "weight_g": 3615,
+              "points": 51,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "98",
+                "Piotr Kozak",
+                "B-18 / C-18 / A-18",
+                "3615",
+                "51"
+              ],
+              "sector_points": 51
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki zawodników Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Sektor",
+            "Miejsce w sektorze",
+            "Nr zawodnika",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Marek",
+              "last_name": "Komar",
+              "source": "Marek KOMAR",
+              "round_key": "T1",
+              "placing": 4,
+              "weight_g": 945,
+              "points": 1,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 4. Miejsce w sektorze C: 1. Numer zawodnika: 18. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/esckcw/26818-pliki-podlodowe-1-mp-2019-puchar-graffa.pdf#page=6; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/esckcw/26818-pliki-podlodowe-1-mp-2019-puchar-graffa.pdf#page=3",
+              "cells": [
+                "4",
+                "Marek Komar",
+                "C",
+                "1",
+                "18",
+                "945",
+                "1"
+              ],
+              "sector_points": 1,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/esckcw/26818-pliki-podlodowe-1-mp-2019-puchar-graffa.pdf#page=6"
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "T1",
+              "placing": 8,
+              "weight_g": 1130,
+              "points": 2,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 8. Miejsce w sektorze D: 2. Numer zawodnika: 18. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/esckcw/26818-pliki-podlodowe-1-mp-2019-puchar-graffa.pdf#page=6; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/esckcw/26818-pliki-podlodowe-1-mp-2019-puchar-graffa.pdf#page=4",
+              "cells": [
+                "8",
+                "Maciej Fabisiak",
+                "D",
+                "2",
+                "18",
+                "1130",
+                "2"
+              ],
+              "sector_points": 2,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/esckcw/26818-pliki-podlodowe-1-mp-2019-puchar-graffa.pdf#page=6"
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr KOZAK",
+              "round_key": "T1",
+              "placing": 59,
+              "weight_g": 970,
+              "points": 12,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 59. Miejsce w sektorze B: 12. Numer zawodnika: 18. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/esckcw/26818-pliki-podlodowe-1-mp-2019-puchar-graffa.pdf#page=8; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/esckcw/26818-pliki-podlodowe-1-mp-2019-puchar-graffa.pdf#page=2",
+              "cells": [
+                "59",
+                "Piotr Kozak",
+                "B",
+                "12",
+                "18",
+                "970",
+                "12"
+              ],
+              "sector_points": 12,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/esckcw/26818-pliki-podlodowe-1-mp-2019-puchar-graffa.pdf#page=8"
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "Kamil MIŁOŃSKI",
+              "round_key": "T1",
+              "placing": 89,
+              "weight_g": 310,
+              "points": 18,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 89. Miejsce w sektorze A: 18. Numer zawodnika: 18. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/esckcw/26818-pliki-podlodowe-1-mp-2019-puchar-graffa.pdf#page=9; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/esckcw/26818-pliki-podlodowe-1-mp-2019-puchar-graffa.pdf#page=1",
+              "cells": [
+                "89",
+                "Kamil Miłoński",
+                "A",
+                "18",
+                "18",
+                "310",
+                "18"
+              ],
+              "sector_points": 18,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/esckcw/26818-pliki-podlodowe-1-mp-2019-puchar-graffa.pdf#page=9"
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki zawodników Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Sektor",
+            "Miejsce w sektorze",
+            "Nr zawodnika",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "Kamil MIŁOŃSKI",
+              "round_key": "T2",
+              "placing": 13,
+              "weight_g": 2135,
+              "points": 3,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 13. Miejsce w sektorze D: 3. Numer zawodnika: 18. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/esckcw/26818-pliki-podlodowe-1-mp-2019-puchar-graffa.pdf#page=22; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/esckcw/26818-pliki-podlodowe-1-mp-2019-puchar-graffa.pdf#page=20",
+              "cells": [
+                "13",
+                "Kamil Miłoński",
+                "D",
+                "3",
+                "18",
+                "2135",
+                "3"
+              ],
+              "sector_points": 3,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/esckcw/26818-pliki-podlodowe-1-mp-2019-puchar-graffa.pdf#page=22"
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Komar",
+              "source": "Marek KOMAR",
+              "round_key": "T2",
+              "placing": 41,
+              "weight_g": 1575,
+              "points": 9,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 41. Miejsce w sektorze A: 9. Numer zawodnika: 18. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/esckcw/26818-pliki-podlodowe-1-mp-2019-puchar-graffa.pdf#page=23; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/esckcw/26818-pliki-podlodowe-1-mp-2019-puchar-graffa.pdf#page=17",
+              "cells": [
+                "41",
+                "Marek Komar",
+                "A",
+                "9",
+                "18",
+                "1575",
+                "9"
+              ],
+              "sector_points": 9,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/esckcw/26818-pliki-podlodowe-1-mp-2019-puchar-graffa.pdf#page=23"
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "T2",
+              "placing": 64,
+              "weight_g": 75,
+              "points": 13,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 64. Miejsce w sektorze E: 13. Numer zawodnika: 18. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/esckcw/26818-pliki-podlodowe-1-mp-2019-puchar-graffa.pdf#page=24; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/esckcw/26818-pliki-podlodowe-1-mp-2019-puchar-graffa.pdf#page=21",
+              "cells": [
+                "64",
+                "Maciej Fabisiak",
+                "E",
+                "13",
+                "18",
+                "75",
+                "13"
+              ],
+              "sector_points": 13,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/esckcw/26818-pliki-podlodowe-1-mp-2019-puchar-graffa.pdf#page=24"
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr KOZAK",
+              "round_key": "T2",
+              "placing": 98,
+              "weight_g": 260,
+              "points": 20,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 98. Miejsce w sektorze C: 20. Numer zawodnika: 18. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/esckcw/26818-pliki-podlodowe-1-mp-2019-puchar-graffa.pdf#page=25; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/esckcw/26818-pliki-podlodowe-1-mp-2019-puchar-graffa.pdf#page=19",
+              "cells": [
+                "98",
+                "Piotr Kozak",
+                "C",
+                "20",
+                "18",
+                "260",
+                "20"
+              ],
+              "sector_points": 20,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/esckcw/26818-pliki-podlodowe-1-mp-2019-puchar-graffa.pdf#page=25"
+            }
+          ]
+        },
+        {
+          "label": "Tura 3 – wyniki zawodników Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Sektor",
+            "Miejsce w sektorze",
+            "Nr zawodnika",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "T3",
+              "placing": 4,
+              "weight_g": 1730,
+              "points": 1,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 4. Miejsce w sektorze D: 1. Numer zawodnika: 18. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/esckcw/26818-pliki-podlodowe-1-mp-2019-puchar-graffa.pdf#page=35; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/esckcw/26818-pliki-podlodowe-1-mp-2019-puchar-graffa.pdf#page=33",
+              "cells": [
+                "4",
+                "Maciej Fabisiak",
+                "D",
+                "1",
+                "18",
+                "1730",
+                "1"
+              ],
+              "sector_points": 1,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/esckcw/26818-pliki-podlodowe-1-mp-2019-puchar-graffa.pdf#page=35"
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "Kamil MIŁOŃSKI",
+              "round_key": "T3",
+              "placing": 20,
+              "weight_g": 1035,
+              "points": 4,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 20. Miejsce w sektorze B: 4. Numer zawodnika: 18. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/esckcw/26818-pliki-podlodowe-1-mp-2019-puchar-graffa.pdf#page=35; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/esckcw/26818-pliki-podlodowe-1-mp-2019-puchar-graffa.pdf#page=31",
+              "cells": [
+                "20",
+                "Kamil Miłoński",
+                "B",
+                "4",
+                "18",
+                "1035",
+                "4"
+              ],
+              "sector_points": 4,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/esckcw/26818-pliki-podlodowe-1-mp-2019-puchar-graffa.pdf#page=35"
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Komar",
+              "source": "Marek KOMAR",
+              "round_key": "T3",
+              "placing": 59,
+              "weight_g": 575,
+              "points": 12,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 59. Miejsce w sektorze E: 12. Numer zawodnika: 18. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/esckcw/26818-pliki-podlodowe-1-mp-2019-puchar-graffa.pdf#page=37; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/esckcw/26818-pliki-podlodowe-1-mp-2019-puchar-graffa.pdf#page=34",
+              "cells": [
+                "59",
+                "Marek Komar",
+                "E",
+                "12",
+                "18",
+                "575",
+                "12"
+              ],
+              "sector_points": 12,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/esckcw/26818-pliki-podlodowe-1-mp-2019-puchar-graffa.pdf#page=37"
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr KOZAK",
+              "round_key": "T3",
+              "placing": 91,
+              "weight_g": 2385,
+              "points": 19,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 91. Miejsce w sektorze A: 19. Numer zawodnika: 18. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/esckcw/26818-pliki-podlodowe-1-mp-2019-puchar-graffa.pdf#page=38; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/esckcw/26818-pliki-podlodowe-1-mp-2019-puchar-graffa.pdf#page=30",
+              "cells": [
+                "91",
+                "Piotr Kozak",
+                "A",
+                "19",
+                "18",
+                "2385",
+                "19"
+              ],
+              "sector_points": 19,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/esckcw/26818-pliki-podlodowe-1-mp-2019-puchar-graffa.pdf#page=38"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2019-02-21-national-podlodowe",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/udlebk/26818-pliki-podlodowe-2-mp-2019-puchar-norfina.pdf",
+      "note": "Wyciąg z opublikowanego protokołu, tylko potwierdzeni zawodnicy Koła 7. Zachowano klasyfikację końcową i wyniki sektorowe. Miejsca w turach odczytano z odrębnych klasyfikacji indywidualnych. Miejsce i punkty w sektorze pokazano oddzielnie.",
+      "includeVerifiedSectorPoints": true,
+      "verifiedResultSourceRefs": true,
+      "verifiedRoundPlacementCorrections": [
+        {
+          "first_name": "Kamil",
+          "last_name": "Miłoński",
+          "round_key": "T1",
+          "previous": 3,
+          "verified": 12
+        },
+        {
+          "first_name": "Rafał",
+          "last_name": "Pykało",
+          "round_key": "T1",
+          "previous": 6,
+          "verified": 30
+        },
+        {
+          "first_name": "Maciej",
+          "last_name": "Fabisiak",
+          "round_key": "T1",
+          "previous": 10,
+          "verified": 45
+        },
+        {
+          "first_name": "Marek",
+          "last_name": "Komar",
+          "round_key": "T1",
+          "previous": 16,
+          "verified": 80
+        },
+        {
+          "first_name": "Maciej",
+          "last_name": "Fabisiak",
+          "round_key": "T2",
+          "previous": 1,
+          "verified": 5
+        },
+        {
+          "first_name": "Marek",
+          "last_name": "Komar",
+          "round_key": "T2",
+          "previous": 4,
+          "verified": 17
+        },
+        {
+          "first_name": "Rafał",
+          "last_name": "Pykało",
+          "round_key": "T2",
+          "previous": 5,
+          "verified": 22
+        },
+        {
+          "first_name": "Kamil",
+          "last_name": "Miłoński",
+          "round_key": "T2",
+          "previous": 16,
+          "verified": 76
+        },
+        {
+          "first_name": "Marek",
+          "last_name": "Komar",
+          "round_key": "T3",
+          "previous": 6,
+          "verified": 30
+        },
+        {
+          "first_name": "Rafał",
+          "last_name": "Pykało",
+          "round_key": "T3",
+          "previous": 8,
+          "verified": 39
+        },
+        {
+          "first_name": "Maciej",
+          "last_name": "Fabisiak",
+          "round_key": "T3",
+          "previous": 10,
+          "verified": 47
+        },
+        {
+          "first_name": "Kamil",
+          "last_name": "Miłoński",
+          "round_key": "T3",
+          "previous": 10,
+          "verified": 49
+        }
+      ],
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – zawodnicy Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Sektor",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał PYKAŁO",
+              "round_key": "overall",
+              "placing": 10,
+              "weight_g": 1990,
+              "points": 19,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "10",
+                "Rafał Pykało",
+                "E-15 / B-15 / D-15",
+                "1990",
+                "19"
+              ],
+              "sector_points": 19
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "overall",
+              "placing": 13,
+              "weight_g": 2600,
+              "points": 21,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "13",
+                "Maciej Fabisiak",
+                "C-15 / E-15 / B-15",
+                "2600",
+                "21"
+              ],
+              "sector_points": 21
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Komar",
+              "source": "Marek KOMAR",
+              "round_key": "overall",
+              "placing": 33,
+              "weight_g": 1900,
+              "points": 26,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "33",
+                "Marek Komar",
+                "B-15 / D-15 / C-15",
+                "1900",
+                "26"
+              ],
+              "sector_points": 26
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "Kamil MIŁOŃSKI",
+              "round_key": "overall",
+              "placing": 44,
+              "weight_g": 2580,
+              "points": 29,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "cells": [
+                "44",
+                "Kamil Miłoński",
+                "A-15 / A-15 / A-15",
+                "2580",
+                "29"
+              ],
+              "sector_points": 29
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki zawodników Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Sektor",
+            "Miejsce w sektorze",
+            "Nr zawodnika",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "Kamil MIŁOŃSKI",
+              "round_key": "T1",
+              "placing": 12,
+              "weight_g": 755,
+              "points": 3,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 12. Miejsce w sektorze A: 3. Numer zawodnika: 15. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/udlebk/26818-pliki-podlodowe-2-mp-2019-puchar-norfina.pdf#page=6; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/udlebk/26818-pliki-podlodowe-2-mp-2019-puchar-norfina.pdf#page=1",
+              "cells": [
+                "12",
+                "Kamil Miłoński",
+                "A",
+                "3",
+                "15",
+                "755",
+                "3"
+              ],
+              "sector_points": 3,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/udlebk/26818-pliki-podlodowe-2-mp-2019-puchar-norfina.pdf#page=6"
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał PYKAŁO",
+              "round_key": "T1",
+              "placing": 30,
+              "weight_g": 270,
+              "points": 6,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 30. Miejsce w sektorze E: 6. Numer zawodnika: 15. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/udlebk/26818-pliki-podlodowe-2-mp-2019-puchar-norfina.pdf#page=7; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/udlebk/26818-pliki-podlodowe-2-mp-2019-puchar-norfina.pdf#page=5",
+              "cells": [
+                "30",
+                "Rafał Pykało",
+                "E",
+                "6",
+                "15",
+                "270",
+                "6"
+              ],
+              "sector_points": 6,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/udlebk/26818-pliki-podlodowe-2-mp-2019-puchar-norfina.pdf#page=7"
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "T1",
+              "placing": 45,
+              "weight_g": 535,
+              "points": 10,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 45. Miejsce w sektorze C: 10. Numer zawodnika: 15. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/udlebk/26818-pliki-podlodowe-2-mp-2019-puchar-norfina.pdf#page=7; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/udlebk/26818-pliki-podlodowe-2-mp-2019-puchar-norfina.pdf#page=3",
+              "cells": [
+                "45",
+                "Maciej Fabisiak",
+                "C",
+                "10",
+                "15",
+                "535",
+                "10"
+              ],
+              "sector_points": 10,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/udlebk/26818-pliki-podlodowe-2-mp-2019-puchar-norfina.pdf#page=7"
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Komar",
+              "source": "Marek KOMAR",
+              "round_key": "T1",
+              "placing": 80,
+              "weight_g": 65,
+              "points": 16,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 80. Miejsce w sektorze B: 16. Numer zawodnika: 15. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/udlebk/26818-pliki-podlodowe-2-mp-2019-puchar-norfina.pdf#page=9; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/udlebk/26818-pliki-podlodowe-2-mp-2019-puchar-norfina.pdf#page=2",
+              "cells": [
+                "80",
+                "Marek Komar",
+                "B",
+                "16",
+                "15",
+                "65",
+                "16"
+              ],
+              "sector_points": 16,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/udlebk/26818-pliki-podlodowe-2-mp-2019-puchar-norfina.pdf#page=9"
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki zawodników Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Sektor",
+            "Miejsce w sektorze",
+            "Nr zawodnika",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "T2",
+              "placing": 5,
+              "weight_g": 940,
+              "points": 1,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 5. Miejsce w sektorze E: 1. Numer zawodnika: 15. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/udlebk/26818-pliki-podlodowe-2-mp-2019-puchar-norfina.pdf#page=17; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/udlebk/26818-pliki-podlodowe-2-mp-2019-puchar-norfina.pdf#page=16",
+              "cells": [
+                "5",
+                "Maciej Fabisiak",
+                "E",
+                "1",
+                "15",
+                "940",
+                "1"
+              ],
+              "sector_points": 1,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/udlebk/26818-pliki-podlodowe-2-mp-2019-puchar-norfina.pdf#page=17"
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Komar",
+              "source": "Marek KOMAR",
+              "round_key": "T2",
+              "placing": 17,
+              "weight_g": 700,
+              "points": 4,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 17. Miejsce w sektorze D: 4. Numer zawodnika: 15. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/udlebk/26818-pliki-podlodowe-2-mp-2019-puchar-norfina.pdf#page=17; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/udlebk/26818-pliki-podlodowe-2-mp-2019-puchar-norfina.pdf#page=15",
+              "cells": [
+                "17",
+                "Marek Komar",
+                "D",
+                "4",
+                "15",
+                "700",
+                "4"
+              ],
+              "sector_points": 4,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/udlebk/26818-pliki-podlodowe-2-mp-2019-puchar-norfina.pdf#page=17"
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał PYKAŁO",
+              "round_key": "T2",
+              "placing": 22,
+              "weight_g": 580,
+              "points": 5,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 22. Miejsce w sektorze B: 5. Numer zawodnika: 15. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/udlebk/26818-pliki-podlodowe-2-mp-2019-puchar-norfina.pdf#page=17; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/udlebk/26818-pliki-podlodowe-2-mp-2019-puchar-norfina.pdf#page=13",
+              "cells": [
+                "22",
+                "Rafał Pykało",
+                "B",
+                "5",
+                "15",
+                "580",
+                "5"
+              ],
+              "sector_points": 5,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/udlebk/26818-pliki-podlodowe-2-mp-2019-puchar-norfina.pdf#page=17"
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "Kamil MIŁOŃSKI",
+              "round_key": "T2",
+              "placing": 76,
+              "weight_g": 900,
+              "points": 16,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 76. Miejsce w sektorze A: 16. Numer zawodnika: 15. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/udlebk/26818-pliki-podlodowe-2-mp-2019-puchar-norfina.pdf#page=19; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/udlebk/26818-pliki-podlodowe-2-mp-2019-puchar-norfina.pdf#page=12",
+              "cells": [
+                "76",
+                "Kamil Miłoński",
+                "A",
+                "16",
+                "15",
+                "900",
+                "16"
+              ],
+              "sector_points": 16,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/udlebk/26818-pliki-podlodowe-2-mp-2019-puchar-norfina.pdf#page=19"
+            }
+          ]
+        },
+        {
+          "label": "Tura 3 – wyniki zawodników Koła 7",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Sektor",
+            "Miejsce w sektorze",
+            "Nr zawodnika",
+            "Waga [g]",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Marek",
+              "last_name": "Komar",
+              "source": "Marek KOMAR",
+              "round_key": "T3",
+              "placing": 30,
+              "weight_g": 1135,
+              "points": 6,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 30. Miejsce w sektorze C: 6. Numer zawodnika: 15. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/udlebk/26818-pliki-podlodowe-2-mp-2019-puchar-norfina.pdf#page=29; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/udlebk/26818-pliki-podlodowe-2-mp-2019-puchar-norfina.pdf#page=25",
+              "cells": [
+                "30",
+                "Marek Komar",
+                "C",
+                "6",
+                "15",
+                "1135",
+                "6"
+              ],
+              "sector_points": 6,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/udlebk/26818-pliki-podlodowe-2-mp-2019-puchar-norfina.pdf#page=29"
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Rafał PYKAŁO",
+              "round_key": "T3",
+              "placing": 39,
+              "weight_g": 1140,
+              "points": 8,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 39. Miejsce w sektorze D: 8. Numer zawodnika: 15. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/udlebk/26818-pliki-podlodowe-2-mp-2019-puchar-norfina.pdf#page=29; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/udlebk/26818-pliki-podlodowe-2-mp-2019-puchar-norfina.pdf#page=26",
+              "cells": [
+                "39",
+                "Rafał Pykało",
+                "D",
+                "8",
+                "15",
+                "1140",
+                "8"
+              ],
+              "sector_points": 8,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/udlebk/26818-pliki-podlodowe-2-mp-2019-puchar-norfina.pdf#page=29"
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Maciej FABISIAK",
+              "round_key": "T3",
+              "placing": 47,
+              "weight_g": 1125,
+              "points": 10,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 47. Miejsce w sektorze B: 10. Numer zawodnika: 15. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/udlebk/26818-pliki-podlodowe-2-mp-2019-puchar-norfina.pdf#page=29; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/udlebk/26818-pliki-podlodowe-2-mp-2019-puchar-norfina.pdf#page=24",
+              "cells": [
+                "47",
+                "Maciej Fabisiak",
+                "B",
+                "10",
+                "15",
+                "1125",
+                "10"
+              ],
+              "sector_points": 10,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/udlebk/26818-pliki-podlodowe-2-mp-2019-puchar-norfina.pdf#page=29"
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "Kamil MIŁOŃSKI",
+              "round_key": "T3",
+              "placing": 49,
+              "weight_g": 925,
+              "points": 10,
+              "point_label": "Punkty sektorowe",
+              "note": "Miejsce w całej turze: 49. Miejsce w sektorze A: 10. Numer zawodnika: 15. Protokół tury: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/udlebk/26818-pliki-podlodowe-2-mp-2019-puchar-norfina.pdf#page=29; protokół sektora: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/udlebk/26818-pliki-podlodowe-2-mp-2019-puchar-norfina.pdf#page=23",
+              "cells": [
+                "49",
+                "Kamil Miłoński",
+                "A",
+                "10",
+                "15",
+                "925",
+                "10"
+              ],
+              "sector_points": 10,
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/udlebk/26818-pliki-podlodowe-2-mp-2019-puchar-norfina.pdf#page=29"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

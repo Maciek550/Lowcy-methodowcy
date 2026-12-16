@@ -1253,7 +1253,10 @@ function expectedArchiveProjection(e){
  const archiveFly=verifiedArchivedFlyCompletions.find(x=>x.id===e.id);
  if(archiveFly)return {...e,...archiveFly,completedMarineProtocol:true};
  const archiveIce=verifiedArchivedIceCompletions.find(x=>x.id===e.id);
- if(archiveIce)return {...e,...archiveIce,completedMarineProtocol:true};
+ if(archiveIce){
+  const supplemental=require('./archive-2024-2025-klub-mucha-spinning.json').nationalIceTeamSections[e.id];
+  return {...e,...archiveIce,completedMarineProtocol:true,...(supplemental?{supplemental_sections:supplemental}:{})};
+ }
  const archiveFeeder=verifiedArchivedFeederCompletions.find(x=>x.id===e.id);
  if(archiveFeeder)return {...e,...archiveFeeder,completedMarineProtocol:true};
  const mf26=nationalMethodFeeder26Completions.find(x=>x.id===e.id);
