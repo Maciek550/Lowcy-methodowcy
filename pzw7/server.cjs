@@ -318,6 +318,8 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
     'archive-2013-09-21-national-spinning-gpp-uraz',
   ]);
   const recentProofCards=new Map(require('./archive-zegrze-open-teams.json').events.map(e=>[e.id,e.source_url]));
+  recentProofCards.set('archive-2011-09-24-national-spinning-gpp-puchar-katowic', 'https://katowice.pzw.pl/brepo/panel_repo/2023/05/26/mo2rjg/46395-pliki-zawody-gpx-spinning-puchar-katowic-201.pdf');
+  compactHistoricalTeamCards.add('archive-2011-09-24-national-spinning-gpp-puchar-katowic');
   function publicResult(id){
     if(id==='archive-2015-national-morskie-gpp-roczna'&&modernArchiveStatus?.marineGpp2015Status==='installed')id='archive-2015-national-morskie-gpp';
     if(legionowoUnified&&id===legionowo.oldId)id=legionowo.id;
@@ -351,7 +353,7 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
       ORDER BY CASE WHEN r.round_key='overall' THEN 0 ELSE 1 END,r.round_key,r.placing IS NULL,r.placing,p.last_name,p.first_name`,id).map(r=>({...r,display_name:r.source_name?historicalEvents.approvedDisplay([r.source_name],r.first_name,r.last_name)?.[0]:null}))};
     if(recentProofCards.has(id)){
       const url=recentProofCards.get(id);
-      if(/^https:\/\/(?:ompzw\.pl|xtramarlin\.pl)\//.test(url))result.evidence=[{label:'Źródło wyników (PDF)',url}];
+      if(/^https:\/\/(?:ompzw\.pl|xtramarlin\.pl|katowice\.pzw\.pl)\//.test(url))result.evidence=[{label:'Źródło wyników (PDF)',url}];
       if(/^archive-\d{4}-okreg-spinning-/.test(id))result.fit_result_tables=true;
     }
     if(worldIce){
