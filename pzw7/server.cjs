@@ -88,6 +88,9 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
   const kobialkaArchive=require('./archive-2015-kobialka-interclub.json').events[0];
   if(modernArchiveStatus)db.prepare('UPDATE pzw7_event_meta SET notes=? WHERE event_id IN (SELECT id FROM pzw7_player_events WHERE id=? AND event_date=?) AND source_url=? AND notes=?')
     .run(kobialkaArchive.note,kobialkaArchive.id,kobialkaArchive.event_date,kobialkaArchive.source_url,kobialkaArchive.prior_note);
+  // The regional organiser’s post-event report confirms the venue omitted by the score sheet.
+  if(modernArchiveStatus)db.prepare('UPDATE pzw7_event_meta SET venue=?,notes=notes||? WHERE event_id IN (SELECT id FROM pzw7_player_events WHERE id=? AND event_date=?) AND source_url=? AND venue=?')
+    .run('Kanał Żerański – Kobiałka',' Miejsce potwierdzone w relacji Okręgu: https://om.pzw.pl/szczegoly-artykulu/mistrzostwa-szkolek-okregu-mazowieckiego-pzw-16052026r-kobialka_uXO7sZjQ5gKIZ8kc0y6K','archive-2026-05-16-szkolki-okreg-splawik','2026-05-16','https://om.pzw.pl/brepo/panel_repo/2026/05/18/nkkgbm/calosc-merged-10.pdf','Nie podano w protokole');
   const zimniewiczStatus=historicalEvents.correctZimniewicz(db);
   const approvedNamesStatus=historicalEvents.correctApprovedNames(db);
   if(modernArchiveStatus)modernArchiveStatus.confirmedNames=require('./archive-club-recovered.json').events.filter(e=>archiveNext.confirmedRows(e).length).map(e=>({id:e.id,status:archiveNext.addConfirmedNameResults(db,store,e)}));
