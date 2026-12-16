@@ -549,6 +549,38 @@ function withVerified2012SectorPlaces(event,source){
  assert.equal(evidence.size,0,event.id);
  return {...event,sections};
 }
+const wisla2012Id='archive-2012-06-09-national-spinning-gpp-dolna-wisla';
+const wisla2012RoundPdf='https://www.skala-grudziadz.pl/osagrudziadz/spinning/pliki/wyniki/2012_II.pdf';
+// Whole-round places from page 5; bib, boat where printed and fish counts
+// from the signed sector tables (pages 1 and 3).
+const wisla2012SecondRound=[
+ ['Jan','Frąckiewicz','A',1,1,'2 840','69,7',54,null,8,1],
+ ['Remigiusz','Tyszkiewicz','B',7,14,'1 110','54,5',49,19,2,3]
+];
+function withWisla2012Round(e){
+ const assert=require('node:assert/strict');
+ const corrections=[];
+ const sections=e.sections.map(s=>{
+  if(!s.rows.some(r=>r.round_key==='T2'))return s;
+  assert.equal(s.headers[0],'Miejsce w sektorze');
+  assert.equal(s.rows.length,wisla2012SecondRound.length);
+  return {...s,headers:[...s.headers,'Miejsce w turze','Numer startowy','Numer łodzi','Ryby [szt.]'],
+   rows:s.rows.map(r=>{
+    const checked=wisla2012SecondRound.find(([f,l])=>r.first_name===f&&r.last_name===l);
+    assert(checked&&r.round_key==='T2'&&r.weight_g===null);
+    const [first_name,last_name,sector,previous,verified,fishPts,max,bib,boat,fish,page]=checked;
+    assert.deepEqual([r.placing,r.cells[2],r.cells[3],r.cells[5],r.cells[6]],[previous,'WKS SIÓDEMKA Warszawa',fishPts,max,sector]);
+    const source_ref=wisla2012RoundPdf+'#page='+page;
+    corrections.push({first_name,last_name,round_key:'T2',previous,verified});
+    return {...r,placing:verified,source_ref,
+     note:'II tura: miejsce '+verified+' w całej turze, '+previous+' w sektorze '+sector+'. Nr startowy '+bib+(boat===null?'':', łódź '+boat)+', ryb '+fish+'. Protokół sektorowy: '+source_ref+'. Klasyfikacja tury: '+wisla2012RoundPdf+'#page=5.',
+     cells:[...r.cells,String(verified),String(bib),boat===null?'—':String(boat),String(fish)]};
+   })};
+ });
+ assert.equal(corrections.length,2);
+ return {...e,sections,note:'Wyciąg Koła 7. Punkty za ryby nie są wagą. Dla II tury z 10 czerwca rozdzielono miejsca w całej turze i w sektorze; I tura jest dostępna tylko z miejscami sektorowymi. Protokół II tury: '+wisla2012RoundPdf+'#page=5.',
+  verifiedRoundPlacementCorrections:corrections,verifiedResultSourceRefs:true};
+}
 const historicalSectorPlaceProofs=require('./archive-national-sector-place-proofs.json').events;
 function withVerifiedHistoricalSectorPlaces(event,source){
  const assert=require('node:assert/strict');
@@ -1731,6 +1763,7 @@ function projectNationalSpinningDetails(e){
  return {...e,note,sections,...(open?{open_sections:open}:{}),...(nogat?{allowVerifiedRoundPlaces:true,verifiedResultSourceRefs:true}:{})};
 }
 function expectedArchiveProjection(e){
+ if(e.id===wisla2012Id)return withWisla2012Round(withVerifiedRoundPlaces(e));
  const detailed=projectNationalSpinningDetails(e);
  if(detailed)return detailed;
  if(e.id===oldMarineGpp2015)return officialMarine2015(e);
@@ -1922,6 +1955,8 @@ function apply2022to2025(db,store){
  const darlowo2016autumnstatus=completeMarineProtocol(db,store,a.events.find(e=>e.id===darlowo2016autumn.id),darlowo2016autumn,27);
  const zegrze2018octoberstatus=completeMarineProtocol(db,store,a.events.find(e=>e.id===zegrze2018october.id),zegrze2018october,14);
  const roundPlaces=a.events.filter(e=>hasDistrictFloatRoundProof(e.id)||teamRoundPlaces[e.id]||individualRoundPlaces[e.id]||spin2012SectorPlaces[e.id]||historicalSectorPlaceProofs[e.id]).map(e=>({id:e.id,status:applyVerifiedRoundPlaces(db,e)}));
+ const wisla2012=withVerifiedRoundPlaces(a.events.find(e=>e.id===wisla2012Id));
+ completeMarineProtocol(db,store,wisla2012,withWisla2012Round(wisla2012),6);
  const qualified2016=qualifiers2016.map(q=>({id:q.id,status:completeMarineProtocol(db,store,a.events.find(e=>e.id===q.id),q,q.sections.reduce((n,t)=>n+t.rows.length,0))}));
  const qualified2017=qualifiers2017.map(q=>({id:q.id,status:completeMarineProtocol(db,store,a.events.find(e=>e.id===q.id),q,q.sections.reduce((n,t)=>n+t.rows.length,0))}));
  const wksDistrictStatus=a.events.filter(e=>wksDistrictTeams[e.id]).map(e=>({id:e.id,status:applyVerifiedWKSTeams(db,store,e),roundPlaces:fillDocumentedWKSRoundPlaces(db,e)}));

@@ -1488,12 +1488,18 @@ for(const [id,entries] of Object.entries(spin12Proof)){
   const [first,last]=name.split(' '),expected=fishPts?Number(printed.replace(',','.')):null;
   const row=live.rows.find(r=>r.round_key===round&&r.first_name===first&&r.last_name===last);
   assert(row?.player_id,id+' '+name);
-  assert.equal(row.placing,expected,id+' '+name);
+  const wisla2=id==='archive-2012-06-09-national-spinning-gpp-dolna-wisla'&&round==='T2';
+  assert.equal(row.placing,wisla2?(first==='Jan'?1:14):expected,id+' '+name);
+  if(wisla2)assert(row.historical_note.includes('2012_II.pdf#page=5'));
   assert.equal(row.historical_points,fishPts?Number(fishPts.replace(/ /g,'')):null);
   const sec=live.sections.find(s=>s.label.startsWith('Tura '+round.slice(1)+' – wyniki Koła'));
   assert.equal(sec.headers[0],'Miejsce w sektorze');
   assert.deepEqual(sec.rows.find(r=>r.cells[1]===name).cells.filter((_,i)=>[0,3,4,6].includes(i)),
    [expected===null?'—':String(expected).replace('.',','),fishPts,printed,sector]);
+  if(wisla2){
+   assert.deepEqual(sec.headers.slice(-4),['Miejsce w turze','Numer startowy','Numer łodzi','Ryby [szt.]']);
+   assert.deepEqual(sec.rows.find(r=>r.cells[1]===name).cells.slice(-4),first==='Jan'?['1','54','—','8']:['14','49','19','2']);
+  }
   if(expected===null)unclassifiedRounds++;else historicRoundPlaces++;
  }
 }
