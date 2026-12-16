@@ -1351,6 +1351,7 @@ assert.deepEqual(sea15Finished.rows.filter(r=>r.last_name==='Szostakiewicz').map
 assert.deepEqual(sea15Finished.sections[4].rows.map(r=>r.placing),[4,5,10,24]);
 const leba15=await get('/api/results?event=archive-2015-national-morskie-gpp-leba');
 assert.equal(leba15.event.event_date,'2015');assert.equal(leba15.event.scope,'national');assert.equal(leba15.event.gp,0);assert(leba15.event.notes.includes('GKS podaje 16'));
+assert(leba15.event.notes.includes('marcu 2015 r. bez podania dni'));
 assert.deepEqual(leba15.sections.map(s=>s.rows.length),[6,3,5]);
 assert(leba15.sections.every(s=>s.headers[0]==='Miejsce'&&s.rows.every(r=>r.cells[0]==='—')));
 assert(leba15.sections[2].rows.every(r=>r.player_id===null));
@@ -1410,6 +1411,8 @@ const w19=await get('/api/results?event=archive-2019-10-04-national-morskie-gpp'
 assert.deepEqual(w19.sections[0].rows.map(r=>r.placing),[1,41,50,56]);
 assert.deepEqual(w19.sections.slice(2).map(s=>s.rows.map(r=>r.placing)),[[5,15,16]]);
 const w17=await get('/api/results?event=archive-2017-10-20-national-morskie-gpp');
+assert.equal(w17.event.venue,'Morze Bałtyckie – Władysławowo');
+assert(w17.event.notes.includes('terminarz PZW'));
 assert.deepEqual(w17.sections.map(s=>s.rows.map(r=>r.placing)),[
  [5,10,12,13,16,40,48],[13,18,22,24,26,44,47],[3,5,12,19,23,26,35],
  [1,6,7,9],[1,2,3,4],[1,2,3,5]

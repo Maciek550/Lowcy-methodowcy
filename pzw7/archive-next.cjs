@@ -1090,15 +1090,28 @@ function unifyMarineGpp2015(db,store,e){
  }
 }
 
+const marineVenueSourceNotes={
+ 'archive-2017-10-20-national-morskie-gpp':{
+  venue:'Morze Bałtyckie – Władysławowo',
+  note:' Miejscowość podaje terminarz PZW przy terminie 20–22.10, zgodnym z rozegranymi zawodami (https://pzw.org.pl/pliki/prezentacje/31/wiadomosci/143118/pliki/terminarz_imprez_miedzynarodowych_i_krajowych_na_rok_2017.pdf#page=4).'
+ },
+ 'archive-2015-national-morskie-gpp-leba':{
+  note:' Biuletyn Okręgu Wrocławskiego potwierdza rozegranie zawodów w marcu 2015 r. bez podania dni (https://pzw.org.pl/pliki/prezentacje/1562/cms/szablony/20124/pliki/biuletyn_2016.pdf#page=19).'
+ }
+};
+function withMarineSourceNote(e){
+ const extra=marineVenueSourceNotes[e.id];
+ return extra?{...e,venue:extra.venue??e.venue,note:e.note+extra.note}:e;
+}
 function expectedArchiveEvent(e){
  if(e.id===oldMarineGpp2015)return officialMarine2015(e);
- if(verifiedNationalMarineRoundRows[e.id])return projectVerifiedNationalMarineRounds(e);
+ if(verifiedNationalMarineRoundRows[e.id])return withMarineSourceNote(projectVerifiedNationalMarineRounds(e));
  if(e.id==='archive-2019-05-09-national-morskie-mp')return projectVerifiedDarlowo2019(e);
  const marineDarlowo=marineArchiveCompletions.find(x=>x.id===e.id);
  if(marineDarlowo){
   const {nationalIceTeamSections,legacyDistrictTeams}=require('./archive-2024-2025-klub-mucha-spinning.json');
   const supplemental=nationalIceTeamSections[e.id]??legacyDistrictTeams[e.id];
-  return {...e,...marineDarlowo,completedMarineProtocol:true,...(supplemental?{supplemental_sections:supplemental}:{})};
+  return withMarineSourceNote({...e,...marineDarlowo,completedMarineProtocol:true,...(supplemental?{supplemental_sections:supplemental}:{})});
  }
  if(e.id===marine2013.id)return {...e,...verifiedMarine2013,completedMarineProtocol:true};
  if(e.id===cadre2025Id)return completedCadre2025(e);
@@ -1277,6 +1290,17 @@ function apply2022to2025(db,store){
  const grebow19FullStatus=completeMarineProtocol(db,store,a.events.find(e=>e.id===grebow19Full.id),grebow19Full,68);
  const flyDistrict23CompletionStatus=flyDistrict23Completions.map(x=>({id:x.id,status:completeMarineProtocol(db,store,a.events.find(e=>e.id===x.id),x,x.sections.reduce((sum,s)=>sum+s.rows.length,0))}));
  const marineDarlowoStatus=marineArchiveCompletions.map(x=>({id:x.id,status:completeMarineProtocol(db,store,a.events.find(e=>e.id===x.id),x,x.sections.reduce((sum,s)=>sum+s.rows.length,0))}));
+ // Add venue/month only after the respective source-backed result migrations have succeeded.
+ for(const id of Object.keys(marineVenueSourceNotes)){
+  const base=a.events.find(e=>e.id===id);
+  const proof=verifiedNationalMarineRoundRows[id];
+  const status=(proof?marineNationalRoundStatuses:marineDarlowoStatus).find(x=>x.id===id);
+  if(!base||status?.status!=='installed')continue;
+  const before=proof?projectVerifiedNationalMarineRounds(base):{...base,...marineArchiveCompletions.find(x=>x.id===id)};
+  const after=withMarineSourceNote(before);
+  db.prepare('UPDATE pzw7_event_meta SET venue=?,notes=? WHERE event_id=? AND source_url=? AND venue=? AND notes=?')
+   .run(after.venue,after.note,id,before.source_url,before.venue,before.note);
+ }
  const cadre2025Base=a.events.find(e=>e.id===cadre2025Id);
  const cadre2025Status=completeMarineProtocol(db,store,cadre2025Base,completedCadre2025(cadre2025Base),4);
  const marineSeason13Status=enrichSeasonMarine13(db,a.events.find(e=>e.id===seasonMarine13));
