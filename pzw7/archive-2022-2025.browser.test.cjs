@@ -1016,7 +1016,22 @@ assert(san17.rows.some(r=>r.last_name==='Sobczak'&&r.round_key==='overall'&&r.pl
 assert(san17.rows.some(r=>r.last_name==='Kucharczuk'&&r.round_key==='T1'&&r.placing===null&&r.historical_points===0));
 const nogat17=await get('/api/results?event=archive-2017-05-12-national-spinning-gpp-nogat');
 assert.equal(nogat17.sections[0].rows[0].placing,29);
-assert(nogat17.rows.filter(r=>r.round_key==='T1').every(r=>r.placing===null));
+assert.deepEqual(nogat17.rows.filter(r=>r.round_key==='T1').map(r=>[r.last_name,r.placing,r.historical_points]),[['Kucharczuk',68,310],['Sobczak',73,280]]);
+assert.deepEqual(nogat17.sections[2].rows.map(r=>r.cells),[['34','WKS Siódemka Warszawa Ochota','590','71','24,0']]);
+assert.deepEqual(nogat17.sections[4].rows.map(r=>[r.cells[6],...r.cells.slice(-2)]),[['3','92','6'],['2','19','18']]);
+assert.deepEqual(san17.sections[4].headers.slice(-2),['Numer startowy','Numer stanowiska']);
+const spinByYear=[...require('./archive-national-spinning-2016.json').events,...require('./archive-national-spinning-2017.json').events].filter(e=>e.sections.some(s=>s.rows.some(r=>r.round_key==='T1')));
+let roundNumberPairs=0;
+for(const e of spinByYear){
+ const v=await get('/api/results?event='+e.id);
+ assert.equal(v.fit_result_tables,true);
+ for(const section of v.sections.filter(t=>t.headers[0]==='Miejsce w turze')){
+  assert.match(section.headers.at(-1),/^Numer (łodzi|stanowiska)$/);
+  assert(section.rows.every(r=>r.cells.slice(-2).every(n=>/^\d+$/.test(n))));
+  roundNumberPairs+=section.rows.length;
+ }
+}
+assert.equal(roundNumberPairs,37);
 const mp2017=await get('/api/results?event=archive-2017-10-05-national-spinning-mp-sulejowski');
 assert.equal(mp2017.rows.length,8);
 assert(mp2017.rows.some(r=>r.last_name==='Kucharczuk'&&r.round_key==='overall'&&r.placing===86&&r.historical_points===1360));

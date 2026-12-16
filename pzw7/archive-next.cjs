@@ -1316,7 +1316,54 @@ function expectedArchiveEvent(e){
   supplemental_sections:require('./archive-2024-2025-klub-mucha-spinning.json').legacyDistrictTeams[legionowo2011.oldId]};
  return withClubVenueEvidence(expectedArchiveProjection(e));
 }
+
+const nationalSpinningDetailedRounds={
+ "archive-2016-05-13-national-spinning-gpp-san":{"T1|Daniel Sobczak":[27,13,2],"T2|Daniel Sobczak":[27,11,7]},
+ "archive-2016-07-01-national-spinning-gpp-tresta":{"T1|Daniel Sobczak":[46,6,2],"T2|Daniel Sobczak":[46,6,10]},
+ "archive-2016-08-05-national-spinning-gpp-olsztyn":{"T1|Daniel Sobczak":[42,41,2],"T2|Daniel Sobczak":[42,41,7]},
+ "archive-2016-08-19-national-spinning-gpp-gorzow":{"T1|Daniel Sobczak":[47,12,1],"T2|Daniel Sobczak":[47,12,8]},
+ "archive-2016-09-23-national-spinning-gpp-nogat":{"T1|Daniel Sobczak":[47,4,4],"T2|Daniel Sobczak":[47,4,11]},
+ "archive-2016-10-13-national-spinning-mp-zegrze":{"T1|Daniel Sobczak":[5,16,3],"T2|Daniel Sobczak":[5,9,13],"T3|Daniel Sobczak":[5,6,19]},
+ "archive-2017-04-28-national-spinning-gpp-san":{"T1|Paweł Kucharczuk":[15,46,1],"T1|Daniel Sobczak":[9,31,2],"T2|Daniel Sobczak":[9,11,7],"T2|Paweł Kucharczuk":[15,5,8]},
+ "archive-2017-05-12-national-spinning-gpp-nogat":{"T2|Daniel Sobczak":[19,18,1],"T2|Paweł Kucharczuk":[92,6,4],"T1|Paweł Kucharczuk":[92,6,1],"T1|Daniel Sobczak":[19,18,3]},
+ "archive-2017-06-23-national-spinning-gpp-orzysz":{"T1|Daniel Sobczak":[75,22,1],"T2|Daniel Sobczak":[75,22,8]},
+ "archive-2017-07-14-national-spinning-gpp-zabkowice":{"T1|Paweł Kucharczuk":[77,16,1],"T1|Daniel Sobczak":[22,10,4],"T2|Daniel Sobczak":[22,10,10],"T2|Paweł Kucharczuk":[77,16,12]},
+ "archive-2017-09-15-national-spinning-gpp-barlinek":{"T1|Daniel Sobczak":[40,20,1],"T1|Paweł Kucharczuk":[41,16,2],"T2|Paweł Kucharczuk":[41,16,7],"T2|Daniel Sobczak":[40,20,8]},
+ "archive-2017-10-05-national-spinning-mp-sulejowski":{"T1|Daniel Sobczak":[71,19,2],"T1|Paweł Kucharczuk":[123,14,2],"T2|Paweł Kucharczuk":[123,5,11],"T2|Daniel Sobczak":[71,19,12],"T3|Daniel Sobczak":[71,1,24],"T3|Paweł Kucharczuk":[123,2,25]}
+};
+const nogat2017Round1='https://www.pzwelblag.pl/images/pdf/2017/sport/sgpp/Spinningowe%20Grand%20Prix%20Polski%20Puchar%20Nogatu%202017%20_%20I%20Tura.pdf';
+function projectNationalSpinningDetails(e){
+ const proof=nationalSpinningDetailedRounds[e.id];
+ if(!proof)return null;
+ const shore=e.id.endsWith('-gpp-san'),nogat=e.id==='archive-2017-05-12-national-spinning-gpp-nogat';
+ const note=(nogat?e.note.replace(' Dla pierwszej tury Nogatu końcowy protokół podaje wynik i punkty sektorowe, ale nie miejsce w całej turze.','')+
+  ' Indywidualne miejsca i liczbę ryb z I tury uzupełniono z osobnego protokołu organizatora: '+nogat2017Round1+'#page=6.':e.note)+
+  ' Numery startowe i '+(shore?'numery stanowisk':'numery łodzi')+' przepisano z protokołów sektorowych.';
+ const sections=e.sections.map(s=>{
+  if(!s.rows.some(r=>/^T[1-3]$/.test(r.round_key)))return s;
+  return {...s,headers:['Miejsce w turze',...s.headers.slice(1),'Numer startowy',shore?'Numer stanowiska':'Numer łodzi'],
+   rows:s.rows.map(r=>{
+    const numbers=proof[r.round_key+'|'+r.cells[1]];
+    if(!numbers)throw Error('spinning-round-details-proof-missing');
+    const [bib,boat]=numbers;
+    const fishN=nogat&&r.round_key==='T1'?r.first_name==='Daniel'?[73,'2']:r.first_name==='Paweł'?[68,'3']:null:null;
+    const cells=[...r.cells,String(bib),String(boat)];
+    if(!fishN)return {...r,cells};
+    cells[0]=String(fishN[0]);cells[6]=fishN[1];
+    return {...r,placing:fishN[0],source_ref:nogat2017Round1+'#page=6',cells};
+   }).sort((a,b)=>(a.placing??Infinity)-(b.placing??Infinity))};
+ });
+ const open=nogat?[...e.open_sections,{
+  label:'Tura 1 – klasyfikacja drużynowa Koła nr 7',
+  headers:['Miejsce','Drużyna','Punkty za ryby','Punkty sektorowe','Najdłuższa ryba [cm]'],
+  rows:[{placing:34,player_id:null,cells:['34','WKS Siódemka Warszawa Ochota','590','71','24,0']}],
+  source_url:nogat2017Round1+'#page=9'
+ }]:e.open_sections;
+ return {...e,note,sections,...(open?{open_sections:open}:{}),...(nogat?{allowVerifiedRoundPlaces:true,verifiedResultSourceRefs:true}:{})};
+}
 function expectedArchiveProjection(e){
+ const detailed=projectNationalSpinningDetails(e);
+ if(detailed)return detailed;
  if(e.id===oldMarineGpp2015)return officialMarine2015(e);
  if(verifiedNationalMarineRoundRows[e.id])return withMarineSourceNote(projectVerifiedNationalMarineRounds(e));
  if(e.id==='archive-2019-05-09-national-morskie-mp')return projectVerifiedDarlowo2019(e);
@@ -1524,6 +1571,10 @@ function apply2022to2025(db,store){
  const archivedFlyStatus=verifiedArchivedFlyCompletions.map(x=>({id:x.id,status:completeMarineProtocol(db,store,withVerifiedRoundPlaces(a.events.find(e=>e.id===x.id)),x,x.sections.reduce((sum,s)=>sum+s.rows.length,0))}));
  const archivedIceStatus=verifiedArchivedIceCompletions.map(x=>({id:x.id,status:completeMarineProtocol(db,store,withVerifiedRoundPlaces(a.events.find(e=>e.id===x.id)),x,x.sections.reduce((sum,s)=>sum+s.rows.length,0))}));
  const districtSpinningRoundsStatus=verifiedDistrictSpinningRoundCompletions.map(x=>({id:x.id,status:completeMarineProtocol(db,store,withVerifiedRoundPlaces(a.events.find(e=>e.id===x.id)),x,x.sections.reduce((sum,s)=>sum+s.rows.length,0))}));
+ const nationalSpinningDetailStatuses=a.events.filter(e=>nationalSpinningDetailedRounds[e.id]).map(e=>{
+  const proof=projectNationalSpinningDetails(e);
+  return {id:e.id,status:completeMarineProtocol(db,store,e,proof,proof.sections.reduce((n,t)=>n+t.rows.length,0))};
+ });
  const nationalSpinningRoundsStatus=verifiedNationalSpinningCompletions.map(x=>({id:x.id,status:completeMarineProtocol(db,store,withVerifiedRoundPlaces(a.events.find(e=>e.id===x.id)),x,x.sections.reduce((sum,s)=>sum+s.rows.length,0))}));
  const archivedFeederStatus=verifiedArchivedFeederCompletions.map(x=>({id:x.id,status:completeMarineProtocol(db,store,a.events.find(e=>e.id===x.id),x,x.sections.reduce((sum,s)=>sum+s.rows.length,0))}));
  const nationalMethodFeeder26Status=nationalMethodFeeder26Completions.map(x=>({id:x.id,status:completeMarineProtocol(db,store,a.events.find(e=>e.id===x.id),x,x.sections.reduce((sum,s)=>sum+s.rows.length,0))}));
@@ -1561,6 +1612,6 @@ function apply2022to2025(db,store){
  const cadre2025Base=a.events.find(e=>e.id===cadre2025Id);
  const cadre2025Status=completeMarineProtocol(db,store,cadre2025Base,completedCadre2025(cadre2025Base),4);
  const marineSeason13Status=enrichSeasonMarine13(db,a.events.find(e=>e.id===seasonMarine13));
- return {results,gp,marineGpp2015Status,marineDarlowoStatus,marine2019RoundsStatus,marineNationalRoundStatuses,cadre2025Status,mysliborz2022Status,zegrze2026RoundStatus,nationalMethodFeeder26Status,archivedFeederStatus,archivedFlyStatus,archivedIceStatus,districtSpinningRoundsStatus,nationalSpinningRoundsStatus,fly2013DistrictScheduleStatus,serock21FullStatus,grebow19FullStatus,grebow21FullStatus,flyDistrict23CompletionStatus,jeruzalMarch23CompletionStatus,san24CompletionStatus,fullMiodunski24Status,marineSeason13Status,lipkaStatus,roundPlaces,districtFloatStatus,qualified2016,qualified2017,wksDistrictStatus,zegrze2018october:zegrze2018octoberstatus,wladyslawowo2013,marine2013RoundsStatus,wladyslawowo2015:wladyslawowo2015status,darlowo2016autumn:darlowo2016autumnstatus,darlowo2016:darlowo2016status,darlowek2015:darlowek2015status,...(marine2019?{marine2019}:{})};
+ return {results,gp,marineGpp2015Status,marineDarlowoStatus,marine2019RoundsStatus,marineNationalRoundStatuses,cadre2025Status,mysliborz2022Status,zegrze2026RoundStatus,nationalMethodFeeder26Status,archivedFeederStatus,archivedFlyStatus,archivedIceStatus,districtSpinningRoundsStatus,nationalSpinningDetailStatuses,nationalSpinningRoundsStatus,fly2013DistrictScheduleStatus,serock21FullStatus,grebow19FullStatus,grebow21FullStatus,flyDistrict23CompletionStatus,jeruzalMarch23CompletionStatus,san24CompletionStatus,fullMiodunski24Status,marineSeason13Status,lipkaStatus,roundPlaces,districtFloatStatus,qualified2016,qualified2017,wksDistrictStatus,zegrze2018october:zegrze2018octoberstatus,wladyslawowo2013,marine2013RoundsStatus,wladyslawowo2015:wladyslawowo2015status,darlowo2016autumn:darlowo2016autumnstatus,darlowo2016:darlowo2016status,darlowek2015:darlowek2015status,...(marine2019?{marine2019}:{})};
 }
-module.exports={legionowo2011,legionowo2011Sections,verifiedNationalSpinningCompletions,officialIceSupplementalSections,lipkaSources,lipkaOtherSections,districtSupplementalTeamProjections,districtSpinningProjections,iceSeason2018,iceSeason2012,districtIceTeamProjections,qualifiers2016,qualifiers2017,marine2013,verifiedMarine2013,zegrze2018october,wladyslawowo2015,darlowo2016autumn,darlowo2016,darlowek2015,expectedArchiveEvent,completeWladyslawowo2013,confirmedRows,sectionsWithConfirmedNames,addConfirmedNameResults,apply,applyMarine,applyGruntGP,applyPartialGP,applyWieliszew,apply2022to2025};
+module.exports={projectNationalSpinningDetails,legionowo2011,legionowo2011Sections,verifiedNationalSpinningCompletions,officialIceSupplementalSections,lipkaSources,lipkaOtherSections,districtSupplementalTeamProjections,districtSpinningProjections,iceSeason2018,iceSeason2012,districtIceTeamProjections,qualifiers2016,qualifiers2017,marine2013,verifiedMarine2013,zegrze2018october,wladyslawowo2015,darlowo2016autumn,darlowo2016,darlowek2015,expectedArchiveEvent,completeWladyslawowo2013,confirmedRows,sectionsWithConfirmedNames,addConfirmedNameResults,apply,applyMarine,applyGruntGP,applyPartialGP,applyWieliszew,apply2022to2025};

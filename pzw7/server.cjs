@@ -272,6 +272,10 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
   if(modernArchiveStatus?.darlowek2015==='installed')openClubResults.set(archiveNext.darlowek2015.id,archiveNext.darlowek2015.open_sections);
   for(const key of ['wladyslawowo2015','darlowo2016autumn','zegrze2018october'])if(modernArchiveStatus?.[key]==='installed')openClubResults.set(archiveNext[key].id,archiveNext[key].open_sections);
   if(modernArchiveStatus?.lipkaStatus==='installed')for(const [id,e] of archiveNext.lipkaSources)openClubResults.set(id,archiveNext.lipkaOtherSections(e));
+  const verifiedSpinDetails=new Set(modernArchiveStatus?.nationalSpinningDetailStatuses?.filter(x=>x.status==='installed').map(x=>x.id)??[]);
+  for(const year of ['2016','2017'])for(const e of require('./archive-national-spinning-'+year+'.json').events){
+    if(verifiedSpinDetails.has(e.id)&&e.open_sections)openClubResults.set(e.id,archiveNext.projectNationalSpinningDetails(e).open_sections);
+  }
   function publicResult(id){
     if(id==='archive-2015-national-morskie-gpp-roczna'&&modernArchiveStatus?.marineGpp2015Status==='installed')id='archive-2015-national-morskie-gpp';
     if(legionowoUnified&&id===legionowo.oldId)id=legionowo.id;
@@ -284,7 +288,7 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
     const openSections=openClubResults.get(id);
     const supplemental=showLegionowo?trailingArchiveSections[legionowo.oldId]:(modernArchiveStatus&&Object.hasOwn(trailingArchiveSections,id))?trailingArchiveSections[id]:[];
     const sections=[...(openSections??[]),...linkedSections,...supplemental];
-    const result={event:e,sections,interclub_sections:historicalEvents.interclubSections(id,linkedSections,db),rows:all(`SELECT p.id AS player_id,p.first_name,p.last_name,r.round_key,r.placing,r.weight_g,d.station,d.sector_points,h.points AS historical_points,h.point_label,h.note AS historical_note,h.source_name
+    const result={event:e,sections,...(verifiedSpinDetails.has(id)?{fit_result_tables:true}:{}),interclub_sections:historicalEvents.interclubSections(id,linkedSections,db),rows:all(`SELECT p.id AS player_id,p.first_name,p.last_name,r.round_key,r.placing,r.weight_g,d.station,d.sector_points,h.points AS historical_points,h.point_label,h.note AS historical_note,h.source_name
       FROM pzw7_player_results r JOIN pzw7_players p ON p.id=r.player_id LEFT JOIN pzw7_result_detail d ON d.player_id=r.player_id AND d.event_id=r.event_id AND d.round_key=r.round_key LEFT JOIN pzw7_historical_result h ON h.player_id=r.player_id AND h.event_id=r.event_id AND h.round_key=r.round_key WHERE r.event_id=?
       ORDER BY CASE WHEN r.round_key='overall' THEN 0 ELSE 1 END,r.round_key,r.placing IS NULL,r.placing,p.last_name,p.first_name`,id).map(r=>({...r,display_name:r.source_name?historicalEvents.approvedDisplay([r.source_name],r.first_name,r.last_name)?.[0]:null}))};
     if(id===archiveImport.data.id){

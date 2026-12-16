@@ -260,7 +260,7 @@ async function resultsView(selected,seq){
       if(publishedSections?.length){
         for(const t of publishedSections){
           const grid=table(t.headers,t.rows.map(x=>[...(x.display_cells||x.cells),x.player_id]),t.headers.length,t.rows.map(x=>x.placing));
-          if(r.event.id==='archive-2011-06-18-zegrze-okreg-spinning'){
+          if(r.event.id==='archive-2011-06-18-zegrze-okreg-spinning'||r.fit_result_tables){
             grid.classList.add('result-table-fit');
             grid.querySelector('table')?.setAttribute('role','table');
             for(const group of grid.querySelectorAll('thead,tbody'))group.setAttribute('role','rowgroup');
