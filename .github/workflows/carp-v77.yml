@@ -150,8 +150,10 @@ jobs:
           production=Path('../production-v76/api.php')
           import hashlib
           with Path('../old.sha').open('a') as out:out.write(hashlib.sha256(production.read_bytes()).hexdigest()+'  api.php\n')
-          anchor="if($u['role']!=='admin')fail('Brak uprawnień administratora.',403);"
-          action="""if($a==='spinka'){
+          anchor="if(!$u)fail('Zaloguj się.',401);"
+          action="""\nif($a==='spinka'){
+              if(!$u||$u['status']!=='approved')fail('Zaloguj się.',401);
+              if(!empty($u['mustChange']))fail('Najpierw zmień hasło początkowe.',403);
               $count=(int)($s['users'][$key]['spinkaCount']??0);
               if(!array_key_exists('count',$in))return ['count'=>$count];
               $next=$in['count'];$expected=$in['expected']??null;
@@ -163,11 +165,10 @@ jobs:
           """
           for source,dest in [(Path('public/api.php'),Path('public/api.php')),(production,Path('../production-v76/api-v77.php'))]:
               code=source.read_text()
-              assert code.count(anchor)==1
-              guard=code.index("if($u['mustChange'])fail")
-              assert guard<code.index(anchor) and code.index("if(!$u)fail")<guard
+              print('API authentication anchor count:',source.name,code.count(anchor))
+              assert code.count(anchor)==1,('Authentication anchor',code.count(anchor))
               assert "if($a==='spinka')" not in code
-              dest.write_text(code.replace(anchor,action+anchor,1))
+              dest.write_text(code.replace(anchor,anchor+action,1))
           js=Path('public/app.js');s=js.read_text()
           assert s.count("const VERSION='76'")==1
           js.write_text(s.replace("const VERSION='76'","const VERSION='77'",1)+'\n'+Path('../carp-release/v77-compact.js').read_text())
