@@ -24331,6 +24331,256 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2011-06-17-national-morskie-gpp-ustka",
+      "event_date": "2011-06-17",
+      "title": "Morskie Grand Prix Polski – Puchar Burmistrza Ustki (17–19.06.2011)",
+      "discipline": "Morskie",
+      "venue": "Ustka – Bałtyk (z kutrów)",
+      "gp": false,
+      "source_url": "https://dragon-fishing.com/en/czytelnia/zawody-i-wydarzenia/1178-gpx-polski-2011-r-o-puchar-burmistrza-ustki",
+      "note": "Klasyfikacja końcowa z relacji z zawodów. Potwierdzenie miejsca w wykazie osiągnięć zawodnika: https://pzw7.ompzw.pl/artykul/piotr-kozak. Daty i łowienie z kutrów: terminarz PZW https://1577.pzw.pl/szczegoly-artykulu/terminarz-ogolnopolskich-zawodow-wedkarskich-w-2011r_HmOt62t7xwOzetWNlb8E?print=pdf. Pełny protokół tur nie jest dostępny.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – wynik Piotra Kozaka",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty według relacji"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "overall",
+              "placing": 5,
+              "weight_g": null,
+              "points": 166,
+              "point_label": "Punkty według relacji",
+              "note": "",
+              "cells": [
+                "5",
+                "Piotr Kozak",
+                "WKS Okręg Mazowiecki",
+                "166"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2012-06-22-national-morskie-gpp-ustka",
+      "event_date": "2012-06-22",
+      "title": "Morskie Grand Prix Polski – Puchar Burmistrza Ustki (22–24.06.2012)",
+      "discipline": "Morskie",
+      "venue": "Ustka – Bałtyk (z kutrów)",
+      "gp": false,
+      "source_url": "https://pzw.org.pl/pliki/prezentacje/2747/wiadomosci/64236/pliki/gpx_puchar_burmistrza_ustki.pdf",
+      "note": "Wyciąg dla Siódemki Warszawa z oficjalnego protokołu indywidualnego. Protokół tur podaje miejsca sektorowe, nie miejsca ogólne tur. Punkty sektorowe dla startu bez ryby zachowano osobno.",
+      "sections": [
+        {
+          "label": "I tura – zawodnicy Siódemki Warszawa",
+          "headers": [
+            "Miejsce sektorowe",
+            "Zawodnik",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "Nowakowski Piotr",
+              "round_key": "T1",
+              "placing": 3,
+              "weight_g": null,
+              "points": 215,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "3",
+                "Piotr Nowakowski",
+                "45",
+                "215",
+                "3"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "Kujanek Michejasz",
+              "round_key": "T1",
+              "placing": 3,
+              "weight_g": null,
+              "points": 252,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "3",
+                "Michejasz Kujanek",
+                "64",
+                "252",
+                "3"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Dorant Jacek",
+              "round_key": "T1",
+              "placing": 6,
+              "weight_g": null,
+              "points": 158,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "6",
+                "Jacek Dorant",
+                "44",
+                "158",
+                "6"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "II tura – zawodnicy Siódemki Warszawa",
+          "headers": [
+            "Miejsce sektorowe",
+            "Zawodnik",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Dorant Jacek",
+              "round_key": "T2",
+              "placing": 12,
+              "weight_g": null,
+              "points": 103,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "12",
+                "Jacek Dorant",
+                "42",
+                "103",
+                "12"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "Nowakowski Piotr",
+              "round_key": "T2",
+              "placing": 13,
+              "weight_g": null,
+              "points": 57,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "13",
+                "Piotr Nowakowski",
+                "47",
+                "57",
+                "13"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "Kujanek Michejasz",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "Bez ryby; w protokole 14 punktów sektorowych.",
+              "cells": [
+                "—",
+                "Michejasz Kujanek",
+                "—",
+                "0",
+                "14"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Klasyfikacja końcowa – zawodnicy Siódemki Warszawa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Suma punktów sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "Nowakowski Piotr",
+              "round_key": "overall",
+              "placing": 33,
+              "weight_g": null,
+              "points": 272,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "33",
+                "Piotr Nowakowski",
+                "47",
+                "272",
+                "16"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "Kujanek Michejasz",
+              "round_key": "overall",
+              "placing": 41,
+              "weight_g": null,
+              "points": 252,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "41",
+                "Michejasz Kujanek",
+                "64",
+                "252",
+                "17"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Dorant Jacek",
+              "round_key": "overall",
+              "placing": 46,
+              "weight_g": null,
+              "points": 261,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "46",
+                "Jacek Dorant",
+                "44",
+                "261",
+                "18"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "teamKadra2025Rows": [
