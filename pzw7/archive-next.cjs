@@ -1852,7 +1852,7 @@ function expectedArchiveProjection(e){
  const districtSpin=verifiedDistrictSpinningRoundCompletions.find(x=>x.id===e.id);
  if(districtSpin)return {...e,...districtSpin,completedMarineProtocol:true,open_sections:districtSpinningProjections[e.id]};
  const nationalSpin=verifiedNationalSpinningCompletions.find(x=>x.id===e.id);
- if(nationalSpin)return {...e,...nationalSpin,completedMarineProtocol:true};
+ if(nationalSpin)return {...e,...withVerifiedWarsaw2014FinalCounts(nationalSpin),completedMarineProtocol:true};
  const archiveFeeder=verifiedArchivedFeederCompletions.find(x=>x.id===e.id);
  if(archiveFeeder)return {...e,...archiveFeeder,completedMarineProtocol:true};
  const mf26=nationalMethodFeeder26Completions.find(x=>x.id===e.id);
@@ -1971,6 +1971,53 @@ function applyVerifiedHalinowWeights(db,events){
  }catch(e){db.exec('ROLLBACK');throw e;}
 }
 
+function withVerifiedWarsaw2014FinalCounts(e){
+ if(e.id!=='archive-2014-09-05-zegrze-national-spinning-gpp')return e;
+ const assert=require('node:assert/strict');
+ const proof={'Jan Frąckiewicz':[2,6],'Remigiusz Tyszkiewicz':[7,2]};
+ const source='https://ompzw.pl/files/filesfile/1/file-691.pdf';
+ assert.equal(e.source_url,source);
+ for(const [name,counts] of Object.entries(proof))for(const [i,n] of counts.entries()){
+  const t=e.sections.find(t=>t.rows.some(r=>r.round_key==='T'+(i+1)));
+  const r=t.rows.find(r=>r.first_name+' '+r.last_name===name);
+  assert.equal(r.cells[t.headers.indexOf('Ryby [szt.]')],String(n),name);
+ }
+ return {...e,note:e.note+' W finale zsumowano liczbę ryb z dwóch osobnych protokołów turowych.',
+  sections:e.sections.map(t=>{
+   if(!t.rows.every(r=>r.round_key==='overall'))return t;
+   assert(!t.headers.includes('Ryby [szt.]'));
+   return {...t,headers:[...t.headers,'Ryby [szt.]'],rows:t.rows.map(r=>{
+    const counts=proof[r.first_name+' '+r.last_name];assert(counts);
+    return {...r,cells:[...r.cells,String(counts[0]+counts[1])]};
+   })};
+  })};
+}
+function applyWarsaw2014FinalCounts(db,e){
+ const patch=withVerifiedWarsaw2014FinalCounts(e);
+ const {id}=e, migration=id+'-verified-final-counts-v1';
+ const get=(q,...a)=>db.prepare(q).get(...a),all=(q,...a)=>db.prepare(q).all(...a),run=(q,...a)=>db.prepare(q).run(...a);
+ db.exec('BEGIN IMMEDIATE');
+ try{
+  if(get('SELECT 1 FROM pzw7_archive_migrations WHERE id=?',migration)){db.exec('COMMIT');return;}
+  const [before]=e.sections,[after]=patch.sections, meta=get('SELECT source_url,notes FROM pzw7_event_meta WHERE event_id=?',id);
+  const fields=get('SELECT * FROM pzw7_archive_sections WHERE event_id=? AND seq=0',id);
+  const rows=all(`SELECT t.seq,t.player_id,t.round_key,t.cells_json,p.first_name,p.last_name,r.placing,r.weight_g,h.points
+   FROM pzw7_archive_section_rows t JOIN pzw7_players p ON p.id=t.player_id
+   JOIN pzw7_player_results r USING(player_id,event_id,round_key) JOIN pzw7_historical_result h USING(player_id,event_id,round_key)
+   WHERE t.event_id=? AND t.section_seq=0 ORDER BY t.seq`,id);
+  if(meta?.source_url!==e.source_url||meta.notes!==e.note||fields?.label!==before.label||fields.headers_json!==JSON.stringify(before.headers)||
+     rows.length!==before.rows.length||!rows.every((r,i)=>{
+      const x=before.rows[i];return r.seq===i&&r.first_name===x.first_name&&r.last_name===x.last_name&&r.round_key===x.round_key&&
+       r.placing===x.placing&&r.weight_g===x.weight_g&&r.points===x.points&&r.cells_json===JSON.stringify(x.cells);
+     })){db.exec('ROLLBACK');return;}
+  run('UPDATE pzw7_archive_sections SET headers_json=? WHERE event_id=? AND seq=0',JSON.stringify(after.headers),id);
+  for(const [i,r] of after.rows.entries())run('UPDATE pzw7_archive_section_rows SET cells_json=? WHERE event_id=? AND section_seq=0 AND seq=?',
+    JSON.stringify(r.cells),id,i);
+  run('UPDATE pzw7_event_meta SET notes=? WHERE event_id=?',patch.note,id);
+  run('INSERT INTO pzw7_archive_migrations(id) VALUES(?)',migration);
+  db.exec('COMMIT');
+ }catch(e){db.exec('ROLLBACK');throw e;}
+}
 const turawa2013RoundOne={id:'archive-2013-06-08-national-spinning-gpp-turawa',source:'https://www.yumpu.com/xx/document/view/36702949/sandacz-turawy-i-turapdf-59927-kb-pzw/2'};
 function withVerifiedTurawa2013StartNumbers(event){
  const assert=require('node:assert/strict');
@@ -2074,7 +2121,12 @@ function apply2022to2025(db,store){
   }
   return {id:e.id,status};
  });
- const nationalSpinningRoundsStatus=verifiedNationalSpinningCompletions.map(x=>({id:x.id,status:completeMarineProtocol(db,store,withVerifiedRoundPlaces(a.events.find(e=>e.id===x.id)),x,x.sections.reduce((sum,s)=>sum+s.rows.length,0))}));
+ const nationalSpinningRoundsStatus=verifiedNationalSpinningCompletions.map(x=>{
+  const count=x.sections.reduce((sum,s)=>sum+s.rows.length,0);
+  const status=completeMarineProtocol(db,store,withVerifiedRoundPlaces(a.events.find(e=>e.id===x.id)),x,count);
+  if(status==='installed'&&x.id==='archive-2014-09-05-zegrze-national-spinning-gpp')applyWarsaw2014FinalCounts(db,x);
+  return {id:x.id,status};
+ });
  const archivedFeederStatus=verifiedArchivedFeederCompletions.map(x=>({id:x.id,status:completeMarineProtocol(db,store,a.events.find(e=>e.id===x.id),x,x.sections.reduce((sum,s)=>sum+s.rows.length,0))}));
  const nationalMethodFeeder26Status=nationalMethodFeeder26Completions.map(x=>({id:x.id,status:completeMarineProtocol(db,store,a.events.find(e=>e.id===x.id),x,x.sections.reduce((sum,s)=>sum+s.rows.length,0))}));
  const serock21FullStatus=completeMarineProtocol(db,store,a.events.find(e=>e.id===serock21Full.id),serock21Full,54);

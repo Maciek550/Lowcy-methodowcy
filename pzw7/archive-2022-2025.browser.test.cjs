@@ -1533,6 +1533,8 @@ assert.deepEqual(warsaw14.rows.map(r=>[r.last_name,r.round_key,r.placing,r.secto
  ['Tyszkiewicz','T1',79,40,590],['Frąckiewicz','T1',90,45,220],
  ['Frąckiewicz','T2',69,35,680],['Tyszkiewicz','T2',82,41,280]
 ]);
+assert.deepEqual(warsaw14.sections[0].rows.map(r=>[r.placing,r.cells.at(-1)]),[[85,'8'],[87,'9']]);
+assert.equal(warsaw14.sections[0].headers.at(-1),'Ryby [szt.]');
 assert.deepEqual(warsaw14.sections.slice(-3).map(s=>s.rows[0].cells),[
  ['36','WKS Siódemka Warszawa','22,7','810','85'],
  ['35','WKS Siódemka Warszawa','25,7','960','76'],
