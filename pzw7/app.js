@@ -271,6 +271,7 @@ async function resultsView(selected,seq){
           const grid=table(t.headers,t.rows.map(x=>[...(x.display_cells||x.cells),x.player_id]),t.headers.length,t.rows.map(x=>x.placing));
           if(r.event.id==='archive-2011-06-18-zegrze-okreg-spinning'||r.fit_result_tables){
             grid.classList.add('result-table-fit');
+            if(r.district_team_rounds&&(t.headers.length>=13||t.headers.includes('Numer startowy')))grid.classList.add('result-table-fit-team');
             grid.querySelector('table')?.setAttribute('role','table');
             for(const group of grid.querySelectorAll('thead,tbody'))group.setAttribute('role','rowgroup');
             for(const row of grid.querySelectorAll('tr'))row.setAttribute('role','row');

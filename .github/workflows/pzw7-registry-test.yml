@@ -43,6 +43,7 @@ jobs:
       - run: node pzw7/archive-partial-gp.browser.test.cjs
       - run: node pzw7/archive-wieliszew.browser.test.cjs
       - run: node pzw7/archive-2022-2025.browser.test.cjs
+      - run: node pzw7/district-team-rounds.browser.test.cjs
 
   deploy:
     needs: registry
