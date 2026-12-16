@@ -256,6 +256,7 @@ async function resultsView(selected,seq){
       title.textContent=detailTitle(r.event);
       resultBody.replaceChildren(info(r.event.discipline+(r.event.venue?' · '+r.event.venue:'')));
       if(r.event.notes)resultBody.append(info(r.event.notes));
+      if(r.club7_rows?.some(rows=>rows.length))resultBody.append(info('„Koło 7” oznacza zawodników lub drużyny, których start dla Ochoty potwierdza protokół.'));
       if(r.interclub_sections)resultBody.append(info('Pełny protokół wszystkich kół. Do historii zawodników Koła 7 powiązano potwierdzone osoby; pozostałe nazwiska zachowano zgodnie ze źródłem.'));
       let roundGroup=null;
       function appendSection(label,grid,isRound){
@@ -267,9 +268,19 @@ async function resultsView(selected,seq){
       }
       const publishedSections=r.interclub_sections||r.sections;
       if(publishedSections?.length){
-        for(const t of publishedSections){
+        for(const [sectionIndex,t] of publishedSections.entries()){
           const grid=table(t.headers,t.rows.map(x=>[...(x.display_cells||x.cells),x.player_id]),t.headers.length,t.rows.map(x=>x.placing));
-          if(r.event.id==='archive-2011-06-18-zegrze-okreg-spinning'||r.fit_result_tables){
+          const ourRows=r.club7_rows?.[sectionIndex];
+          if(ourRows?.length){
+            const tr=grid.querySelectorAll('tbody tr');
+            for(const i of ourRows){
+              const row=tr[i];if(!row)continue;
+              row.classList.add('result-club7');
+              const cell=row.querySelector('.rank-name')||row.cells[1]||row.cells[0];
+              cell?.append(document.createTextNode(' '),n('span','Koło 7',{class:'result-club7-label'}));
+            }
+          }
+          if(r.event.id==='archive-2011-06-18-zegrze-okreg-spinning'||r.fit_result_tables||r.club7_rows){
             grid.classList.add('result-table-fit');
             if(r.district_team_rounds||r.fit_compact_tables)grid.classList.add('result-table-fit-team');
             grid.querySelector('table')?.setAttribute('role','table');
@@ -278,8 +289,9 @@ async function resultsView(selected,seq){
             for(const header of grid.querySelectorAll('th'))header.setAttribute('role','columnheader');
             for(const cell of grid.querySelectorAll('td')){
               cell.setAttribute('role','cell');
-              cell.dataset.caption=t.headers[cell.cellIndex];
-              if(cell.cellIndex===1)cell.classList.add('result-fit-name');
+              const headerOffset=cell.parentElement.cells.length-t.headers.length;
+              cell.dataset.caption=t.headers[cell.cellIndex-headerOffset]??'Miejsce';
+              if(cell.cellIndex===1||(r.club7_rows&&cell.classList.contains('rank-name')))cell.classList.add('result-fit-name');
             }
           }
           appendSection(t.label,grid,/(?:^|\s)(?:I{1,3}|IV|V|\d+)\s+tura\b|\btura\s+(?:I{1,3}|IV|V|\d+)\b/i.test(t.label));

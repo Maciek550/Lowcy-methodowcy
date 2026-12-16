@@ -223,3 +223,12 @@ main table:not(.compact-table) th{max-width:125px}
  .result-detail .result-table-fit-team .compact-table tbody td{display:block;min-width:0;max-width:none;padding:2px 3px;border:0;text-align:left;white-space:normal}
  .result-detail .result-table-fit-team tbody td::before{display:block;content:attr(data-caption) / "";font-size:.77em;font-weight:700;color:#365246;margin-bottom:2px}
 }
+
+/* Confirmed representation in a full interclub protocol; independent of "my result". */
+.result-detail tr.result-club7>td{background:#e8f4ec}
+.result-detail tr.result-club7>td:first-child{box-shadow:inset 4px 0 #347653}
+.result-club7-label{display:inline-block;margin-left:.25em;padding:1px 5px;border:1px solid #347653;border-radius:.32em;background:#e8f4ec;color:#174e35;font-size:.73em;font-weight:750;line-height:1.35;white-space:nowrap;vertical-align:middle}
+@media(max-width:740px){
+ .result-detail .result-table-fit tr.result-club7{background:#e8f4ec;box-shadow:inset 4px 0 #347653}
+ .result-detail .result-table-fit tr.result-club7>td:first-child:not(.rank-place){box-shadow:none}
+}
