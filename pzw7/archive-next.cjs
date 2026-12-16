@@ -542,7 +542,32 @@ function withVerifiedHistoricalSectorPlaces(event,source){
  assert.equal(evidence.size,0,event.id);
  return {...event,sections};
 }
+// Printed senior rankings of each round (not the final or subsector rankings).
+const districtFloatRoundProofs={
+ 'archive-2022-04-09-kobialka-okreg-splawik':[[6471,15,9,'C1 6',3880,2],[6472,15,10,'D1 14',2925,2]],
+ 'archive-2023-04-15-kobialka-okreg-splawik':[[7102,13,10,'E2 15',2665,2],[7103,13,25,'D1 8',4030,5]],
+ 'archive-2024-04-27-kobialka-okreg-splawik':[[7885,13,20,'A1 10',1400,4],[7893,13,29,'C2 17',1020,5]]
+};
+function withVerifiedDistrictFloatRoundPlaces(event,proof){
+ const assert=require('node:assert/strict');
+ assert.equal(event.sections.length,3,event.id);
+ const suffix=' Oba protokoły tur rozróżniają miejsce w całej turze, miejsce w podsektorze i punkty sektorowe.';
+ return {...event,note:event.note.trimEnd()+suffix,sections:event.sections.map((s,i)=>{
+  if(!i)return s; // Preserve the published overall standings.
+  const [file,page,placing,station,weight,subsectorPlace]=proof[i-1];
+  assert.deepEqual(s.headers,['Zawodnik','Podsektor / stan.','Waga [g]','Miejsce w podsektorze'],event.id);
+  assert.equal(s.rows.length,1,event.id);
+  const [r]=s.rows;
+  assert.deepEqual([r.first_name,r.last_name,r.round_key,r.placing,r.weight_g,r.points,r.cells[1]],
+   ['Maciej','Fabisiak','T'+i,subsectorPlace,weight,subsectorPlace,station],event.id);
+  const source_ref='https://ompzw.pl/files/filesfile/1/file-'+file+'.pdf#page='+page;
+  return {...s,headers:['Miejsce w turze','Zawodnik','Stanowisko','Waga [g]','Miejsce w podsektorze','Pkt sektorowe'],
+   rows:[{...r,placing,source_ref,note:'Miejsce w turze: '+placing+'. Miejsce w podsektorze: '+subsectorPlace+'. Protokół: '+source_ref,
+    cells:[String(placing),...r.cells.slice(0,3),String(subsectorPlace),r.cells[3]]}]};
+ })};
+}
 function withVerifiedRoundPlaces(event){
+ if(districtFloatRoundProofs[event.id])return withVerifiedDistrictFloatRoundPlaces(event,districtFloatRoundProofs[event.id]);
  if(historicalSectorPlaceProofs[event.id])return withVerifiedHistoricalSectorPlaces(event,historicalSectorPlaceProofs[event.id]);
  if(spin2012SectorPlaces[event.id])return withVerified2012SectorPlaces(event,spin2012SectorPlaces[event.id]);
  const individual=individualRoundPlaces[event.id], ranks=individual??teamRoundPlaces[event.id];
@@ -601,10 +626,15 @@ function applyVerifiedRoundPlaces(db,event){
    run('UPDATE pzw7_archive_sections SET headers_json=? WHERE event_id=? AND seq=?',JSON.stringify(s.headers),id,i);
    for(const [j,r] of s.rows.entries()){
     const x=prior.find(x=>x.section_seq===i&&x.seq===j);
-    if(r.placing!==null)run('UPDATE pzw7_player_results SET placing=? WHERE event_id=? AND player_id=? AND round_key=?',r.placing,id,x.player_id,x.round_key);
+    if(districtFloatRoundProofs[id]){
+     if(run('UPDATE pzw7_player_results SET placing=?,source_ref=? WHERE event_id=? AND player_id=? AND round_key=? AND placing=?',
+      r.placing,r.source_ref,id,x.player_id,x.round_key,x.placing).changes!==1)throw Error('district-float-round-place-conflict');
+     run('UPDATE pzw7_historical_result SET note=? WHERE event_id=? AND player_id=? AND round_key=?',r.note,id,x.player_id,x.round_key);
+    }else if(r.placing!==null)run('UPDATE pzw7_player_results SET placing=? WHERE event_id=? AND player_id=? AND round_key=?',r.placing,id,x.player_id,x.round_key);
     run('UPDATE pzw7_archive_section_rows SET cells_json=? WHERE event_id=? AND section_seq=? AND seq=?',JSON.stringify(r.cells),id,i,j);
    }
   }
+  if(districtFloatRoundProofs[id])run('UPDATE pzw7_event_meta SET notes=? WHERE event_id=?',complete.note,id);
   run('INSERT INTO pzw7_archive_migrations(id) VALUES(?)',migration);
   db.exec('COMMIT');return 'installed';
  }catch(err){
@@ -1289,7 +1319,7 @@ function apply2022to2025(db,store){
  const wladyslawowo2015status=completeMarineProtocol(db,store,a.events.find(e=>e.id===wladyslawowo2015.id),wladyslawowo2015,27);
  const darlowo2016autumnstatus=completeMarineProtocol(db,store,a.events.find(e=>e.id===darlowo2016autumn.id),darlowo2016autumn,27);
  const zegrze2018octoberstatus=completeMarineProtocol(db,store,a.events.find(e=>e.id===zegrze2018october.id),zegrze2018october,14);
- const roundPlaces=a.events.filter(e=>teamRoundPlaces[e.id]||individualRoundPlaces[e.id]||spin2012SectorPlaces[e.id]||historicalSectorPlaceProofs[e.id]).map(e=>({id:e.id,status:applyVerifiedRoundPlaces(db,e)}));
+ const roundPlaces=a.events.filter(e=>districtFloatRoundProofs[e.id]||teamRoundPlaces[e.id]||individualRoundPlaces[e.id]||spin2012SectorPlaces[e.id]||historicalSectorPlaceProofs[e.id]).map(e=>({id:e.id,status:applyVerifiedRoundPlaces(db,e)}));
  const qualified2016=qualifiers2016.map(q=>({id:q.id,status:completeMarineProtocol(db,store,a.events.find(e=>e.id===q.id),q,q.sections.reduce((n,t)=>n+t.rows.length,0))}));
  const qualified2017=qualifiers2017.map(q=>({id:q.id,status:completeMarineProtocol(db,store,a.events.find(e=>e.id===q.id),q,q.sections.reduce((n,t)=>n+t.rows.length,0))}));
  const wksDistrictStatus=a.events.filter(e=>wksDistrictTeams[e.id]).map(e=>({id:e.id,status:applyVerifiedWKSTeams(db,store,e),roundPlaces:fillDocumentedWKSRoundPlaces(db,e)}));
