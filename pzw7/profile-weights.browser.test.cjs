@@ -63,6 +63,9 @@ const id='archive-2026-05-23-halinow-okreg-method', float='archive-2025-10-04-ko
   assert.deepEqual(data.history.find(e=>e.id===id).results.map(r=>[r.placing,r.weight_g,r.sector_points]),[[32,8500,5]]);
   assert.deepEqual(data.history.find(e=>e.id===float24).results.map(r=>[r.round_key,r.placing,r.weight_g,r.placing_scope??null,r.sector_points]),
     [['T1',20,1400,'w turze',4],['T2',29,1020,'w turze',5],['overall',25,2420,null,9]]);
+  assert.deepEqual(data.history.find(e=>e.id==='archive-2026-04-25-kobialka-okreg-splawik').results.map(r=>
+    [r.round_key,r.placing,r.placing_scope??null,r.weight_g,r.historical_points,r.sector_points]),
+    [['T1',11,'w turze',null,1090,2],['T2',null,null,null,2560,3],['overall',7,null,null,3650,5]]);
   assert.deepEqual(data.history.find(e=>e.id===ice18).results.map(r=>[r.round_key,r.placing,r.weight_g,r.placing_scope??null,r.sector_points]),
     [['T1',3,865,'w turze',1],['T2',4,1005,'w turze',2],['overall',3,1870,null,3]]);
   assert.deepEqual(data.history.find(e=>e.id==='archive-2026-06-27-halinow-okreg-method').results.map(r=>[r.round_key,r.placing,r.weight_g,r.sector_points]),

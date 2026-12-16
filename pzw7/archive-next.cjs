@@ -548,6 +548,33 @@ const districtFloatRoundProofs={
  'archive-2023-04-15-kobialka-okreg-splawik':[[7102,13,10,'E2 15',2665,2],[7103,13,25,'D1 8',4030,5]],
  'archive-2024-04-27-kobialka-okreg-splawik':[[7885,13,20,'A1 10',1400,4],[7893,13,29,'C2 17',1020,5]]
 };
+const districtFloat2026Id='archive-2026-04-25-kobialka-okreg-splawik';
+const districtFloat2026Proof={
+ 2:{name:['Maciej','Fabisiak'],station:['D1','1'],fish:1090,sector:2,place:11,page:5},
+ 3:{name:['Maciej','Fabisiak'],station:['E2','13'],fish:2560,sector:3,place:null},
+ 4:{name:['Szymon','Bielecki'],station:['I2','25'],fish:430,sector:10,place:19,page:1}
+};
+const hasDistrictFloatRoundProof=id=>id===districtFloat2026Id||Boolean(districtFloatRoundProofs[id]);
+function withVerifiedDistrictFloat2026(event){
+ const assert=require('node:assert/strict');
+ assert.equal(event.sections.length,5,event.id);
+ const first='https://om.pzw.pl/brepo/panel_repo/2026/04/25/umouxt/komunikat-nr-4.pdf';
+ const reschedule='https://om.pzw.pl/brepo/panel_repo/2026/04/26/z3kfh2/komunikat-nr-5.pdf';
+ const note='I tura: 25.04.2026. II tura: 17.05.2026. Komunikat nr 5 potwierdza przełożenie II tury z 26.04 z powodu pogody. Nagłówek protokołu końcowego zachował pierwotny termin. W komunikacie nr 4 podano miejsca w I turze. Dla II tury protokół końcowy podaje punkty sektorowe, lecz nie miejsce w całej turze. Punkty za ryby nie są wagą.';
+ return {...event,note,sections:event.sections.map((s,i)=>{
+  if(i<2)return s; // Both final rankings and totals are unchanged.
+  const x=districtFloat2026Proof[i],r=s.rows[0];
+  assert.equal(s.rows.length,1,event.id);
+  assert.deepEqual(s.headers,['Zawodnik','Sektor','Stanowisko','Pkt za ryby','Miejsce w sektorze'],event.id);
+  assert.deepEqual([r.first_name,r.last_name,r.round_key,r.placing,r.weight_g,r.points,...r.cells.slice(1,3)],
+   [...x.name,i===3?'T2':'T1',x.sector,null,x.fish,...x.station],event.id);
+  const source_ref=x.page?first+'#page='+x.page:event.source_url;
+  const roundNote=x.page?'Miejsce w całej I turze z komunikatu nr 4. Protokół: '+source_ref:
+   'II tura odbyła się 17.05.2026. Protokół końcowy nie podaje miejsca w całej II turze. Zachowano punkty sektorowe. Komunikat o przełożeniu: '+reschedule;
+  return {...s,headers:['Miejsce w turze','Zawodnik','Sektor','Stanowisko','Pkt za ryby','Pkt sektorowe'],
+   rows:[{...r,placing:x.place,source_ref,note:roundNote,cells:[x.place==null?'—':String(x.place),...r.cells]}]};
+ })};
+}
 function withVerifiedDistrictFloatRoundPlaces(event,proof){
  const assert=require('node:assert/strict');
  assert.equal(event.sections.length,3,event.id);
@@ -567,6 +594,7 @@ function withVerifiedDistrictFloatRoundPlaces(event,proof){
  })};
 }
 function withVerifiedRoundPlaces(event){
+ if(event.id===districtFloat2026Id)return withVerifiedDistrictFloat2026(event);
  if(districtFloatRoundProofs[event.id])return withVerifiedDistrictFloatRoundPlaces(event,districtFloatRoundProofs[event.id]);
  if(historicalSectorPlaceProofs[event.id])return withVerifiedHistoricalSectorPlaces(event,historicalSectorPlaceProofs[event.id]);
  if(spin2012SectorPlaces[event.id])return withVerified2012SectorPlaces(event,spin2012SectorPlaces[event.id]);
@@ -626,7 +654,7 @@ function applyVerifiedRoundPlaces(db,event){
    run('UPDATE pzw7_archive_sections SET headers_json=? WHERE event_id=? AND seq=?',JSON.stringify(s.headers),id,i);
    for(const [j,r] of s.rows.entries()){
     const x=prior.find(x=>x.section_seq===i&&x.seq===j);
-    if(districtFloatRoundProofs[id]){
+    if(hasDistrictFloatRoundProof(id)){
      if(run('UPDATE pzw7_player_results SET placing=?,source_ref=? WHERE event_id=? AND player_id=? AND round_key=? AND placing=?',
       r.placing,r.source_ref,id,x.player_id,x.round_key,x.placing).changes!==1)throw Error('district-float-round-place-conflict');
      run('UPDATE pzw7_historical_result SET note=? WHERE event_id=? AND player_id=? AND round_key=?',r.note,id,x.player_id,x.round_key);
@@ -634,7 +662,7 @@ function applyVerifiedRoundPlaces(db,event){
     run('UPDATE pzw7_archive_section_rows SET cells_json=? WHERE event_id=? AND section_seq=? AND seq=?',JSON.stringify(r.cells),id,i,j);
    }
   }
-  if(districtFloatRoundProofs[id])run('UPDATE pzw7_event_meta SET notes=? WHERE event_id=?',complete.note,id);
+  if(hasDistrictFloatRoundProof(id))run('UPDATE pzw7_event_meta SET notes=? WHERE event_id=?',complete.note,id);
   run('INSERT INTO pzw7_archive_migrations(id) VALUES(?)',migration);
   db.exec('COMMIT');return 'installed';
  }catch(err){
@@ -1319,7 +1347,7 @@ function apply2022to2025(db,store){
  const wladyslawowo2015status=completeMarineProtocol(db,store,a.events.find(e=>e.id===wladyslawowo2015.id),wladyslawowo2015,27);
  const darlowo2016autumnstatus=completeMarineProtocol(db,store,a.events.find(e=>e.id===darlowo2016autumn.id),darlowo2016autumn,27);
  const zegrze2018octoberstatus=completeMarineProtocol(db,store,a.events.find(e=>e.id===zegrze2018october.id),zegrze2018october,14);
- const roundPlaces=a.events.filter(e=>districtFloatRoundProofs[e.id]||teamRoundPlaces[e.id]||individualRoundPlaces[e.id]||spin2012SectorPlaces[e.id]||historicalSectorPlaceProofs[e.id]).map(e=>({id:e.id,status:applyVerifiedRoundPlaces(db,e)}));
+ const roundPlaces=a.events.filter(e=>hasDistrictFloatRoundProof(e.id)||teamRoundPlaces[e.id]||individualRoundPlaces[e.id]||spin2012SectorPlaces[e.id]||historicalSectorPlaceProofs[e.id]).map(e=>({id:e.id,status:applyVerifiedRoundPlaces(db,e)}));
  const qualified2016=qualifiers2016.map(q=>({id:q.id,status:completeMarineProtocol(db,store,a.events.find(e=>e.id===q.id),q,q.sections.reduce((n,t)=>n+t.rows.length,0))}));
  const qualified2017=qualifiers2017.map(q=>({id:q.id,status:completeMarineProtocol(db,store,a.events.find(e=>e.id===q.id),q,q.sections.reduce((n,t)=>n+t.rows.length,0))}));
  const wksDistrictStatus=a.events.filter(e=>wksDistrictTeams[e.id]).map(e=>({id:e.id,status:applyVerifiedWKSTeams(db,store,e),roundPlaces:fillDocumentedWKSRoundPlaces(db,e)}));
