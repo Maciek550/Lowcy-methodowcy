@@ -1072,7 +1072,15 @@ for(const [id,ranks,points] of [
  ['archive-2015-10-01-national-spinning-mp',[null,99,104],[0,150,110]],
 ]){
  const v=await get('/api/results?event='+id), old=require('./archive-national.json').events.find(e=>e.id===id);
- assert.deepEqual(v.sections[0].rows.map(r=>[r.cells,r.placing]),old.sections[0].rows.map(r=>[r.cells,r.placing]));
+ const fishCounts={
+  'archive-2015-06-20-national-spinning-gpp':[28,13,15],
+  'archive-2015-07-03-national-spinning-gpp':[2,1,1],
+ }[id];
+ if(fishCounts){
+  assert(v.sections.every(t=>t.headers.at(-1)==='Ryby [szt.]'));
+  assert.deepEqual(v.sections.map(t=>Number(t.rows[0].cells.at(-1))),fishCounts);
+ }
+ assert.deepEqual(v.sections[0].rows.map(r=>[fishCounts?r.cells.slice(0,-1):r.cells,r.placing]),old.sections[0].rows.map(r=>[r.cells,r.placing]));
  for(const [j,rank] of ranks.entries()){
   const t=v.sections[j+1], r=v.rows.find(r=>r.round_key==='T'+(j+1));
   assert.deepEqual(t.headers.slice(0,6),['Miejsce w turze','Zawodnik','Sektor','Punkty za ryby','Punkty sektorowe','Najdłuższa ryba [cm]']);

@@ -368,9 +368,9 @@ const grebow21Full=require('./archive-2024-2025-klub-mucha-spinning.json').grebo
 const serock21Full=require('./archive-2024-2025-klub-mucha-spinning.json').serock21Full;
 const grebow19Full=require('./archive-2024-2025-klub-mucha-spinning.json').grebow19Full;
 const flyDistrict23Completions=require('./archive-2024-2025-klub-mucha-spinning.json').flyDistrict23Completions;
-function completeMarineProtocol(db,store,e,protocol,expectedRows){
+function completeMarineProtocol(db,store,e,protocol,expectedRows,migrationSuffix='-complete-protocol-v1'){
  const assert=require('node:assert/strict');
- const {id}=protocol, migration=id+'-complete-protocol-v1',legacy=e.sections;
+ const {id}=protocol, migration=id+migrationSuffix,legacy=e.sections;
  const sameExistingProfile=(actual,expected)=>
   actual.first_name===expected.first_name&&actual.last_name===expected.last_name||
   protocol.verifiedExistingProfileAliases?.some(x=>x.first_name===expected.first_name&&x.last_name===expected.last_name&&
@@ -1762,10 +1762,29 @@ function projectNationalSpinningDetails(e){
  }]:e.open_sections;
  return {...e,note,sections,...(open?{open_sections:open}:{}),...(nogat?{allowVerifiedRoundPlaces:true,verifiedResultSourceRefs:true}:{})};
 }
+// Signed GKS sector and round protocols give the numbers of fish, not weights.
+const officialSpinningFishCounts={
+ 'archive-2015-06-20-national-spinning-gpp':{T1:13,T2:15},
+ 'archive-2015-07-03-national-spinning-gpp':{T1:1,T2:1},
+};
+function withOfficialSpinningFishCounts(event){
+ const counts=officialSpinningFishCounts[event.id];
+ if(!counts)return event;
+ const assert=require('node:assert/strict');
+ return {...event,note:event.note+' Liczbę ryb w turach podano z protokołów GKS; w finale pokazano sumę obu tur.',
+  sections:event.sections.map(t=>({...t,headers:[...t.headers,'Ryby [szt.]'],
+   rows:t.rows.map(r=>{
+    assert.equal(r.first_name+' '+r.last_name,'Remigiusz Tyszkiewicz');
+    assert.equal(r.weight_g,null);
+    const count=r.round_key==='overall'?counts.T1+counts.T2:counts[r.round_key];
+    assert(Number.isInteger(count)&&count>=0);
+    return {...r,cells:[...r.cells,String(count)]};
+   })}))};
+}
 function expectedArchiveProjection(e){
  if(e.id===wisla2012Id)return withWisla2012Round(withVerifiedRoundPlaces(e));
  const detailed=projectNationalSpinningDetails(e);
- if(detailed)return detailed;
+ if(detailed)return withOfficialSpinningFishCounts(detailed);
  if(e.id===oldMarineGpp2015)return officialMarine2015(e);
  if(verifiedNationalMarineRoundRows[e.id])return withMarineSourceNote(projectVerifiedNationalMarineRounds(e));
  if(e.id==='archive-2019-05-09-national-morskie-mp')return projectVerifiedDarlowo2019(e);
@@ -1983,7 +2002,12 @@ function apply2022to2025(db,store){
  const districtSpinningRoundsStatus=verifiedDistrictSpinningRoundCompletions.map(x=>({id:x.id,status:completeMarineProtocol(db,store,withVerifiedRoundPlaces(a.events.find(e=>e.id===x.id)),x,x.sections.reduce((sum,s)=>sum+s.rows.length,0))}));
  const nationalSpinningDetailStatuses=a.events.filter(e=>nationalSpinningDetailedRounds[e.id]||earlyNationalSpinningNumbers[e.id]).map(e=>{
   const proof=projectNationalSpinningDetails(e), baseline=earlyNationalSpinningNumbers[e.id]?withVerifiedRoundPlaces(e):e;
-  return {id:e.id,status:completeMarineProtocol(db,store,baseline,proof,proof.sections.reduce((n,t)=>n+t.rows.length,0))};
+  const rowCount=proof.sections.reduce((n,t)=>n+t.rows.length,0);
+  const status=completeMarineProtocol(db,store,baseline,proof,rowCount);
+  if(status==='installed'&&officialSpinningFishCounts[e.id]){
+   return {id:e.id,status:completeMarineProtocol(db,store,proof,withOfficialSpinningFishCounts(proof),rowCount,'-fish-counts-v1')};
+  }
+  return {id:e.id,status};
  });
  const nationalSpinningRoundsStatus=verifiedNationalSpinningCompletions.map(x=>({id:x.id,status:completeMarineProtocol(db,store,withVerifiedRoundPlaces(a.events.find(e=>e.id===x.id)),x,x.sections.reduce((sum,s)=>sum+s.rows.length,0))}));
  const archivedFeederStatus=verifiedArchivedFeederCompletions.map(x=>({id:x.id,status:completeMarineProtocol(db,store,a.events.find(e=>e.id===x.id),x,x.sections.reduce((sum,s)=>sum+s.rows.length,0))}));
