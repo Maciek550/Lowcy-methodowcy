@@ -343,9 +343,10 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
       :historicalEvents.interclubSections(id,linkedSections,db);
     // Compare the representation recorded for this particular start, not current
     // membership or the destination of a historical player link.
-    const interclubSources=new Set(['archive-2024-11-10-national-spinning-puchar-zegrze','archive-2019-05-11-okreg-splawik-puchar-prezesa-zo-halinow','archive-2012-03-31-petla-miedzykolowe','archive-2013-02-16-miedzykolowe','archive-2014-04-05-miedzykolowe-splawik','archive-2017-03-25-krolewski-miedzykolowe','archive-2018-08-26-serock-miedzykolowe']);
+    const interclubSources=new Set(['archive-2019-10-19-okreg-spinning-ii-gpx-zegrze','archive-2024-11-10-national-spinning-puchar-zegrze','archive-2019-05-11-okreg-splawik-puchar-prezesa-zo-halinow','archive-2012-03-31-petla-miedzykolowe','archive-2013-02-16-miedzykolowe','archive-2014-04-05-miedzykolowe-splawik','archive-2017-03-25-krolewski-miedzykolowe','archive-2018-08-26-serock-miedzykolowe']);
     const club7Rows=(interclubSources.has(id)||(kobialka15&&interclub))?(interclub??sections).map(section=>{
       const column=section.headers.findIndex(h=>/^(?:Koło|Nr koła|PZW nr|Drużyna)$/i.test(h));
+      if(id==='archive-2019-10-19-okreg-spinning-ii-gpx-zegrze')return section.rows.flatMap((row,i)=>/^Koło 7 Warszawa Ochota(?:\s|$)/.test(String(row.cells[column]??''))?[i]:[]);
       if(id==='archive-2019-05-11-okreg-splawik-puchar-prezesa-zo-halinow')return section.rows.flatMap((row,i)=>row.cells[column]==='Koło 7 Warszawa Ochota'?[i]:[]);
       return column<0?[]:section.rows.flatMap((row,i)=>/^\s*(?:(?:koło\s+)?(?:pzw\s+)?nr\.?\s+)?7(?:\s|$)/i.test(String(row.cells[column]??''))?[i]:[]);
     }):null;
@@ -355,7 +356,7 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
     if(recentProofCards.has(id)){
       const url=recentProofCards.get(id);
       if(/^https:\/\/(?:ompzw\.pl|xtramarlin\.pl|katowice\.pzw\.pl)\//.test(url))result.evidence=[{label:'Źródło wyników (PDF)',url}];
-      if(id==='archive-morskie-okreg-gpx-2017-2018-po-mo'||/^archive-\d{4}-okreg-spinning-/.test(id))result.fit_result_tables=true;
+      if(id==='archive-2019-10-19-okreg-spinning-ii-gpx-zegrze'||id==='archive-morskie-okreg-gpx-2017-2018-po-mo'||/^archive-\d{4}-okreg-spinning-/.test(id))result.fit_result_tables=true;
     }
     if(worldIce){
       result.fit_result_tables=true;

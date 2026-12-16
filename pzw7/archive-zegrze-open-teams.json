@@ -3072,6 +3072,426 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2019-10-19-okreg-spinning-ii-gpx-zegrze",
+      "event_date": "2019-10-19",
+      "title": "II Spinningowe Zawody Eliminacyjne Okręgu Mazowieckiego – Zalew Zegrzyński",
+      "discipline": "Spinning",
+      "scope": "district",
+      "venue": "Zalew Zegrzyński – Pogorzelec, Serock i Zegrze",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-5233.pdf",
+      "gp": false,
+      "note": "Jedna tura z łodzi. Zestawienia indywidualne Koła nr 7, miejsca w sektorach obok miejsc w klasyfikacji końcowej. Wyniki w punktach za ryby, bez wag. W klasyfikacji drużynowej pełna dziewiątka. Data 19.10.2019 z nagłówków i oficjalnej relacji OM (stopka na stronie drużynowej zawiera literówkę).",
+      "sections": [
+        {
+          "label": "Seniorzy – klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Koło",
+            "Sektor",
+            "Nr startowy",
+            "Łódź",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Miejsce w sektorze"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "placing": 9,
+              "source": "SOBCZAK Daniel",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 2200,
+              "point_label": "Punkty za ryby",
+              "station": "C-73",
+              "sector_points": 3,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-5233.pdf#page=10",
+              "note": "Koło 7 Warszawa Ochota I d. Sektor C, nr startowy 73, łódź 7. Miejsce w sektorze: 3. Protokół sektora: https://ompzw.pl/files/filesfile/1/file-5233.pdf#page=5.",
+              "cells": [
+                "9",
+                "Daniel Sobczak",
+                "Koło 7 Warszawa Ochota I d",
+                "C",
+                "73",
+                "7",
+                "15",
+                "22,8",
+                "2 200",
+                "3"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "placing": 19,
+              "source": "URBAŃSKA Monika",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 2300,
+              "point_label": "Punkty za ryby",
+              "station": "A-16",
+              "sector_points": 7,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-5233.pdf#page=10",
+              "note": "Koło 7 Warszawa Ochota II d. Sektor A, nr startowy 16, łódź 9. Miejsce w sektorze: 7. Protokół sektora: https://ompzw.pl/files/filesfile/1/file-5233.pdf#page=1.",
+              "cells": [
+                "19",
+                "Monika Urbańska",
+                "Koło 7 Warszawa Ochota II d",
+                "A",
+                "16",
+                "9",
+                "2",
+                "68,5",
+                "2 300",
+                "7"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "placing": 22,
+              "source": "SKWARSKI Sebastian",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 2180,
+              "point_label": "Punkty za ryby",
+              "station": "A-24",
+              "sector_points": 8,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-5233.pdf#page=10",
+              "note": "Koło 7 Warszawa Ochota. Sektor A, nr startowy 24, łódź 12. Miejsce w sektorze: 8. Protokół sektora: https://ompzw.pl/files/filesfile/1/file-5233.pdf#page=1.",
+              "cells": [
+                "22",
+                "Sebastian Skwarski",
+                "Koło 7 Warszawa Ochota",
+                "A",
+                "24",
+                "12",
+                "10",
+                "26,2",
+                "2 180",
+                "8"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "placing": 32,
+              "source": "DĄBROWSKI Adam",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 1780,
+              "point_label": "Punkty za ryby",
+              "station": "A-12",
+              "sector_points": 11,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-5233.pdf#page=11",
+              "note": "Koło 7 Warszawa Ochota I d. Sektor A, nr startowy 12, łódź 1. Miejsce w sektorze: 11. Protokół sektora: https://ompzw.pl/files/filesfile/1/file-5233.pdf#page=1.",
+              "cells": [
+                "32",
+                "Adam Dąbrowski",
+                "Koło 7 Warszawa Ochota I d",
+                "A",
+                "12",
+                "1",
+                "6",
+                "45,8",
+                "1 780",
+                "11"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "placing": 36,
+              "source": "KUCHARCZUK Paweł",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 1080,
+              "point_label": "Punkty za ryby",
+              "station": "C-75",
+              "sector_points": 12,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-5233.pdf#page=11",
+              "note": "Koło 7 Warszawa Ochota II d. Sektor C, nr startowy 75, łódź 17. Miejsce w sektorze: 12. Protokół sektora: https://ompzw.pl/files/filesfile/1/file-5233.pdf#page=5.",
+              "cells": [
+                "36",
+                "Paweł Kucharczuk",
+                "Koło 7 Warszawa Ochota II d",
+                "C",
+                "75",
+                "17",
+                "5",
+                "24,6",
+                "1 080",
+                "12"
+              ]
+            },
+            {
+              "first_name": "Karol",
+              "last_name": "Mazurek",
+              "placing": 37,
+              "source": "MAZUREK Karol",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 1700,
+              "point_label": "Punkty za ryby",
+              "station": "A-33",
+              "sector_points": 13,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-5233.pdf#page=11",
+              "note": "Koło 7 Warszawa Ochota. Sektor A, nr startowy 33, łódź 13. Miejsce w sektorze: 13. Protokół sektora: https://ompzw.pl/files/filesfile/1/file-5233.pdf#page=1.",
+              "cells": [
+                "37",
+                "Karol Mazurek",
+                "Koło 7 Warszawa Ochota",
+                "A",
+                "33",
+                "13",
+                "2",
+                "57,1",
+                "1 700",
+                "13"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "placing": 58,
+              "source": "KOZAK Piotr",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 1380,
+              "point_label": "Punkty za ryby",
+              "station": "B-53",
+              "sector_points": 20,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-5233.pdf#page=12",
+              "note": "Koło 7 Warszawa Ochota II d. Sektor B, nr startowy 53, łódź 14. Miejsce w sektorze: 20. Protokół sektora: https://ompzw.pl/files/filesfile/1/file-5233.pdf#page=3.",
+              "cells": [
+                "58",
+                "Piotr Kozak",
+                "Koło 7 Warszawa Ochota II d",
+                "B",
+                "53",
+                "14",
+                "7",
+                "46,2",
+                "1 380",
+                "20"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "placing": 85,
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 120,
+              "point_label": "Punkty za ryby",
+              "station": "B-36",
+              "sector_points": 30,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-5233.pdf#page=13",
+              "note": "Koło 7 Warszawa Ochota I d. Sektor B, nr startowy 36, łódź 6. Miejsce w sektorze: 30. Protokół sektora: https://ompzw.pl/files/filesfile/1/file-5233.pdf#page=4.",
+              "cells": [
+                "85",
+                "Jan Frąckiewicz",
+                "Koło 7 Warszawa Ochota I d",
+                "B",
+                "36",
+                "6",
+                "1",
+                "18,1",
+                "120",
+                "30"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy – klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Koło",
+            "Sektor",
+            "Nr startowy",
+            "Łódź",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Miejsce w sektorze"
+          ],
+          "rows": [
+            {
+              "first_name": "Dominik",
+              "last_name": "Brych",
+              "placing": 4,
+              "source": "BRYCH Dominik",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 1930,
+              "point_label": "Punkty za ryby",
+              "station": "C-8",
+              "sector_points": 2,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-5233.pdf#page=14",
+              "note": "Koło 7 Warszawa Ochota II d. Sektor C, nr startowy 8, łódź 4. Miejsce w sektorze: 2. Protokół sektora: https://ompzw.pl/files/filesfile/1/file-5233.pdf#page=9.",
+              "cells": [
+                "4",
+                "Dominik Brych",
+                "Koło 7 Warszawa Ochota II d",
+                "C",
+                "8",
+                "4",
+                "4",
+                "63,5",
+                "1 930",
+                "2"
+              ]
+            },
+            {
+              "first_name": "Eryk",
+              "last_name": "Szmel",
+              "placing": 5,
+              "source": "SZMEL Eryk",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 1440,
+              "point_label": "Punkty za ryby",
+              "station": "B-6",
+              "sector_points": 2,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-5233.pdf#page=14",
+              "note": "Koło 7 Warszawa Ochota I d. Sektor B, nr startowy 6, łódź 8. Miejsce w sektorze: 2. Protokół sektora: https://ompzw.pl/files/filesfile/1/file-5233.pdf#page=8.",
+              "cells": [
+                "5",
+                "Eryk Szmel",
+                "Koło 7 Warszawa Ochota I d",
+                "B",
+                "6",
+                "8",
+                "5",
+                "52,1",
+                "1 440",
+                "2"
+              ]
+            }
+          ]
+        }
+      ],
+      "open_sections": [
+        {
+          "label": "Klasyfikacja drużynowa – pełne wyniki",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Suma miejsc w sektorach"
+          ],
+          "rows": [
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Koło 75 Ożarów Mazowiecki",
+                "49,5",
+                "6 910",
+                "28"
+              ]
+            },
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Koło 7 Warszawa Ochota II d",
+                "68,5",
+                "6 690",
+                "41"
+              ]
+            },
+            {
+              "placing": 3,
+              "player_id": null,
+              "cells": [
+                "3",
+                "Koło 7 Warszawa Ochota I d",
+                "52,1",
+                "5 540",
+                "46"
+              ]
+            },
+            {
+              "placing": 4,
+              "player_id": null,
+              "cells": [
+                "4",
+                "Koło 6 Warszawa Wola I d",
+                "60,2",
+                "5 000",
+                "46"
+              ]
+            },
+            {
+              "placing": 5,
+              "player_id": null,
+              "cells": [
+                "5",
+                "Koło 17 Piaseczno",
+                "52,5",
+                "3 890",
+                "48"
+              ]
+            },
+            {
+              "placing": 6,
+              "player_id": null,
+              "cells": [
+                "6",
+                "Koło 21 Wołomin",
+                "47,0",
+                "2 580",
+                "59"
+              ]
+            },
+            {
+              "placing": 7,
+              "player_id": null,
+              "cells": [
+                "7",
+                "Koło 6 Warszawa Wola II d",
+                "71,5",
+                "6 010",
+                "66"
+              ]
+            },
+            {
+              "placing": 8,
+              "player_id": null,
+              "cells": [
+                "8",
+                "Koło 90 Gocław",
+                "48,2",
+                "2 800",
+                "72"
+              ]
+            },
+            {
+              "placing": 9,
+              "player_id": null,
+              "cells": [
+                "9",
+                "Koło 22 Zegrze Południowe II d",
+                "24,0",
+                "1 260",
+                "79"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
