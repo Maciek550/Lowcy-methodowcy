@@ -12178,6 +12178,140 @@
           "source_url": "https://ompzw.pl/files/filesfile/1/file-867.xls"
         }
       ]
+    },
+    {
+      "id": "archive-2009-okreg-morskie-mo",
+      "event_date": "2009",
+      "title": "Morskie Mistrzostwa Okręgu Mazowieckiego (2009)",
+      "discipline": "Morskie",
+      "venue": "Morze Bałtyckie (port niepotwierdzony)",
+      "source_url": "https://pzw7.ompzw.pl/artykul/p-kozak-sukcesy-okreg",
+      "gp": false,
+      "note": "Archiwum Koła nr 7 potwierdza 6. miejsce Piotra Kozaka. Brak pełnego protokołu, potwierdzonego terminu i portu; nie przenoszono daty z terminarza.",
+      "sections": [
+        {
+          "label": "Opublikowane miejsce – Piotr Kozak",
+          "headers": [
+            "Miejsce",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Piotr Kozak",
+              "round_key": "overall",
+              "placing": 6,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "6",
+                "Piotr Kozak"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2009-okreg-podlodowe-mo",
+      "event_date": "2009",
+      "title": "Podlodowe Mistrzostwa Okręgu Mazowieckiego (2009)",
+      "discipline": "Podlodowe",
+      "venue": "Łowisko niepotwierdzone",
+      "source_url": "https://pzw7.ompzw.pl/artykul/p-kozak-sukcesy-okreg",
+      "gp": false,
+      "note": "Archiwum Koła nr 7 potwierdza 4. miejsce drużynowe i skład. Komunikat wymieniał Sasek Mały (https://ompzw.pl/files/filesfile/1/file-335.pdf), ale nie znaleziono protokołu potwierdzającego, że zawody rozegrano w planowanym dniu i miejscu.",
+      "sections": [],
+      "open_sections": [
+        {
+          "label": "Opublikowane miejsce drużynowe – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Skład"
+          ],
+          "rows": [
+            {
+              "placing": 4,
+              "player_id": null,
+              "cells": [
+                "4",
+                "Koło nr 7 Warszawa Ochota",
+                "Piotr Kozak, Maciej Fabisiak, Rafał Pykało"
+              ]
+            }
+          ],
+          "source_url": "https://pzw7.ompzw.pl/artykul/p-kozak-sukcesy-okreg"
+        }
+      ]
+    },
+    {
+      "id": "archive-2012-okreg-spinning-ndm-puchar-burmistrza",
+      "event_date": "2012",
+      "title": "Spinningowy Puchar Burmistrza Nowego Dworu Mazowieckiego (2012)",
+      "discipline": "Spinning",
+      "venue": "Narew, Nowy Dwór Mazowiecki",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-674.pdf#page=8",
+      "gp": false,
+      "note": "Wyniki jednych zawodów, z wydzielonej kolumny „Puchar Burmistrza Miasta NDM” w oficjalnej klasyfikacji sezonu. To nie są miejsca w sezonie ani wyniki kołowych zawodów z 6 maja. Łowisko według archiwum Koła nr 7 (https://pzw7.ompzw.pl/artykul/p-kozak-sukcesy-okreg). Brak potwierdzenia dokładnej daty i klasyfikacji indywidualnej zawodów.",
+      "sections": [],
+      "open_sections": [
+        {
+          "label": "Klasyfikacja drużynowa zawodów – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Koło 7 Warszawa Ochota IV",
+                "550",
+                "43,5"
+              ]
+            },
+            {
+              "placing": 3,
+              "player_id": null,
+              "cells": [
+                "3",
+                "Koło 7 Warszawa Ochota III",
+                "1 220",
+                "65,0"
+              ]
+            },
+            {
+              "placing": 5,
+              "player_id": null,
+              "cells": [
+                "5",
+                "Koło 7 Warszawa Ochota I",
+                "470",
+                "76,0"
+              ]
+            },
+            {
+              "placing": 11,
+              "player_id": null,
+              "cells": [
+                "11",
+                "Koło 7 Warszawa Ochota II",
+                "350",
+                "111,0"
+              ]
+            }
+          ],
+          "source_url": "https://ompzw.pl/files/filesfile/1/file-674.pdf#page=8"
+        }
+      ]
     }
   ],
   "wladyslawowo2013": {
