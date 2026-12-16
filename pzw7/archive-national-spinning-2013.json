@@ -112,6 +112,82 @@
             }
           ]
         }
+      ],
+      "open_sections": [
+        {
+          "label": "Klasyfikacja końcowa drużynowa – z udziałem Remigiusza Tyszkiewicza",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Punkty do GPx"
+          ],
+          "rows": [
+            {
+              "placing": 27,
+              "player_id": null,
+              "cells": [
+                "27",
+                "Okręg Mazowiecki II",
+                "1 130",
+                "130,0",
+                "54,5",
+                "27,0"
+              ]
+            }
+          ],
+          "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/fniocb/14975-pliki-olsztyn-2013.pdf#page=7"
+        },
+        {
+          "label": "Tura 1 – wynik drużyny (bez miejsca w protokole)",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "—",
+                "Okręg Mazowiecki II",
+                "1 000",
+                "57,0",
+                "54,5"
+              ]
+            }
+          ],
+          "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/fniocb/14975-pliki-olsztyn-2013.pdf#page=7"
+        },
+        {
+          "label": "Tura 2 – wynik drużyny (bez miejsca w protokole)",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "—",
+                "Okręg Mazowiecki II",
+                "130",
+                "73,0",
+                "21,1"
+              ]
+            }
+          ],
+          "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/fniocb/14975-pliki-olsztyn-2013.pdf#page=7"
+        }
       ]
     },
     {
@@ -225,6 +301,82 @@
               ]
             }
           ]
+        }
+      ],
+      "open_sections": [
+        {
+          "label": "Klasyfikacja końcowa drużynowa – z udziałem Remigiusza Tyszkiewicza",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Punkty do GPx"
+          ],
+          "rows": [
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "NK",
+                "Okręg Mazowiecki II",
+                "—",
+                "192,0",
+                "—",
+                "34,5"
+              ]
+            }
+          ],
+          "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/fsfdhq/14975-pliki-turawa-2013.pdf#page=7"
+        },
+        {
+          "label": "Tura 1 – wynik drużyny (bez miejsca w protokole)",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "—",
+                "Okręg Mazowiecki II",
+                "—",
+                "96,0",
+                "—"
+              ]
+            }
+          ],
+          "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/fsfdhq/14975-pliki-turawa-2013.pdf#page=7"
+        },
+        {
+          "label": "Tura 2 – wynik drużyny (bez miejsca w protokole)",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "—",
+                "Okręg Mazowiecki II",
+                "—",
+                "96,0",
+                "—"
+              ]
+            }
+          ],
+          "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/fsfdhq/14975-pliki-turawa-2013.pdf#page=7"
         }
       ]
     },
@@ -340,6 +492,82 @@
             }
           ]
         }
+      ],
+      "open_sections": [
+        {
+          "label": "Klasyfikacja końcowa drużynowa – z udziałem Remigiusza Tyszkiewicza",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Punkty do GPx"
+          ],
+          "rows": [
+            {
+              "placing": 38,
+              "player_id": null,
+              "cells": [
+                "38",
+                "Okręg Mazowiecki II",
+                "1 500",
+                "156,0",
+                "34,2",
+                "38,0"
+              ]
+            }
+          ],
+          "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/iqbbli/14975-pliki-slubice-2013.pdf#page=7"
+        },
+        {
+          "label": "Tura 1 – wynik drużyny (bez miejsca w protokole)",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "—",
+                "Okręg Mazowiecki II",
+                "1 210",
+                "65,0",
+                "34,2"
+              ]
+            }
+          ],
+          "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/iqbbli/14975-pliki-slubice-2013.pdf#page=7"
+        },
+        {
+          "label": "Tura 2 – wynik drużyny (bez miejsca w protokole)",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "—",
+                "Okręg Mazowiecki II",
+                "290",
+                "91,0",
+                "20,6"
+              ]
+            }
+          ],
+          "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/iqbbli/14975-pliki-slubice-2013.pdf#page=7"
+        }
       ]
     },
     {
@@ -453,6 +681,82 @@
               ]
             }
           ]
+        }
+      ],
+      "open_sections": [
+        {
+          "label": "Klasyfikacja końcowa drużynowa – z udziałem Remigiusza Tyszkiewicza",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Punkty do GPx"
+          ],
+          "rows": [
+            {
+              "placing": 25,
+              "player_id": null,
+              "cells": [
+                "25",
+                "Okręg Mazowiecki II",
+                "960",
+                "106,0",
+                "30,1",
+                "25,0"
+              ]
+            }
+          ],
+          "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/slnh4c/14975-pliki-uraz-2013.pdf#page=7"
+        },
+        {
+          "label": "Tura 1 – wynik drużyny (bez miejsca w protokole)",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "—",
+                "Okręg Mazowiecki II",
+                "70",
+                "86,0",
+                "18,1"
+              ]
+            }
+          ],
+          "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/slnh4c/14975-pliki-uraz-2013.pdf#page=7"
+        },
+        {
+          "label": "Tura 2 – wynik drużyny (bez miejsca w protokole)",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "—",
+                "Okręg Mazowiecki II",
+                "890",
+                "20,0",
+                "30,1"
+              ]
+            }
+          ],
+          "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/slnh4c/14975-pliki-uraz-2013.pdf#page=7"
         }
       ]
     },

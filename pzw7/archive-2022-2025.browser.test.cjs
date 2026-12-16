@@ -1109,6 +1109,20 @@ for(const [id,expected] of [
  const t=v.sections.find(t=>t.label.startsWith('Klasyfikacja końcowa – wyniki'));
  assert.deepEqual(t.rows.map(r=>[r.placing,r.cells[t.headers.indexOf('Ryby [szt.]')]]),expected);
 }
+for(const [id,final,round1,round2,individual] of [
+ ['archive-2013-05-11-national-spinning-gpp-olsztyn',['27','1 130','130,0'],['—','1 000','57,0'],['—','130','73,0'],30],
+ ['archive-2013-06-08-national-spinning-gpp-turawa',['NK','—','192,0'],['—','—','96,0'],['—','—','96,0'],null],
+ ['archive-2013-08-17-national-spinning-gpp-slubice',['38','1 500','156,0'],['—','1 210','65,0'],['—','290','91,0'],88],
+ ['archive-2013-09-21-national-spinning-gpp-uraz',['25','960','106,0'],['—','70','86,0'],['—','890','20,0'],55],
+]){
+ const v=await get('/api/results?event='+id);
+ assert.equal(v.fit_result_tables,true);
+ assert.equal(v.fit_compact_tables,true);
+ const team=v.sections.filter(t=>t.rows[0].player_id===null);
+ assert.deepEqual(team.map(t=>[0,2,3].map(i=>t.rows[0].cells[i])),[final,round1,round2]);
+ assert(team.every(t=>t.rows[0].cells[1]==='Okręg Mazowiecki II'&&t.source_url.endsWith('#page=7')));
+ assert.equal(v.rows.find(r=>r.round_key==='overall').placing,individual);
+}
 const earlySpin=source.events.filter(e=>e.id.startsWith('archive-2014-')||e.id.startsWith('archive-2015-')).filter(e=>e.id.includes('national-spinning')&&e.sections.some(s=>s.headers.includes('Numer startowy'))&&e.id!=='archive-2014-09-05-zegrze-national-spinning-gpp');
 assert.equal(earlySpin.length,17);
 let earlyBib=0,earlyPositions=0;
@@ -1542,7 +1556,7 @@ for(const [id,entries] of Object.entries(otherSectorProof)){
   const isLupawa=id==='archive-2024-10-17-national-mucha-mp', isWholeRound=isLupawa&&round==='T1';
   assert.equal(row.placing,isWholeRound&&name==='Jakub Ludwiniak'?37:expected,id+' '+name);
   assert.equal(row.historical_points,/^[0-9]/.test(fishPts)?Number(fishPts.replace(/ /g,'')):null);
-  const sec=live.sections.find(s=>s.label.startsWith('Tura '+round.slice(1)+(isLupawa?' (':' –')));
+  const sec=live.sections.find(s=>s.label.startsWith('Tura '+round.slice(1)+(isLupawa?' (':' –'))&&s.rows.some(r=>r.cells[1]===name));
   assert.equal(sec.headers[0],isWholeRound?'Miejsce w turze':'Miejsce w sektorze');
   const c=sec.rows.find(r=>r.cells[1]===name).cells;
   if(isWholeRound)assert.equal(c[0],expected===null?'NK':'37');
