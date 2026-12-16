@@ -3492,6 +3492,44 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2017-10-05-okreg-mucha-iii-gpx-san",
+      "event_date": "2017-10-05",
+      "title": "Muchowe Grand Prix Okręgu Mazowieckiego – San (5–7.10.2017)",
+      "discipline": "Mucha",
+      "scope": "district",
+      "venue": "San",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-4166.pdf#page=3",
+      "gp": false,
+      "note": "Zestawienie Koła nr 7 w klasyfikacji indywidualnej z relacji Okręgu. Przynależność Jakuba Ludwiniaka do K7 w 2017 r. potwierdza relacja Okręgu z Łupawy: https://ompzw.pl/files/filesfile/1/file-3892.pdf#page=4. Relacja znad Sanu nie podaje punktów ani miejsc w turach.",
+      "sections": [
+        {
+          "label": "Klasyfikacja indywidualna – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "placing": 3,
+              "source": "Jakub Ludwiniak",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-4166.pdf#page=3",
+              "note": "Z relacji Okręgu: 3. miejsce w klasyfikacji indywidualnej. Brak podanych punktów i miejsc w poszczególnych turach.",
+              "cells": [
+                "3",
+                "Jakub Ludwiniak"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -3989,6 +3989,119 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2019-06-09-zeranski-okreg-mucha",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-5055.pdf",
+      "note": "Oficjalny protokół Okręgu: wyniki czterech zawodników Koła nr 7 z jednej tury na Kanale Żerańskim. Zapis 13. miejsca ex aequo i zera w kolumnach końcowych odpowiada protokołowi; nie dopisywano miejsc z niewypełnionej części tabeli tury. Długości w centymetrach, wynik w punktach za ryby, nie w gramach.",
+      "fillVerifiedStatistics": true,
+      "fillVerifiedFishPointsWithoutWeight": true,
+      "includeVerifiedSectorPoints": true,
+      "verifiedResultSourceRefs": true,
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Sektor",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Leszek",
+              "last_name": "Mularczyk",
+              "placing": 2,
+              "source": "MULARCZYK Leszek",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 790,
+              "sector_points": 2,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-5055.pdf",
+              "note": "Jedna tura, sektor A.",
+              "cells": [
+                "2",
+                "Leszek Mularczyk",
+                "A",
+                "3",
+                "16,6",
+                "790",
+                "2"
+              ]
+            },
+            {
+              "first_name": "Dominik",
+              "last_name": "Brych",
+              "placing": 13,
+              "source": "BRYCH Dominik",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 0,
+              "sector_points": 0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-5055.pdf",
+              "note": "Junior; klasyfikowany wspólnie. Protokół: 13. miejsce ex aequo; pola tury niewypełnione.",
+              "cells": [
+                "13",
+                "Dominik Brych",
+                "A",
+                "0",
+                "—",
+                "0",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "placing": 13,
+              "source": "KRAWIECKI Marek",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 0,
+              "sector_points": 0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-5055.pdf",
+              "note": "Protokół: 13. miejsce ex aequo; pola tury niewypełnione.",
+              "cells": [
+                "13",
+                "Marek Krawiecki",
+                "A",
+                "0",
+                "—",
+                "0",
+                "0"
+              ]
+            },
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "placing": 13,
+              "source": "LUDWINIAK Jakub",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 0,
+              "sector_points": 0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-5055.pdf",
+              "note": "Protokół: 13. miejsce ex aequo; pola tury niewypełnione.",
+              "cells": [
+                "13",
+                "Jakub Ludwiniak",
+                "A",
+                "0",
+                "—",
+                "0",
+                "0"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "verifiedArchivedIceCompletions": [

@@ -361,6 +361,9 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
       if(/^https:\/\/(?:ompzw\.pl|xtramarlin\.pl|katowice\.pzw\.pl)\//.test(url))result.evidence=[{label:'Źródło wyników (PDF)',url}];
       if(id==='archive-2019-10-19-okreg-spinning-ii-gpx-zegrze'||id==='archive-morskie-okreg-gpx-2017-2018-po-mo'||/^archive-\d{4}-okreg-spinning-/.test(id))result.fit_result_tables=true;
     }
+    if(id==='archive-2017-11-25-okreg-morskie-gpx-darlowo'||id==='archive-2017-10-05-okreg-mucha-iii-gpx-san')result.fit_result_tables=true;
+    if(id==='archive-2017-11-25-okreg-morskie-gpx-darlowo')result.evidence=[{label:'Relacja Okręgu (PDF)',url:'https://ompzw.pl/files/filesfile/1/file-4166.pdf#page=3'},{label:'Wyniki w klasyfikacji dwuletniej (PDF)',url:'https://ompzw.pl/files/filesfile/1/file-4163.pdf'}];
+    if(id==='archive-2019-06-09-zeranski-okreg-mucha'&&e.source_url==='https://ompzw.pl/files/filesfile/1/file-5055.pdf'){result.fit_result_tables=true;result.evidence=[{label:'Protokół zawodów (PDF)',url:e.source_url}];}
     if(confirmedFinalSeason){result.fit_result_tables=true;result.evidence=[{label:'Klasyfikacja końcowa (PDF)',url:finalSeason.source_url}];}
     if(worldIce){
       result.fit_result_tables=true;

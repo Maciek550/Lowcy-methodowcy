@@ -2316,6 +2316,238 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2017-11-25-okreg-morskie-gpx-darlowo",
+      "event_date": "2017-11-25",
+      "title": "Morskie GPx Okręgu Mazowieckiego – Darłowo (24–26.11.2017)",
+      "discipline": "Morskie",
+      "scope": "district",
+      "venue": "Morze Bałtyckie – Darłowo",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-4166.pdf#page=3",
+      "gp": false,
+      "note": "Jedyną turę rozegrano 25 listopada. Drugą odwołano. Relacja Okręgu potwierdza datę, łowisko i format. Wyniki Koła 7 pochodzą z kolumny „Zawody Towarzyskie 2017” klasyfikacji dwusezonowej: https://ompzw.pl/files/filesfile/1/file-4163.pdf. Podano miejsca w sektorach i miejsca drużyn; indywidualnych miejsc ogólnych Koła nie dopisywano. Wyniki w punktach i centymetrach, nie w gramach.",
+      "sections": [
+        {
+          "label": "Wyniki indywidualne Koła nr 7 – jedna tura",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Ryby [szt.]",
+            "Łączna długość [cm]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Miejsce w sektorze"
+          ],
+          "rows": [
+            {
+              "first_name": "Marcin",
+              "last_name": "Seń",
+              "placing": null,
+              "source": "SEŃ Marcin",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 1070,
+              "sector_points": 2,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-4163.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota, miejsce w sektorze: 2. Protokół dwuletni nie podaje indywidualnego miejsca ogólnego w tych zawodach. Druga tura odwołana.",
+              "cells": [
+                "—",
+                "Marcin Seń",
+                "20",
+                "870",
+                "49,5",
+                "1 070",
+                "2"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "placing": null,
+              "source": "KOZAK Piotr",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 1004,
+              "sector_points": 5,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-4163.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota, miejsce w sektorze: 5. Protokół dwuletni nie podaje indywidualnego miejsca ogólnego w tych zawodach. Druga tura odwołana.",
+              "cells": [
+                "—",
+                "Piotr Kozak",
+                "19",
+                "814",
+                "51,5",
+                "1 004",
+                "5"
+              ]
+            },
+            {
+              "first_name": "Witold",
+              "last_name": "Janiak",
+              "placing": null,
+              "source": "JANIAK Witold",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 898,
+              "sector_points": 6,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-4163.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota, miejsce w sektorze: 6. Protokół dwuletni nie podaje indywidualnego miejsca ogólnego w tych zawodach. Druga tura odwołana.",
+              "cells": [
+                "—",
+                "Witold Janiak",
+                "17",
+                "728",
+                "51,5",
+                "898",
+                "6"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kabzia",
+              "placing": null,
+              "source": "KABZIA Paweł",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 949,
+              "sector_points": 7,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-4163.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota, miejsce w sektorze: 7. Protokół dwuletni nie podaje indywidualnego miejsca ogólnego w tych zawodach. Druga tura odwołana.",
+              "cells": [
+                "—",
+                "Paweł Kabzia",
+                "18",
+                "769",
+                "58,8",
+                "949",
+                "7"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "placing": null,
+              "source": "DORANT Jacek",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 749,
+              "sector_points": 13,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-4163.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota, miejsce w sektorze: 13. Protokół dwuletni nie podaje indywidualnego miejsca ogólnego w tych zawodach. Druga tura odwołana.",
+              "cells": [
+                "—",
+                "Jacek Dorant",
+                "14",
+                "609",
+                "56,7",
+                "749",
+                "13"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Soszka",
+              "placing": null,
+              "source": "SOSZKA Andrzej",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 696,
+              "sector_points": 14,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-4163.pdf#page=2",
+              "note": "Koło 7 Warszawa Ochota, miejsce w sektorze: 14. Protokół dwuletni nie podaje indywidualnego miejsca ogólnego w tych zawodach. Druga tura odwołana.",
+              "cells": [
+                "—",
+                "Andrzej Soszka",
+                "13",
+                "566",
+                "51,8",
+                "696",
+                "14"
+              ]
+            },
+            {
+              "first_name": "Sylwia",
+              "last_name": "Murasicka",
+              "placing": null,
+              "source": "MURASICKA Sylwia",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 219,
+              "sector_points": 17,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-4163.pdf#page=3",
+              "note": "Koło 7 Warszawa Ochota, miejsce w sektorze: 17. Protokół dwuletni nie podaje indywidualnego miejsca ogólnego w tych zawodach. Druga tura odwołana.",
+              "cells": [
+                "—",
+                "Sylwia Murasicka",
+                "4",
+                "179",
+                "51,7",
+                "219",
+                "17"
+              ]
+            }
+          ]
+        }
+      ],
+      "open_sections": [
+        {
+          "label": "Klasyfikacja drużynowa – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Łączna długość [cm]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Suma miejsc w sektorach"
+          ],
+          "rows": [
+            {
+              "placing": 4,
+              "player_id": null,
+              "cells": [
+                "4",
+                "Koło 7 Warszawa Ochota II",
+                "2 197",
+                "56,8",
+                "2 697",
+                "21"
+              ]
+            },
+            {
+              "placing": 7,
+              "player_id": null,
+              "cells": [
+                "7",
+                "Koło 7 Warszawa Ochota III",
+                "2 149",
+                "58,8",
+                "2 649",
+                "26"
+              ]
+            },
+            {
+              "placing": 11,
+              "player_id": null,
+              "cells": [
+                "11",
+                "Koło 7 Warszawa Ochota I",
+                "1 856",
+                "56,7",
+                "2 286",
+                "33"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
