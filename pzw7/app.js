@@ -437,7 +437,7 @@ async function profileView(seq){
     const grid=profileTable(headers,rows);
     const body=grid.querySelector('tbody');
     for(const [i,r] of ordered.entries())if(body&&r.placing_scope){
-      body.rows[i].cells[1].append(n('small',' ('+r.placing_scope+')'));
+      body.rows[i].cells[1].append(n('small',' ('+r.placing_scope+')',r.placing_scope==='w turze'?{class:'round-scope'}:{}));
     }
     const detail=[e.discipline,e.venue,e.registration_status?label(e.registration_status):null].filter(Boolean).join(' · ');
     const source=typeof e.source_url==='string'&&/^https?:\/\//i.test(e.source_url)?e.source_url:null;

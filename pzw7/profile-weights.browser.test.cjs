@@ -104,6 +104,14 @@ const id='archive-2026-05-23-halinow-okreg-method', float='archive-2025-10-04-ko
   const sep24=page.locator('.card').filter({has:page.getByRole('heading',{name:/24\.09\.2017.*IV Spławikowe GPx/})});
   await sep24.getByRole('cell',{name:'F2-19',exact:true}).waitFor();
   assert.deepEqual(await cells(sep24),[['Tura 1','11','F2-19','2','1465 g']]);
+  // The actual card from the mobile report: labels and gram values have to fit on one line.
+  const tamarack=page.locator('[data-profile-event="archive-2025-02-15-international-podlodowe-tamarack"]');
+  assert.deepEqual(await cells(tamarack),[['Tura 1','40 (w turze)','D-3','8','2377 g'],['Tura 2','2 (w turze)','C-3','1','4579 g'],['Końcowa','16','—','8 + 1 = 9','6956 g']]);
+  const wrapped=await tamarack.locator('td').evaluateAll(cells=>cells.filter(td=>/^(Tura|Waga)$/.test(td.dataset.caption)||td.dataset.caption==='Miejsce'&&innerWidth>=360).flatMap(td=>{
+    const rects=[...td.childNodes].flatMap(node=>{const r=document.createRange();r.selectNodeContents(node);return [...r.getClientRects()];}).filter(r=>r.width>0);
+    return rects.some((r,i)=>i>0&&r.top>rects[0].bottom-2)?[td.textContent]:[];
+  }));
+  assert.deepEqual(wrapped,[],JSON.stringify({viewport,wrapped}));
   if(viewport.width<=393){
     const checked=await page.locator('main[data-view=profile] .scroll').evaluateAll(tables=>tables.map(el=>{
       const wrapper=el.getBoundingClientRect();

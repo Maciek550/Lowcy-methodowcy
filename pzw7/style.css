@@ -143,7 +143,11 @@ main table:not(.compact-table) th{max-width:125px}
  main .profile-table th,main .profile-table td{padding:5px 4px;max-width:none;min-width:0}
  main .profile-table th{font-size:clamp(10px,2.77vw,12px);letter-spacing:0}
  main .profile-table th .column-label{width:auto;max-width:none;min-width:0;white-space:normal}
- main .profile-table .compact-table td{white-space:normal;overflow-wrap:anywhere;word-break:normal;max-width:none;min-width:0}
+ main[data-view=profile] .profile-table .compact-table tbody td[data-caption]{white-space:normal;overflow-wrap:normal;word-break:normal;hyphens:none;max-width:none;min-width:0}
+ main .profile-history-card .profile-table th,main .profile-history-card .profile-table td{padding-inline:3px}
+ main[data-view=profile] .profile-history-card .profile-table .compact-table td:is([data-caption="Tura"],[data-caption="Waga"]){white-space:nowrap}
+ main .profile-history-card .profile-table td[data-caption="Miejsce"] small{font-size:.77em}
+ main .profile-history-card .profile-table td[data-caption="Miejsce"] .round-scope{white-space:nowrap}
  main .profile-table th:first-child{border-top-left-radius:7px}
  main .profile-table th:last-child{border-top-right-radius:7px}
  main .profile-table tbody tr:last-child td{border-bottom:0}
@@ -161,6 +165,7 @@ main table:not(.compact-table) th{max-width:125px}
  main .profile-table:is([data-columns="6"],[data-columns="5"][data-protocol]) tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px 6px;padding:7px;border-bottom:1px solid var(--line)}
  main .profile-table:is([data-columns="6"],[data-columns="5"][data-protocol]) tbody tr:last-child{border-bottom:0}
  main .profile-table:is([data-columns="6"],[data-columns="5"][data-protocol]) tbody td{display:block;padding:2px 3px;border:0;text-align:left}
+ main .profile-history-card .profile-table[data-columns="5"][data-protocol] tbody td[data-caption="Wynik wg protokołu"]{grid-column:span 2}
  main .profile-table:is([data-columns="6"],[data-columns="5"][data-protocol]) tbody td::before{display:block;content:attr(data-caption) / "";font-size:.77em;font-weight:750;color:#365246;white-space:normal;margin-bottom:2px;overflow-wrap:normal}
 }
 @container profile-result (max-width:294px){
