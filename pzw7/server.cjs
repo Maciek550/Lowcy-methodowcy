@@ -85,6 +85,9 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
   const partialGPStatus=importPartialGP&&gruntGPStatus==='installed'?archiveNext.applyPartialGP(db,store):null;
   const wieliszewStatus=importWieliszew?archiveNext.applyWieliszew(db,store):null;
   const modernArchiveStatus=import2022to2025?archiveNext.apply2022to2025(db,store):null;
+  const kobialkaArchive=require('./archive-2015-kobialka-interclub.json').events[0];
+  if(modernArchiveStatus)db.prepare('UPDATE pzw7_event_meta SET notes=? WHERE event_id IN (SELECT id FROM pzw7_player_events WHERE id=? AND event_date=?) AND source_url=? AND notes=?')
+    .run(kobialkaArchive.note,kobialkaArchive.id,kobialkaArchive.event_date,kobialkaArchive.source_url,kobialkaArchive.prior_note);
   const zimniewiczStatus=historicalEvents.correctZimniewicz(db);
   const approvedNamesStatus=historicalEvents.correctApprovedNames(db);
   if(modernArchiveStatus)modernArchiveStatus.confirmedNames=require('./archive-club-recovered.json').events.filter(e=>archiveNext.confirmedRows(e).length).map(e=>({id:e.id,status:archiveNext.addConfirmedNameResults(db,store,e)}));
@@ -308,9 +311,10 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
     const supplemental=showLegionowo?trailingArchiveSections[legionowo.oldId]:(modernArchiveStatus&&Object.hasOwn(trailingArchiveSections,id))?trailingArchiveSections[id]:[];
     const sections=[...(openSections??[]),...linkedSections,...supplemental];
     const districtTeamRounds=savedSections.some(s=>s.headers[0]==='Miejsce'&&s.headers.includes('Ryby [szt.]')&&(s.headers.includes('Numer startowy')||(id==='archive-2026-09-19-okreg-team'&&s.headers.includes('Najdłuższa [cm]'))));
-    const kobialka15=id==='archive-2015-03-21-miedzykolowe-splawik';
+    const kobialka15=id===kobialkaArchive.id;
     const interclub=kobialka15&&openSections?.length&&linkedSections.length===1
-      ?[...openSections,{...linkedSections[0],rows:[require('./archive-2015-kobialka-interclub.json').events[0].external_winner,...linkedSections[0].rows]}]
+      ?[...openSections,{...linkedSections[0],label:'Klasyfikacja indywidualna – pierwsza szóstka',source_url:kobialkaArchive.organizer_source_url,
+          rows:[...kobialkaArchive.external_finishers,...linkedSections[0].rows].sort((a,b)=>a.placing-b.placing)}]
       :historicalEvents.interclubSections(id,linkedSections,db);
     // Compare the representation recorded for this particular start, not current
     // membership or the destination of a historical player link.
@@ -319,7 +323,7 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
       const column=section.headers.findIndex(h=>/^(?:Koło|Nr koła|PZW nr|Drużyna)$/i.test(h));
       return column<0?[]:section.rows.flatMap((row,i)=>/^\s*(?:(?:koło\s+)?(?:pzw\s+)?nr\.?\s+)?7(?:\s|$)/i.test(String(row.cells[column]??''))?[i]:[]);
     }):null;
-    const result={event:e,sections,...(club7Rows?{club7_rows:club7Rows}:{}),...(kobialka15?{interclub_excerpt:true}:{}),...((compactHistoricalTeamCards.has(id)||id==='archive-2012-06-09-national-spinning-gpp-dolna-wisla')?{fit_compact_tables:true}:{}),...(districtTeamRounds?{district_team_rounds:true}:{}),...(verifiedSpinDetails.has(id)||compactHistoricalTeamCards.has(id)||districtTeamRounds||['archive-2011-06-11-national-spinning-gpp-dolna-wisla','archive-2010-national-spinning-gpp-roczna','archive-2012-06-09-national-spinning-gpp-dolna-wisla'].includes(id)?{fit_result_tables:true}:{}),interclub_sections:interclub,rows:all(`SELECT p.id AS player_id,p.first_name,p.last_name,r.round_key,r.placing,r.weight_g,d.station,d.sector_points,h.points AS historical_points,h.point_label,h.note AS historical_note,h.source_name
+    const result={event:e,sections,...(club7Rows?{club7_rows:club7Rows}:{}),...(kobialka15?{interclub_excerpt:true,interclub_organizer_source:kobialkaArchive.organizer_source_url}:{}),...((compactHistoricalTeamCards.has(id)||id==='archive-2012-06-09-national-spinning-gpp-dolna-wisla')?{fit_compact_tables:true}:{}),...(districtTeamRounds?{district_team_rounds:true}:{}),...(verifiedSpinDetails.has(id)||compactHistoricalTeamCards.has(id)||districtTeamRounds||['archive-2011-06-11-national-spinning-gpp-dolna-wisla','archive-2010-national-spinning-gpp-roczna','archive-2012-06-09-national-spinning-gpp-dolna-wisla'].includes(id)?{fit_result_tables:true}:{}),interclub_sections:interclub,rows:all(`SELECT p.id AS player_id,p.first_name,p.last_name,r.round_key,r.placing,r.weight_g,d.station,d.sector_points,h.points AS historical_points,h.point_label,h.note AS historical_note,h.source_name
       FROM pzw7_player_results r JOIN pzw7_players p ON p.id=r.player_id LEFT JOIN pzw7_result_detail d ON d.player_id=r.player_id AND d.event_id=r.event_id AND d.round_key=r.round_key LEFT JOIN pzw7_historical_result h ON h.player_id=r.player_id AND h.event_id=r.event_id AND h.round_key=r.round_key WHERE r.event_id=?
       ORDER BY CASE WHEN r.round_key='overall' THEN 0 ELSE 1 END,r.round_key,r.placing IS NULL,r.placing,p.last_name,p.first_name`,id).map(r=>({...r,display_name:r.source_name?historicalEvents.approvedDisplay([r.source_name],r.first_name,r.last_name)?.[0]:null}))};
     if(id===archiveImport.data.id){

@@ -257,6 +257,7 @@ async function resultsView(selected,seq){
       resultBody.replaceChildren(info(r.event.discipline+(r.event.venue?' · '+r.event.venue:'')));
       if(r.event.notes)resultBody.append(info(r.event.notes));
       if(r.club7_rows?.some(rows=>rows.length))resultBody.append(info('„Koło 7” oznacza zawodników lub drużyny, których start dla Ochoty potwierdza źródło.'));
+      if(r.interclub_organizer_source)resultBody.append(n('a','Archiwalna relacja organizatora',{href:r.interclub_organizer_source,rel:'noopener noreferrer',target:'_blank'}));
       if(r.interclub_sections&&!r.interclub_excerpt)resultBody.append(info('Pełny protokół wszystkich kół. Do historii zawodników Koła 7 powiązano potwierdzone osoby; pozostałe nazwiska zachowano zgodnie ze źródłem.'));
       let roundGroup=null;
       function appendSection(label,grid,isRound){

@@ -8,33 +8,63 @@
       "venue": "Kanał Żerański – Kobiałka",
       "source_url": "https://pzw7.ompzw.pl/artykul/2015-splawik-miedzykolowe-21-03-2015",
       "gp": false,
-      "note": "Niepełne wyniki: relacja podaje tylko dwa miejsca indywidualne i dwa drużynowe. Wystartowało pięć drużyn z kół 1, 4, 6, 7 i 13; organizowało Koło nr 13 Legionowo. Potwierdzony skład Koła 7: Sylwia Murasicka, Eryk Szczęsny, Jan Pułtorak, Eryk Szmel i Maciej Fabisiak. Relacja nie podaje wyników pozostałych zawodników.",
+      "note": "Pełna kolejność pięciu drużyn i pierwszych sześć miejsc indywidualnych według relacji organizatora. Dalszych miejsc indywidualnych nie opublikowano w tych relacjach. Jedna tura trwająca cztery godziny na odcinku „banan”. Potwierdzony skład Koła 7: Sylwia Murasicka, Eryk Szczęsny, Jan Pułtorak, Eryk Szmel i Maciej Fabisiak.",
       "open_sections": [
         {
-          "label": "Wyciąg z klasyfikacji drużynowej",
+          "label": "Klasyfikacja drużynowa – wszystkie koła",
           "headers": [
             "Miejsce",
-            "Drużyna"
+            "Drużyna",
+            "Punkty"
           ],
+          "source_url": "https://web.archive.org/web/20150517234444id_/http://pzw13.pl:80/Zawody-Sp%C5%82awikowe/Sze%C5%9Bciomecz-i-%C5%BCyczenie-Prezesa.html",
           "rows": [
             {
               "cells": [
                 "1",
-                "Koło nr 13 Legionowo"
+                "Koło nr 13 Legionowo",
+                "14"
               ],
               "placing": 1,
               "player_id": null
             },
             {
               "cells": [
+                "2",
+                "Koło nr 4 Warszawa Praga",
+                "—"
+              ],
+              "placing": 2,
+              "player_id": null
+            },
+            {
+              "cells": [
+                "3",
+                "Koło nr 6 Warszawa Wola",
+                "—"
+              ],
+              "placing": 3,
+              "player_id": null
+            },
+            {
+              "cells": [
                 "4",
-                "Koło nr 7 Warszawa Ochota"
+                "Koło nr 7 Warszawa Ochota",
+                "—"
               ],
               "placing": 4,
               "player_id": null
+            },
+            {
+              "cells": [
+                "5",
+                "Koło nr 1 Warszawa Śródmieście",
+                "—"
+              ],
+              "placing": 5,
+              "player_id": null
             }
-          ],
-          "source_url": "https://pzw7.ompzw.pl/artykul/2015-splawik-miedzykolowe-21-03-2015"
+          ]
         }
       ],
       "sections": [
@@ -69,17 +99,65 @@
           ]
         }
       ],
-      "external_winner": {
-        "cells": [
-          "1",
-          "Dariusz Bogucki",
-          "—",
-          "2650",
-          "1"
-        ],
-        "placing": 1,
-        "player_id": null
-      }
+      "organizer_source_url": "https://web.archive.org/web/20150517234444id_/http://pzw13.pl:80/Zawody-Sp%C5%82awikowe/Sze%C5%9Bciomecz-i-%C5%BCyczenie-Prezesa.html",
+      "prior_note": "Niepełne wyniki: relacja podaje tylko dwa miejsca indywidualne i dwa drużynowe. Wystartowało pięć drużyn z kół 1, 4, 6, 7 i 13; organizowało Koło nr 13 Legionowo. Potwierdzony skład Koła 7: Sylwia Murasicka, Eryk Szczęsny, Jan Pułtorak, Eryk Szmel i Maciej Fabisiak. Relacja nie podaje wyników pozostałych zawodników.",
+      "external_finishers": [
+        {
+          "cells": [
+            "1",
+            "Dariusz Bogucki",
+            "Koło nr 6 Warszawa Wola",
+            "2650",
+            "1"
+          ],
+          "placing": 1,
+          "player_id": null
+        },
+        {
+          "cells": [
+            "3",
+            "Damian Wiatrak",
+            "Koło nr 13 Legionowo",
+            "—",
+            "—"
+          ],
+          "placing": 3,
+          "player_id": null
+        },
+        {
+          "cells": [
+            "4",
+            "Piotr Grzelak",
+            "Koło nr 6 Warszawa Wola",
+            "—",
+            "—"
+          ],
+          "placing": 4,
+          "player_id": null
+        },
+        {
+          "cells": [
+            "5",
+            "Mariusz Kurek",
+            "Koło nr 13 Legionowo",
+            "—",
+            "—"
+          ],
+          "placing": 5,
+          "player_id": null
+        },
+        {
+          "cells": [
+            "6",
+            "Roman Kubicki",
+            "Koło nr 4 Warszawa Praga",
+            "—",
+            "—"
+          ],
+          "placing": 6,
+          "player_id": null
+        }
+      ]
     }
   ]
 }
