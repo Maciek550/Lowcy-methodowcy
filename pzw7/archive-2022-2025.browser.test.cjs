@@ -430,6 +430,15 @@ for(const e of nationalSpin13){
  }
 }
 assert.equal(spin13Ids.size,4);
+{
+ const season=await get('/api/results?event=archive-2013-national-spinning-gpp-final');
+ assert.deepEqual(season.sections.filter(t=>t.rows[0].player_id===null).map(t=>t.rows[0].cells),[
+  ['36','Okręg Mazowiecki II','4 800','715,0','155,5'],
+  ['31','Okręg Mazowiecki II','1 210','127,0'],
+ ]);
+ assert.equal(season.rows.find(r=>r.round_key==='overall').placing,57);
+}
+
 assert.deepEqual(nationalSpin13.slice(5,8).map(e=>[e.sections[0].rows[0].placing,e.sections[0].rows[0].points]),[[57,5530],[59,12830],[66,16150]]);
 assert.deepEqual((await get('/api/results?event='+nationalSpin13[1].id)).rows.map(r=>[r.placing,r.historical_points]),[[null,null],[null,null],[null,null]]);
 const nationalSpin12=require('./archive-national-spinning-2012.json').events.map(expectedArchiveEvent);

@@ -277,6 +277,7 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
     if(verifiedSpinDetails.has(e.id)&&e.open_sections)openClubResults.set(e.id,archiveNext.projectNationalSpinningDetails(e).open_sections);
   }
   const nationalDistrictTeam2013 = new Set([
+    'archive-2013-national-spinning-gpp-final',
     'archive-2013-05-11-national-spinning-gpp-olsztyn',
     'archive-2013-06-08-national-spinning-gpp-turawa',
     'archive-2013-08-17-national-spinning-gpp-slubice',
