@@ -17218,10 +17218,15 @@
     ],
     "archive-2012-09-22-okreg-morskie-gpx": [
       {
-        "label": "Opublikowany wynik drużynowy – Koło nr 7",
+        "label": "Klasyfikacja drużynowa – Koło nr 7",
         "headers": [
           "Miejsce",
           "Drużyna",
+          "Ryby [szt.]",
+          "Długość łączna [cm]",
+          "Najdłuższa ryba [cm]",
+          "Punkty za ryby",
+          "Punkty sektorowe",
           "Skład"
         ],
         "rows": [
@@ -17231,11 +17236,16 @@
             "cells": [
               "1",
               "Koło nr 7 Warszawa Ochota",
+              "38",
+              "1 722",
+              "59,2",
+              "2 102",
+              "15",
               "Jacek Dorant, Mateusz Szabelski, Michejasz Kujanek"
             ]
           }
         ],
-        "source_url": "https://pzw7.ompzw.pl/artykul/2012-starty-w-morskich-zawodach-okregowych"
+        "source_url": "https://ompzw.pl/files/filesfile/1/file-873.pdf#page=4"
       }
     ],
     "archive-2017-04-07-darlowko-okreg-morskie-mo": [

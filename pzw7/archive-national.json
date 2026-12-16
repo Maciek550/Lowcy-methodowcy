@@ -25147,6 +25147,131 @@
   ],
   "marineAdditionalCompletions": [
     {
+      "id": "archive-2012-09-22-okreg-morskie-gpx",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-873.pdf#page=3",
+      "venue": "Władysławowo, Morze Bałtyckie",
+      "adoptSourceVenue": true,
+      "fillVerifiedStatistics": true,
+      "fillVerifiedFishPointsWithoutWeight": true,
+      "includeVerifiedSectorPoints": true,
+      "note": "Jedna tura. Oficjalny protokół I Towarzyskich Zawodów do Kadry Okręgu potwierdza cztery wyniki zawodników startujących jako Koło nr 7, w tym 2. miejsce Jacka Doranta i zwycięstwo drużyny. Klub opisuje te zawody jako GPx Okręgu: https://pzw7.ompzw.pl/artykul/2012-starty-w-morskich-zawodach-okregowych.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – wyniki Koła nr 7 (jedna tura)",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Sektor",
+            "Stanowisko",
+            "Miejsce w sektorze",
+            "Ryby [szt.]",
+            "Długość łączna [cm]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby"
+          ],
+          "rows": [
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Jacek Dorant",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": 870,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "sector_points": 1,
+              "cells": [
+                "2",
+                "Jacek Dorant",
+                "k-7 Warszawa Ochota",
+                "A",
+                "7",
+                "1",
+                "16",
+                "710",
+                "49,8",
+                "870"
+              ]
+            },
+            {
+              "first_name": "Mateusz",
+              "last_name": "Szabelski",
+              "source": "SZABELSKI Mateusz",
+              "round_key": "overall",
+              "placing": 9,
+              "weight_g": null,
+              "points": 658,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "sector_points": 5,
+              "cells": [
+                "9",
+                "Mateusz Szabelski",
+                "k-7 Warszawa Ochota",
+                "B",
+                "18",
+                "5",
+                "12",
+                "538",
+                "56,5",
+                "658"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "KUJANEK Michejasz",
+              "round_key": "overall",
+              "placing": 17,
+              "weight_g": null,
+              "points": 574,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "sector_points": 9,
+              "cells": [
+                "17",
+                "Michejasz Kujanek",
+                "k-7 Warszawa Ochota",
+                "B",
+                "11",
+                "9",
+                "10",
+                "474",
+                "59,2",
+                "574"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "source": "NOWAKOWSKI Piotr",
+              "round_key": "overall",
+              "placing": 22,
+              "weight_g": null,
+              "points": 386,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "sector_points": 11,
+              "cells": [
+                "22",
+                "Piotr Nowakowski",
+                "k-7 Warszawa Ochota",
+                "A",
+                "6",
+                "11",
+                "7",
+                "316",
+                "55,1",
+                "386"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "archive-2012-11-24-leba-national-morskie-gpp",
       "source_url": "https://pzw7.ompzw.pl/artykul/2012-morskie-gpp-leba-24-25-11-2012",
       "note": "Wyniki obu tur z relacji zawodnika. Brak miejsca w klasyfikacji tych zawodów; 10. miejsce Piotra Kozaka w cyklu jest w osobnej klasyfikacji rocznej.",

@@ -878,7 +878,8 @@ const marineArchiveCompletions=[...marineDarlowoCompletions,...marineAdditionalC
 function expectedArchiveEvent(e){
  const marineDarlowo=marineArchiveCompletions.find(x=>x.id===e.id);
  if(marineDarlowo){
-  const supplemental=require('./archive-2024-2025-klub-mucha-spinning.json').nationalIceTeamSections[e.id];
+  const {nationalIceTeamSections,legacyDistrictTeams}=require('./archive-2024-2025-klub-mucha-spinning.json');
+  const supplemental=nationalIceTeamSections[e.id]??legacyDistrictTeams[e.id];
   return {...e,...marineDarlowo,completedMarineProtocol:true,...(supplemental?{supplemental_sections:supplemental}:{})};
  }
  if(e.id===cadre2025Id)return completedCadre2025(e);
@@ -1009,6 +1010,12 @@ function apply2022to2025(db,store){
  })}));
  const fly2013DistrictScheduleStatus=applyVerifiedFly2013DistrictSchedule(db,a.events.find(e=>e.id===fly2013DistrictSchedule.id));
  applyVerifiedHalinowWeights(db,a.events);
+ // Location explicitly confirmed by the Okręg's event gallery:
+ // https://ompzw.pl/news/v-morskie-mistrzostwa-leba-26-27-03-2011r
+ db.prepare('UPDATE pzw7_event_meta SET venue=? WHERE event_id=? AND source_url=? AND venue=?')
+   .run('Łeba, Morze Bałtyckie','archive-2011-03-26-baltyk-okreg-morskie-mo',
+     'https://pzw7.ompzw.pl/files/filesfile/1/file-2441.xls','Morze Bałtyckie');
+
  // Source describes Brzóze as a friendly event after GP had ended.
  db.prepare('UPDATE pzw7_event_meta SET gp=0 WHERE event_id=? AND source_url=? AND gp=1').run('archive-2015-11-14-brzoze','https://pzw7.ompzw.pl/artykul/2015-spinning-brzoze-14-11-2015');
  const gp=a.classifications.map(c=>({id:c.id,status:attempt(()=>historical.apply(db,store,{events:[],classifications:[c]},c.id+'-source-v1',0,0,c.rows.length))}));
