@@ -1589,6 +1589,57 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2017-09-08-okreg-mucha-ii-gpx-lupawa",
+      "event_date": "2017-09-08",
+      "title": "II muchowe zawody GPx Okręgu Mazowieckiego – Łupawa (8–10.09.2017)",
+      "discipline": "Mucha",
+      "venue": "Rzeka Łupawa, rejon Czarna Dąbrówka – Drzeżewo",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-3892.pdf#page=4",
+      "note": "Oficjalny Informator Okręgu podaje pierwszych pięć miejsc z 12 startujących. W relacji nie opublikowano wyników tur, indywidualnych punktów, liczby ryb ani wag. Historyczny wynik GPx zachowano bez ponownego naliczania.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – reprezentanci Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Robert",
+              "last_name": "Mularczyk",
+              "source": "Robert Mularczyk",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "2",
+                "Robert Mularczyk"
+              ]
+            },
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Jakub Ludwiniak",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": null,
+              "point_label": "",
+              "note": "",
+              "cells": [
+                "3",
+                "Jakub Ludwiniak"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
