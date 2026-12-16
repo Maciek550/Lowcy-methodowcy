@@ -1766,17 +1766,19 @@ function projectNationalSpinningDetails(e){
 const officialSpinningFishCounts={
  'archive-2015-06-20-national-spinning-gpp':{T1:13,T2:15},
  'archive-2015-07-03-national-spinning-gpp':{T1:1,T2:1},
+ 'archive-2015-09-04-national-spinning-gpp':{T1:1,T2:4},
+ 'archive-2015-10-01-national-spinning-mp':{T1:0,T2:1,T3:1},
 };
 function withOfficialSpinningFishCounts(event){
  const counts=officialSpinningFishCounts[event.id];
  if(!counts)return event;
  const assert=require('node:assert/strict');
- return {...event,note:event.note+' Liczbę ryb w turach podano z protokołów GKS; w finale pokazano sumę obu tur.',
+ return {...event,note:event.note+' Liczbę ryb w turach podano z protokołów GKS; w finale pokazano sumę '+(counts.T3===undefined?'obu tur.':'trzech tur.'),
   sections:event.sections.map(t=>({...t,headers:[...t.headers,'Ryby [szt.]'],
    rows:t.rows.map(r=>{
     assert.equal(r.first_name+' '+r.last_name,'Remigiusz Tyszkiewicz');
     assert.equal(r.weight_g,null);
-    const count=r.round_key==='overall'?counts.T1+counts.T2:counts[r.round_key];
+    const count=r.round_key==='overall'?Object.values(counts).reduce((sum,n)=>sum+n,0):counts[r.round_key];
     assert(Number.isInteger(count)&&count>=0);
     return {...r,cells:[...r.cells,String(count)]};
    })}))};

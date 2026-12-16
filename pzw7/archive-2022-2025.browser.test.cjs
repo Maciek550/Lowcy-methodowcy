@@ -1075,6 +1075,8 @@ for(const [id,ranks,points] of [
  const fishCounts={
   'archive-2015-06-20-national-spinning-gpp':[28,13,15],
   'archive-2015-07-03-national-spinning-gpp':[2,1,1],
+  'archive-2015-09-04-national-spinning-gpp':[5,1,4],
+  'archive-2015-10-01-national-spinning-mp':[2,0,1,1],
  }[id];
  if(fishCounts){
   assert(v.sections.every(t=>t.headers.at(-1)==='Ryby [szt.]'));
