@@ -1293,6 +1293,31 @@ assert.equal(await page.locator('main tbody tr').count(),4);
 const mp26=await get('/api/results?event=archive-2026-02-22-national-podlodowe-laczna');
 assert.equal(mp26.event.scope,'national');assert.equal(mp26.event.gp,0);
 assert.deepEqual(mp26.sections[0].rows.map(r=>r.placing),[4,10,32,83]);
+for(const [id,expected] of [
+ ['archive-2024-01-26-national-podlodowe',[
+  ['Fabisiak',[[7,8,5265],[19,7,2590],[1,1,2675]],'41'],
+  ['Pykało',[[17,13,5695],[1,1,4820],[36,12,875]],'39'],
+  ['Miłoński',[[36,23,2110],[45,15,945],[22,8,1165]],'15']
+ ]],
+ ['archive-2025-02-28-national-podlodowe',[
+  ['Fabisiak',[[14,14,3135],[11,4,2365],[30,10,770]],'10'],
+  ['Pykało',[[3,6,4850],[10,4,2760],[6,2,2090]],'30'],
+  ['Miłoński',[[5,8,5715],[4,2,3900],[16,6,1815]],'49']
+ ]]
+]){
+ const v=await get('/api/results?event='+id);
+ assert.equal(v.rows.length,9,id);
+ for(const [name,rows,bib] of expected){
+  assert.deepEqual(v.rows.filter(r=>r.last_name===name).map(r=>[r.round_key,r.placing,r.sector_points,r.weight_g]),rows.map((r,i)=>[['overall','T1','T2'][i],...r]));
+  for(let i=1;i<=2;i++){
+   const section=v.sections[i], cells=section.rows.find(r=>r.cells[1].endsWith(' '+name)).cells;
+   assert.equal(section.headers[0],'Miejsce w turze');
+   assert.equal(section.headers[3],'Miejsce w sektorze');
+   assert.equal(section.headers[4],'Numer startowy');
+   assert.deepEqual([cells[0],cells[3],cells[4]], [String(rows[i][0]),String(rows[i][1]),bib]);
+  }
+ }
+}
 const iceKadra=await get('/api/results?event=archive-2026-national-podlodowe-kadra-2025-2026');
 assert.equal(iceKadra.event.scope,'national');
 assert.deepEqual(iceKadra.sections[0].rows.map(r=>r.cells),[

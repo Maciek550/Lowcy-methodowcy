@@ -53,6 +53,10 @@ const id='archive-2026-05-23-halinow-okreg-method', float='archive-2025-10-04-ko
   assert.equal(data.history.find(e=>e.id===szyman).scope,'national');
   assert.equal(data.history.find(e=>e.id===float24).scope,'district');
   assert.equal(data.history.find(e=>e.id==='archive-2023-07-22-u-sokolow-gruntowe').scope,'club');
+  for(const [id,expected] of [
+   ['archive-2024-01-26-national-podlodowe',[['T1',19,2590,'w turze',7],['T2',1,2675,'w turze',1],['overall',7,5265,null,8]]],
+   ['archive-2025-02-28-national-podlodowe',[['T1',11,2365,'w turze',4],['T2',30,770,'w turze',10],['overall',14,3135,null,14]]]
+  ])assert.deepEqual(data.history.find(e=>e.id===id).results.map(r=>[r.round_key,r.placing,r.weight_g,r.placing_scope??null,r.sector_points]),expected);
   const qualifier=data.history.find(e=>e.id===szyman);
   assert.equal(qualifier.event_date,'2026-09-11');
   assert.equal(qualifier.venue,'Zalew Szymanowice – Klimontów');
@@ -85,6 +89,15 @@ const id='archive-2026-05-23-halinow-okreg-method', float='archive-2025-10-04-ko
   await april.getByRole('cell',{name:'Tura 2',exact:true}).waitFor();
   async function cells(card){return card.locator('tbody tr').evaluateAll(rows=>rows.map(tr=>[...tr.cells].map(td=>td.textContent.replace(/\s+/g,' '))));}
   assert.deepEqual(await cells(april),[['Tura 1','20 (w turze)','A1 10','4','1400 g'],['Tura 2','29 (w turze)','C2 17','5','1020 g'],['Końcowa','25','—','4 + 5 = 9','2420 g']]);
+  for(const [id,p1,p2,tot] of [
+   ['archive-2024-01-26-national-podlodowe','19 (w turze)','1 (w turze)','7 + 1 = 8'],
+   ['archive-2025-02-28-national-podlodowe','11 (w turze)','30 (w turze)','4 + 10 = 14']
+  ]){
+   const el=page.locator('[data-profile-event="'+id+'"]');
+   await el.getByRole('cell',{name:p1,exact:true}).waitFor();
+   await el.getByRole('cell',{name:p2,exact:true}).waitFor();
+   await el.getByRole('cell',{name:tot,exact:true}).waitFor();
+  }
   const march=page.locator('.card').filter({has:page.getByRole('heading',{name:/03\.03\.2018.*XIII Podlodowe Mistrzostwa/})});
   await march.getByRole('columnheader',{name:'Pkt sektorowe',exact:true}).waitFor();
   assert.deepEqual(await cells(march),[['Tura 1','3 (w turze)','1','865 g'],['Tura 2','4 (w turze)','2','1005 g'],['Końcowa','3','1 + 2 = 3','1870 g']]);

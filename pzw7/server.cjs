@@ -361,6 +361,8 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
           byEvent.get(h.event_id).set(h.round_key,h);
         }
         const placementByEvent=new Map(),sectorByEvent=new Map(),stationByEvent=new Map();
+        const numberInArchiveCell=raw=>/^(?:\d+|\d{1,3}(?:[ \u00a0\u202f]\d{3})+)(?:[,.]\d+)?$/.test(raw)
+          ?Number(raw.replace(/\s/g,'').replace(',','.')):NaN;
         const isSectorField=label=>/^(?:(?:punkty|pkt\.?)\s+sekt(?:orowe)?\.?|suma\s+(?:punktów|pkt\.?|miejsc)\s+sekt(?:orowych)?\.?)$/i.test(String(label??'').trim());
         function remember(target,eventId,roundKey,value){
           if(!target.has(eventId))target.set(eventId,new Map());
@@ -375,13 +377,16 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
           let cells,headers;
           try{cells=JSON.parse(src.cells_json);headers=JSON.parse(src.headers_json);}catch{continue;}
           if(!Array.isArray(cells)||!Array.isArray(headers))continue;
+          // The same numeral can be both a whole-round placing and a sector placing.
+          // In a table explicitly printing both, the documented whole-round column owns the result.
+          const explicitRoundPlace=headers.some((h,i)=>/^miejsce w turze$/i.test(String(h).trim())&&
+            numberInArchiveCell(String(cells[i]??'').trim())===src.placing);
           for(const [i,header] of headers.entries()){
             const raw=String(cells[i]??'').trim();
             const h=String(header).trim().toLowerCase();
             if(src.round_key!=='overall'&&/^(?:(?:nr\.?|numer) stanowiska|stanowisko)$/.test(h)&&raw.length<=30&&/\d/.test(raw))
               remember(stationByEvent,src.event_id,src.round_key,raw);
-            if(!/^(?:\d+|\d{1,3}(?:[ \u00a0\u202f]\d{3})+)(?:[,.]\d+)?$/.test(raw))continue;
-            const value=Number(raw.replace(/\s/g,'').replace(',','.'));
+            const value=numberInArchiveCell(raw);
             if(!Number.isFinite(value))continue;
             if(isSectorField(header))remember(sectorByEvent,src.event_id,src.round_key,value);
             if(src.round_key==='overall'||value!==src.placing)continue;
@@ -389,7 +394,7 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
               /^(?:miejsce w sektorze|miejsce sektorowe)$/.test(h)?'sektor':
               /^miejsce w turze$/.test(h)?'w turze':
               /^(?:zajęte )?miejsce(?: (?:ogólne|końcowe))?$/.test(h)?'ogólne':null;
-            if(scope)remember(placementByEvent,src.event_id,src.round_key,scope);
+            if(scope&&(!explicitRoundPlace||!['sektor','podsektor'].includes(scope)))remember(placementByEvent,src.event_id,src.round_key,scope);
           }
         }
         for(const e of c.history){
