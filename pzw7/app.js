@@ -255,7 +255,19 @@ async function resultsView(selected,seq){
     try{const r=await api('/api/results?event='+encodeURIComponent(id));if(seq!==sequence||token!==generation)return;
       title.textContent=detailTitle(r.event);
       resultBody.replaceChildren(info(r.event.discipline+(r.event.venue?' · '+r.event.venue:'')));
-      if(r.event.notes)resultBody.append(info(r.event.notes));
+      const schoolVenueSource='https://om.pzw.pl/szczegoly-artykulu/mistrzostwa-szkolek-okregu-mazowieckiego-pzw-16052026r-kobialka_uXO7sZjQ5gKIZ8kc0y6K';
+      let notes=r.event.notes;
+      const evidence=[];
+      if(id==='archive-2026-05-16-szkolki-okreg-splawik'&&notes?.includes(schoolVenueSource)){
+        notes=notes.replace(' Miejsce potwierdzone w relacji Okręgu: '+schoolVenueSource,'');
+        evidence.push(['Relacja organizatora i potwierdzenie łowiska',schoolVenueSource]);
+      }
+      if(id==='archive-2026-04-25-kobialka-okreg-splawik'&&notes?.includes('II tura: 17.05.2026')){
+        evidence.push(['Wyniki I tury (PDF)','https://om.pzw.pl/brepo/panel_repo/2026/04/25/umouxt/komunikat-nr-4.pdf'],
+          ['Komunikat o przełożeniu II tury (PDF)','https://om.pzw.pl/brepo/panel_repo/2026/04/26/z3kfh2/komunikat-nr-5.pdf']);
+      }
+      if(notes)resultBody.append(info(notes));
+      if(evidence.length)resultBody.append(box('actions',...evidence.map(([label,href])=>n('a',label,{href,target:'_blank',rel:'noopener noreferrer'}))));
       if(r.club7_rows?.some(rows=>rows.length))resultBody.append(info('„Koło 7” oznacza zawodników lub drużyny, których start dla Ochoty potwierdza źródło.'));
       if(r.interclub_organizer_source)resultBody.append(n('a','Archiwalna relacja organizatora',{href:r.interclub_organizer_source,rel:'noopener noreferrer',target:'_blank'}));
       if(r.interclub_sections&&!r.interclub_excerpt)resultBody.append(info('Pełny protokół wszystkich kół. Do historii zawodników Koła 7 powiązano potwierdzone osoby; pozostałe nazwiska zachowano zgodnie ze źródłem.'));

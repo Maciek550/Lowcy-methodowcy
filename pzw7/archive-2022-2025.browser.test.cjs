@@ -848,6 +848,17 @@ assert.equal(iceDsq.placing,null);assert.equal(iceDsq.weight_g,null);assert.equa
 for(const c of source.classifications){const v=await get('/api/gp?year='+c.year+'&discipline='+encodeURIComponent(c.discipline)),t=v.archive.find(x=>x.id===c.id);assert(t,c.id);assert.deepEqual(t.rows.map(x=>x.cells),c.rows.map(x=>x.cells));assert(t.rows.every(x=>Object.hasOwn(x,'placing')));}
 browser=await chromium.launch();const page=await browser.newPage({viewport:{width:390,height:844}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
 const rangeYear=new Intl.DateTimeFormat('pl-PL',{timeZone:'Europe/Warsaw',year:'numeric'}).format(new Date());
+for(const [id,links] of [
+ ['archive-2026-04-25-kobialka-okreg-splawik',[['Wyniki I tury (PDF)','komunikat-nr-4.pdf'],['Komunikat o przełożeniu II tury (PDF)','komunikat-nr-5.pdf']]],
+ ['archive-2026-05-16-szkolki-okreg-splawik',[['Relacja organizatora i potwierdzenie łowiska','kobialka_uXO7sZjQ5gKIZ8kc0y6K']]]
+]){
+ await page.goto(base+'/?wyniki='+id);
+ for(const [label,suffix] of links){
+  const a=page.getByRole('link',{name:label,exact:true});
+  await a.waitFor({state:'visible'});
+  assert((await a.getAttribute('href')).endsWith(suffix));
+ }
+}
 await page.goto(base);
 await page.getByRole('button',{name:'Wyniki 2009-'+rangeYear,exact:true}).click();
 await page.locator('select[name=discipline]').selectOption('Pstrągi');
