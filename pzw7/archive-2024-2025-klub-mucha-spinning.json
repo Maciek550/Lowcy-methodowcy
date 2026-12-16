@@ -17278,6 +17278,550 @@
     ]
   },
   "nationalIceTeamSections": {
+    "archive-2018-03-24-national-morskie-gpp": [
+      {
+        "label": "Tura 1 – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Ryby [szt.]",
+          "Najdłuższa ryba [cm]",
+          "Punkty za ryby",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 1,
+            "player_id": null,
+            "cells": [
+              "1",
+              "Konger 2 Żoliborz",
+              "19",
+              "48,4",
+              "994",
+              "10"
+            ]
+          },
+          {
+            "placing": 6,
+            "player_id": null,
+            "cells": [
+              "6",
+              "Okręg Mazowiecki PZW 1",
+              "14",
+              "49,8",
+              "729",
+              "17"
+            ]
+          },
+          {
+            "placing": 17,
+            "player_id": null,
+            "cells": [
+              "17",
+              "Okręg Mazowiecki PZW 3",
+              "11",
+              "47,3",
+              "574",
+              "27"
+            ]
+          },
+          {
+            "placing": 20,
+            "player_id": null,
+            "cells": [
+              "20",
+              "Okręg Mazowiecki PZW 2",
+              "9",
+              "50,2",
+              "463",
+              "31"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/oz5glo/25241-pliki-morze-kutry-1-gpp-puchar-burmistrza-da.pdf#page=8"
+      },
+      {
+        "label": "Tura 2 – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Ryby [szt.]",
+          "Najdłuższa ryba [cm]",
+          "Punkty za ryby",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 2,
+            "player_id": null,
+            "cells": [
+              "2",
+              "Konger 2 Żoliborz",
+              "11",
+              "46,2",
+              "578",
+              "11"
+            ]
+          },
+          {
+            "placing": 6,
+            "player_id": null,
+            "cells": [
+              "6",
+              "Okręg Mazowiecki PZW 1",
+              "11",
+              "46,5",
+              "570",
+              "18"
+            ]
+          },
+          {
+            "placing": 15,
+            "player_id": null,
+            "cells": [
+              "15",
+              "Okręg Mazowiecki PZW 2",
+              "10",
+              "46,5",
+              "516",
+              "28"
+            ]
+          },
+          {
+            "placing": 19,
+            "player_id": null,
+            "cells": [
+              "19",
+              "Okręg Mazowiecki PZW 3",
+              "3",
+              "41,5",
+              "152",
+              "30"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/oz5glo/25241-pliki-morze-kutry-1-gpp-puchar-burmistrza-da.pdf#page=16"
+      },
+      {
+        "label": "Klasyfikacja końcowa – drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Ryby [szt.]",
+          "Najdłuższa ryba [cm]",
+          "Punkty za ryby",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 1,
+            "player_id": null,
+            "cells": [
+              "1",
+              "Konger 2 Żoliborz",
+              "30",
+              "48,4",
+              "1 572",
+              "21"
+            ]
+          },
+          {
+            "placing": 7,
+            "player_id": null,
+            "cells": [
+              "7",
+              "Okręg Mazowiecki PZW 1",
+              "25",
+              "49,8",
+              "1 299",
+              "35"
+            ]
+          },
+          {
+            "placing": 18,
+            "player_id": null,
+            "cells": [
+              "18",
+              "Okręg Mazowiecki PZW 3",
+              "14",
+              "47,3",
+              "726",
+              "57"
+            ]
+          },
+          {
+            "placing": 20,
+            "player_id": null,
+            "cells": [
+              "20",
+              "Okręg Mazowiecki PZW 2",
+              "19",
+              "50,2",
+              "979",
+              "59"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/oz5glo/25241-pliki-morze-kutry-1-gpp-puchar-burmistrza-da.pdf#page=19"
+      }
+    ],
+    "archive-2018-10-12-national-morskie-gpp": [
+      {
+        "label": "Tura 1 – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Ryby [szt.]",
+          "Najdłuższa ryba [cm]",
+          "Punkty za ryby",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 1,
+            "player_id": null,
+            "cells": [
+              "1",
+              "Okręg Mazowiecki PZW 3",
+              "21",
+              "49,0",
+              "1 096",
+              "12"
+            ]
+          },
+          {
+            "placing": 5,
+            "player_id": null,
+            "cells": [
+              "5",
+              "Okręg Mazowiecki PZW 1",
+              "17",
+              "52,3",
+              "900",
+              "20"
+            ]
+          },
+          {
+            "placing": 10,
+            "player_id": null,
+            "cells": [
+              "10",
+              "Konger 2 Żoliborz",
+              "13",
+              "48,9",
+              "690",
+              "26"
+            ]
+          },
+          {
+            "placing": 12,
+            "player_id": null,
+            "cells": [
+              "12",
+              "Okręg Mazowiecki PZW 2",
+              "12",
+              "46,1",
+              "623",
+              "28"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/48uox1/25241-pliki-morze-kutry-2-gpp.pdf#page=7"
+      },
+      {
+        "label": "Tura 2 – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Ryby [szt.]",
+          "Najdłuższa ryba [cm]",
+          "Punkty za ryby",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 2,
+            "player_id": null,
+            "cells": [
+              "2",
+              "Okręg Mazowiecki PZW 3",
+              "15",
+              "57,0",
+              "820",
+              "13"
+            ]
+          },
+          {
+            "placing": 6,
+            "player_id": null,
+            "cells": [
+              "6",
+              "Okręg Mazowiecki PZW 1",
+              "13",
+              "44,7",
+              "667",
+              "22"
+            ]
+          },
+          {
+            "placing": 14,
+            "player_id": null,
+            "cells": [
+              "14",
+              "Okręg Mazowiecki PZW 2",
+              "7",
+              "46,6",
+              "374",
+              "29"
+            ]
+          },
+          {
+            "placing": 15,
+            "player_id": null,
+            "cells": [
+              "15",
+              "Konger 2 Żoliborz",
+              "8",
+              "47,2",
+              "417",
+              "31"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/48uox1/25241-pliki-morze-kutry-2-gpp.pdf#page=14"
+      },
+      {
+        "label": "Klasyfikacja końcowa – drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Ryby [szt.]",
+          "Najdłuższa ryba [cm]",
+          "Punkty za ryby",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 1,
+            "player_id": null,
+            "cells": [
+              "1",
+              "Okręg Mazowiecki PZW 3",
+              "36",
+              "57,0",
+              "1 916",
+              "25"
+            ]
+          },
+          {
+            "placing": 4,
+            "player_id": null,
+            "cells": [
+              "4",
+              "Okręg Mazowiecki PZW 1",
+              "30",
+              "52,3",
+              "1 567",
+              "42"
+            ]
+          },
+          {
+            "placing": 12,
+            "player_id": null,
+            "cells": [
+              "12",
+              "Konger 2 Żoliborz",
+              "21",
+              "48,9",
+              "1 107",
+              "57"
+            ]
+          },
+          {
+            "placing": 13,
+            "player_id": null,
+            "cells": [
+              "13",
+              "Okręg Mazowiecki PZW 2",
+              "19",
+              "46,6",
+              "997",
+              "57"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/48uox1/25241-pliki-morze-kutry-2-gpp.pdf#page=17"
+      }
+    ],
+    "archive-2019-04-04-national-morskie-gpp": [
+      {
+        "label": "Tura 1 – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Ryby [szt.]",
+          "Najdłuższa ryba [cm]",
+          "Punkty za ryby",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 11,
+            "player_id": null,
+            "cells": [
+              "11",
+              "Konger 2 Żoliborz",
+              "36",
+              "55,0",
+              "1 908",
+              "29"
+            ]
+          },
+          {
+            "placing": 15,
+            "player_id": null,
+            "cells": [
+              "15",
+              "Okręg Mazowiecki PZW 3",
+              "35",
+              "62,8",
+              "1 871",
+              "34"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/umlh0c/26819-pliki-morze-kutry-1-gpp-2019-darlowo.pdf#page=7"
+      },
+      {
+        "label": "Tura 2 – klasyfikacja drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Ryby [szt.]",
+          "Najdłuższa ryba [cm]",
+          "Punkty za ryby",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 4,
+            "player_id": null,
+            "cells": [
+              "4",
+              "Okręg Mazowiecki PZW 3",
+              "30",
+              "61,4",
+              "1 576",
+              "19"
+            ]
+          },
+          {
+            "placing": 7,
+            "player_id": null,
+            "cells": [
+              "7",
+              "Konger 2 Żoliborz",
+              "31",
+              "54,2",
+              "1 630",
+              "22"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/umlh0c/26819-pliki-morze-kutry-1-gpp-2019-darlowo.pdf#page=14"
+      },
+      {
+        "label": "Klasyfikacja końcowa – drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Ryby [szt.]",
+          "Najdłuższa ryba [cm]",
+          "Punkty za ryby",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 9,
+            "player_id": null,
+            "cells": [
+              "9",
+              "Konger 2 Żoliborz",
+              "67",
+              "55,0",
+              "3 538",
+              "51"
+            ]
+          },
+          {
+            "placing": 10,
+            "player_id": null,
+            "cells": [
+              "10",
+              "Okręg Mazowiecki PZW 3",
+              "65",
+              "62,8",
+              "3 447",
+              "53"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/umlh0c/26819-pliki-morze-kutry-1-gpp-2019-darlowo.pdf#page=17"
+      }
+    ],
+    "archive-2019-10-11-national-morskie-gpp": [
+      {
+        "label": "Klasyfikacja końcowa – drużynowa",
+        "headers": [
+          "Miejsce",
+          "Drużyna",
+          "Ryby [szt.]",
+          "Najdłuższa ryba [cm]",
+          "Punkty za ryby",
+          "Punkty sektorowe"
+        ],
+        "rows": [
+          {
+            "placing": 3,
+            "player_id": null,
+            "cells": [
+              "3",
+              "Okręg Mazowiecki PZW 1",
+              "32",
+              "60,5",
+              "1 687",
+              "16"
+            ]
+          },
+          {
+            "placing": 4,
+            "player_id": null,
+            "cells": [
+              "4",
+              "Konger 2 Żoliborz",
+              "30",
+              "51,2",
+              "1 575",
+              "17"
+            ]
+          },
+          {
+            "placing": 12,
+            "player_id": null,
+            "cells": [
+              "12",
+              "Okręg Mazowiecki PZW 3",
+              "21",
+              "68,6",
+              "1 172",
+              "31"
+            ]
+          }
+        ],
+        "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/q3vmub/26819-pliki-morze-kutry-3-gpp-2019-darlowo.pdf#page=7"
+      }
+    ],
     "archive-2017-10-20-national-morskie-gpp": [
       {
         "label": "Tura 1 – klasyfikacja drużynowa",

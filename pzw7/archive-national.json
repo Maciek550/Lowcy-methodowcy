@@ -25495,6 +25495,227 @@
       }
     },
     "verifiedNationalMarineRoundRows": {
+    "archive-2018-03-24-national-morskie-gpp": {
+      "rounds": {
+        "T1": {
+          "Piotr KOZAK": {
+            "placing": 10,
+            "station": "A",
+            "sector_points": 2,
+            "team": "Konger 2 Żoliborz",
+            "source_page": 6
+          },
+          "Jacek DORANT": {
+            "placing": 18,
+            "station": "E",
+            "sector_points": 4,
+            "team": "Okręg Mazowiecki PZW",
+            "source_page": 6
+          },
+          "Łukasz NOWAKOWSKI": {
+            "placing": 45,
+            "station": "A",
+            "sector_points": 9,
+            "team": "Okręg Mazowiecki PZW 3",
+            "source_page": 7
+          },
+          "Piotr NOWAKOWSKI": {
+            "placing": 54,
+            "station": "E",
+            "sector_points": 11,
+            "team": "Okręg Mazowiecki PZW 1",
+            "source_page": 7
+          },
+          "Witold JANIAK": {
+            "placing": 55,
+            "station": "B",
+            "sector_points": 12,
+            "team": "Okręg Mazowiecki PZW 2",
+            "source_page": 7
+          },
+          "Marcin SEŃ": {
+            "placing": 69,
+            "station": "A",
+            "sector_points": 13,
+            "team": "Okręg Mazowiecki PZW 2",
+            "source_page": 7
+          }
+        },
+        "T2": {
+          "Piotr KOZAK": {
+            "placing": 14,
+            "station": "E",
+            "sector_points": 3,
+            "team": "Konger 2 Żoliborz",
+            "source_page": 14
+          },
+          "Jacek DORANT": {
+            "placing": 26,
+            "station": "D",
+            "sector_points": 6,
+            "team": "Okręg Mazowiecki PZW",
+            "source_page": 14
+          },
+          "Piotr NOWAKOWSKI": {
+            "placing": 55,
+            "station": "A",
+            "sector_points": 11,
+            "team": "Okręg Mazowiecki PZW 1",
+            "source_page": 15
+          },
+          "Witold JANIAK": {
+            "placing": 65,
+            "station": "C",
+            "sector_points": 13,
+            "team": "Okręg Mazowiecki PZW 2",
+            "source_page": 15
+          },
+          "Łukasz NOWAKOWSKI": {
+            "placing": 61,
+            "station": "D",
+            "sector_points": 13,
+            "team": "Okręg Mazowiecki PZW 3",
+            "source_page": 15
+          },
+          "Marcin SEŃ": {
+            "placing": 66,
+            "station": "B",
+            "sector_points": 13,
+            "team": "Okręg Mazowiecki PZW 2",
+            "source_page": 15
+          }
+        }
+      },
+      "station_header": "Sektor"
+    },
+    "archive-2018-10-12-national-morskie-gpp": {
+      "rounds": {
+        "T1": {
+          "Piotr KOZAK": {
+            "placing": 12,
+            "station": "B-5",
+            "sector_points": 3,
+            "team": "Konger 2 Żoliborz",
+            "source_page": 5
+          },
+          "Jacek DORANT": {
+            "placing": 17,
+            "station": "A-7",
+            "sector_points": 5,
+            "team": "Klub 7 Warszawa Ochota",
+            "source_page": 5
+          },
+          "Łukasz NOWAKOWSKI": {
+            "placing": 35,
+            "station": "C-13",
+            "sector_points": 9,
+            "team": "Okręg Mazowiecki PZW 3",
+            "source_page": 5
+          },
+          "Piotr NOWAKOWSKI": {
+            "placing": 44,
+            "station": "C-5",
+            "sector_points": 11,
+            "team": "Okręg Mazowiecki PZW 1",
+            "source_page": 6
+          },
+          "Witold JANIAK": {
+            "placing": 62,
+            "station": "A-6",
+            "sector_points": 16,
+            "team": "Okręg Mazowiecki PZW 2",
+            "source_page": 6
+          }
+        },
+        "T2": {
+          "Łukasz NOWAKOWSKI": {
+            "placing": 25,
+            "station": "D-14",
+            "sector_points": 7,
+            "team": "Okręg Mazowiecki PZW 3",
+            "source_page": 12
+          },
+          "Jacek DORANT": {
+            "placing": 34,
+            "station": "A-6",
+            "sector_points": 9,
+            "team": "Klub 7 Warszawa Ochota",
+            "source_page": 12
+          },
+          "Witold JANIAK": {
+            "placing": 43,
+            "station": "B-18",
+            "sector_points": 11,
+            "team": "Okręg Mazowiecki PZW 2",
+            "source_page": 13
+          },
+          "Piotr KOZAK": {
+            "placing": 48,
+            "station": "C-8",
+            "sector_points": 12,
+            "team": "Konger 2 Żoliborz",
+            "source_page": 13
+          },
+          "Piotr NOWAKOWSKI": {
+            "placing": 51,
+            "station": "B-14",
+            "sector_points": 13,
+            "team": "Okręg Mazowiecki PZW 1",
+            "source_page": 13
+          }
+        }
+      }
+    },
+    "archive-2019-04-04-national-morskie-gpp": {
+      "rounds": {
+        "T1": {
+          "Piotr KOZAK": {
+            "placing": 39,
+            "station": "D-6",
+            "sector_points": 10,
+            "team": "Konger 2 Żoliborz",
+            "source_page": 6
+          },
+          "Łukasz NOWAKOWSKI": {
+            "placing": 45,
+            "station": "A-20",
+            "sector_points": 12,
+            "team": "Okręg Mazowiecki PZW 3",
+            "source_page": 6
+          },
+          "Piotr NOWAKOWSKI": {
+            "placing": 47,
+            "station": "D-4",
+            "sector_points": 12,
+            "team": "Okręg Mazowiecki PZW 3",
+            "source_page": 6
+          }
+        },
+        "T2": {
+          "Łukasz NOWAKOWSKI": {
+            "placing": 14,
+            "station": "C-12",
+            "sector_points": 4,
+            "team": "Okręg Mazowiecki PZW 3",
+            "source_page": 12
+          },
+          "Piotr KOZAK": {
+            "placing": 25,
+            "station": "A-18",
+            "sector_points": 7,
+            "team": "Konger 2 Żoliborz",
+            "source_page": 12
+          },
+          "Piotr NOWAKOWSKI": {
+            "placing": 44,
+            "station": "B-15",
+            "sector_points": 11,
+            "team": "Okręg Mazowiecki PZW 3",
+            "source_page": 13
+          }
+        }
+      }
+    },
     "archive-2017-10-20-national-morskie-gpp": {
       "rounds": {
         "T1": {
