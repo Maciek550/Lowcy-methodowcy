@@ -1,0 +1,640 @@
+{
+  "events": [
+    {
+      "id": "archive-2022-06-04-national-spinning-gpp-nielisz",
+      "event_date": "2022-06-04",
+      "title": "II Teamowe Spinningowe GPP – Puchar Kongera, Nielisz (04–05.06.2022)",
+      "discipline": "Spinning teamowy",
+      "venue": "Zbiornik Nielisz",
+      "gp": false,
+      "source_url": "https://xtramarlin.pl/v2/cycle/43",
+      "note": "Klasyfikacja i obie tury z oficjalnej strony wyników wskazanej przez GKS. Punkty za ryby nie są wagą. Wspólny wynik teamu nie jest naliczany podwójnie.",
+      "sections": [
+        {
+          "label": "Tura 1 (04.06.2022) – wynik teamu",
+          "headers": [
+            "Miejsce w turze",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Nr startowy",
+            "Pkt za ryby",
+            "Pkt sektorowe",
+            "Ryby punktowane",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "T1",
+              "placing": 5,
+              "weight_g": null,
+              "points": 4500,
+              "point_label": "Punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu, nie sumować podwójnie.  Protokół: https://xtramarlin.pl/v2/competition/135",
+              "cells": [
+                "5",
+                "WKS Siódemka - Robinson Warszawa",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "19",
+                "4500",
+                "5",
+                "3",
+                "83"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "T1",
+              "placing": 5,
+              "weight_g": null,
+              "points": 4500,
+              "point_label": "Punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu, nie sumować podwójnie.  Protokół: https://xtramarlin.pl/v2/competition/135",
+              "cells": [
+                "5",
+                "WKS Siódemka - Robinson Warszawa",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "19",
+                "4500",
+                "5",
+                "3",
+                "83"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 (05.06.2022) – wynik teamu",
+          "headers": [
+            "Miejsce w turze",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Nr startowy",
+            "Pkt za ryby",
+            "Pkt sektorowe",
+            "Ryby punktowane",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "T2",
+              "placing": 18,
+              "weight_g": null,
+              "points": 1200,
+              "point_label": "Punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu, nie sumować podwójnie.  Protokół: https://xtramarlin.pl/v2/competition/136",
+              "cells": [
+                "18",
+                "WKS Siódemka - Robinson Warszawa",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "19",
+                "1200",
+                "18",
+                "1",
+                "58,3"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "T2",
+              "placing": 18,
+              "weight_g": null,
+              "points": 1200,
+              "point_label": "Punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu, nie sumować podwójnie.  Protokół: https://xtramarlin.pl/v2/competition/136",
+              "cells": [
+                "18",
+                "WKS Siódemka - Robinson Warszawa",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "19",
+                "1200",
+                "18",
+                "1",
+                "58,3"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Klasyfikacja końcowa – wynik teamu",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Nr startowy",
+            "Pkt za ryby",
+            "Pkt sektorowe",
+            "Ryby punktowane",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "overall",
+              "placing": 7,
+              "weight_g": null,
+              "points": 5700,
+              "point_label": "Punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu, nie sumować podwójnie.  Protokół: https://xtramarlin.pl/v2/cycle/43",
+              "cells": [
+                "7",
+                "WKS Siódemka - Robinson Warszawa",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "19",
+                "5700",
+                "23",
+                "4",
+                "83"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "overall",
+              "placing": 7,
+              "weight_g": null,
+              "points": 5700,
+              "point_label": "Punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu, nie sumować podwójnie.  Protokół: https://xtramarlin.pl/v2/cycle/43",
+              "cells": [
+                "7",
+                "WKS Siódemka - Robinson Warszawa",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "19",
+                "5700",
+                "23",
+                "4",
+                "83"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2022-11-04-national-spinning-eliminacje-zegrze",
+      "event_date": "2022-11-04",
+      "title": "Teamowe eliminacje do Spinningowego GPP 2023 – Zalew Zegrzyński (04–06.11.2022)",
+      "discipline": "Spinning teamowy",
+      "venue": "Zalew Zegrzyński",
+      "gp": false,
+      "source_url": "https://xtramarlin.pl/v2/cycle/71",
+      "note": "Wyniki trzech tur i klasyfikacja końcowa teamu WKS Siódemka Warszawa Ochota IId. Zalew Zegrzyński potwierdzony komunikatem nr 1 Okręgu. Punkty za ryby nie są wagą.",
+      "sections": [
+        {
+          "label": "Tura 1 (04.11.2022) – wynik teamu",
+          "headers": [
+            "Miejsce w turze",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Nr startowy",
+            "Pkt za ryby",
+            "Pkt sektorowe",
+            "Ryby punktowane",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "KUCHARCZUK Paweł",
+              "round_key": "T1",
+              "placing": 3,
+              "weight_g": null,
+              "points": 3750,
+              "point_label": "Punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu, nie sumować podwójnie.  Protokół: https://xtramarlin.pl/v2/competition/209",
+              "cells": [
+                "3",
+                "WKS Siódemka Warszawa Ochota IId",
+                "Paweł Kucharczuk",
+                "Sebastian Skwarski",
+                "18",
+                "3750",
+                "3",
+                "5",
+                "71,3"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "SKWARSKI Sebastian",
+              "round_key": "T1",
+              "placing": 3,
+              "weight_g": null,
+              "points": 3750,
+              "point_label": "Punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu, nie sumować podwójnie.  Protokół: https://xtramarlin.pl/v2/competition/209",
+              "cells": [
+                "3",
+                "WKS Siódemka Warszawa Ochota IId",
+                "Sebastian Skwarski",
+                "Paweł Kucharczuk",
+                "18",
+                "3750",
+                "3",
+                "5",
+                "71,3"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 (05.11.2022) – wynik teamu",
+          "headers": [
+            "Miejsce w turze",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Nr startowy",
+            "Pkt za ryby",
+            "Pkt sektorowe",
+            "Ryby punktowane",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "KUCHARCZUK Paweł",
+              "round_key": "T2",
+              "placing": 18,
+              "weight_g": null,
+              "points": 1450,
+              "point_label": "Punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu, nie sumować podwójnie.  Protokół: https://xtramarlin.pl/v2/competition/210",
+              "cells": [
+                "18",
+                "WKS Siódemka Warszawa Ochota IId",
+                "Paweł Kucharczuk",
+                "Sebastian Skwarski",
+                "18",
+                "1450",
+                "18",
+                "2",
+                "49,5"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "SKWARSKI Sebastian",
+              "round_key": "T2",
+              "placing": 18,
+              "weight_g": null,
+              "points": 1450,
+              "point_label": "Punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu, nie sumować podwójnie.  Protokół: https://xtramarlin.pl/v2/competition/210",
+              "cells": [
+                "18",
+                "WKS Siódemka Warszawa Ochota IId",
+                "Sebastian Skwarski",
+                "Paweł Kucharczuk",
+                "18",
+                "1450",
+                "18",
+                "2",
+                "49,5"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 3 (06.11.2022) – wynik teamu",
+          "headers": [
+            "Miejsce w turze",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Nr startowy",
+            "Pkt za ryby",
+            "Pkt sektorowe",
+            "Ryby punktowane",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "KUCHARCZUK Paweł",
+              "round_key": "T3",
+              "placing": 19,
+              "weight_g": null,
+              "points": 820,
+              "point_label": "Punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu, nie sumować podwójnie.  Protokół: https://xtramarlin.pl/v2/competition/211",
+              "cells": [
+                "19",
+                "WKS Siódemka Warszawa Ochota IId",
+                "Paweł Kucharczuk",
+                "Sebastian Skwarski",
+                "18",
+                "820",
+                "19",
+                "2",
+                "48,6"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "SKWARSKI Sebastian",
+              "round_key": "T3",
+              "placing": 19,
+              "weight_g": null,
+              "points": 820,
+              "point_label": "Punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu, nie sumować podwójnie.  Protokół: https://xtramarlin.pl/v2/competition/211",
+              "cells": [
+                "19",
+                "WKS Siódemka Warszawa Ochota IId",
+                "Sebastian Skwarski",
+                "Paweł Kucharczuk",
+                "18",
+                "820",
+                "19",
+                "2",
+                "48,6"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Klasyfikacja końcowa – wynik teamu",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Nr startowy",
+            "Pkt za ryby",
+            "Pkt sektorowe",
+            "Ryby punktowane",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "KUCHARCZUK Paweł",
+              "round_key": "overall",
+              "placing": 13,
+              "weight_g": null,
+              "points": 6020,
+              "point_label": "Punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu, nie sumować podwójnie.  Protokół: https://xtramarlin.pl/v2/cycle/71",
+              "cells": [
+                "13",
+                "WKS Siódemka Warszawa Ochota IId",
+                "Paweł Kucharczuk",
+                "Sebastian Skwarski",
+                "18",
+                "6020",
+                "40",
+                "9",
+                "71,3"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "SKWARSKI Sebastian",
+              "round_key": "overall",
+              "placing": 13,
+              "weight_g": null,
+              "points": 6020,
+              "point_label": "Punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu, nie sumować podwójnie.  Protokół: https://xtramarlin.pl/v2/cycle/71",
+              "cells": [
+                "13",
+                "WKS Siódemka Warszawa Ochota IId",
+                "Sebastian Skwarski",
+                "Paweł Kucharczuk",
+                "18",
+                "6020",
+                "40",
+                "9",
+                "71,3"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2022-national-spinning-gpp-mysliborz",
+      "event_date": "2022",
+      "title": "III Teamowe Spinningowe GPP – Puchar Kongera, Myślibórz (2022)",
+      "discipline": "Spinning teamowy",
+      "venue": "Jezioro Myśliborskie",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/vhfpqk/29443-pliki-gpp-po-dodaniu-karnych.pdf#page=1",
+      "note": "Obie tury potwierdza klasyfikacja roczna GKS. Brak zweryfikowanego miejsca w turach i w całych zawodach. Protokół roczny wpisuje 17–18 sierpnia, komunikat organizatora zapowiadał 9–11 września, a kalendarz GKS 16–18 września. Nie wpisano rozbieżnej daty dziennej.",
+      "sections": [
+        {
+          "label": "Tura 1 – wynik z klasyfikacji rocznej",
+          "headers": [
+            "Miejsce w turze",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Nr startowy",
+            "Pkt za ryby",
+            "Pkt sektorowe",
+            "Ryby punktowane",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 3020,
+              "point_label": "Punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu, nie sumować podwójnie. Źródło podaje punkty sektorowe, nie miejsce w turze. Protokół: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/vhfpqk/29443-pliki-gpp-po-dodaniu-karnych.pdf#page=1",
+              "cells": [
+                "—",
+                "WKS Siódemka – Robinson Warszawa",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "—",
+                "3020",
+                "21",
+                "—",
+                "58,1"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 3020,
+              "point_label": "Punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu, nie sumować podwójnie. Źródło podaje punkty sektorowe, nie miejsce w turze. Protokół: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/vhfpqk/29443-pliki-gpp-po-dodaniu-karnych.pdf#page=1",
+              "cells": [
+                "—",
+                "WKS Siódemka – Robinson Warszawa",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "—",
+                "3020",
+                "21",
+                "—",
+                "58,1"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wynik z klasyfikacji rocznej",
+          "headers": [
+            "Miejsce w turze",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Nr startowy",
+            "Pkt za ryby",
+            "Pkt sektorowe",
+            "Ryby punktowane",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 3420,
+              "point_label": "Punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu, nie sumować podwójnie. Źródło podaje punkty sektorowe, nie miejsce w turze. Protokół: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/vhfpqk/29443-pliki-gpp-po-dodaniu-karnych.pdf#page=1",
+              "cells": [
+                "—",
+                "WKS Siódemka – Robinson Warszawa",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "—",
+                "3420",
+                "18",
+                "—",
+                "58,1"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 3420,
+              "point_label": "Punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu, nie sumować podwójnie. Źródło podaje punkty sektorowe, nie miejsce w turze. Protokół: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/vhfpqk/29443-pliki-gpp-po-dodaniu-karnych.pdf#page=1",
+              "cells": [
+                "—",
+                "WKS Siódemka – Robinson Warszawa",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "—",
+                "3420",
+                "18",
+                "—",
+                "58,1"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Suma z tur – miejsce niepodane w źródle",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Nr startowy",
+            "Pkt za ryby",
+            "Pkt sektorowe",
+            "Ryby punktowane",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 6440,
+              "point_label": "Punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu, nie sumować podwójnie. Suma dwóch wartości podanych dla Myśliborza, bez ustalania miejsca końcowego. Protokół: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/vhfpqk/29443-pliki-gpp-po-dodaniu-karnych.pdf#page=1",
+              "cells": [
+                "—",
+                "WKS Siódemka – Robinson Warszawa",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "—",
+                "6440",
+                "39",
+                "—",
+                "58,1"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 6440,
+              "point_label": "Punkty teamu za ryby",
+              "note": "Wspólny wynik dwuosobowego teamu, nie sumować podwójnie. Suma dwóch wartości podanych dla Myśliborza, bez ustalania miejsca końcowego. Protokół: https://gks.pzw.pl/brepo/panel_repo/2023/10/03/vhfpqk/29443-pliki-gpp-po-dodaniu-karnych.pdf#page=1",
+              "cells": [
+                "—",
+                "WKS Siódemka – Robinson Warszawa",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "—",
+                "6440",
+                "39",
+                "—",
+                "58,1"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
