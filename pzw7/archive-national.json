@@ -25645,6 +25645,154 @@
       }
     },
     "verifiedNationalMarineRoundRows": {
+    "archive-2014-06-07-national-morskie-gpp": {
+      "rounds": {
+        "T1": {
+          "Piotr NOWAKOWSKI": {
+            "placing": 5,
+            "station": "A",
+            "sector_points": 2,
+            "team": "WKS SIÓDEMKA Warszawa",
+            "source_page": 5,
+            "legacy_station": "A"
+          },
+          "Jacek DORANT": {
+            "placing": 10,
+            "station": "B",
+            "sector_points": 3,
+            "team": "WKS SIÓDEMKA Warszawa",
+            "source_page": 5,
+            "legacy_station": "B"
+          },
+          "Piotr KOZAK": {
+            "placing": 15,
+            "station": "D",
+            "sector_points": 4,
+            "team": "KONGER Żoliborz",
+            "source_page": 5,
+            "legacy_station": "D"
+          },
+          "Michejasz KUJANEK": {
+            "placing": 43,
+            "station": "D",
+            "sector_points": 11,
+            "team": "WKS SIÓDEMKA Warszawa",
+            "source_page": 6,
+            "legacy_station": "D"
+          }
+        },
+        "T2": {
+          "Jacek DORANT": {
+            "placing": 12,
+            "station": "D",
+            "sector_points": 3,
+            "team": "WKS SIÓDEMKA Warszawa",
+            "source_page": 11,
+            "legacy_station": "D"
+          },
+          "Michejasz KUJANEK": {
+            "placing": 32,
+            "station": "B",
+            "sector_points": 8,
+            "team": "WKS SIÓDEMKA Warszawa",
+            "source_page": 11,
+            "legacy_station": "B"
+          },
+          "Piotr KOZAK": {
+            "placing": 36,
+            "station": "C",
+            "sector_points": 9,
+            "team": "KONGER Żoliborz",
+            "source_page": 11,
+            "legacy_station": "C"
+          },
+          "Piotr NOWAKOWSKI": {
+            "placing": 33,
+            "station": "A",
+            "sector_points": 9,
+            "team": "WKS SIÓDEMKA Warszawa",
+            "source_page": 11,
+            "legacy_station": "A"
+          }
+        }
+      },
+      "station_header": "Sektor",
+      "extra_note": " Rozdzielono miejsca ogólne w turze i punkty sektorowe; nie zmieniono klasyfikacji końcowej."
+    },
+    "archive-2014-03-08-national-morskie-gpp": {
+      "rounds": {
+        "T1": {
+          "Piotr NOWAKOWSKI": {
+            "placing": 6,
+            "station": "A-11",
+            "sector_points": 2,
+            "team": "OKRĘG Mazowiecki",
+            "source_page": 5,
+            "legacy_station": "A"
+          },
+          "Piotr KOZAK": {
+            "placing": 13,
+            "station": "C-4",
+            "sector_points": 4,
+            "team": "KONGER Żoliborz 2",
+            "source_page": 5,
+            "legacy_station": "C"
+          },
+          "Jacek DORANT": {
+            "placing": 49,
+            "station": "C-12",
+            "sector_points": 13,
+            "team": "OKRĘG Mazowiecki",
+            "source_page": 6,
+            "legacy_station": "C"
+          },
+          "Michejasz KUJANEK": {
+            "placing": 65,
+            "station": "D-7",
+            "sector_points": 17,
+            "team": "OKRĘG Mazowiecki",
+            "source_page": 6,
+            "legacy_station": "D"
+          }
+        },
+        "T2": {
+          "Jacek DORANT": {
+            "placing": 39,
+            "station": "D-5",
+            "sector_points": 10,
+            "team": "OKRĘG Mazowiecki",
+            "source_page": 11,
+            "legacy_station": "D"
+          },
+          "Michejasz KUJANEK": {
+            "placing": 52,
+            "station": "D-15",
+            "sector_points": 13,
+            "team": "OKRĘG Mazowiecki",
+            "source_page": 12,
+            "legacy_station": "D"
+          },
+          "Piotr KOZAK": {
+            "placing": 57,
+            "station": "B-14",
+            "sector_points": 15,
+            "team": "KONGER Żoliborz 2",
+            "source_page": 12,
+            "legacy_station": "B"
+          },
+          "Piotr NOWAKOWSKI": {
+            "placing": 58,
+            "station": "A-12",
+            "sector_points": 15,
+            "team": "OKRĘG Mazowiecki",
+            "source_page": 12,
+            "legacy_station": "A"
+          }
+        }
+      },
+      "station_header": "Karta sektora / stan.",
+      "extra_note": " Rozdzielono miejsca ogólne w turze i punkty sektorowe; nie zmieniono klasyfikacji końcowej."
+    },
     "archive-2014-05-16-national-morskie-mp": {
       "rounds": {
         "T1": {

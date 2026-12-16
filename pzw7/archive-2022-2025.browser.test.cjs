@@ -1320,6 +1320,15 @@ for(const [id,count,plans] of [
  assert.deepEqual(v.sections.slice(1).map(s=>s.rows.map(r=>r.placing)),plans,id);
  assert(v.rows.filter(r=>r.round_key!=='overall').every(r=>r.player_id&&r.station&&r.sector_points!==null&&r.weight_g===null),id);
 }
+for (const [id,final,one,two] of [
+ ['archive-2014-03-08-national-morskie-gpp',[30,34,50,68],[6,13,49,65],[39,52,57,58]],
+ ['archive-2014-06-07-national-morskie-gpp',[3,11,24,42],[5,10,15,43],[12,32,33,36]],
+]){
+ const v=await get('/api/results?event='+id);
+ assert.equal(v.rows.length,12);assert.equal(v.event.gp,0);
+ assert.deepEqual(v.sections.map(s=>s.rows.map(r=>r.placing)),[final,one,two],id);
+ assert(v.rows.filter(r=>r.round_key!=='overall').every(r=>r.player_id&&r.station&&r.sector_points!==null&&r.weight_g===null));
+}
 const sea14Finished=await get('/api/results?event=archive-2014-05-16-national-morskie-mp');
 assert.deepEqual(sea14Finished.sections.slice(1).map(s=>s.rows.map(r=>r.placing)),[
  [20,28,38,45,104],[4,5,44,75,96],[16,20,21,38,75],[6,15],[5,22],[2,6],[5,9]]);
