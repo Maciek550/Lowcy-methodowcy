@@ -461,7 +461,13 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
       result.fit_result_tables=true;result.fit_compact_tables=true;
       result.evidence=[{label:'Klasyfikacja indywidualna i tury (PDF)',url:e.source_url},{label:'Klasyfikacja drużynowa (PDF)',url:e.source_url.split('#')[0]+'#page=7'}];
     }
+    if(id==='archive-2022-11-04-national-spinning-eliminacje-zegrze'){
+      result.fit_result_tables=true;result.fit_compact_tables=true;
+      result.evidence=[{label:'Klasyfikacja organizatora: 3 tury',url:e.source_url},{label:'Arkusz publikowany w GKS: 2 tury (rozbieżny)',url:'https://gks.pzw.pl/brepo/panel_repo/2023/11/08/abxotr/spinningowe-teamowe-zawody-eliminacyjne-do-grand-p.pdf'},{label:'Komunikat Okręgu',url:'https://ompzw.pl/files/filesfile/1/file-6702.pdf'}];
+      result.event.notes+=' Arkusz GKS pod tym samym tytułem zawiera dwie tury i podaje inne wyniki; nie połączono tabeli organizatora z rozbieżnym arkuszem.';
+    }
     if(id==='archive-2019-09-27-national-splawik-mp-odra-rogi'){
+      result.event.notes=e.notes.replace('Kategoria OPEN według protokołu.', 'Spławikowe MP w kategorii osób z niepełnosprawnością narządu ruchu.');
       const source=e.source_url.split('#')[0];
       result.fit_result_tables=true;result.fit_compact_tables=true;
       result.evidence=[{label:'Klasyfikacja końcowa (PDF)',url:e.source_url},{label:'I tura',url:source+'#page=3'},{label:'II tura',url:source+'#page=6'},{label:'Udział w Kole 7',url:'https://pzw7.ompzw.pl/artykul/2017-relacja-z-splawikowych-mistrzostw-polski-osob-niepelnosprawnych-wykrot-22-23-04-2017r'}];
