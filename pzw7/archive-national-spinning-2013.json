@@ -1957,6 +1957,194 @@
           "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/ca5f2m/17613-pliki-puchar-katowic-eliminacje.pdf#page=10"
         }
       ]
+    },
+    {
+      "id": "archive-2013-06-22-national-spinning-gpp-nielisz",
+      "event_date": "2013-06-22",
+      "title": "Spinningowe GPP: Puchar Nielisza (22–23.06.2013)",
+      "discipline": "Spinning",
+      "venue": "Zbiornik Nielisz, Nielisz",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/zg97he/14975-pliki-nielisz-2013.pdf#page=3",
+      "gp": false,
+      "note": "Tura I: 22.06, tura II: 23.06. Protokół GKS podaje wyniki sektorowe, ale nie miejsca w całych turach. W turze I brak punktów za ryby w protokole; odnotowano 47 pkt sektorowych. Punkty za ryby nie są wagą. Przynależność do Koła 7 w tym sezonie: https://ompzw.pl/files/filesfile/1/file-712.pdf .",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – wynik zawodnika Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Sektor"
+          ],
+          "rows": [
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "TYSZKIEWICZ Remigiusz",
+              "round_key": "overall",
+              "placing": 55,
+              "weight_g": null,
+              "points": 1000,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "55",
+                "Remigiusz Tyszkiewicz",
+                "Okręg Mazowiecki II",
+                "1 000",
+                "53,0",
+                "37,1",
+                "—"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wynik zawodnika Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Sektor"
+          ],
+          "rows": [
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "TYSZKIEWICZ Remigiusz",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": null,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "—",
+                "Remigiusz Tyszkiewicz",
+                "Okręg Mazowiecki II",
+                "—",
+                "47,0",
+                "—",
+                "A"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wynik zawodnika Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Sektor"
+          ],
+          "rows": [
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "TYSZKIEWICZ Remigiusz",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 1000,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "—",
+                "Remigiusz Tyszkiewicz",
+                "Okręg Mazowiecki II",
+                "1 000",
+                "6,0",
+                "37,1",
+                "B"
+              ]
+            }
+          ]
+        }
+      ],
+      "open_sections": [
+        {
+          "label": "Klasyfikacja końcowa drużynowa – Okręg Mazowiecki II",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "placing": 31,
+              "player_id": null,
+              "cells": [
+                "31",
+                "Okręg Mazowiecki II",
+                "1 210",
+                "127,0",
+                "37,1"
+              ]
+            }
+          ],
+          "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/zg97he/14975-pliki-nielisz-2013.pdf#page=7"
+        },
+        {
+          "label": "Tura 1 – wynik drużyny (bez miejsca w protokole)",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "—",
+                "Okręg Mazowiecki II",
+                "210",
+                "74,0",
+                "18,4"
+              ]
+            }
+          ],
+          "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/zg97he/14975-pliki-nielisz-2013.pdf#page=7"
+        },
+        {
+          "label": "Tura 2 – wynik drużyny (bez miejsca w protokole)",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "—",
+                "Okręg Mazowiecki II",
+                "1 000",
+                "53,0",
+                "37,1"
+              ]
+            }
+          ],
+          "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/zg97he/14975-pliki-nielisz-2013.pdf#page=7"
+        }
+      ]
     }
   ]
 }

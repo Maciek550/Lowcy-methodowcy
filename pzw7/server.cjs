@@ -452,6 +452,14 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
       result.club7_rows=sections.map((s,i)=>s.rows.flatMap((r,n)=>i===0?(/^Koło 7 /.test(r.cells[1])?[n]:[]):[n]));
       result.evidence=[{label:'Klasyfikacja indywidualna (PDF)',url:e.source_url},{label:'Klasyfikacja drużynowa (PDF)',url:e.source_url+(id.includes('-2014-')?'#page=7':'#page=5')}];
     }
+    if(id==='archive-2013-06-22-national-spinning-gpp-nielisz'){
+      result.fit_result_tables=true;result.fit_compact_tables=true;
+      result.evidence=[{label:'Klasyfikacja indywidualna i tury (PDF)',url:e.source_url},{label:'Klasyfikacja drużynowa (PDF)',url:e.source_url.split('#')[0]+'#page=7'}];
+    }
+    if(id==='archive-2019-national-morskie-gpp-dwuletnia'){
+      result.fit_result_tables=true;result.fit_compact_tables=true;
+      result.evidence=[{label:'Klasyfikacja dwuletnia (PDF)',url:e.source_url}];
+    }
     if(id==='archive-2013-okreg-podlodowe-klasyfikacja-sezonu'){result.fit_result_tables=true;result.evidence=[{label:'Klasyfikacja sezonu (XLS)',url:e.source_url},{label:'Mistrzostwa Okręgu – 09.02 (XLS)',url:'https://pzw7.ompzw.pl/files/filesfile/1/file-2455.xls'},{label:'Zawody GPx – 10.02 (XLS)',url:'https://pzw7.ompzw.pl/files/filesfile/1/file-2453.xls'}];}
     if(id==='archive-2016-05-21-serock-mk'){
       result.sections=[...sections,require('./archive-2016-serock-signed.json')];
