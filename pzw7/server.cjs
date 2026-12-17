@@ -280,7 +280,8 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
       trailingArchiveSections[x.id]=x.supplemental_sections;
   for(const x of require('./archive-2017-2021-okreg-mucha-seasons.json').events)if(x.supplemental_sections)trailingArchiveSections[x.id]=x.supplemental_sections;
   for(const x of [...require('./archive-2013-2016-okreg-splawik-snapshots.json').events,...require('./archive-2023-2025-okreg-spinning-team-snapshots.json').events,...require('./archive-2017-2025-okreg-spinning-snapshots.json').events])if(x.supplemental_sections)trailingArchiveSections[x.id]=x.supplemental_sections;
-  const openClubResults=new Map([...require('./archive-2024-2025-klub-mucha-spinning.json').events,...require('./archive-2024-2025-lasomin-miodunski.json').events,...require('./archive-2024-2025-klub-miodunski-zeranski-wieliszew.json').events,...require('./archive-2023-2024-klub-wiosna-dodatki.json').events,...require('./archive-2024-wiosna-klub.json').events,...require('./archive-2014-2016-okreg-morskie-gpx.json').events,...require('./archive-2014-plock-puchar-wisly.json').events,...require('./archive-2026-club.json').events,...require('./archive-club-recovered.json').events,...require('./archive-2015-kobialka-interclub.json').events,...require('./archive-zegrze-open-teams.json').events,...require('./archive-2026-om-team.json').events,...require('./archive-national-spinning-legacy.json').events,...require('./archive-national-spinning-2017.json').events,...require('./archive-national-spinning-2014.json').events,...require('./archive-national-spinning-2013.json').events,...require('./archive-national-spinning-2012.json').events,...require('./archive-national-spinning-2014-extras.json').events,...require('./archive-national-spinning-2015-extras.json').events,...require('./archive-2024-okreg-mucha-seasons.json').events,...require('./archive-2022-2023-okreg-mucha-seasons.json').events,...require('./archive-2014-2017-okreg-podlodowe-seasons.json').events,...archiveNext.iceSeason2018.events,...archiveNext.iceSeason2012.events].filter(e=>e.open_sections).map(e=>[e.id,e.open_sections]));
+  for(const x of require('./archive-2019-2023-okreg-gpx-extra-snapshots.json').events)if(x.supplemental_sections)trailingArchiveSections[x.id]=x.supplemental_sections;
+  const openClubResults=new Map([...require('./archive-2024-2025-klub-mucha-spinning.json').events,...require('./archive-2024-2025-lasomin-miodunski.json').events,...require('./archive-2024-2025-klub-miodunski-zeranski-wieliszew.json').events,...require('./archive-2023-2024-klub-wiosna-dodatki.json').events,...require('./archive-2024-wiosna-klub.json').events,...require('./archive-2014-2016-okreg-morskie-gpx.json').events,...require('./archive-2014-plock-puchar-wisly.json').events,...require('./archive-2026-club.json').events,...require('./archive-club-recovered.json').events,...require('./archive-2015-kobialka-interclub.json').events,...require('./archive-zegrze-open-teams.json').events,...require('./archive-2026-om-team.json').events,...require('./archive-national-spinning-legacy.json').events,...require('./archive-national-spinning-2017.json').events,...require('./archive-national-spinning-2014.json').events,...require('./archive-national-spinning-2013.json').events,...require('./archive-national-spinning-2012.json').events,...require('./archive-national-spinning-2014-extras.json').events,...require('./archive-national-spinning-2015-extras.json').events,...require('./archive-2024-okreg-mucha-seasons.json').events,...require('./archive-2022-2023-okreg-mucha-seasons.json').events,...require('./archive-2014-2017-okreg-podlodowe-seasons.json').events,...require('./archive-2010-2011-okreg-podlodowe-seasons.json').events,...archiveNext.iceSeason2018.events,...archiveNext.iceSeason2012.events].filter(e=>e.open_sections).map(e=>[e.id,e.open_sections]));
    if(modernArchiveStatus?.grebow19FullStatus==='installed'){
     const e=require('./archive-2024-2025-klub-mucha-spinning.json').grebow19Full;
     openClubResults.set(e.id,e.open_sections);
@@ -421,6 +422,17 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
     if(/^archive-(?:2017|2018|202[234])-okreg-splawik-gpx-(?:3535|3570|4256|6473|7339|7896)$/.test(id)){
       result.fit_result_tables=true;
       result.evidence=[{label:'Klasyfikacja przejściowa (PDF)',url:e.source_url}];
+    }
+    if(id==='archive-2019-okreg-splawik-gpx-4992'||id==='archive-2023-okreg-spinning-team-gpx-7487'){
+      result.fit_result_tables=true;
+      result.fit_compact_tables=true;
+      result.evidence=[{label:'Klasyfikacja przejściowa (PDF)',url:e.source_url}];
+    }
+    if(/^archive-201[01]-okreg-podlodowe-klasyfikacja-sezonu$/.test(id)){
+      result.fit_result_tables=true;
+      result.fit_compact_tables=true;
+      result.club7_rows=sections.map(s=>s.rows.flatMap((r,n)=>s.label==='Klasyfikacja drużynowa sezonu'?(/^k-7\s/i.test(r.cells[1])?[n]:[]):[n]));
+      result.evidence=[{label:'Klasyfikacja sezonu (XLS)',url:e.source_url}];
     }
     if(/^archive-201[47]-okreg-podlodowe-klasyfikacja-sezonu$/.test(id)){
       result.fit_result_tables=true;

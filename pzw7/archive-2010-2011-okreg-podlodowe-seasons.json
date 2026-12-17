@@ -1,0 +1,733 @@
+{
+  "events": [
+    {
+      "id": "archive-2010-okreg-podlodowe-klasyfikacja-sezonu",
+      "event_date": "2010",
+      "title": "Podlodowe Grand Prix Okręgu Mazowieckiego 2010 – klasyfikacja sezonu",
+      "scope": "district",
+      "discipline": "Podlodowe",
+      "venue": "",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-834.xls",
+      "gp": false,
+      "note": "Źródłowy arkusz ma niejednoznaczne nagłówki kilku kolumn tur. Opublikowano wyłącznie pewne miejsce i sumę miejsc z końca wiersza.",
+      "sections": [
+        {
+          "label": "Klasyfikacja indywidualna sezonu – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Suma miejsc z arkusza"
+          ],
+          "rows": [
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "Skwarski Sebastian",
+              "round_key": "overall",
+              "placing": 71,
+              "weight_g": null,
+              "points": 83.0,
+              "point_label": "Suma miejsc z arkusza",
+              "note": "",
+              "cells": [
+                "71",
+                "Sebastian Skwarski",
+                "83"
+              ]
+            },
+            {
+              "first_name": "Mirosław",
+              "last_name": "Gwiazda",
+              "source": "Gwiazda Mirosław",
+              "round_key": "overall",
+              "placing": 77,
+              "weight_g": null,
+              "points": 86.0,
+              "point_label": "Suma miejsc z arkusza",
+              "note": "",
+              "cells": [
+                "77",
+                "Mirosław Gwiazda",
+                "86"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Lisowski",
+              "source": "Lisowski Marcin",
+              "round_key": "overall",
+              "placing": 94,
+              "weight_g": null,
+              "points": 97.0,
+              "point_label": "Suma miejsc z arkusza",
+              "note": "",
+              "cells": [
+                "94",
+                "Marcin Lisowski",
+                "97"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2011-okreg-podlodowe-klasyfikacja-sezonu",
+      "event_date": "2011",
+      "title": "Podlodowe Grand Prix Okręgu Mazowieckiego 2011 – klasyfikacja sezonu",
+      "scope": "district",
+      "discipline": "Podlodowe",
+      "venue": "Jezioro Brajnickie",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-836.xls",
+      "gp": false,
+      "note": "Końcowa klasyfikacja sezonu z Brajnik, 05–06.02.2011. Przepisano miejsca sektorowe i wagę łączną; arkusz nie podaje wag tur. W kolumnie II tury z 05.02 arkusz drukuje 0 dla wszystkich, co nie oznacza zajęcia miejsca zerowego.",
+      "sections": [
+        {
+          "label": "Klasyfikacja indywidualna sezonu – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Drużyna",
+            "05.02 · I tura",
+            "05.02 · II tura",
+            "06.02 · I tura",
+            "06.02 · II tura",
+            "Waga [g]",
+            "Suma miejsc sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "Fabisiak Maciej",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": 2985,
+              "points": 13.0,
+              "point_label": "Suma miejsc sektorowych",
+              "note": "",
+              "cells": [
+                "3",
+                "Maciej Fabisiak",
+                "k-7 Warszawa Ochota I",
+                "2",
+                "—",
+                "8",
+                "3",
+                "2985",
+                "13"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "overall",
+              "placing": 9,
+              "weight_g": 1685,
+              "points": 23.0,
+              "point_label": "Suma miejsc sektorowych",
+              "note": "",
+              "cells": [
+                "9",
+                "Piotr Kozak",
+                "k-7 Warszawa Ochota I",
+                "8",
+                "—",
+                "14",
+                "1",
+                "1685",
+                "23"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Dorant Jacek",
+              "round_key": "overall",
+              "placing": 13,
+              "weight_g": 1215,
+              "points": 31.5,
+              "point_label": "Suma miejsc sektorowych",
+              "note": "",
+              "cells": [
+                "13",
+                "Jacek Dorant",
+                "k-7 Warszawa Ochota II",
+                "15",
+                "—",
+                "13,5",
+                "3",
+                "1215",
+                "31,5"
+              ]
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "Pykało Rafał",
+              "round_key": "overall",
+              "placing": 23,
+              "weight_g": 2395,
+              "points": 37.5,
+              "point_label": "Suma miejsc sektorowych",
+              "note": "",
+              "cells": [
+                "23",
+                "Rafał Pykało",
+                "k-7 Warszawa Ochota I",
+                "2",
+                "—",
+                "9,5",
+                "26",
+                "2395",
+                "37,5"
+              ]
+            },
+            {
+              "first_name": "Dariusz",
+              "last_name": "Łuzdowski",
+              "source": "Łuzdowski Dariusz",
+              "round_key": "overall",
+              "placing": 69,
+              "weight_g": 905,
+              "points": 59.0,
+              "point_label": "Suma miejsc sektorowych",
+              "note": "",
+              "cells": [
+                "69",
+                "Dariusz Łuzdowski",
+                "k-7 Warszawa Ochota II",
+                "12",
+                "—",
+                "7",
+                "40",
+                "905",
+                "59"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "Kujanek Michejasz",
+              "round_key": "overall",
+              "placing": 70,
+              "weight_g": 800,
+              "points": 59.5,
+              "point_label": "Suma miejsc sektorowych",
+              "note": "",
+              "cells": [
+                "70",
+                "Michejasz Kujanek",
+                "k-7 Warszawa Ochota II",
+                "15",
+                "—",
+                "17",
+                "27,5",
+                "800",
+                "59,5"
+              ]
+            }
+          ]
+        }
+      ],
+      "open_sections": [
+        {
+          "label": "Klasyfikacja drużynowa sezonu",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "05.02 · miejsce",
+            "06.02 · miejsce",
+            "Waga [g]",
+            "Suma miejsc sektorowych",
+            "Suma miejsc w zawodach"
+          ],
+          "rows": [
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "KW Esox",
+                "4",
+                "1",
+                "6025",
+                "62",
+                "5"
+              ]
+            },
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "k-7 Warszawa Ochota I",
+                "3",
+                "4",
+                "7065",
+                "73,5",
+                "7"
+              ]
+            },
+            {
+              "placing": 3,
+              "player_id": null,
+              "cells": [
+                "3",
+                "k-60 Kiełbik II",
+                "1",
+                "9",
+                "6340",
+                "98",
+                "10"
+              ]
+            },
+            {
+              "placing": 4,
+              "player_id": null,
+              "cells": [
+                "4",
+                "k-29 Kobyłka",
+                "9",
+                "2",
+                "5615",
+                "86,5",
+                "11"
+              ]
+            },
+            {
+              "placing": 5,
+              "player_id": null,
+              "cells": [
+                "5",
+                "k-13 Legionowo I",
+                "5",
+                "7",
+                "4760",
+                "101,5",
+                "12"
+              ]
+            },
+            {
+              "placing": 6,
+              "player_id": null,
+              "cells": [
+                "6",
+                "k-73 Odrodzenie I",
+                "2",
+                "11",
+                "6320",
+                "103",
+                "13"
+              ]
+            },
+            {
+              "placing": 7,
+              "player_id": null,
+              "cells": [
+                "7",
+                "Klub Złotej Rybki Mirage Wola",
+                "12",
+                "3",
+                "4725",
+                "97,5",
+                "15"
+              ]
+            },
+            {
+              "placing": 8,
+              "player_id": null,
+              "cells": [
+                "8",
+                "k-6 Warszawa Wola",
+                "11",
+                "5",
+                "4225",
+                "108",
+                "16"
+              ]
+            },
+            {
+              "placing": 9,
+              "player_id": null,
+              "cells": [
+                "9",
+                "k-39 Chomiczówka",
+                "8",
+                "15",
+                "3815",
+                "140",
+                "23"
+              ]
+            },
+            {
+              "placing": 10,
+              "player_id": null,
+              "cells": [
+                "10",
+                "k-4 Warszawa Praga Południe",
+                "16",
+                "8",
+                "3700",
+                "137",
+                "24"
+              ]
+            },
+            {
+              "placing": 11,
+              "player_id": null,
+              "cells": [
+                "11",
+                "k-18 Pruszków",
+                "7",
+                "17",
+                "4075",
+                "141",
+                "24"
+              ]
+            },
+            {
+              "placing": 12,
+              "player_id": null,
+              "cells": [
+                "12",
+                "k-74 Szczytno Miasto",
+                "20",
+                "6",
+                "2645",
+                "211",
+                "26"
+              ]
+            },
+            {
+              "placing": 13,
+              "player_id": null,
+              "cells": [
+                "13",
+                "k-7 Warszawa Ochota II",
+                "13",
+                "14",
+                "2920",
+                "150",
+                "27"
+              ]
+            },
+            {
+              "placing": 14,
+              "player_id": null,
+              "cells": [
+                "14",
+                "k-73 Odrodzenie II",
+                "6",
+                "23",
+                "5950",
+                "148",
+                "29"
+              ]
+            },
+            {
+              "placing": 15,
+              "player_id": null,
+              "cells": [
+                "15",
+                "k-28 Warszawa Ursynów",
+                "17",
+                "13",
+                "2850",
+                "152",
+                "30"
+              ]
+            },
+            {
+              "placing": 16,
+              "player_id": null,
+              "cells": [
+                "16",
+                "k-60 Kiełbik I",
+                "20",
+                "10",
+                "1950",
+                "229,5",
+                "30"
+              ]
+            },
+            {
+              "placing": 17,
+              "player_id": null,
+              "cells": [
+                "17",
+                "k-66 Przasnysz II",
+                "20",
+                "12",
+                "2500",
+                "235,5",
+                "32"
+              ]
+            },
+            {
+              "placing": 18,
+              "player_id": null,
+              "cells": [
+                "18",
+                "k-16 Otwock",
+                "14",
+                "20",
+                "3485",
+                "162",
+                "34"
+              ]
+            },
+            {
+              "placing": 19,
+              "player_id": null,
+              "cells": [
+                "19",
+                "k-94 Okuniew",
+                "20",
+                "16",
+                "1860",
+                "250",
+                "36"
+              ]
+            },
+            {
+              "placing": 20,
+              "player_id": null,
+              "cells": [
+                "20",
+                "k-70 Przasnysz",
+                "18",
+                "19",
+                "2580",
+                "169,5",
+                "37"
+              ]
+            },
+            {
+              "placing": 21,
+              "player_id": null,
+              "cells": [
+                "21",
+                "k-22 Zegrze Południe",
+                "10",
+                "27",
+                "3375",
+                "172,5",
+                "37"
+              ]
+            },
+            {
+              "placing": 22,
+              "player_id": null,
+              "cells": [
+                "22",
+                "k-72 Energopap II",
+                "20",
+                "18",
+                "2005",
+                "253,5",
+                "38"
+              ]
+            },
+            {
+              "placing": 23,
+              "player_id": null,
+              "cells": [
+                "23",
+                "k-66 Przasnysz I",
+                "20",
+                "21",
+                "2350",
+                "257,5",
+                "41"
+              ]
+            },
+            {
+              "placing": 24,
+              "player_id": null,
+              "cells": [
+                "24",
+                "k-72 Energopap I",
+                "20",
+                "22",
+                "2065",
+                "258,5",
+                "42"
+              ]
+            },
+            {
+              "placing": 25,
+              "player_id": null,
+              "cells": [
+                "25",
+                "k-2 Warszawa Żoliborz I",
+                "15",
+                "29",
+                "2955",
+                "189",
+                "44"
+              ]
+            },
+            {
+              "placing": 26,
+              "player_id": null,
+              "cells": [
+                "26",
+                "k-65 Małkinia",
+                "20",
+                "24",
+                "1510",
+                "264",
+                "44"
+              ]
+            },
+            {
+              "placing": 27,
+              "player_id": null,
+              "cells": [
+                "27",
+                "k-38 Ostrołęka II",
+                "20",
+                "25",
+                "1480",
+                "271,5",
+                "45"
+              ]
+            },
+            {
+              "placing": 28,
+              "player_id": null,
+              "cells": [
+                "28",
+                "k-36 Bolt",
+                "20",
+                "26",
+                "1385",
+                "275,5",
+                "46"
+              ]
+            },
+            {
+              "placing": 29,
+              "player_id": null,
+              "cells": [
+                "29",
+                "k-49 Kazuń Nowy",
+                "20",
+                "28",
+                "1335",
+                "279,5",
+                "48"
+              ]
+            },
+            {
+              "placing": 30,
+              "player_id": null,
+              "cells": [
+                "30",
+                "k-54 Wyszogród",
+                "20",
+                "30",
+                "1355",
+                "284",
+                "50"
+              ]
+            },
+            {
+              "placing": 31,
+              "player_id": null,
+              "cells": [
+                "31",
+                "k-80 Łomża II",
+                "20",
+                "31",
+                "1130",
+                "294",
+                "51"
+              ]
+            },
+            {
+              "placing": 32,
+              "player_id": null,
+              "cells": [
+                "32",
+                "k-71 Rozogi",
+                "20",
+                "32",
+                "1510",
+                "295,5",
+                "52"
+              ]
+            },
+            {
+              "placing": 33,
+              "player_id": null,
+              "cells": [
+                "33",
+                "k-38 Ostrołęka I",
+                "20",
+                "33",
+                "1235",
+                "296,5",
+                "53"
+              ]
+            },
+            {
+              "placing": 34,
+              "player_id": null,
+              "cells": [
+                "34",
+                "k-80 Łomża I",
+                "20",
+                "34",
+                "950",
+                "328",
+                "54"
+              ]
+            },
+            {
+              "placing": 35,
+              "player_id": null,
+              "cells": [
+                "35",
+                "k-5 Warszawa Praga Północ",
+                "19",
+                "36",
+                "915",
+                "268,5",
+                "55"
+              ]
+            },
+            {
+              "placing": 36,
+              "player_id": null,
+              "cells": [
+                "36",
+                "k-69 Maków Mazowiecki Miasto",
+                "20",
+                "35",
+                "625",
+                "337",
+                "55"
+              ]
+            },
+            {
+              "placing": 37,
+              "player_id": null,
+              "cells": [
+                "37",
+                "k-30 Białobrzegi",
+                "20",
+                "37",
+                "290",
+                "359,5",
+                "57"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
