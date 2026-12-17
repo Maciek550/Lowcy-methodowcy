@@ -1443,6 +1443,49 @@ const verifiedArchivedFlyCompletions=require('./archive-national-sector-place-pr
 const verifiedArchivedIceCompletions=require('./archive-national-sector-place-proofs.json').verifiedArchivedIceCompletions;
 const verifiedDistrictSpinningRoundCompletions=require('./archive-national-sector-place-proofs.json').verifiedDistrictSpinningRoundCompletions;
 const verifiedNationalSpinningCompletions=require('./archive-national-sector-place-proofs.json').verifiedNationalSpinningCompletions;
+const ice2025ParticipantId='archive-2025-02-28-national-podlodowe';
+const ice2025MainSource='https://gks.pzw.pl/brepo/panel_repo/2025/03/03/fvvjal/calosc.pdf';
+const ice2025RoundSources=['https://gks.pzw.pl/brepo/panel_repo/2025/03/03/azgqrt/1-turampp.pdf','https://gks.pzw.pl/brepo/panel_repo/2025/03/03/stgn8e/2tura-mpp.pdf'];
+const ice2025ZimniewiczRows=[
+ {round_key:'overall',placing:29,weight_g:3715,points:20,source_ref:ice2025MainSource+'#page=1',cells:['29','Piotr Zimniewicz','A / C','3715','20']},
+ {round_key:'T1',placing:5,weight_g:3265,points:2,source_ref:ice2025RoundSources[0]+'#page=4',cells:['5','Piotr Zimniewicz','A','2','11','3265','2']},
+ {round_key:'T2',placing:52,weight_g:450,points:18,source_ref:ice2025RoundSources[1]+'#page=5',cells:['52','Piotr Zimniewicz','C','18','11','450','18']},
+].map((r,i)=>({...r,first_name:'Piotr',last_name:'Zimniewicz',source:'ZIMNIEWICZ Piotr',point_label:i?'Punkty sektorowe':'Suma punktów sektorowych',
+ note:i?'Miejsce w całej turze: '+r.placing+'. Miejsce w sektorze '+r.cells[2]+': '+r.points+'. Numer startowy 11.':'Reprezentacja wg protokołu: Zimpio Fishing Team, Okręg Mazowiecki PZW w Warszawie.',sector_points:r.points}));
+function withIce2025Zimniewicz(archiveIce){
+ if(archiveIce.id!==ice2025ParticipantId)return archiveIce;
+ return {...archiveIce,sections:archiveIce.sections.map((s,i)=>({...s,rows:[...s.rows,ice2025ZimniewiczRows[i]]}))};
+}
+function appendIce2025Zimniewicz(db,store){
+ const id=ice2025ParticipantId,source=ice2025MainSource,old=verifiedArchivedIceCompletions.find(x=>x.id===id);
+ const get=(q,...a)=>db.prepare(q).get(...a),all=(q,...a)=>db.prepare(q).all(...a),run=(q,...a)=>db.prepare(q).run(...a);
+ const migration=id+'-verified-zimniewicz-v1';
+ db.exec('BEGIN IMMEDIATE');
+ try{
+  if(get('SELECT 1 FROM pzw7_archive_migrations WHERE id=?',migration)){db.exec('COMMIT');return 'installed';}
+  const meta=get('SELECT source_url,notes,gp FROM pzw7_event_meta WHERE event_id=?',id);
+  const event=get('SELECT event_date,discipline FROM pzw7_player_events WHERE id=?',id);
+  const players=all('SELECT id FROM pzw7_players WHERE first_name=? AND last_name=?','Piotr','Zimniewicz');
+  const sections=all('SELECT seq,label,headers_json FROM pzw7_archive_sections WHERE event_id=? ORDER BY seq',id);
+  const prior=all('SELECT section_seq,seq,cells_json FROM pzw7_archive_section_rows WHERE event_id=? ORDER BY section_seq,seq',id);
+  if(meta?.source_url!==source||meta.notes!==old.note||meta.gp!==0||event?.event_date!=='2025-02-28'||event.discipline!=='Podlodowe'||players.length!==1||
+     sections.length!==old.sections.length||prior.length!==9||get('SELECT count(*) n FROM pzw7_player_results WHERE event_id=?',id).n!==9||
+     get('SELECT 1 FROM pzw7_player_results WHERE event_id=? AND player_id=?',id,players[0]?.id??'')||
+     !old.sections.every((s,i)=>sections[i].seq===i&&sections[i].label===s.label&&sections[i].headers_json===JSON.stringify(s.headers)&&
+       s.rows.every((r,j)=>prior.find(x=>x.section_seq===i&&x.seq===j)?.cells_json===JSON.stringify(r.cells)))){
+   db.exec('ROLLBACK');return 'ice2025-baseline-conflict';
+  }
+  for(const [i,r] of ice2025ZimniewiczRows.entries()){
+   const pid=players[0].id;
+   store.setResult({player_id:pid,event_id:id,round_key:r.round_key,placing:r.placing,weight_g:r.weight_g,source_ref:r.source_ref});
+   run('INSERT INTO pzw7_historical_result VALUES(?,?,?,?,?,?,?)',pid,id,r.round_key,r.source,r.points,r.point_label,r.note);
+   run("INSERT INTO pzw7_result_detail(player_id,event_id,round_key,station,sector_points) VALUES(?,?,?,'',?)",pid,id,r.round_key,r.sector_points);
+   run('INSERT INTO pzw7_archive_section_rows VALUES(?,?,?,?,?,?)',id,i,old.sections[i].rows.length,pid,r.round_key,JSON.stringify(r.cells));
+  }
+  run('INSERT INTO pzw7_archive_migrations(id) VALUES(?)',migration);
+  db.exec('COMMIT');return 'installed';
+ }catch(err){db.exec('ROLLBACK');throw err;}
+}
 const officialIceSupplementalSections=Object.fromEntries(verifiedArchivedIceCompletions.filter(x=>x.supplemental_sections).map(x=>[x.id,x.supplemental_sections]));
 const cadre2025Id='archive-2024-national-spinning-kadra-2025';
 function completedCadre2025(e){
@@ -1917,7 +1960,7 @@ function expectedArchiveProjection(e){
  if(archiveIce){
   const supplemental=archiveIce.supplemental_sections??require('./archive-2024-2025-klub-mucha-spinning.json').nationalIceTeamSections[e.id];
   const open=districtIceTeamProjections[e.id];
-  return {...e,...archiveIce,completedMarineProtocol:true,...(supplemental?{supplemental_sections:supplemental}:{}),...(open?{open_sections:open}:{})};
+  return {...e,...withIce2025Zimniewicz(archiveIce),completedMarineProtocol:true,...(supplemental?{supplemental_sections:supplemental}:{}),...(open?{open_sections:open}:{})};
  }
  const districtSpin=verifiedDistrictSpinningRoundCompletions.find(x=>x.id===e.id);
  if(districtSpin)return {...e,...districtSpin,completedMarineProtocol:true,open_sections:districtSpinningProjections[e.id]};
@@ -2210,6 +2253,7 @@ function apply2022to2025(db,store){
  const archivedFlyStatus=verifiedArchivedFlyCompletions.map(x=>({id:x.id,status:completeMarineProtocol(db,store,withVerifiedRoundPlaces(a.events.find(e=>e.id===x.id)),x,x.sections.reduce((sum,s)=>sum+s.rows.length,0))}));
  for(const q of Object.values(spin2019Final)){const e=a.events.find(e=>e.id===q.id);if(e)completeMarineProtocol(db,store,e,q,q.sections.reduce((n,s)=>n+s.rows.length,0),'-district-season-final-v1');}
  const archivedIceStatus=verifiedArchivedIceCompletions.map(x=>({id:x.id,status:completeMarineProtocol(db,store,withVerifiedRoundPlaces(a.events.find(e=>e.id===x.id)),x,x.sections.reduce((sum,s)=>sum+s.rows.length,0))}));
+ appendIce2025Zimniewicz(db,store);
  const districtSpinningRoundsStatus=verifiedDistrictSpinningRoundCompletions.map(x=>({id:x.id,status:completeMarineProtocol(db,store,withVerifiedRoundPlaces(a.events.find(e=>e.id===x.id)),x,x.sections.reduce((sum,s)=>sum+s.rows.length,0))}));
  const nationalSpinningDetailStatuses=a.events.filter(e=>nationalSpinningDetailedRounds[e.id]||earlyNationalSpinningNumbers[e.id]).map(e=>{
   const proof=projectNationalSpinningDetails(e), baseline=earlyNationalSpinningNumbers[e.id]?withVerifiedRoundPlaces(e):e;

@@ -461,6 +461,23 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
       result.fit_result_tables=true;result.fit_compact_tables=true;
       result.evidence=[{label:'Klasyfikacja indywidualna i tury (PDF)',url:e.source_url},{label:'Klasyfikacja drużynowa (PDF)',url:e.source_url.split('#')[0]+'#page=7'}];
     }
+    if(id==='archive-2019-09-27-national-splawik-mp-odra-rogi'){
+      const source=e.source_url.split('#')[0];
+      result.fit_result_tables=true;result.fit_compact_tables=true;
+      result.evidence=[{label:'Klasyfikacja końcowa (PDF)',url:e.source_url},{label:'I tura',url:source+'#page=3'},{label:'II tura',url:source+'#page=6'},{label:'Udział w Kole 7',url:'https://pzw7.ompzw.pl/artykul/2017-relacja-z-splawikowych-mistrzostw-polski-osob-niepelnosprawnych-wykrot-22-23-04-2017r'}];
+    }
+    if(id==='archive-2025-02-28-national-podlodowe'){
+      result.fit_result_tables=true;result.fit_compact_tables=true;
+      result.evidence=[{label:'Klasyfikacja końcowa (PDF)',url:e.source_url},{label:'Oficjalny protokół I tury',url:'https://gks.pzw.pl/brepo/panel_repo/2025/03/03/azgqrt/1-turampp.pdf'},{label:'Oficjalny protokół II tury',url:'https://gks.pzw.pl/brepo/panel_repo/2025/03/03/stgn8e/2tura-mpp.pdf'}];
+    }
+    if(['archive-2025-11-08-national-feeder-kwalifikacje-aleksandrow','archive-2024-10-19-national-method-feeder-final-czestochowa','archive-2024-national-podlodowe-kadra-2019-2024'].includes(id)){
+      result.fit_result_tables=true;result.fit_compact_tables=true;
+      result.evidence=[{label:'Klasyfikacja (PDF)',url:e.source_url}];
+      if(id==='archive-2025-11-08-national-feeder-kwalifikacje-aleksandrow'){
+        const source=e.source_url.split('#')[0];
+        result.evidence.push({label:'I tura',url:source+'#page=5'},{label:'II tura',url:source+'#page=11'},{label:'Relacja GKS z łowiska',url:'https://gks.pzw.pl/szczegoly-artykulu/eliminacyjne-zawody-feederowe-do-gpx-polski-2026-7-9-listopada-2025-r-relacja_ikGGtx9wByBFoh8S2PKu'});
+      }
+    }
     if(id==='archive-2025-08-16-national-method-feeder-jaraczewo'){
       const source=e.source_url.split('#')[0];
       result.fit_result_tables=true;result.fit_compact_tables=true;

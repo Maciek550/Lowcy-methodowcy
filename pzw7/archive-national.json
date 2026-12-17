@@ -26223,6 +26223,392 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2025-11-08-national-feeder-kwalifikacje-aleksandrow",
+      "event_date": "2025-11-08",
+      "title": "Eliminacje do GPP Feeder 2026 (8–9.11.2025)",
+      "discipline": "Feeder",
+      "venue": "Kanał Żerański, Aleksandrów",
+      "source_url": "https://gks.pzw.pl/uploaded_files/1762996915_1762937181protokol-z-sektora-a-dla-i-tury-scalone.pdf#page=14",
+      "note": "Daty 8 i 9 listopada to dni łowienia z protokołu; oficjalna relacja GKS obejmuje też 7 listopada. Protokół podaje punkty za ryby, nie określa ich jako wagi.",
+      "sections": [
+        {
+          "label": "Tura 1 – wynik zawodnika Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Stanowisko",
+            "Punkty za ryby",
+            "Punkty karne",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "ZIMNIEWICZ Piotr",
+              "round_key": "T1",
+              "placing": 19,
+              "weight_g": null,
+              "points": 4355,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "19",
+                "Piotr Zimniewicz",
+                "Okręg Mazowiecki w Warszawie",
+                "C-18",
+                "4 355",
+                "0",
+                "5,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wynik zawodnika Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Stanowisko",
+            "Punkty za ryby",
+            "Punkty karne",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "ZIMNIEWICZ Piotr",
+              "round_key": "T2",
+              "placing": 42,
+              "weight_g": null,
+              "points": 4615,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "42",
+                "Piotr Zimniewicz",
+                "Okręg Mazowiecki w Warszawie",
+                "B-2",
+                "4 615",
+                "0",
+                "11,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Klasyfikacja końcowa – wynik zawodnika Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Stanowisko",
+            "Punkty za ryby",
+            "Punkty karne",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "ZIMNIEWICZ Piotr",
+              "round_key": "overall",
+              "placing": 28,
+              "weight_g": null,
+              "points": 8970,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "28",
+                "Piotr Zimniewicz",
+                "Okręg Mazowiecki w Warszawie",
+                "C-18 / B-2",
+                "8 970",
+                "—",
+                "16,0"
+              ]
+            }
+          ]
+        }
+      ],
+      "gp": false
+    },
+    {
+      "id": "archive-2024-10-19-national-method-feeder-final-czestochowa",
+      "event_date": "2024-10-19",
+      "title": "Finał Method Feeder 2024 (19–20.10.2024)",
+      "discipline": "Method Feeder",
+      "venue": "Łowisko Wodociągi, Częstochowa",
+      "source_url": "https://gks.pzw.pl/uploaded_files/1734083301_1733999427wyniki-final-20102024.pdf#page=3",
+      "note": "Wersja po weryfikacji Głównego Kolegium Sędziowskiego. Miejsce oznaczono jako N/K; 131 to pozycja porządkowa wykazu, nie miejsce. Punkty sektorowe zmieniono z 10 na 9. Przy nazwisku nie oznaczono uprawnienia do I ligi 2025.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa po weryfikacji – wynik zawodnika Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Stanowisko",
+            "Waga [g]",
+            "Punkty sektorowe pierwotne",
+            "Punkty sektorowe po weryfikacji"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "ZIMNIEWICZ Piotr",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": 0,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "N/K",
+                "Piotr Zimniewicz",
+                "H-66",
+                "0",
+                "10",
+                "9"
+              ]
+            }
+          ]
+        }
+      ],
+      "gp": false
+    },
+    {
+      "id": "archive-2024-national-podlodowe-kadra-2019-2024",
+      "event_date": "2024",
+      "title": "Podlodowa klasyfikacja do kadry PZW – sezony 2019 i 2024",
+      "discipline": "Podlodowe",
+      "venue": "Zbiornik Czorsztyński i jezioro Rospuda",
+      "source_url": "https://gks.pzw.pl/uploaded_files/1732754785_1732691428klasyfikacja-do-kadry-podlodowej-2019-i-2024.pdf",
+      "note": "Opublikowana klasyfikacja łączna, nie klasyfikacja jednych zawodów. Kolejność, wagi i punkty sektorowe zgodnie ze źródłem. Dwie edycje na Czorsztynie w 2019 r. oraz Mistrzostwa PZW na jeziorze Rospuda w 2024 r.",
+      "sections": [
+        {
+          "label": "Klasyfikacja łączna – wyniki zawodników Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Waga [g]",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": 10800,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "2",
+                "Maciej Fabisiak",
+                "Okręg Mazowiecki PZW",
+                "10 800",
+                "45,0"
+              ]
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Miłoński",
+              "source": "MIŁOŃSKI Kamil",
+              "round_key": "overall",
+              "placing": 25,
+              "weight_g": 8170,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "25",
+                "Kamil Miłoński",
+                "Okręg Mazowiecki PZW",
+                "8 170",
+                "77,0"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Komar",
+              "source": "KOMAR Marek",
+              "round_key": "overall",
+              "placing": 32,
+              "weight_g": 4995,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "32",
+                "Marek Komar",
+                "Konger Ice Team Warszawa",
+                "4 995",
+                "82,0"
+              ]
+            },
+            {
+              "first_name": "Rafał",
+              "last_name": "Pykało",
+              "source": "PYKAŁO Rafał",
+              "round_key": "overall",
+              "placing": 66,
+              "weight_g": 7685,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "66",
+                "Rafał Pykało",
+                "Okręg Mazowiecki PZW",
+                "7 685",
+                "104,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "overall",
+              "placing": 113,
+              "weight_g": 3615,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "113",
+                "Piotr Kozak",
+                "Konger Ice Team Warszawa",
+                "3 615",
+                "148,0"
+              ]
+            }
+          ]
+        }
+      ],
+      "gp": false
+    },
+    {
+      "id": "archive-2019-09-27-national-splawik-mp-odra-rogi",
+      "event_date": "2019-09-27",
+      "title": "Spławikowe Mistrzostwa Polski – Odra, Kędzierzyn-Koźle (27–29.09.2019)",
+      "discipline": "Spławik",
+      "venue": "Odra, Kędzierzyn-Koźle Rogi",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/smcqhk/26814-pliki-splawik-niepelnosprawni-mp-2019-kanal-.pdf#page=7",
+      "note": "Kategoria OPEN według protokołu. Pokazano obie tury i klasyfikację końcową. Miejsca ogólne w turach podano oddzielnie od punktów sektorowych.",
+      "sections": [
+        {
+          "label": "Tura 1 – wynik zawodnika Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Stanowisko",
+            "Waga [g]",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Krzysztof",
+              "last_name": "Sikorski",
+              "source": "Krzysztof SIKORSKI",
+              "round_key": "T1",
+              "placing": 10,
+              "weight_g": 2200,
+              "points": 5,
+              "sector_points": 5,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/smcqhk/26814-pliki-splawik-niepelnosprawni-mp-2019-kanal-.pdf#page=3",
+              "cells": [
+                "10",
+                "Krzysztof Sikorski",
+                "Okręg Mazowiecki PZW",
+                "A-6",
+                "2 200",
+                "5"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wynik zawodnika Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Stanowisko",
+            "Waga [g]",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Krzysztof",
+              "last_name": "Sikorski",
+              "source": "Krzysztof SIKORSKI",
+              "round_key": "T2",
+              "placing": 13,
+              "weight_g": 1970,
+              "points": 7,
+              "sector_points": 7,
+              "point_label": "Punkty sektorowe",
+              "note": "",
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/smcqhk/26814-pliki-splawik-niepelnosprawni-mp-2019-kanal-.pdf#page=6",
+              "cells": [
+                "13",
+                "Krzysztof Sikorski",
+                "Okręg Mazowiecki PZW",
+                "B-6",
+                "1 970",
+                "7"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Klasyfikacja końcowa – wynik zawodnika Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Stanowisko",
+            "Waga [g]",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Krzysztof",
+              "last_name": "Sikorski",
+              "source": "Krzysztof SIKORSKI",
+              "round_key": "overall",
+              "placing": 11,
+              "weight_g": 4170,
+              "points": 12,
+              "sector_points": 12,
+              "point_label": "Suma punktów sektorowych",
+              "note": "",
+              "source_ref": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/smcqhk/26814-pliki-splawik-niepelnosprawni-mp-2019-kanal-.pdf#page=7",
+              "cells": [
+                "11",
+                "Krzysztof Sikorski",
+                "Okręg Mazowiecki PZW",
+                "A-6 / B-6",
+                "4 170",
+                "12"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "verifiedDarlowo2019RoundRanks": {
