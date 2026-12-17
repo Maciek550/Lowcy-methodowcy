@@ -328,6 +328,7 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
   recentProofCards.set('archive-2015-okreg-spinning-gpx-po-mo', 'https://ompzw.pl/files/filesfile/1/file-719.pdf');
   recentProofCards.set('archive-2015-okreg-spinning-dwuletnia-po-mo', 'https://ompzw.pl/files/filesfile/1/file-721.pdf');
   recentProofCards.set('archive-2014-okreg-spinning-gpx-po-mo', 'https://ompzw.pl/files/filesfile/1/file-715.pdf');
+  recentProofCards.set('archive-2013-okreg-spinning-gpx-po-mo', 'https://ompzw.pl/files/filesfile/1/file-710.pdf');
   recentProofCards.set('archive-morskie-okreg-gpx-2017-2018-po-mo', 'https://ompzw.pl/files/filesfile/1/file-4163.pdf');
   recentProofCards.set('archive-2011-09-24-national-spinning-gpp-puchar-katowic', 'https://katowice.pzw.pl/brepo/panel_repo/2023/05/26/mo2rjg/46395-pliki-zawody-gpx-spinning-puchar-katowic-201.pdf');
   compactHistoricalTeamCards.add('archive-2011-09-24-national-spinning-gpp-puchar-katowic');
@@ -355,10 +356,10 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
       :historicalEvents.interclubSections(id,linkedSections,db);
     // Compare the representation recorded for this particular start, not current
     // membership or the destination of a historical player link.
-    const interclubSources=new Set(['archive-2019-okreg-spinning-gpx','archive-2019-10-19-okreg-spinning-ii-gpx-zegrze','archive-2024-11-10-national-spinning-puchar-zegrze','archive-2019-05-11-okreg-splawik-puchar-prezesa-zo-halinow','archive-2012-03-31-petla-miedzykolowe','archive-2013-02-16-miedzykolowe','archive-2014-04-05-miedzykolowe-splawik','archive-2017-03-25-krolewski-miedzykolowe','archive-2018-08-26-serock-miedzykolowe','archive-2016-okreg-spinning-gpx-po-i-eliminacji','archive-2015-okreg-spinning-gpx-po-mo','archive-2014-okreg-spinning-gpx-po-mo']);
+    const interclubSources=new Set(['archive-2019-okreg-spinning-gpx','archive-2019-10-19-okreg-spinning-ii-gpx-zegrze','archive-2024-11-10-national-spinning-puchar-zegrze','archive-2019-05-11-okreg-splawik-puchar-prezesa-zo-halinow','archive-2012-03-31-petla-miedzykolowe','archive-2013-02-16-miedzykolowe','archive-2014-04-05-miedzykolowe-splawik','archive-2017-03-25-krolewski-miedzykolowe','archive-2018-08-26-serock-miedzykolowe','archive-2016-okreg-spinning-gpx-po-i-eliminacji','archive-2015-okreg-spinning-gpx-po-mo','archive-2014-okreg-spinning-gpx-po-mo','archive-2013-okreg-spinning-gpx-po-mo']);
     const club7Rows=(interclubSources.has(id)||(kobialka15&&interclub))?(interclub??sections).map(section=>{
       const column=section.headers.findIndex(h=>/^(?:Koło|Nr koła|PZW nr|Drużyna|Koło \/ klub)$/i.test(h));
-      if(id==='archive-2019-okreg-spinning-gpx'&&confirmedFinalSeason||id==='archive-2019-10-19-okreg-spinning-ii-gpx-zegrze'||id==='archive-2016-okreg-spinning-gpx-po-i-eliminacji'||id==='archive-2015-okreg-spinning-gpx-po-mo')return section.rows.flatMap((row,i)=>/^Koło 7 Warszawa Ochota(?:\s|$)/.test(String(row.cells[column]??''))?[i]:[]);
+      if(id==='archive-2019-okreg-spinning-gpx'&&confirmedFinalSeason||id==='archive-2019-10-19-okreg-spinning-ii-gpx-zegrze'||id==='archive-2016-okreg-spinning-gpx-po-i-eliminacji'||id==='archive-2015-okreg-spinning-gpx-po-mo'||id==='archive-2013-okreg-spinning-gpx-po-mo')return section.rows.flatMap((row,i)=>/^Koło 7 Warszawa Ochota(?:\s|$)/.test(String(row.cells[column]??''))?[i]:[]);
       if(id==='archive-2014-okreg-spinning-gpx-po-mo')return section.rows.flatMap((row,i)=>/^(?:Koło 7|Team Gunki 7) Warszawa Ochota(?:\s|$)/.test(String(row.cells[column]??''))?[i]:[]);
       if(id==='archive-2019-05-11-okreg-splawik-puchar-prezesa-zo-halinow')return section.rows.flatMap((row,i)=>row.cells[column]==='Koło 7 Warszawa Ochota'?[i]:[]);
       return column<0?[]:section.rows.flatMap((row,i)=>/^\s*(?:(?:koło\s+)?(?:pzw\s+)?nr\.?\s+)?7(?:\s|$)/i.test(String(row.cells[column]??''))?[i]:[]);
