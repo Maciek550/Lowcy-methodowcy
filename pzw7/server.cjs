@@ -452,6 +452,11 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
       result.club7_rows=sections.map((s,i)=>s.rows.flatMap((r,n)=>i===0?(/^Koło 7 /.test(r.cells[1])?[n]:[]):[n]));
       result.evidence=[{label:'Klasyfikacja indywidualna (PDF)',url:e.source_url},{label:'Klasyfikacja drużynowa (PDF)',url:e.source_url+(id.includes('-2014-')?'#page=7':'#page=5')}];
     }
+    if(['archive-2012-06-23-national-mucha-puchar-romaniszyna', 'archive-2012-10-06-national-mucha-jesienny-lipien-sanu', 'archive-2012-08-24-national-mucha-mp-seniorow', 'archive-2012-national-mucha-gpp-final', 'archive-2014-08-29-national-mucha-mp-seniorow', 'archive-2014-national-mucha-gpp-final'].includes(id)){
+      result.fit_result_tables=true;result.fit_compact_tables=true;
+      result.evidence=[{label:'Klasyfikacja i wyniki (PDF)',url:e.source_url},{label:'Potwierdzenie startów w Kole 7',url:id.startsWith('archive-2012-')?'https://pzw7.ompzw.pl/artykul/2013-muchowe-mo-i-mk-31-05-01-06-2013':'https://pzw7.ompzw.pl/artykul/2014-zawody-muchowe-mk-mo'}];
+      if(id==='archive-2014-08-29-national-mucha-mp-seniorow')result.evidence.push({label:'Protokół po II turach (PDF)',url:e.source_url.split('#')[0]+'#page=30'},{label:'III tura w klasyfikacji sezonu (PDF)',url:'https://gks.pzw.pl/brepo/panel_repo/2023/10/03/5rwnb1/17612-pliki-klasyfikacja-muchowa-gpx-2014.pdf#page=3'});
+    }
     if(id==='archive-2013-06-22-national-spinning-gpp-nielisz'){
       result.fit_result_tables=true;result.fit_compact_tables=true;
       result.evidence=[{label:'Klasyfikacja indywidualna i tury (PDF)',url:e.source_url},{label:'Klasyfikacja drużynowa (PDF)',url:e.source_url.split('#')[0]+'#page=7'}];
