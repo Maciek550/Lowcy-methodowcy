@@ -45370,6 +45370,705 @@
           "source_url": "https://ompzw.pl/files/filesfile/1/file-721.pdf"
         }
       ]
+    },
+    {
+      "id": "archive-2014-okreg-spinning-gpx-po-mo",
+      "event_date": "2014",
+      "title": "Spinningowe Grand Prix Okręgu Mazowieckiego 2014 – po mistrzostwach okręgu",
+      "discipline": "Spinning",
+      "venue": "",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-715.pdf",
+      "note": "Klasyfikacja przejściowa obejmuje Puchar Burmistrza Nowego Dworu Mazowieckiego i mistrzostwa okręgu. Przed II eliminacją. Dane z tabel szczegółowych; skrócony wydruk z tego samego protokołu nie stanowi odrębnej klasyfikacji.",
+      "sections": [
+        {
+          "label": "Seniorzy – klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Koło / klub",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Suma miejsc sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Marcin",
+              "last_name": "Lisowski",
+              "source": "LISOWSKI Marcin",
+              "round_key": "overall",
+              "placing": 28,
+              "weight_g": null,
+              "points": 2400,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "28",
+                "Marcin Lisowski",
+                "Team Gunki 7 Warszawa Ochota II",
+                "55,1",
+                "2 400",
+                "56,0"
+              ]
+            },
+            {
+              "first_name": "Michał",
+              "last_name": "Fijałkowski",
+              "source": "FIJAŁKOWSKI Michał",
+              "round_key": "overall",
+              "placing": 30,
+              "weight_g": null,
+              "points": 830,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "30",
+                "Michał Fijałkowski",
+                "Team Gunki 7 Warszawa Ochota",
+                "21,0",
+                "830",
+                "62,0"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "overall",
+              "placing": 31,
+              "weight_g": null,
+              "points": 2250,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "31",
+                "Daniel Sobczak",
+                "Team Gunki 7 Warszawa Ochota II",
+                "52,6",
+                "2 250",
+                "64,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "overall",
+              "placing": 33,
+              "weight_g": null,
+              "points": 1250,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "33",
+                "Piotr Kozak",
+                "Team Gunki 7 Warszawa Ochota III",
+                "28,6",
+                "1 250",
+                "65,0"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "overall",
+              "placing": 34,
+              "weight_g": null,
+              "points": 800,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "34",
+                "Jan Frąckiewicz",
+                "Team Gunki 7 Warszawa Ochota I",
+                "23,5",
+                "800",
+                "66,0"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "KUJANEK Michejasz",
+              "round_key": "overall",
+              "placing": 43,
+              "weight_g": null,
+              "points": 1350,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "43",
+                "Michejasz Kujanek",
+                "Team Gunki 7 Warszawa Ochota III",
+                "28,2",
+                "1 350",
+                "74,0"
+              ]
+            },
+            {
+              "first_name": "Tomasz",
+              "last_name": "Sadowski",
+              "source": "SADOWSKI Tomasz",
+              "round_key": "overall",
+              "placing": 62,
+              "weight_g": null,
+              "points": 1240,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "62",
+                "Tomasz Sadowski",
+                "Koło 7 Warszawa Ochota",
+                "35,2",
+                "1 240",
+                "85,0"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "TYSZKIEWICZ Remigiusz",
+              "round_key": "overall",
+              "placing": 72,
+              "weight_g": null,
+              "points": 1070,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "72",
+                "Remigiusz Tyszkiewicz",
+                "Team Gunki 7 Warszawa Ochota II",
+                "28,6",
+                "1 070",
+                "92,0"
+              ]
+            },
+            {
+              "first_name": "Witold",
+              "last_name": "Janiak",
+              "source": "JANIAK Witold",
+              "round_key": "overall",
+              "placing": 82,
+              "weight_g": null,
+              "points": 660,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "82",
+                "Witold Janiak",
+                "Team Gunki 7 Warszawa Ochota III",
+                "22,2",
+                "660",
+                "98,0"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "URBAŃSKA Monika",
+              "round_key": "overall",
+              "placing": 88,
+              "weight_g": null,
+              "points": 570,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "88",
+                "Monika Urbańska",
+                "Team Gunki 7 Warszawa Ochota",
+                "25,4",
+                "570",
+                "102,5"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "KUCHARCZUK Paweł",
+              "round_key": "overall",
+              "placing": 114,
+              "weight_g": null,
+              "points": 410,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "114",
+                "Paweł Kucharczuk",
+                "Team Gunki 7 Warszawa Ochota I",
+                "19,7",
+                "410",
+                "115,5"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "overall",
+              "placing": 129,
+              "weight_g": null,
+              "points": 350,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "129",
+                "Adam Dąbrowski",
+                "Team Gunki 7 Warszawa Ochota I",
+                "22,3",
+                "350",
+                "125,5"
+              ]
+            },
+            {
+              "first_name": "Halina",
+              "last_name": "Michalska",
+              "source": "MICHALSKA Halina",
+              "round_key": "overall",
+              "placing": 130,
+              "weight_g": null,
+              "points": 520,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "130",
+                "Halina Michalska",
+                "Team Gunki 7 Warszawa Ochota",
+                "22,7",
+                "520",
+                "126,0"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Gałaj",
+              "source": "GAŁAJ Paweł",
+              "round_key": "overall",
+              "placing": 151,
+              "weight_g": null,
+              "points": 180,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "151",
+                "Paweł Gałaj",
+                "Team Gunki 7 Warszawa Ochota",
+                "20,1",
+                "180",
+                "139,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy – klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Koło / klub",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Suma miejsc sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szmel",
+              "source": "SZMEL Eryk",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": null,
+              "points": 430,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "4",
+                "Eryk Szmel",
+                "Team Gunki 7 Warszawa Ochota",
+                "24,6",
+                "430",
+                "26,0"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Piotrowski",
+              "source": "PIOTROWSKI Maciej",
+              "round_key": "overall",
+              "placing": 7,
+              "weight_g": null,
+              "points": 420,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "7",
+                "Maciej Piotrowski",
+                "Team Gunki 7 Warszawa Ochota I",
+                "22,2",
+                "420",
+                "40,0"
+              ]
+            },
+            {
+              "first_name": "Eryk",
+              "last_name": "Szczęsny",
+              "source": "SZCZĘSNY Eryk",
+              "round_key": "overall",
+              "placing": 9,
+              "weight_g": null,
+              "points": 380,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "9",
+                "Eryk Szczęsny",
+                "Team Gunki 7 Warszawa Ochota II",
+                "23,5",
+                "380",
+                "43,5"
+              ]
+            }
+          ]
+        }
+      ],
+      "open_sections": [
+        {
+          "label": "Klasyfikacja drużynowa po mistrzostwach okręgu",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Suma miejsc w zawodach"
+          ],
+          "rows": [
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Koło 6 Warszawa Wola I",
+                "8 080",
+                "229,0",
+                "11,0"
+              ]
+            },
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Koło 13 Legionowo I",
+                "5 350",
+                "221,0",
+                "12,0"
+              ]
+            },
+            {
+              "placing": 3,
+              "player_id": null,
+              "cells": [
+                "3",
+                "Koło 22 Zegrze Południowe II",
+                "7 270",
+                "229,0",
+                "13,0"
+              ]
+            },
+            {
+              "placing": 4,
+              "player_id": null,
+              "cells": [
+                "4",
+                "Koło 75 Ożarów Mazowiecki",
+                "3 750",
+                "262,0",
+                "13,0"
+              ]
+            },
+            {
+              "placing": 5,
+              "player_id": null,
+              "cells": [
+                "5",
+                "Koło 6 Warszawa Wola II",
+                "4 685",
+                "238,5",
+                "15,0"
+              ]
+            },
+            {
+              "placing": 6,
+              "player_id": null,
+              "cells": [
+                "6",
+                "Koło 15 Nowy Dwór Mazowiecki I",
+                "3 715",
+                "272,0",
+                "15,0"
+              ]
+            },
+            {
+              "placing": 7,
+              "player_id": null,
+              "cells": [
+                "7",
+                "Koło 15 Nowy Dwór Mazowiecki II",
+                "4 170",
+                "291,0",
+                "17,0"
+              ]
+            },
+            {
+              "placing": 8,
+              "player_id": null,
+              "cells": [
+                "8",
+                "Koło 14 Marki I",
+                "6 960",
+                "253,0",
+                "18,0"
+              ]
+            },
+            {
+              "placing": 9,
+              "player_id": null,
+              "cells": [
+                "9",
+                "Team Gunki 7 Warszawa Ochota II",
+                "6 100",
+                "255,5",
+                "21,0"
+              ]
+            },
+            {
+              "placing": 10,
+              "player_id": null,
+              "cells": [
+                "10",
+                "WKS Wisła Włocławek",
+                "2 240",
+                "312,0",
+                "21,0"
+              ]
+            },
+            {
+              "placing": 11,
+              "player_id": null,
+              "cells": [
+                "11",
+                "Koło 29 Kobyłka",
+                "4 420",
+                "308,5",
+                "22,0"
+              ]
+            },
+            {
+              "placing": 12,
+              "player_id": null,
+              "cells": [
+                "12",
+                "Koło 14 Marki II",
+                "5 750",
+                "300,0",
+                "24,0"
+              ]
+            },
+            {
+              "placing": 13,
+              "player_id": null,
+              "cells": [
+                "13",
+                "Team Gunki 7 Warszawa Ochota I",
+                "1 980",
+                "347,0",
+                "25,0"
+              ]
+            },
+            {
+              "placing": 14,
+              "player_id": null,
+              "cells": [
+                "14",
+                "Team Gunki 7 Warszawa Ochota III",
+                "3 580",
+                "286,0",
+                "26,0"
+              ]
+            },
+            {
+              "placing": 15,
+              "player_id": null,
+              "cells": [
+                "15",
+                "Koło 13 Legionowo II",
+                "4 070",
+                "314,0",
+                "26,0"
+              ]
+            },
+            {
+              "placing": 16,
+              "player_id": null,
+              "cells": [
+                "16",
+                "Koło 11 Godzisk Mazowiecki",
+                "2 630",
+                "340,0",
+                "31,0"
+              ]
+            },
+            {
+              "placing": 17,
+              "player_id": null,
+              "cells": [
+                "17",
+                "Koło 1 Warszawa Śródmieście",
+                "4 600",
+                "677,0",
+                "31,0"
+              ]
+            },
+            {
+              "placing": 18,
+              "player_id": null,
+              "cells": [
+                "18",
+                "Koło 22 Zegrze Południowe III",
+                "910",
+                "453,0",
+                "35,0"
+              ]
+            },
+            {
+              "placing": 19,
+              "player_id": null,
+              "cells": [
+                "19",
+                "Koło 20 Serock",
+                "2 380",
+                "386,0",
+                "37,0"
+              ]
+            },
+            {
+              "placing": 20,
+              "player_id": null,
+              "cells": [
+                "20",
+                "Koło 13 Legionowo III",
+                "2 380",
+                "431,5",
+                "37,0"
+              ]
+            },
+            {
+              "placing": 21,
+              "player_id": null,
+              "cells": [
+                "21",
+                "Koło 21 Wołomin",
+                "1 970",
+                "409,0",
+                "39,0"
+              ]
+            },
+            {
+              "placing": 22,
+              "player_id": null,
+              "cells": [
+                "22",
+                "Koło 5 Warszawa Praga Północ",
+                "1 490",
+                "414,0",
+                "39,0"
+              ]
+            },
+            {
+              "placing": 23,
+              "player_id": null,
+              "cells": [
+                "23",
+                "Koło 64 Ostrów Mazowieca",
+                "1 540",
+                "416,5",
+                "41,0"
+              ]
+            },
+            {
+              "placing": 24,
+              "player_id": null,
+              "cells": [
+                "24",
+                "Koło 24 Pomiechówek",
+                "1 830",
+                "422,0",
+                "43,0"
+              ]
+            },
+            {
+              "placing": 25,
+              "player_id": null,
+              "cells": [
+                "25",
+                "Koło 22 Zegrze Południowe I",
+                "370",
+                "729,0",
+                "44,0"
+              ]
+            },
+            {
+              "placing": 26,
+              "player_id": null,
+              "cells": [
+                "26",
+                "Koło 79 Warszawa Ursus",
+                "530",
+                "533,0",
+                "47,0"
+              ]
+            },
+            {
+              "placing": 27,
+              "player_id": null,
+              "cells": [
+                "27",
+                "WKS Kutno",
+                "—",
+                "775,0",
+                "50,0"
+              ]
+            }
+          ],
+          "source_url": "https://ompzw.pl/files/filesfile/1/file-715.pdf#page=10"
+        },
+        {
+          "label": "Zapis źródłowy bez pewnego powiązania z profilem",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Koło / klub",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Suma miejsc sektorowych"
+          ],
+          "rows": [
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "NK",
+                "MARUSICKA Sylwia",
+                "Team Gunki 7 Warszawa Ochota",
+                "—",
+                "—",
+                "161,0"
+              ]
+            }
+          ],
+          "source_url": "https://ompzw.pl/files/filesfile/1/file-715.pdf"
+        }
+      ]
     }
   ]
 }
