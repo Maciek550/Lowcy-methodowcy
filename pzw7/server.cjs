@@ -397,6 +397,48 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
       result.event.notes='Archiwum Koła nr 7. Zachowano oryginalną kolejność i punktację. Junior Koła 7 nie ma podanego miejsca w ostatniej kolumnie. Zestawienia Koła 70 i drużyn przepisano z tego samego protokołu, bez powiązania zawodników Koła 70 z profilami.';
       result.evidence=[{label:'Protokół obu kół',url:e.source_url}];
     }
+    if(id==='archive-2016-05-21-serock-mk'){
+      const signed=[["1","Kozak Piotr","6","23,6","560","5","8","20,3","660","3","14","23,6","1220","8"],
+        ["2","Sobczak Daniel","4","22,3","440","8","5","28,7","710","2","9","28,7","1150","10"],
+        ["3","Lisowski Marcin","6","27,5","840","3","3","23,1","370","8","9","27,5","1210","11"],
+        ["4","Skwarski Sebastian","7","34,6","1160","2","3","23,0","310","10","10","34,6","1470","12"],
+        ["5","Fijałkowski Michał","3","24,1","410","10","3","24,5","430","4","6","24,5","840","14"],
+        ["6","Wilk Paweł","4","21,6","400","11","4","22,1","420","5","8","22,6","820","16"],
+        ["7","Jankowski Adam","3","40,4","610","4","3","20,2","250","13","6","40,4","860","17"],
+        ["8","Sadowski Tomasz","5","22,3","530","7","2","25,2","280","12","7","25,2","810","19"],
+        ["9","Kaliszewski Artur","7","35,0","1250","1","1","24,0","170","20","8","35,0","1420","21"],
+        ["10","Fabisiak Maciej","3","21,3","310","16","3","25,2","410","6","6","25,2","720","22"],
+        ["11","Adamkiewicz Jerzy","4","22,2","440","9","2","24,0","220","14","6","24,0","660","23"],
+        ["12","Kukuła Waldemar","6","22,2","540","6","2","20,5","200","18","8","22,2","740","24"],
+        ["13","Frąckiewicz Jan","2","22,1","260","20","3","21,8","330","9","5","22,1","590","29"],
+        ["14","Królikowski Sławomir","1","21,0","110","29","4","64,3","1790","1","5","64,3","1900","30"],
+        ["15","Dąbrowski Adam","2","19,4","160","25","3","23,5","410","7","5","23,5","570","32"],
+        ["16","Lipski Henryk","4","22,2","360","12","2","18,5","140","22","6","22,2","500","34"],
+        ["17","Tokarski Jerzy","3","23,0","330","13","1","22,0","130","23","4","23,0","460","36"],
+        ["18","Nowakowski Piotr","2","19,8","160","23","2","22,6","220","15","4","22,6","380","38"],
+        ["19","Janiak Witold","4","21,1","320","14","1","18,5","70","26","5","21,1","390","40"],
+        ["20","Komar Marek","2","19,8","160","23","2","21,1","200","17","4","21,1","360","40"],
+        ["21","Domagała Ernest","3","21,2","290","17","1","18,7","70","24","4","21,2","360","41"],
+        ["22","Kołaczek Janusz","1","26,1","230","21","1","22,5","150","21","2","26,1","380","42"],
+        ["23","Korniluk Wiktor","3","21,2","290","17","1","18,6","70","25","4","21,2","360","42"],
+        ["24","Dorant Andrzej","0","0","0","34","3","22,1","310","11","3","22,1","310","45"],
+        ["25","Salonek Ireneusz","3","23,7","310","15","0","0","0","34","3","23,7","310","49"],
+        ["26","Dorant Jacek","0","0","0","34","2","22,7","200","16","2","22,7","200","50"],
+        ["27","Anasik Piotr","3","21,0","290","19","0","0","0","34","3","21,0","290","53"],
+        ["28","Zimniewicz Piotr","0","0","0","34","2","20,3","180","19","2","20,3","180","53"],
+        ["29","Murasicka Sylwia","2","19,7","180","22","0","0","0","34","2","19,7","180","56"],
+        ["30","Kucharczuk Paweł","2","19,2","160","26","0","0","0","34","2","19,2","160","60"],
+        ["31","Matuszewski Jarosław","1","21,6","130","27","0","0","0","34","1","21,6","130","61"],
+        ["32","Błażejewski Marcin","1","21,1","130","28","0","0","0","34","1","21,1","130","62"],
+        ["33","Michalska Halina","1","20,1","110","30","0","0","0","34","1","20,1","110","64"],
+        ["34","Srebrnik Marek","1","18,0","50","31","0","0","0","34","1","18,0","50","65"]];
+      const catchCell=(count,longest)=>+count?count+' / '+longest:'0 / —';
+      const noProfile=(row)=>({placing:+row[0],player_id:null,cells:[row[0],row[1],catchCell(row[2],row[3]),catchCell(row[6],row[7]),catchCell(row[10],row[11]),row[13]]});
+      result.sections=[...sections,{label:'Podpisany protokół – liczba ryb i najdłuższa ryba',headers:['Miejsce w protokole','Zawodnik','I tura: szt. / cm','II tura: szt. / cm','Razem: szt. / cm','Suma pkt sektorowych'],rows:signed.map(noProfile)}];
+      result.event.notes+=' Podpisany skan (dwie strony) pokazuje także liczby i długości ryb. Dla miejsc 18–21 jego kolejność i punktacja miejscami różnią się od poprzedniego zapisu. Zestawienie podpisanego protokołu pokazano oddzielnie; nie zmienia historii zawodników ani GPx.';
+      result.fit_result_tables=true;
+      result.evidence=[{label:'Podpisany protokół (str. 1)',url:'https://pzw7.ompzw.pl/files/filesfile/1/file-2465.pdf'},{label:'Podpisany protokół (str. 2)',url:'https://pzw7.ompzw.pl/files/filesfile/1/file-2466.pdf'}];
+    }
     if(id==='archive-2017-11-25-okreg-morskie-gpx-darlowo'||id==='archive-2017-10-05-okreg-mucha-iii-gpx-san')result.fit_result_tables=true;
     if(id==='archive-2017-11-25-okreg-morskie-gpx-darlowo')result.evidence=[{label:'Relacja Okręgu (PDF)',url:'https://ompzw.pl/files/filesfile/1/file-4166.pdf#page=3'},{label:'Wyniki w klasyfikacji dwuletniej (PDF)',url:'https://ompzw.pl/files/filesfile/1/file-4163.pdf'}];
     if(id==='archive-2019-06-09-zeranski-okreg-mucha'&&e.source_url==='https://ompzw.pl/files/filesfile/1/file-5055.pdf'){result.fit_result_tables=true;result.evidence=[{label:'Protokół zawodów (PDF)',url:e.source_url}];}
