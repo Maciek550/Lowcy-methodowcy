@@ -377,6 +377,26 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
     if(id==='archive-2023-04-02-zeranski-splawik-gpx-k7-k6'&&e.source_url==='https://pzw7.ompzw.pl/news/2023-04-02-splawikowe-grand-prix-kanal-zeranski'){result.fit_result_tables=true;result.club7_rows=sections.map(section=>section.rows.flatMap((row,i)=>row.cells[2]==='7'?[i]:[]));result.evidence=[{label:'Relacja Koła nr 7',url:e.source_url},{label:'Protokół obu kół',url:'https://pzw7.ompzw.pl/photos/w800/newsphoto/98/photo-261408.jpg'},{label:'Protokół Koła nr 7',url:'https://pzw7.ompzw.pl/photos/w800/newsphoto/98/photo-261407.jpg'}];}
     if(id==='archive-2023-05-27-miodunski-splawik-mk'&&e.source_url==='https://pzw7.ompzw.pl/news/mistrzostwa-kola-nr-7-w-splawiku-27-28-maja-kanal-miodunski'){result.fit_result_tables=true;result.evidence=[{label:'Relacja Koła nr 7',url:e.source_url},{label:'Protokół trzech tur i finału',url:'https://pzw7.ompzw.pl/photos/w800/newsphoto/103/photo-268424.jpg'}];}
     if(["archive-2018-06-01-san-mucha-mk-k7","archive-2023-10-15-lupawa-mucha-gpx-k7","archive-2023-05-27-miodunski-memorial-kujanka"].includes(id)){result.fit_result_tables=true;result.evidence=[{label:'Relacja Koła nr 7',url:e.source_url}];}
+    if(id==='archive-2016-09-03-plock-puchar'){
+      const source=[["1","115","BŁAŻEJEWSKI Paweł","4","3670"],["2","7","FABISIAK Maciej","5","3050"],["3","14","SUŁEK Mariusz","9","1380"],["4","7","ZIMIEWICZ Piotr","8","1250"],["5","115","KĄKOL Maciej","16","770"],["6","7","WILK Paweł","6","530"],["7","115","MACKIEWICZ Tomasz","13","510"],["8","7","CZARNOCKI Marcin","14","360"],["9","115","JASTRZĘBSKI Henryk","7","340"],["10","114","PIASECKI Mirosław","12","290"],["11","7","KOMAR Marek","15","200"],["12","114","SKIERA Dawid","10","120"],["13","114","OLECKI Dorian","11","110"]];
+      const full=source.map(([place,club,name,station,weight])=>{
+        const linked=club==='7'?result.rows.find(r=>r.placing===+place&&r.weight_g===+weight):null;
+        const cells=[place,name,club,station,weight];
+        return {placing:+place,player_id:linked?.player_id??null,cells,...(linked?{display_cells:[place,linked.first_name+' '+linked.last_name,club,station,weight]}:{})};
+      });
+      result.interclub_sections=[{label:'Klasyfikacja wszystkich zawodników',headers:['Miejsce','Zawodnik','Koło','Stanowisko','Waga [g]'],rows:full},...linkedSections];
+      result.club7_rows=[full.flatMap((r,i)=>r.cells[2]==='7'?[i]:[]),linkedSections[0].rows.map((_,i)=>i)];
+      result.fit_result_tables=true;
+      result.evidence=[{label:'Protokół zawodów wszystkich kół',url:e.source_url}];
+    }
+    if(id==='archive-2013-11-10-brzoze'){
+      result.interclub_sections=[...linkedSections,...[{"label":"Klasyfikacja drużynowa","headers":["Miejsce","Koło","Waga wg źródła","Punkty"],"rows":[{"placing":1,"player_id":null,"cells":["1","Koło PZW nr 7 Warszawa Ochota","2725","107"]},{"placing":2,"player_id":null,"cells":["2","Koło PZW nr 70 Przasnysz","2720","134"]}]},{"label":"Seniorzy – Koło 70","headers":["Miejsce","Zawodnik","Waga wg źródła"],"rows":[{"placing":1,"player_id":null,"cells":["1","Zadrożny Robert","700"]},{"placing":2,"player_id":null,"cells":["2","Palczewski Stefan","620"]},{"placing":3,"player_id":null,"cells":["3","Klejnik Stanisław","245"]},{"placing":4,"player_id":null,"cells":["4","Palczewski Cezary","190"]},{"placing":5,"player_id":null,"cells":["5","Strzyżewski Paweł","100"]}]},{"label":"Juniorzy – Koło 70","headers":["Miejsce","Zawodnik","Waga wg źródła"],"rows":[{"placing":8,"player_id":null,"cells":["8","Wiśniewski Kacper","865"]}]}]];
+      result.club7_rows=[[...linkedSections[0].rows.keys()],[...linkedSections[1].rows.keys()],[0],[],[]];
+      result.interclub_excerpt=true;
+      result.fit_result_tables=true;
+      result.event.notes='Archiwum Koła nr 7. Zachowano oryginalną kolejność i punktację. Junior Koła 7 nie ma podanego miejsca w ostatniej kolumnie. Zestawienia Koła 70 i drużyn przepisano z tego samego protokołu, bez powiązania zawodników Koła 70 z profilami.';
+      result.evidence=[{label:'Protokół obu kół',url:e.source_url}];
+    }
     if(id==='archive-2017-11-25-okreg-morskie-gpx-darlowo'||id==='archive-2017-10-05-okreg-mucha-iii-gpx-san')result.fit_result_tables=true;
     if(id==='archive-2017-11-25-okreg-morskie-gpx-darlowo')result.evidence=[{label:'Relacja Okręgu (PDF)',url:'https://ompzw.pl/files/filesfile/1/file-4166.pdf#page=3'},{label:'Wyniki w klasyfikacji dwuletniej (PDF)',url:'https://ompzw.pl/files/filesfile/1/file-4163.pdf'}];
     if(id==='archive-2019-06-09-zeranski-okreg-mucha'&&e.source_url==='https://ompzw.pl/files/filesfile/1/file-5055.pdf'){result.fit_result_tables=true;result.evidence=[{label:'Protokół zawodów (PDF)',url:e.source_url}];}

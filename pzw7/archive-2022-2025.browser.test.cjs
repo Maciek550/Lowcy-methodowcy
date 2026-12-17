@@ -1503,7 +1503,7 @@ const bug13=await get('/api/results?event=archive-2013-07-06-kania-nowa');assert
 for(const [disc,title,id,count,heading] of [['Spinning','Spinningowe GP IV – Różan','archive-2013-09-01-rozan',19,'Seniorzy'],['Spinning','Spinningowe GP IX – Brzóze','archive-2013-11-10-brzoze',20,'Seniorzy – Koło 7'],['Spławik','Spławikowe GP I – Głuchów','archive-2013-04-20-gluchow',34,'Seniorzy zawodowcy'],['Spławik','Spławikowe Mistrzostwa Koła – Kanał Mioduński (25–26.05.2013)','archive-2013-05-25-miodunski',108,'Zawodowcy – klasyfikacja końcowa'],['Spławik','Dzień Dziecka – zawody spławikowe','archive-2013-06-01-dzien-dziecka',13,'Kategoria 6–11 lat'],['Spławik','Złota Łuska – zawody dla dzieci','archive-2013-09-21-zlota-luska',11,'Kategoria 5–9 lat']]){
  await page.goto(base);await page.getByRole('button',{name:/^Wyniki 2009-\d{4}$/}).click();
  await page.locator('select[name=year]').selectOption('2013');await page.locator('select[name=discipline]').selectOption(disc);
- await page.getByRole('button',{name:title,exact:true}).click();await page.getByRole('heading',{name:heading,exact:true}).waitFor();assert.equal(await page.locator('main tbody tr').count(),count);
+ await page.getByRole('button',{name:title,exact:true}).click();await page.getByRole('heading',{name:heading,exact:true}).waitFor();assert.equal(await page.locator('main tbody tr').count(),id==='archive-2013-11-10-brzoze'?28:count);
  const v=await get('/api/results?event='+id);assert.equal(v.rows.length,count);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
 }
 const mk13=await get('/api/results?event=archive-2013-05-25-miodunski');for(const k of ['overall','T1','T2','T3'])assert.equal(mk13.rows.filter(r=>r.round_key===k).length,27);
