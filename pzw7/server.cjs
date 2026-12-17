@@ -461,6 +461,19 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
       result.fit_result_tables=true;result.fit_compact_tables=true;
       result.evidence=[{label:'Klasyfikacja indywidualna i tury (PDF)',url:e.source_url},{label:'Klasyfikacja drużynowa (PDF)',url:e.source_url.split('#')[0]+'#page=7'}];
     }
+    if(id==='archive-2025-08-16-national-method-feeder-jaraczewo'){
+      const source=e.source_url.split('#')[0];
+      result.fit_result_tables=true;result.fit_compact_tables=true;
+      result.evidence=[{label:'Klasyfikacja końcowa (PDF)',url:e.source_url},{label:'I tura',url:source+'#page=3'},{label:'II tura',url:source+'#page=6'}];
+    }
+    if(id==='archive-2019-05-17-national-spinning-eliminacje-nogat'||id==='archive-2024-national-spinning-team-gpp-dwuletnia-2023-2024'){
+      result.fit_result_tables=true;result.fit_compact_tables=true;
+      result.evidence=[{label:'Klasyfikacja końcowa (PDF)',url:e.source_url}];
+      if(id==='archive-2019-05-17-national-spinning-eliminacje-nogat'){
+        const source=e.source_url.split('#')[0];
+        result.evidence.push({label:'I tura',url:source+'#page=1'},{label:'II tura',url:source+'#page=3'},{label:'III tura',url:source+'#page=5'},{label:'Potwierdzenie uczestnictwa w Kole 7',url:'https://pzw7.ompzw.pl/artykul/2017-spinningowe-gpx-1-06-05-2017-r'});
+      }
+    }
     if(id==='archive-2019-national-morskie-gpp-dwuletnia'){
       result.fit_result_tables=true;result.fit_compact_tables=true;
       result.evidence=[{label:'Klasyfikacja dwuletnia (PDF)',url:e.source_url}];

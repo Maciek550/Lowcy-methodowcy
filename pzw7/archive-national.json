@@ -26109,6 +26109,120 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2025-08-16-national-method-feeder-jaraczewo",
+      "event_date": "2025-08-16",
+      "title": "Eliminacje do GPP Method Feeder 2026 (16–17.08.2025)",
+      "discipline": "Method Feeder",
+      "venue": "Jaraczewo",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/uploaded_files/1755544444_1755501950tura-i-sek-a-scalone-1.pdf#page=7",
+      "note": "Punkty za ryby zgodnie z podpisanym protokołem. Rozróżniono miejsce ogólne w każdej turze od punktów sektorowych. Zawodnik startował jako reprezentant Okręgu Mazowieckiego.",
+      "sections": [
+        {
+          "label": "Tura 1 – wynik zawodnika Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Stanowisko",
+            "Punkty za ryby",
+            "Punkty karne",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "ZIMNIEWICZ PIOTR",
+              "round_key": "T1",
+              "placing": 18,
+              "weight_g": null,
+              "points": 24760,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "18",
+                "Piotr Zimniewicz",
+                "Okręg Mazowiecki",
+                "A-6",
+                "24 760",
+                "0",
+                "9,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wynik zawodnika Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Stanowisko",
+            "Punkty za ryby",
+            "Punkty karne",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "ZIMNIEWICZ PIOTR",
+              "round_key": "T2",
+              "placing": 14,
+              "weight_g": null,
+              "points": 36260,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "14",
+                "Piotr Zimniewicz",
+                "Okręg Mazowiecki",
+                "A-9",
+                "36 260",
+                "0",
+                "7,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Klasyfikacja końcowa – wynik zawodnika Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Stanowisko",
+            "Punkty za ryby",
+            "Punkty karne",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "ZIMNIEWICZ PIOTR",
+              "round_key": "overall",
+              "placing": 15,
+              "weight_g": null,
+              "points": 61020,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "15",
+                "Piotr Zimniewicz",
+                "Okręg Mazowiecki",
+                "A-6 / A-9",
+                "61 020",
+                "—",
+                "16,0"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "verifiedDarlowo2019RoundRanks": {
