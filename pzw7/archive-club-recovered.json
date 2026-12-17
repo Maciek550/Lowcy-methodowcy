@@ -47955,6 +47955,204 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2018-06-01-san-mucha-mk-k7",
+      "event_date": "2018-06-01",
+      "title": "Muchowe Mistrzostwa Koła nr 7 – San (1–2 czerwca)",
+      "discipline": "Mucha",
+      "venue": "San i Zalew Myczkowski",
+      "gp": false,
+      "source_url": "https://pzw7.ompzw.pl/news/mistrzostwa-okregu-mazowieckiego-oraz-mistrzostwa-kola-nr-7-w-wedkarstwie-muchowym-1-2-06-2018",
+      "note": "1–2 czerwca 2018. Odrębna klasyfikacja Mistrzostw Koła rozegranych w ramach Mistrzostw Okręgu. Relacja podaje kolejność, bez punktów i wyników tur Koła.",
+      "sections": [
+        {
+          "label": "Klasyfikacja Mistrzostw Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Andrzej",
+              "last_name": "Ołubiec",
+              "source": "Andrzej Ołubiec",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "1",
+                "Andrzej Ołubiec"
+              ]
+            },
+            {
+              "first_name": "Janusz",
+              "last_name": "Jurak",
+              "source": "Janusz Jurak",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "2",
+                "Janusz Jurak"
+              ]
+            },
+            {
+              "first_name": "Leszek",
+              "last_name": "Mularczyk",
+              "source": "Leszek Mularczyk",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "3",
+                "Leszek Mularczyk"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Ołubiec",
+              "source": "Piotr Ołubiec",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "4",
+                "Piotr Ołubiec"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Marek Krawiecki",
+              "round_key": "overall",
+              "placing": 5,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "5",
+                "Marek Krawiecki"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2023-10-15-lupawa-mucha-gpx-k7",
+      "event_date": "2023-10-15",
+      "title": "Muchowe GPx Koła nr 7 – Łupawa",
+      "discipline": "Mucha",
+      "venue": "Łupawa",
+      "gp": true,
+      "source_url": "https://pzw7.ompzw.pl/news/zawody-muchowe-z-cyklu-gpx-kola-nr-7",
+      "note": "Klasyfikacja Koła 7 rozegrana w ramach III zawodów GPx Okręgu Mazowieckiego. Relacja podaje podium Koła, bez miejsc IV i V ani wyników tur Koła. Jakub Ludwiniak złowił 12 ryb i wygrał też klasyfikację najdłuższej ryby (36,3 cm).",
+      "sections": [
+        {
+          "label": "Podium klasyfikacji Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Jakub Ludwiniak",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "1",
+                "Jakub Ludwiniak"
+              ]
+            },
+            {
+              "first_name": "Uladzimir",
+              "last_name": "Leuchyk",
+              "source": "Uladzimir Leuchyk",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "2",
+                "Uladzimir Leuchyk"
+              ]
+            },
+            {
+              "first_name": "Łukasz",
+              "last_name": "Lawrence",
+              "source": "Łukasz Lawrence",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "3",
+                "Łukasz Lawrence"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2023-05-27-miodunski-memorial-kujanka",
+      "event_date": "2023-05-27",
+      "title": "II Memoriał Michejasza Kujanka – Kanał Mioduński",
+      "discipline": "Spławik",
+      "venue": "Kanał Mioduński",
+      "gp": false,
+      "source_url": "https://pzw7.ompzw.pl/news/mistrzostwa-kola-nr-7-w-splawiku-27-28-maja-kanal-miodunski",
+      "note": "Odrębna sobotnia klasyfikacja memoriału w relacji z Mistrzostw Koła (27–28 maja). Relacja potwierdza zwycięzcę, nie podaje pełnej klasyfikacji ani wyniku wagowego memoriału.",
+      "sections": [
+        {
+          "label": "Memoriał – potwierdzone miejsce",
+          "headers": [
+            "Miejsce",
+            "Zawodnik"
+          ],
+          "rows": [
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Jacek Dorant",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "1",
+                "Jacek Dorant"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
