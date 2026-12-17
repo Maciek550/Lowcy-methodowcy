@@ -1720,6 +1720,7 @@ function legacyCatchSourceProjection(e){
 }
 const spin2019Final=require('./archive-2019-okreg-spinning-season-final.json');
 function expectedArchiveEvent(e){
+ if(e.id==='archive-2016-05-21-serock-mk')return {...e,supplemental_sections:[...(e.supplemental_sections??[]),require('./archive-2016-serock-signed.json')]};
  if(spin2019Final[e.id])return {...e,...spin2019Final[e.id]};
  if(verifiedNationalTeamCatchCounts[e.id])return withVerifiedNationalTeamCatchCount(e);
  const legacy=legacyCatchSourceProjection(e);
