@@ -279,7 +279,7 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
     if(modernArchiveStatus?.archivedFlyStatus?.some(s=>s.id===x.id&&s.status==='installed')&&x.supplemental_sections)
       trailingArchiveSections[x.id]=x.supplemental_sections;
   for(const x of require('./archive-2017-2021-okreg-mucha-seasons.json').events)if(x.supplemental_sections)trailingArchiveSections[x.id]=x.supplemental_sections;
-  const openClubResults=new Map([...require('./archive-2024-2025-klub-mucha-spinning.json').events,...require('./archive-2024-2025-lasomin-miodunski.json').events,...require('./archive-2024-2025-klub-miodunski-zeranski-wieliszew.json').events,...require('./archive-2023-2024-klub-wiosna-dodatki.json').events,...require('./archive-2024-wiosna-klub.json').events,...require('./archive-2014-2016-okreg-morskie-gpx.json').events,...require('./archive-2014-plock-puchar-wisly.json').events,...require('./archive-2026-club.json').events,...require('./archive-club-recovered.json').events,...require('./archive-2015-kobialka-interclub.json').events,...require('./archive-zegrze-open-teams.json').events,...require('./archive-2026-om-team.json').events,...require('./archive-national-spinning-legacy.json').events,...require('./archive-national-spinning-2017.json').events,...require('./archive-national-spinning-2014.json').events,...require('./archive-national-spinning-2013.json').events,...require('./archive-national-spinning-2012.json').events,...require('./archive-national-spinning-2014-extras.json').events,...require('./archive-national-spinning-2015-extras.json').events,...require('./archive-2024-okreg-mucha-seasons.json').events,...require('./archive-2022-2023-okreg-mucha-seasons.json').events,...archiveNext.iceSeason2018.events,...archiveNext.iceSeason2012.events].filter(e=>e.open_sections).map(e=>[e.id,e.open_sections]));
+  const openClubResults=new Map([...require('./archive-2024-2025-klub-mucha-spinning.json').events,...require('./archive-2024-2025-lasomin-miodunski.json').events,...require('./archive-2024-2025-klub-miodunski-zeranski-wieliszew.json').events,...require('./archive-2023-2024-klub-wiosna-dodatki.json').events,...require('./archive-2024-wiosna-klub.json').events,...require('./archive-2014-2016-okreg-morskie-gpx.json').events,...require('./archive-2014-plock-puchar-wisly.json').events,...require('./archive-2026-club.json').events,...require('./archive-club-recovered.json').events,...require('./archive-2015-kobialka-interclub.json').events,...require('./archive-zegrze-open-teams.json').events,...require('./archive-2026-om-team.json').events,...require('./archive-national-spinning-legacy.json').events,...require('./archive-national-spinning-2017.json').events,...require('./archive-national-spinning-2014.json').events,...require('./archive-national-spinning-2013.json').events,...require('./archive-national-spinning-2012.json').events,...require('./archive-national-spinning-2014-extras.json').events,...require('./archive-national-spinning-2015-extras.json').events,...require('./archive-2024-okreg-mucha-seasons.json').events,...require('./archive-2022-2023-okreg-mucha-seasons.json').events,...require('./archive-2014-2017-okreg-podlodowe-seasons.json').events,...archiveNext.iceSeason2018.events,...archiveNext.iceSeason2012.events].filter(e=>e.open_sections).map(e=>[e.id,e.open_sections]));
    if(modernArchiveStatus?.grebow19FullStatus==='installed'){
     const e=require('./archive-2024-2025-klub-mucha-spinning.json').grebow19Full;
     openClubResults.set(e.id,e.open_sections);
@@ -406,6 +406,16 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
     if(/^archive-(?:2017|2019|2021)-okreg-mucha-gpx-(?:4082|5287|5984)$/.test(id)){
       result.fit_result_tables=true;
       result.evidence=[{label:'Klasyfikacja indywidualna (PDF)',url:e.source_url}];
+    }
+    if(/^archive-(?:2017|2018|202[234])-okreg-splawik-gpx-(?:3535|3570|4256|6473|7339|7896)$/.test(id)){
+      result.fit_result_tables=true;
+      result.evidence=[{label:'Klasyfikacja przejściowa (PDF)',url:e.source_url}];
+    }
+    if(/^archive-201[47]-okreg-podlodowe-klasyfikacja-sezonu$/.test(id)){
+      result.fit_result_tables=true;
+      result.fit_compact_tables=true;
+      result.club7_rows=sections.map((s,i)=>s.rows.flatMap((r,n)=>i===0?(/^Koło 7 /.test(r.cells[1])?[n]:[]):[n]));
+      result.evidence=[{label:'Klasyfikacja indywidualna (PDF)',url:e.source_url},{label:'Klasyfikacja drużynowa (PDF)',url:e.source_url+(id.includes('-2014-')?'#page=7':'#page=5')}];
     }
     if(id==='archive-2013-okreg-podlodowe-klasyfikacja-sezonu'){result.fit_result_tables=true;result.evidence=[{label:'Klasyfikacja sezonu (XLS)',url:e.source_url},{label:'Mistrzostwa Okręgu – 09.02 (XLS)',url:'https://pzw7.ompzw.pl/files/filesfile/1/file-2455.xls'},{label:'Zawody GPx – 10.02 (XLS)',url:'https://pzw7.ompzw.pl/files/filesfile/1/file-2453.xls'}];}
     if(id==='archive-2016-05-21-serock-mk'){
