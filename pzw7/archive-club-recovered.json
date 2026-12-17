@@ -46781,6 +46781,66 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2019-03-10-pieciomecz-splawikowy-aleksandrow",
+      "event_date": "2019-03-10",
+      "title": "Pięciomecz spławikowy – Aleksandrów",
+      "discipline": "Spławik",
+      "venue": "Kanał Żerański – Aleksandrów",
+      "gp": false,
+      "source_url": "https://pzw7.ompzw.pl/galeria/10-03-2019-pieciomecz-splawikowy-kanal-zeranski-aleksandrow",
+      "note": "Zawody międzykołowe. Relacja Koła 7 potwierdza trzecie miejsce Jacka Doranta i trzecie miejsce drużyny Koła 7. Nie zawiera pełnego protokołu, wag ani punktów.",
+      "sections": [
+        {
+          "label": "Klasyfikacja indywidualna – potwierdzony wynik Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Koło",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "source": "Jacek Dorant",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "3",
+                "Jacek Dorant",
+                "7 Warszawa Ochota",
+                "—"
+              ]
+            }
+          ]
+        }
+      ],
+      "open_sections": [
+        {
+          "label": "Klasyfikacja drużynowa – potwierdzony wynik Koła 7",
+          "headers": [
+            "Miejsce",
+            "Drużyna"
+          ],
+          "rows": [
+            {
+              "placing": 3,
+              "player_id": null,
+              "cells": [
+                "3",
+                "Koło 7 Warszawa Ochota"
+              ]
+            }
+          ],
+          "source_url": "https://pzw7.ompzw.pl/galeria/10-03-2019-pieciomecz-splawikowy-kanal-zeranski-aleksandrow"
+        }
+      ]
     }
   ]
 }
