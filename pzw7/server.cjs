@@ -101,6 +101,9 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
   const partialGPStatus=importPartialGP&&gruntGPStatus==='installed'?archiveNext.applyPartialGP(db,store):null;
   const wieliszewStatus=importWieliszew?archiveNext.applyWieliszew(db,store):null;
   const modernArchiveStatus=import2022to2025?archiveNext.apply2022to2025(db,store):null;
+  if(modernArchiveStatus)historical.apply(db,store,
+    {events:[],classifications:[require('./archive-2011.json').oldSiteIceInterim]},
+    'historical-2011-ice-interim-old-site-v1',0,0,33);
   const kobialkaArchive=require('./archive-2015-kobialka-interclub.json').events[0];
   if(modernArchiveStatus)db.prepare('UPDATE pzw7_event_meta SET notes=? WHERE event_id IN (SELECT id FROM pzw7_player_events WHERE id=? AND event_date=?) AND source_url=? AND notes=?')
     .run(kobialkaArchive.note,kobialkaArchive.id,kobialkaArchive.event_date,kobialkaArchive.source_url,kobialkaArchive.prior_note);
@@ -548,6 +551,8 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
     const rounds=all(`SELECT e.id,e.title,e.event_date FROM pzw7_player_events e JOIN pzw7_event_meta m ON m.event_id=e.id
       WHERE m.gp=1 AND e.status='finished' AND substr(e.event_date,1,4)=? AND e.discipline=? ORDER BY e.event_date`,String(year),discipline);
     const archive=historical.classifications(db,year,discipline);
+    const interim=archive.find(c=>c.id==='archive-gp-2011-lod-stan-posredni');
+    if(interim)interim.source_url=require('./archive-2011.json').oldSiteIceInterim.source_url;
     if(year<2027)return {year,discipline,rule:null,rounds,rows:[],archive};
     const rule=get('SELECT direction FROM pzw7_gp_rules WHERE year=? AND discipline=?',year,discipline)||null;
     const rows=all(`SELECT p.id AS player_id,p.first_name,p.last_name,SUM(g.points) points,COUNT(*) starts

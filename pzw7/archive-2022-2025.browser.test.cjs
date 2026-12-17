@@ -88,6 +88,14 @@ await new Promise(r=>app.server.listen(0,'127.0.0.1',r));const base='http://127.
 const {sectionsWithConfirmedNames,confirmedRows,expectedArchiveEvent,legionowo2011}=require('./archive-next.cjs');
 source.events=source.events.filter(e=>e.id!==legionowo2011.oldId).map(expectedArchiveEvent);
 const get=async p=>{const r=await fetch(base+p);assert(r.ok,p);return r.json()};
+const oldIceGP=await get('/api/gp?year=2011&discipline=Podlodowe');
+const oldIceSource=require('./archive-2011.json').oldSiteIceInterim;
+const oldIceSnapshot=oldIceGP.archive.find(c=>c.id===oldIceSource.id);
+assert.equal(oldIceGP.archive.find(c=>c.id==='archive-gp-2011-lod').rows.length,19);
+assert.equal(oldIceSnapshot.source_url,oldIceSource.source_url);
+assert.equal(oldIceSnapshot.rows.length,33);
+assert.deepEqual(oldIceSnapshot.rows,oldIceSource.rows.map(r=>({placing:r.placing,player_id:null,cells:r.cells})));
+
 const katowice2011=await get('/api/results?event=archive-2011-09-24-national-spinning-gpp-puchar-katowic');
 assert.equal(katowice2011.event.scope,'national');
 assert(katowice2011.fit_result_tables&&katowice2011.evidence[0].url.endsWith('gpx-spinning-puchar-katowic-201.pdf'));

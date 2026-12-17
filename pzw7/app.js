@@ -368,7 +368,12 @@ async function gpView(seq){
             note='W oryginale nie ma kolumny miejsca. Lokaty pokazano według opublikowanej sumy, z miejscami ex aequo. Punktacji nie przeliczano.';
           }
         }
-        detail.append(table(c.headers,c.rows.map(x=>[...(x.display_cells||x.cells),x.player_id]),c.headers.length,places),info(note));
+        const grid=table(c.headers,c.rows.map(x=>[...(x.display_cells||x.cells),x.player_id]),c.headers.length,places);
+        const oldIceInterim=c.id==='archive-gp-2011-lod-stan-posredni';
+        if(oldIceInterim)grid.classList.add('gp-old-ice-interim');
+        detail.append(grid,info(note));
+        if(oldIceInterim&&c.source_url==='https://pzw7.pl.tl/Klasyfikacje.htm')
+          detail.append(n('a','Tabela źródłowa ze starej strony Koła',{href:c.source_url,target:'_blank',rel:'noopener noreferrer'}));
       }
       return;
     }

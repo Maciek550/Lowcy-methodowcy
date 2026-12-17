@@ -238,3 +238,14 @@ main table:not(.compact-table) th{max-width:125px}
  .result-detail .result-table-fit tr.result-club7{background:#e8f4ec;box-shadow:inset 4px 0 #347653}
  .result-detail .result-table-fit tr.result-club7>td:first-child:not(.rank-place){box-shadow:none}
 }
+
+@media (max-width: 600px){
+  .gp-old-ice-interim table{width:100%;min-width:0;table-layout:fixed;font-size:.75rem}
+  .gp-old-ice-interim th,.gp-old-ice-interim td{min-width:0;padding:4px 1px;text-align:center}
+  .gp-old-ice-interim th{font-size:.68rem;letter-spacing:0}
+  .gp-old-ice-interim th.rank-place{width:43px}
+  .gp-old-ice-interim th:last-child{width:35px}
+  .gp-old-ice-interim th.rank-name{width:27%;text-align:left}
+  main .gp-old-ice-interim .compact-table td.rank-name{min-width:0;white-space:normal;overflow-wrap:normal;text-align:left}
+  .gp-old-ice-interim th .column-label{min-width:0;max-width:none;white-space:nowrap}
+}
