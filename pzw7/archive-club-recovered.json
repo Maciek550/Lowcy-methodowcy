@@ -46698,6 +46698,89 @@
           "source_url": "https://ompzw.pl/files/filesfile/1/file-710.pdf#page=8"
         }
       ]
+    },
+    {
+      "id": "archive-2026-okreg-splawik-klasyfikacja-roczna",
+      "event_date": "2026",
+      "title": "Spławikowa klasyfikacja roczna Okręgu Mazowieckiego 2026",
+      "discipline": "Spławik",
+      "scope": "district",
+      "venue": "Kanał Żerański (Kobiałka) i Zalew Wykrot",
+      "source_url": "https://om.pzw.pl/brepo/panel_repo/2026/09/21/iwafgi/klasyfikacja-senior-2026.pdf",
+      "gp": false,
+      "note": "Mistrzostwa Okręgu: 25.04 i 17.05.2026 (Kobiałka); GPx Okręgu: 20.09.2026 (Wykrot). W kolumnach tur: punkty za ryby / punkty sektorowe, nie miejsca w turach. Kreska oznacza brak startu. Suma sektorowa z protokołu rocznego obejmuje również punkty przypisane za brak startu. Nie nalicza GPx Koła.",
+      "sections": [
+        {
+          "label": "Seniorzy – klasyfikacja roczna",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "I tura",
+            "II tura",
+            "III tura",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK MACIEJ",
+              "source_ref": "https://om.pzw.pl/brepo/panel_repo/2026/09/21/iwafgi/klasyfikacja-senior-2026.pdf",
+              "placing": 13,
+              "points": 5580,
+              "note": "",
+              "weight_g": null,
+              "point_label": "Punkty za ryby",
+              "round_key": "overall",
+              "cells": [
+                "13",
+                "Maciej Fabisiak",
+                "1090 / 2",
+                "2560 / 3",
+                "1930 / 6",
+                "5580",
+                "11"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Kadeci U15 – klasyfikacja roczna",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "I tura",
+            "II tura",
+            "III tura",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Szymon",
+              "last_name": "Bielecki",
+              "source": "BIELECKI SZYMON",
+              "source_ref": "https://om.pzw.pl/brepo/panel_repo/2026/09/21/ywj25c/klasyfikacja-u15-2026.pdf",
+              "placing": 25,
+              "points": 430,
+              "note": "W II i III turze protokół nie podaje stanowiska ani startu.",
+              "weight_g": null,
+              "point_label": "Punkty za ryby",
+              "round_key": "overall",
+              "cells": [
+                "25",
+                "Szymon Bielecki",
+                "430 / 10",
+                "— / 15",
+                "— / 10",
+                "430",
+                "35"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
