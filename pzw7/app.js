@@ -53,6 +53,13 @@ const box=(cls,...children)=>{const a=n('div',null,{class:cls});a.append(...chil
 const button=(text,fn,primary=false)=>{const b=n('button',text,{type:'button',class:primary?'primary':null});b.addEventListener('click',fn);return b};
 const empty=text=>n('p',text,{class:'empty'});
 const heading=(text,tag='h2')=>n(tag,text);
+const countStatus=()=>n('p','',{class:'event-count',role:'status'});
+const countFormat=new Intl.NumberFormat('pl-PL');
+function showEventCount(el,total,visible,labels=[]){
+  el.replaceChildren(n('span','Wszystkie: '+countFormat.format(total)));
+  if(labels.length)el.append(n('span',labels.join(' · ')+': '+countFormat.format(visible)));
+}
+const filterChoice=select=>select.value?select.selectedOptions[0]?.textContent:null;
 const info=text=>n('p',text,{class:'muted'});
 const field=(labelText,element)=>{const l=n('label',labelText,{class:'field'});l.append(element);return l};
 function input(name,value='',type='text',required=false){const e=n('input',null,{name,type});e.value=value??'';e.required=required;return e}
@@ -186,17 +193,18 @@ function calendarView(rows){
   const keys=new Set(standard.map(disciplineKey));
   for(const event of rows){const key=disciplineKey(event.discipline);if(key&&!keys.has(key)){standard.push(event.discipline);keys.add(key)}}
   const section=box('calendar-section',heading('Kalendarz wydarzeń'));
-  const filters=box('calendar-filters'),content=box('calendar-content');let selected=calendarFilter;
+  const filters=box('calendar-filters'),content=box('calendar-content'),count=countStatus();let selected=calendarFilter;
   const categories=[['','Wszystkie'],...standard.map(x=>[disciplineKey(x),x])];
   const draw=()=>{
     for(const b of filters.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.category===selected));
     const visible=rows.filter(e=>!selected||disciplineKey(e.discipline)===selected).sort((a,b)=>a.event_date.localeCompare(b.event_date));
+    showEventCount(count,rows.length,visible.length,categories.filter(([key])=>key&&key===selected).map(([,name])=>name));
     if(visible.length){content.replaceChildren(box('grid',...visible.map(eventCard)));return}
     const icon=box('calendar-empty-icon',n('span','7'));icon.setAttribute('aria-hidden','true');
     content.replaceChildren(box('calendar-empty',icon,heading('Brak wydarzeń','h3'),n('p',selected?'Brak wydarzeń w tej dyscyplinie.':'Nowe terminy i zapisy pojawią się tutaj po ogłoszeniu ich przez koło.')));
   };
   for(const [key,name] of categories){const b=button(name,()=>{selected=key;calendarFilter=key;saveRoute({calendarFilter});draw()});b.dataset.category=key;filters.append(b)}
-  section.append(filters,content);draw();return section;
+  section.append(filters,count,content);draw();return section;
 }
 function home(){
   const title=n('h1');title.append(document.createTextNode('Koło nr '),n('span','7',{class:'hero-number'}),document.createTextNode(' Warszawa-Ochota'));
@@ -239,7 +247,7 @@ function officialNotice(){
 }
 async function resultsView(selected,seq){
   const rows=events.filter(e=>e.status==='finished'),target=rows.find(e=>e.id===selected),f=selectFilter(rows,target?.event_date.slice(0,4)||resultFilters.year,target?.discipline||resultFilters.discipline,resultFilters.scope||'');
-  const content=box('grid'),list=box('result-list',heading('Wyniki '+archiveYears()),f.ui,content),detail=box('result-detail');
+  const count=countStatus(),content=box('grid'),list=box('result-list',heading('Wyniki '+archiveYears()),f.ui,count,content),detail=box('result-detail');
   main.append(list);
   let generation=0;
   function open(id){saveRoute({returnFocus:id,scroll:window.scrollY});render('results',{event:id})}
@@ -344,7 +352,7 @@ async function resultsView(selected,seq){
       if(!r.rows.length)resultBody.append(empty('Brak opublikowanych pozycji.'));
     }catch(e){if(seq===sequence&&token===generation)resultBody.replaceChildren(n('p',e.message,{class:'error'}))}
   }
-  function update(){generation++;resultFilters={year:f.y.value,discipline:f.d.value,scope:f.scope.value};saveRoute({resultFilters:{...resultFilters}});const visible=f.filter();content.replaceChildren(...(visible.length?visible.map(e=>{const openButton=button('Otwórz wyniki',()=>open(e.id),true);openButton.dataset.resultId=e.id;const title=heading(e.title,'h3');const titleButton=button(e.title,()=>open(e.id));titleButton.className='result-title';title.replaceChildren(titleButton);return box('card event',title,info(date(e.event_date)+' · '+e.discipline),openButton)}):[empty('Brak wyników w tym zakresie.')]))}
+  function update(){generation++;resultFilters={year:f.y.value,discipline:f.d.value,scope:f.scope.value};saveRoute({resultFilters:{...resultFilters}});const visible=f.filter();showEventCount(count,rows.length,visible.length,[f.scope,f.d,f.y].map(filterChoice).filter(Boolean));content.replaceChildren(...(visible.length?visible.map(e=>{const openButton=button('Otwórz wyniki',()=>open(e.id),true);openButton.dataset.resultId=e.id;const title=heading(e.title,'h3');const titleButton=button(e.title,()=>open(e.id));titleButton.className='result-title';title.replaceChildren(titleButton);return box('card event',title,info(date(e.event_date)+' · '+e.discipline),openButton)}):[empty('Brak wyników w tym zakresie.')]))}
   f.y.onchange=f.d.onchange=f.scope.onchange=update;update();if(target)await show(target.id);
 }
 async function gpView(seq){
@@ -422,7 +430,7 @@ async function profileView(seq){
     const d=select('profile-discipline',[['','Wszystkie'],...disciplines.map(x=>[x,x])],archiveFilterDiscipline(profileFilters.discipline));
     const y=select('profile-year',[['','Wszystkie'],...years.map(x=>[x,x])],profileFilters.year);
     const r=select('profile-scope',[['','Wszystkie rangi'],...ranga],profileFilters.scope);
-    const count=n('p','',{class:'muted',role:'status'});
+    const count=countStatus();
     const clear=button('Wyczyść filtry',()=>{d.value=y.value=r.value='';update()});
     const controls=box('profile-filters',field('Dyscyplina',d),field('Rok',y),field('Ranga zawodów',r));
     controls.setAttribute('role','group');controls.setAttribute('aria-label','Filtry historii startów');
@@ -431,14 +439,14 @@ async function profileView(seq){
     function update(){
       profileFilters={discipline:d.value,year:y.value,scope:r.value};saveRoute({profileFilters:{...profileFilters}});
       const selected=c.history.filter(e=>(!d.value||archiveFilterDiscipline(e.discipline)===d.value)&&(!y.value||e.event_date.startsWith(y.value))&&(!r.value||e.scope===r.value));
-      count.textContent='Pokazano '+selected.length+' z '+c.history.length+' zawodów.';
+      showEventCount(count,c.history.length,selected.length,[r,d,y].map(filterChoice).filter(Boolean));
       clear.disabled=!d.value&&!y.value&&!r.value;
       historyList.replaceChildren(...(selected.length?selected.map(e=>{if(!cards.has(e.id))cards.set(e.id,historyCard(e));return cards.get(e.id)}):[empty('Brak zawodów pasujących do filtrów.')]));
       fitProfileTables();
     }
     for(const filter of [d,y,r])filter.addEventListener('change',update);
     update();
-  }else main.append(empty('Brak historii.'));
+  }else{const count=countStatus();showEventCount(count,0,0);main.append(count,empty('Brak historii.'));}
   function historyCard(e){
     const showPoints=e.results.some(r=>r.historical_points!=null&&r.historical_point_label);
     const showSector=e.results.some(r=>Number.isFinite(r.sector_points));

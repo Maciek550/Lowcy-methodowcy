@@ -249,3 +249,7 @@ main table:not(.compact-table) th{max-width:125px}
   main .gp-old-ice-interim .compact-table td.rank-name{min-width:0;white-space:normal;overflow-wrap:normal;text-align:left}
   .gp-old-ice-interim th .column-label{min-width:0;max-width:none;white-space:nowrap}
 }
+
+.event-count{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;margin:8px 0 12px;color:#23483d;font-size:.875rem}
+.event-count span{background:#e8f4ec;padding:3px 8px;border-radius:6px;max-width:100%;font-weight:650}
+.profile-filter-status .event-count{margin:0}
