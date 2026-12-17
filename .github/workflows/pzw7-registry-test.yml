@@ -124,7 +124,7 @@ jobs:
           curl -fsS "https://$d/api/gp?year=2011&discipline=Spinning" -o /tmp/pzw7-2011-spin.json
           curl -fsS "https://$d/api/gp?year=2011&discipline=Podlodowe" -o /tmp/pzw7-2011-lod.json
           curl -fsS "https://$d/api/gp?year=2011&discipline=Sp%C5%82awik" -o /tmp/pzw7-2011-splawik.json
-          node -e 'const fs=require("fs");let n=0;for(const k of ["spin","lod","splawik"]){const a=JSON.parse(fs.readFileSync("/tmp/pzw7-2011-"+k+".json"));n+=a.archive.reduce((s,c)=>s+c.rows.length,0)}if(n!==129)process.exit(1);console.log("PZW7_2011_GP_VERIFIED",n)'
+          node -e 'const fs=require("fs");let n=0;for(const k of ["spin","lod","splawik"]){const a=JSON.parse(fs.readFileSync("/tmp/pzw7-2011-"+k+".json"));n+=a.archive.filter(c=>c.id!=="archive-gp-2011-lod-stan-posredni").reduce((s,c)=>s+c.rows.length,0);if(k==="lod"){const p=a.archive.find(c=>c.id==="archive-gp-2011-lod-stan-posredni");if(p?.rows?.length!==33||p.source_url!=="https://pzw7.pl.tl/Klasyfikacje.htm"||p.rows[0].cells[8]!=="85")process.exit(1)}}if(n!==129)process.exit(1);console.log("PZW7_2011_GP_VERIFIED",n)'
           for id in dziekanow kalbornia krakowiany; do curl -fsS "https://$d/api/results?event=archive-2011-$id" -o "/tmp/pzw7-2011-$id.json"; done
           node -e 'const fs=require("fs");let n=0;for(const k of ["dziekanow","kalbornia","krakowiany"])n+=JSON.parse(fs.readFileSync("/tmp/pzw7-2011-"+k+".json")).rows.length;if(n!==57)process.exit(1);console.log("PZW7_2011_RESULTS_VERIFIED",n)'
           curl -fsS "https://$d/api/events" -o /tmp/pzw7-2011-events.json
