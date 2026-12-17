@@ -268,6 +268,8 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
   }
   const supplementals=require('./archive-2024-2025-klub-mucha-spinning.json');
   const trailingArchiveSections={...supplementals.old2019Unlinked,...supplementals.verifiedFly2014Team,...supplementals.legacyDistrictTeams,...supplementals.nationalIceTeamSections};
+  const spin2016Interim=require('./archive-club-recovered.json').events.find(x=>x.id==='archive-2016-okreg-spinning-gpx-po-i-eliminacji');
+  if(spin2016Interim)trailingArchiveSections[spin2016Interim.id]=spin2016Interim.supplemental_sections;
   for(const [id,sections] of Object.entries(archiveNext.officialIceSupplementalSections))
     if(modernArchiveStatus?.archivedIceStatus?.some(s=>s.id===id&&s.status==='installed'))trailingArchiveSections[id]=sections;
   for(const x of archiveNext.verifiedNationalSpinningCompletions)
@@ -320,6 +322,8 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
   ]);
   const recentProofCards=new Map(require('./archive-zegrze-open-teams.json').events.map(e=>[e.id,e.source_url]));
   recentProofCards.set('archive-2016-okreg-spinning-dwuletnia-przejsciowa', 'https://ompzw.pl/files/filesfile/1/file-726.pdf');
+  recentProofCards.set('archive-2016-okreg-spinning-dwuletnia-po-mo', 'https://ompzw.pl/files/filesfile/1/file-724.pdf');
+  recentProofCards.set('archive-2016-okreg-spinning-gpx-po-i-eliminacji', 'https://ompzw.pl/files/filesfile/1/file-725.pdf');
   recentProofCards.set('archive-morskie-okreg-gpx-2017-2018-po-mo', 'https://ompzw.pl/files/filesfile/1/file-4163.pdf');
   recentProofCards.set('archive-2011-09-24-national-spinning-gpp-puchar-katowic', 'https://katowice.pzw.pl/brepo/panel_repo/2023/05/26/mo2rjg/46395-pliki-zawody-gpx-spinning-puchar-katowic-201.pdf');
   compactHistoricalTeamCards.add('archive-2011-09-24-national-spinning-gpp-puchar-katowic');
@@ -347,10 +351,10 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
       :historicalEvents.interclubSections(id,linkedSections,db);
     // Compare the representation recorded for this particular start, not current
     // membership or the destination of a historical player link.
-    const interclubSources=new Set(['archive-2019-okreg-spinning-gpx','archive-2019-10-19-okreg-spinning-ii-gpx-zegrze','archive-2024-11-10-national-spinning-puchar-zegrze','archive-2019-05-11-okreg-splawik-puchar-prezesa-zo-halinow','archive-2012-03-31-petla-miedzykolowe','archive-2013-02-16-miedzykolowe','archive-2014-04-05-miedzykolowe-splawik','archive-2017-03-25-krolewski-miedzykolowe','archive-2018-08-26-serock-miedzykolowe']);
+    const interclubSources=new Set(['archive-2019-okreg-spinning-gpx','archive-2019-10-19-okreg-spinning-ii-gpx-zegrze','archive-2024-11-10-national-spinning-puchar-zegrze','archive-2019-05-11-okreg-splawik-puchar-prezesa-zo-halinow','archive-2012-03-31-petla-miedzykolowe','archive-2013-02-16-miedzykolowe','archive-2014-04-05-miedzykolowe-splawik','archive-2017-03-25-krolewski-miedzykolowe','archive-2018-08-26-serock-miedzykolowe','archive-2016-okreg-spinning-gpx-po-i-eliminacji']);
     const club7Rows=(interclubSources.has(id)||(kobialka15&&interclub))?(interclub??sections).map(section=>{
-      const column=section.headers.findIndex(h=>/^(?:Koło|Nr koła|PZW nr|Drużyna)$/i.test(h));
-      if(id==='archive-2019-okreg-spinning-gpx'&&confirmedFinalSeason||id==='archive-2019-10-19-okreg-spinning-ii-gpx-zegrze')return section.rows.flatMap((row,i)=>/^Koło 7 Warszawa Ochota(?:\s|$)/.test(String(row.cells[column]??''))?[i]:[]);
+      const column=section.headers.findIndex(h=>/^(?:Koło|Nr koła|PZW nr|Drużyna|Koło \/ klub)$/i.test(h));
+      if(id==='archive-2019-okreg-spinning-gpx'&&confirmedFinalSeason||id==='archive-2019-10-19-okreg-spinning-ii-gpx-zegrze'||id==='archive-2016-okreg-spinning-gpx-po-i-eliminacji')return section.rows.flatMap((row,i)=>/^Koło 7 Warszawa Ochota(?:\s|$)/.test(String(row.cells[column]??''))?[i]:[]);
       if(id==='archive-2019-05-11-okreg-splawik-puchar-prezesa-zo-halinow')return section.rows.flatMap((row,i)=>row.cells[column]==='Koło 7 Warszawa Ochota'?[i]:[]);
       return column<0?[]:section.rows.flatMap((row,i)=>/^\s*(?:(?:koło\s+)?(?:pzw\s+)?nr\.?\s+)?7(?:\s|$)/i.test(String(row.cells[column]??''))?[i]:[]);
     }):null;

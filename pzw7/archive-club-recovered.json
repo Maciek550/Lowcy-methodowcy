@@ -43172,6 +43172,850 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archive-2016-okreg-spinning-dwuletnia-po-mo",
+      "event_date": "2016",
+      "title": "Spinning Okręgu Mazowieckiego 2015–2016 – klasyfikacja po mistrzostwach okręgu",
+      "discipline": "Spinning",
+      "venue": "",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-724.pdf",
+      "note": "Stan klasyfikacji po Mistrzostwach Okręgu 2016, przed I zawodami eliminacyjnymi. Podział na sezony 2015 i 2016 jest w oryginalnym PDF.",
+      "sections": [
+        {
+          "label": "Seniorzy – klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Koło / klub",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Suma miejsc sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": 4260,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "2",
+                "Daniel Sobczak",
+                "Koło 7 Warszawa Ochota",
+                "28,7",
+                "4 260",
+                "101,5"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": 5780,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "3",
+                "Piotr Kozak",
+                "Koło 7 Warszawa Ochota",
+                "50,3",
+                "5 780",
+                "112,5"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "TYSZKIEWICZ Remigiusz",
+              "round_key": "overall",
+              "placing": 27,
+              "weight_g": null,
+              "points": 4230,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "27",
+                "Remigiusz Tyszkiewicz",
+                "Koło 7 Warszawa Ochota",
+                "28,1",
+                "4 230",
+                "190,0"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "URBAŃSKA Monika",
+              "round_key": "overall",
+              "placing": 40,
+              "weight_g": null,
+              "points": 2930,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "40",
+                "Monika Urbańska",
+                "Koło 7 Warszawa Ochota",
+                "30,2",
+                "2 930",
+                "203,5"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "overall",
+              "placing": 47,
+              "weight_g": null,
+              "points": 2320,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "47",
+                "Adam Dąbrowski",
+                "Koło 7 Warszawa Ochota",
+                "25,4",
+                "2 320",
+                "222,0"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "source": "KUJANEK Michejasz",
+              "round_key": "overall",
+              "placing": 56,
+              "weight_g": null,
+              "points": 3260,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "56",
+                "Michejasz Kujanek",
+                "Koło 7 Warszawa Ochota",
+                "32,3",
+                "3 260",
+                "241,0"
+              ]
+            },
+            {
+              "first_name": "Sylwia",
+              "last_name": "Murasicka",
+              "source": "MURASICKA Sylwia",
+              "round_key": "overall",
+              "placing": 74,
+              "weight_g": null,
+              "points": 3250,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "74",
+                "Sylwia Murasicka",
+                "Koło 7 Warszawa Ochota",
+                "28,0",
+                "3 250",
+                "272,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "ZIMNIEWICZ Piotr",
+              "round_key": "overall",
+              "placing": 85,
+              "weight_g": null,
+              "points": 1790,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "85",
+                "Piotr Zimniewicz",
+                "Koło 7 Warszawa Ochota",
+                "30,7",
+                "1 790",
+                "281,0"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "overall",
+              "placing": 112,
+              "weight_g": null,
+              "points": 930,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "112",
+                "Jan Frąckiewicz",
+                "Koło 7 Warszawa Ochota",
+                "22,1",
+                "930",
+                "320,5"
+              ]
+            },
+            {
+              "first_name": "Ernest",
+              "last_name": "Domagała",
+              "source": "DOMAGAŁA Ernest",
+              "round_key": "overall",
+              "placing": 131,
+              "weight_g": null,
+              "points": 940,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "131",
+                "Ernest Domagała",
+                "Koło 7 Warszawa Ochota II",
+                "22,0",
+                "940",
+                "351,0"
+              ]
+            },
+            {
+              "first_name": "Witold",
+              "last_name": "Janiak",
+              "source": "JANIAK Witold",
+              "round_key": "overall",
+              "placing": 134,
+              "weight_g": null,
+              "points": 3210,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "134",
+                "Witold Janiak",
+                "Koło 7 Warszawa Ochota",
+                "26,8",
+                "3 210",
+                "358,0"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "KUCHARCZUK Paweł",
+              "round_key": "overall",
+              "placing": 139,
+              "weight_g": null,
+              "points": 1760,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "139",
+                "Paweł Kucharczuk",
+                "Koło 7 Warszawa Ochota",
+                "28,5",
+                "1 760",
+                "367,5"
+              ]
+            },
+            {
+              "first_name": "Łukasz",
+              "last_name": "Gocał",
+              "source": "GOCAŁ Łukasz",
+              "round_key": "overall",
+              "placing": 203,
+              "weight_g": null,
+              "points": 70,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "203",
+                "Łukasz Gocał",
+                "Koło 7 Warszawa Ochota",
+                "18,7",
+                "70",
+                "404,0"
+              ]
+            },
+            {
+              "first_name": "Michał",
+              "last_name": "Fijałkowski",
+              "source": "FIJAŁKOWSKI Michał",
+              "round_key": "overall",
+              "placing": 221,
+              "weight_g": null,
+              "points": 810,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "221",
+                "Michał Fijałkowski",
+                "Koło 7 Warszawa Ochota",
+                "21,2",
+                "810",
+                "423,0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2016-okreg-spinning-gpx-po-i-eliminacji",
+      "event_date": "2016",
+      "title": "Spinningowe Grand Prix Okręgu Mazowieckiego 2016 – po I eliminacji",
+      "discipline": "Spinning",
+      "venue": "",
+      "gp": false,
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-725.pdf",
+      "note": "Klasyfikacja przejściowa po Mistrzostwach Okręgu i I zawodach eliminacyjnych, bez II eliminacji. Protokół zawiera także wyniki składowe i pełną klasyfikację drużynową.",
+      "sections": [
+        {
+          "label": "Seniorzy – klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Koło / klub",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Suma miejsc sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "overall",
+              "placing": 18,
+              "weight_g": null,
+              "points": 1230,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "18",
+                "Daniel Sobczak",
+                "Koło 7 Warszawa Ochota I",
+                "24,7",
+                "1 230",
+                "77,5"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "overall",
+              "placing": 20,
+              "weight_g": null,
+              "points": 910,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "20",
+                "Adam Dąbrowski",
+                "Koło 7 Warszawa Ochota I",
+                "25,4",
+                "910",
+                "80,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "overall",
+              "placing": 22,
+              "weight_g": null,
+              "points": 1010,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "22",
+                "Piotr Kozak",
+                "Koło 7 Warszawa Ochota II",
+                "23,2",
+                "1 010",
+                "81,5"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "URBAŃSKA Monika",
+              "round_key": "overall",
+              "placing": 30,
+              "weight_g": null,
+              "points": 820,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "30",
+                "Monika Urbańska",
+                "Koło 7 Warszawa Ochota",
+                "24,0",
+                "820",
+                "94,0"
+              ]
+            },
+            {
+              "first_name": "Ernest",
+              "last_name": "Domagała",
+              "source": "DOMAGAŁA Ernest",
+              "round_key": "overall",
+              "placing": 41,
+              "weight_g": null,
+              "points": 1190,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "41",
+                "Ernest Domagała",
+                "Koło 7 Warszawa Ochota II",
+                "22,0",
+                "1 190",
+                "106,0"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "TYSZKIEWICZ Remigiusz",
+              "round_key": "overall",
+              "placing": 82,
+              "weight_g": null,
+              "points": 730,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "82",
+                "Remigiusz Tyszkiewicz",
+                "Koło 7 Warszawa Ochota I",
+                "28,1",
+                "730",
+                "139,0"
+              ]
+            },
+            {
+              "first_name": "Jerzy",
+              "last_name": "Tokarski",
+              "source": "TOKARSKI Jerzy",
+              "round_key": "overall",
+              "placing": 92,
+              "weight_g": null,
+              "points": 660,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "92",
+                "Jerzy Tokarski",
+                "Koło 7 Warszawa Ochota",
+                "25,4",
+                "660",
+                "148,0"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "KUCHARCZUK Paweł",
+              "round_key": "overall",
+              "placing": 98,
+              "weight_g": null,
+              "points": 290,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "98",
+                "Paweł Kucharczuk",
+                "Koło 7 Warszawa Ochota",
+                "22,3",
+                "290",
+                "152,5"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "overall",
+              "placing": 115,
+              "weight_g": null,
+              "points": 310,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "115",
+                "Jan Frąckiewicz",
+                "Koło 7 Warszawa Ochota II",
+                "21,0",
+                "310",
+                "162,5"
+              ]
+            },
+            {
+              "first_name": "Sylwia",
+              "last_name": "Murasicka",
+              "source": "MURASICKA Sylwia",
+              "round_key": "overall",
+              "placing": 119,
+              "weight_g": null,
+              "points": 880,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "119",
+                "Sylwia Murasicka",
+                "Koło 7 Warszawa Ochota",
+                "22,8",
+                "880",
+                "164,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "ZIMNIEWICZ Piotr",
+              "round_key": "overall",
+              "placing": 125,
+              "weight_g": null,
+              "points": 620,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "125",
+                "Piotr Zimniewicz",
+                "Koło 7 Warszawa Ochota",
+                "20,7",
+                "620",
+                "171,0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Juniorzy – klasyfikacja indywidualna",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Koło / klub",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Suma miejsc sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Eryk",
+              "last_name": "Szmel",
+              "source": "SZMEL Eryk",
+              "round_key": "overall",
+              "placing": 9,
+              "weight_g": null,
+              "points": 400,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "9",
+                "Eryk Szmel",
+                "Koło 7 Warszawa Ochota II",
+                "25,3",
+                "400",
+                "90,0"
+              ]
+            },
+            {
+              "first_name": "Eryk",
+              "last_name": "Szczęsny",
+              "source": "SZCZĘSNY Eryk",
+              "round_key": "overall",
+              "placing": 17,
+              "weight_g": null,
+              "points": 250,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "17",
+                "Eryk Szczęsny",
+                "Koło 7 Warszawa Ochota I",
+                "27,5",
+                "250",
+                "98,0"
+              ]
+            }
+          ]
+        }
+      ],
+      "supplemental_sections": [
+        {
+          "label": "Klasyfikacja drużynowa po I eliminacji",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Suma miejsc w zawodach"
+          ],
+          "rows": [
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Koło 1 Warszawa Śródmieście",
+                "7 205",
+                "319,0",
+                "7,0"
+              ]
+            },
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Koło 22 Zegrze Południowe I",
+                "6 950",
+                "323,0",
+                "7,0"
+              ]
+            },
+            {
+              "placing": 3,
+              "player_id": null,
+              "cells": [
+                "3",
+                "WKS 17 Piaseczno",
+                "3 980",
+                "371,0",
+                "12,0"
+              ]
+            },
+            {
+              "placing": 4,
+              "player_id": null,
+              "cells": [
+                "4",
+                "Koło 26 Józefów",
+                "3 865",
+                "368,0",
+                "13,0"
+              ]
+            },
+            {
+              "placing": 5,
+              "player_id": null,
+              "cells": [
+                "5",
+                "Koło 9 Błonie",
+                "3 165",
+                "396,5",
+                "13,0"
+              ]
+            },
+            {
+              "placing": 6,
+              "player_id": null,
+              "cells": [
+                "6",
+                "Koło 29 Kobyłka",
+                "5 060",
+                "394,0",
+                "16,0"
+              ]
+            },
+            {
+              "placing": 7,
+              "player_id": null,
+              "cells": [
+                "7",
+                "Koło 6 Warszawa Wola II",
+                "7 770",
+                "710,0",
+                "17,0"
+              ]
+            },
+            {
+              "placing": 8,
+              "player_id": null,
+              "cells": [
+                "8",
+                "Koło 15 Nowy Dwór Mazowiecki",
+                "2 450",
+                "465,5",
+                "18,0"
+              ]
+            },
+            {
+              "placing": 9,
+              "player_id": null,
+              "cells": [
+                "9",
+                "Koło 7 Warszawa Ochota I",
+                "2 990",
+                "719,5",
+                "18,0"
+              ]
+            },
+            {
+              "placing": 10,
+              "player_id": null,
+              "cells": [
+                "10",
+                "Koło 13 Legionowo I",
+                "7 930",
+                "723,0",
+                "19,0"
+              ]
+            },
+            {
+              "placing": 11,
+              "player_id": null,
+              "cells": [
+                "11",
+                "Koło 6 Warszawa Wola I",
+                "3 220",
+                "435,0",
+                "21,0"
+              ]
+            },
+            {
+              "placing": 12,
+              "player_id": null,
+              "cells": [
+                "12",
+                "Koło 7 Warszawa Ochota II",
+                "2 910",
+                "440,0",
+                "21,0"
+              ]
+            },
+            {
+              "placing": 13,
+              "player_id": null,
+              "cells": [
+                "13",
+                "Koło 22 Zegrze Południowe II",
+                "2 580",
+                "502,0",
+                "23,0"
+              ]
+            },
+            {
+              "placing": 14,
+              "player_id": null,
+              "cells": [
+                "14",
+                "Koło 75 Ożarów Mazowiecki",
+                "4 430",
+                "510,0",
+                "23,0"
+              ]
+            },
+            {
+              "placing": 15,
+              "player_id": null,
+              "cells": [
+                "15",
+                "Koło 114 Mazwosze",
+                "2 480",
+                "512,5",
+                "24,0"
+              ]
+            },
+            {
+              "placing": 16,
+              "player_id": null,
+              "cells": [
+                "16",
+                "Koło 14 Marki I",
+                "2 770",
+                "859,0",
+                "28,0"
+              ]
+            },
+            {
+              "placing": 17,
+              "player_id": null,
+              "cells": [
+                "17",
+                "Koło 24 Pomiechówek",
+                "1 420",
+                "859,0",
+                "29,0"
+              ]
+            },
+            {
+              "placing": 18,
+              "player_id": null,
+              "cells": [
+                "18",
+                "Koło 2 Warszawa Żoliborz",
+                "2 130",
+                "881,0",
+                "32,0"
+              ]
+            },
+            {
+              "placing": 19,
+              "player_id": null,
+              "cells": [
+                "19",
+                "Koło 22 Zegrze Południowe III",
+                "1 100",
+                "614,0",
+                "34,0"
+              ]
+            },
+            {
+              "placing": 20,
+              "player_id": null,
+              "cells": [
+                "20",
+                "Koło 103 Bodzanów",
+                "310",
+                "740,0",
+                "34,0"
+              ]
+            },
+            {
+              "placing": 21,
+              "player_id": null,
+              "cells": [
+                "21",
+                "Koło 61 Ząbki",
+                "860",
+                "915,5",
+                "34,0"
+              ]
+            },
+            {
+              "placing": 22,
+              "player_id": null,
+              "cells": [
+                "22",
+                "Koło 14 Marki II",
+                "2 320",
+                "959,0",
+                "36,0"
+              ]
+            },
+            {
+              "placing": 23,
+              "player_id": null,
+              "cells": [
+                "23",
+                "Koło 49 Środowiskowe",
+                "530",
+                "997,0",
+                "37,0"
+              ]
+            }
+          ],
+          "source_url": "https://ompzw.pl/files/filesfile/1/file-725.pdf#page=10"
+        }
+      ]
     }
   ]
 }
