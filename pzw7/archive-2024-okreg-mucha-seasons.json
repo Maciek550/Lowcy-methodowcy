@@ -1,0 +1,586 @@
+{
+  "events": [
+    {
+      "id": "archive-2024-okreg-mucha-gpx-po-orzycu",
+      "event_date": "2024",
+      "title": "Muchowe GPx Okręgu Mazowieckiego 2024 – stan na 23.06.2024",
+      "discipline": "Mucha",
+      "scope": "district",
+      "venue": "Orzyc i San",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-8009.pdf",
+      "gp": false,
+      "note": "Data oznacza stan klasyfikacji, nie dzień jednych zawodów. Wyniki indywidualne zawodników Koła nr 7 i pełna tabela drużynowa. Punkty GPx Okręgu przepisano z protokołu, bez przeliczania na wagi i zmiany GPx Koła. Miejsca niepodane w protokole pozostawiono puste. W protokole pozostawiono puste kolumny późniejszych etapów; nie są to zera ani starty.",
+      "sections": [
+        {
+          "label": "Klasyfikacja indywidualna – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty GPx Okręgu"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Ludwiniak Jakub",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": 91,
+              "point_label": "Punkty GPx Okręgu",
+              "note": "",
+              "cells": [
+                "2",
+                "Jakub Ludwiniak",
+                "91"
+              ]
+            },
+            {
+              "first_name": "Przemysław",
+              "last_name": "Bednarski",
+              "source": "Bednarski Przemysław",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": 80,
+              "point_label": "Punkty GPx Okręgu",
+              "note": "",
+              "cells": [
+                "3",
+                "Przemysław Bednarski",
+                "80"
+              ]
+            },
+            {
+              "first_name": "Uladzimir",
+              "last_name": "Leuchyk",
+              "source": "Leuchyk Uladzimir",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": null,
+              "points": 71,
+              "point_label": "Punkty GPx Okręgu",
+              "note": "",
+              "cells": [
+                "4",
+                "Uladzimir Leuchyk",
+                "71"
+              ]
+            },
+            {
+              "first_name": "Mieszko",
+              "last_name": "Łabędziewski",
+              "source": "Łabędziewski Mieszko",
+              "round_key": "overall",
+              "placing": 11,
+              "weight_g": null,
+              "points": 33,
+              "point_label": "Punkty GPx Okręgu",
+              "note": "",
+              "cells": [
+                "11",
+                "Mieszko Łabędziewski",
+                "33"
+              ]
+            },
+            {
+              "first_name": "Andrei",
+              "last_name": "Anpilau",
+              "source": "Andrei Anppilau",
+              "round_key": "overall",
+              "placing": 12,
+              "weight_g": null,
+              "points": 29,
+              "point_label": "Punkty GPx Okręgu",
+              "note": "",
+              "cells": [
+                "12",
+                "Andrei Anpilau",
+                "29"
+              ]
+            },
+            {
+              "first_name": "Jarosław",
+              "last_name": "Wierzbowski",
+              "source": "Wierzbowski Jarosław",
+              "round_key": "overall",
+              "placing": 13,
+              "weight_g": null,
+              "points": 29,
+              "point_label": "Punkty GPx Okręgu",
+              "note": "",
+              "cells": [
+                "13",
+                "Jarosław Wierzbowski",
+                "29"
+              ]
+            },
+            {
+              "first_name": "Sławomir",
+              "last_name": "Tomiak",
+              "source": "Tomiak Sławomir",
+              "round_key": "overall",
+              "placing": 14,
+              "weight_g": null,
+              "points": 19,
+              "point_label": "Punkty GPx Okręgu",
+              "note": "",
+              "cells": [
+                "14",
+                "Sławomir Tomiak",
+                "19"
+              ]
+            }
+          ]
+        }
+      ],
+      "open_sections": [
+        {
+          "label": "Pełna klasyfikacja drużynowa – wyróżnione drużyny Koła 7",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Kod",
+            "Punkty GPx Okręgu"
+          ],
+          "rows": [
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Koło nr 7 Warszawa Ochota (K7)",
+                "K 7/1",
+                "98"
+              ]
+            },
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Koło nr 23 Zielonka",
+                "K 23/1",
+                "98"
+              ]
+            },
+            {
+              "placing": 3,
+              "player_id": null,
+              "cells": [
+                "3",
+                "Koło nr 7 Warszawa Ochota (K7)",
+                "K 7/3",
+                "88"
+              ]
+            },
+            {
+              "placing": 4,
+              "player_id": null,
+              "cells": [
+                "4",
+                "Koło nr 7 Warszawa Ochota (K7)",
+                "K 7/2",
+                "36"
+              ]
+            },
+            {
+              "placing": 5,
+              "player_id": null,
+              "cells": [
+                "5",
+                "Koło nr 4 Praga Południe",
+                "K 4/1",
+                "35"
+              ]
+            },
+            {
+              "placing": 5,
+              "player_id": null,
+              "cells": [
+                "5",
+                "Koło nr 28 Warszawa Ursynów",
+                "K 28/1",
+                "35"
+              ]
+            },
+            {
+              "placing": 7,
+              "player_id": null,
+              "cells": [
+                "7",
+                "WTP",
+                "WTP/1 ",
+                "17"
+              ]
+            },
+            {
+              "placing": 8,
+              "player_id": null,
+              "cells": [
+                "8",
+                "Koło nr 4 Praga Południe",
+                "K 4/2",
+                "16"
+              ]
+            },
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "—",
+                "Koło nr 23 Zielonka",
+                "K 23/2",
+                "0"
+              ]
+            },
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "—",
+                "Warszawskie Tow. Pstrągowe",
+                "WTP ",
+                "0"
+              ]
+            },
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "—",
+                "Koło nr 28 Warszawa Ursynów",
+                "K 28/2",
+                "0"
+              ]
+            }
+          ],
+          "source_url": "https://ompzw.pl/files/filesfile/1/file-8009.pdf#page=2"
+        }
+      ]
+    },
+    {
+      "id": "archive-2024-okreg-mucha-gpx-final",
+      "event_date": "2024",
+      "title": "Muchowe GPx Okręgu Mazowieckiego 2024 – stan na 18.11.2024",
+      "discipline": "Mucha",
+      "scope": "district",
+      "venue": "Orzyc, San, Łupawa i Wda",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-8247.pdf",
+      "gp": false,
+      "note": "Data oznacza stan klasyfikacji, nie dzień jednych zawodów. Wyniki indywidualne zawodników Koła nr 7 i pełna tabela drużynowa. Punkty GPx Okręgu przepisano z protokołu, bez przeliczania na wagi i zmiany GPx Koła. Miejsca niepodane w protokole pozostawiono puste. Zachowano wydrukowane sumy GPx, nie sumę wszystkich liczb z poszczególnych etapów.",
+      "sections": [
+        {
+          "label": "Klasyfikacja indywidualna – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty GPx Okręgu"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Ludwiniak Jakub",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": 139,
+              "point_label": "Punkty GPx Okręgu",
+              "note": "",
+              "cells": [
+                "1",
+                "Jakub Ludwiniak",
+                "139"
+              ]
+            },
+            {
+              "first_name": "Uladzimir",
+              "last_name": "Leuchyk",
+              "source": "Leuchyk Uladzimir",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": 135,
+              "point_label": "Punkty GPx Okręgu",
+              "note": "",
+              "cells": [
+                "3",
+                "Uladzimir Leuchyk",
+                "135"
+              ]
+            },
+            {
+              "first_name": "Przemysław",
+              "last_name": "Bednarski",
+              "source": "Bednarski Przemysław",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": null,
+              "points": 80,
+              "point_label": "Punkty GPx Okręgu",
+              "note": "",
+              "cells": [
+                "4",
+                "Przemysław Bednarski",
+                "80"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Krawiecki Marek",
+              "round_key": "overall",
+              "placing": 6,
+              "weight_g": null,
+              "points": 72,
+              "point_label": "Punkty GPx Okręgu",
+              "note": "",
+              "cells": [
+                "6",
+                "Marek Krawiecki",
+                "72"
+              ]
+            },
+            {
+              "first_name": "Mieszko",
+              "last_name": "Łabędziewski",
+              "source": "Łabędziewski Mieszko",
+              "round_key": "overall",
+              "placing": 11,
+              "weight_g": null,
+              "points": 65,
+              "point_label": "Punkty GPx Okręgu",
+              "note": "",
+              "cells": [
+                "11",
+                "Mieszko Łabędziewski",
+                "65"
+              ]
+            },
+            {
+              "first_name": "Andrei",
+              "last_name": "Anpilau",
+              "source": "Andrei Anppilau",
+              "round_key": "overall",
+              "placing": 12,
+              "weight_g": null,
+              "points": 60,
+              "point_label": "Punkty GPx Okręgu",
+              "note": "",
+              "cells": [
+                "12",
+                "Andrei Anpilau",
+                "60"
+              ]
+            },
+            {
+              "first_name": "Leszek",
+              "last_name": "Mularczyk",
+              "source": "Mularczyk Leszek",
+              "round_key": "overall",
+              "placing": 14,
+              "weight_g": null,
+              "points": 52,
+              "point_label": "Punkty GPx Okręgu",
+              "note": "",
+              "cells": [
+                "14",
+                "Leszek Mularczyk",
+                "52"
+              ]
+            },
+            {
+              "first_name": "Robert",
+              "last_name": "Mularczyk",
+              "source": "Mularczyk Robert",
+              "round_key": "overall",
+              "placing": 16,
+              "weight_g": null,
+              "points": 39,
+              "point_label": "Punkty GPx Okręgu",
+              "note": "",
+              "cells": [
+                "16",
+                "Robert Mularczyk",
+                "39"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Ołubiec",
+              "source": "OŁUBIEC Andrzej",
+              "round_key": "overall",
+              "placing": 19,
+              "weight_g": null,
+              "points": 32,
+              "point_label": "Punkty GPx Okręgu",
+              "note": "",
+              "cells": [
+                "19",
+                "Andrzej Ołubiec",
+                "32"
+              ]
+            },
+            {
+              "first_name": "Jarosław",
+              "last_name": "Wierzbowski",
+              "source": "Wierzbowski Jarosław",
+              "round_key": "overall",
+              "placing": 20,
+              "weight_g": null,
+              "points": 29,
+              "point_label": "Punkty GPx Okręgu",
+              "note": "",
+              "cells": [
+                "20",
+                "Jarosław Wierzbowski",
+                "29"
+              ]
+            },
+            {
+              "first_name": "Sławomir",
+              "last_name": "Tomiak",
+              "source": "Tomiak Sławomir",
+              "round_key": "overall",
+              "placing": 21,
+              "weight_g": null,
+              "points": 19,
+              "point_label": "Punkty GPx Okręgu",
+              "note": "",
+              "cells": [
+                "21",
+                "Sławomir Tomiak",
+                "19"
+              ]
+            }
+          ]
+        }
+      ],
+      "open_sections": [
+        {
+          "label": "Pełna klasyfikacja drużynowa – wyróżnione drużyny Koła 7",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Kod",
+            "Punkty GPx Okręgu"
+          ],
+          "rows": [
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Koło nr 7 Warszawa Ochota (K7)",
+                "K 7/3",
+                "160"
+              ]
+            },
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Koło nr 7 Warszawa Ochota (K7)",
+                "K 7/1",
+                "157"
+              ]
+            },
+            {
+              "placing": 3,
+              "player_id": null,
+              "cells": [
+                "3",
+                "Koło nr 23 Zielonka",
+                "K 23/1",
+                "136"
+              ]
+            },
+            {
+              "placing": 4,
+              "player_id": null,
+              "cells": [
+                "4",
+                "Koło nr 7 Warszawa Ochota (K7)",
+                "K 7/2",
+                "87"
+              ]
+            },
+            {
+              "placing": 5,
+              "player_id": null,
+              "cells": [
+                "5",
+                "WTP",
+                "WTP/1 ",
+                "66"
+              ]
+            },
+            {
+              "placing": 6,
+              "player_id": null,
+              "cells": [
+                "6",
+                "Koło nr 28 Warszawa Ursynów",
+                "K 28/1",
+                "65"
+              ]
+            },
+            {
+              "placing": 7,
+              "player_id": null,
+              "cells": [
+                "7",
+                "Koło nr 4 Praga Południe",
+                "K 4/1",
+                "36"
+              ]
+            },
+            {
+              "placing": 8,
+              "player_id": null,
+              "cells": [
+                "8",
+                "Warszawskie Tow. Pstrągowe",
+                "WTP/2 ",
+                "28"
+              ]
+            },
+            {
+              "placing": 9,
+              "player_id": null,
+              "cells": [
+                "9",
+                "Koło nr 4 Praga Południe",
+                "K 4/2",
+                "16"
+              ]
+            },
+            {
+              "placing": 10,
+              "player_id": null,
+              "cells": [
+                "10",
+                "Koło nr 23 Zielonka",
+                "K 23/2",
+                "13"
+              ]
+            },
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "—",
+                "Koło nr 28 Warszawa Ursynów",
+                "K 28/2",
+                "0"
+              ]
+            }
+          ],
+          "source_url": "https://ompzw.pl/files/filesfile/1/file-8247.pdf#page=2"
+        }
+      ]
+    }
+  ]
+}
