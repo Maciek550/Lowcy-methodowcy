@@ -1,0 +1,49 @@
+name: Carp V82 build and test independently of SMALL2
+on:
+  push:
+    branches: [carp-oclock-small2]
+    paths: ['.github/workflows/carp-v82-artifact.yml', 'carp-release/v81-pinned-public.zip']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build from checksummed public V81 assets
+        run: |
+          set -euo pipefail
+          unzip -q carp-release/Carp-OCLOCK-V1.02.zip
+          unzip -q carp-release/v81-pinned-public.zip -d baseline
+          (cd baseline; sha256sum -c v81.sha256)
+          cp baseline/{app.js,index.html,sw.js,style.css,manifest.json} Carp-OCLOCK-1.02/public/
+          cp baseline/icon-v30-192.png Carp-OCLOCK-1.02/public/assets/
+          (cd Carp-OCLOCK-1.02; python ../carp-release/v82-build.py)
+          (cd Carp-OCLOCK-1.02/public; node --check app.js; node --check sw.js; sha256sum -c ../../baseline/v82.sha256)
+      - name: Test five layouts, timers and contrast mode
+        run: |
+          set -euo pipefail
+          python -m pip install -q --timeout 15 --retries 2 playwright
+          command -v google-chrome || python -m playwright install chromium
+          python -m http.server 8788 --bind 127.0.0.1 --directory Carp-OCLOCK-1.02/public >/tmp/carp-v82-test.log 2>&1 &
+          bg=$!
+          trap 'kill "$bg" 2>/dev/null || true' EXIT
+          for i in $(seq 1 15); do
+            curl -fsS http://127.0.0.1:8788/ -o /dev/null && break
+            sleep 1
+          done
+          python carp-release/v82-layout-test.py
+      - name: Package the four verified frontend files
+        run: |
+          set -euo pipefail
+          mkdir -p release/public_html
+          cp Carp-OCLOCK-1.02/public/{app.js,index.html,sw.js,style.css} release/public_html/
+          cp baseline/{v81.sha256,v82.sha256} release/
+          (cd release/public_html; sha256sum -c ../v82.sha256)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Carp-OCLOCK-V82-SMALL2-tested
+          path: release/
+          if-no-files-found: error
+          retention-days: 30
