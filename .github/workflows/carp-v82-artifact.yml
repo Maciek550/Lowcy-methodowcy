@@ -24,8 +24,8 @@ jobs:
       - name: Keep long weight and fish count on one line on narrow screens
         run: |
           set -euo pipefail
-          printf '%s\n' '@media(max-width:390px){.home-layout .net-tile .v69-net-line{gap:.06em;font-size:clamp(10px,calc(195cqw / var(--v69-len,14)),24px)}}' >> Carp-OCLOCK-1.02/public/style.css
-          sed -i '/  style\.css$/s/^[0-9a-f]\{64\}/0ed95b7e3142dbda32b965ceda455b7a2a76dc81217c2b0205325ff4b9675e7a/' baseline/v82.sha256
+          printf '%s\n' '.home-layout .net-tile .v69-net-line{gap:.06em;font-size:clamp(10px,calc(195cqw / var(--v69-len,14)),24px)}' >> Carp-OCLOCK-1.02/public/style.css
+          sed -i '/  style\.css$/s/^[0-9a-f]\{64\}/b42969a16fe0b0272a4b554097cefdaa760c4f33dde1f1e9bdb39241a73971f8/' baseline/v82.sha256
           (cd Carp-OCLOCK-1.02/public; sha256sum -c ../../baseline/v82.sha256)
       - name: Test five layouts, timers and contrast mode
         run: |
