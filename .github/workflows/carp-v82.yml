@@ -5,29 +5,22 @@ on:
     paths: ['.github/workflows/carp-v82.yml', 'carp-release/v82-build.py', 'carp-release/v82-home.css', 'carp-release/v82-layout-test.py']
 permissions:
   contents: read
-concurrency: carp-oclock-production
+concurrency:
+  group: carp-oclock-production
+  cancel-in-progress: true
 jobs:
   release:
     runs-on: ubuntu-latest
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
-      - name: Read exact live V81 frontend and prepare isolated test backend
+      - name: Prepare isolated release directory
         run: |
           set -euo pipefail
           unzip -q carp-release/Carp-OCLOCK-V1.02.zip
           mkdir production-v81
-          base=https://carp-oclock.lowcymethodowcy.smallhost.pl
-          for file in app.js index.html sw.js style.css; do
-            curl --retry 2 -fsS "$base/$file?v=81" -o "production-v81/$file"
-            cp "production-v81/$file" "Carp-OCLOCK-1.02/public/$file"
-          done
-          cd Carp-OCLOCK-1.02
-          grep -Fq "const VERSION='81'" public/app.js
-          grep -Fq "Carp O'CLOCK V81" public/index.html
-          grep -Fq "carp-minutnik-81" public/sw.js
-          (cd public && sha256sum app.js index.html sw.js style.css) > ../old.sha
-          python -m pip install -q playwright
-      - name: Fetch current API for isolated tests only
+          python -m pip install -q --timeout 15 --retries 2 playwright
+      - name: Read pinned live V81 frontend and current API over SSH
         env:
           SSHPASS: ${{ secrets.SMALL2_SSH_PASSWORD }}
         run: |
@@ -36,7 +29,17 @@ jobs:
           mkdir -p ~/.ssh
           ssh-keyscan -T 15 -t ed25519 s3.small.pl > ~/.ssh/known_hosts 2>/dev/null
           test "$(ssh-keygen -lf ~/.ssh/known_hosts -E sha256 | awk '{print $2}')" = 'SHA256:mr4Xcr1WrWoINIWGI2KwI3c/KI94+L2hL4FVeCsphh8'
-          sshpass -e scp "lowcymethodowcy@s3.small.pl:domains/carp-oclock.lowcymethodowcy.smallhost.pl/public_html/api.php" production-v81/api.php
+          remote=lowcymethodowcy@s3.small.pl:domains/carp-oclock.lowcymethodowcy.smallhost.pl/public_html
+          timeout 45 sshpass -e scp -o ConnectTimeout=15 "$remote/app.js" "$remote/index.html" "$remote/style.css" "$remote/sw.js" "$remote/api.php" "$remote/assets/icon-v30-192.png" production-v81/
+          cat > old.sha <<'SUMS'
+          75312d341a920ddb2aea128d0018f06312188a116bc1601f2569400220aa6db9  index.html
+          17288dc2a78127d7995a21cd637cac241ea1a24089bc54817b2001d6161dc16a  app.js
+          f3401bf77a1defa05e5eff48416560f73f8bf7357de68d4bae32a0a1ae4cb199  style.css
+          c324211c724b42d470e289ad0a7f430208ec248d45a7c26b187f793c66ce83b9  sw.js
+          SUMS
+          (cd production-v81 && sha256sum -c ../old.sha)
+          cp production-v81/{app.js,index.html,style.css,sw.js} Carp-OCLOCK-1.02/public/
+          cp production-v81/icon-v30-192.png Carp-OCLOCK-1.02/public/assets/
           cd Carp-OCLOCK-1.02
           python - <<'PY'
           from pathlib import Path
@@ -60,7 +63,6 @@ jobs:
           server=$!
           trap 'kill "$server" 2>/dev/null || true' EXIT
           for i in $(seq 1 20); do curl -fsS 'http://localhost:8788/api.php?a=state' >/dev/null 2>&1 && break; sleep 1; done
-          curl --retry 2 -fsS "https://carp-oclock.lowcymethodowcy.smallhost.pl/assets/icon-v30-192.png" -o public/assets/icon-v30-192.png
           python ../carp-release/v82-layout-test.py
           sed 's/V81/V82/g' ../carp-release/v81-test.py > /tmp/carp-v82-regression.py
           python /tmp/carp-v82-regression.py
@@ -108,8 +110,8 @@ jobs:
           REMOTE
           base=https://carp-oclock.lowcymethodowcy.smallhost.pl
           while read -r sum file; do
-            actual=$(curl --retry 2 -fsS "$base/$file?v=82" | sha256sum | awk '{print $1}')
+            actual=$(curl --connect-timeout 10 --max-time 25 --retry 2 -fsS "$base/$file?v=82" | sha256sum | awk '{print $1}')
             test "$actual" = "$sum"
             echo "HTTPS verified: $file"
           done < ../../new.sha
-          curl -fsS "$base/api.php?a=state" | python -c 'import json,sys; d=json.load(sys.stdin); assert d["user"] is None and d["csrf"]'
+          curl --connect-timeout 10 --max-time 25 -fsS "$base/api.php?a=state" | python -c 'import json,sys; d=json.load(sys.stdin); assert d["user"] is None and d["csrf"]'
