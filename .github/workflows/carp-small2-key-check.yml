@@ -1,0 +1,30 @@
+name: Carp SMALL2 read-only SSH key check
+on:
+  push:
+    branches: [carp-oclock-small2]
+    paths: ['.github/workflows/carp-small2-key-check.yml']
+permissions: {}
+jobs:
+  check-key:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    env:
+      CARP_SSH_KEY: ${{ secrets.SMALL2_SSH_PRIVATE_KEY || secrets.SMALL2_SSH_KEY }}
+    steps:
+      - name: Confirm alternative key can read the existing O'CLOCK frontend
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$CARP_SSH_KEY" ]]; then
+            echo "No alternative SMALL2 SSH key is configured"
+            exit 1
+          fi
+          umask 077
+          ssh_dir=$(mktemp -d)
+          trap 'rm -rf "$ssh_dir"' EXIT
+          printf '%s\n' "$CARP_SSH_KEY" | tr -d '\r' > "$ssh_dir/identity"
+          unset CARP_SSH_KEY
+          ssh-keyscan -T 10 -t ed25519 s3.small.pl > "$ssh_dir/known_hosts" 2>/dev/null
+          test "$(ssh-keygen -lf "$ssh_dir/known_hosts" -E sha256 | awk '{print $2}')" = 'SHA256:mr4Xcr1WrWoINIWGI2KwI3c/KI94+L2hL4FVeCsphh8'
+          timeout 25 ssh -i "$ssh_dir/identity" -o UserKnownHostsFile="$ssh_dir/known_hosts" -o StrictHostKeyChecking=yes -o BatchMode=yes -o IdentitiesOnly=yes -o ConnectTimeout=10 lowcymethodowcy@s3.small.pl 'test -r "$HOME/domains/carp-oclock.lowcymethodowcy.smallhost.pl/public_html/index.html"'
+          echo "Alternative SSH authentication verified"
