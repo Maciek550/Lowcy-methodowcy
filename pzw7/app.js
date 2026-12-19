@@ -282,6 +282,19 @@ async function resultsView(selected,seq){
       let roundGroup=null;
       function appendSection(label,grid,isRound){
         const section=box('result-section',heading(label,'h3'),grid);
+        if(isRound&&!grid.classList.contains('result-table-fit')){
+          const cells=[...grid.querySelectorAll('thead th')];
+          const labels=cells.map(cell=>cell.textContent);
+          if(labels.join('|')==='Miejsce|Zawodnik|Sektor / stan.|Pkt sektorowe|Waga'){
+            grid.classList.add('result-round-compact');
+            for(const [index,short] of [[2,'Sektor'],[3,'Pkt']]){
+              const cell=cells[index];
+              cell.setAttribute('aria-label',labels[index]);
+              cell.title=labels[index];
+              cell.append(n('span',short,{class:'round-short-label','aria-hidden':'true'}));
+            }
+          }
+        }
         if(isRound){
           if(!roundGroup){roundGroup=box('result-rounds');resultBody.append(roundGroup);}
           roundGroup.append(section);

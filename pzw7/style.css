@@ -253,3 +253,27 @@ main table:not(.compact-table) th{max-width:125px}
 .event-count{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;margin:8px 0 12px;color:#23483d;font-size:.875rem}
 .event-count span{background:#e8f4ec;padding:3px 8px;border-radius:6px;max-width:100%;font-weight:650}
 .profile-filter-status .event-count{margin:0}
+
+/* Five-column round protocols: data visible together without a horizontal pan. */
+.round-short-label{display:none}
+@media(max-width:600px){
+ #navigation:is(:has(button[data-view=profile]:not([hidden])),:has(button[data-view=admin]:not([hidden]))){grid-template-columns:repeat(6,minmax(0,1fr));gap:2px 4px}
+ #navigation:is(:has(button[data-view=profile]:not([hidden])),:has(button[data-view=admin]:not([hidden])))>button{grid-column:span 2}
+ #navigation:is(:has(button[data-view=profile]:not([hidden])),:has(button[data-view=admin]:not([hidden])))>button:is([data-view=points],[data-view=profile],[data-view=admin]){grid-column:span 3}
+ .result-detail:has(.result-round-compact)>.card{padding-inline:6px}
+ .result-detail .result-section:has(>.result-round-compact){width:100%}
+ .result-detail .result-round-compact .ranking-table{width:100%;table-layout:fixed;font-size:14px}
+ .result-detail .result-round-compact .ranking-table :is(th,td){padding-inline:3px}
+ .result-detail .result-round-compact th .column-label{width:auto;max-width:none;min-width:0}
+ .result-detail .result-round-compact th:nth-child(1){width:47px}
+ .result-detail .result-round-compact th:nth-child(3){width:44px;text-align:center}
+ .result-detail .result-round-compact th:nth-child(4){width:43px;text-align:center}
+ .result-detail .result-round-compact th:nth-child(5){width:64px;text-align:right}
+ .result-detail .result-round-compact th:has(.round-short-label) .column-label{display:none}
+ .result-detail .result-round-compact .round-short-label{display:block}
+ main .result-round-compact .compact-table td.rank-name{min-width:0;max-width:none;overflow-wrap:anywhere}
+ main .result-round-compact .compact-table td:nth-child(3),
+ main .result-round-compact .compact-table td:nth-child(4){text-align:center;white-space:nowrap;overflow-wrap:normal}
+ main .result-round-compact .compact-table td:nth-child(5){white-space:nowrap}
+ .result-round-compact .place-medal{min-width:24px;padding-inline:3px}
+}
