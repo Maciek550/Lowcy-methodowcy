@@ -2059,7 +2059,7 @@ function expectedArchiveProjection(e){
  if(e.id===mysliborz2022Verified.id)return {...e,...mysliborz2022Verified,completedNationalTeamProtocol:true};
  if(e.id===zegrze2026Rounds.id)return {...e,...zegrze2026Rounds,completedNationalTeamProtocol:true};
  const archiveFly=verifiedArchivedFlyCompletions.find(x=>x.id===e.id);
- if(archiveFly)return {...withVerifiedRoundPlaces({...e,...archiveFly}),completedMarineProtocol:true};
+ if(archiveFly){const projection={...e,...archiveFly,completedMarineProtocol:true};return e.id===districtFly2013Id?withVerifiedRoundPlaces(projection):projection;}
  const archiveIce=verifiedArchivedIceCompletions.find(x=>x.id===e.id);
  if(archiveIce){
   const supplemental=archiveIce.supplemental_sections??require('./archive-2024-2025-klub-mucha-spinning.json').nationalIceTeamSections[e.id];
