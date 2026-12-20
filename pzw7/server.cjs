@@ -57,6 +57,13 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY(event_id,round)
   );
+  CREATE TABLE IF NOT EXISTS pzw7_weighing_drafts (
+    event_id TEXT NOT NULL, round INTEGER NOT NULL,
+    player_id TEXT NOT NULL REFERENCES pzw7_players(id),
+    weight_g INTEGER NOT NULL CHECK(weight_g BETWEEN 0 AND 10000000),
+    FOREIGN KEY(event_id,round) REFERENCES pzw7_draw_drafts(event_id,round),
+    PRIMARY KEY(event_id,round,player_id)
+  );
   CREATE TABLE IF NOT EXISTS pzw7_gp_rules(
     year INTEGER NOT NULL, discipline TEXT NOT NULL, direction TEXT NOT NULL CHECK(direction IN('asc','desc')),
     PRIMARY KEY(year,discipline)
@@ -189,6 +196,23 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
   const organizerAvailable=e=>e.scope==='club'&&!/^(?:pzw7-)?archive-/.test(e.id)&&!['finished','cancelled'].includes(e.status);
   const drawDrafts=id=>all('SELECT * FROM pzw7_draw_drafts WHERE event_id=? ORDER BY round',id)
     .map(x=>({round:x.round,round_count:x.round_count,layout:x.layout,lineup:JSON.parse(x.lineup_json),assignments:JSON.parse(x.assignments_json),created_at:x.created_at}));
+  const weighingAllowed=e=>e.discipline.trim().toLowerCase()==='method feeder';
+  const weighingDrafts=id=>all('SELECT round,player_id,weight_g FROM pzw7_weighing_drafts WHERE event_id=? ORDER BY round,player_id',id);
+  function saveWeighingDraft(b){
+    const id=str(b.event_id,100),e=event(id);
+    if(!organizerAvailable(e)||!weighingAllowed(e)||e.status!=='closed')fail('Ważenie robocze jest dostępne w zamkniętych zawodach Method Feeder Koła.',409);
+    const round=num(b.round,1),player_id=str(b.player_id,100),weight_g=num(b.weight_g);
+    if(round>2||weight_g>10000000)fail('Nieprawidłowa tura lub waga.');
+    const draft=drawDrafts(id).find(x=>x.round===round);
+    if(!draft?.assignments.some(x=>x.player_id===player_id))fail('Zawodnik nie ma stanowiska w tej turze.',409);
+    const currentIds=drawLineup(id).map(x=>x.player_id);
+    if(JSON.stringify(draft.lineup)!==JSON.stringify(currentIds))fail('Lista startowa zmieniła się od losowania. Nie zapisano wagi.',409);
+    const old=get('SELECT weight_g FROM pzw7_weighing_drafts WHERE event_id=? AND round=? AND player_id=?',id,round,player_id)?.weight_g??null;
+    if(b.previous_weight_g!==old)fail('Ktoś zmienił ten wpis. Odśwież panel przed ponownym zapisem.',409);
+    run(`INSERT INTO pzw7_weighing_drafts VALUES(?,?,?,?)
+      ON CONFLICT(event_id,round,player_id) DO UPDATE SET weight_g=excluded.weight_g`,id,round,player_id,weight_g);
+    return {weight_g};
+  }
   const drawLineup=id=>all(`SELECT r.player_id,p.first_name,p.last_name FROM pzw7_player_registrations r
     JOIN pzw7_players p ON p.id=r.player_id WHERE r.event_id=? AND r.status='confirmed' ORDER BY r.player_id`,id);
   function drawSlots(text){
@@ -773,10 +797,11 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
         if(m==='GET'&&p==='/api/admin/event'){
           const id=str(url.searchParams.get('event'),100);
           const e=event(id);
-          return send(200,{event:e,draw_drafts:organizerAvailable(e)?drawDrafts(id):[],registrations:all('SELECT r.*,p.first_name,p.last_name FROM pzw7_player_registrations r JOIN pzw7_players p ON p.id=r.player_id WHERE event_id=? ORDER BY p.last_name',id),results:all('SELECT r.*,p.first_name,p.last_name,g.points FROM pzw7_player_results r JOIN pzw7_players p ON p.id=r.player_id LEFT JOIN pzw7_gp_points g ON g.event_id=r.event_id AND g.player_id=r.player_id WHERE r.event_id=? ORDER BY r.round_key,r.placing',id),requests:all('SELECT * FROM pzw7_signup_requests WHERE event_id=? ORDER BY created_at',id)});
+          return send(200,{event:e,draw_drafts:organizerAvailable(e)?drawDrafts(id):[],weighing_drafts:organizerAvailable(e)&&weighingAllowed(e)?weighingDrafts(id):[],registrations:all('SELECT r.*,p.first_name,p.last_name FROM pzw7_player_registrations r JOIN pzw7_players p ON p.id=r.player_id WHERE event_id=? ORDER BY p.last_name',id),results:all('SELECT r.*,p.first_name,p.last_name,g.points FROM pzw7_player_results r JOIN pzw7_players p ON p.id=r.player_id LEFT JOIN pzw7_gp_points g ON g.event_id=r.event_id AND g.player_id=r.player_id WHERE r.event_id=? ORDER BY r.round_key,r.placing',id),requests:all('SELECT * FROM pzw7_signup_requests WHERE event_id=? ORDER BY created_at',id)});
         }
         if(m==='POST'){
           const b=await body(req);
+          if(p==='/api/admin/weighing-draft')return send(200,transaction(()=>saveWeighingDraft(b)));
           if(p==='/api/admin/draw-draft/check')return send(200,prepareDraw(b,false));
           if(p==='/api/admin/draw-draft/save')return send(201,transaction(()=>prepareDraw(b,true)));
           if(p==='/api/admin/import-results/preview')return send(200,batchResults(b,false));

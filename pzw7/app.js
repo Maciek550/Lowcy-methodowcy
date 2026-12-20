@@ -562,6 +562,7 @@ function organizerDrawPanel(ed,reload){
     const details=n('details');
     details.append(n('summary','Tura '+d.round+' · '+d.assignments.length+' stanowisk (szkic)'),
       table(['Stanowisko','Zawodnik'],d.assignments.map(x=>[x.sector+'-'+x.stand,x.first_name+' '+x.last_name])));
+    if(e.status==='closed'&&e.discipline.trim().toLowerCase()==='method feeder')details.append(weighingDraftPanel(e.id,d,ed.weighing_drafts||[]));
     panel.append(details);
   }
   if(e.status!=='closed'){panel.append(info('Aby przygotować szkic, zamknij zapisy w ustawieniach zawodów.'));return panel;}
@@ -594,6 +595,27 @@ function organizerDrawPanel(ed,reload){
   const lf=field('Sektory i stanowiska',layout);lf.classList.add('wide');
   panel.append(box('formgrid',field('Liczba tur',howMany),lf),
     info('Jeden sektor na wiersz, np. A: 1–4, 6. Pomijaj wyłączone stanowiska. Szkic losuje każdą turę niezależnie.'),box('actions',check,save),review);
+  return panel;
+}
+function weighingDraftPanel(event_id,d,savedRows){
+  const values=new Map(savedRows.filter(x=>x.round===d.round).map(x=>[x.player_id,x.weight_g]));
+  const count=n('p','',{class:'muted'});
+  const refresh=()=>{count.textContent='Wpisane wagi: '+values.size+' / '+d.assignments.length+'. Zero gramów to wynik; puste pole to brak pomiaru.';};
+  refresh();
+  const panel=box('organizer-weigh',heading('Ważenie robocze · T'+d.round,'h4'),count);
+  for(const x of d.assignments){
+    const stand=x.sector+'-'+x.stand;
+    const value=input('weight_g',values.get(x.player_id)??'','number',true);
+    value.min='0';value.max='10000000';value.step='1';value.inputMode='numeric';
+    const name=box('organizer-weigh-name',n('strong',stand),n('span',x.first_name+' '+x.last_name));
+    const f=form([field('Waga w gramach',value)],'Zapisz wagę',async(b)=>{
+      const r=await api('/api/admin/weighing-draft',{event_id,round:d.round,player_id:x.player_id,
+        weight_g:b.weight_g===''?null:Number(b.weight_g),previous_weight_g:values.get(x.player_id)??null});
+      values.set(x.player_id,r.weight_g);value.value=r.weight_g;refresh();
+    });
+    f.setAttribute('aria-label','Ważenie '+stand+' · '+x.first_name+' '+x.last_name);
+    panel.append(box('organizer-weigh-row',name,f));
+  }
   return panel;
 }
 function importResultsPanel(eventId,onSaved){
