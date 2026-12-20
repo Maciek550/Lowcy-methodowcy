@@ -1,7 +1,7 @@
 'use strict';
 const http=require('node:http');
 const {DatabaseSync}=require('node:sqlite');
-const {randomBytes,randomUUID,scryptSync,timingSafeEqual,createHash}=require('node:crypto');
+const {randomBytes,randomInt,randomUUID,scryptSync,timingSafeEqual,createHash}=require('node:crypto');
 const fs=require('node:fs'),path=require('node:path');
 const {registry,eventDiscipline}=require('./player-registry.cjs');
 const archiveImport=require('./archive-import.cjs');
@@ -48,6 +48,14 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
   CREATE TABLE IF NOT EXISTS pzw7_event_scope (
     event_id TEXT PRIMARY KEY REFERENCES pzw7_player_events(id),
     scope TEXT NOT NULL CHECK(scope IN('club','district','national','international'))
+  );
+  CREATE TABLE IF NOT EXISTS pzw7_draw_drafts (
+    event_id TEXT NOT NULL REFERENCES pzw7_player_events(id),
+    round INTEGER NOT NULL CHECK(round IN(1,2)),
+    round_count INTEGER NOT NULL CHECK(round_count IN(1,2)),
+    layout TEXT NOT NULL, lineup_json TEXT NOT NULL, assignments_json TEXT NOT NULL,
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY(event_id,round)
   );
   CREATE TABLE IF NOT EXISTS pzw7_gp_rules(
     year INTEGER NOT NULL, discipline TEXT NOT NULL, direction TEXT NOT NULL CHECK(direction IN('asc','desc')),
@@ -178,6 +186,52 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
   const transaction=fn=>{db.exec('BEGIN IMMEDIATE');try{const v=fn();db.exec('COMMIT');return v}catch(e){db.exec('ROLLBACK');throw e}};
   const withScope=e=>({...e,scope:get('SELECT scope FROM pzw7_event_scope WHERE event_id=?',e.id)?.scope||inferScope(e)});
   const event=(id)=>{const e=get('SELECT e.*,m.venue,m.gp,m.source_url,m.notes FROM pzw7_player_events e LEFT JOIN pzw7_event_meta m ON m.event_id=e.id WHERE e.id=?',id);if(!e)fail('Nie znaleziono zawodów.',404);return withScope(e);};
+  const organizerAvailable=e=>e.scope==='club'&&!/^(?:pzw7-)?archive-/.test(e.id)&&!['finished','cancelled'].includes(e.status);
+  const drawDrafts=id=>all('SELECT * FROM pzw7_draw_drafts WHERE event_id=? ORDER BY round',id)
+    .map(x=>({round:x.round,round_count:x.round_count,layout:x.layout,lineup:JSON.parse(x.lineup_json),assignments:JSON.parse(x.assignments_json),created_at:x.created_at}));
+  const drawLineup=id=>all(`SELECT r.player_id,p.first_name,p.last_name FROM pzw7_player_registrations r
+    JOIN pzw7_players p ON p.id=r.player_id WHERE r.event_id=? AND r.status='confirmed' ORDER BY r.player_id`,id);
+  function drawSlots(text){
+    const labels=new Set(),slots=[];
+    for(const line of text.split(/\r?\n/).map(x=>x.trim()).filter(Boolean)){
+      const m=/^([A-Z][A-Z0-9]{0,5})\s*:\s*(.+)$/i.exec(line);
+      if(!m)fail('Wpisz każdy sektor w osobnym wierszu, np. A: 1–8.');
+      const sector=m[1].toUpperCase();
+      if(labels.has(sector))fail('Powtórzony sektor: '+sector+'.');
+      labels.add(sector);
+      const seen=new Set();
+      for(const token of m[2].split(',')){
+        const n=/^\s*([1-9]\d{0,3})(?:\s*[-–]\s*([1-9]\d{0,3}))?\s*$/.exec(token);
+        if(!n)fail('Nieprawidłowe stanowisko w sektorze '+sector+'.');
+        const lo=Number(n[1]),hi=Number(n[2]??n[1]);
+        if(hi<lo||slots.length+hi-lo+1>300)fail('Nieprawidłowy zakres lub więcej niż 300 stanowisk.');
+        for(let i=lo;i<=hi;i++){
+          if(seen.has(i))fail('Powtórzone stanowisko: '+sector+'-'+i+'.');
+          seen.add(i);slots.push({sector,stand:i});
+        }
+      }
+    }
+    return slots;
+  }
+  function prepareDraw(b,save){
+    const id=str(b.event_id,100), e=event(id);
+    if(!organizerAvailable(e)||e.status!=='closed')fail('Losowanie robocze jest dostępne w zawodach Koła po zamknięciu zapisów.',409);
+    const round=num(b.round,1),round_count=num(b.round_count,1);
+    if(round_count>2||round>round_count)fail('Wybierz jedną lub dwie tury.');
+    const layout=str(b.layout,3000),slots=drawSlots(layout),lineup=drawLineup(id),prev=drawDrafts(id);
+    if(!lineup.length||slots.length!==lineup.length)fail('Potwierdzeni: '+lineup.length+' · dostępne stanowiska: '+slots.length+'. Liczby muszą być równe.',409);
+    const ids=lineup.map(x=>x.player_id);
+    if(prev.some(x=>x.round===round))fail('Tura '+round+' ma już szkic. Nie nadpisano losowania.',409);
+    if(round===2&&!prev.some(x=>x.round===1))fail('Najpierw zapisz szkic I tury.',409);
+    if(prev.some(x=>x.layout!==layout||x.round_count!==round_count||JSON.stringify(x.lineup)!==JSON.stringify(ids)))fail('Od I tury zmieniła się lista startowa lub konfiguracja. Nie zapisano szkicu.',409);
+    const check=hash(JSON.stringify([id,round,round_count,layout,ids]));
+    if(!save)return {check,round,stand_count:slots.length,confirmed:lineup.length,sectors:[...new Set(slots.map(x=>x.sector))]};
+    if(b.check!==check)fail('Lista lub stanowiska zmieniły się od sprawdzenia. Sprawdź ponownie.',409);
+    for(let i=slots.length-1;i>0;i--){const j=randomInt(i+1);[slots[i],slots[j]]=[slots[j],slots[i]];}
+    const assignments=lineup.map((p,i)=>({...p,...slots[i]})).sort((a,b)=>a.sector.localeCompare(b.sector,'pl',{numeric:true})||a.stand-b.stand);
+    run('INSERT INTO pzw7_draw_drafts(event_id,round,round_count,layout,lineup_json,assignments_json) VALUES(?,?,?,?,?,?)',id,round,round_count,layout,JSON.stringify(ids),JSON.stringify(assignments));
+    return {ok:true,round};
+  }
   const events=()=>all('SELECT e.*,COALESCE(m.venue,\'\') venue,COALESCE(m.gp,0) gp,COALESCE(m.source_url,\'\') source_url,COALESCE(m.notes,\'\') notes FROM pzw7_player_events e LEFT JOIN pzw7_event_meta m ON m.event_id=e.id ORDER BY event_date DESC,e.id').filter(isVisibleEvent).map(withScope);
   const players=(options)=>{
     const rows=store.list(options);
@@ -718,10 +772,13 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
         if(m==='GET'&&p==='/api/admin/events')return send(200,events());
         if(m==='GET'&&p==='/api/admin/event'){
           const id=str(url.searchParams.get('event'),100);
-          return send(200,{event:event(id),registrations:all('SELECT r.*,p.first_name,p.last_name FROM pzw7_player_registrations r JOIN pzw7_players p ON p.id=r.player_id WHERE event_id=? ORDER BY p.last_name',id),results:all('SELECT r.*,p.first_name,p.last_name,g.points FROM pzw7_player_results r JOIN pzw7_players p ON p.id=r.player_id LEFT JOIN pzw7_gp_points g ON g.event_id=r.event_id AND g.player_id=r.player_id WHERE r.event_id=? ORDER BY r.round_key,r.placing',id),requests:all('SELECT * FROM pzw7_signup_requests WHERE event_id=? ORDER BY created_at',id)});
+          const e=event(id);
+          return send(200,{event:e,draw_drafts:organizerAvailable(e)?drawDrafts(id):[],registrations:all('SELECT r.*,p.first_name,p.last_name FROM pzw7_player_registrations r JOIN pzw7_players p ON p.id=r.player_id WHERE event_id=? ORDER BY p.last_name',id),results:all('SELECT r.*,p.first_name,p.last_name,g.points FROM pzw7_player_results r JOIN pzw7_players p ON p.id=r.player_id LEFT JOIN pzw7_gp_points g ON g.event_id=r.event_id AND g.player_id=r.player_id WHERE r.event_id=? ORDER BY r.round_key,r.placing',id),requests:all('SELECT * FROM pzw7_signup_requests WHERE event_id=? ORDER BY created_at',id)});
         }
         if(m==='POST'){
           const b=await body(req);
+          if(p==='/api/admin/draw-draft/check')return send(200,prepareDraw(b,false));
+          if(p==='/api/admin/draw-draft/save')return send(201,transaction(()=>prepareDraw(b,true)));
           if(p==='/api/admin/import-results/preview')return send(200,batchResults(b,false));
           if(p==='/api/admin/import-results/commit')return send(200,transaction(()=>batchResults(b,true)));
           if(p==='/api/admin/players')return send(201,store.addPlayer({first_name:str(b.first_name,80),last_name:str(b.last_name,100)}));

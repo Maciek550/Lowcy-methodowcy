@@ -277,3 +277,13 @@ main table:not(.compact-table) th{max-width:125px}
  main .result-round-compact .compact-table td:nth-child(5){white-space:nowrap}
  .result-round-compact .place-medal{min-width:24px;padding-inline:3px}
 }
+
+/* Private competition organizer: keep the counters and action row compact on phones. */
+.organizer-status{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0}
+.organizer-stat{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;padding:8px;background:#f4f8f4;font-size:.85rem}
+.organizer-stat strong{font-size:1.05rem}
+.organizer-draw textarea{resize:vertical}
+.organizer-draw details{border-top:1px solid var(--line);padding:.6rem 0}
+.organizer-draw summary{font-weight:650;cursor:pointer}
+.organizer-draw [role=status]:empty{display:none}
+@media(max-width:600px){.organizer-status{grid-template-columns:repeat(2,minmax(0,1fr))}}

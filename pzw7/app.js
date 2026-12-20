@@ -550,6 +550,52 @@ function parseImportRows(raw){
   return lines.slice(1).map((line,i)=>{const a=parse(line);if(a.length!==5)throw Error('Wiersz '+(i+2)+': oczekiwano 5 kolumn.');
     return {first_name:a[0],last_name:a[1],round_key:a[2],placing:integer(a[3],1,i+2),weight_g:integer(a[4],0,i+2)};});
 }
+function organizerDrawPanel(ed,reload){
+  const e=ed.event, drafts=ed.draw_drafts||[],first=drafts[0];
+  const count=status=>ed.registrations.filter(r=>r.status===status).length;
+  const confirmed=count('confirmed');
+  const panel=box('card organizer-draw',heading('Losowanie stanowisk','h3'),
+    info('Szkice są widoczne tylko w administracji. Nie zmieniają zapisów, wyników ani GPx.'),
+    box('organizer-status',...[[confirmed,'Potwierdzeni'],[count('pending'),'Oczekujący'],
+      [count('reserve'),'Rezerwa'],[drafts.length,'Zapisane tury']].map(([value,label])=>box('organizer-stat',n('strong',value),n('span',label)))));
+  for(const d of drafts){
+    const details=n('details');
+    details.append(n('summary','Tura '+d.round+' · '+d.assignments.length+' stanowisk (szkic)'),
+      table(['Stanowisko','Zawodnik'],d.assignments.map(x=>[x.sector+'-'+x.stand,x.first_name+' '+x.last_name])));
+    panel.append(details);
+  }
+  if(e.status!=='closed'){panel.append(info('Aby przygotować szkic, zamknij zapisy w ustawieniach zawodów.'));return panel;}
+  if(first&&drafts.length===first.round_count){panel.append(info('Wszystkie tury mają szkic. Ten widok niczego nie publikuje.'));return panel;}
+  const round=drafts.length+1, howMany=select('round_count',[[1,'Jedna tura'],[2,'Dwie tury']],String(first?.round_count??1));
+  const layout=n('textarea',null,{name:'layout',rows:'3',maxlength:'3000',placeholder:'A: 1–8\nB: 9–16'});
+  layout.value=first?.layout??'';
+  howMany.disabled=Boolean(first);
+  layout.readOnly=Boolean(first);
+  const review=n('p','',{role:'status'});
+  const check=button('Sprawdź przed losowaniem',async()=>{
+    ready=null;save.disabled=true;const observed=getInput();check.disabled=true;review.textContent='Sprawdzam…';review.className='muted';
+    try{
+      const result=await api('/api/admin/draw-draft/check',observed);
+      if(JSON.stringify(observed)!==JSON.stringify(getInput()))return;
+      ready={...observed,check:result.check};review.textContent='Gotowe: '+result.confirmed+' zawodników / '+result.stand_count+' stanowisk · sektory: '+result.sectors.join(', ')+'.';review.className='ok';save.disabled=false;
+    }catch(error){review.textContent=error.message;review.className='error';}
+    finally{check.disabled=false;}
+  });
+  const save=button('Zapisz szkic T'+round,async()=>{
+    if(!ready||!confirm('Zapisać robocze losowanie T'+round+'? Nie zostanie opublikowane.'))return;
+    const candidate=ready;save.disabled=true;check.disabled=true;ready=null;
+    try{await api('/api/admin/draw-draft/save',candidate);await reload('organizer');}
+    catch(error){review.textContent=error.message;review.className='error';check.disabled=false;}
+  },true);
+  const getInput=()=>({event_id:e.id,round,round_count:Number(howMany.value),layout:layout.value});
+  let ready=null;save.disabled=true;
+  const invalidate=()=>{ready=null;save.disabled=true;review.textContent='';};
+  layout.addEventListener('input',invalidate);howMany.addEventListener('change',invalidate);
+  const lf=field('Sektory i stanowiska',layout);lf.classList.add('wide');
+  panel.append(box('formgrid',field('Liczba tur',howMany),lf),
+    info('Jeden sektor na wiersz, np. A: 1–4, 6. Pomijaj wyłączone stanowiska. Szkic losuje każdą turę niezależnie.'),box('actions',check,save),review);
+  return panel;
+}
 function importResultsPanel(eventId,onSaved){
   const area=n('textarea',null,{rows:'7',placeholder:'first_name;last_name;round_key;placing;weight_g','aria-label':'Dane wyników CSV'});
   const file=n('input',null,{type:'file',accept:'.csv,.tsv,.txt,text/csv,text/tab-separated-values,text/plain','aria-label':'Plik wyników CSV'});
@@ -634,9 +680,10 @@ async function adminView(tab,seq,eventId){
       const fields=[field('Nazwa zawodów',input('title',e.title,'text',true)),field('Data',input('event_date',e.event_date,/^\d{4}$/.test(e.event_date||'')?'text':'date',true)),field('Dyscyplina',input('discipline',e.discipline,'text',true)),field('Łowisko',input('venue',e.venue)),field('Poziom zawodów',select('scope',eventScopes,e.scope||'club')),field('Status',select('status',Object.entries(statuses).filter(([k])=>['planned','open','closed','finished','cancelled'].includes(k)),e.status||'planned')),checkbox('gp','Zaliczane do Grand Prix Koła',!!e.gp),field('Źródło historycznych wyników',input('source_url',e.source_url,'url')),field('Informacje',input('notes',e.notes))];
       content.replaceChildren(box('card',heading(id?'Edycja zawodów':'Nowe zawody','h3'),form(fields,'Zapisz zawody',async(b,f)=>{const r=await api('/api/admin/event',{...b,id:id||undefined,gp:f.elements.gp.checked});await render('admin',{tab:'events',event:r.id})})));
       if(!id)return;
-      const reload=()=>edit(id);
+      const reload=async focus=>{await edit(id);if(focus==='organizer'){const p=content.querySelector('.organizer-draw');if(p){p.tabIndex=-1;p.focus();}}};
       const regStatus=select('status',[['confirmed','Potwierdzony'],['pending','Oczekuje'],['reserve','Rezerwa'],['withdrawn','Wycofany']]);
       content.append(box('card',heading('Lista startowa i zapisy','h3'),table(['Zawodnik','Status'],ed.registrations.map(r=>[r.first_name+' '+r.last_name,label(r.status)])),form([field('Zawodnik',playerSelect(roster)),field('Status',regStatus)],'Zapisz / aktualizuj',async b=>{await api('/api/admin/registration',{...b,event_id:id});await reload()})));
+      if(e.scope==='club'&&!/^(?:pzw7-)?archive-/.test(e.id)&&!['finished','cancelled'].includes(e.status))content.append(organizerDrawPanel(ed,reload));
       const req=box('card',heading('Zgłoszenia bez logowania','h3'));
       for(const r of ed.requests){const c=box('card',heading(r.name,'h4'),info(r.contact+' · '+label(r.status)));if(r.status==='pending'){c.append(form([field('Przypisz do istniejącego zawodnika',playerSelect(roster))],'Potwierdź',async b=>{await api('/api/admin/request',{request_id:r.id,player_id:b.player_id});await reload()}),button('Odrzuć',async()=>{if(confirm('Odrzucić to zgłoszenie?')){try{await api('/api/admin/request',{request_id:r.id,reject:true});await reload()}catch(e){alert(e.message)}}}))}req.append(c)}
       if(!ed.requests.length)req.append(empty('Brak zgłoszeń.'));content.append(req);
