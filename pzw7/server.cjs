@@ -215,9 +215,17 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
   }
   const drawLineup=id=>all(`SELECT r.player_id,p.first_name,p.last_name FROM pzw7_player_registrations r
     JOIN pzw7_players p ON p.id=r.player_id WHERE r.event_id=? AND r.status='confirmed' ORDER BY r.player_id`,id);
-  function drawSlots(text){
-    const labels=new Set(),slots=[];
+  function drawSlots(text,twoRounds){
+    const labels=new Set(),numbers=new Set(),banks=new Set(),slots=[];
+    let bank=null;
     for(const line of text.split(/\r?\n/).map(x=>x.trim()).filter(Boolean)){
+      const header=/^Brzeg\s+([12])\s*:?$/i.exec(line);
+      if(header){
+        bank=Number(header[1]);
+        if(banks.has(bank))fail('Powtórzony nagłówek: Brzeg '+bank+'.');
+        banks.add(bank);continue;
+      }
+      if(twoRounds&&bank===null)fail('Przy dwóch turach dodaj nagłówek „Brzeg 1” nad sektorami, a przy drugim brzegu „Brzeg 2”.',409);
       const m=/^([A-Z][A-Z0-9]{0,5})\s*:\s*(.+)$/i.exec(line);
       if(!m)fail('Wpisz każdy sektor w osobnym wierszu, np. A: 1–8.');
       const sector=m[1].toUpperCase();
@@ -231,28 +239,77 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
         if(hi<lo||slots.length+hi-lo+1>300)fail('Nieprawidłowy zakres lub więcej niż 300 stanowisk.');
         for(let i=lo;i<=hi;i++){
           if(seen.has(i))fail('Powtórzone stanowisko: '+sector+'-'+i+'.');
-          seen.add(i);slots.push({sector,stand:i});
+          if(twoRounds&&numbers.has(i))fail('Przy dwóch turach numer stanowiska nie może się powtarzać: '+i+'.');
+          seen.add(i);numbers.add(i);slots.push({sector,stand:i,bank});
         }
       }
     }
+    if([...banks].some(b=>!slots.some(x=>x.bank===b)))fail('Pod każdym nagłówkiem brzegu wpisz przynajmniej jeden sektor.');
+    if(twoRounds&&!banks.has(1))fail('Zacznij od „Brzeg 1”.',409);
     return slots;
+  }
+  function shuffled(list){
+    const out=list.slice();
+    for(let i=out.length-1;i>0;i--){const j=randomInt(i+1);[out[i],out[j]]=[out[j],out[i]];}
+    return out;
+  }
+  // Match the Łowcy Methodowcy rule on each physical bank. Halves and edges
+  // are based on active positions; minimum displacement uses the stand numbers.
+  function roundTwoMap(slots,randomize){
+    const order=list=>randomize?shuffled(list):list;
+    const result=new Map();
+    for(const bank of [1,2]){
+      const group=slots.filter(s=>s.bank===bank).sort((a,b)=>a.stand-b.stand);
+      const n=group.length;
+      if(!n)continue;
+      const middle=Math.ceil(n/2);
+      const candidates=group.map((origin,i)=>{
+        const pos=i+1;
+        const lo=n%2===0?(pos<=middle?middle+1:1):
+          bank===1?(pos<=middle?middle:1):(pos<middle?middle+1:1);
+        const hi=n%2===0?(pos<=middle?n:middle):
+          bank===1?(pos<=middle?n:middle-1):(pos<middle?n:middle);
+        return order(group.filter((s,j)=>j+1>=lo&&j+1<=hi&&Math.abs(s.stand-origin.stand)>=2&&
+          !((i===0||i===n-1)&&(j===0||j===n-1))));
+      });
+      const byTarget=new Map();
+      function assign(i,seen){
+        for(const target of candidates[i]){
+          if(seen.has(target.stand))continue;
+          seen.add(target.stand);
+          if(!byTarget.has(target.stand)||assign(byTarget.get(target.stand),seen)){
+            byTarget.set(target.stand,i);return true;
+          }
+        }
+        return false;
+      }
+      const indices=order(group.map((_,i)=>i)).sort((a,b)=>candidates[a].length-candidates[b].length);
+      if(indices.some(i=>!assign(i,new Set())))fail('Brzeg '+bank+': nie da się zamienić wszystkich stanowisk według zasad II tury. Sprawdź liczbę i numery czynnych stanowisk oraz skrajne miejsca.',409);
+      for(const target of group)result.set(group[byTarget.get(target.stand)].stand,target);
+    }
+    return result;
   }
   function prepareDraw(b,save){
     const id=str(b.event_id,100), e=event(id);
     if(!organizerAvailable(e)||e.status!=='closed')fail('Losowanie robocze jest dostępne w zawodach Koła po zamknięciu zapisów.',409);
     const round=num(b.round,1),round_count=num(b.round_count,1);
     if(round_count>2||round>round_count)fail('Wybierz jedną lub dwie tury.');
-    const layout=str(b.layout,3000),slots=drawSlots(layout),lineup=drawLineup(id),prev=drawDrafts(id);
+    const layout=str(b.layout,3000),slots=drawSlots(layout,round_count===2),lineup=drawLineup(id),prev=drawDrafts(id);
     if(!lineup.length||slots.length!==lineup.length)fail('Potwierdzeni: '+lineup.length+' · dostępne stanowiska: '+slots.length+'. Liczby muszą być równe.',409);
     const ids=lineup.map(x=>x.player_id);
     if(prev.some(x=>x.round===round))fail('Tura '+round+' ma już szkic. Nie nadpisano losowania.',409);
     if(round===2&&!prev.some(x=>x.round===1))fail('Najpierw zapisz szkic I tury.',409);
     if(prev.some(x=>x.layout!==layout||x.round_count!==round_count||JSON.stringify(x.lineup)!==JSON.stringify(ids)))fail('Od I tury zmieniła się lista startowa lub konfiguracja. Nie zapisano szkicu.',409);
-    const check=hash(JSON.stringify([id,round,round_count,layout,ids]));
+    const rotate=round_count===2?roundTwoMap(slots,save&&round===2):null;
+    const first=prev.find(x=>x.round===1);
+    const prior=new Map(first?.assignments.map(s=>[s.player_id,s.stand])||[]);
+    if(round===2&&(prior.size!==ids.length||new Set(prior.values()).size!==ids.length||ids.some(x=>!rotate.has(prior.get(x)))))
+      fail('Szkic I tury nie pasuje do układu brzegów. Nie zapisano II tury.',409);
+    const check=hash(JSON.stringify(['lowcy-rotation',id,round,round_count,layout,ids]));
     if(!save)return {check,round,stand_count:slots.length,confirmed:lineup.length,sectors:[...new Set(slots.map(x=>x.sector))]};
     if(b.check!==check)fail('Lista lub stanowiska zmieniły się od sprawdzenia. Sprawdź ponownie.',409);
-    for(let i=slots.length-1;i>0;i--){const j=randomInt(i+1);[slots[i],slots[j]]=[slots[j],slots[i]];}
-    const assignments=lineup.map((p,i)=>({...p,...slots[i]})).sort((a,b)=>a.sector.localeCompare(b.sector,'pl',{numeric:true})||a.stand-b.stand);
+    const ordered=round===1?shuffled(slots):lineup.map(p=>rotate.get(prior.get(p.player_id)));
+    const assignments=lineup.map((p,i)=>({...p,...ordered[i]})).sort((a,b)=>a.sector.localeCompare(b.sector,'pl',{numeric:true})||a.stand-b.stand);
     run('INSERT INTO pzw7_draw_drafts(event_id,round,round_count,layout,lineup_json,assignments_json) VALUES(?,?,?,?,?,?)',id,round,round_count,layout,JSON.stringify(ids),JSON.stringify(assignments));
     return {ok:true,round};
   }

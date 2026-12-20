@@ -570,6 +570,13 @@ function organizerDrawPanel(ed,reload){
   const round=drafts.length+1, howMany=select('round_count',[[1,'Jedna tura'],[2,'Dwie tury']],String(first?.round_count??1));
   const layout=n('textarea',null,{name:'layout',rows:'3',maxlength:'3000',placeholder:'A: 1–8\nB: 9–16'});
   layout.value=first?.layout??'';
+  const rules=info('');
+  const updateRules=()=>{
+    const two=howMany.value==='2';
+    layout.placeholder=two?'Brzeg 1\nA: 1–8\nBrzeg 2\nB: 9–16':'A: 1–8\nB: 9–16';
+    rules.textContent=two?'Wpisz „Brzeg 1”, a pod nim sektory. Jeśli są dwa brzegi, dodaj „Brzeg 2” i jego sektory. T2: ten sam brzeg, przeciwna połowa, co najmniej dwa numery dalej, bez przejścia ze skrajnego na skrajne.':'Wpisz jeden sektor na wiersz, np. A: 1–4, 6. Pomiń wyłączone stanowiska.';
+  };
+  updateRules();
   howMany.disabled=Boolean(first);
   layout.readOnly=Boolean(first);
   const review=n('p','',{role:'status'});
@@ -591,10 +598,10 @@ function organizerDrawPanel(ed,reload){
   const getInput=()=>({event_id:e.id,round,round_count:Number(howMany.value),layout:layout.value});
   let ready=null;save.disabled=true;
   const invalidate=()=>{ready=null;save.disabled=true;review.textContent='';};
-  layout.addEventListener('input',invalidate);howMany.addEventListener('change',invalidate);
+  layout.addEventListener('input',invalidate);howMany.addEventListener('change',()=>{invalidate();updateRules();});
   const lf=field('Sektory i stanowiska',layout);lf.classList.add('wide');
   panel.append(box('formgrid',field('Liczba tur',howMany),lf),
-    info('Jeden sektor na wiersz, np. A: 1–4, 6. Pomijaj wyłączone stanowiska. Szkic losuje każdą turę niezależnie.'),box('actions',check,save),review);
+    rules,box('actions',check,save),review);
   return panel;
 }
 function weighingDraftPanel(event_id,d,savedRows){
