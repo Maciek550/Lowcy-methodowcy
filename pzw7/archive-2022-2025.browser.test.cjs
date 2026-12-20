@@ -852,7 +852,7 @@ for(const [id,expected] of [
  const v=await get('/api/results?event='+id),t=v.sections.slice(1);
  assert.deepEqual(t.map(s=>s.rows[0].placing),expected);
  assert(t.every((s,i)=>expected[i]===null||s.headers[0]==='Miejsce w sektorze'));
- assert(t.every(s=>s.rows[0].weight_g===null));
+ assert(v.rows.filter(r=>r.round_key!=='overall').every(r=>r.weight_g===null));
 }
 assert.deepEqual(flyMp13.sections[4].rows.map(r=>[r.placing,...r.cells.slice(3)]),[[null,'2120','115,5'],[null,'1340','150'],[null,'920','146'],[47,'4380','411,5']]);
 assert(flyMp13.sections[4].rows.every(r=>r.player_id===null));
