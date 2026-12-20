@@ -26,6 +26,7 @@ const id='archive-2026-05-23-halinow-okreg-method', float='archive-2025-10-04-ko
 
  const pid=app.db.prepare("select id from pzw7_players where first_name='Maciej' and last_name='Fabisiak'").get().id;
  const otherId=app.db.prepare("select id from pzw7_players where first_name='Paweł' and last_name='Wilk'").get().id;
+ const wlf='archive-2025-08-30-national-method-feeder-eliminacje-wlf';
  const szyman='archive-2026-09-11-national-method-feeder-eliminacje';
  const float24='archive-2024-04-27-kobialka-okreg-splawik';
  const ice18='archive-2018-03-03-okreg-podlodowe';
@@ -51,6 +52,9 @@ const id='archive-2026-05-23-halinow-okreg-method', float='archive-2025-10-04-ko
   const api=await page.request.get(base+'/api/me');assert.equal(api.headers()['cache-control'],'no-store');
   const data=await api.json();assert(!('account_id' in data.profile));
   assert.equal(data.history.find(e=>e.id===szyman).scope,'national');
+  assert.deepEqual(data.history.find(e=>e.id===wlf).results.map(r=>[r.round_key,r.placing,r.placing_scope??null,r.station??null,r.weight_g,r.sector_points]),[
+    ['T1',1,'sektor','A-6',47700,1],['T2',8,'sektor','B-13',36120,8],['overall',14,null,null,83820,9]]);
+
   assert.equal(data.history.find(e=>e.id===float24).scope,'district');
   assert.equal(data.history.find(e=>e.id==='archive-2023-07-22-u-sokolow-gruntowe').scope,'club');
   for(const [id,expected] of [
@@ -88,6 +92,8 @@ const id='archive-2026-05-23-halinow-okreg-method', float='archive-2025-10-04-ko
   const april=page.locator('.card').filter({has:page.getByRole('heading',{name:/27\.04\.2024.*Kobiałka/})});
   await april.getByRole('cell',{name:'Tura 2',exact:true}).waitFor();
   async function cells(card){return card.locator('tbody tr').evaluateAll(rows=>rows.map(tr=>[...tr.cells].map(td=>td.textContent.replace(/\s+/g,' '))));}
+  const wlfCard=page.locator('[data-profile-event="'+wlf+'"]');
+  assert.deepEqual(await cells(wlfCard),[['Tura 1','1 (sektor)','A-6','1','47 700 g'],['Tura 2','8 (sektor)','B-13','8','36 120 g'],['Końcowa','14','—','1 + 8 = 9','83 820 g']]);
   assert.deepEqual(await cells(april),[['Tura 1','20 (w turze)','A1 10','4','1400 g'],['Tura 2','29 (w turze)','C2 17','5','1020 g'],['Końcowa','25','—','4 + 5 = 9','2420 g']]);
   for(const [id,p1,p2,tot] of [
    ['archive-2024-01-26-national-podlodowe','19 (w turze)','1 (w turze)','7 + 1 = 8'],

@@ -226,7 +226,7 @@ assert.equal(nationalFly2025.event.scope,'national');
 assert(nationalFly2025.rows.every(r=>r.first_name==='Jakub'&&r.last_name==='Ludwiniak'&&r.weight_g===null));
 assert.deepEqual(nationalFly2025.rows.map(r=>[r.round_key,r.placing,r.historical_points]),[['overall',95,6150],['T1',115,940],['T2',57,1120],['T3',76,4090]]);
 for(const [id,n,expected] of [
- ['archive-2025-08-30-national-method-feeder-eliminacje-wlf','Maciej Fabisiak',[['overall',14,83820,9],['T1',null,47700,1],['T2',null,36120,8]]],
+ ['archive-2025-08-30-national-method-feeder-eliminacje-wlf','Maciej Fabisiak',[['overall',14,83820,9],['T1',1,47700,1],['T2',8,36120,8]]],
  ['archive-2025-09-13-national-method-feeder-eliminacje-piechota','Przemysław Kuligowski',[['overall',1,54675,3],['T1',4,19130,2],['T2',1,35545,1]]]
 ]){
  const v=await get('/api/results?event='+id);

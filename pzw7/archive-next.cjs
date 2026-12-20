@@ -710,7 +710,24 @@ function withVerifiedDistrictFloatRoundPlaces(event,proof){
     cells:[String(placing),...r.cells.slice(0,3),String(subsectorPlace),r.cells[3]]}]};
  })};
 }
+// Official GKS final print includes the two sector places, not overall round rankings.
+const wlf2025Id='archive-2025-08-30-national-method-feeder-eliminacje-wlf';
+function withWlf2025SectorPlaces(event){
+ const assert=require('node:assert/strict');
+ assert.equal(event.sections.length,3,event.id);
+ return {...event,sections:event.sections.map((s,i)=>{
+  if(i===0)return s;
+  const [place,station,weight]=[[1,'A-6',47700],[8,'B-13',36120]][i-1];
+  assert.deepEqual(s.headers,['Miejsce w turze','Zawodnik','Stanowisko','Waga [g]','Punkty sektorowe']);
+  assert.equal(s.rows.length,1);
+  const [r]=s.rows;
+  assert.deepEqual([r.first_name,r.last_name,r.round_key,r.placing,r.weight_g,r.points,r.cells[0],r.cells[2]],
+    ['Maciej','Fabisiak','T'+i,null,weight,place,'—',station]);
+  return {...s,headers:['Miejsce w sektorze',...s.headers.slice(1)],rows:[{...r,placing:place,cells:[String(place),...r.cells.slice(1)]}]};
+ })};
+}
 function withVerifiedRoundPlaces(event){
+ if(event.id===wlf2025Id)return withWlf2025SectorPlaces(event);
  if(event.id===districtFloat2026Id)return withVerifiedDistrictFloat2026(event);
  if(districtFloatRoundProofs[event.id])return withVerifiedDistrictFloatRoundPlaces(event,districtFloatRoundProofs[event.id]);
  if(historicalSectorPlaceProofs[event.id])return withVerifiedHistoricalSectorPlaces(event,historicalSectorPlaceProofs[event.id]);
@@ -2221,7 +2238,7 @@ function apply2022to2025(db,store){
  const wladyslawowo2015status=completeMarineProtocol(db,store,a.events.find(e=>e.id===wladyslawowo2015.id),wladyslawowo2015,27);
  const darlowo2016autumnstatus=completeMarineProtocol(db,store,a.events.find(e=>e.id===darlowo2016autumn.id),darlowo2016autumn,27);
  const zegrze2018octoberstatus=completeMarineProtocol(db,store,a.events.find(e=>e.id===zegrze2018october.id),zegrze2018october,14);
- const roundPlaces=a.events.filter(e=>hasDistrictFloatRoundProof(e.id)||teamRoundPlaces[e.id]||individualRoundPlaces[e.id]||spin2012SectorPlaces[e.id]||historicalSectorPlaceProofs[e.id]).map(e=>({id:e.id,status:applyVerifiedRoundPlaces(db,e)}));
+ const roundPlaces=a.events.filter(e=>e.id===wlf2025Id||hasDistrictFloatRoundProof(e.id)||teamRoundPlaces[e.id]||individualRoundPlaces[e.id]||spin2012SectorPlaces[e.id]||historicalSectorPlaceProofs[e.id]).map(e=>({id:e.id,status:applyVerifiedRoundPlaces(db,e)}));
  const turawa2013Base=withVerifiedRoundPlaces(a.events.find(e=>e.id===turawa2013RoundOne.id));
  completeMarineProtocol(db,store,turawa2013Base,withVerifiedTurawa2013StartNumbers(turawa2013Base),3,'-verified-first-round-details-v1');
  const wisla2012=withVerifiedRoundPlaces(a.events.find(e=>e.id===wisla2012Id));
