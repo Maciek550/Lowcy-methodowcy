@@ -252,13 +252,17 @@ assert.equal(serock21Full.event.venue,'Narew – Serock');assert.equal(serock21F
 assert.deepEqual(serock21Full.sections.map(t=>t.rows.length),[18,18,18]);
 assert.deepEqual(serock21Full.rows.filter(r=>r.round_key==='overall').map(r=>r.placing),Array.from({length:18},(_,i)=>i+1));
 assert(serock21Full.rows.every(r=>r.weight_g===null&&r.point_label==='Punkty za ryby'&&Number.isFinite(r.sector_points)));
-assert(serock21Full.rows.filter(r=>r.round_key!=='overall').every(r=>r.placing===null));
+assert.equal(serock21Full.rows.filter(r=>r.round_key!=='overall'&&r.placing!=null).length,35);
+assert.deepEqual(serock21Full.rows.filter(r=>r.round_key!=='overall'&&r.placing===null).map(r=>[r.round_key,r.last_name]),[['T1','Sobczak']]);
 assert.deepEqual(serock21Full.rows.filter(r=>r.last_name==='Domagała').map(r=>[r.round_key,r.historical_points,r.sector_points]),[['overall',1780,7],['T1',1040,2],['T2',740,5]]);
-assert.deepEqual(serock21Full.rows.filter(r=>r.last_name==='Frąckiewicz').map(r=>[r.source_name,r.round_key,r.placing]),[['Fronckiewicz Jan','overall',17],['Fronckiewicz Jan','T1',null],['Fronckiewicz Jan','T2',null]]);
+assert.deepEqual(serock21Full.rows.filter(r=>r.last_name==='Frąckiewicz').map(r=>[r.source_name,r.round_key,r.placing]),[['Fronckiewicz Jan','overall',17],['Fronckiewicz Jan','T1',16],['Fronckiewicz Jan','T2',14]]);
 const feeder19=await get('/api/results?event=archive-2019-04-28-zeranski-feeder-mk');
 assert.equal(feeder19.event.gp,0);
 assert.deepEqual(feeder19.sections.map(s=>s.rows.length),[16,16,16]);
-assert(feeder19.rows.every(r=>r.placing===null&&r.point_label));
+assert(feeder19.rows.every(r=>r.point_label&&(r.round_key==='overall'?r.placing===null:r.placing===r.historical_points)));
+const serock19=await get('/api/results?event=archive-2019-05-04-serock-mk');
+assert.equal(serock19.rows.filter(r=>r.round_key!=='overall'&&r.placing!=null).length,36);
+assert.equal(serock19.rows.filter(r=>r.round_key==='T1'&&r.placing===14).length,2);
 assert.deepEqual(feeder19.rows.filter(r=>r.first_name==='Maciej'&&r.last_name==='Fabisiak').map(r=>[r.round_key,r.weight_g,r.historical_points]),[['overall',6920,3],['T1',2565,1],['T2',4355,2]]);
 for(const r of feeder19.rows.filter(r=>r.round_key==='overall')){
  const rounds=feeder19.rows.filter(x=>x.player_id===r.player_id&&x.round_key!=='overall');
@@ -1502,7 +1506,7 @@ await page.locator('select[name=year]').selectOption('2019');await page.locator(
 await page.getByRole('button',{name:feeder19.event.title,exact:true}).click();
 for(const t of feeder19.sections)await page.getByRole('heading',{name:t.label,exact:true}).waitFor();
 assert.equal(await page.locator('main tbody tr').count(),48);
-assert.equal(await page.locator('main .place-medal').count(),0);
+assert.equal(await page.locator('main .place-medal').count(),6);
 assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
 const inter13=await get('/api/results?event=archive-2013-02-16-miedzykolowe');const [clubs13,all13]=inter13.interclub_sections;assert.equal(all13.rows.length,30);assert.equal(all13.rows.filter(r=>r.player_id).length,5);assert.deepEqual(clubs13.rows.map(r=>r.cells),[["1","Nr 28 Łochów","11","10610"],["2","Nr 75 Ożarów Mazowiecki","13","9795"],["3","Nr 7 Ochota","17","8565"],["4","Nr 4 Praga PŁD","19","8390"],["5","Nr 6 Wola","20","7400"],["6","Nr 2 Żoliborz","25","5355"]]);
 for(const team of clubs13.rows){const key=team.cells[1].match(/Nr\s+(\d+)/)[1],members=all13.rows.filter(r=>r.cells[2].match(/Nr\s+(\d+)/)[1]===key);assert.equal(members.length,5);assert.equal(members.reduce((n,r)=>n+Number(r.cells[4]),0),Number(team.cells[3]));assert.equal(members.reduce((n,r)=>n+r.placing,0),Number(team.cells[2]));}
@@ -1714,7 +1718,7 @@ const serock21=await get('/api/results?event=archive-2021-05-29-serock');
 assert.deepEqual(serock21.rows.filter(r=>r.round_key==='overall').slice(0,3).map(r=>[r.first_name,r.last_name,r.placing]),[['Ernest','Domagała',1],['Waldemar','Kukuła',2],['Piotr','Kozak',3]]);
 assert(serock21.rows.every(r=>r.weight_g===null));
 const bel21=await get('/api/results?event=archive-2021-05-22-belchatow');assert.equal(bel21.rows.length,14);assert.equal(bel21.rows.filter(r=>r.placing===1).length,2);assert.equal(bel21.rows.filter(r=>r.placing===null).length,7);assert.equal(bel21.rows.find(r=>r.first_name==='Marek'&&r.last_name==='Lisowski').weight_g,31280);
-await page.goto(base);await page.getByRole('button',{name:/^Wyniki 2009-\d{4}$/}).click();await page.locator('select[name=year]').selectOption('2021');await page.locator('select[name=discipline]').selectOption('Spinning');await page.getByRole('button',{name:'Spinningowe Mistrzostwa Koła – Serock',exact:true}).click();for(const t of serock21.sections)await page.getByRole('heading',{name:t.label,exact:true}).waitFor();assert.equal(await page.locator('main tbody tr').count(),54);assert.equal(await page.locator('main .place-medal').count(),3);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.deepEqual(errors,[]);
+await page.goto(base);await page.getByRole('button',{name:/^Wyniki 2009-\d{4}$/}).click();await page.locator('select[name=year]').selectOption('2021');await page.locator('select[name=discipline]').selectOption('Spinning');await page.getByRole('button',{name:'Spinningowe Mistrzostwa Koła – Serock',exact:true}).click();for(const t of serock21.sections)await page.getByRole('heading',{name:t.label,exact:true}).waitFor();assert.equal(await page.locator('main tbody tr').count(),54);assert.equal(await page.locator('main .place-medal').count(),9);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.deepEqual(errors,[]);
 const mk10=await get('/api/results?event=archive-2010-04-25-szczesliwice-mk');assert.equal(mk10.rows.length,62);assert.deepEqual(mk10.sections.map(s=>s.rows.length),[17,6,2,14,6,2,10,3,2]);assert.equal(mk10.rows.find(r=>r.round_key==='overall'&&r.last_name==='Elert').weight_g,2950);assert.equal(mk10.rows.find(r=>r.round_key==='T1'&&r.last_name==='Elert').weight_g,1725);assert.equal(mk10.rows.find(r=>r.round_key==='T2'&&r.last_name==='Elert').weight_g,1230);assert.equal(mk10.rows.filter(r=>r.round_key==='overall').length,25);
 await page.goto(base);await page.getByRole('button',{name:/^Wyniki 2009-\d{4}$/}).click();await page.locator('select[name=year]').selectOption('2010');await page.locator('select[name=discipline]').selectOption('Spławik');await page.getByRole('button',{name:'Spławikowe Mistrzostwa Koła – Szczęśliwice (25.04 i 09.05.2010)',exact:true}).click();await page.getByRole('heading',{name:'Seniorzy – klasyfikacja końcowa',exact:true}).waitFor();assert.equal(await page.locator('main tbody tr').count(),62);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.deepEqual(errors,[]);
 const pik09=await get('/api/results?event=archive-2009-09-19-szczesliwice-piknik');assert.equal(pik09.rows.length,2);assert(pik09.rows.every(r=>r.placing===1&&r.weight_g===null));assert.equal(pik09.rows.find(r=>r.first_name==='Patrycja').historical_points,5600);assert.equal(pik09.rows.find(r=>r.first_name==='Karol').historical_points,2400);
@@ -2208,9 +2212,12 @@ const leba15=await get('/api/results?event=archive-2015-national-morskie-gpp-leb
 assert.equal(leba15.event.event_date,'2015');assert.equal(leba15.event.scope,'national');assert.equal(leba15.event.gp,0);assert(leba15.event.notes.includes('GKS podaje 16'));
 assert(leba15.event.notes.includes('marcu 2015 r. bez podania dni'));
 assert.deepEqual(leba15.sections.map(s=>s.rows.length),[6,3,5]);
-assert(leba15.sections.every(s=>s.headers[0]==='Miejsce'&&s.rows.every(r=>r.cells[0]==='—')));
+assert(leba15.sections.slice(0,2).every(s=>s.headers[0]==='Miejsce w sektorze'));
+assert.deepEqual(leba15.sections.slice(0,2).map(s=>s.rows.map(r=>r.placing)),[[3,4,5,12,13,14],[8,12,13]]);
 assert(leba15.sections[2].rows.every(r=>r.player_id===null));
-assert(leba15.rows.every(r=>r.placing===null&&r.player_id&&r.weight_g===null&&r.historical_points>0&&r.sector_points>0));
+assert(leba15.rows.every(r=>r.placing===r.sector_points&&r.player_id&&r.weight_g===null&&r.historical_points>0&&r.sector_points>0));
+const nielisz13=await get('/api/results?event=archive-2013-06-22-national-spinning-gpp-nielisz');
+assert.deepEqual(nielisz13.rows.filter(r=>r.round_key!=='overall').map(r=>[r.round_key,r.placing]),[['T1',null],['T2',6]]);
 assert.deepEqual(leba15.rows.filter(r=>r.last_name==='Szostakiewicz').map(r=>[r.round_key,r.historical_points,r.sector_points]),[['T1',279,4],['T2',53,12]]);
 const dar16early=await get('/api/results?event=archive-2016-national-morskie-gpp-puchar-darlowa');
 assert.equal(dar16early.event.event_date,'2016-03-04');assert.equal(dar16early.event.scope,'national');assert.equal(dar16early.event.gp,0);

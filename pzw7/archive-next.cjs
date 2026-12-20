@@ -726,8 +726,76 @@ function withWlf2025SectorPlaces(event){
   return {...s,headers:['Miejsce w sektorze',...s.headers.slice(1)],rows:[{...r,placing:place,cells:[String(place),...r.cells.slice(1)]}]};
  })};
 }
+// Complete Koło 7 protocols reviewed against the original photos.
+const auditedClubSectorPlaces={
+ 'archive-2019-04-28-zeranski-feeder-mk':{rows:[16,16],classified:[16,16],photo:'photo-208708.jpg'},
+ 'archive-2019-05-04-serock-mk':{rows:[27,27,3,3],classified:[16,17,0,3],photo:'photo-209450.jpg'},
+ 'archive-2021-05-29-serock':{rows:[18,18],classified:[17,18],photo:'photo-234557.jpg'}
+};
+function withAuditedClubSectorPlaces(event,proof){
+ const assert=require('node:assert/strict');
+ let k=0;
+ const sections=event.sections.map(s=>{
+  if(s.rows.every(r=>r.round_key==='overall'))return s;
+  assert.equal(s.rows.length,proof.rows[k],event.id);
+  const old=s.headers[0]==='Miejsce w turze',col=s.headers.findIndex(h=>/^(?:punkty|pkt) sektorowe$/i.test(h));
+  assert(col>=0,event.id);
+  const distributed=s.rows.map(r=>{
+   assert(r.placing===null&&/^T[12]$/.test(r.round_key)&&(!old||r.cells[0]==='—'),event.id);
+   const p=Number(r.cells[col]),hasCatch=(r.weight_g??r.points??0)>0;
+   assert(Number.isInteger(p)&&p>=1&&p<=s.rows.length,event.id);
+   return hasCatch?p:null;
+  });
+  const classified=distributed.filter(n=>n!==null).sort((a,b)=>a-b);
+  assert.equal(classified.length,proof.classified[k++],event.id);
+  // One common ranking per category/round; ties keep the printed shared rank.
+  for(const [i,n] of classified.entries())assert.equal(n,classified.indexOf(n)+1,event.id+' '+s.label+' '+i);
+  if(event.id===serock21Full.id)assert(s.rows.every(r=>r.source_ref?.endsWith('/'+proof.photo)),event.id);
+  return {...s,headers:['Miejsce w sektorze',...s.headers.slice(old?1:0)],rows:s.rows.map((r,j)=>{
+   const placing=distributed[j];return {...r,placing,cells:[placing===null?'—':String(placing),...r.cells.slice(old?1:0)]};
+  })};
+ });
+ assert.equal(k,proof.rows.length,event.id);
+ return {...event,sections};
+}
+// These season/final tables explicitly label the column as place in sector.
+const printedSectorPlaces={
+ 'archive-2013-06-22-national-spinning-gpp-nielisz':{
+  'T2|Remigiusz Tyszkiewicz':[1000,6]
+ },
+ 'archive-2015-national-morskie-gpp-leba':{
+  'T1|Piotr Nowakowski':[304,3],'T1|Bartłomiej Szostakiewicz':[279,4],
+  'T1|Piotr Kozak':[213,5],'T1|Witold Janiak':[107,12],
+  'T1|Michejasz Kujanek':[109,13],'T1|Jacek Dorant':[56,14],
+  'T2|Witold Janiak':[161,8],'T2|Bartłomiej Szostakiewicz':[53,12],
+  'T2|Jacek Dorant':[52,13]
+ }
+};
+const leba2015Id='archive-2015-national-morskie-gpp-leba';
+function withPrintedSectorPlaces(event,proof){
+ const assert=require('node:assert/strict');
+ const pending=new Map(Object.entries(proof));
+ const sections=event.sections.map(s=>{
+  if(!s.rows.some(r=>pending.has(r.round_key+'|'+r.first_name+' '+r.last_name)))return s;
+  const col=s.headers.indexOf('Punkty sektorowe');
+  assert(col>=0&&s.headers[0]==='Miejsce',event.id);
+  return {...s,headers:['Miejsce w sektorze',...s.headers.slice(1)],rows:s.rows.map(r=>{
+   const k=r.round_key+'|'+r.first_name+' '+r.last_name, p=pending.get(k);
+   assert(r.placing===null&&r.cells[0]==='—',event.id+' '+k);
+   if(!p)return r;
+   const [points,placing]=p;
+   assert(r.points===points&&Number(r.cells[col].replace(',','.'))===placing,event.id+' '+k);
+   pending.delete(k);
+   return {...r,placing,cells:[String(placing),...r.cells.slice(1)]};
+  })};
+ });
+ assert.equal(pending.size,0,event.id);
+ return {...event,sections};
+}
 function withVerifiedRoundPlaces(event){
  if(event.id===wlf2025Id)return withWlf2025SectorPlaces(event);
+ if(auditedClubSectorPlaces[event.id])return withAuditedClubSectorPlaces(event,auditedClubSectorPlaces[event.id]);
+ if(printedSectorPlaces[event.id])return withPrintedSectorPlaces(event,printedSectorPlaces[event.id]);
  if(event.id===districtFloat2026Id)return withVerifiedDistrictFloat2026(event);
  if(districtFloatRoundProofs[event.id])return withVerifiedDistrictFloatRoundPlaces(event,districtFloatRoundProofs[event.id]);
  if(historicalSectorPlaceProofs[event.id])return withVerifiedHistoricalSectorPlaces(event,historicalSectorPlaceProofs[event.id]);
@@ -780,7 +848,8 @@ function applyVerifiedRoundPlaces(db,event){
    !prior.every((x,k)=>{
     const {r,i,j}=expected[k];
     return x.section_seq===i&&x.seq===j&&x.cells_json===JSON.stringify(r.cells)&&x.first_name===r.first_name&&x.last_name===r.last_name&&
-     x.source_name===r.source&&x.source_ref===event.source_url&&x.round_key===r.round_key&&x.placing===r.placing&&x.weight_g===r.weight_g&&
+     (x.source_name===r.source||(id===serock21Full.id&&r.round_key==='overall'&&x.source_name===r.first_name+' '+r.last_name))&&
+     x.source_ref===(id===serock21Full.id?(r.source_ref??event.source_url):event.source_url)&&x.round_key===r.round_key&&x.placing===r.placing&&x.weight_g===r.weight_g&&
      x.points===r.points&&x.point_label===r.point_label&&x.note===r.note;
    })){db.exec('ROLLBACK');return 'round-places-legacy-conflict';}
   for(const [i,s] of complete.sections.entries()){
@@ -1965,7 +2034,8 @@ function expectedArchiveProjection(e){
  if(marineDarlowo){
   const {nationalIceTeamSections,legacyDistrictTeams}=require('./archive-2024-2025-klub-mucha-spinning.json');
   const supplemental=nationalIceTeamSections[e.id]??legacyDistrictTeams[e.id];
-  return withMarineSourceNote({...e,...marineDarlowo,completedMarineProtocol:true,...(supplemental?{supplemental_sections:supplemental}:{})});
+  const projection=withMarineSourceNote({...e,...marineDarlowo,completedMarineProtocol:true,...(supplemental?{supplemental_sections:supplemental}:{})});
+  return e.id===leba2015Id?withVerifiedRoundPlaces(projection):projection;
  }
  if(e.id===marine2013.id)return {...e,...verifiedMarine2013,completedMarineProtocol:true};
  if(e.id===cadre2025Id)return completedCadre2025(e);
@@ -1992,7 +2062,7 @@ function expectedArchiveProjection(e){
  if(e.id===san24Completion.id)return {...e,...san24Completion,completedMarineProtocol:true};
  if(e.id===jeruzalMarch23Completion.id)return {...e,...jeruzalMarch23Completion,completedMarineProtocol:true};
  if(e.id===grebow21Full.id)return {...e,...grebow21Full,completedMarineProtocol:true};
- if(e.id===serock21Full.id)return {...e,...serock21Full,completedMarineProtocol:true};
+ if(e.id===serock21Full.id)return {...withVerifiedRoundPlaces({...e,...serock21Full}),completedMarineProtocol:true};
  if(e.id===grebow19Full.id)return {...e,...grebow19Full,completedMarineProtocol:true};
  const fly2023=flyDistrict23Completions.find(x=>x.id===e.id);
  if(fly2023)return {...e,...fly2023,completedMarineProtocol:true,completedDistrictMucha:true,open_sections:districtSupplementalTeamProjections[e.id]};
@@ -2238,7 +2308,7 @@ function apply2022to2025(db,store){
  const wladyslawowo2015status=completeMarineProtocol(db,store,a.events.find(e=>e.id===wladyslawowo2015.id),wladyslawowo2015,27);
  const darlowo2016autumnstatus=completeMarineProtocol(db,store,a.events.find(e=>e.id===darlowo2016autumn.id),darlowo2016autumn,27);
  const zegrze2018octoberstatus=completeMarineProtocol(db,store,a.events.find(e=>e.id===zegrze2018october.id),zegrze2018october,14);
- const roundPlaces=a.events.filter(e=>e.id===wlf2025Id||hasDistrictFloatRoundProof(e.id)||teamRoundPlaces[e.id]||individualRoundPlaces[e.id]||spin2012SectorPlaces[e.id]||historicalSectorPlaceProofs[e.id]).map(e=>({id:e.id,status:applyVerifiedRoundPlaces(db,e)}));
+ const roundPlaces=a.events.filter(e=>e.id===wlf2025Id||(e.id!==serock21Full.id&&auditedClubSectorPlaces[e.id])||(e.id!==leba2015Id&&printedSectorPlaces[e.id])||hasDistrictFloatRoundProof(e.id)||teamRoundPlaces[e.id]||individualRoundPlaces[e.id]||spin2012SectorPlaces[e.id]||historicalSectorPlaceProofs[e.id]).map(e=>({id:e.id,status:applyVerifiedRoundPlaces(db,e)}));
  const turawa2013Base=withVerifiedRoundPlaces(a.events.find(e=>e.id===turawa2013RoundOne.id));
  completeMarineProtocol(db,store,turawa2013Base,withVerifiedTurawa2013StartNumbers(turawa2013Base),3,'-verified-first-round-details-v1');
  const wisla2012=withVerifiedRoundPlaces(a.events.find(e=>e.id===wisla2012Id));
@@ -2296,7 +2366,9 @@ function apply2022to2025(db,store){
  for(const e of a.events.filter(e=>verifiedNationalTeamCatchCounts[e.id]))applyGuardedFinalCounts(db,e,withVerifiedNationalTeamCatchCount(e));
  const archivedFeederStatus=verifiedArchivedFeederCompletions.map(x=>({id:x.id,status:completeMarineProtocol(db,store,a.events.find(e=>e.id===x.id),x,x.sections.reduce((sum,s)=>sum+s.rows.length,0))}));
  const nationalMethodFeeder26Status=nationalMethodFeeder26Completions.map(x=>({id:x.id,status:completeMarineProtocol(db,store,a.events.find(e=>e.id===x.id),x,x.sections.reduce((sum,s)=>sum+s.rows.length,0))}));
- const serock21FullStatus=completeMarineProtocol(db,store,a.events.find(e=>e.id===serock21Full.id),serock21Full,54);
+ const serock21Base=a.events.find(e=>e.id===serock21Full.id);
+ const serock21FullStatus=completeMarineProtocol(db,store,serock21Base,serock21Full,54);
+ if(serock21FullStatus==='installed')roundPlaces.push({id:serock21Full.id,status:applyVerifiedRoundPlaces(db,{...serock21Base,...serock21Full})});
  const grebow19FullStatus=completeMarineProtocol(db,store,a.events.find(e=>e.id===grebow19Full.id),grebow19Full,68);
  const flyDistrict23CompletionStatus=flyDistrict23Completions.map(x=>({id:x.id,status:completeMarineProtocol(db,store,a.events.find(e=>e.id===x.id),x,x.sections.reduce((sum,s)=>sum+s.rows.length,0))}));
  const marineDarlowoStatus=marineArchiveCompletions.map(x=>({id:x.id,status:completeMarineProtocol(db,store,a.events.find(e=>e.id===x.id),x,x.sections.reduce((sum,s)=>sum+s.rows.length,0))}));
@@ -2310,6 +2382,7 @@ function apply2022to2025(db,store){
   const after=withMarineSourceNote(before);
   db.prepare('UPDATE pzw7_event_meta SET venue=?,notes=? WHERE event_id=? AND source_url=? AND venue=? AND notes=?')
    .run(after.venue,after.note,id,before.source_url,before.venue,before.note);
+  if(id===leba2015Id)roundPlaces.push({id,status:applyVerifiedRoundPlaces(db,after)});
  }
  for(const id of Object.keys(clubVenueEvidence)){
   const base=a.events.find(e=>e.id===id);
