@@ -759,7 +759,23 @@ function withAuditedClubSectorPlaces(event,proof){
  return {...event,sections};
 }
 // These season/final tables explicitly label the column as place in sector.
+const districtFly2013Id='archive-2013-08-23-national-mucha-mp';
+const printedFlySectorPlaces={
+ 'archive-2012-06-23-national-mucha-puchar-romaniszyna':{
+  'T1|Leszek Mularczyk':[1600,27],'T2|Leszek Mularczyk':[1420,15],'T3|Leszek Mularczyk':[680,23.5]
+ },
+ 'archive-2012-10-06-national-mucha-jesienny-lipien-sanu':{
+  'T1|Leszek Mularczyk':[600,27]
+ },
+ 'archive-2012-08-24-national-mucha-mp-seniorow':{
+  'T1|Robert Mularczyk':[2400,30],'T2|Robert Mularczyk':[2800,26],'T3|Robert Mularczyk':[620,40]
+ },
+ [districtFly2013Id]:{
+  'T1|Leszek Mularczyk':[600,33.5],'T2|Leszek Mularczyk':[1340,40]
+ }
+};
 const printedSectorPlaces={
+ ...printedFlySectorPlaces,
  'archive-2013-06-22-national-spinning-gpp-nielisz':{
   'T2|Remigiusz Tyszkiewicz':[1000,6]
  },
@@ -778,7 +794,7 @@ function withPrintedSectorPlaces(event,proof){
  const sections=event.sections.map(s=>{
   if(!s.rows.some(r=>pending.has(r.round_key+'|'+r.first_name+' '+r.last_name)))return s;
   const col=s.headers.indexOf('Punkty sektorowe');
-  assert(col>=0&&s.headers[0]==='Miejsce',event.id);
+  assert(col>=0&&['Miejsce','Miejsce w turze'].includes(s.headers[0]),event.id);
   return {...s,headers:['Miejsce w sektorze',...s.headers.slice(1)],rows:s.rows.map(r=>{
    const k=r.round_key+'|'+r.first_name+' '+r.last_name, p=pending.get(k);
    assert(r.placing===null&&r.cells[0]==='—',event.id+' '+k);
@@ -786,16 +802,17 @@ function withPrintedSectorPlaces(event,proof){
    const [points,placing]=p;
    assert(r.points===points&&Number(r.cells[col].replace(',','.'))===placing,event.id+' '+k);
    pending.delete(k);
-   return {...r,placing,cells:[String(placing),...r.cells.slice(1)]};
+   return {...r,placing,cells:[String(placing).replace('.',','),...r.cells.slice(1)]};
   })};
  });
  assert.equal(pending.size,0,event.id);
- return {...event,sections};
+ const note=event.id===districtFly2013Id?event.note.replace(' Wyciąg z opublikowanego protokołu, bez dopisywania miejsc sektorowych, jeśli protokół podaje wyłącznie punkty.','').replace('Protokół końcowy podaje punkty w każdej turze, ale nie odrębne miejsca drużyny ani zawodnika; nie zastępowano ich punktacją sektorową.','Protokół końcowy podaje miejsca zawodnika w sektorze w I i II turze, bez klasyfikacji całej tury i bez miejsc drużyn w turach. W III turze brak punktów za ryby.') : event.note;
+ return {...event,sections,note};
 }
 function withVerifiedRoundPlaces(event){
  if(event.id===wlf2025Id)return withWlf2025SectorPlaces(event);
  if(auditedClubSectorPlaces[event.id])return withAuditedClubSectorPlaces(event,auditedClubSectorPlaces[event.id]);
- if(printedSectorPlaces[event.id])return withPrintedSectorPlaces(event,printedSectorPlaces[event.id]);
+ if(printedSectorPlaces[event.id]&&(event.id!==districtFly2013Id||event.sections[1].headers[0]==='Miejsce w turze'))return withPrintedSectorPlaces(event,printedSectorPlaces[event.id]);
  if(event.id===districtFloat2026Id)return withVerifiedDistrictFloat2026(event);
  if(districtFloatRoundProofs[event.id])return withVerifiedDistrictFloatRoundPlaces(event,districtFloatRoundProofs[event.id]);
  if(historicalSectorPlaceProofs[event.id])return withVerifiedHistoricalSectorPlaces(event,historicalSectorPlaceProofs[event.id]);
@@ -865,7 +882,7 @@ function applyVerifiedRoundPlaces(db,event){
     run('UPDATE pzw7_archive_section_rows SET cells_json=? WHERE event_id=? AND section_seq=? AND seq=?',JSON.stringify(r.cells),id,i,j);
    }
   }
-  if(hasDistrictFloatRoundProof(id))run('UPDATE pzw7_event_meta SET notes=? WHERE event_id=?',complete.note,id);
+  if(complete.note!==event.note)run('UPDATE pzw7_event_meta SET notes=? WHERE event_id=?',complete.note,id);
   run('INSERT INTO pzw7_archive_migrations(id) VALUES(?)',migration);
   db.exec('COMMIT');return 'installed';
  }catch(err){
@@ -2042,7 +2059,7 @@ function expectedArchiveProjection(e){
  if(e.id===mysliborz2022Verified.id)return {...e,...mysliborz2022Verified,completedNationalTeamProtocol:true};
  if(e.id===zegrze2026Rounds.id)return {...e,...zegrze2026Rounds,completedNationalTeamProtocol:true};
  const archiveFly=verifiedArchivedFlyCompletions.find(x=>x.id===e.id);
- if(archiveFly)return {...e,...archiveFly,completedMarineProtocol:true};
+ if(archiveFly)return {...withVerifiedRoundPlaces({...e,...archiveFly}),completedMarineProtocol:true};
  const archiveIce=verifiedArchivedIceCompletions.find(x=>x.id===e.id);
  if(archiveIce){
   const supplemental=archiveIce.supplemental_sections??require('./archive-2024-2025-klub-mucha-spinning.json').nationalIceTeamSections[e.id];
@@ -2308,7 +2325,7 @@ function apply2022to2025(db,store){
  const wladyslawowo2015status=completeMarineProtocol(db,store,a.events.find(e=>e.id===wladyslawowo2015.id),wladyslawowo2015,27);
  const darlowo2016autumnstatus=completeMarineProtocol(db,store,a.events.find(e=>e.id===darlowo2016autumn.id),darlowo2016autumn,27);
  const zegrze2018octoberstatus=completeMarineProtocol(db,store,a.events.find(e=>e.id===zegrze2018october.id),zegrze2018october,14);
- const roundPlaces=a.events.filter(e=>e.id===wlf2025Id||(e.id!==serock21Full.id&&auditedClubSectorPlaces[e.id])||(e.id!==leba2015Id&&printedSectorPlaces[e.id])||hasDistrictFloatRoundProof(e.id)||teamRoundPlaces[e.id]||individualRoundPlaces[e.id]||spin2012SectorPlaces[e.id]||historicalSectorPlaceProofs[e.id]).map(e=>({id:e.id,status:applyVerifiedRoundPlaces(db,e)}));
+ const roundPlaces=a.events.filter(e=>e.id===wlf2025Id||(e.id!==serock21Full.id&&auditedClubSectorPlaces[e.id])||(e.id!==leba2015Id&&e.id!==districtFly2013Id&&printedSectorPlaces[e.id])||hasDistrictFloatRoundProof(e.id)||teamRoundPlaces[e.id]||individualRoundPlaces[e.id]||spin2012SectorPlaces[e.id]||historicalSectorPlaceProofs[e.id]).map(e=>({id:e.id,status:applyVerifiedRoundPlaces(db,e)}));
  const turawa2013Base=withVerifiedRoundPlaces(a.events.find(e=>e.id===turawa2013RoundOne.id));
  completeMarineProtocol(db,store,turawa2013Base,withVerifiedTurawa2013StartNumbers(turawa2013Base),3,'-verified-first-round-details-v1');
  const wisla2012=withVerifiedRoundPlaces(a.events.find(e=>e.id===wisla2012Id));
@@ -2338,6 +2355,11 @@ function apply2022to2025(db,store){
  const mysliborz2022Status=completeMarineProtocol(db,store,a.events.find(e=>e.id===mysliborz2022Verified.id),mysliborz2022Verified,6);
  const zegrze2026RoundStatus=completeMarineProtocol(db,store,a.events.find(e=>e.id===zegrze2026Rounds.id),zegrze2026Rounds,8);
  const archivedFlyStatus=verifiedArchivedFlyCompletions.map(x=>({id:x.id,status:completeMarineProtocol(db,store,withVerifiedRoundPlaces(a.events.find(e=>e.id===x.id)),x,x.sections.reduce((sum,s)=>sum+s.rows.length,0))}));
+ if(archivedFlyStatus.some(x=>x.id===districtFly2013Id&&x.status==='installed')){
+  const base=a.events.find(e=>e.id===districtFly2013Id);
+  const proof=verifiedArchivedFlyCompletions.find(x=>x.id===districtFly2013Id);
+  roundPlaces.push({id:base.id,status:applyVerifiedRoundPlaces(db,{...base,...proof})});
+ }
  for(const q of Object.values(spin2019Final)){const e=a.events.find(e=>e.id===q.id);if(e)completeMarineProtocol(db,store,e,q,q.sections.reduce((n,s)=>n+s.rows.length,0),'-district-season-final-v1');}
  const archivedIceStatus=verifiedArchivedIceCompletions.map(x=>({id:x.id,status:completeMarineProtocol(db,store,withVerifiedRoundPlaces(a.events.find(e=>e.id===x.id)),x,x.sections.reduce((sum,s)=>sum+s.rows.length,0))}));
  appendIce2025Zimniewicz(db,store);

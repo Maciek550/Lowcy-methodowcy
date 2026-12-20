@@ -841,8 +841,19 @@ for(const [id,date,published,sector] of [
  if(date==='2025-07-19')assert.equal(v.sections[3].rows[0].cells[0],'NK');
 }
 const flyMp13=await get('/api/results?event=archive-2013-08-23-national-mucha-mp');
-assert.deepEqual(flyMp13.rows.map(r=>r.placing),[137,null,null,null]);
-assert(flyMp13.sections.slice(1,4).every(s=>s.headers[0]==='Miejsce w turze'&&s.rows[0].cells[0]==='—'));
+assert.deepEqual(flyMp13.rows.map(r=>r.placing),[137,33.5,40,null]);
+assert.deepEqual(flyMp13.sections.slice(1,4).map(s=>[s.headers[0],s.rows[0].cells[0]]),
+ [['Miejsce w sektorze','33,5'],['Miejsce w sektorze','40'],['Miejsce w turze','—']]);
+for(const [id,expected] of [
+ ['archive-2012-06-23-national-mucha-puchar-romaniszyna',[27,15,23.5]],
+ ['archive-2012-10-06-national-mucha-jesienny-lipien-sanu',[27,null,null]],
+ ['archive-2012-08-24-national-mucha-mp-seniorow',[30,26,40]]
+]){
+ const v=await get('/api/results?event='+id),t=v.sections.slice(1);
+ assert.deepEqual(t.map(s=>s.rows[0].placing),expected);
+ assert(t.every((s,i)=>expected[i]===null||s.headers[0]==='Miejsce w sektorze'));
+ assert(t.every(s=>s.rows[0].weight_g===null));
+}
 assert.deepEqual(flyMp13.sections[4].rows.map(r=>[r.placing,...r.cells.slice(3)]),[[null,'2120','115,5'],[null,'1340','150'],[null,'920','146'],[47,'4380','411,5']]);
 assert(flyMp13.sections[4].rows.every(r=>r.player_id===null));
 const flyLegacy13=await get('/api/results?event=archive-2013-national-mucha-gpp-dwuletnia-2012-2013');
