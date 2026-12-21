@@ -453,7 +453,7 @@ const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
     for(const [i,kind] of ['Zebranie','Wydarzenie','Zarybienie'].entries()){
       if(i)await calendarAdmin.locator('#brand-home').click();
       await addCalendar.click();
-      const picker=calendarAdmin.getByLabel('Rodzaj',{exact:true});
+      const picker=calendarAdmin.getByRole('combobox',{name:'Rodzaj',exact:true});
       await picker.waitFor();
       assert.deepEqual(await picker.locator('option').allTextContents(),['Zawody wędkarskie','Zebranie','Wydarzenie','Zarybienie']);
       await picker.selectOption(kind);
