@@ -811,7 +811,9 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
         createSession(res,'player',acc.id);return send(200,{role:'player'});
       }
       if(m==='POST'&&p==='/api/logout'){await body(req);if(s)run('DELETE FROM pzw7_sessions WHERE token_hash=?',s.token_hash);res.setHeader('Set-Cookie',cookie('',0));return send(200,{ok:true});}
-      if(m==='GET'&&p==='/api/events')return send(200,events());
+      if(m==='GET'&&p==='/api/events')return send(200,events().map(e=>
+        e.status==='finished'&&memorialCards.get(e.id)?.url===e.source_url
+          ?{...e,result_alias:'Memoriał Michejasza Kujanka'}:e));
       if(m==='GET'&&p==='/api/results')return send(200,publicResult(str(url.searchParams.get('event'),100)));
       if(m==='GET'&&p==='/api/gp-seasons')return send(200,historical.seasons(db));
       if(m==='GET'&&p==='/api/gp')return send(200,gp(num(Number(url.searchParams.get('year')),1900),str(url.searchParams.get('discipline'),100)));

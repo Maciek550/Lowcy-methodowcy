@@ -411,7 +411,7 @@ function resultsList(){
   search.placeholder='Np. Puchar Wisły';
   f.ui.classList.add('result-filters');
   f.ui.append(field('Łowisko',venue),field('Szukaj po nazwie zawodów',search));
-  const searchable=new Map(rows.map(e=>[e.id,{title:searchCompetition(e.title),venue:venueKey(e.venue)}]));
+  const searchable=new Map(rows.map(e=>[e.id,{title:searchCompetition(e.result_alias?[e.title,e.result_alias,e.event_date.slice(0,4)].join(' '):e.title),venue:venueKey(e.venue)}]));
   const count=countStatus(),content=box('grid'),list=box('result-list',heading('Wyniki '+archiveYears()),f.ui,count,content);
   main.append(list);
   function open(id){saveRoute({returnFocus:id,scroll:window.scrollY});render('results',{event:id})}
@@ -433,7 +433,9 @@ function resultsList(){
       titleButton.className='result-title';title.replaceChildren(titleButton);
       const meta=n('p',null,{class:'muted'});
       meta.append(n('strong',card.when,{class:'result-card-date'}),document.createTextNode(' · '+e.discipline));
-      return box('card event',title,meta,openButton);
+      const extra=e.result_alias&&!searchCompetition(e.title).includes(searchCompetition(e.result_alias))
+        ?n('p','Także: '+e.result_alias,{class:'muted'}):null;
+      return box('card event',title,meta,...(extra?[extra]:[]),openButton);
     }):[empty('Brak wyników w tym zakresie.')]));
   }
   f.y.onchange=f.d.onchange=f.scope.onchange=venue.onchange=update;

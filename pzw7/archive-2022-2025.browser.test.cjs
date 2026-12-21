@@ -1023,6 +1023,14 @@ for(const [id,expected] of checkedDates){
  assert(await card.locator('strong.result-card-date').evaluate(el=>Number(getComputedStyle(el).fontWeight)>=700),id);
 }
 await page.locator('select[name=year]').selectOption('');
+const memorialSearch=page.getByRole('searchbox',{name:'Szukaj po nazwie zawodów'});
+await memorialSearch.fill('mem');
+assert.deepEqual((await page.locator('[data-result-id]').evaluateAll(nodes=>nodes.map(node=>node.dataset.resultId))).sort(),memorialCases.map(([id])=>id).sort());
+assert.equal(await page.getByText('Także: Memoriał Michejasza Kujanka',{exact:true}).count(),3);
+await memorialSearch.fill('memorial kujanka 2022');
+assert.equal(await page.locator('[data-result-id]').count(),1);
+assert.equal(await page.locator('[data-result-id]').getAttribute('data-result-id'),memorialCases[0][0]);
+await memorialSearch.fill('');
 await page.locator('select[name=discipline]').selectOption('Pstrągi');
 await page.locator('select[name=discipline]').selectOption('');
 await page.locator('select[name=scope]').selectOption('international');
