@@ -47,7 +47,7 @@ function memorialTable(first,second,{size,winner}){
     if(!prev||prev.points!==s.points||prev.grams!==s.grams)placing=i+1;
     return {player_id:s.id,placing,cells:[String(placing),s.name,String(s.first),String(s.second),String(s.points),String(s.grams)]};
   });
-  return {label:'Memoriał Michejasza Kujanka – klasyfikacja po dwóch turach',headers:['Miejsce','Zawodnik','I tura','II tura','Suma pkt','Waga [g]'],rows};
+  return {memorial_summary:true,label:'Memoriał Michejasza Kujanka – klasyfikacja po dwóch turach',headers:['Miejsce','Zawodnik','I tura','II tura','Suma pkt','Waga [g]'],rows};
 }
 function inferScope(e){
   const id=String(e.id||''),title=String(e.title||'');

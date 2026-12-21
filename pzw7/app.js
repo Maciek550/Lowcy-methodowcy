@@ -319,7 +319,8 @@ async function resultDetail(id,seq){
             }
           }
         }
-        if(r.event.id==='archive-2011-06-18-zegrze-okreg-spinning'||r.fit_result_tables||r.club7_rows){
+        if(t.memorial_summary)grid.classList.add('result-memorial-summary');
+        else if(r.event.id==='archive-2011-06-18-zegrze-okreg-spinning'||r.fit_result_tables||r.club7_rows){
           grid.classList.add('result-table-fit');
           if(r.district_team_rounds||r.fit_compact_tables)grid.classList.add('result-table-fit-team');
           grid.querySelector('table')?.setAttribute('role','table');

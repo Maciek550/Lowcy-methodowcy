@@ -982,13 +982,18 @@ const iceDsq=iceBrajnikiMO.rows.find(r=>r.last_name==='Łuzdowski'&&r.round_key=
 assert.equal(iceDsq.placing,null);assert.equal(iceDsq.weight_g,null);assert.equal(iceDsq.historical_points,40);
 for(const c of source.classifications){const v=await get('/api/gp?year='+c.year+'&discipline='+encodeURIComponent(c.discipline)),t=v.archive.find(x=>x.id===c.id);assert(t,c.id);assert.deepEqual(t.rows.map(x=>x.cells),c.rows.map(x=>x.cells));assert(t.rows.every(x=>Object.hasOwn(x,'placing')));}
 browser=await chromium.launch();const page=await browser.newPage({viewport:{width:390,height:844}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
-for(const [id,count,podium] of memorialCases){
- await page.goto(base+'/?wyniki='+id);
- const section=page.locator('.result-section').filter({has:page.getByRole('heading',{name:memorialLabel,exact:true})});
- await section.waitFor();
- assert.equal(await section.locator('tbody tr').count(),count,id);
- assert((await section.locator('tbody tr').first().textContent()).includes(podium[0][1]),id);
+for(const width of [320,390,1440]){
+ await page.setViewportSize({width,height:844});
+ for(const [id,count,podium] of memorialCases){
+  await page.goto(base+'/?wyniki='+id);
+  const section=page.locator('.result-section').filter({has:page.getByRole('heading',{name:memorialLabel,exact:true})});
+  await section.waitFor();
+  assert.equal(await section.locator('tbody tr').count(),count,id);
+  assert((await section.locator('tbody tr').first().textContent()).includes(podium[0][1]),id);
+  assert(await section.locator('.result-memorial-summary').evaluate(el=>el.scrollWidth<=el.clientWidth+1),id+' @ '+width);
+ }
 }
+await page.setViewportSize({width:390,height:844});
 const rangeYear=new Intl.DateTimeFormat('pl-PL',{timeZone:'Europe/Warsaw',year:'numeric'}).format(new Date());
 for(const [id,links] of [
  ['archive-2026-04-25-kobialka-okreg-splawik',[['Wyniki I tury (PDF)','komunikat-nr-4.pdf'],['Komunikat o przełożeniu II tury (PDF)','komunikat-nr-5.pdf']]],
