@@ -14,7 +14,30 @@ const {chromium}=require('playwright'),{createApp,VERSION}=require('./server.cjs
   browser=await chromium.launch();const page=await browser.newPage({viewport:{width:390,height:844}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(base);assert.equal(await page.title(),VERSION);await page.getByRole('button',{name:/^Wyniki 2009-\d{4}$/}).click();
   await page.locator('select[name=year]').selectOption('2026');await page.locator('select[name=discipline]').selectOption('Feeder');
-  await page.getByRole('button',{name:'Otwórz wyniki',exact:true}).click();await page.getByRole('heading',{name:'Klasyfikacja końcowa',exact:true}).waitFor();assert.equal(await page.locator('main tbody tr').count(),33);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.deepEqual(errors,[]);
+  const requested=[];
+  page.on('request',r=>{const u=new URL(r.url());if(u.origin===base&&u.pathname.startsWith('/api/'))requested.push(u.pathname)});
+  await page.getByRole('button',{name:'Otwórz wyniki',exact:true}).click();
+  await page.getByRole('heading',{name:'Klasyfikacja końcowa',exact:true}).waitFor();
+  assert.deepEqual(requested,['/api/results']);
+  assert.equal(await page.locator('main tbody tr').count(),33);
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  // A brand-new tab and reload of a share link must not request the 830-event catalogue.
+  const direct=await browser.newPage({viewport:{width:320,height:680}});
+  const directRequests=[];
+  direct.on('request',r=>{const u=new URL(r.url());if(u.origin===base&&u.pathname.startsWith('/api/'))directRequests.push(u.pathname)});
+  direct.on('pageerror',e=>errors.push(e.message));
+  const link=base+'/?wyniki='+source.id;
+  await direct.goto(link);await direct.getByRole('heading',{name:'Klasyfikacja końcowa',exact:true}).waitFor();
+  assert.deepEqual(directRequests,['/api/session','/api/results']);
+  assert.equal(await direct.locator('main tbody tr').count(),33);
+  directRequests.length=0;await direct.reload();await direct.getByRole('heading',{name:'Klasyfikacja końcowa',exact:true}).waitFor();
+  assert.deepEqual(directRequests,['/api/session','/api/results']);
+  await direct.getByRole('button',{name:/Powrót do listy zawodów/}).click();
+  await direct.getByRole('button',{name:'Otwórz wyniki',exact:true}).waitFor();
+  assert.deepEqual(directRequests,['/api/session','/api/results','/api/events']);
+  assert.equal(await direct.locator('select[name=year]').inputValue(),'2026');
+  assert.equal(await direct.locator('select[name=discipline]').inputValue(),'Feeder');
+  await direct.close();assert.deepEqual(errors,[]);
   await browser.close();browser=null;await new Promise(r=>app.server.close(r));app.db.close();app=createApp(opts);assert.equal(app.db.prepare('SELECT count(*) n FROM pzw7_player_results').get().n,585);
   console.log('PASS Wieliszew 2026: 11 zawodników, 33 wyniki, dokładne wagi, punkty i stanowiska, zachowanie identyfikatorów i statusów, Chromium, ponowny import');
  }finally{if(browser)await browser.close();if(app){if(app.server.listening)await new Promise(r=>app.server.close(r));try{app.db.close()}catch{}}fs.rmSync(dir,{recursive:true,force:true});}

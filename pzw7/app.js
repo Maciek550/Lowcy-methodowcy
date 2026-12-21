@@ -164,10 +164,12 @@ async function render(view,opts={},mode='push',state=null){
   if(dispose){dispose();dispose=null}const seq=++sequence;setNav(view);main.replaceChildren(info('Odczyt danych…'));
   window.scrollTo({top:0,behavior:'instant'});
   try{
-    events=await api('/api/events');if(seq!==sequence)return;main.replaceChildren();
+    // A detail URL already identifies the event; its response supplies all metadata.
+    if(view==='results'&&opts.event){await resultDetail(opts.event,seq);return;}
+    const loadedEvents=await api('/api/events');if(seq!==sequence)return;events=loadedEvents;main.replaceChildren();
     if(view==='home')home();
     else if(view==='events')eventView();
-    else if(view==='results')await resultsView(opts.event,seq);
+    else if(view==='results')resultsList();
     else if(view==='gp')await gpView(seq);
     else if(view==='points')await pointsView(seq);
     else if(view==='profile'&&session.role==='player')await profileView(seq);
@@ -247,128 +249,130 @@ function officialNotice(){
   if(today>clubNotice.event_date||events.some(e=>e.source_url===clubNotice.url||e.event_date===clubNotice.event_date&&/spinning/i.test(e.discipline)))return null;
   return box('source-catalogue',heading('Ogłoszenie koła','h2'),box('card event',n('span','Ogłoszenie z oficjalnej strony',{class:'tag'}),heading(clubNotice.title,'h3'),info(date(clubNotice.event_date)+' · '+clubNotice.discipline),n('p','Termin według tytułu komunikatu. Szczegóły i zapisy u organizatora.'),sourceLink('Otwórz ogłoszenie',clubNotice.url)));
 }
-async function resultsView(selected,seq){
-  const rows=events.filter(e=>e.status==='finished'),target=rows.find(e=>e.id===selected),f=selectFilter(rows,target?.event_date.slice(0,4)||resultFilters.year,target?.discipline||resultFilters.discipline,resultFilters.scope||'');
-  const count=countStatus(),content=box('grid'),list=box('result-list',heading('Wyniki '+archiveYears()),f.ui,count,content),detail=box('result-detail');
+async function resultDetail(id,seq){
+  const detail=box('result-detail');
+  const fromList=route?.parent?.view==='results'&&!route.parent.opts?.event;
+  const backButton=button(route?.parent?.view==='profile'?'← Wróć do moich startów':fromList||!route?.depth?'← Powrót do listy zawodów':'← Wstecz',()=>goBack('results'));
+  const detailTitle=e=>e?.title+(e?.event_date?' · '+date(e.event_date):'');
+  const cachedEvent=events.find(e=>e.id===id&&e.status==='finished');
+  const title=heading(cachedEvent?detailTitle(cachedEvent):'Wyniki zawodów');
+  const resultBody=box('card',info('Odczyt wyników…'));
+  detail.replaceChildren(box('actions',backButton),title,resultBody);
+  main.replaceChildren(detail);window.scrollTo({top:0,behavior:'instant'});backButton.focus({preventScroll:true});
+  try{const r=await api('/api/results?event='+encodeURIComponent(id));if(seq!==sequence)return;
+    title.textContent=detailTitle(r.event);
+    resultFilters={...resultFilters,year:r.event.event_date.slice(0,4),discipline:archiveFilterDiscipline(r.event.discipline)};
+    saveRoute({resultFilters:{...resultFilters}});
+    resultBody.replaceChildren(info([r.event.scope==='international'?'Międzynarodowe':null,r.event.discipline,r.event.venue].filter(Boolean).join(' · ')));
+    const schoolVenueSource='https://om.pzw.pl/szczegoly-artykulu/mistrzostwa-szkolek-okregu-mazowieckiego-pzw-16052026r-kobialka_uXO7sZjQ5gKIZ8kc0y6K';
+    let notes=r.event.notes;
+    const evidence=(r.evidence||[]).map(({label,url})=>[label,url]);
+    if(id==='archive-2026-05-16-szkolki-okreg-splawik'&&notes?.includes(schoolVenueSource)){
+      notes=notes.replace(' Miejsce potwierdzone w relacji Okręgu: '+schoolVenueSource,'');
+      evidence.push(['Relacja organizatora i potwierdzenie łowiska',schoolVenueSource]);
+    }
+    if(id==='archive-2026-04-25-kobialka-okreg-splawik'&&notes?.includes('II tura: 17.05.2026')){
+      evidence.push(['Wyniki I tury (PDF)','https://om.pzw.pl/brepo/panel_repo/2026/04/25/umouxt/komunikat-nr-4.pdf'],
+        ['Komunikat o przełożeniu II tury (PDF)','https://om.pzw.pl/brepo/panel_repo/2026/04/26/z3kfh2/komunikat-nr-5.pdf']);
+    }
+    if(notes)resultBody.append(info(notes));
+    if(evidence.length)resultBody.append(box('actions',...evidence.map(([label,href])=>n('a',label,{href,target:'_blank',rel:'noopener noreferrer'}))));
+    if(r.club7_rows?.some(rows=>rows.length))resultBody.append(info('„Koło 7” oznacza zawodników lub drużyny, których start dla Ochoty potwierdza źródło.'));
+    if(r.interclub_organizer_source)resultBody.append(n('a','Archiwalna relacja organizatora',{href:r.interclub_organizer_source,rel:'noopener noreferrer',target:'_blank'}));
+    if(r.interclub_sections&&!r.interclub_excerpt)resultBody.append(info('Pełny protokół wszystkich kół. Do historii zawodników Koła 7 powiązano potwierdzone osoby; pozostałe nazwiska zachowano zgodnie ze źródłem.'));
+    let roundGroup=null;
+    function appendSection(label,grid,isRound){
+      const section=box('result-section',heading(label,'h3'),grid);
+      if(isRound&&!grid.classList.contains('result-table-fit')){
+        const cells=[...grid.querySelectorAll('thead th')];
+        const labels=cells.map(cell=>cell.textContent);
+        if(labels.join('|')==='Miejsce|Zawodnik|Sektor / stan.|Pkt sektorowe|Waga'){
+          grid.classList.add('result-round-compact');
+          for(const [index,short] of [[2,'Sektor'],[3,'Pkt']]){
+            const cell=cells[index];
+            cell.setAttribute('aria-label',labels[index]);
+            cell.title=labels[index];
+            cell.append(n('span',short,{class:'round-short-label','aria-hidden':'true'}));
+          }
+        }
+      }
+      if(isRound){
+        if(!roundGroup){roundGroup=box('result-rounds');resultBody.append(roundGroup);}
+        roundGroup.append(section);
+      }else{roundGroup=null;resultBody.append(section);}
+    }
+    const publishedSections=r.interclub_sections||r.sections;
+    if(publishedSections?.length){
+      for(const [sectionIndex,t] of publishedSections.entries()){
+        const grid=table(t.headers,t.rows.map(x=>[...(x.display_cells||x.cells),x.player_id]),t.headers.length,t.rows.map(x=>x.placing));
+        const ourRows=r.club7_rows?.[sectionIndex];
+        if(ourRows?.length){
+          const tr=grid.querySelectorAll('tbody tr');
+          for(const i of ourRows){
+            const row=tr[i];if(!row)continue;
+            row.classList.add('result-club7');
+            const cell=row.querySelector('.rank-name')||row.cells[1]||row.cells[0];
+            if(cell){
+              const original=n('span');
+              original.append(...cell.childNodes);
+              cell.append(original,document.createTextNode(' '),n('span','Koło 7',{class:'result-club7-label'}));
+            }
+          }
+        }
+        if(r.event.id==='archive-2011-06-18-zegrze-okreg-spinning'||r.fit_result_tables||r.club7_rows){
+          grid.classList.add('result-table-fit');
+          if(r.district_team_rounds||r.fit_compact_tables)grid.classList.add('result-table-fit-team');
+          grid.querySelector('table')?.setAttribute('role','table');
+          for(const group of grid.querySelectorAll('thead,tbody'))group.setAttribute('role','rowgroup');
+          for(const row of grid.querySelectorAll('tr'))row.setAttribute('role','row');
+          for(const header of grid.querySelectorAll('th'))header.setAttribute('role','columnheader');
+          for(const cell of grid.querySelectorAll('td')){
+            cell.setAttribute('role','cell');
+            const headerOffset=cell.parentElement.cells.length-t.headers.length;
+            cell.dataset.caption=t.headers[cell.cellIndex-headerOffset]??'Miejsce';
+            if(cell.cellIndex===1||(r.club7_rows&&cell.classList.contains('rank-name')))cell.classList.add('result-fit-name');
+          }
+        }
+        appendSection(t.label,grid,/(?:^|\s)(?:I{1,3}|IV|V|\d+)\s+tura\b|\btura\s+(?:I{1,3}|IV|V|\d+)\b/i.test(t.label));
+      }
+      return;
+    }
+    const byRound=new Map();
+    for(const item of r.rows){if(!byRound.has(item.round_key))byRound.set(item.round_key,[]);byRound.get(item.round_key).push(item);}
+    const rich=r.rows.some(x=>x.sector_points!=null);
+    const roundLabel=k=>k==='T1'?'Tura 1':k==='T2'?'Tura 2':k;
+    for(const [round,items] of byRound){
+      let headers=['Miejsce','Zawodnik','Waga'],rows;
+      if(round==='overall'&&rich&&byRound.has('T1')&&byRound.has('T2')){
+        headers=['Miejsce','Zawodnik','T1 stan.','T1 pkt','T1 waga','T2 stan.','T2 pkt','T2 waga','Suma pkt','Suma waga'];
+        const t1=new Map(byRound.get('T1').map(x=>[x.player_id,x])),t2=new Map(byRound.get('T2').map(x=>[x.player_id,x]));
+        rows=items.map(x=>{const p=t1.get(x.player_id),q=t2.get(x.player_id);return [x.placing,x.first_name+' '+x.last_name,p?.station||'—',p?.sector_points,weight(p?.weight_g),q?.station||'—',q?.sector_points,weight(q?.weight_g),x.sector_points,weight(x.weight_g),x.player_id];});
+      }else if(rich&&items.some(x=>x.station)){
+        headers=['Miejsce','Zawodnik','Sektor / stan.','Pkt sektorowe','Waga'];rows=items.map(x=>[x.placing,x.first_name+' '+x.last_name,x.station||'—',x.sector_points,weight(x.weight_g),x.player_id]);
+      }else if(items.some(x=>x.historical_points!=null||x.historical_note)){
+        const hasPoints=items.some(x=>x.historical_points!=null),hasNote=items.some(x=>x.historical_note);
+        headers=['Miejsce','Zawodnik',...(hasPoints?[items.find(x=>x.point_label)?.point_label||'Punkty']:[]),'Waga',...(hasNote?['Uwagi']:[])];
+        rows=items.map(x=>[x.placing,x.display_name||x.source_name||x.first_name+' '+x.last_name,...(hasPoints?[x.historical_points]:[]),weight(x.weight_g),...(hasNote?[x.historical_note||'']:[]),x.player_id]);
+      }else rows=items.map(x=>[x.placing,x.first_name+' '+x.last_name,weight(x.weight_g),x.player_id]);
+      appendSection(round==='overall'?(r.club_classification?'Klasyfikacja końcowa – otwarta':'Klasyfikacja końcowa'):roundLabel(round),table(headers,rows,headers.length),/^T\d+$/.test(round));
+      if(round==='overall'&&r.club_classification){
+        const club=r.club_classification,hasRoundPoints=club.rows.some(x=>x.sector_points!=null);
+        const headers=['Miejsce','Zawodnik','Miejsce open',...(hasRoundPoints?['T1 pkt','T2 pkt','Suma pkt']:[]),'Suma waga'];
+        appendSection('Klasyfikacja Koła nr 7',table(headers,club.rows.map(x=>[x.placing,x.first_name+' '+x.last_name,x.open_placing,...(hasRoundPoints?[x.round1_points,x.round2_points,x.sector_points]:[]),weight(x.weight_g),x.player_id]),headers.length,club.rows.map(x=>x.placing)),false);
+        if(!club.complete)resultBody.append(info('Klasyfikacja niepełna. Pokazano tylko pozycje podium, które można potwierdzić w wynikach otwartych.'));
+        resultBody.append(n('a','Źródło klasyfikacji kołowej',{href:club.source_url,target:'_blank',rel:'noopener noreferrer'}));
+      }
+    }
+    if(!r.rows.length)resultBody.append(empty('Brak opublikowanych pozycji.'));
+  }catch(e){if(seq===sequence)resultBody.replaceChildren(n('p',e.message,{class:'error'}))}
+}
+function resultsList(){
+  const rows=events.filter(e=>e.status==='finished'),f=selectFilter(rows,resultFilters.year,resultFilters.discipline,resultFilters.scope);
+  const count=countStatus(),content=box('grid'),list=box('result-list',heading('Wyniki '+archiveYears()),f.ui,count,content);
   main.append(list);
-  let generation=0;
   function open(id){saveRoute({returnFocus:id,scroll:window.scrollY});render('results',{event:id})}
-  async function show(id){
-    const token=++generation;
-    const fromList=route?.parent?.view==='results'&&!route.parent.opts?.event;
-    const backButton=button(route?.parent?.view==='profile'?'← Wróć do moich startów':fromList||!route?.depth?'← Powrót do listy zawodów':'← Wstecz',()=>goBack('results'));
-    const detailTitle=e=>e?.title+(e?.event_date?' · '+date(e.event_date):'');
-    const title=heading(rows.find(e=>e.id===id)?detailTitle(rows.find(e=>e.id===id)):'Wyniki zawodów');
-    const resultBody=box('card',info('Odczyt wyników…'));
-    detail.replaceChildren(box('actions',backButton),title,resultBody);
-    main.replaceChildren(detail);window.scrollTo({top:0,behavior:'instant'});backButton.focus({preventScroll:true});
-    try{const r=await api('/api/results?event='+encodeURIComponent(id));if(seq!==sequence||token!==generation)return;
-      title.textContent=detailTitle(r.event);
-      resultBody.replaceChildren(info([r.event.scope==='international'?'Międzynarodowe':null,r.event.discipline,r.event.venue].filter(Boolean).join(' · ')));
-      const schoolVenueSource='https://om.pzw.pl/szczegoly-artykulu/mistrzostwa-szkolek-okregu-mazowieckiego-pzw-16052026r-kobialka_uXO7sZjQ5gKIZ8kc0y6K';
-      let notes=r.event.notes;
-      const evidence=(r.evidence||[]).map(({label,url})=>[label,url]);
-      if(id==='archive-2026-05-16-szkolki-okreg-splawik'&&notes?.includes(schoolVenueSource)){
-        notes=notes.replace(' Miejsce potwierdzone w relacji Okręgu: '+schoolVenueSource,'');
-        evidence.push(['Relacja organizatora i potwierdzenie łowiska',schoolVenueSource]);
-      }
-      if(id==='archive-2026-04-25-kobialka-okreg-splawik'&&notes?.includes('II tura: 17.05.2026')){
-        evidence.push(['Wyniki I tury (PDF)','https://om.pzw.pl/brepo/panel_repo/2026/04/25/umouxt/komunikat-nr-4.pdf'],
-          ['Komunikat o przełożeniu II tury (PDF)','https://om.pzw.pl/brepo/panel_repo/2026/04/26/z3kfh2/komunikat-nr-5.pdf']);
-      }
-      if(notes)resultBody.append(info(notes));
-      if(evidence.length)resultBody.append(box('actions',...evidence.map(([label,href])=>n('a',label,{href,target:'_blank',rel:'noopener noreferrer'}))));
-      if(r.club7_rows?.some(rows=>rows.length))resultBody.append(info('„Koło 7” oznacza zawodników lub drużyny, których start dla Ochoty potwierdza źródło.'));
-      if(r.interclub_organizer_source)resultBody.append(n('a','Archiwalna relacja organizatora',{href:r.interclub_organizer_source,rel:'noopener noreferrer',target:'_blank'}));
-      if(r.interclub_sections&&!r.interclub_excerpt)resultBody.append(info('Pełny protokół wszystkich kół. Do historii zawodników Koła 7 powiązano potwierdzone osoby; pozostałe nazwiska zachowano zgodnie ze źródłem.'));
-      let roundGroup=null;
-      function appendSection(label,grid,isRound){
-        const section=box('result-section',heading(label,'h3'),grid);
-        if(isRound&&!grid.classList.contains('result-table-fit')){
-          const cells=[...grid.querySelectorAll('thead th')];
-          const labels=cells.map(cell=>cell.textContent);
-          if(labels.join('|')==='Miejsce|Zawodnik|Sektor / stan.|Pkt sektorowe|Waga'){
-            grid.classList.add('result-round-compact');
-            for(const [index,short] of [[2,'Sektor'],[3,'Pkt']]){
-              const cell=cells[index];
-              cell.setAttribute('aria-label',labels[index]);
-              cell.title=labels[index];
-              cell.append(n('span',short,{class:'round-short-label','aria-hidden':'true'}));
-            }
-          }
-        }
-        if(isRound){
-          if(!roundGroup){roundGroup=box('result-rounds');resultBody.append(roundGroup);}
-          roundGroup.append(section);
-        }else{roundGroup=null;resultBody.append(section);}
-      }
-      const publishedSections=r.interclub_sections||r.sections;
-      if(publishedSections?.length){
-        for(const [sectionIndex,t] of publishedSections.entries()){
-          const grid=table(t.headers,t.rows.map(x=>[...(x.display_cells||x.cells),x.player_id]),t.headers.length,t.rows.map(x=>x.placing));
-          const ourRows=r.club7_rows?.[sectionIndex];
-          if(ourRows?.length){
-            const tr=grid.querySelectorAll('tbody tr');
-            for(const i of ourRows){
-              const row=tr[i];if(!row)continue;
-              row.classList.add('result-club7');
-              const cell=row.querySelector('.rank-name')||row.cells[1]||row.cells[0];
-              if(cell){
-                const original=n('span');
-                original.append(...cell.childNodes);
-                cell.append(original,document.createTextNode(' '),n('span','Koło 7',{class:'result-club7-label'}));
-              }
-            }
-          }
-          if(r.event.id==='archive-2011-06-18-zegrze-okreg-spinning'||r.fit_result_tables||r.club7_rows){
-            grid.classList.add('result-table-fit');
-            if(r.district_team_rounds||r.fit_compact_tables)grid.classList.add('result-table-fit-team');
-            grid.querySelector('table')?.setAttribute('role','table');
-            for(const group of grid.querySelectorAll('thead,tbody'))group.setAttribute('role','rowgroup');
-            for(const row of grid.querySelectorAll('tr'))row.setAttribute('role','row');
-            for(const header of grid.querySelectorAll('th'))header.setAttribute('role','columnheader');
-            for(const cell of grid.querySelectorAll('td')){
-              cell.setAttribute('role','cell');
-              const headerOffset=cell.parentElement.cells.length-t.headers.length;
-              cell.dataset.caption=t.headers[cell.cellIndex-headerOffset]??'Miejsce';
-              if(cell.cellIndex===1||(r.club7_rows&&cell.classList.contains('rank-name')))cell.classList.add('result-fit-name');
-            }
-          }
-          appendSection(t.label,grid,/(?:^|\s)(?:I{1,3}|IV|V|\d+)\s+tura\b|\btura\s+(?:I{1,3}|IV|V|\d+)\b/i.test(t.label));
-        }
-        return;
-      }
-      const byRound=new Map();
-      for(const item of r.rows){if(!byRound.has(item.round_key))byRound.set(item.round_key,[]);byRound.get(item.round_key).push(item);}
-      const rich=r.rows.some(x=>x.sector_points!=null);
-      const roundLabel=k=>k==='T1'?'Tura 1':k==='T2'?'Tura 2':k;
-      for(const [round,items] of byRound){
-        let headers=['Miejsce','Zawodnik','Waga'],rows;
-        if(round==='overall'&&rich&&byRound.has('T1')&&byRound.has('T2')){
-          headers=['Miejsce','Zawodnik','T1 stan.','T1 pkt','T1 waga','T2 stan.','T2 pkt','T2 waga','Suma pkt','Suma waga'];
-          const t1=new Map(byRound.get('T1').map(x=>[x.player_id,x])),t2=new Map(byRound.get('T2').map(x=>[x.player_id,x]));
-          rows=items.map(x=>{const p=t1.get(x.player_id),q=t2.get(x.player_id);return [x.placing,x.first_name+' '+x.last_name,p?.station||'—',p?.sector_points,weight(p?.weight_g),q?.station||'—',q?.sector_points,weight(q?.weight_g),x.sector_points,weight(x.weight_g),x.player_id];});
-        }else if(rich&&items.some(x=>x.station)){
-          headers=['Miejsce','Zawodnik','Sektor / stan.','Pkt sektorowe','Waga'];rows=items.map(x=>[x.placing,x.first_name+' '+x.last_name,x.station||'—',x.sector_points,weight(x.weight_g),x.player_id]);
-        }else if(items.some(x=>x.historical_points!=null||x.historical_note)){
-          const hasPoints=items.some(x=>x.historical_points!=null),hasNote=items.some(x=>x.historical_note);
-          headers=['Miejsce','Zawodnik',...(hasPoints?[items.find(x=>x.point_label)?.point_label||'Punkty']:[]),'Waga',...(hasNote?['Uwagi']:[])];
-          rows=items.map(x=>[x.placing,x.display_name||x.source_name||x.first_name+' '+x.last_name,...(hasPoints?[x.historical_points]:[]),weight(x.weight_g),...(hasNote?[x.historical_note||'']:[]),x.player_id]);
-        }else rows=items.map(x=>[x.placing,x.first_name+' '+x.last_name,weight(x.weight_g),x.player_id]);
-        appendSection(round==='overall'?(r.club_classification?'Klasyfikacja końcowa – otwarta':'Klasyfikacja końcowa'):roundLabel(round),table(headers,rows,headers.length),/^T\d+$/.test(round));
-        if(round==='overall'&&r.club_classification){
-          const club=r.club_classification,hasRoundPoints=club.rows.some(x=>x.sector_points!=null);
-          const headers=['Miejsce','Zawodnik','Miejsce open',...(hasRoundPoints?['T1 pkt','T2 pkt','Suma pkt']:[]),'Suma waga'];
-          appendSection('Klasyfikacja Koła nr 7',table(headers,club.rows.map(x=>[x.placing,x.first_name+' '+x.last_name,x.open_placing,...(hasRoundPoints?[x.round1_points,x.round2_points,x.sector_points]:[]),weight(x.weight_g),x.player_id]),headers.length,club.rows.map(x=>x.placing)),false);
-          if(!club.complete)resultBody.append(info('Klasyfikacja niepełna. Pokazano tylko pozycje podium, które można potwierdzić w wynikach otwartych.'));
-          resultBody.append(n('a','Źródło klasyfikacji kołowej',{href:club.source_url,target:'_blank',rel:'noopener noreferrer'}));
-        }
-      }
-      if(!r.rows.length)resultBody.append(empty('Brak opublikowanych pozycji.'));
-    }catch(e){if(seq===sequence&&token===generation)resultBody.replaceChildren(n('p',e.message,{class:'error'}))}
-  }
-  function update(){generation++;resultFilters={year:f.y.value,discipline:f.d.value,scope:f.scope.value};saveRoute({resultFilters:{...resultFilters}});const visible=f.filter();showEventCount(count,rows.length,visible.length,[f.scope,f.d,f.y].map(filterChoice).filter(Boolean));content.replaceChildren(...(visible.length?visible.map(e=>{const openButton=button('Otwórz wyniki',()=>open(e.id),true);openButton.dataset.resultId=e.id;const title=heading(e.title,'h3');const titleButton=button(e.title,()=>open(e.id));titleButton.className='result-title';title.replaceChildren(titleButton);return box('card event',title,info(date(e.event_date)+' · '+e.discipline),openButton)}):[empty('Brak wyników w tym zakresie.')]))}
-  f.y.onchange=f.d.onchange=f.scope.onchange=update;update();if(target)await show(target.id);
+  function update(){resultFilters={year:f.y.value,discipline:f.d.value,scope:f.scope.value};saveRoute({resultFilters:{...resultFilters}});const visible=f.filter();showEventCount(count,rows.length,visible.length,[f.scope,f.d,f.y].map(filterChoice).filter(Boolean));content.replaceChildren(...(visible.length?visible.map(e=>{const openButton=button('Otwórz wyniki',()=>open(e.id),true);openButton.dataset.resultId=e.id;const title=heading(e.title,'h3');const titleButton=button(e.title,()=>open(e.id));titleButton.className='result-title';title.replaceChildren(titleButton);return box('card event',title,info(date(e.event_date)+' · '+e.discipline),openButton)}):[empty('Brak wyników w tym zakresie.')]))}
+  f.y.onchange=f.d.onchange=f.scope.onchange=update;update();
 }
 async function gpView(seq){
   const archive=await api('/api/gp-seasons');if(seq!==sequence)return;
