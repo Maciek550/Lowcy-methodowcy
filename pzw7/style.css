@@ -293,3 +293,38 @@ main table:not(.compact-table) th{max-width:125px}
 .organizer-weigh-row .actions{grid-column:auto}
 .organizer-weigh-name{display:flex;flex-direction:column;justify-content:center;overflow-wrap:anywhere}
 @media(max-width:600px){.organizer-weigh-row{grid-template-columns:1fr;gap:5px}}
+
+.admin-competition-browser{display:grid;gap:12px}
+.admin-competition-heading,.admin-competition-summary{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.admin-competition-heading h3,.admin-competition-summary .event-count{margin:0}
+.admin-competition-views{margin:0}
+.admin-competition-filters{display:grid;grid-template-columns:minmax(180px,1.8fr) minmax(124px,1fr) minmax(90px,.7fr) minmax(132px,1fr) minmax(132px,1fr);gap:8px}
+.admin-competition-filters .field{min-width:0;margin:0}
+.admin-competition-filters input[type=search],.admin-competition-filters select{display:block;width:100%;margin:0;max-width:none;min-width:0}
+.admin-competition-list{list-style:none;padding:0;margin:0;display:grid;gap:5px}
+.admin-competition-row{display:grid;width:100%;gap:7px 12px;align-items:center;grid-template-columns:minmax(106px,max-content) minmax(0,3fr) minmax(0,1.2fr) minmax(112px,1fr) max-content;text-align:left;white-space:normal;padding:9px 11px;background:#fff}
+.admin-competition-row:hover{background:#edf5ee;border-color:var(--green2)}
+.admin-competition-row:focus-visible{outline:2px solid var(--green2);outline-offset:1px}
+.admin-competition-title,.admin-competition-venue,.admin-competition-scope{min-width:0;overflow-wrap:anywhere}
+.admin-competition-date{white-space:nowrap;font-variant-numeric:tabular-nums}
+.admin-competition-venue,.admin-competition-scope{color:var(--muted);font-size:.87rem;font-weight:600}
+.admin-competition-status{border-radius:5px;background:#eef0ec;color:var(--ink);padding:3px 6px;font-size:.81rem;font-weight:700}
+.admin-competition-status[data-status=open]{color:#145344;background:#d9f0e2}
+.admin-competition-status[data-status=closed]{color:#644206;background:#fff0c8}
+.admin-competition-status[data-status=cancelled]{color:#8a3026;background:#fbe9e5}
+.admin-competition-gp{min-width:0}
+@media (max-width:850px){
+  .admin-competition-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .admin-competition-filters .field:first-child{grid-column:1/-1}
+}
+@media (max-width:650px){
+  .admin-competition-row{grid-template-columns:minmax(0,1fr) max-content;gap:5px 8px;padding:8px}
+  .admin-competition-title{grid-column:1/-1;grid-row:2}
+  .admin-competition-date{grid-column:1;grid-row:1}
+  .admin-competition-status{grid-column:2;grid-row:1}
+  .admin-competition-venue{grid-column:1;grid-row:3}
+  .admin-competition-scope{grid-column:2;grid-row:3;text-align:right}
+}
+.admin-competition-browser [hidden]{display:none}
+.admin-competition-form-status{min-width:0}
+.admin-competition-form-status small{display:block;margin-top:3px}
