@@ -607,17 +607,18 @@ function organizerDrawPanel(ed,reload){
 function weighingDraftPanel(event_id,d,savedRows){
   const values=new Map(savedRows.filter(x=>x.round===d.round).map(x=>[x.player_id,x.weight_g]));
   const count=n('p','',{class:'muted'});
-  const refresh=()=>{count.textContent='Wpisane wagi: '+values.size+' / '+d.assignments.length+'. Zero gramów to wynik; puste pole to brak pomiaru.';};
+  const refresh=()=>{count.textContent='Wpisane wagi: '+values.size+' / '+d.assignments.length+'. Puste pole liczy się jako 0 g.';};
   refresh();
   const panel=box('organizer-weigh',heading('Ważenie robocze · T'+d.round,'h4'),count);
   for(const x of d.assignments){
     const stand=x.sector+'-'+x.stand;
-    const value=input('weight_g',values.get(x.player_id)??'','number',true);
+    const value=input('weight_g',values.get(x.player_id)??'','number');
+    value.placeholder='0';
     value.min='0';value.max='10000000';value.step='1';value.inputMode='numeric';
     const name=box('organizer-weigh-name',n('strong',stand),n('span',x.first_name+' '+x.last_name));
     const f=form([field('Waga w gramach',value)],'Zapisz wagę',async(b)=>{
       const r=await api('/api/admin/weighing-draft',{event_id,round:d.round,player_id:x.player_id,
-        weight_g:b.weight_g===''?null:Number(b.weight_g),previous_weight_g:values.get(x.player_id)??null});
+        weight_g:b.weight_g===''?0:Number(b.weight_g),previous_weight_g:values.get(x.player_id)??null});
       values.set(x.player_id,r.weight_g);value.value=r.weight_g;refresh();
     });
     f.setAttribute('aria-label','Ważenie '+stand+' · '+x.first_name+' '+x.last_name);

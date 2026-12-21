@@ -201,7 +201,7 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
   function saveWeighingDraft(b){
     const id=str(b.event_id,100),e=event(id);
     if(!organizerAvailable(e)||!weighingAllowed(e)||e.status!=='closed')fail('Ważenie robocze jest dostępne w zamkniętych zawodach Method Feeder Koła.',409);
-    const round=num(b.round,1),player_id=str(b.player_id,100),weight_g=num(b.weight_g);
+    const round=num(b.round,1),player_id=str(b.player_id,100),weight_g=num(b.weight_g===null||b.weight_g===''?0:b.weight_g);
     if(round>2||weight_g>10000000)fail('Nieprawidłowa tura lub waga.');
     const draft=drawDrafts(id).find(x=>x.round===round);
     if(!draft?.assignments.some(x=>x.player_id===player_id))fail('Zawodnik nie ma stanowiska w tej turze.',409);
