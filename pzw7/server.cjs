@@ -844,6 +844,8 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
           ?{...e,result_alias:'Memoriał Michejasza Kujanka'}:e));
       if(m==='GET'&&p==='/api/results')return send(200,publicResult(str(url.searchParams.get('event'),100)));
       if(m==='GET'&&p==='/api/gp-seasons')return send(200,historical.seasons(db));
+      if(m==='GET'&&p==='/api/gp-rules')return send(200,all(
+        'SELECT year, discipline, direction FROM pzw7_gp_rules WHERE year>=2027 ORDER BY year DESC, discipline COLLATE NOCASE'));
       if(m==='GET'&&p==='/api/gp')return send(200,gp(num(Number(url.searchParams.get('year')),1900),str(url.searchParams.get('discipline'),100)));
       if(m==='GET'&&p==='/api/me'){
         if(s?.role!=='player')fail('Zaloguj się.',403);

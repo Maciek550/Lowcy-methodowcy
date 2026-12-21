@@ -120,6 +120,142 @@ function table(headers,rows,playerIndex=-1,placements=null){
   }t.append(b);
   return box(result?'scroll ranking-scroll':'scroll',t);
 }
+const fotoFbEligible=e=>!/^(?:pzw7-)?archive-/.test(e.id);
+const fotoRoundLabel=k=>k==='overall'?'Klasyfikacja końcowa':/^T\d+$/i.test(k)?'Tura '+k.slice(1):k;
+function fotoFb(e,label,grid,{draft=false}={}){
+  const table=grid.querySelector('table');
+  if(!fotoFbEligible(e)||!table?.tBodies[0]?.rows.length)return null;
+  const rows=[...table.tBodies[0].rows].map(tr=>({cells:[...tr.cells].map(td=>td.textContent),medal:Number(tr.querySelector('.place-medal')?.className.match(/medal-(\d)/)?.[1])||0}));
+  const headers=[...table.tHead.rows[0].cells].map(th=>th.querySelector('.column-label')?.textContent||th.textContent);
+  const perPage=18,pageCount=Math.ceil(rows.length/perPage);
+  const landscapes=[
+    ['#376188','#14938f','#14535e','#123e45','#b5f2e7'], // szmaragdowe jezioro
+    ['#693771','#bf704f','#663d63','#3c2343','#ffd58a'], // zachód na łowisku
+    ['#477caa','#4598b1','#2c6499','#193f61','#d2ecff'], // poranna mgła
+    ['#235b58','#73995a','#335a57','#143c32','#f3df9c'], // leśny brzeg
+  ];
+  const landscape=landscapes[Math.floor(Math.random()*landscapes.length)];
+  const actions=box('actions foto-fb');
+  const message=n('span','',{role:'status',class:'muted'});
+  const slug=s=>String(s).replace(/[łŁ]/g,'l').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,65)||'grafika';
+  async function save(page,b){
+    b.disabled=true;message.textContent='Przygotowuję JPG…';
+    try{
+      const content=rows.slice(page*perPage,(page+1)*perPage);
+      const canvas=document.createElement('canvas');canvas.width=1440;canvas.height=1800;
+      const ctx=canvas.getContext('2d',{alpha:false});
+      if(!ctx)throw Error('Nie można utworzyć JPG w tej przeglądarce.');
+      ctx.scale(4/3,4/3);
+      const text=(value,x,y,size,color='#152e41',bold=false,align='left')=>{
+        ctx.fillStyle=color;ctx.font=(bold?'700 ':'500 ')+size+'px system-ui, sans-serif';ctx.textAlign=align;
+        ctx.fillText(String(value),x,y);
+      };
+      const wrap=(value,max,size,limit,bold=false,shrink=0)=>{
+        const chars=[...String(value??'—').replace(/\s+/gu,' ').trim()];let lines=[''];
+        ctx.font=(bold?'700 ':'500 ')+size+'px system-ui, sans-serif';
+        for(const c of chars){
+          const i=lines.length-1,trial=lines[i]+c;
+          if(ctx.measureText(trial).width<=max){lines[i]=trial;continue;}
+          const j=lines[i].lastIndexOf(' ');
+          let rest=c;
+          if(j>0){rest=(lines[i].slice(j+1)+c).trimStart();lines[i]=lines[i].slice(0,j);}
+          if(lines.length===limit){
+            if(shrink&&size>shrink)return wrap(value,max,size-1,limit,bold,shrink);
+            let clipped=lines[i];while(clipped&&ctx.measureText(clipped+'…').width>max)clipped=[...clipped].slice(0,-1).join('');
+            lines[i]=clipped+'…';break;
+          }
+          lines.push(rest.trimStart());
+        }
+        return {lines,size};
+      };
+      function drawLines(v,max,x,center,size,color,bold,align,limit=2,shrink=0){
+        const {lines,size:s}=wrap(v,max,size,limit,bold,shrink),lineHeight=s+2;
+        for(const [i,l] of lines.entries())text(l,x,center+(i-(lines.length-1)/2)*lineHeight+s*.32,s,color,bold,align);
+      }
+      const bg=ctx.createLinearGradient(0,0,1080,1350);bg.addColorStop(0,'#f3fafd');bg.addColorStop(1,'#e1f1f0');
+      ctx.fillStyle=bg;ctx.fillRect(0,0,1080,1350);
+      // Original landscape, selected once per export control so all its pages match.
+      function fishingBackground(){
+        const [sky,water,shade,tree,glow]=landscape;
+        const gradient=ctx.createLinearGradient(0,0,1080,250);
+        gradient.addColorStop(0,sky);gradient.addColorStop(1,water);
+        ctx.fillStyle=gradient;ctx.fillRect(0,0,1080,247);
+        ctx.fillStyle=glow;ctx.globalAlpha=.68;ctx.beginPath();ctx.arc(922,79,31,0,Math.PI*2);ctx.fill();
+        ctx.globalAlpha=1;
+        ctx.fillStyle=tree;ctx.beginPath();ctx.moveTo(0,176);
+        for(let x=0;x<=1080;x+=20)ctx.lineTo(x,159+Math.sin(x*.012)*12+Math.sin(x*.091)*7);
+        ctx.lineTo(1080,196);ctx.lineTo(0,205);ctx.closePath();ctx.fill();
+        ctx.fillStyle=shade;ctx.globalAlpha=.28;ctx.fillRect(0,176,1080,71);ctx.globalAlpha=1;
+        ctx.strokeStyle=glow;ctx.lineWidth=2;ctx.globalAlpha=.45;
+        for(let i=0;i<9;i++){
+          const x=740+(i*61)%275,y=181+i*6;
+          ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+28,y-3,x+54,y);ctx.stroke();
+        }
+        ctx.globalAlpha=1;
+        // A bank silhouette and curved fishing rod, not an asset fetched from the internet.
+        ctx.fillStyle=tree;
+        ctx.beginPath();ctx.moveTo(950,247);ctx.bezierCurveTo(991,215,1043,233,1080,211);ctx.lineTo(1080,247);ctx.closePath();ctx.fill();
+        ctx.beginPath();ctx.arc(1017,187,8,0,Math.PI*2);ctx.fill();
+        ctx.strokeStyle=tree;ctx.lineCap='round';ctx.lineWidth=9;
+        ctx.beginPath();ctx.moveTo(1015,200);ctx.lineTo(1007,222);ctx.lineTo(1025,225);ctx.lineTo(1032,239);ctx.moveTo(1014,204);ctx.lineTo(998,209);ctx.lineTo(983,200);ctx.stroke();
+        ctx.lineWidth=2.5;
+        ctx.beginPath();ctx.moveTo(991,205);ctx.bezierCurveTo(963,172,937,145,904,146);ctx.stroke();
+        ctx.beginPath();ctx.moveTo(904,146);ctx.quadraticCurveTo(895,165,898,197);ctx.stroke();
+        const veil=ctx.createLinearGradient(0,0,1080,0);
+        veil.addColorStop(0,'rgba(9,24,44,.94)');veil.addColorStop(.63,'rgba(9,24,44,.73)');veil.addColorStop(1,'rgba(9,24,44,.32)');
+        ctx.fillStyle=veil;ctx.fillRect(0,0,1080,247);
+      }
+      fishingBackground();
+      ctx.fillStyle='#ffcb68';ctx.fillRect(36,34,8,183);
+      text('KOŁO PZW NR 7 · WARSZAWA-OCHOTA',58,52,24,'#c1f3eb',true);
+      text('FOTO FB',1032,52,21,'#ffd583',true,'right');
+      drawLines(e.title,970,58,108,43,'#fff',true,'left',2,27);
+      drawLines(label,970,58,175,30,'#ffd583',true,'left',1,21);
+      const meta=[e.event_date?date(e.event_date):'',e.venue,e.discipline].filter(Boolean).join(' · ');
+      drawLines(meta,970,58,218,23,'#deeff7',false,'left',1,16);
+      const left=34,width=1012,headerY=269,headerH=56,step=51;
+      const weights=headers.map(h=>/Zawodnik|Nazwisko/i.test(h)?3.2:/Uwagi/i.test(h)?2.4:/Waga|Stanowisko|Sektor|Wynik/i.test(h)?1.35:1);
+      const total=weights.reduce((a,b)=>a+b,0);
+      let offset=left;
+      const columns=weights.map(w=>{const col={x:offset,w:width*w/total};offset+=col.w;return col});
+      ctx.fillStyle='#163a55';ctx.fillRect(left,headerY,width,headerH);
+      headers.forEach((h,i)=>{const c=columns[i];drawLines(h,c.w-14,c.x+c.w/2,headerY+headerH/2,21,'#fff',true,'center',2,15);});
+      const podium={1:['#fff0be','#a96800'],2:['#e7ebee','#687782'],3:['#ffdeca','#9b4b28']};
+      content.forEach(({cells,medal},index)=>{
+        const y=headerY+headerH+index*step,color=podium[medal];
+        ctx.fillStyle=color?.[0]||(index%2?'#eaf5f7':'#fff');ctx.fillRect(left,y,width,step);
+        ctx.fillStyle=color?.[1]||'#7bbcc1';ctx.fillRect(left,y,4,step);
+        ctx.fillStyle='#d5e5ea';ctx.fillRect(left,y+step-1,width,1);
+        cells.forEach((v,i)=>{const c=columns[i];if(!c)return;
+          const name=/Zawodnik|Nazwisko|Uwagi/i.test(headers[i]);
+          drawLines(v,c.w-16,name?c.x+10:c.x+c.w/2,y+step/2,headers.length>7?20:24,'#16354a',name||!!color,name?'left':'center',2,15);
+        });
+      });
+      const foot=1288;
+      if(draft){ctx.fillStyle='#ffe2a5';ctx.fillRect(left,foot-29,480,45);text(label.includes('robocze')?'SZKIC · NIEOPUBLIKOWANE WYNIKI':'SZKIC · NIEOPUBLIKOWANA LISTA',left+13,foot,19,'#673c01',true);}
+      else text('PZW7 · '+rows.length+' '+(rows.length===1?'pozycja':'poz.'),left,foot,23,'#234758',true);
+      text('STRONA '+(page+1)+' / '+pageCount,left+width,foot,23,'#234758',true,'right');
+      const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.97));
+      if(!blob||blob.type!=='image/jpeg')throw Error('Nie udało się utworzyć JPG.');
+      const url=URL.createObjectURL(blob),a=n('a',null,{href:url,download:['PZW7',e.event_date,slug(e.title),slug(label),draft?'szkic':null,pageCount>1?'str-'+(page+1):null].filter(Boolean).join('_')+'.jpg'});
+      document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+      message.textContent='JPG zapisany do pobrania · 1440 × 1800 px.';
+    }catch(error){message.textContent=error.message;}finally{b.disabled=false;}
+  }
+  if(pageCount===1){
+    const b=button('Foto FB · pobierz JPG',()=>save(0,b));
+    b.setAttribute('aria-label','Foto FB: '+label+' — pobierz JPG');actions.append(b);
+  }else{
+    const details=n('details'),pages=box('actions');
+    details.append(n('summary','Foto FB · '+pageCount+' JPG'),info('Pobierz kolejne strony. Każda ma format 1440 × 1800 px.'));
+    for(let i=0;i<pageCount;i++){
+      const b=button('Pobierz JPG '+(i+1)+' / '+pageCount,()=>save(i,b));
+      b.setAttribute('aria-label','Foto FB: '+label+' — JPG '+(i+1)+' / '+pageCount);pages.append(b);
+    }
+    details.append(pages);actions.append(details);
+  }
+  actions.append(message);return actions;
+}
 const playerOptions=rows=>[['','Wybierz zawodnika'],...rows.map(p=>[p.id,p.last_name+' '+p.first_name+(p.historical?' (historyczny)':p.active?'':' (nieaktywny)')+' · '+p.id.slice(0,6)])];
 function playerSelect(rows,selected=''){const e=select('player_id',playerOptions(rows),selected);e.required=true;return e}
 const eventName=e=>date(e.event_date)+' · '+e.title;
@@ -233,10 +369,17 @@ function home(){
 function eventView(){main.append(calendarView(events))}
 async function pointsView(seq){
   main.append(heading('Punktacja Grand Prix Koła'));
-  const pairs=[...new Map(events.filter(e=>e.gp&&Number(e.event_date.slice(0,4))>=2027).map(e=>[e.event_date.slice(0,4)+'|'+e.discipline,{year:e.event_date.slice(0,4),discipline:e.discipline}])).values()].sort((a,b)=>b.year.localeCompare(a.year)||a.discipline.localeCompare(b.discipline,'pl'));
-  if(!pairs.length){main.append(empty('Zasady punktacji zostaną udostępnione po ich zatwierdzeniu przez koło.'));return;}
-  const rows=await Promise.all(pairs.map(async e=>{const r=await api('/api/gp?year='+e.year+'&discipline='+encodeURIComponent(e.discipline));return [e.year,e.discipline,r.rule?.direction==='asc'?'Mniej punktów = lepsze miejsce':r.rule?.direction==='desc'?'Więcej punktów = lepsze miejsce':'Nie ustalono zasad']}));if(seq!==sequence)return;
-  main.append(table(['Sezon','Dyscyplina','Kolejność punktacji'],rows),info('Tabela pokazuje zapisane zasady kolejności. Szczegółowe regulaminy i sposób przyznawania punktów wymagają zatwierdzenia przez koło.'));
+  main.append(box('card',heading('Od sezonu 2027','h3'),n('strong','Klasyfikacja ujemna: mniej punktów = lepsze miejsce.')));
+  main.append(box('card',heading('Do sezonu 2026 włącznie','h3'),info('Obowiązują opublikowane klasyfikacje archiwalne. Portal nie przelicza tych sezonów.')));
+  const details=box('card',heading('Ustawienia poszczególnych dyscyplin','h3'));
+  const status=info('Odczyt ustawień…');status.setAttribute('role','status');
+  details.append(status);main.append(details);
+  try{
+    const rules=await api('/api/gp-rules');if(seq!==sequence)return;
+    if(rules.length)status.replaceWith(table(['Sezon','Dyscyplina','Kolejność punktacji'],
+      rules.map(r=>[r.year,r.discipline,r.direction==='asc'?'Mniej punktów = lepsze miejsce':'Więcej punktów = lepsze miejsce'])));
+    else status.textContent='Nie zapisano oddzielnych ustawień dla poszczególnych dyscyplin.';
+  }catch{if(seq===sequence)status.textContent='Nie udało się odczytać ustawień dyscyplin.';}
 }
 const signup=e=>render('signup',{event:e.id});
 function signupView(e,seq){
@@ -287,6 +430,7 @@ async function resultDetail(id,seq){
     let roundGroup=null;
     function appendSection(label,grid,isRound){
       const section=box('result-section',heading(label,'h3'),grid);
+      const photo=fotoFb(r.event,label,grid);if(photo)section.append(photo);
       if(isRound&&!grid.classList.contains('result-table-fit')){
         const cells=[...grid.querySelectorAll('thead th')];
         const labels=cells.map(cell=>cell.textContent);
@@ -637,8 +781,9 @@ function organizerDrawPanel(ed,reload){
       [count('reserve'),'Rezerwa'],[drafts.length,'Zapisane tury']].map(([value,label])=>box('organizer-stat',n('strong',value),n('span',label)))));
   for(const d of drafts){
     const details=n('details');
-    details.append(n('summary','Tura '+d.round+' · '+d.assignments.length+' stanowisk (szkic)'),
-      table(['Stanowisko','Zawodnik'],d.assignments.map(x=>[x.sector+'-'+x.stand,x.first_name+' '+x.last_name])));
+    const draws=table(['Stanowisko','Zawodnik'],d.assignments.map(x=>[x.sector+'-'+x.stand,x.first_name+' '+x.last_name]));
+    details.append(n('summary','Tura '+d.round+' · '+d.assignments.length+' stanowisk (szkic)'),draws);
+    const photo=fotoFb(e,'Lista startowa · Tura '+d.round,draws,{draft:true});if(photo)details.append(photo);
     if(e.status==='closed'&&e.discipline.trim().toLowerCase()==='method feeder')details.append(weighingDraftPanel(e.id,d,ed.weighing_drafts||[]));
     panel.append(details);
   }
@@ -955,12 +1100,32 @@ async function adminView(tab,seq,eventId,newEvent=false){
       if(!id||existingKind)return;
       const reload=async focus=>{await edit(id);if(focus==='organizer'){const p=content.querySelector('.organizer-draw');if(p){p.tabIndex=-1;p.focus();}}};
       const regStatus=select('status',[['confirmed','Potwierdzony'],['pending','Oczekuje'],['reserve','Rezerwa'],['withdrawn','Wycofany']]);
-      content.append(box('card',heading('Lista startowa i zapisy','h3'),table(['Zawodnik','Status'],ed.registrations.map(r=>[r.first_name+' '+r.last_name,label(r.status)])),form([field('Zawodnik',playerSelect(roster)),field('Status',regStatus)],'Zapisz / aktualizuj',async b=>{await api('/api/admin/registration',{...b,event_id:id});await reload()})));
+      const registrations=box('card',heading('Lista startowa i zapisy','h3'),table(['Zawodnik','Status'],ed.registrations.map(r=>[r.first_name+' '+r.last_name,label(r.status)])));
+      const confirmed=ed.registrations.filter(r=>r.status==='confirmed');
+      const startList=table(['Lp.','Zawodnik'],confirmed.map((r,i)=>[i+1,r.first_name+' '+r.last_name]));
+      const startPhoto=fotoFb(e,'Lista startowa · potwierdzeni',startList);
+      if(startPhoto)registrations.append(startPhoto);
+      else if(fotoFbEligible(e))registrations.append(info('Foto FB listy startowej pojawi się po potwierdzeniu pierwszego zawodnika.'));
+      registrations.append(form([field('Zawodnik',playerSelect(roster)),field('Status',regStatus)],'Zapisz / aktualizuj',async b=>{await api('/api/admin/registration',{...b,event_id:id});await reload()}));
+      content.append(registrations);
       if(e.scope==='club'&&!/^(?:pzw7-)?archive-/.test(e.id)&&!['finished','cancelled'].includes(e.status))content.append(organizerDrawPanel(ed,reload));
       const req=box('card',heading('Zgłoszenia bez logowania','h3'));
       for(const r of ed.requests){const c=box('card',heading(r.name,'h4'),info(r.contact+' · '+label(r.status)));if(r.status==='pending'){c.append(form([field('Przypisz do istniejącego zawodnika',playerSelect(roster))],'Potwierdź',async b=>{await api('/api/admin/request',{request_id:r.id,player_id:b.player_id});await reload()}),button('Odrzuć',async()=>{if(confirm('Odrzucić to zgłoszenie?')){try{await api('/api/admin/request',{request_id:r.id,reject:true});await reload()}catch(e){alert(e.message)}}}))}req.append(c)}
       if(!ed.requests.length)req.append(empty('Brak zgłoszeń.'));content.append(req);
       const results=box('card',heading('Wyniki zawodów','h3'),info('Wyniki stają się publiczne po ustawieniu statusu „Zakończone”. Klucz overall oznacza klasyfikację końcową, T1 / T2 poszczególne tury.'));
+      if(fotoFbEligible(e)){
+        const rounds=new Map();
+        for(const r of ed.results){if(!rounds.has(r.round_key))rounds.set(r.round_key,[]);rounds.get(r.round_key).push(r);}
+        const draft=e.status!=='finished';
+        for(const [key,items] of rounds){
+          const sorted=[...items].sort((a,b)=>(a.placing??Infinity)-(b.placing??Infinity)||a.last_name.localeCompare(b.last_name,'pl'));
+          const hasSector=items.some(x=>x.station||x.sector_points!=null);
+          const columns=['Miejsce','Zawodnik',...(hasSector?['Stanowisko','Pkt sektorowe']:[]),'Waga',...(key==='overall'&&e.gp?['Punkty GP']:[])];
+          const grid=table(columns,sorted.map(r=>[r.placing,r.first_name+' '+r.last_name,...(hasSector?[r.station,r.sector_points]:[]),weight(r.weight_g),...(key==='overall'&&e.gp?[r.points]:[]),r.player_id]),columns.length,sorted.map(x=>x.placing));
+          const photo=fotoFb(e,fotoRoundLabel(key)+(draft?' · wyniki robocze':''),grid,{draft});
+          if(photo)results.append(photo);
+        }
+      }
       const psel=playerSelect(roster),round=input('round_key','overall','text',true),placing=input('placing','','number'),w=input('weight_g','','number'),points=input('points','','number'),source=input('source_ref','');placing.min='1';w.min='0';points.min='0';points.step='any';
       const rf=form([field('Zawodnik',psel),field('Klasyfikacja / tura',round),field('Miejsce',placing),field('Waga w gramach',w),...(e.gp?[field('Punkty GP (overall)',points),checkbox('clear_points','Usuń przypisane punkty GP')]:[]),field('Źródło wiersza',source)],'Zapisz wynik',async(b,f)=>{await api('/api/admin/result',{...b,event_id:id,placing:b.placing===''?null:Number(b.placing),weight_g:b.weight_g===''?null:Number(b.weight_g),points:b.points==null||b.points===''?null:Number(b.points),clear_points:!!f.elements.clear_points?.checked});await reload()});
       results.append(table(['Zawodnik','Tura','Miejsce','Waga','Punkty GP','Edycja'],ed.results.map(r=>[r.first_name+' '+r.last_name,r.round_key,r.placing,weight(r.weight_g),r.round_key==='overall'?r.points:null,button('Edytuj',()=>{psel.value=r.player_id;round.value=r.round_key;placing.value=r.placing??'';w.value=r.weight_g??'';points.value=r.round_key==='overall'?r.points??'':'';source.value=r.source_ref??'';rf.scrollIntoView({block:'center'});psel.focus()})])),rf);content.append(results,importResultsPanel(id,()=>render('admin',{tab:'events',event:id})));
