@@ -1008,6 +1008,21 @@ for(const [id,links] of [
 }
 await page.goto(base);
 await page.getByRole('button',{name:'Wyniki 2009-'+rangeYear,exact:true}).click();
+const checkedDates=[
+ ['archive-2025-05-24-miodunski-mk','24–25.05.2025'],
+ ['archive-2024-05-25-miodunski-mk','25–26.05.2024'],
+ ['archive-2023-05-27-miodunski-memorial-kujanka','27.05.2023'],
+ ['archive-2023-05-27-miodunski-splawik-mk','27–28.05.2023'],
+ ['archive-2019-06-08-miodunski-mk','08–09.06.2019'],
+];
+for(const [id,expected] of checkedDates){
+ await page.locator('select[name=year]').selectOption(expected.slice(-4));
+ const card=page.locator('.result-list .event').filter({has:page.locator('[data-result-id='+id+']')});
+ assert.equal(await card.locator('strong.result-card-date').textContent(),expected,id);
+ assert(!/\([^()]*\d[^()]*\)$/.test(await card.locator('h3').textContent()),id);
+ assert(await card.locator('strong.result-card-date').evaluate(el=>Number(getComputedStyle(el).fontWeight)>=700),id);
+}
+await page.locator('select[name=year]').selectOption('');
 await page.locator('select[name=discipline]').selectOption('Pstrągi');
 await page.locator('select[name=discipline]').selectOption('');
 await page.locator('select[name=scope]').selectOption('international');

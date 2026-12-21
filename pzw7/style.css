@@ -354,3 +354,6 @@ main table:not(.compact-table) th{max-width:125px}
  .result-detail .result-memorial-summary td:nth-child(4){text-align:center}
  .result-detail .result-memorial-summary .place-medal{min-width:24px;padding-inline:3px}
 }
+
+.result-list .result-card-date{color:var(--ink);font-weight:750;white-space:nowrap}
+.result-list .event>button:last-child{margin-top:auto}

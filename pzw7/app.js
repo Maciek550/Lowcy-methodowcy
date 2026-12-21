@@ -367,6 +367,34 @@ async function resultDetail(id,seq){
     if(!r.rows.length)resultBody.append(empty('Brak opublikowanych pozycji.'));
   }catch(e){if(seq===sequence)resultBody.replaceChildren(n('p',e.message,{class:'error'}))}
 }
+function resultCardDate(e){
+  const fallback={title:e.title,when:date(e.event_date)};
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(e.event_date))return fallback;
+  const [year,month,day]=e.event_date.split('-').map(Number);
+  const suffix=/\s*\(([^()]+)\)\s*$/.exec(e.title);
+  if(!suffix||!e.title.slice(0,suffix.index).trim())return fallback;
+  const text=suffix[1].trim();
+  const numeric=/^(?:(\d{1,2})(?:\.(\d{1,2}))?\s*[–—-]\s*)?(\d{1,2})\.(\d{1,2})(?:\.(\d{4}))?\.?$/.exec(text);
+  const verbal=/^(?:(\d{1,2})\s*[–—-]\s*)?(\d{1,2})\s+([a-ząćęłńóśźż]+)(?:\s+(\d{4})(?:\s*r\.?)?)?$/i.exec(text);
+  let startDay,endDay,startMonth=month,endMonth=month,suffixYear=year;
+  if(numeric){
+    const [,d1,m1,d2,m2,y]=numeric;startDay=Number(d1??d2);endDay=Number(d2);
+    startMonth=Number(m1??m2);endMonth=Number(m2);suffixYear=Number(y??year);
+  }else if(verbal){
+    const [,d1,d2,m,y]=verbal;
+    const polishMonths='stycznia lutego marca kwietnia maja czerwca lipca sierpnia września października listopada grudnia'.split(' ');
+    startMonth=endMonth=polishMonths.indexOf(m.toLocaleLowerCase('pl'))+1;
+    startDay=Number(d1??d2);endDay=Number(d2);suffixYear=Number(y??year);
+  }else return fallback;
+  const finalDate=new Date(Date.UTC(year,endMonth-1,endDay));
+  if(year!==suffixYear||month!==startMonth||day!==startDay||finalDate.getUTCFullYear()!==year||
+     finalDate.getUTCMonth()+1!==endMonth||finalDate.getUTCDate()!==endDay||
+     endMonth<startMonth||(endMonth===startMonth&&endDay<startDay))return fallback;
+  const pad=x=>String(x).padStart(2,'0');
+  const end=pad(endDay)+'.'+pad(endMonth)+'.'+year;
+  const start=startDay===endDay&&startMonth===endMonth?'':pad(startDay)+(startMonth===endMonth?'':'.'+pad(startMonth))+'–';
+  return {title:e.title.slice(0,suffix.index).trim(),when:start+end};
+}
 function resultsList(){
   const rows=events.filter(e=>e.status==='finished'),f=selectFilter(rows,resultFilters.year,resultFilters.discipline,resultFilters.scope);
   const venueKey=value=>{
@@ -400,9 +428,12 @@ function resultsList(){
     showEventCount(count,rows.length,visible.length,applied);
     content.replaceChildren(...(visible.length?visible.map(e=>{
       const openButton=button('Otwórz wyniki',()=>open(e.id),true);openButton.dataset.resultId=e.id;
-      const title=heading(e.title,'h3'),titleButton=button(e.title,()=>open(e.id));
+      const card=resultCardDate(e),title=heading(card.title,'h3'),titleButton=button(card.title,()=>open(e.id));
+      if(card.title!==e.title)titleButton.setAttribute('aria-label',e.title);
       titleButton.className='result-title';title.replaceChildren(titleButton);
-      return box('card event',title,info(date(e.event_date)+' · '+e.discipline),openButton);
+      const meta=n('p',null,{class:'muted'});
+      meta.append(n('strong',card.when,{class:'result-card-date'}),document.createTextNode(' · '+e.discipline));
+      return box('card event',title,meta,openButton);
     }):[empty('Brak wyników w tym zakresie.')]));
   }
   f.y.onchange=f.d.onchange=f.scope.onchange=venue.onchange=update;
