@@ -12,7 +12,7 @@ const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
     const base='http://127.0.0.1:'+app.server.address().port;
     const get=async(url,cookie)=>{const r=await fetch(base+url,{headers:cookie?{cookie}:{}});return {status:r.status,body:await r.json(),cookie:r.headers.get('set-cookie')}};
     const post=async(url,b,cookie)=>{const r=await fetch(base+url,{method:'POST',headers:{'content-type':'application/json',...(cookie?{cookie}:{})},body:JSON.stringify(b)});return {status:r.status,body:await r.json(),cookie:r.headers.get('set-cookie')}};
-    for(const ep of ['/app.js','/api/events']){
+    for(const ep of ['/app.js','/style.css']){
       const [plain,gzip]=await Promise.all([
         fetch(base+ep,{headers:{'accept-encoding':'gzip;q=0'}}),
         fetch(base+ep,{headers:{'accept-encoding':'gzip'}})
