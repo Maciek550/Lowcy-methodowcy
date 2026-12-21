@@ -134,7 +134,7 @@ function selectFilter(rows,defaultYear='',defaultDiscipline='',defaultScope=''){
   return {y,d,scope,ui:box('toolbar',field('Poziom zawodów',scope),field('Rok',y),field('Dyscyplina',d)),filter:()=>rows.filter(e=>(!scope.value||(e.scope||'club')===scope.value)&&(!y.value||e.event_date.startsWith(y.value))&&(!d.value||archiveFilterDiscipline(e.discipline)===d.value))};
 }
 function eventCard(e){
-  const c=box('card event',box('actions',n('span',label(e.status),{class:'tag'}),...(e.gp?[n('span','Grand Prix Koła',{class:'tag gp'})]:[])),heading(e.title,'h3'),n('p',date(e.event_date)+' · '+e.discipline),info(e.venue||'Łowisko nieokreślone'));
+  const c=box('card event',box('actions',n('span',label(e.status),{class:'tag'}),...(e.gp?[n('span','Grand Prix Koła',{class:'tag gp'})]:[])),heading(e.title,'h3'),n('p',date(e.event_date)+' · '+e.discipline),info(e.venue||(calendarKind(e.discipline)?'Miejsce nieokreślone':'Łowisko nieokreślone')));
   if(e.notes)c.append(n('p',e.notes));
   if(e.status==='open')c.append(button('Zapisz się',()=>signup(e),true));
   if(e.status==='finished')c.append(button('Zobacz wyniki',()=>showResults(e.id),true));
@@ -183,6 +183,9 @@ async function render(view,opts={},mode='push',state=null){
 }
 const standardDisciplines=['Spinning','Pstrągi','Method feeder','Spławik','Impreza dla dzieci'];
 const disciplineKey=s=>String(s||'').trim().toLocaleLowerCase('pl').replace(/\s+/g,' ');
+const calendarKinds=['Zebranie','Wydarzenie','Zarybienie'];
+const calendarKind=discipline=>calendarKinds.find(kind=>disciplineKey(kind)===disciplineKey(discipline));
+const upcomingCalendar=()=>events.filter(e=>['planned','open','closed'].includes(e.status));
 // Equivalent historical labels share a filter; discipline, scoring and GP data remain untouched.
 const archiveDisciplineAliases=new Map([
   ['karp','Karpiowe'],['karpiowe','Karpiowe'],
@@ -193,10 +196,11 @@ const archiveFilterDiscipline=value=>archiveDisciplineAliases.get(disciplineKey(
 const archiveFilterDisciplines=rows=>[...new Set(rows.map(e=>archiveFilterDiscipline(e.discipline)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pl'));
 
 function calendarView(rows){
-  const standard=standardDisciplines.slice();
+  const standard=[...standardDisciplines,...calendarKinds];
   const keys=new Set(standard.map(disciplineKey));
   for(const event of rows){const key=disciplineKey(event.discipline);if(key&&!keys.has(key)){standard.push(event.discipline);keys.add(key)}}
-  const section=box('calendar-section',heading('Kalendarz wydarzeń'));
+  const section=box('calendar-section',box('calendar-heading',heading('Kalendarz wydarzeń'),
+    ...(session.role==='admin'?[button('+ Dodaj wydarzenie',()=>adminEventsRoute({newEvent:true}),true)]:[])));
   const filters=box('calendar-filters'),content=box('calendar-content'),count=countStatus();let selected=calendarFilter;
   const categories=[['','Wszystkie'],...standard.map(x=>[disciplineKey(x),x])];
   const draw=()=>{
@@ -205,7 +209,7 @@ function calendarView(rows){
     showEventCount(count,rows.length,visible.length,categories.filter(([key])=>key&&key===selected).map(([,name])=>name));
     if(visible.length){content.replaceChildren(box('grid',...visible.map(eventCard)));return}
     const icon=box('calendar-empty-icon',n('span','7'));icon.setAttribute('aria-hidden','true');
-    content.replaceChildren(box('calendar-empty',icon,heading('Brak wydarzeń','h3'),n('p',selected?'Brak wydarzeń w tej dyscyplinie.':'Nowe terminy i zapisy pojawią się tutaj po ogłoszeniu ich przez koło.')));
+    content.replaceChildren(box('calendar-empty',icon,heading('Brak wydarzeń','h3'),n('p',selected?'Brak wydarzeń w tej kategorii.':'Nowe terminy i zapisy pojawią się tutaj po ogłoszeniu ich przez koło.')));
   };
   for(const [key,name] of categories){const b=button(name,()=>{selected=key;calendarFilter=key;saveRoute({calendarFilter});draw()});b.dataset.category=key;filters.append(b)}
   section.append(filters,count,content);draw();return section;
@@ -215,7 +219,7 @@ function home(){
   const copy=box('hero-copy',n('div','POLSKI ZWIĄZEK WĘDKARSKI',{class:'eyebrow'}),title,n('p','Zawody wędkarskie i wydarzenia dla dzieci'));
   const logo=n('img',null,{src:'/logo.avif?v=024',alt:'Logo Koła PZW nr 7 Warszawa-Ochota',class:'hero-logo',width:'110',height:'110'});
   const hero=box('hero',copy,logo);
-  const calendar=calendarView(events.filter(e=>['planned','open','closed'].includes(e.status)));
+  const calendar=calendarView(upcomingCalendar());
   const calendarHeading=calendar.querySelector('h2');calendarHeading.tabIndex=-1;
   const shortcut=(label,description,fn)=>{const b=button('',fn);b.className='home-shortcut';b.append(n('strong',label),n('span',description));return b;};
   const shortcuts=box('home-shortcuts',
@@ -906,24 +910,49 @@ async function adminView(tab,seq,eventId,newEvent=false){
       const disciplineInput=input('discipline',e.discipline,'text',true);
       disciplineInput.setAttribute('list','admin-competition-disciplines');
       const disciplineSuggestions=[...new Set([...standardDisciplines,'Feeder','Karpiowe','Mucha','Podlodowe','Morskie',
-        ...archiveFilterDisciplines(events)])].sort((a,b)=>a.localeCompare(b,'pl'));
+        ...archiveFilterDisciplines(events).filter(d=>!calendarKind(d))])].sort((a,b)=>a.localeCompare(b,'pl'));
       const disciplineList=n('datalist',null,{id:'admin-competition-disciplines'});
       disciplineList.append(...disciplineSuggestions.map(d=>n('option',null,{value:d})));
-      const fields=[field('Nazwa zawodów',input('title',e.title,'text',true)),
+      const existingKind=calendarKind(e.discipline)||'';
+      const kind=select('calendar_kind',[['','Zawody wędkarskie'],...calendarKinds.map(x=>[x,x])],existingKind);
+      const titleInput=input('title',e.title,'text',true),titleField=field('Nazwa zawodów',titleInput);
+      const venueInput=input('venue',e.venue),venueField=field('Łowisko',venueInput);
+      const sourceInput=input('source_url',e.source_url,'url'),sourceField=field('Źródło historycznych wyników',sourceInput);
+      const scopeField=field('Poziom zawodów',scope),disciplineField=field('Dyscyplina',disciplineInput);
+      const gpField=box('admin-competition-gp',gp,gpHelp);
+      const calendarStatus=select('calendar_status',[['planned','Opublikowane w kalendarzu'],['cancelled','Odwołane']],e.status||'planned');
+      const calendarStatusField=field('Status',calendarStatus);
+      const fields=[...(id?[]:[field('Rodzaj',kind)]),titleField,
         field('Data',input('event_date',e.event_date,/^\d{4}$/.test(e.event_date||'')?'text':'date',true)),
-        field('Dyscyplina',disciplineInput),field('Łowisko',input('venue',e.venue)),
-        field('Poziom zawodów',scope),statusField,box('admin-competition-gp',gp,gpHelp),
-        field('Źródło historycznych wyników',input('source_url',e.source_url,'url')),field('Informacje',input('notes',e.notes))];
+        disciplineField,venueField,scopeField,statusField,calendarStatusField,gpField,sourceField,field('Informacje',input('notes',e.notes))];
       const settings=form(fields,'Zapisz zawody',async(b)=>{
-        const r=await api('/api/admin/event',{...b,id:id||undefined,gp:scope.value==='club'&&gpBox.checked});
+        const nonCompetition=kind.value;
+        const {calendar_kind,calendar_status,...payload}=b;
+        const r=await api('/api/admin/event',nonCompetition
+          ?{...payload,id:id||undefined,discipline:nonCompetition,scope:'club',status:calendar_status,gp:false}
+          :{...payload,id:id||undefined,gp:scope.value==='club'&&gpBox.checked});
         formDirty=false;
         if(seq===sequence)await adminEventsRoute({event:r.id},'replace');
       });
+      const headingEl=heading('','h3'),help=info('');
+      const syncKind=()=>{
+        const other=!!kind.value;
+        for(const [wrapper,control] of [[disciplineField,disciplineInput],[scopeField,scope],[statusField,status],[sourceField,sourceInput]]){
+          wrapper.hidden=other;control.disabled=other;
+        }
+        gpField.hidden=other;gpBox.disabled=other||scope.value!=='club';
+        calendarStatusField.hidden=!other;calendarStatus.disabled=!other;
+        titleField.firstChild.nodeValue=other?'Nazwa wydarzenia':'Nazwa zawodów';
+        venueField.firstChild.nodeValue=other?'Miejsce':'Łowisko';
+        headingEl.textContent=other?(id?'Edycja wydarzenia: ':'Nowe wydarzenie: ')+kind.value:(id?'Edycja zawodów':'Nowe zawody');
+        settings.querySelector('button[type=submit]').textContent=other?'Zapisz wydarzenie':'Zapisz zawody';
+        help.textContent=other?'Wydarzenie nie ma zapisów, losowania ani punktacji GPx.':'Po zapisie przejdziesz do zarządzania zawodami. Losowanie kołowe wymaga zamknięcia zapisów.';
+      };
       formDirty=false;
+      kind.addEventListener('change',syncKind);syncKind();
       settings.addEventListener('input',()=>{formDirty=true});settings.addEventListener('change',()=>{formDirty=true});
-      content.replaceChildren(box('card',heading(id?'Edycja zawodów':'Nowe zawody','h3'),
-        ...(id?[info(eventName(e))]:[info('Po zapisie przejdziesz do zarządzania zawodami. Losowanie kołowe wymaga zamknięcia zapisów.')]),settings,disciplineList));
-      if(!id)return;
+      content.replaceChildren(box('card',headingEl,id?info(eventName(e)):help,settings,disciplineList));
+      if(!id||existingKind)return;
       const reload=async focus=>{await edit(id);if(focus==='organizer'){const p=content.querySelector('.organizer-draw');if(p){p.tabIndex=-1;p.focus();}}};
       const regStatus=select('status',[['confirmed','Potwierdzony'],['pending','Oczekuje'],['reserve','Rezerwa'],['withdrawn','Wycofany']]);
       content.append(box('card',heading('Lista startowa i zapisy','h3'),table(['Zawodnik','Status'],ed.registrations.map(r=>[r.first_name+' '+r.last_name,label(r.status)])),form([field('Zawodnik',playerSelect(roster)),field('Status',regStatus)],'Zapisz / aktualizuj',async b=>{await api('/api/admin/registration',{...b,event_id:id});await reload()})));

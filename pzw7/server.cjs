@@ -231,7 +231,10 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
   const transaction=fn=>{db.exec('BEGIN IMMEDIATE');try{const v=fn();db.exec('COMMIT');return v}catch(e){db.exec('ROLLBACK');throw e}};
   const withScope=e=>({...e,scope:get('SELECT scope FROM pzw7_event_scope WHERE event_id=?',e.id)?.scope||inferScope(e)});
   const event=(id)=>{const e=get('SELECT e.*,m.venue,m.gp,m.source_url,m.notes FROM pzw7_player_events e LEFT JOIN pzw7_event_meta m ON m.event_id=e.id WHERE e.id=?',id);if(!e)fail('Nie znaleziono zawodów.',404);return withScope(e);};
-  const organizerAvailable=e=>e.scope==='club'&&!/^(?:pzw7-)?archive-/.test(e.id)&&!['finished','cancelled'].includes(e.status);
+  const calendarKinds=new Map(['Zebranie','Wydarzenie','Zarybienie'].map(k=>[k.toLocaleLowerCase('pl'),k]));
+  const calendarKind=d=>calendarKinds.get(d?.trim().toLocaleLowerCase('pl'))||'';
+  const competitionEvent=id=>{const e=event(id);if(calendarKind(e.discipline))fail('To wydarzenie nie jest zawodami.',409);return e;};
+  const organizerAvailable=e=>!calendarKind(e.discipline)&&e.scope==='club'&&!/^(?:pzw7-)?archive-/.test(e.id)&&!['finished','cancelled'].includes(e.status);
   const drawDrafts=id=>all('SELECT * FROM pzw7_draw_drafts WHERE event_id=? ORDER BY round',id)
     .map(x=>({round:x.round,round_count:x.round_count,layout:x.layout,lineup:JSON.parse(x.lineup_json),assignments:JSON.parse(x.assignments_json),created_at:x.created_at}));
   const weighingAllowed=e=>e.discipline.trim().toLowerCase()==='method feeder';
@@ -361,7 +364,7 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
   // Authenticated, transactional result import. No name-based automatic linking.
   const importKey=(first,last)=>JSON.stringify([first.normalize('NFC').trim().replace(/\s+/g,' ').toLocaleLowerCase('pl'),last.normalize('NFC').trim().replace(/\s+/g,' ').toLocaleLowerCase('pl')]);
   function batchResults(b,commit){
-    const ev=event(str(b.event_id,100));
+    const ev=competitionEvent(str(b.event_id,100));
     if(ev.status==='cancelled')fail('Nie można importować wyników odwołanych zawodów.');
     if(!Array.isArray(b.rows)||!b.rows.length||b.rows.length>1000)fail('Wymagane 1–1000 wierszy.');
     const groups=new Map();
@@ -897,7 +900,7 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
         return send(200,c);
       }
       if(m==='POST'&&p==='/api/signup'){
-        limit(req,'signup',30);const b=await body(req),id=str(b.event_id,100);if(event(id).status!=='open')fail('Zapisy nie są otwarte.');
+        limit(req,'signup',30);const b=await body(req),id=str(b.event_id,100);if(competitionEvent(id).status!=='open')fail('Zapisy nie są otwarte.');
         if(s?.role==='player'){const pl=get('SELECT id FROM pzw7_players WHERE account_id=? AND active=1',s.account_id);if(!pl)fail('Brak aktywnego konta.',403);const old=get('SELECT status FROM pzw7_player_registrations WHERE player_id=? AND event_id=?',pl.id,id);
           if(!old||old.status==='withdrawn')store.setRegistration({player_id:pl.id,event_id:id,status:'pending'});
           return send(200,{ok:true,message:'Zapis przyjęty.'});
@@ -954,15 +957,19 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
           if(p==='/api/admin/event'){
             const id=b.id?str(b.id,100):randomUUID(),status=str(b.status,20),date=str(b.event_date,10),title=str(b.title),discipline=str(b.discipline,100),venue=str(b.venue??'',150,false),source=str(b.source_url??'',500,false),notes=str(b.notes??'',1000,false);
             if(source){let u;try{u=new URL(source)}catch{fail('Nieprawidłowy adres źródła.')}if(u.protocol!=='https:'&&u.protocol!=='http:')fail('Nieprawidłowy adres źródła.');}
+            const kind=calendarKind(discipline);
+            const old=get('SELECT discipline FROM pzw7_player_events WHERE id=?',id);
+            if(old&&calendarKind(old.discipline)!==kind)fail('Nie można zmienić rodzaju zapisanego wydarzenia.',409);
             if(typeof b.gp!=='boolean')fail('Wskaż, czy zawody są do GP.');
             const scope=b.scope??get('SELECT scope FROM pzw7_event_scope WHERE event_id=?',id)?.scope??inferScope({id,title});
             if(!eventScopes.has(scope))fail('Nieprawidłowy poziom zawodów.');
             if(scope!=='club'&&b.gp)fail('Do GPx Koła można zaliczać tylko zawody PZW7.');
-            transaction(()=>{store.upsertEvent({id,title,event_date:date,discipline,status,allowYearOnly:!!get('SELECT id FROM pzw7_player_events WHERE id=? AND event_date=? AND length(event_date)=4',id,date)});run(`INSERT INTO pzw7_event_meta VALUES(?,?,?,?,?)
+            if(kind&&(scope!=='club'||b.gp||!['planned','cancelled'].includes(status)))fail('To wydarzenie jest kołowe i nie ma zapisów ani punktacji GPx.');
+            transaction(()=>{store.upsertEvent({id,title,event_date:date,discipline:kind||discipline,status,allowYearOnly:!!get('SELECT id FROM pzw7_player_events WHERE id=? AND event_date=? AND length(event_date)=4',id,date)});run(`INSERT INTO pzw7_event_meta VALUES(?,?,?,?,?)
               ON CONFLICT(event_id) DO UPDATE SET venue=excluded.venue,gp=excluded.gp,source_url=excluded.source_url,notes=excluded.notes`,id,venue,Number(b.gp),source,notes);run('INSERT INTO pzw7_event_scope(event_id,scope) VALUES(?,?) ON CONFLICT(event_id) DO UPDATE SET scope=excluded.scope',id,scope);});
             return send(200,event(id));
           }
-          if(p==='/api/admin/registration'){store.setRegistration({player_id:str(b.player_id,100),event_id:str(b.event_id,100),status:str(b.status,20)});return send(200,{ok:true});}
+          if(p==='/api/admin/registration'){const e=competitionEvent(str(b.event_id,100));store.setRegistration({player_id:str(b.player_id,100),event_id:e.id,status:str(b.status,20)});return send(200,{ok:true});}
           if(p==='/api/admin/request'){
             const r=get('SELECT * FROM pzw7_signup_requests WHERE id=?',str(b.request_id,100));if(!r||r.status!=='pending')fail('Zgłoszenie już rozpatrzone.');
             transaction(()=>{if(b.reject===true){run("UPDATE pzw7_signup_requests SET status='rejected' WHERE id=?",r.id);}
@@ -971,7 +978,7 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
           }
           if(p==='/api/admin/result'){
             const id=str(b.event_id,100),pid=str(b.player_id,100),round=str(b.round_key,100);
-            const e=event(id);
+            const e=competitionEvent(id);
             if(b.points!=null&&(!e.gp||round!=='overall'||typeof b.points!=='number'||!Number.isFinite(b.points)||b.points<0))fail('Punkty GP tylko dla klasyfikacji końcowej zawodów GP.');
             transaction(()=>{store.setResult({player_id:pid,event_id:id,round_key:round,placing:b.placing==null?null:num(b.placing,1),weight_g:b.weight_g==null?null:num(b.weight_g),source_ref:str(b.source_ref??'',500,false)});
               if(b.points!=null)run('INSERT INTO pzw7_gp_points VALUES(?,?,?) ON CONFLICT(event_id,player_id) DO UPDATE SET points=excluded.points',id,pid,b.points);

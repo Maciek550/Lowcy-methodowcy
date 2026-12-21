@@ -357,3 +357,8 @@ main table:not(.compact-table) th{max-width:125px}
 
 .result-list .result-card-date{color:var(--ink);font-weight:750;white-space:nowrap}
 .result-list .event>button:last-child{margin-top:auto}
+
+.calendar-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 14px;margin-bottom:12px}
+.calendar-heading h2,main[data-view=home] .calendar-heading h2{margin:0}
+.calendar-heading button{flex:none}
+.admin-panel .field[hidden],.admin-panel .admin-competition-form-status[hidden],.admin-panel .admin-competition-gp[hidden]{display:none}
