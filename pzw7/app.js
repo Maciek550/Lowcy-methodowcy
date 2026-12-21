@@ -17,7 +17,7 @@ const emptyProfileFilters=()=>({year:'',discipline:'',scope:''});
 let profileFilters=emptyProfileFilters();
 const emptyAdminEventFilters=()=>({group:'current',search:'',year:'',discipline:'',scope:'',status:'',limit:40});
 let adminEventFilters=emptyAdminEventFilters();
-let resultFilters={year:'',discipline:'',scope:''},gpFilters={year:'',discipline:''},calendarFilter='';
+let resultFilters={year:'',discipline:'',scope:'',venue:'',search:''},gpFilters={year:'',discipline:''},calendarFilter='';
 const backControl=$('app-back'),routeMarker='pzw7-nav-1';
 let route=null,restoring=false;
 const validViews=new Set(['home','events','results','gp','points','profile','admin','login','register','signup']);
@@ -368,11 +368,44 @@ async function resultDetail(id,seq){
 }
 function resultsList(){
   const rows=events.filter(e=>e.status==='finished'),f=selectFilter(rows,resultFilters.year,resultFilters.discipline,resultFilters.scope);
+  const venueKey=value=>{
+    const name=String(value??'').trim();
+    const key=searchCompetition(name);
+    // Historical records may have a season summary or missing-data note in the venue field.
+    const notVenue=/^(?:cykle?\b.*|klasyfikacja\b.*|nie (?:podano|ustalono|dotyczy)\b.*|lowisko nie(?:okreslone|potwierdzone)|brak danych|grand prix polski|okreg mazowiecki pzw|cztery zawody|ostatnie 30 tur)$/;
+    return key&&!notVenue.test(key)?name.toLocaleLowerCase('pl'):'';
+  };
+  const names=new Map();
+  for(const e of rows){const key=venueKey(e.venue);if(key&&!names.has(key))names.set(key,e.venue.trim())}
+  const venue=select('venue',[['','Wszystkie łowiska'],...[...names].sort((a,b)=>a[1].localeCompare(b[1],'pl'))],resultFilters.venue);
+  const search=input('result-search',resultFilters.search,'search');
+  search.placeholder='Np. Puchar Wisły';
+  f.ui.classList.add('result-filters');
+  f.ui.append(field('Łowisko',venue),field('Szukaj po nazwie zawodów',search));
+  const searchable=new Map(rows.map(e=>[e.id,{title:searchCompetition(e.title),venue:venueKey(e.venue)}]));
   const count=countStatus(),content=box('grid'),list=box('result-list',heading('Wyniki '+archiveYears()),f.ui,count,content);
   main.append(list);
   function open(id){saveRoute({returnFocus:id,scroll:window.scrollY});render('results',{event:id})}
-  function update(){resultFilters={year:f.y.value,discipline:f.d.value,scope:f.scope.value};saveRoute({resultFilters:{...resultFilters}});const visible=f.filter();showEventCount(count,rows.length,visible.length,[f.scope,f.d,f.y].map(filterChoice).filter(Boolean));content.replaceChildren(...(visible.length?visible.map(e=>{const openButton=button('Otwórz wyniki',()=>open(e.id),true);openButton.dataset.resultId=e.id;const title=heading(e.title,'h3');const titleButton=button(e.title,()=>open(e.id));titleButton.className='result-title';title.replaceChildren(titleButton);return box('card event',title,info(date(e.event_date)+' · '+e.discipline),openButton)}):[empty('Brak wyników w tym zakresie.')]))}
-  f.y.onchange=f.d.onchange=f.scope.onchange=update;update();
+  function update(){
+    resultFilters={year:f.y.value,discipline:f.d.value,scope:f.scope.value,venue:venue.value,search:search.value};
+    saveRoute({resultFilters:{...resultFilters}});
+    const query=searchCompetition(search.value),terms=query?query.split(' '):[];
+    const visible=f.filter().filter(e=>{
+      const match=searchable.get(e.id);
+      return (!venue.value||match.venue===venue.value)&&terms.every(term=>match.title.includes(term));
+    });
+    const applied=[f.scope,f.d,f.y,venue].map(filterChoice).filter(Boolean);
+    if(query)applied.push('Szukaj: '+search.value.trim());
+    showEventCount(count,rows.length,visible.length,applied);
+    content.replaceChildren(...(visible.length?visible.map(e=>{
+      const openButton=button('Otwórz wyniki',()=>open(e.id),true);openButton.dataset.resultId=e.id;
+      const title=heading(e.title,'h3'),titleButton=button(e.title,()=>open(e.id));
+      titleButton.className='result-title';title.replaceChildren(titleButton);
+      return box('card event',title,info(date(e.event_date)+' · '+e.discipline),openButton);
+    }):[empty('Brak wyników w tym zakresie.')]));
+  }
+  f.y.onchange=f.d.onchange=f.scope.onchange=venue.onchange=update;
+  search.addEventListener('input',update);update();
 }
 async function gpView(seq){
   const archive=await api('/api/gp-seasons');if(seq!==sequence)return;

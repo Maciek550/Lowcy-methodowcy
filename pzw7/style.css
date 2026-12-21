@@ -328,3 +328,10 @@ main table:not(.compact-table) th{max-width:125px}
 .admin-competition-browser [hidden]{display:none}
 .admin-competition-form-status{min-width:0}
 .admin-competition-form-status small{display:block;margin-top:3px}
+
+/* Keep the archive controls compact without forcing long venue names to widen the page. */
+.result-filters {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end}
+.result-filters > .field {min-width:0}
+.result-filters :is(select,input) {width:100%;min-width:0;max-width:100%}
+@media (max-width:960px){.result-filters{grid-template-columns:repeat(3,minmax(0,1fr))}.result-filters>.field:last-child{grid-column:span 2}}
+@media (max-width:620px){.result-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
