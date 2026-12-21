@@ -1,0 +1,758 @@
+{
+  "events": [
+    {
+      "id": "archive-2013-national-mucha-gpp-dwuletnia-2012-2013",
+      "event_date": "2013",
+      "title": "Muchowa klasyfikacja GPx Polski seniorów 2012–2013",
+      "discipline": "Mucha",
+      "venue": "",
+      "gp": false,
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/14mlzp/14977-pliki-klasyfikacja-muchowa-gp-20122013.pdf#page=5",
+      "note": "Wyciąg z opublikowanej klasyfikacji dwuletniej, bez przeliczania historycznego GPx i bez dopisywania odrębnych startów w 2012 r. Przynależność Leszka Mularczyka do Koła 7 w 2013 r. potwierdzają Muchowe Mistrzostwa Koła: https://pzw7.ompzw.pl/artykul/2013-muchowe-mo-i-mk-31-05-01-06-2013.",
+      "sections": [
+        {
+          "label": "Klasyfikacja łączna – zawodnik Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "2012 – pkt za ryby",
+            "2012 – punkty sektorowe",
+            "2013 – pkt za ryby",
+            "2013 – punkty sektorowe",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Leszek",
+              "last_name": "Mularczyk",
+              "source": "MULARCZYK Leszek",
+              "round_key": "overall",
+              "placing": 115,
+              "weight_g": null,
+              "points": 6240,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "115",
+                "Leszek Mularczyk",
+                "4300",
+                "566,5",
+                "1940",
+                "579,5",
+                "6240",
+                "1146",
+                "35,2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2012-06-23-national-mucha-puchar-romaniszyna",
+      "event_date": "2012-06-23",
+      "title": "Muchowe GPP – Puchar Romaniszyna (23–24.06.2012)",
+      "discipline": "Mucha",
+      "venue": "Dunajec, Szczawnica",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/csdfri/14976-pliki-dunajec-2012.pdf#page=3",
+      "gp": false,
+      "note": "Punkty za ryby, nie waga. Protokół podaje miejsca sektorowe jako punkty sektorowe; nie podaje miejsc ogólnych w pojedynczych turach. Starty w Kole 7 potwierdzają Muchowe Mistrzostwa Koła 2013.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – wyniki Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Stanowisko"
+          ],
+          "rows": [
+            {
+              "first_name": "Leszek",
+              "last_name": "Mularczyk",
+              "source": "MULARCZYK Leszek",
+              "round_key": "overall",
+              "placing": 68,
+              "weight_g": null,
+              "points": 3700,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "68",
+                "Leszek Mularczyk",
+                "WTP Okręg Mazowiecki",
+                "3 700",
+                "65,5",
+                "35,2",
+                "—"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Stanowisko"
+          ],
+          "rows": [
+            {
+              "first_name": "Leszek",
+              "last_name": "Mularczyk",
+              "source": "MULARCZYK Leszek",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 1600,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "—",
+                "Leszek Mularczyk",
+                "WTP Okręg Mazowiecki",
+                "1 600",
+                "27,0",
+                "35,2",
+                "B-38"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Stanowisko"
+          ],
+          "rows": [
+            {
+              "first_name": "Leszek",
+              "last_name": "Mularczyk",
+              "source": "MULARCZYK Leszek",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 1420,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "—",
+                "Leszek Mularczyk",
+                "WTP Okręg Mazowiecki",
+                "1 420",
+                "15,0",
+                "34,8",
+                "C-28"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 3 – wyniki Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Stanowisko"
+          ],
+          "rows": [
+            {
+              "first_name": "Leszek",
+              "last_name": "Mularczyk",
+              "source": "MULARCZYK Leszek",
+              "round_key": "T3",
+              "placing": null,
+              "weight_g": null,
+              "points": 680,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "—",
+                "Leszek Mularczyk",
+                "WTP Okręg Mazowiecki",
+                "680",
+                "23,5",
+                "28,5",
+                "A-4"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2012-10-06-national-mucha-jesienny-lipien-sanu",
+      "event_date": "2012-10-06",
+      "title": "Muchowe GPP – XXIX Jesienny Lipień Sanu (6–7.10.2012)",
+      "discipline": "Mucha",
+      "venue": "San i zbiornik Myczkowce, Lesko",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/d6bwfu/14976-pliki-lipien-sanu-2012.pdf#page=4",
+      "gp": false,
+      "note": "Punkty za ryby, nie waga. Protokół podaje miejsca sektorowe jako punkty sektorowe; nie podaje miejsc ogólnych w pojedynczych turach. Starty w Kole 7 potwierdzają Muchowe Mistrzostwa Koła 2013. W II i III turze kolumna punktów za ryby jest pusta w oryginale.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – wyniki Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Stanowisko"
+          ],
+          "rows": [
+            {
+              "first_name": "Leszek",
+              "last_name": "Mularczyk",
+              "source": "MULARCZYK Leszek",
+              "round_key": "overall",
+              "placing": 110,
+              "weight_g": null,
+              "points": 600,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "110",
+                "Leszek Mularczyk",
+                "WTP Okręg Mazowiecki",
+                "600",
+                "105,0",
+                "24,2",
+                "—"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Stanowisko"
+          ],
+          "rows": [
+            {
+              "first_name": "Leszek",
+              "last_name": "Mularczyk",
+              "source": "MULARCZYK Leszek",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 600,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "—",
+                "Leszek Mularczyk",
+                "WTP Okręg Mazowiecki",
+                "600",
+                "27,0",
+                "24,2",
+                "B-35"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Stanowisko"
+          ],
+          "rows": [
+            {
+              "first_name": "Leszek",
+              "last_name": "Mularczyk",
+              "source": "MULARCZYK Leszek",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": null,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "—",
+                "Leszek Mularczyk",
+                "WTP Okręg Mazowiecki",
+                "—",
+                "39,0",
+                "—",
+                "C-24"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 3 – wyniki Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Stanowisko"
+          ],
+          "rows": [
+            {
+              "first_name": "Leszek",
+              "last_name": "Mularczyk",
+              "source": "MULARCZYK Leszek",
+              "round_key": "T3",
+              "placing": null,
+              "weight_g": null,
+              "points": null,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "—",
+                "Leszek Mularczyk",
+                "WTP Okręg Mazowiecki",
+                "—",
+                "39,0",
+                "—",
+                "A-3"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2012-08-24-national-mucha-mp-seniorow",
+      "event_date": "2012-08-24",
+      "title": "XXXVI Muchowe Mistrzostwa Polski Seniorów (24–26.08.2012)",
+      "discipline": "Mucha",
+      "venue": "Dunajec",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/jgcpjq/14976-pliki-mp-seniorow-2012.pdf#page=4",
+      "gp": false,
+      "note": "Punkty za ryby, nie waga. Protokół podaje miejsca sektorowe jako punkty sektorowe; nie podaje miejsc ogólnych w pojedynczych turach. Starty w Kole 7 potwierdzają Muchowe Mistrzostwa Koła 2013. W nagłówku źródła nazwa miejscowości jest zapisana jako „Szczawne”; podano pewną nazwę rzeki.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – wyniki Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Stanowisko"
+          ],
+          "rows": [
+            {
+              "first_name": "Robert",
+              "last_name": "Mularczyk",
+              "source": "MULARCZYK Robert",
+              "round_key": "overall",
+              "placing": 106,
+              "weight_g": null,
+              "points": 5820,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "106",
+                "Robert Mularczyk",
+                "WTP Okręg Mazowiecki",
+                "5 820",
+                "96,0",
+                "41,0",
+                "—"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Stanowisko"
+          ],
+          "rows": [
+            {
+              "first_name": "Robert",
+              "last_name": "Mularczyk",
+              "source": "MULARCZYK Robert",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 2400,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "—",
+                "Robert Mularczyk",
+                "WTP Okręg Mazowiecki",
+                "2 400",
+                "30,0",
+                "41,0",
+                "A-6"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Stanowisko"
+          ],
+          "rows": [
+            {
+              "first_name": "Robert",
+              "last_name": "Mularczyk",
+              "source": "MULARCZYK Robert",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 2800,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "—",
+                "Robert Mularczyk",
+                "WTP Okręg Mazowiecki",
+                "2 800",
+                "26,0",
+                "31,7",
+                "B-25"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 3 – wyniki Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Stanowisko"
+          ],
+          "rows": [
+            {
+              "first_name": "Robert",
+              "last_name": "Mularczyk",
+              "source": "MULARCZYK Robert",
+              "round_key": "T3",
+              "placing": null,
+              "weight_g": null,
+              "points": 620,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "—",
+                "Robert Mularczyk",
+                "WTP Okręg Mazowiecki",
+                "620",
+                "40,0",
+                "25,2",
+                "C-10"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2012-national-mucha-gpp-final",
+      "event_date": "2012",
+      "title": "Muchowe Grand Prix Polski Seniorów 2012 – klasyfikacja końcowa",
+      "discipline": "Mucha",
+      "venue": "Klasyfikacja sezonu",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/qxsrl1/14976-pliki-klasyfikacja-muchowa-gpx-2012.pdf#page=3",
+      "gp": false,
+      "note": "Wyniki sezonu bez przeliczania historycznej punktacji. Punkty za ryby, nie waga. Starty w Kole 7 potwierdzają Muchowe Mistrzostwa Koła 2013.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – wyniki Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Stanowisko"
+          ],
+          "rows": [
+            {
+              "first_name": "Leszek",
+              "last_name": "Mularczyk",
+              "source": "MULARCZYK Leszek",
+              "round_key": "overall",
+              "placing": 127,
+              "weight_g": null,
+              "points": 4300,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "127",
+                "Leszek Mularczyk",
+                "WTP Okręg Mazowiecki",
+                "4 300",
+                "566,5",
+                "35,2",
+                "—"
+              ]
+            },
+            {
+              "first_name": "Robert",
+              "last_name": "Mularczyk",
+              "source": "MULARCZYK Robert",
+              "round_key": "overall",
+              "placing": 133,
+              "weight_g": null,
+              "points": 5820,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "133",
+                "Robert Mularczyk",
+                "WTP Okręg Mazowiecki",
+                "5 820",
+                "576,0",
+                "41,0",
+                "—"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2014-08-29-national-mucha-mp-seniorow",
+      "event_date": "2014-08-29",
+      "title": "XXXVIII Muchowe Mistrzostwa Polski Seniorów (29–31.08.2014)",
+      "discipline": "Mucha",
+      "venue": "Biały Dunajec i Dunajec, okolice Szczawnicy",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/pd2msq/17612-pliki-muchowe-mp-seniorow-2014.pdf#page=8",
+      "gp": false,
+      "note": "W protokole po II turach Robert Mularczyk był 130. (str. 30); to nie jest miejsce końcowe. III turę oraz łączny wynik zawodów uzupełniono z rubryki Mistrzostw Polski w klasyfikacji sezonu (str. 3). Nie odnaleziono pełnego miejsca końcowego ani ogólnej lokaty III tury. Starty w Kole 7 potwierdzają Muchowe Mistrzostwa Koła 2014.",
+      "sections": [
+        {
+          "label": "Wynik po trzech turach – bez potwierdzonego miejsca końcowego",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Stanowisko"
+          ],
+          "rows": [
+            {
+              "first_name": "Robert",
+              "last_name": "Mularczyk",
+              "source": "MULARCZYK Robert",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 7440,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "—",
+                "Robert Mularczyk",
+                "Okręg Mazowiecki",
+                "7 440",
+                "85,0",
+                "39,5",
+                "—"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Stanowisko"
+          ],
+          "rows": [
+            {
+              "first_name": "Robert",
+              "last_name": "Mularczyk",
+              "source": "MULARCZYK Robert",
+              "round_key": "T1",
+              "placing": 74,
+              "weight_g": null,
+              "points": 2160,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "74",
+                "Robert Mularczyk",
+                "Okręg Mazowiecki",
+                "2 160",
+                "25,0",
+                "33,5",
+                "C-53"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Stanowisko"
+          ],
+          "rows": [
+            {
+              "first_name": "Robert",
+              "last_name": "Mularczyk",
+              "source": "MULARCZYK Robert",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": null,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "NK",
+                "Robert Mularczyk",
+                "Okręg Mazowiecki",
+                "—",
+                "56,0",
+                "—",
+                "A-5"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 3 – wyniki Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Stanowisko"
+          ],
+          "rows": [
+            {
+              "first_name": "Robert",
+              "last_name": "Mularczyk",
+              "source": "MULARCZYK Robert",
+              "round_key": "T3",
+              "placing": null,
+              "weight_g": null,
+              "points": 5280,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "—",
+                "Robert Mularczyk",
+                "Okręg Mazowiecki",
+                "5 280",
+                "4,0",
+                "39,5",
+                "—"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2014-national-mucha-gpp-final",
+      "event_date": "2014",
+      "title": "Muchowe Grand Prix Polski Seniorów 2014 – klasyfikacja końcowa",
+      "discipline": "Mucha",
+      "venue": "Klasyfikacja sezonu",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/5rwnb1/17612-pliki-klasyfikacja-muchowa-gpx-2014.pdf#page=3",
+      "gp": false,
+      "note": "Klasyfikacja sezonu podaje punkty za ryby, nie wagę. Przynależność do Koła 7 potwierdzają Muchowe Mistrzostwa Koła 2014.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – wyniki Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Stanowisko"
+          ],
+          "rows": [
+            {
+              "first_name": "Robert",
+              "last_name": "Mularczyk",
+              "source": "MULARCZYK Robert",
+              "round_key": "overall",
+              "placing": 140,
+              "weight_g": null,
+              "points": 7440,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "140",
+                "Robert Mularczyk",
+                "Okręg Mazowiecki",
+                "7 440",
+                "583,0",
+                "39,5",
+                "—"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

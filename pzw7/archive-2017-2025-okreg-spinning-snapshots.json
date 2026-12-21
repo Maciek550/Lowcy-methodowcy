@@ -1,0 +1,2128 @@
+{
+  "events": [
+    {
+      "id": "archive-2017-okreg-spinning-ind-dwuletnia-3817",
+      "event_date": "2017",
+      "title": "Spinningowe GPx Okręgu Mazowieckiego seniorów 2016–2017 – stan na 15.10.2017 (protokół 3817)",
+      "scope": "district",
+      "discipline": "Spinning",
+      "venue": "",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-3817.pdf",
+      "gp": false,
+      "note": "Klasyfikacja dwuletnia. W kolumnach roczników: najdłuższa ryba [cm] / punkty za ryby / punkty sektorowe. Punkty za ryby nie są wagą. Kreska oznacza brak wartości w protokole. Pod tą samą datą archiwum linkuje dwa różne zestawienia; wskazano numer tego pliku.",
+      "sections": [
+        {
+          "label": "Klasyfikacja dwuletnia seniorów – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Klub",
+            "2016",
+            "2017",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "overall",
+              "placing": 6,
+              "weight_g": null,
+              "points": 3740,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "6",
+                "Daniel Sobczak",
+                "Koło 7 Warszawa Ochota",
+                "27,2 / 1850 / 98,5",
+                "29,6 / 1890 / 48,0",
+                "29,6",
+                "3740",
+                "146,5"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "overall",
+              "placing": 13,
+              "weight_g": null,
+              "points": 5700,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "13",
+                "Piotr Kozak",
+                "Koło 7 Warszawa Ochota",
+                "30,9 / 3720 / 83,5",
+                "28,4 / 1980 / 91,0",
+                "30,9",
+                "5700",
+                "174,5"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "overall",
+              "placing": 19,
+              "weight_g": null,
+              "points": 3890,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "19",
+                "Adam Dąbrowski",
+                "Koło 7 Warszawa Ochota",
+                "25,4 / 1050 / 110,5",
+                "57,2 / 2840 / 113,0",
+                "57,2",
+                "3890",
+                "223,5"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "URBAŃSKA Monika",
+              "round_key": "overall",
+              "placing": 23,
+              "weight_g": null,
+              "points": 2500,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "23",
+                "Monika Urbańska",
+                "Koło 7 Warszawa Ochota",
+                "50,8 / 1620 / 109,0",
+                "23,8 / 880 / 122,0",
+                "50,8",
+                "2500",
+                "231,0"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "KUCHARCZUK Paweł",
+              "round_key": "overall",
+              "placing": 34,
+              "weight_g": null,
+              "points": 4450,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "34",
+                "Paweł Kucharczuk",
+                "Koło 7 Warszawa Ochota",
+                "54,3 / 2280 / 155,5",
+                "50,8 / 2170 / 90,0",
+                "54,3",
+                "4450",
+                "245,5"
+              ]
+            },
+            {
+              "first_name": "Ernest",
+              "last_name": "Domagała",
+              "source": "DOMAGAŁA Ernest",
+              "round_key": "overall",
+              "placing": 41,
+              "weight_g": null,
+              "points": 4450,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "41",
+                "Ernest Domagała",
+                "Koło 7 Warszawa Ochota",
+                "58,5 / 2610 / 110,0",
+                "62,1 / 1840 / 158,0",
+                "62,1",
+                "4450",
+                "268,0"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "overall",
+              "placing": 47,
+              "weight_g": null,
+              "points": 2600,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "47",
+                "Jan Frąckiewicz",
+                "Koło 7 Warszawa Ochota",
+                "21,0 / 310 / 207,5",
+                "28,4 / 2290 / 69,0",
+                "28,4",
+                "2600",
+                "276,5"
+              ]
+            },
+            {
+              "first_name": "Sylwia",
+              "last_name": "Murasicka",
+              "source": "MURASICKA Sylwia",
+              "round_key": "overall",
+              "placing": 100,
+              "weight_g": null,
+              "points": 1640,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "100",
+                "Sylwia Murasicka",
+                "Koło 7 Warszawa Ochota",
+                "22,8 / 880 / 208,0",
+                "23,0 / 760 / 153,0",
+                "23,0",
+                "1640",
+                "361,0"
+              ]
+            },
+            {
+              "first_name": "Jerzy",
+              "last_name": "Tokarski",
+              "source": "TOKARSKI Jerzy",
+              "round_key": "overall",
+              "placing": 136,
+              "weight_g": null,
+              "points": 860,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "136",
+                "Jerzy Tokarski",
+                "Koło 7 Warszawa Ochota",
+                "25,4 / 860 / 172,0",
+                "— / — / 218,0",
+                "25,4",
+                "860",
+                "390,0"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "TYSZKIEWICZ Remigiusz",
+              "round_key": "overall",
+              "placing": 145,
+              "weight_g": null,
+              "points": 730,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "145",
+                "Remigiusz Tyszkiewicz",
+                "Koło 7 Warszawa Ochota",
+                "28,1 / 730 / 183,0",
+                "— / — / 218,0",
+                "28,1",
+                "730",
+                "401,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "ZIMNIEWICZ Piotr",
+              "round_key": "overall",
+              "placing": 181,
+              "weight_g": null,
+              "points": 620,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "181",
+                "Piotr Zimniewicz",
+                "Koło 7 Warszawa Ochota",
+                "20,7 / 620 / 216,0",
+                "— / — / 218,0",
+                "20,7",
+                "620",
+                "434,0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2018-okreg-spinning-ind-dwuletnia-4549",
+      "event_date": "2018",
+      "title": "Spinningowe GPx Okręgu Mazowieckiego seniorów 2017–2018 – stan na 22.09.2018 (protokół 4549)",
+      "scope": "district",
+      "discipline": "Spinning",
+      "venue": "",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-4549.pdf",
+      "gp": false,
+      "note": "Klasyfikacja dwuletnia. W kolumnach roczników: najdłuższa ryba [cm] / punkty za ryby / punkty sektorowe. Punkty za ryby nie są wagą. Kreska oznacza brak wartości w protokole. Pod tą samą datą archiwum linkuje dwa różne zestawienia; wskazano numer tego pliku.",
+      "sections": [
+        {
+          "label": "Klasyfikacja dwuletnia seniorów – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Klub",
+            "2017",
+            "2018",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": 3950,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "2",
+                "Daniel Sobczak",
+                "Koło 7 Warszawa Ochota",
+                "29,6 / 1890 / 48,0",
+                "25,4 / 2060 / 42,0",
+                "29,6",
+                "3950",
+                "90,0"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "KUCHARCZUK Paweł",
+              "round_key": "overall",
+              "placing": 18,
+              "weight_g": null,
+              "points": 3200,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "18",
+                "Paweł Kucharczuk",
+                "Koło 7 Warszawa Ochota",
+                "50,8 / 2170 / 90,0",
+                "26,5 / 1030 / 68,0",
+                "50,8",
+                "3200",
+                "158,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "overall",
+              "placing": 27,
+              "weight_g": null,
+              "points": 3325,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "27",
+                "Piotr Kozak",
+                "Koło 7 Warszawa Ochota",
+                "28,4 / 1980 / 91,0",
+                "31,7 / 1345 / 90,0",
+                "31,7",
+                "3325",
+                "181,0"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "overall",
+              "placing": 30,
+              "weight_g": null,
+              "points": 4720,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "30",
+                "Adam Dąbrowski",
+                "Koło 7 Warszawa Ochota",
+                "57,2 / 2840 / 113,0",
+                "34,6 / 1880 / 71,0",
+                "57,2",
+                "4720",
+                "184,0"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "URBAŃSKA Monika",
+              "round_key": "overall",
+              "placing": 31,
+              "weight_g": null,
+              "points": 2090,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "31",
+                "Monika Urbańska",
+                "Koło 7 Warszawa Ochota",
+                "23,8 / 880 / 122,0",
+                "23,0 / 1210 / 66,0",
+                "23,8",
+                "2090",
+                "188,0"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "overall",
+              "placing": 33,
+              "weight_g": null,
+              "points": 3300,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "33",
+                "Jan Frąckiewicz",
+                "Koło 7 Warszawa Ochota",
+                "28,4 / 2290 / 69,0",
+                "32,1 / 1010 / 125,0",
+                "32,1",
+                "3300",
+                "194,0"
+              ]
+            },
+            {
+              "first_name": "Sylwia",
+              "last_name": "Murasicka",
+              "source": "MURASICKA Sylwia",
+              "round_key": "overall",
+              "placing": 66,
+              "weight_g": null,
+              "points": 1490,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "66",
+                "Sylwia Murasicka",
+                "Koło 7 Warszawa Ochota",
+                "23,0 / 760 / 153,0",
+                "22,4 / 730 / 98,0",
+                "23,0",
+                "1490",
+                "251,0"
+              ]
+            },
+            {
+              "first_name": "Karol",
+              "last_name": "Mazurek",
+              "source": "MAZUREK Karol",
+              "round_key": "overall",
+              "placing": 68,
+              "weight_g": null,
+              "points": 2910,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "68",
+                "Karol Mazurek",
+                "Koło 7 Warszawa Ochota",
+                "— / — / 218,0",
+                "57,1 / 2910 / 40,0",
+                "57,1",
+                "2910",
+                "258,0"
+              ]
+            },
+            {
+              "first_name": "Ernest",
+              "last_name": "Domagała",
+              "source": "DOMAGAŁA Ernest",
+              "round_key": "overall",
+              "placing": 131,
+              "weight_g": null,
+              "points": 1840,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "131",
+                "Ernest Domagała",
+                "Koło 7 Warszawa Ochota",
+                "62,1 / 1840 / 158,0",
+                "— / — / 164,0",
+                "62,1",
+                "1840",
+                "322,0"
+              ]
+            },
+            {
+              "first_name": "Jerzy",
+              "last_name": "Tokarski",
+              "source": "TOKARSKI Jerzy",
+              "round_key": "overall",
+              "placing": 150,
+              "weight_g": null,
+              "points": 430,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "150",
+                "Jerzy Tokarski",
+                "Koło 7 Warszawa Ochota",
+                "— / — / 218,0",
+                "20,5 / 430 / 121,0",
+                "20,5",
+                "430",
+                "339,0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2018-okreg-spinning-ind-dwuletnia-4892",
+      "event_date": "2018",
+      "title": "Spinningowe GPx Okręgu Mazowieckiego seniorów 2017–2018 – stan na 22.09.2018 (protokół 4892)",
+      "scope": "district",
+      "discipline": "Spinning",
+      "venue": "",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-4892.pdf",
+      "gp": false,
+      "note": "Klasyfikacja dwuletnia. W kolumnach roczników: najdłuższa ryba [cm] / punkty za ryby / punkty sektorowe. Punkty za ryby nie są wagą. Kreska oznacza brak wartości w protokole. Pod tą samą datą archiwum linkuje dwa różne zestawienia; wskazano numer tego pliku.",
+      "sections": [
+        {
+          "label": "Klasyfikacja dwuletnia seniorów – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Klub",
+            "2017",
+            "2018",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": 6540,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "2",
+                "Daniel Sobczak",
+                "Koło 7 Warszawa Ochota",
+                "29,6 / 1890 / 48,0",
+                "64,1 / 4650 / 33,0",
+                "64,1",
+                "6540",
+                "81,0"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": 5200,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "3",
+                "Jan Frąckiewicz",
+                "Koło 7 Warszawa Ochota",
+                "28,4 / 2290 / 69,0",
+                "32,1 / 2910 / 43,0",
+                "32,1",
+                "5200",
+                "112,0"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "KUCHARCZUK Paweł",
+              "round_key": "overall",
+              "placing": 18,
+              "weight_g": null,
+              "points": 4000,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "18",
+                "Paweł Kucharczuk",
+                "Koło 7 Warszawa Ochota",
+                "50,8 / 2170 / 90,0",
+                "29,3 / 1830 / 77,0",
+                "50,8",
+                "4000",
+                "167,0"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "overall",
+              "placing": 26,
+              "weight_g": null,
+              "points": 6510,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "26",
+                "Adam Dąbrowski",
+                "Koło 7 Warszawa Ochota",
+                "57,2 / 2840 / 113,0",
+                "57,2 / 3670 / 72,0",
+                "57,2",
+                "6510",
+                "185,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "overall",
+              "placing": 31,
+              "weight_g": null,
+              "points": 3995,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "31",
+                "Piotr Kozak",
+                "Koło 7 Warszawa Ochota",
+                "28,4 / 1980 / 91,0",
+                "31,7 / 2015 / 103,0",
+                "31,7",
+                "3995",
+                "194,0"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "URBAŃSKA Monika",
+              "round_key": "overall",
+              "placing": 46,
+              "weight_g": null,
+              "points": 2060,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "46",
+                "Monika Urbańska",
+                "Koło 7 Warszawa Ochota",
+                "23,8 / 880 / 122,0",
+                "25,0 / 1180 / 97,0",
+                "25,0",
+                "2060",
+                "219,0"
+              ]
+            },
+            {
+              "first_name": "Ernest",
+              "last_name": "Domagała",
+              "source": "DOMAGAŁA Ernest",
+              "round_key": "overall",
+              "placing": 99,
+              "weight_g": null,
+              "points": 3680,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "99",
+                "Ernest Domagała",
+                "Koło 7 Warszawa Ochota",
+                "62,1 / 1840 / 158,0",
+                "62,1 / 1840 / 150,0",
+                "62,1",
+                "3680",
+                "308,0"
+              ]
+            },
+            {
+              "first_name": "Sylwia",
+              "last_name": "Murasicka",
+              "source": "MURASICKA Sylwia",
+              "round_key": "overall",
+              "placing": 101,
+              "weight_g": null,
+              "points": 1390,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "101",
+                "Sylwia Murasicka",
+                "Koło 7 Warszawa Ochota",
+                "23,0 / 760 / 153,0",
+                "23,0 / 630 / 155,0",
+                "23,0",
+                "1390",
+                "308,0"
+              ]
+            },
+            {
+              "first_name": "Karol",
+              "last_name": "Mazurek",
+              "source": "MAZUREK Karol",
+              "round_key": "overall",
+              "placing": 130,
+              "weight_g": null,
+              "points": 4330,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "130",
+                "Karol Mazurek",
+                "Koło 7 Warszawa Ochota",
+                "— / — / 218,0",
+                "77,5 / 4330 / 146,0",
+                "77,5",
+                "4330",
+                "364,0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2019-okreg-spinning-ind-dwuletnia-5028",
+      "event_date": "2019",
+      "title": "Spinningowe GPx Okręgu Mazowieckiego seniorów 2018–2019 – stan na 02.06.2019",
+      "scope": "district",
+      "discipline": "Spinning",
+      "venue": "",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-5028.pdf",
+      "gp": false,
+      "note": "Klasyfikacja dwuletnia. W kolumnach roczników: najdłuższa ryba [cm] / punkty za ryby / punkty sektorowe. Punkty za ryby nie są wagą. Kreska oznacza brak wartości w protokole.",
+      "sections": [
+        {
+          "label": "Klasyfikacja dwuletnia seniorów – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Klub",
+            "2018",
+            "2019",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "overall",
+              "placing": 8,
+              "weight_g": null,
+              "points": 7380,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "8",
+                "Daniel Sobczak",
+                "Koło 7 Warszawa Ochota I d",
+                "64,1 / 4800 / 44,0",
+                "27,1 / 2580 / 43,0",
+                "64,1",
+                "7380",
+                "87,0"
+              ]
+            },
+            {
+              "first_name": "Karol",
+              "last_name": "Mazurek",
+              "source": "MAZUREK Karol",
+              "round_key": "overall",
+              "placing": 11,
+              "weight_g": null,
+              "points": 7690,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "11",
+                "Karol Mazurek",
+                "Koło 7 Warszawa Ochota",
+                "77,5 / 6010 / 41,0",
+                "39,3 / 1680 / 54,0",
+                "77,5",
+                "7690",
+                "95,0"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "overall",
+              "placing": 25,
+              "weight_g": null,
+              "points": 6090,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "25",
+                "Adam Dąbrowski",
+                "Koło 7 Warszawa Ochota I d",
+                "34,6 / 2270 / 84,0",
+                "31,5 / 3820 / 36,0",
+                "34,6",
+                "6090",
+                "120,0"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "KUCHARCZUK Paweł",
+              "round_key": "overall",
+              "placing": 27,
+              "weight_g": null,
+              "points": 3650,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "27",
+                "Paweł Kucharczuk",
+                "Koło 7 Warszawa Ochota II d",
+                "29,3 / 1670 / 80,0",
+                "23,1 / 1980 / 43,0",
+                "29,3",
+                "3650",
+                "123,0"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "URBAŃSKA Monika",
+              "round_key": "overall",
+              "placing": 31,
+              "weight_g": null,
+              "points": 3620,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "31",
+                "Monika Urbańska",
+                "Koło 7 Warszawa Ochota II d",
+                "25,0 / 1580 / 84,0",
+                "23,5 / 2040 / 50,0",
+                "25,0",
+                "3620",
+                "134,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "overall",
+              "placing": 61,
+              "weight_g": null,
+              "points": 2685,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "61",
+                "Piotr Kozak",
+                "Koło 7 Warszawa Ochota II d",
+                "31,7 / 1345 / 123,0",
+                "24,2 / 1340 / 70,0",
+                "31,7",
+                "2685",
+                "193,0"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "overall",
+              "placing": 63,
+              "weight_g": null,
+              "points": 3150,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "63",
+                "Jan Frąckiewicz",
+                "Koło 7 Warszawa Ochota I d",
+                "32,1 / 1390 / 142,0",
+                "23,6 / 1760 / 57,0",
+                "32,1",
+                "3150",
+                "199,0"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "SKWARSKI Sebastian",
+              "round_key": "overall",
+              "placing": 90,
+              "weight_g": null,
+              "points": 2620,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "90",
+                "Sebastian Skwarski",
+                "Koło 7 Warszawa Ochota",
+                "— / — / 197,0",
+                "25,6 / 2620 / 45,5",
+                "25,6",
+                "2620",
+                "242,5"
+              ]
+            },
+            {
+              "first_name": "Sylwia",
+              "last_name": "Murasicka",
+              "source": "MURASICKA Sylwia",
+              "round_key": "overall",
+              "placing": 94,
+              "weight_g": null,
+              "points": 730,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "94",
+                "Sylwia Murasicka",
+                "Koło 7 Warszawa Ochota",
+                "22,4 / 730 / 131,0",
+                "— / — / 114,0",
+                "22,4",
+                "730",
+                "245,0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2021-okreg-spinning-ind-dwuletnia-5994",
+      "event_date": "2021",
+      "title": "Spinningowe GPx Okręgu Mazowieckiego seniorów 2019–2021 – stan na 06.06.2021",
+      "scope": "district",
+      "discipline": "Spinning",
+      "venue": "",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-5994.pdf",
+      "gp": false,
+      "note": "Klasyfikacja dwuletnia. W kolumnach roczników: najdłuższa ryba [cm] / punkty za ryby / punkty sektorowe. Punkty za ryby nie są wagą. Kreska oznacza brak wartości w protokole.",
+      "sections": [
+        {
+          "label": "Klasyfikacja dwuletnia seniorów – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Klub",
+            "2019",
+            "2021",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": null,
+              "points": 8000,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "4",
+                "Daniel Sobczak",
+                "Koło 7 Warszawa Ochota I d",
+                "27,1 / 5300 / 63,0",
+                "58,8 / 2700 / 12,0",
+                "58,8",
+                "8000",
+                "75,0"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "KUCHARCZUK Paweł",
+              "round_key": "overall",
+              "placing": 5,
+              "weight_g": null,
+              "points": 6880,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "5",
+                "Paweł Kucharczuk",
+                "Koło 7 Warszawa Ochota II d",
+                "26,1 / 3840 / 66,0",
+                "32,1 / 3040 / 12,0",
+                "32,1",
+                "6880",
+                "78,0"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "overall",
+              "placing": 39,
+              "weight_g": null,
+              "points": 6180,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "39",
+                "Adam Dąbrowski",
+                "Koło 7 Warszawa Ochota I d",
+                "45,8 / 6180 / 55,0",
+                "— / — / 99,0",
+                "45,8",
+                "6180",
+                "154,0"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "SKWARSKI Sebastian",
+              "round_key": "overall",
+              "placing": 43,
+              "weight_g": null,
+              "points": 5200,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "43",
+                "Sebastian Skwarski",
+                "Koło 7 Warszawa Ochota",
+                "26,2 / 5200 / 65,5",
+                "— / — / 99,0",
+                "26,2",
+                "5200",
+                "164,5"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "URBAŃSKA Monika",
+              "round_key": "overall",
+              "placing": 48,
+              "weight_g": null,
+              "points": 4460,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "48",
+                "Monika Urbańska",
+                "Koło 7 Warszawa Ochota II d",
+                "68,5 / 4460 / 74,0",
+                "— / — / 99,0",
+                "68,5",
+                "4460",
+                "173,0"
+              ]
+            },
+            {
+              "first_name": "Karol",
+              "last_name": "Mazurek",
+              "source": "MAZUREK Karol",
+              "round_key": "overall",
+              "placing": 56,
+              "weight_g": null,
+              "points": 3540,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "56",
+                "Karol Mazurek",
+                "Koło 7 Warszawa Ochota",
+                "57,1 / 3540 / 81,0",
+                "— / — / 99,0",
+                "57,1",
+                "3540",
+                "180,0"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "overall",
+              "placing": 66,
+              "weight_g": null,
+              "points": 2560,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "66",
+                "Jan Frąckiewicz",
+                "Koło 7 Warszawa Ochota I d",
+                "23,6 / 1880 / 119,0",
+                "22,1 / 680 / 71,0",
+                "23,6",
+                "2560",
+                "190,0"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "TYSZKIEWICZ Remigiusz",
+              "round_key": "overall",
+              "placing": 86,
+              "weight_g": null,
+              "points": 1440,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "86",
+                "Remigiusz Tyszkiewicz",
+                "Koło 7 Warszawa Ochota",
+                "— / — / 178,0",
+                "22,6 / 1440 / 38,0",
+                "22,6",
+                "1440",
+                "216,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "overall",
+              "placing": 92,
+              "weight_g": null,
+              "points": 2720,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "92",
+                "Piotr Kozak",
+                "Koło 7 Warszawa Ochota II d",
+                "46,2 / 2720 / 122,0",
+                "— / — / 99,0",
+                "46,2",
+                "2720",
+                "221,0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2021-okreg-spinning-ind-dwuletnia-6204",
+      "event_date": "2021",
+      "title": "Spinningowe GPx Okręgu Mazowieckiego seniorów 2019–2021 – stan na 23.10.2021",
+      "scope": "district",
+      "discipline": "Spinning",
+      "venue": "",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-6204.pdf",
+      "gp": false,
+      "note": "Klasyfikacja dwuletnia. W kolumnach roczników: najdłuższa ryba [cm] / punkty za ryby / punkty sektorowe. Punkty za ryby nie są wagą. Kreska oznacza brak wartości w protokole.",
+      "sections": [
+        {
+          "label": "Klasyfikacja dwuletnia seniorów – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Klub",
+            "2019",
+            "2021",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "KUCHARCZUK Paweł",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": 7660,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "2",
+                "Paweł Kucharczuk",
+                "Koło 7 Warszawa Ochota II d",
+                "26,1 / 3840 / 66,0",
+                "32,1 / 3820 / 22,0",
+                "32,1",
+                "7660",
+                "88,0"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": null,
+              "points": 11680,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "4",
+                "Daniel Sobczak",
+                "Koło 7 Warszawa Ochota I d",
+                "27,1 / 5300 / 63,0",
+                "58,8 / 6380 / 31,0",
+                "58,8",
+                "11680",
+                "94,0"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "SKWARSKI Sebastian",
+              "round_key": "overall",
+              "placing": 41,
+              "weight_g": null,
+              "points": 5940,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "41",
+                "Sebastian Skwarski",
+                "Koło 7 Warszawa Ochota",
+                "26,2 / 5200 / 65,5",
+                "23,6 / 740 / 119,0",
+                "26,2",
+                "5940",
+                "184,5"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "overall",
+              "placing": 44,
+              "weight_g": null,
+              "points": 6180,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "44",
+                "Adam Dąbrowski",
+                "Koło 7 Warszawa Ochota I d",
+                "45,8 / 6180 / 55,0",
+                "— / — / 138,0",
+                "45,8",
+                "6180",
+                "193,0"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "URBAŃSKA Monika",
+              "round_key": "overall",
+              "placing": 53,
+              "weight_g": null,
+              "points": 4460,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "53",
+                "Monika Urbańska",
+                "Koło 7 Warszawa Ochota II d",
+                "68,5 / 4460 / 74,0",
+                "— / — / 138,0",
+                "68,5",
+                "4460",
+                "212,0"
+              ]
+            },
+            {
+              "first_name": "Karol",
+              "last_name": "Mazurek",
+              "source": "MAZUREK Karol",
+              "round_key": "overall",
+              "placing": 61,
+              "weight_g": null,
+              "points": 3540,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "61",
+                "Karol Mazurek",
+                "Koło 7 Warszawa Ochota",
+                "57,1 / 3540 / 81,0",
+                "— / — / 138,0",
+                "57,1",
+                "3540",
+                "219,0"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "overall",
+              "placing": 68,
+              "weight_g": null,
+              "points": 2560,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "68",
+                "Jan Frąckiewicz",
+                "Koło 7 Warszawa Ochota I d",
+                "23,6 / 1880 / 119,0",
+                "22,1 / 680 / 110,0",
+                "23,6",
+                "2560",
+                "229,0"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "TYSZKIEWICZ Remigiusz",
+              "round_key": "overall",
+              "placing": 80,
+              "weight_g": null,
+              "points": 2200,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "80",
+                "Remigiusz Tyszkiewicz",
+                "Koło 7 Warszawa Ochota",
+                "— / — / 178,0",
+                "22,6 / 2200 / 67,0",
+                "22,6",
+                "2200",
+                "245,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "overall",
+              "placing": 93,
+              "weight_g": null,
+              "points": 2720,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "93",
+                "Piotr Kozak",
+                "Koło 7 Warszawa Ochota II d",
+                "46,2 / 2720 / 122,0",
+                "— / — / 138,0",
+                "46,2",
+                "2720",
+                "260,0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2022-okreg-spinning-ind-dwuletnia-6621",
+      "event_date": "2022",
+      "title": "Spinningowe GPx Okręgu Mazowieckiego seniorów 2021–2022 – stan na 12.06.2022",
+      "scope": "district",
+      "discipline": "Spinning",
+      "venue": "",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-6621.pdf",
+      "gp": false,
+      "note": "Klasyfikacja dwuletnia. W kolumnach roczników: najdłuższa ryba [cm] / punkty za ryby / punkty sektorowe. Punkty za ryby nie są wagą. Kreska oznacza brak wartości w protokole.",
+      "sections": [
+        {
+          "label": "Klasyfikacja dwuletnia seniorów – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Klub",
+            "2021",
+            "2022",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "KUCHARCZUK Paweł",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": 6600,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "1",
+                "Paweł Kucharczuk",
+                "Koło 7 Warszawa Ochota II d",
+                "32,1 / 3820 / 22,0",
+                "25,6 / 2780 / 9,0",
+                "32,1",
+                "6600",
+                "31,0"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": null,
+              "points": 9900,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "4",
+                "Daniel Sobczak",
+                "Koło 7 Warszawa Ochota I d",
+                "58,8 / 6380 / 31,0",
+                "29,6 / 3520 / 26,0",
+                "58,8",
+                "9900",
+                "57,0"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "TYSZKIEWICZ Remigiusz",
+              "round_key": "overall",
+              "placing": 24,
+              "weight_g": null,
+              "points": 3800,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "24",
+                "Remigiusz Tyszkiewicz",
+                "Koło 7 Warszawa Ochota",
+                "22,6 / 2200 / 67,0",
+                "23,7 / 1600 / 44,0",
+                "23,7",
+                "3800",
+                "111,0"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "overall",
+              "placing": 42,
+              "weight_g": null,
+              "points": 3180,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "42",
+                "Adam Dąbrowski",
+                "Koło 7 Warszawa Ochota I d",
+                "— / — / 138,0",
+                "28,2 / 3180 / 9,0",
+                "28,2",
+                "3180",
+                "147,0"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "overall",
+              "placing": 49,
+              "weight_g": null,
+              "points": 2000,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "49",
+                "Jan Frąckiewicz",
+                "Koło 7 Warszawa Ochota I d",
+                "22,1 / 680 / 110,0",
+                "26,6 / 1320 / 41,0",
+                "26,6",
+                "2000",
+                "151,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "overall",
+              "placing": 70,
+              "weight_g": null,
+              "points": 1240,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "70",
+                "Piotr Kozak",
+                "Koło 7 Warszawa Ochota II d",
+                "— / — / 138,0",
+                "25,2 / 1240 / 34,0",
+                "25,2",
+                "1240",
+                "172,0"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "SKWARSKI Sebastian",
+              "round_key": "overall",
+              "placing": 96,
+              "weight_g": null,
+              "points": 1220,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "96",
+                "Sebastian Skwarski",
+                "Koło 7 Warszawa Ochota",
+                "23,6 / 740 / 119,0",
+                "22,5 / 480 / 68,0",
+                "23,6",
+                "1220",
+                "187,0"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "URBAŃSKA Monika",
+              "round_key": "overall",
+              "placing": 106,
+              "weight_g": null,
+              "points": 920,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "106",
+                "Monika Urbańska",
+                "Koło 7 Warszawa Ochota II d",
+                "— / — / 138,0",
+                "22,6 / 920 / 59,0",
+                "22,6",
+                "920",
+                "197,0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2022-okreg-spinning-ind-dwuletnia-6692",
+      "event_date": "2022",
+      "title": "Spinningowe GPx Okręgu Mazowieckiego seniorów 2021–2022 – stan na 03.09.2022",
+      "scope": "district",
+      "discipline": "Spinning",
+      "venue": "",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-6692.pdf",
+      "gp": false,
+      "note": "Klasyfikacja dwuletnia. W kolumnach roczników: najdłuższa ryba [cm] / punkty za ryby / punkty sektorowe. Punkty za ryby nie są wagą. Kreska oznacza brak wartości w protokole.",
+      "sections": [
+        {
+          "label": "Klasyfikacja dwuletnia seniorów – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Klub",
+            "2021",
+            "2022",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "KUCHARCZUK Paweł",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": null,
+              "points": 7000,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "1",
+                "Paweł Kucharczuk",
+                "Koło 7 Warszawa Ochota II d",
+                "32,1 / 3820 / 22,0",
+                "29,5 / 3180 / 19,0",
+                "32,1",
+                "7000",
+                "41,0"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK Daniel",
+              "round_key": "overall",
+              "placing": 8,
+              "weight_g": null,
+              "points": 9900,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "8",
+                "Daniel Sobczak",
+                "Koło 7 Warszawa Ochota I d",
+                "58,8 / 6380 / 31,0",
+                "29,6 / 3520 / 49,0",
+                "58,8",
+                "9900",
+                "80,0"
+              ]
+            },
+            {
+              "first_name": "Remigiusz",
+              "last_name": "Tyszkiewicz",
+              "source": "TYSZKIEWICZ Remigiusz",
+              "round_key": "overall",
+              "placing": 25,
+              "weight_g": null,
+              "points": 3800,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "25",
+                "Remigiusz Tyszkiewicz",
+                "Koło 7 Warszawa Ochota",
+                "22,6 / 2200 / 67,0",
+                "23,7 / 1600 / 67,0",
+                "23,7",
+                "3800",
+                "134,0"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "DĄBROWSKI Adam",
+              "round_key": "overall",
+              "placing": 45,
+              "weight_g": null,
+              "points": 3180,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "45",
+                "Adam Dąbrowski",
+                "Koło 7 Warszawa Ochota I d",
+                "— / — / 138,0",
+                "28,2 / 3180 / 32,0",
+                "28,2",
+                "3180",
+                "170,0"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "FRĄCKIEWICZ Jan",
+              "round_key": "overall",
+              "placing": 50,
+              "weight_g": null,
+              "points": 2000,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "50",
+                "Jan Frąckiewicz",
+                "Koło 7 Warszawa Ochota I d",
+                "22,1 / 680 / 110,0",
+                "26,6 / 1320 / 64,0",
+                "26,6",
+                "2000",
+                "174,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "overall",
+              "placing": 56,
+              "weight_g": null,
+              "points": 1540,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "56",
+                "Piotr Kozak",
+                "Koło 7 Warszawa Ochota II d",
+                "— / — / 138,0",
+                "25,2 / 1540 / 45,0",
+                "25,2",
+                "1540",
+                "183,0"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "URBAŃSKA Monika",
+              "round_key": "overall",
+              "placing": 81,
+              "weight_g": null,
+              "points": 2420,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "81",
+                "Monika Urbańska",
+                "Koło 7 Warszawa Ochota II d",
+                "— / — / 138,0",
+                "62,0 / 2420 / 62,0",
+                "62,0",
+                "2420",
+                "200,0"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "source": "SKWARSKI Sebastian",
+              "round_key": "overall",
+              "placing": 89,
+              "weight_g": null,
+              "points": 1300,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "89",
+                "Sebastian Skwarski",
+                "Koło 7 Warszawa Ochota",
+                "23,6 / 740 / 119,0",
+                "22,5 / 560 / 83,0",
+                "23,6",
+                "1300",
+                "202,0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2025-okreg-spinning-team-gpx-8766",
+      "event_date": "2025",
+      "title": "Spinningowe GPx Okręgu Mazowieckiego teamów 2025 – stan na 08.10.2025",
+      "scope": "district",
+      "discipline": "Spinning teamowy",
+      "venue": "",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-8766.pdf",
+      "gp": false,
+      "note": "Oba pliki są podpięte pod ten sam stan w wykazie Okręgu. Za główny przyjęto pierwszy plik w wykazie (8766); plik 8749 ma te same wyniki punktowe teamów K7, ale cztery inne lokaty. Pokazano obie wersje bez podwajania startów. Kolumny tur: punkty za ryby / punkty sektorowe, nie waga.",
+      "sections": [
+        {
+          "label": "Klasyfikacja – Koło nr 7 i WKS Siódemka",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "I tura",
+            "II tura",
+            "III tura",
+            "IV tura",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Sobczak Daniel",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": null,
+              "points": 17150,
+              "point_label": "Punkty teamu za ryby",
+              "note": "Wynik wspólny dla obu członków teamu.",
+              "cells": [
+                "4",
+                "Koło 7 Warszawa Ochota",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "4000 / 4,0",
+                "840 / 40,0",
+                "7100 / 5,0",
+                "5210 / 6,0",
+                "78,7",
+                "17150",
+                "55,0"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Dąbrowski Adam",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": null,
+              "points": 17150,
+              "point_label": "Punkty teamu za ryby",
+              "note": "Wynik wspólny dla obu członków teamu.",
+              "cells": [
+                "4",
+                "Koło 7 Warszawa Ochota",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "4000 / 4,0",
+                "840 / 40,0",
+                "7100 / 5,0",
+                "5210 / 6,0",
+                "78,7",
+                "17150",
+                "55,0"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Elert",
+              "source": "Elert Paweł",
+              "round_key": "overall",
+              "placing": 13,
+              "weight_g": null,
+              "points": 10690,
+              "point_label": "Punkty teamu za ryby",
+              "note": "Wynik wspólny dla obu członków teamu.",
+              "cells": [
+                "13",
+                "Koło 7 Warszawa Ochota VI",
+                "Paweł Elert",
+                "Tomasz Kordys",
+                "1630 / 24,0",
+                "1820 / 20,0",
+                "2490 / 26,0",
+                "4750 / 7,0",
+                "67,3",
+                "10690",
+                "77,0"
+              ]
+            },
+            {
+              "first_name": "Tomasz",
+              "last_name": "Kordys",
+              "source": "Kordys Tomasz",
+              "round_key": "overall",
+              "placing": 13,
+              "weight_g": null,
+              "points": 10690,
+              "point_label": "Punkty teamu za ryby",
+              "note": "Wynik wspólny dla obu członków teamu.",
+              "cells": [
+                "13",
+                "Koło 7 Warszawa Ochota VI",
+                "Tomasz Kordys",
+                "Paweł Elert",
+                "1630 / 24,0",
+                "1820 / 20,0",
+                "2490 / 26,0",
+                "4750 / 7,0",
+                "67,3",
+                "10690",
+                "77,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "Kozak Piotr",
+              "round_key": "overall",
+              "placing": 17,
+              "weight_g": null,
+              "points": 9640,
+              "point_label": "Punkty teamu za ryby",
+              "note": "Wynik wspólny dla obu członków teamu.",
+              "cells": [
+                "17",
+                "Koło 7 Warszawa Ochota III",
+                "Piotr Kozak",
+                "Monika Urbańska",
+                "2690 / 12,0",
+                "2060 / 19,0",
+                "3270 / 20,0",
+                "1620 / 33,0",
+                "50,5",
+                "9640",
+                "84,0"
+              ]
+            },
+            {
+              "first_name": "Monika",
+              "last_name": "Urbańska",
+              "source": "Urbańska Monika",
+              "round_key": "overall",
+              "placing": 17,
+              "weight_g": null,
+              "points": 9640,
+              "point_label": "Punkty teamu za ryby",
+              "note": "Wynik wspólny dla obu członków teamu.",
+              "cells": [
+                "17",
+                "Koło 7 Warszawa Ochota III",
+                "Monika Urbańska",
+                "Piotr Kozak",
+                "2690 / 12,0",
+                "2060 / 19,0",
+                "3270 / 20,0",
+                "1620 / 33,0",
+                "50,5",
+                "9640",
+                "84,0"
+              ]
+            },
+            {
+              "first_name": "Ernest",
+              "last_name": "Domagała",
+              "source": "Domagała Ernest",
+              "round_key": "overall",
+              "placing": 18,
+              "weight_g": null,
+              "points": 15130,
+              "point_label": "Punkty teamu za ryby",
+              "note": "Wynik wspólny dla obu członków teamu.",
+              "cells": [
+                "18",
+                "WKS Siódemka",
+                "Ernest Domagała",
+                "Artur Woźniak",
+                "2020 / 18,0",
+                "180 / 52,0",
+                "9500 / 1,0",
+                "3430 / 14,0",
+                "85,7",
+                "15130",
+                "85,0"
+              ]
+            },
+            {
+              "first_name": "Artur",
+              "last_name": "Woźniak",
+              "source": "Woźniak Artur",
+              "round_key": "overall",
+              "placing": 18,
+              "weight_g": null,
+              "points": 15130,
+              "point_label": "Punkty teamu za ryby",
+              "note": "Wynik wspólny dla obu członków teamu.",
+              "cells": [
+                "18",
+                "WKS Siódemka",
+                "Artur Woźniak",
+                "Ernest Domagała",
+                "2020 / 18,0",
+                "180 / 52,0",
+                "9500 / 1,0",
+                "3430 / 14,0",
+                "85,7",
+                "15130",
+                "85,0"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "Kucharczuk Paweł",
+              "round_key": "overall",
+              "placing": 43,
+              "weight_g": null,
+              "points": 3370,
+              "point_label": "Punkty teamu za ryby",
+              "note": "Wynik wspólny dla obu członków teamu.",
+              "cells": [
+                "43",
+                "Koło 7 Warszawa Ochota I",
+                "Paweł Kucharczuk",
+                "Michał Kozłowski",
+                "870 / 35,0",
+                "2500 / 12,0",
+                "0 / 56,0",
+                "0 / 56,0",
+                "63,5",
+                "3370",
+                "159,0"
+              ]
+            },
+            {
+              "first_name": "Michał",
+              "last_name": "Kozłowski",
+              "source": "Kozłowski Michał",
+              "round_key": "overall",
+              "placing": 43,
+              "weight_g": null,
+              "points": 3370,
+              "point_label": "Punkty teamu za ryby",
+              "note": "Wynik wspólny dla obu członków teamu.",
+              "cells": [
+                "43",
+                "Koło 7 Warszawa Ochota I",
+                "Michał Kozłowski",
+                "Paweł Kucharczuk",
+                "870 / 35,0",
+                "2500 / 12,0",
+                "0 / 56,0",
+                "0 / 56,0",
+                "63,5",
+                "3370",
+                "159,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Anasik",
+              "source": "Anasik Piotr",
+              "round_key": "overall",
+              "placing": 50,
+              "weight_g": null,
+              "points": 5190,
+              "point_label": "Punkty teamu za ryby",
+              "note": "Wynik wspólny dla obu członków teamu.",
+              "cells": [
+                "50",
+                "Koło 7 Warszawa Ochota V",
+                "Piotr Anasik",
+                "Jan Okolus",
+                "0 / 60,0",
+                "0 / 60,0",
+                "950 / 44,0",
+                "4240 / 11,0",
+                "56,2",
+                "5190",
+                "175,0"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Okolus",
+              "source": "Okolus Jan",
+              "round_key": "overall",
+              "placing": 50,
+              "weight_g": null,
+              "points": 5190,
+              "point_label": "Punkty teamu za ryby",
+              "note": "Wynik wspólny dla obu członków teamu.",
+              "cells": [
+                "50",
+                "Koło 7 Warszawa Ochota V",
+                "Jan Okolus",
+                "Piotr Anasik",
+                "0 / 60,0",
+                "0 / 60,0",
+                "950 / 44,0",
+                "4240 / 11,0",
+                "56,2",
+                "5190",
+                "175,0"
+              ]
+            }
+          ]
+        }
+      ],
+      "supplemental_sections": [
+        {
+          "label": "Różnice miejsc między oficjalnymi plikami",
+          "headers": [
+            "Miejsce (8766)",
+            "Team",
+            "Miejsce (8749)"
+          ],
+          "rows": [
+            {
+              "placing": 13,
+              "player_id": null,
+              "cells": [
+                "13",
+                "Koło 7 Warszawa Ochota VI",
+                "12"
+              ]
+            },
+            {
+              "placing": 17,
+              "player_id": null,
+              "cells": [
+                "17",
+                "Koło 7 Warszawa Ochota III",
+                "16"
+              ]
+            },
+            {
+              "placing": 18,
+              "player_id": null,
+              "cells": [
+                "18",
+                "WKS Siódemka",
+                "17"
+              ]
+            },
+            {
+              "placing": 50,
+              "player_id": null,
+              "cells": [
+                "50",
+                "Koło 7 Warszawa Ochota V",
+                "51"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

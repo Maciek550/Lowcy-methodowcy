@@ -1,0 +1,384 @@
+{
+  "events": [
+    {
+      "id": "archive-2017-05-13-okreg-splawik-seniorzy",
+      "event_date": "2017-05-13",
+      "title": "Spławikowe Mistrzostwa Okręgu Mazowieckiego – seniorzy (2.04, 30.04 i 13.05.2017)",
+      "discipline": "Spławik",
+      "venue": "Zalew Wykrot i Kanał Żerański – Kobiałka",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-3568.pdf",
+      "gp": false,
+      "note": "Wyciąg Koła nr 7 Warszawa Ochota. Miejsca w turach podano według klasyfikacji seniorów. Wydruk GPx po trzech turach: Maciej Fabisiak 11 020 g i 10 pkt sektorowych (9. w GPx po trzech turach); Marek Komar 7 130 g i 35 pkt (64.). To nie jest potwierdzona oddzielna klasyfikacja końcowa mistrzostw. Protokół: https://ompzw.pl/files/filesfile/1/file-3569.pdf",
+      "sections": [
+        {
+          "label": "I tura • 02.04.2017 • Zalew Wykrot",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Stanowisko",
+            "Waga [g]",
+            "Miejsce w sektorze",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "T1",
+              "placing": 11,
+              "weight_g": 6890,
+              "points": 2,
+              "point_label": "Punkty sektorowe",
+              "note": "Protokół: https://ompzw.pl/files/filesfile/1/file-3531.pdf#page=15",
+              "cells": [
+                "11",
+                "Maciej Fabisiak",
+                "C2-30",
+                "6890",
+                "2",
+                "2"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Komar",
+              "source": "KOMAR Marek",
+              "round_key": "T1",
+              "placing": 75,
+              "weight_g": 4790,
+              "points": 13,
+              "point_label": "Punkty sektorowe",
+              "note": "Protokół: https://ompzw.pl/files/filesfile/1/file-3531.pdf#page=17",
+              "cells": [
+                "75",
+                "Marek Komar",
+                "B2-24",
+                "4790",
+                "13",
+                "13"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "II tura • 30.04.2017 • Kanał Żerański, Kobiałka",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Stanowisko",
+            "Waga [g]",
+            "Miejsce w sektorze",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "T2",
+              "placing": 32,
+              "weight_g": 2800,
+              "points": 6,
+              "point_label": "Punkty sektorowe",
+              "note": "Protokół: https://ompzw.pl/files/filesfile/1/file-3534.pdf#page=15",
+              "cells": [
+                "32",
+                "Maciej Fabisiak",
+                "E1-12",
+                "2800",
+                "6",
+                "6"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Komar",
+              "source": "KOMAR Marek",
+              "round_key": "T2",
+              "placing": 56,
+              "weight_g": 1770,
+              "points": 10,
+              "point_label": "Punkty sektorowe",
+              "note": "Protokół: https://ompzw.pl/files/filesfile/1/file-3534.pdf#page=16",
+              "cells": [
+                "56",
+                "Marek Komar",
+                "E1-13",
+                "1770",
+                "10",
+                "10"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "III tura • 13.05.2017 • Kanał Żerański, Kobiałka",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Stanowisko",
+            "Waga [g]",
+            "Miejsce w sektorze",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "T3",
+              "placing": 12,
+              "weight_g": 1330,
+              "points": 2,
+              "point_label": "Punkty sektorowe",
+              "note": "Protokół: https://ompzw.pl/files/filesfile/1/file-3568.pdf#page=15",
+              "cells": [
+                "12",
+                "Maciej Fabisiak",
+                "F1-12",
+                "1330",
+                "2",
+                "2"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Komar",
+              "source": "KOMAR Marek",
+              "round_key": "T3",
+              "placing": 69,
+              "weight_g": 570,
+              "points": 12,
+              "point_label": "Punkty sektorowe",
+              "note": "Protokół: https://ompzw.pl/files/filesfile/1/file-3568.pdf#page=16 • Arkusz podsektora na s. 5 ma powtórzony nagłówek G2. Klasyfikacja seniorów przypisuje cały skład tej tabeli do G1.",
+              "cells": [
+                "69",
+                "Marek Komar",
+                "G1-14",
+                "570",
+                "12",
+                "12"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2017-09-24-okreg-splawik-seniorzy",
+      "event_date": "2017-09-24",
+      "title": "IV Spławikowe GPx Okręgu Mazowieckiego – seniorzy",
+      "discipline": "Spławik",
+      "venue": "Kanał Żerański – Kobiałka",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-3781.pdf",
+      "gp": false,
+      "note": "Wyciąg klasyfikacji seniorów dla Koła nr 7 Warszawa Ochota.",
+      "sections": [
+        {
+          "label": "Klasyfikacja seniorów • 24.09.2017",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Stanowisko",
+            "Waga [g]",
+            "Miejsce w sektorze",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "T1",
+              "placing": 11,
+              "weight_g": 1465,
+              "points": 2,
+              "point_label": "Punkty sektorowe",
+              "note": "Protokół: https://ompzw.pl/files/filesfile/1/file-3781.pdf#page=15",
+              "cells": [
+                "11",
+                "Maciej Fabisiak",
+                "F2-19",
+                "1465",
+                "2",
+                "2"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Komar",
+              "source": "KOMAR Marek",
+              "round_key": "T1",
+              "placing": 67,
+              "weight_g": 755,
+              "points": 12,
+              "point_label": "Punkty sektorowe",
+              "note": "Protokół: https://ompzw.pl/files/filesfile/1/file-3781.pdf#page=16",
+              "cells": [
+                "67",
+                "Marek Komar",
+                "G1-2",
+                "755",
+                "12",
+                "12"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2018-05-06-okreg-splawik-seniorzy",
+      "event_date": "2018-05-06",
+      "title": "Spławikowe Mistrzostwa Okręgu Mazowieckiego – seniorzy (8.04, 22.04 i 6.05.2018)",
+      "discipline": "Spławik",
+      "venue": "Kanał Żerański – Kobiałka i Zalew Wykrot",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-4293.pdf",
+      "gp": false,
+      "note": "Wyciąg Koła nr 7 Warszawa Ochota. Miejsca w turach podano według klasyfikacji seniorów. Wydruk GPx po trzech turach: Maciej Fabisiak 11 730 g i 12 pkt sektorowych (10. w GPx po trzech turach). To nie jest potwierdzona oddzielna klasyfikacja końcowa mistrzostw. Protokół: https://ompzw.pl/files/filesfile/1/file-4292.pdf#page=1",
+      "sections": [
+        {
+          "label": "I tura • 08.04.2018 • Kanał Żerański, Kobiałka",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Stanowisko",
+            "Waga [g]",
+            "Miejsce w sektorze",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "T1",
+              "placing": 11,
+              "weight_g": 3570,
+              "points": 2,
+              "point_label": "Punkty sektorowe",
+              "note": "Protokół: https://ompzw.pl/files/filesfile/1/file-4213.pdf#page=15",
+              "cells": [
+                "11",
+                "Maciej Fabisiak",
+                "E1-14",
+                "3570",
+                "2",
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "II tura • 22.04.2018 • Zalew Wykrot",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Stanowisko",
+            "Waga [g]",
+            "Miejsce w sektorze",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "T2",
+              "placing": 18,
+              "weight_g": 6030,
+              "points": 4,
+              "point_label": "Punkty sektorowe",
+              "note": "Protokół: https://ompzw.pl/files/filesfile/1/file-4255.pdf#page=15",
+              "cells": [
+                "18",
+                "Maciej Fabisiak",
+                "C1-16",
+                "6030",
+                "4",
+                "4"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "III tura • 06.05.2018 • Kanał Żerański, Kobiałka",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Stanowisko",
+            "Waga [g]",
+            "Miejsce w sektorze",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "T3",
+              "placing": 30,
+              "weight_g": 2130,
+              "points": 6,
+              "point_label": "Punkty sektorowe",
+              "note": "Protokół: https://ompzw.pl/files/filesfile/1/file-4293.pdf#page=15",
+              "cells": [
+                "30",
+                "Maciej Fabisiak",
+                "F2-19",
+                "2130",
+                "6",
+                "6"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2018-09-30-okreg-splawik-seniorzy",
+      "event_date": "2018-09-30",
+      "title": "IV Spławikowe GPx Okręgu Mazowieckiego – seniorzy",
+      "discipline": "Spławik",
+      "venue": "Kanał Żerański – Kobiałka",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-4519.pdf",
+      "gp": false,
+      "note": "Wyciąg klasyfikacji seniorów dla Koła nr 7 Warszawa Ochota. Data 30.09 według protokołu, nie wcześniejszego terminarza.",
+      "sections": [
+        {
+          "label": "Klasyfikacja seniorów • 30.09.2018",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Stanowisko",
+            "Waga [g]",
+            "Miejsce w sektorze",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "T1",
+              "placing": 14,
+              "weight_g": 1635,
+              "points": 3,
+              "point_label": "Punkty sektorowe",
+              "note": "Protokół: https://ompzw.pl/files/filesfile/1/file-4519.pdf#page=15",
+              "cells": [
+                "14",
+                "Maciej Fabisiak",
+                "E2-12",
+                "1635",
+                "3",
+                "3"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

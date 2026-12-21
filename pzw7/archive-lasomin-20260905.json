@@ -1,0 +1,543 @@
+{
+  "id": "pzw7-archive-20260905-lasomin",
+  "title": "GPx Koła nr 7 – Method Feeder, Lasomin",
+  "event_date": "2026-09-05",
+  "discipline": "Method feeder",
+  "venue": "Lasomin – staw nr 1",
+  "gp": true,
+  "source_url": "https://www.zawody.pro/public/szczegoly/78",
+  "rows": [
+    {
+      "first_name": "Henryk",
+      "last_name": "Lipski",
+      "placing": 1,
+      "points": 2,
+      "total": 55390,
+      "T1": {
+        "placing": 4,
+        "station": "D15",
+        "points": 1,
+        "weight_g": 22180
+      },
+      "T2": {
+        "placing": 3,
+        "station": "A26",
+        "points": 1,
+        "weight_g": 33210
+      }
+    },
+    {
+      "first_name": "Michał",
+      "last_name": "Fabisiak",
+      "placing": 2,
+      "points": 4,
+      "total": 80840,
+      "T1": {
+        "placing": 6,
+        "station": "B5",
+        "points": 2,
+        "weight_g": 33240
+      },
+      "T2": {
+        "placing": 5,
+        "station": "C9",
+        "points": 2,
+        "weight_g": 47600
+      }
+    },
+    {
+      "first_name": "Maciej",
+      "last_name": "Bednarek",
+      "placing": 3,
+      "points": 4,
+      "total": 74910,
+      "T1": {
+        "placing": 3,
+        "station": "A28",
+        "points": 1,
+        "weight_g": 34590
+      },
+      "T2": {
+        "placing": 9,
+        "station": "C20",
+        "points": 3,
+        "weight_g": 40320
+      }
+    },
+    {
+      "first_name": "Przemysław",
+      "last_name": "Kuligowski",
+      "placing": 4,
+      "points": 5,
+      "total": 85320,
+      "T1": {
+        "placing": 16,
+        "station": "D12",
+        "points": 4,
+        "weight_g": 10860
+      },
+      "T2": {
+        "placing": 1,
+        "station": "B6",
+        "points": 1,
+        "weight_g": 74460
+      }
+    },
+    {
+      "first_name": "Dmytro",
+      "last_name": "Voitiuk",
+      "placing": 5,
+      "points": 5,
+      "total": 74960,
+      "T1": {
+        "placing": 2,
+        "station": "B25",
+        "points": 1,
+        "weight_g": 35800
+      },
+      "T2": {
+        "placing": 13,
+        "station": "C21",
+        "points": 4,
+        "weight_g": 39160
+      }
+    },
+    {
+      "first_name": "Kamil",
+      "last_name": "Bieńczak",
+      "placing": 6,
+      "points": 5,
+      "total": 68880,
+      "T1": {
+        "placing": 1,
+        "station": "C10",
+        "points": 1,
+        "weight_g": 42770
+      },
+      "T2": {
+        "placing": 14,
+        "station": "A2",
+        "points": 4,
+        "weight_g": 26110
+      }
+    },
+    {
+      "first_name": "Robert",
+      "last_name": "Żurawski",
+      "placing": 7,
+      "points": 5,
+      "total": 53480,
+      "T1": {
+        "placing": 12,
+        "station": "D14",
+        "points": 3,
+        "weight_g": 12040
+      },
+      "T2": {
+        "placing": 6,
+        "station": "B5",
+        "points": 2,
+        "weight_g": 41440
+      }
+    },
+    {
+      "first_name": "Tomasz",
+      "last_name": "Rek",
+      "placing": 8,
+      "points": 6,
+      "total": 50230,
+      "T1": {
+        "placing": 10,
+        "station": "B23",
+        "points": 3,
+        "weight_g": 29300
+      },
+      "T2": {
+        "placing": 12,
+        "station": "D16",
+        "points": 3,
+        "weight_g": 20930
+      }
+    },
+    {
+      "first_name": "Sylwek",
+      "last_name": "Orzechowski",
+      "placing": 9,
+      "points": 6,
+      "total": 37510,
+      "T1": {
+        "placing": 8,
+        "station": "D18",
+        "points": 2,
+        "weight_g": 13890
+      },
+      "T2": {
+        "placing": 15,
+        "station": "B25",
+        "points": 4,
+        "weight_g": 23620
+      }
+    },
+    {
+      "first_name": "Marcin",
+      "last_name": "Czarnocki",
+      "placing": 10,
+      "points": 7,
+      "total": 77570,
+      "T1": {
+        "placing": 23,
+        "station": "A2",
+        "points": 6,
+        "weight_g": 5300
+      },
+      "T2": {
+        "placing": 2,
+        "station": "C10",
+        "points": 1,
+        "weight_g": 72270
+      }
+    },
+    {
+      "first_name": "Jacek",
+      "last_name": "Zabielski",
+      "placing": 11,
+      "points": 7,
+      "total": 61120,
+      "T1": {
+        "placing": 13,
+        "station": "C20",
+        "points": 4,
+        "weight_g": 31610
+      },
+      "T2": {
+        "placing": 11,
+        "station": "A27",
+        "points": 3,
+        "weight_g": 29510
+      }
+    },
+    {
+      "first_name": "Jacek",
+      "last_name": "Olewiński",
+      "placing": 12,
+      "points": 7,
+      "total": 59880,
+      "T1": {
+        "placing": 5,
+        "station": "C9",
+        "points": 2,
+        "weight_g": 36630
+      },
+      "T2": {
+        "placing": 18,
+        "station": "B7",
+        "points": 5,
+        "weight_g": 23250
+      }
+    },
+    {
+      "first_name": "Radek",
+      "last_name": "Łukasiewicz",
+      "placing": 13,
+      "points": 7,
+      "total": 35680,
+      "T1": {
+        "placing": 7,
+        "station": "A3",
+        "points": 2,
+        "weight_g": 19400
+      },
+      "T2": {
+        "placing": 20,
+        "station": "D14",
+        "points": 5,
+        "weight_g": 16280
+      }
+    },
+    {
+      "first_name": "Volodymyr",
+      "last_name": "Savosin",
+      "placing": 14,
+      "points": 8,
+      "total": 52230,
+      "T1": {
+        "placing": 9,
+        "station": "C8",
+        "points": 3,
+        "weight_g": 33460
+      },
+      "T2": {
+        "placing": 19,
+        "station": "A3",
+        "points": 5,
+        "weight_g": 18770
+      }
+    },
+    {
+      "first_name": "Maciek",
+      "last_name": "Fabisiak",
+      "placing": 15,
+      "points": 8,
+      "total": 49980,
+      "T1": {
+        "placing": 18,
+        "station": "C21",
+        "points": 5,
+        "weight_g": 13810
+      },
+      "T2": {
+        "placing": 10,
+        "station": "B24",
+        "points": 3,
+        "weight_g": 36170
+      }
+    },
+    {
+      "first_name": "Paweł",
+      "last_name": "Kępa",
+      "placing": 16,
+      "points": 8,
+      "total": 45990,
+      "T1": {
+        "placing": 21,
+        "station": "B6",
+        "points": 6,
+        "weight_g": 20490
+      },
+      "T2": {
+        "placing": 8,
+        "station": "D13",
+        "points": 2,
+        "weight_g": 25500
+      }
+    },
+    {
+      "first_name": "Bogdan",
+      "last_name": "Shubak",
+      "placing": 17,
+      "points": 8,
+      "total": 41610,
+      "T1": {
+        "placing": 22,
+        "station": "C11",
+        "points": 6,
+        "weight_g": 11880
+      },
+      "T2": {
+        "placing": 7,
+        "station": "A1",
+        "points": 2,
+        "weight_g": 29730
+      }
+    },
+    {
+      "first_name": "Stanisław",
+      "last_name": "Styczek",
+      "placing": 18,
+      "points": 8,
+      "total": 40458,
+      "T1": {
+        "placing": 14,
+        "station": "B24",
+        "points": 4,
+        "weight_g": 21220
+      },
+      "T2": {
+        "placing": 16,
+        "station": "D18",
+        "points": 4,
+        "weight_g": 19238
+      }
+    },
+    {
+      "first_name": "Robert",
+      "last_name": "Fabisiak",
+      "placing": 19,
+      "points": 8,
+      "total": 36230,
+      "T1": {
+        "placing": 25,
+        "station": "B22",
+        "points": 7,
+        "weight_g": 10630
+      },
+      "T2": {
+        "placing": 4,
+        "station": "D17",
+        "points": 1,
+        "weight_g": 25600
+      }
+    },
+    {
+      "first_name": "Jurij",
+      "last_name": "Marynets",
+      "placing": 20,
+      "points": 9,
+      "total": 47150,
+      "T1": {
+        "placing": 15,
+        "station": "A1",
+        "points": 4,
+        "weight_g": 15020
+      },
+      "T2": {
+        "placing": 17,
+        "station": "C8",
+        "points": 5,
+        "weight_g": 32130
+      }
+    },
+    {
+      "first_name": "Jarek",
+      "last_name": "Wieczorek",
+      "placing": 21,
+      "points": 9,
+      "total": 45000,
+      "T1": {
+        "placing": 11,
+        "station": "A26",
+        "points": 3,
+        "weight_g": 15290
+      },
+      "T2": {
+        "placing": 21,
+        "station": "C19",
+        "points": 6,
+        "weight_g": 29710
+      }
+    },
+    {
+      "first_name": "Jacek",
+      "last_name": "Dorant",
+      "placing": 22,
+      "points": 11,
+      "total": 36100,
+      "T1": {
+        "placing": 17,
+        "station": "B7",
+        "points": 5,
+        "weight_g": 20860
+      },
+      "T2": {
+        "placing": 23,
+        "station": "D12",
+        "points": 6,
+        "weight_g": 15240
+      }
+    },
+    {
+      "first_name": "Volodymyr",
+      "last_name": "Tsimmerman",
+      "placing": 23,
+      "points": 12,
+      "total": 23310,
+      "T1": {
+        "placing": 20,
+        "station": "D16",
+        "points": 5,
+        "weight_g": 7010
+      },
+      "T2": {
+        "placing": 26,
+        "station": "B23",
+        "points": 7,
+        "weight_g": 16300
+      }
+    },
+    {
+      "first_name": "Mariusz",
+      "last_name": "Krasicki",
+      "placing": 24,
+      "points": 12,
+      "total": 22430,
+      "T1": {
+        "placing": 19,
+        "station": "A27",
+        "points": 5,
+        "weight_g": 13550
+      },
+      "T2": {
+        "placing": 28,
+        "station": "D15",
+        "points": 7,
+        "weight_g": 8880
+      }
+    },
+    {
+      "first_name": "Dariusz",
+      "last_name": "Dolato",
+      "placing": 25,
+      "points": 13,
+      "total": 22450,
+      "T1": {
+        "placing": 26,
+        "station": "C19",
+        "points": 7,
+        "weight_g": 5530
+      },
+      "T2": {
+        "placing": 22,
+        "station": "B22",
+        "points": 6,
+        "weight_g": 16920
+      }
+    },
+    {
+      "first_name": "Kamil",
+      "last_name": "Burczyński",
+      "placing": 26,
+      "points": 13,
+      "total": 19370,
+      "T1": {
+        "placing": 27,
+        "station": "D13",
+        "points": 7,
+        "weight_g": 5130
+      },
+      "T2": {
+        "placing": 24,
+        "station": "A4",
+        "points": 6,
+        "weight_g": 14240
+      }
+    },
+    {
+      "first_name": "Franek",
+      "last_name": "Śliwiński",
+      "placing": 27,
+      "points": 13,
+      "total": 15330,
+      "T1": {
+        "placing": 24,
+        "station": "D17",
+        "points": 6,
+        "weight_g": 5160
+      },
+      "T2": {
+        "placing": 27,
+        "station": "A28",
+        "points": 7,
+        "weight_g": 10170
+      }
+    },
+    {
+      "first_name": "Mariusz",
+      "last_name": "Sudrowicz",
+      "placing": 28,
+      "points": 14,
+      "total": 21620,
+      "T1": {
+        "placing": 28,
+        "station": "A4",
+        "points": 7,
+        "weight_g": 3940
+      },
+      "T2": {
+        "placing": 25,
+        "station": "C11",
+        "points": 7,
+        "weight_g": 17680
+      }
+    }
+  ]
+}

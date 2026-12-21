@@ -1,0 +1,435 @@
+{
+  "events": [
+    {
+      "id": "archive-2026-national-spinning-gpp-roczna",
+      "title": "Teamowe Spinningowe Grand Prix Polski 2026 – klasyfikacja I ligi",
+      "source_url": "https://gks.pzw.pl/uploaded_files/1793365485_1793272041klasyfikacja-gpx.pdf",
+      "sections": [
+        {
+          "label": "Klasyfikacja – reprezentanci Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Mamry pkt",
+            "Mamry pkt sekt.",
+            "Myślibórz pkt",
+            "Myślibórz pkt sekt.",
+            "Orzysz pkt",
+            "Orzysz pkt sekt.",
+            "MP pkt",
+            "MP pkt sekt.",
+            "Razem pkt za ryby",
+            "Razem pkt sekt."
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Sobczak Daniel",
+              "round_key": "overall",
+              "placing": 21,
+              "weight_g": null,
+              "points": 32110,
+              "point_label": "Punkty teamu za ryby",
+              "note": "Wynik wspólny dla obu zawodników.",
+              "cells": [
+                "21",
+                "Robinson Team",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "6750",
+                "74",
+                "3800",
+                "44",
+                "3870",
+                "65",
+                "17690",
+                "48",
+                "32110",
+                "231"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Dąbrowski Adam",
+              "round_key": "overall",
+              "placing": 21,
+              "weight_g": null,
+              "points": 32110,
+              "point_label": "Punkty teamu za ryby",
+              "note": "Wynik wspólny dla obu zawodników.",
+              "cells": [
+                "21",
+                "Robinson Team",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "6750",
+                "74",
+                "3800",
+                "44",
+                "3870",
+                "65",
+                "17690",
+                "48",
+                "32110",
+                "231"
+              ]
+            }
+          ]
+        }
+      ],
+      "event_date": "2026",
+      "discipline": "Spinning teamowy",
+      "venue": "Grand Prix Polski",
+      "gp": false,
+      "note": "Klasyfikacja opublikowana przez GKS PZW. Wynik Robinson Team przypisany obu zawodnikom Koła nr 7, bez ponownego naliczania punktów GPx."
+    },
+    {
+      "id": "archive-2026-national-spinning-gpp-dwuletnia",
+      "title": "Teamowe Spinningowe Grand Prix Polski 2025–2026 – klasyfikacja dwuletnia",
+      "source_url": "https://gks.pzw.pl/uploaded_files/1792153506_1792130532klasyfikacja-gpx-mazowiecki-10.pdf",
+      "sections": [
+        {
+          "label": "Klasyfikacja – reprezentanci Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "2025 pkt za ryby",
+            "2025 pkt sekt.",
+            "2026 pkt za ryby",
+            "2026 pkt sekt.",
+            "Razem pkt za ryby",
+            "Razem pkt sekt."
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Sobczak Daniel",
+              "round_key": "overall",
+              "placing": 12,
+              "weight_g": null,
+              "points": 76880,
+              "point_label": "Punkty teamu za ryby",
+              "note": "Wynik wspólny dla obu zawodników.",
+              "cells": [
+                "12",
+                "Robinson Team",
+                "Daniel Sobczak",
+                "Adam Dąbrowski",
+                "44770",
+                "197",
+                "32110",
+                "231",
+                "76880",
+                "428"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Dąbrowski Adam",
+              "round_key": "overall",
+              "placing": 12,
+              "weight_g": null,
+              "points": 76880,
+              "point_label": "Punkty teamu za ryby",
+              "note": "Wynik wspólny dla obu zawodników.",
+              "cells": [
+                "12",
+                "Robinson Team",
+                "Adam Dąbrowski",
+                "Daniel Sobczak",
+                "44770",
+                "197",
+                "32110",
+                "231",
+                "76880",
+                "428"
+              ]
+            }
+          ]
+        }
+      ],
+      "event_date": "2026",
+      "discipline": "Spinning teamowy",
+      "venue": "Grand Prix Polski",
+      "gp": false,
+      "note": "Klasyfikacja opublikowana przez GKS PZW. Wynik Robinson Team przypisany obu zawodnikom Koła nr 7, bez ponownego naliczania punktów GPx."
+    }
+  ],
+  "zegrze2026RoundCompletion": {
+    "id": "archive-2026-10-01-national-spinning-mp",
+    "source_url": "https://gks.pzw.pl/brepo/panel_repo/2026/10/16/cgyffr/spinningowe-mp-teamow-2026-zalew-zegrzynski-1.pdf",
+    "note": "Wynik Robinson Team przypisano Adamowi Dąbrowskiemu i Danielowi Sobczakowi jako wspólny wynik, nie do podwójnego sumowania. Finał i miejsca w turach pochodzą z końcowego protokołu GKS. Punkty za ryby, punkty sektorowe, liczba punktowanych ryb i długości pochodzą z archiwum tur xTraMarlin. W II turze archiwum pokazuje 14. pozycję, a protokół końcowy 15. miejsce. Obie wartości pokazano osobno; 15 pkt sektorowych potwierdza archiwum tury. Łącznie 20 punktowanych ryb.",
+    "includeVerifiedSectorPoints": true,
+    "verifiedResultSourceRefs": true,
+    "sections": [
+      {
+        "label": "Tura 1 (02.10.2026) – wynik Robinson Team",
+        "headers": [
+          "Miejsce w turze",
+          "Team",
+          "Zawodnik",
+          "Partner",
+          "Nr startowy",
+          "Pkt za ryby",
+          "Pkt sektorowe",
+          "Ryby punktowane",
+          "Najdłuższa ryba [cm]"
+        ],
+        "rows": [
+          {
+            "first_name": "Daniel",
+            "last_name": "Sobczak",
+            "source": "Daniel SOBCZAK",
+            "round_key": "T1",
+            "placing": 12,
+            "weight_g": null,
+            "points": 6800,
+            "point_label": "Punkty teamu za ryby",
+            "sector_points": 12,
+            "source_ref": "https://xtramarlin.pl/v2/competition/743",
+            "note": "Wspólny wynik teamu, nie sumować podwójnie. Archiwum tury: https://xtramarlin.pl/v2/competition/743.",
+            "cells": [
+              "12",
+              "Robinson Team",
+              "Daniel Sobczak",
+              "Adam Dąbrowski",
+              "13",
+              "6800",
+              "12",
+              "6",
+              "60,7"
+            ]
+          },
+          {
+            "first_name": "Adam",
+            "last_name": "Dąbrowski",
+            "source": "Adam DĄBROWSKI",
+            "round_key": "T1",
+            "placing": 12,
+            "weight_g": null,
+            "points": 6800,
+            "point_label": "Punkty teamu za ryby",
+            "sector_points": 12,
+            "source_ref": "https://xtramarlin.pl/v2/competition/743",
+            "note": "Wspólny wynik teamu, nie sumować podwójnie. Archiwum tury: https://xtramarlin.pl/v2/competition/743.",
+            "cells": [
+              "12",
+              "Robinson Team",
+              "Adam Dąbrowski",
+              "Daniel Sobczak",
+              "13",
+              "6800",
+              "12",
+              "6",
+              "60,7"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Tura 2 (03.10.2026) – wynik Robinson Team",
+        "headers": [
+          "Miejsce w turze",
+          "Team",
+          "Zawodnik",
+          "Partner",
+          "Nr startowy",
+          "Pkt za ryby",
+          "Pkt sektorowe",
+          "Ryby punktowane",
+          "Najdłuższa ryba [cm]",
+          "Pozycja w archiwum tury"
+        ],
+        "rows": [
+          {
+            "first_name": "Daniel",
+            "last_name": "Sobczak",
+            "source": "Daniel SOBCZAK",
+            "round_key": "T2",
+            "placing": 15,
+            "weight_g": null,
+            "points": 6190,
+            "point_label": "Punkty teamu za ryby",
+            "sector_points": 15,
+            "source_ref": "https://xtramarlin.pl/v2/competition/744",
+            "note": "Wspólny wynik teamu, nie sumować podwójnie. Archiwum tury: https://xtramarlin.pl/v2/competition/744. Protokół końcowy GKS podaje 15. miejsce; archiwalne zestawienie II tury pokazuje 14. pozycję i 15 pkt sektorowych. Użyto miejsca z końcowego protokołu.",
+            "cells": [
+              "15",
+              "Robinson Team",
+              "Daniel Sobczak",
+              "Adam Dąbrowski",
+              "13",
+              "6190",
+              "15",
+              "9",
+              "56,1",
+              "14"
+            ]
+          },
+          {
+            "first_name": "Adam",
+            "last_name": "Dąbrowski",
+            "source": "Adam DĄBROWSKI",
+            "round_key": "T2",
+            "placing": 15,
+            "weight_g": null,
+            "points": 6190,
+            "point_label": "Punkty teamu za ryby",
+            "sector_points": 15,
+            "source_ref": "https://xtramarlin.pl/v2/competition/744",
+            "note": "Wspólny wynik teamu, nie sumować podwójnie. Archiwum tury: https://xtramarlin.pl/v2/competition/744. Protokół końcowy GKS podaje 15. miejsce; archiwalne zestawienie II tury pokazuje 14. pozycję i 15 pkt sektorowych. Użyto miejsca z końcowego protokołu.",
+            "cells": [
+              "15",
+              "Robinson Team",
+              "Adam Dąbrowski",
+              "Daniel Sobczak",
+              "13",
+              "6190",
+              "15",
+              "9",
+              "56,1",
+              "14"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Tura 3 (04.10.2026) – wynik Robinson Team",
+        "headers": [
+          "Miejsce w turze",
+          "Team",
+          "Zawodnik",
+          "Partner",
+          "Nr startowy",
+          "Pkt za ryby",
+          "Pkt sektorowe",
+          "Ryby punktowane",
+          "Najdłuższa ryba [cm]"
+        ],
+        "rows": [
+          {
+            "first_name": "Daniel",
+            "last_name": "Sobczak",
+            "source": "Daniel SOBCZAK",
+            "round_key": "T3",
+            "placing": 30,
+            "weight_g": null,
+            "points": 4700,
+            "point_label": "Punkty teamu za ryby",
+            "sector_points": 30,
+            "source_ref": "https://xtramarlin.pl/v2/competition/745",
+            "note": "Wspólny wynik teamu, nie sumować podwójnie. Archiwum tury: https://xtramarlin.pl/v2/competition/745.",
+            "cells": [
+              "30",
+              "Robinson Team",
+              "Daniel Sobczak",
+              "Adam Dąbrowski",
+              "13",
+              "4700",
+              "30",
+              "5",
+              "61,9"
+            ]
+          },
+          {
+            "first_name": "Adam",
+            "last_name": "Dąbrowski",
+            "source": "Adam DĄBROWSKI",
+            "round_key": "T3",
+            "placing": 30,
+            "weight_g": null,
+            "points": 4700,
+            "point_label": "Punkty teamu za ryby",
+            "sector_points": 30,
+            "source_ref": "https://xtramarlin.pl/v2/competition/745",
+            "note": "Wspólny wynik teamu, nie sumować podwójnie. Archiwum tury: https://xtramarlin.pl/v2/competition/745.",
+            "cells": [
+              "30",
+              "Robinson Team",
+              "Adam Dąbrowski",
+              "Daniel Sobczak",
+              "13",
+              "4700",
+              "30",
+              "5",
+              "61,9"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Klasyfikacja końcowa – wyniki teamu Koła 7",
+        "headers": [
+          "Miejsce",
+          "Team",
+          "Zawodnik",
+          "Partner",
+          "Punkty za ryby",
+          "Punkty sektorowe",
+          "Najdłuższa ryba [cm]",
+          "Tura 1: miejsce",
+          "Tura 2: miejsce",
+          "Tura 3: miejsce"
+        ],
+        "rows": [
+          {
+            "first_name": "Daniel",
+            "last_name": "Sobczak",
+            "source": "Daniel SOBCZAK",
+            "round_key": "overall",
+            "placing": 8,
+            "weight_g": null,
+            "points": 17690,
+            "point_label": "Punkty teamu za ryby",
+            "note": "",
+            "cells": [
+              "8",
+              "Robinson Team",
+              "Daniel Sobczak",
+              "Adam Dąbrowski",
+              "17690",
+              "57",
+              "61,9",
+              "12",
+              "15",
+              "30"
+            ],
+            "sector_points": 57
+          },
+          {
+            "first_name": "Adam",
+            "last_name": "Dąbrowski",
+            "source": "Adam DĄBROWSKI",
+            "round_key": "overall",
+            "placing": 8,
+            "weight_g": null,
+            "points": 17690,
+            "point_label": "Punkty teamu za ryby",
+            "note": "",
+            "cells": [
+              "8",
+              "Robinson Team",
+              "Adam Dąbrowski",
+              "Daniel Sobczak",
+              "17690",
+              "57",
+              "61,9",
+              "12",
+              "15",
+              "30"
+            ],
+            "sector_points": 57
+          }
+        ]
+      }
+    ]
+  }
+}

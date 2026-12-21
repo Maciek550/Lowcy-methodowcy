@@ -1,0 +1,1107 @@
+{
+  "events": [
+    {
+      "id": "archive-2014-09-07-plock-puchar-wisly",
+      "event_date": "2014-09-07",
+      "title": "Puchar Wisły – otwarte zawody spławikowe GP VI i VII, Płock (07.09.2014)",
+      "discipline": "Spławik",
+      "venue": "Wisła – Płock",
+      "source_url": "https://pzw7.ompzw.pl/artykul/2014-puchar-wisly-plock-07-09-2014-r",
+      "gp": true,
+      "note": "Datę 07.09.2014 potwierdzają nagłówek relacji i datowane zdjęcia z łowienia oraz dekoracji: https://pzw7.ompzw.pl/galeria/2014-splawik-plock-07-09-2014. W pierwszym zdaniu relacji podano inną datę (31.08). Pełny wynik open podano bez zmian, razem z remisem na 1. miejscu. Wyciąg Koła obejmuje tylko potwierdzonych reprezentantów i zachowuje miejsca zajęte w zawodach open; nie przelicza klasyfikacji GPx.",
+      "sections": [
+        {
+          "label": "I tura – Koło nr 7, miejsca z zawodów open",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Waga [g]",
+            "Punkty za miejsce"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "T1",
+              "placing": 2,
+              "weight_g": 7060,
+              "points": 2,
+              "point_label": "Punkty za miejsce",
+              "note": "Miejsce według klasyfikacji open. Przynależność do Koła potwierdza https://pzw7.ompzw.pl/artykul/2014-splawik-grand-prix.",
+              "cells": [
+                "2",
+                "Maciej Fabisiak",
+                "7060",
+                "2"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Machalski",
+              "source": "MACHALSKI Piotr",
+              "round_key": "T1",
+              "placing": 6,
+              "weight_g": 4950,
+              "points": 6,
+              "point_label": "Punkty za miejsce",
+              "note": "Miejsce według klasyfikacji open. Przynależność do Koła potwierdza https://pzw7.ompzw.pl/artykul/2014-splawik-grand-prix.",
+              "cells": [
+                "6",
+                "Piotr Machalski",
+                "4950",
+                "6"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Wilk",
+              "source": "WILK Paweł",
+              "round_key": "T1",
+              "placing": 7,
+              "weight_g": 3770,
+              "points": 7,
+              "point_label": "Punkty za miejsce",
+              "note": "Miejsce według klasyfikacji open. Przynależność do Koła potwierdza https://pzw7.ompzw.pl/artykul/2014-splawik-grand-prix.",
+              "cells": [
+                "7",
+                "Paweł Wilk",
+                "3770",
+                "7"
+              ]
+            },
+            {
+              "first_name": "Eryk",
+              "last_name": "Szczęsny",
+              "source": "SZCZĘSNY Eryk",
+              "round_key": "T1",
+              "placing": 8,
+              "weight_g": 3070,
+              "points": 8,
+              "point_label": "Punkty za miejsce",
+              "note": "Miejsce według klasyfikacji open. Przynależność do Koła potwierdza https://ompzw.pl/files/filesfile/1/file-1306.pdf.",
+              "cells": [
+                "8",
+                "Eryk Szczęsny",
+                "3070",
+                "8"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "ZIMNIEWICZ Piotr",
+              "round_key": "T1",
+              "placing": 10,
+              "weight_g": 2410,
+              "points": 10,
+              "point_label": "Punkty za miejsce",
+              "note": "Miejsce według klasyfikacji open. Przynależność do Koła potwierdza https://pzw7.ompzw.pl/artykul/2014-splawik-grand-prix.",
+              "cells": [
+                "10",
+                "Piotr Zimniewicz",
+                "2410",
+                "10"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "T1",
+              "placing": 11,
+              "weight_g": 2360,
+              "points": 11,
+              "point_label": "Punkty za miejsce",
+              "note": "Miejsce według klasyfikacji open. Przynależność do Koła potwierdza https://pzw7.ompzw.pl/artykul/2014-splawik-grand-prix.",
+              "cells": [
+                "11",
+                "Piotr Kozak",
+                "2360",
+                "11"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Lisowski",
+              "source": "LISOWSKI Marcin",
+              "round_key": "T1",
+              "placing": 12,
+              "weight_g": 1930,
+              "points": 12,
+              "point_label": "Punkty za miejsce",
+              "note": "Miejsce według klasyfikacji open. Przynależność do Koła potwierdza https://pzw7.ompzw.pl/artykul/2014-splawik-grand-prix.",
+              "cells": [
+                "12",
+                "Marcin Lisowski",
+                "1930",
+                "12"
+              ]
+            },
+            {
+              "first_name": "Eryk",
+              "last_name": "Szmel",
+              "source": "SZMEL Eryk",
+              "round_key": "T1",
+              "placing": 13,
+              "weight_g": 1510,
+              "points": 13,
+              "point_label": "Punkty za miejsce",
+              "note": "Miejsce według klasyfikacji open. Przynależność do Koła potwierdza https://ompzw.pl/files/filesfile/1/file-1306.pdf.",
+              "cells": [
+                "13",
+                "Eryk Szmel",
+                "1510",
+                "13"
+              ]
+            },
+            {
+              "first_name": "Robert",
+              "last_name": "Balikowski",
+              "source": "BALIKOWSKI Robert",
+              "round_key": "T1",
+              "placing": 16,
+              "weight_g": 450,
+              "points": 16,
+              "point_label": "Punkty za miejsce",
+              "note": "Miejsce według klasyfikacji open. Przynależność do Koła potwierdza https://pzw7.ompzw.pl/artykul/2014-splawik-grand-prix.",
+              "cells": [
+                "16",
+                "Robert Balikowski",
+                "450",
+                "16"
+              ]
+            },
+            {
+              "first_name": "Mateusz",
+              "last_name": "Szabelski",
+              "source": "SZABELSKI Mateusz",
+              "round_key": "T1",
+              "placing": 17,
+              "weight_g": 440,
+              "points": 17,
+              "point_label": "Punkty za miejsce",
+              "note": "Miejsce według klasyfikacji open. Przynależność do Koła potwierdza https://pzw7.ompzw.pl/artykul/2014-splawik-grand-prix.",
+              "cells": [
+                "17",
+                "Mateusz Szabelski",
+                "440",
+                "17"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "II tura – Koło nr 7, miejsca z zawodów open",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Waga [g]",
+            "Punkty za miejsce"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "T2",
+              "placing": 1,
+              "weight_g": 7330,
+              "points": 1,
+              "point_label": "Punkty za miejsce",
+              "note": "Miejsce według klasyfikacji open. Przynależność do Koła potwierdza https://pzw7.ompzw.pl/artykul/2014-splawik-grand-prix.",
+              "cells": [
+                "1",
+                "Maciej Fabisiak",
+                "7330",
+                "1"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Machalski",
+              "source": "MACHALSKI Piotr",
+              "round_key": "T2",
+              "placing": 7,
+              "weight_g": 3100,
+              "points": 7,
+              "point_label": "Punkty za miejsce",
+              "note": "Miejsce według klasyfikacji open. Przynależność do Koła potwierdza https://pzw7.ompzw.pl/artykul/2014-splawik-grand-prix.",
+              "cells": [
+                "7",
+                "Piotr Machalski",
+                "3100",
+                "7"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Lisowski",
+              "source": "LISOWSKI Marcin",
+              "round_key": "T2",
+              "placing": 8,
+              "weight_g": 3060,
+              "points": 8,
+              "point_label": "Punkty za miejsce",
+              "note": "Miejsce według klasyfikacji open. Przynależność do Koła potwierdza https://pzw7.ompzw.pl/artykul/2014-splawik-grand-prix.",
+              "cells": [
+                "8",
+                "Marcin Lisowski",
+                "3060",
+                "8"
+              ]
+            },
+            {
+              "first_name": "Mateusz",
+              "last_name": "Szabelski",
+              "source": "SZABELSKI Mateusz",
+              "round_key": "T2",
+              "placing": 9,
+              "weight_g": 2370,
+              "points": 9,
+              "point_label": "Punkty za miejsce",
+              "note": "Miejsce według klasyfikacji open. Przynależność do Koła potwierdza https://pzw7.ompzw.pl/artykul/2014-splawik-grand-prix.",
+              "cells": [
+                "9",
+                "Mateusz Szabelski",
+                "2370",
+                "9"
+              ]
+            },
+            {
+              "first_name": "Robert",
+              "last_name": "Balikowski",
+              "source": "BALIKOWSKI Robert",
+              "round_key": "T2",
+              "placing": 10,
+              "weight_g": 2100,
+              "points": 10,
+              "point_label": "Punkty za miejsce",
+              "note": "Miejsce według klasyfikacji open. Przynależność do Koła potwierdza https://pzw7.ompzw.pl/artykul/2014-splawik-grand-prix.",
+              "cells": [
+                "10",
+                "Robert Balikowski",
+                "2100",
+                "10"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "ZIMNIEWICZ Piotr",
+              "round_key": "T2",
+              "placing": 11,
+              "weight_g": 1850,
+              "points": 11,
+              "point_label": "Punkty za miejsce",
+              "note": "Miejsce według klasyfikacji open. Przynależność do Koła potwierdza https://pzw7.ompzw.pl/artykul/2014-splawik-grand-prix.",
+              "cells": [
+                "11",
+                "Piotr Zimniewicz",
+                "1850",
+                "11"
+              ]
+            },
+            {
+              "first_name": "Eryk",
+              "last_name": "Szczęsny",
+              "source": "SZCZĘSNY Eryk",
+              "round_key": "T2",
+              "placing": 12,
+              "weight_g": 1680,
+              "points": 12,
+              "point_label": "Punkty za miejsce",
+              "note": "Miejsce według klasyfikacji open. Przynależność do Koła potwierdza https://ompzw.pl/files/filesfile/1/file-1306.pdf.",
+              "cells": [
+                "12",
+                "Eryk Szczęsny",
+                "1680",
+                "12"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Wilk",
+              "source": "WILK Paweł",
+              "round_key": "T2",
+              "placing": 13,
+              "weight_g": 1650,
+              "points": 13,
+              "point_label": "Punkty za miejsce",
+              "note": "Miejsce według klasyfikacji open. Przynależność do Koła potwierdza https://pzw7.ompzw.pl/artykul/2014-splawik-grand-prix.",
+              "cells": [
+                "13",
+                "Paweł Wilk",
+                "1650",
+                "13"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "T2",
+              "placing": 14,
+              "weight_g": 1620,
+              "points": 14,
+              "point_label": "Punkty za miejsce",
+              "note": "Miejsce według klasyfikacji open. Przynależność do Koła potwierdza https://pzw7.ompzw.pl/artykul/2014-splawik-grand-prix.",
+              "cells": [
+                "14",
+                "Piotr Kozak",
+                "1620",
+                "14"
+              ]
+            },
+            {
+              "first_name": "Eryk",
+              "last_name": "Szmel",
+              "source": "SZMEL Eryk",
+              "round_key": "T2",
+              "placing": 16,
+              "weight_g": 530,
+              "points": 16,
+              "point_label": "Punkty za miejsce",
+              "note": "Miejsce według klasyfikacji open. Przynależność do Koła potwierdza https://ompzw.pl/files/filesfile/1/file-1306.pdf.",
+              "cells": [
+                "16",
+                "Eryk Szmel",
+                "530",
+                "16"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Klasyfikacja końcowa – Koło nr 7, miejsca z zawodów open",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Waga [g]",
+            "Suma punktów za miejsca"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK Maciej",
+              "round_key": "overall",
+              "placing": 1,
+              "weight_g": 14390,
+              "points": 3,
+              "point_label": "Suma punktów za miejsca",
+              "note": "Miejsce według klasyfikacji open. Przynależność do Koła potwierdza https://pzw7.ompzw.pl/artykul/2014-splawik-grand-prix.",
+              "cells": [
+                "1",
+                "Maciej Fabisiak",
+                "14390",
+                "3"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Machalski",
+              "source": "MACHALSKI Piotr",
+              "round_key": "overall",
+              "placing": 6,
+              "weight_g": 8050,
+              "points": 13,
+              "point_label": "Suma punktów za miejsca",
+              "note": "Miejsce według klasyfikacji open. Przynależność do Koła potwierdza https://pzw7.ompzw.pl/artykul/2014-splawik-grand-prix.",
+              "cells": [
+                "6",
+                "Piotr Machalski",
+                "8050",
+                "13"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Wilk",
+              "source": "WILK Paweł",
+              "round_key": "overall",
+              "placing": 8,
+              "weight_g": 5420,
+              "points": 20,
+              "point_label": "Suma punktów za miejsca",
+              "note": "Miejsce według klasyfikacji open. Przynależność do Koła potwierdza https://pzw7.ompzw.pl/artykul/2014-splawik-grand-prix.",
+              "cells": [
+                "8",
+                "Paweł Wilk",
+                "5420",
+                "20"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Lisowski",
+              "source": "LISOWSKI Marcin",
+              "round_key": "overall",
+              "placing": 9,
+              "weight_g": 4990,
+              "points": 20,
+              "point_label": "Suma punktów za miejsca",
+              "note": "Miejsce według klasyfikacji open. Przynależność do Koła potwierdza https://pzw7.ompzw.pl/artykul/2014-splawik-grand-prix.",
+              "cells": [
+                "9",
+                "Marcin Lisowski",
+                "4990",
+                "20"
+              ]
+            },
+            {
+              "first_name": "Eryk",
+              "last_name": "Szczęsny",
+              "source": "SZCZĘSNY Eryk",
+              "round_key": "overall",
+              "placing": 10,
+              "weight_g": 4750,
+              "points": 20,
+              "point_label": "Suma punktów za miejsca",
+              "note": "Miejsce według klasyfikacji open. Przynależność do Koła potwierdza https://ompzw.pl/files/filesfile/1/file-1306.pdf.",
+              "cells": [
+                "10",
+                "Eryk Szczęsny",
+                "4750",
+                "20"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Zimniewicz",
+              "source": "ZIMNIEWICZ Piotr",
+              "round_key": "overall",
+              "placing": 11,
+              "weight_g": 4260,
+              "points": 21,
+              "point_label": "Suma punktów za miejsca",
+              "note": "Miejsce według klasyfikacji open. Przynależność do Koła potwierdza https://pzw7.ompzw.pl/artykul/2014-splawik-grand-prix.",
+              "cells": [
+                "11",
+                "Piotr Zimniewicz",
+                "4260",
+                "21"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "source": "KOZAK Piotr",
+              "round_key": "overall",
+              "placing": 12,
+              "weight_g": 3980,
+              "points": 25,
+              "point_label": "Suma punktów za miejsca",
+              "note": "Miejsce według klasyfikacji open. Przynależność do Koła potwierdza https://pzw7.ompzw.pl/artykul/2014-splawik-grand-prix.",
+              "cells": [
+                "12",
+                "Piotr Kozak",
+                "3980",
+                "25"
+              ]
+            },
+            {
+              "first_name": "Mateusz",
+              "last_name": "Szabelski",
+              "source": "SZABELSKI Mateusz",
+              "round_key": "overall",
+              "placing": 13,
+              "weight_g": 2810,
+              "points": 26,
+              "point_label": "Suma punktów za miejsca",
+              "note": "Miejsce według klasyfikacji open. Przynależność do Koła potwierdza https://pzw7.ompzw.pl/artykul/2014-splawik-grand-prix.",
+              "cells": [
+                "13",
+                "Mateusz Szabelski",
+                "2810",
+                "26"
+              ]
+            },
+            {
+              "first_name": "Robert",
+              "last_name": "Balikowski",
+              "source": "BALIKOWSKI Robert",
+              "round_key": "overall",
+              "placing": 14,
+              "weight_g": 2550,
+              "points": 26,
+              "point_label": "Suma punktów za miejsca",
+              "note": "Miejsce według klasyfikacji open. Przynależność do Koła potwierdza https://pzw7.ompzw.pl/artykul/2014-splawik-grand-prix.",
+              "cells": [
+                "14",
+                "Robert Balikowski",
+                "2550",
+                "26"
+              ]
+            },
+            {
+              "first_name": "Eryk",
+              "last_name": "Szmel",
+              "source": "SZMEL Eryk",
+              "round_key": "overall",
+              "placing": 15,
+              "weight_g": 2040,
+              "points": 29,
+              "point_label": "Suma punktów za miejsca",
+              "note": "Miejsce według klasyfikacji open. Przynależność do Koła potwierdza https://ompzw.pl/files/filesfile/1/file-1306.pdf.",
+              "cells": [
+                "15",
+                "Eryk Szmel",
+                "2040",
+                "29"
+              ]
+            }
+          ]
+        }
+      ],
+      "open_sections": [
+        {
+          "label": "I tura – pełna klasyfikacja open",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Waga [g]",
+            "Punkty za miejsce"
+          ],
+          "rows": [
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Marcin Kowalski",
+                "7220",
+                "1"
+              ]
+            },
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Maciej Fabisiak",
+                "7060",
+                "2"
+              ]
+            },
+            {
+              "placing": 3,
+              "player_id": null,
+              "cells": [
+                "3",
+                "Grzegorz Kopczyński",
+                "6830",
+                "3"
+              ]
+            },
+            {
+              "placing": 4,
+              "player_id": null,
+              "cells": [
+                "4",
+                "Piotr Gołębiewski",
+                "5850",
+                "4"
+              ]
+            },
+            {
+              "placing": 5,
+              "player_id": null,
+              "cells": [
+                "5",
+                "Ewa Bystydzieńska",
+                "5720",
+                "5"
+              ]
+            },
+            {
+              "placing": 6,
+              "player_id": null,
+              "cells": [
+                "6",
+                "Piotr Machalski",
+                "4950",
+                "6"
+              ]
+            },
+            {
+              "placing": 7,
+              "player_id": null,
+              "cells": [
+                "7",
+                "Paweł Wilk",
+                "3770",
+                "7"
+              ]
+            },
+            {
+              "placing": 8,
+              "player_id": null,
+              "cells": [
+                "8",
+                "Eryk Szczęsny",
+                "3070",
+                "8"
+              ]
+            },
+            {
+              "placing": 9,
+              "player_id": null,
+              "cells": [
+                "9",
+                "Krzysztof Gołębiewski",
+                "2820",
+                "9"
+              ]
+            },
+            {
+              "placing": 10,
+              "player_id": null,
+              "cells": [
+                "10",
+                "Piotr Zimniewicz",
+                "2410",
+                "10"
+              ]
+            },
+            {
+              "placing": 11,
+              "player_id": null,
+              "cells": [
+                "11",
+                "Piotr Kozak",
+                "2360",
+                "11"
+              ]
+            },
+            {
+              "placing": 12,
+              "player_id": null,
+              "cells": [
+                "12",
+                "Marcin Lisowski",
+                "1930",
+                "12"
+              ]
+            },
+            {
+              "placing": 13,
+              "player_id": null,
+              "cells": [
+                "13",
+                "Eryk Szmel",
+                "1510",
+                "13"
+              ]
+            },
+            {
+              "placing": 14,
+              "player_id": null,
+              "cells": [
+                "14",
+                "Agnieszka Anasik",
+                "870",
+                "14"
+              ]
+            },
+            {
+              "placing": 15,
+              "player_id": null,
+              "cells": [
+                "15",
+                "Piotr Anasik",
+                "790",
+                "15"
+              ]
+            },
+            {
+              "placing": 16,
+              "player_id": null,
+              "cells": [
+                "16",
+                "Robert Balikowski",
+                "450",
+                "16"
+              ]
+            },
+            {
+              "placing": 17,
+              "player_id": null,
+              "cells": [
+                "17",
+                "Mateusz Szabelski",
+                "440",
+                "17"
+              ]
+            }
+          ],
+          "source_url": "https://pzw7.ompzw.pl/artykul/2014-puchar-wisly-plock-07-09-2014-r"
+        },
+        {
+          "label": "II tura – pełna klasyfikacja open",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Waga [g]",
+            "Punkty za miejsce"
+          ],
+          "rows": [
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Maciej Fabisiak",
+                "7330",
+                "1"
+              ]
+            },
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Marcin Kowalski",
+                "7170",
+                "2"
+              ]
+            },
+            {
+              "placing": 3,
+              "player_id": null,
+              "cells": [
+                "3",
+                "Grzegorz Kopczyński",
+                "6110",
+                "3"
+              ]
+            },
+            {
+              "placing": 4,
+              "player_id": null,
+              "cells": [
+                "4",
+                "Ewa Bystydzieńska",
+                "5440",
+                "4"
+              ]
+            },
+            {
+              "placing": 5,
+              "player_id": null,
+              "cells": [
+                "5",
+                "Krzysztof Gołębiewski",
+                "5210",
+                "5"
+              ]
+            },
+            {
+              "placing": 6,
+              "player_id": null,
+              "cells": [
+                "6",
+                "Piotr Gołębiewski",
+                "5030",
+                "6"
+              ]
+            },
+            {
+              "placing": 7,
+              "player_id": null,
+              "cells": [
+                "7",
+                "Piotr Machalski",
+                "3100",
+                "7"
+              ]
+            },
+            {
+              "placing": 8,
+              "player_id": null,
+              "cells": [
+                "8",
+                "Marcin Lisowski",
+                "3060",
+                "8"
+              ]
+            },
+            {
+              "placing": 9,
+              "player_id": null,
+              "cells": [
+                "9",
+                "Mateusz Szabelski",
+                "2370",
+                "9"
+              ]
+            },
+            {
+              "placing": 10,
+              "player_id": null,
+              "cells": [
+                "10",
+                "Robert Balikowski",
+                "2100",
+                "10"
+              ]
+            },
+            {
+              "placing": 11,
+              "player_id": null,
+              "cells": [
+                "11",
+                "Piotr Zimniewicz",
+                "1850",
+                "11"
+              ]
+            },
+            {
+              "placing": 12,
+              "player_id": null,
+              "cells": [
+                "12",
+                "Eryk Szczęsny",
+                "1680",
+                "12"
+              ]
+            },
+            {
+              "placing": 13,
+              "player_id": null,
+              "cells": [
+                "13",
+                "Paweł Wilk",
+                "1650",
+                "13"
+              ]
+            },
+            {
+              "placing": 14,
+              "player_id": null,
+              "cells": [
+                "14",
+                "Piotr Kozak",
+                "1620",
+                "14"
+              ]
+            },
+            {
+              "placing": 15,
+              "player_id": null,
+              "cells": [
+                "15",
+                "Agnieszka Anasik",
+                "870",
+                "15"
+              ]
+            },
+            {
+              "placing": 16,
+              "player_id": null,
+              "cells": [
+                "16",
+                "Eryk Szmel",
+                "530",
+                "16"
+              ]
+            },
+            {
+              "placing": 17,
+              "player_id": null,
+              "cells": [
+                "17",
+                "Piotr Anasik",
+                "320",
+                "17"
+              ]
+            }
+          ],
+          "source_url": "https://pzw7.ompzw.pl/artykul/2014-puchar-wisly-plock-07-09-2014-r"
+        },
+        {
+          "label": "Klasyfikacja końcowa – pełna klasyfikacja open",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Waga [g]",
+            "Suma punktów za miejsca"
+          ],
+          "rows": [
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Maciej Fabisiak",
+                "14390",
+                "3"
+              ]
+            },
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Marcin Kowalski",
+                "14390",
+                "3"
+              ]
+            },
+            {
+              "placing": 3,
+              "player_id": null,
+              "cells": [
+                "3",
+                "Grzegorz Kopczyński",
+                "12940",
+                "6"
+              ]
+            },
+            {
+              "placing": 4,
+              "player_id": null,
+              "cells": [
+                "4",
+                "Ewa Bystydzieńska",
+                "11160",
+                "9"
+              ]
+            },
+            {
+              "placing": 5,
+              "player_id": null,
+              "cells": [
+                "5",
+                "Piotr Gołębiewski",
+                "10880",
+                "10"
+              ]
+            },
+            {
+              "placing": 6,
+              "player_id": null,
+              "cells": [
+                "6",
+                "Piotr Machalski",
+                "8050",
+                "13"
+              ]
+            },
+            {
+              "placing": 7,
+              "player_id": null,
+              "cells": [
+                "7",
+                "Krzysztof Gołębiewski",
+                "8030",
+                "14"
+              ]
+            },
+            {
+              "placing": 8,
+              "player_id": null,
+              "cells": [
+                "8",
+                "Paweł Wilk",
+                "5420",
+                "20"
+              ]
+            },
+            {
+              "placing": 9,
+              "player_id": null,
+              "cells": [
+                "9",
+                "Marcin Lisowski",
+                "4990",
+                "20"
+              ]
+            },
+            {
+              "placing": 10,
+              "player_id": null,
+              "cells": [
+                "10",
+                "Eryk Szczęsny",
+                "4750",
+                "20"
+              ]
+            },
+            {
+              "placing": 11,
+              "player_id": null,
+              "cells": [
+                "11",
+                "Piotr Zimniewicz",
+                "4260",
+                "21"
+              ]
+            },
+            {
+              "placing": 12,
+              "player_id": null,
+              "cells": [
+                "12",
+                "Piotr Kozak",
+                "3980",
+                "25"
+              ]
+            },
+            {
+              "placing": 13,
+              "player_id": null,
+              "cells": [
+                "13",
+                "Mateusz Szabelski",
+                "2810",
+                "26"
+              ]
+            },
+            {
+              "placing": 14,
+              "player_id": null,
+              "cells": [
+                "14",
+                "Robert Balikowski",
+                "2550",
+                "26"
+              ]
+            },
+            {
+              "placing": 15,
+              "player_id": null,
+              "cells": [
+                "15",
+                "Eryk Szmel",
+                "2040",
+                "29"
+              ]
+            },
+            {
+              "placing": 16,
+              "player_id": null,
+              "cells": [
+                "16",
+                "Agnieszka Anasik",
+                "1740",
+                "29"
+              ]
+            },
+            {
+              "placing": 17,
+              "player_id": null,
+              "cells": [
+                "17",
+                "Piotr Anasik",
+                "1110",
+                "32"
+              ]
+            }
+          ],
+          "source_url": "https://pzw7.ompzw.pl/artykul/2014-puchar-wisly-plock-07-09-2014-r"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2553 @@
+{
+  "events": [
+    {
+      "id": "archive-morskie-okreg-gpx-2014-roczna",
+      "event_date": "2014",
+      "title": "Morskie GPx Okręgu Mazowieckiego 2014 – klasyfikacja roczna",
+      "discipline": "Morskie",
+      "scope": "district",
+      "venue": "Morze Bałtyckie – klasyfikacja kilku zawodów",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-899.pdf",
+      "gp": false,
+      "note": "Mistrzostwa Okręgu i zawody towarzyskie odbyte w 2014 r. Oficjalne historyczne miejsca i wartości, bez przeliczania. Zestawienie obejmuje tylko Koło 7.",
+      "sections": [
+        {
+          "label": "Klasyfikacja indywidualna – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Drużyna",
+            "Ryby [szt.]",
+            "Łączna długość [cm]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Suma miejsc w sektorach"
+          ],
+          "rows": [
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "placing": 5,
+              "source": "DORANT Jacek",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 2923.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-899.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota II. Suma miejsc w sektorach: 16,0. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "5",
+                "Jacek Dorant",
+                "Koło 7 Warszawa Ochota II",
+                "54",
+                "2 383",
+                "80,6",
+                "2 923",
+                "16,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "placing": 9,
+              "source": "KOZAK Piotr",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 2473.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-899.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota I. Suma miejsc w sektorach: 24,0. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "9",
+                "Piotr Kozak",
+                "Koło 7 Warszawa Ochota I",
+                "47",
+                "2 003",
+                "48,2",
+                "2 473",
+                "24,0"
+              ]
+            },
+            {
+              "first_name": "Ryszard",
+              "last_name": "Rączka",
+              "placing": 16,
+              "source": "RĄCZKA Ryszard",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 1780.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-899.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota II. Suma miejsc w sektorach: 29,0. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "16",
+                "Ryszard Rączka",
+                "Koło 7 Warszawa Ochota II",
+                "33",
+                "1 450",
+                "50,6",
+                "1 780",
+                "29,0"
+              ]
+            },
+            {
+              "first_name": "Witold",
+              "last_name": "Janiak",
+              "placing": 21,
+              "source": "JANIAK Witold",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 1651.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-899.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota I. Suma miejsc w sektorach: 34,0. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "21",
+                "Witold Janiak",
+                "Koło 7 Warszawa Ochota I",
+                "31",
+                "1 341",
+                "54,0",
+                "1 651",
+                "34,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "placing": 24,
+              "source": "NOWAKOWSKI Piotr",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 2012.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-899.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota I. Suma miejsc w sektorach: 35,0. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "24",
+                "Piotr Nowakowski",
+                "Koło 7 Warszawa Ochota I",
+                "38",
+                "1 632",
+                "58,3",
+                "2 012",
+                "35,0"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "placing": 27,
+              "source": "KUJANEK Michejasz",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 2210.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-899.pdf#page=2",
+              "note": "Koło 7 Warszawa Ochota II. Suma miejsc w sektorach: 40,0. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "27",
+                "Michejasz Kujanek",
+                "Koło 7 Warszawa Ochota II",
+                "42",
+                "1 790",
+                "49,7",
+                "2 210",
+                "40,0"
+              ]
+            },
+            {
+              "first_name": "Łukasz",
+              "last_name": "Nowakowski",
+              "placing": 44,
+              "source": "NOWAKOWSKI Łukasz",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 818.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-899.pdf#page=2",
+              "note": "Koło 7 Warszawa Ochota III. Suma miejsc w sektorach: 52,0. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "44",
+                "Łukasz Nowakowski",
+                "Koło 7 Warszawa Ochota III",
+                "15",
+                "668",
+                "51,5",
+                "818",
+                "52,0"
+              ]
+            },
+            {
+              "first_name": "Robert",
+              "last_name": "Hunikowski",
+              "placing": 49,
+              "source": "HUNIKOWSKI Robert",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 384.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-899.pdf#page=3",
+              "note": "Koło 7 Warszawa Ochota III. Suma miejsc w sektorach: 56,0. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "49",
+                "Robert Hunikowski",
+                "Koło 7 Warszawa Ochota III",
+                "7",
+                "314",
+                "53,6",
+                "384",
+                "56,0"
+              ]
+            },
+            {
+              "first_name": "Krzysztof",
+              "last_name": "Sierzputowski",
+              "placing": 51,
+              "source": "SIERZPUTOWSKI Krzysztof",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 393.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-899.pdf#page=3",
+              "note": "Koło 7 Warszawa Ochota III. Suma miejsc w sektorach: 57,0. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "51",
+                "Krzysztof Sierzputowski",
+                "Koło 7 Warszawa Ochota III",
+                "7",
+                "323",
+                "53,0",
+                "393",
+                "57,0"
+              ]
+            }
+          ]
+        }
+      ],
+      "open_sections": [
+        {
+          "label": "Klasyfikacja drużynowa – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Łączna długość [cm]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Suma miejsc w sektorach",
+            "Suma miejsc drużynowych"
+          ],
+          "rows": [
+            {
+              "placing": 6,
+              "player_id": null,
+              "cells": [
+                "6",
+                "Koło 7 Warszawa Ochota II",
+                "5 623",
+                "95,2",
+                "6 913",
+                "85,0",
+                "10"
+              ]
+            },
+            {
+              "placing": 8,
+              "player_id": null,
+              "cells": [
+                "8",
+                "Koło 7 Warszawa Ochota I",
+                "4 976",
+                "58,3",
+                "6 136",
+                "93,0",
+                "13"
+              ]
+            },
+            {
+              "placing": 16,
+              "player_id": null,
+              "cells": [
+                "16",
+                "Koło 7 Warszawa Ochota III",
+                "1 305",
+                "53,6",
+                "1 595",
+                "165,0",
+                "29"
+              ]
+            }
+          ],
+          "source_url": "https://ompzw.pl/files/filesfile/1/file-899.pdf#page=4"
+        }
+      ]
+    },
+    {
+      "id": "archive-morskie-okreg-gpx-2014-2015-po-mo",
+      "event_date": "2015",
+      "title": "Morskie GPx Okręgu Mazowieckiego 2014–2015 – zestawienie po MO 2015",
+      "discipline": "Morskie",
+      "scope": "district",
+      "venue": "Morze Bałtyckie – klasyfikacja kilku zawodów",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-900.pdf",
+      "gp": false,
+      "note": "Stan po trzech zawodach, przed zawodami towarzyskimi 2015. Nie jest to końcowa klasyfikacja dwulecia. Oficjalne historyczne miejsca i wartości, bez przeliczania. Zestawienie obejmuje tylko Koło 7.",
+      "sections": [
+        {
+          "label": "Klasyfikacja indywidualna – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Drużyna",
+            "Ryby [szt.]",
+            "Łączna długość [cm]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Suma miejsc w sektorach"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "placing": 7,
+              "source": "KOZAK Piotr",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 3486.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-900.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota I. Suma miejsc w sektorach: 29,0. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "7",
+                "Piotr Kozak",
+                "Koło 7 Warszawa Ochota I",
+                "66",
+                "2 826",
+                "48,9",
+                "3 486",
+                "29,0"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "placing": 9,
+              "source": "DORANT Jacek",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 3186.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-900.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota II. Suma miejsc w sektorach: 35,0. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "9",
+                "Jacek Dorant",
+                "Koło 7 Warszawa Ochota II",
+                "59",
+                "2 596",
+                "80,6",
+                "3 186",
+                "35,0"
+              ]
+            },
+            {
+              "first_name": "Witold",
+              "last_name": "Janiak",
+              "placing": 13,
+              "source": "JANIAK Witold",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 2196.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-900.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota I. Suma miejsc w sektorach: 39,0. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "13",
+                "Witold Janiak",
+                "Koło 7 Warszawa Ochota I",
+                "41",
+                "1 786",
+                "61,8",
+                "2 196",
+                "39,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "placing": 15,
+              "source": "NOWAKOWSKI Piotr",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 2825.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-900.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota I. Suma miejsc w sektorach: 42,0. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "15",
+                "Piotr Nowakowski",
+                "Koło 7 Warszawa Ochota I",
+                "53",
+                "2 295",
+                "58,3",
+                "2 825",
+                "42,0"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "placing": 23,
+              "source": "KUJANEK Michejasz",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 2534.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-900.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota II. Suma miejsc w sektorach: 55,0. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "23",
+                "Michejasz Kujanek",
+                "Koło 7 Warszawa Ochota II",
+                "48",
+                "2 054",
+                "49,7",
+                "2 534",
+                "55,0"
+              ]
+            },
+            {
+              "first_name": "Ryszard",
+              "last_name": "Rączka",
+              "placing": 32,
+              "source": "RĄCZKA Ryszard",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 1780.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-900.pdf#page=2",
+              "note": "Koło 7 Warszawa Ochota II. Suma miejsc w sektorach: 63,0. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "32",
+                "Ryszard Rączka",
+                "Koło 7 Warszawa Ochota II",
+                "33",
+                "1 450",
+                "50,6",
+                "1 780",
+                "63,0"
+              ]
+            },
+            {
+              "first_name": "Łukasz",
+              "last_name": "Nowakowski",
+              "placing": 35,
+              "source": "NOWAKOWSKI Łukasz",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 1192.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-900.pdf#page=2",
+              "note": "Koło 7 Warszawa Ochota III. Suma miejsc w sektorach: 66,0. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "35",
+                "Łukasz Nowakowski",
+                "Koło 7 Warszawa Ochota III",
+                "22",
+                "972",
+                "54,5",
+                "1 192",
+                "66,0"
+              ]
+            },
+            {
+              "first_name": "Robert",
+              "last_name": "Hunikowski",
+              "placing": 69,
+              "source": "HUNIKOWSKI Robert",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 384.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-900.pdf#page=3",
+              "note": "Koło 7 Warszawa Ochota III. Suma miejsc w sektorach: 90,0. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "69",
+                "Robert Hunikowski",
+                "Koło 7 Warszawa Ochota III",
+                "7",
+                "314",
+                "53,6",
+                "384",
+                "90,0"
+              ]
+            },
+            {
+              "first_name": "Krzysztof",
+              "last_name": "Sierzputowski",
+              "placing": 70,
+              "source": "SIERZPUTOWSKI Krzysztof",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 393.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-900.pdf#page=3",
+              "note": "Koło 7 Warszawa Ochota III. Suma miejsc w sektorach: 91,0. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "70",
+                "Krzysztof Sierzputowski",
+                "Koło 7 Warszawa Ochota III",
+                "7",
+                "323",
+                "53,0",
+                "393",
+                "91,0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-morskie-okreg-gpx-2014-2015-final",
+      "event_date": "2015",
+      "title": "Morskie GPx Okręgu Mazowieckiego 2014–2015 – klasyfikacja końcowa",
+      "discipline": "Morskie",
+      "scope": "district",
+      "venue": "Morze Bałtyckie – klasyfikacja kilku zawodów",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-901.pdf",
+      "gp": false,
+      "note": "Końcowy protokół po czterech zawodach. Oficjalne historyczne miejsca i wartości, bez przeliczania. Zestawienie obejmuje tylko Koło 7.",
+      "sections": [
+        {
+          "label": "Klasyfikacja indywidualna – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Drużyna",
+            "Ryby [szt.]",
+            "Łączna długość [cm]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Suma miejsc w sektorach"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "placing": 5,
+              "source": "KOZAK Piotr",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 4750.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-901.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota I. Suma miejsc w sektorach: 44,0. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "5",
+                "Piotr Kozak",
+                "Koło 7 Warszawa Ochota I",
+                "89",
+                "3 860",
+                "75,5",
+                "4 750",
+                "44,0"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "placing": 9,
+              "source": "DORANT Jacek",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 4278.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-901.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota II. Suma miejsc w sektorach: 53,0. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "9",
+                "Jacek Dorant",
+                "Koło 7 Warszawa Ochota II",
+                "80",
+                "3 478",
+                "80,6",
+                "4 278",
+                "53,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "placing": 11,
+              "source": "NOWAKOWSKI Piotr",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 3939.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-901.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota I. Suma miejsc w sektorach: 54,0. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "11",
+                "Piotr Nowakowski",
+                "Koło 7 Warszawa Ochota I",
+                "74",
+                "3 199",
+                "58,8",
+                "3 939",
+                "54,0"
+              ]
+            },
+            {
+              "first_name": "Witold",
+              "last_name": "Janiak",
+              "placing": 15,
+              "source": "JANIAK Witold",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 3367.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-901.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota I. Suma miejsc w sektorach: 60,0. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "15",
+                "Witold Janiak",
+                "Koło 7 Warszawa Ochota I",
+                "63",
+                "2 737",
+                "61,8",
+                "3 367",
+                "60,0"
+              ]
+            },
+            {
+              "first_name": "Łukasz",
+              "last_name": "Nowakowski",
+              "placing": 22,
+              "source": "NOWAKOWSKI Łukasz",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 2572.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-901.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota III. Suma miejsc w sektorach: 74,0. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "22",
+                "Łukasz Nowakowski",
+                "Koło 7 Warszawa Ochota III",
+                "48",
+                "2 092",
+                "57,3",
+                "2 572",
+                "74,0"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "placing": 24,
+              "source": "KUJANEK Michejasz",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 3238.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-901.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota II. Suma miejsc w sektorach: 80,0. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "24",
+                "Michejasz Kujanek",
+                "Koło 7 Warszawa Ochota II",
+                "61",
+                "2 628",
+                "56,5",
+                "3 238",
+                "80,0"
+              ]
+            },
+            {
+              "first_name": "Ryszard",
+              "last_name": "Rączka",
+              "placing": 34,
+              "source": "RĄCZKA Ryszard",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 1780.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-901.pdf#page=2",
+              "note": "Koło 7 Warszawa Ochota II. Suma miejsc w sektorach: 103,0. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "34",
+                "Ryszard Rączka",
+                "Koło 7 Warszawa Ochota II",
+                "33",
+                "1 450",
+                "50,6",
+                "1 780",
+                "103,0"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Seń",
+              "placing": 42,
+              "source": "SEŃ Marcin",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 1497.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-901.pdf#page=2",
+              "note": "Koło 7 Warszawa Ochota III. Suma miejsc w sektorach: 110,0. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "42",
+                "Marcin Seń",
+                "Koło 7 Warszawa Ochota III",
+                "28",
+                "1 217",
+                "48,6",
+                "1 497",
+                "110,0"
+              ]
+            },
+            {
+              "first_name": "Robert",
+              "last_name": "Hunikowski",
+              "placing": 72,
+              "source": "HUNIKOWSKI Robert",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 384.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-901.pdf#page=3",
+              "note": "Koło 7 Warszawa Ochota III. Suma miejsc w sektorach: 130,0. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "72",
+                "Robert Hunikowski",
+                "Koło 7 Warszawa Ochota III",
+                "7",
+                "314",
+                "53,6",
+                "384",
+                "130,0"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Srebnik",
+              "placing": 73,
+              "source": "SREBRNIK Marek",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 589.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-901.pdf#page=3",
+              "note": "Koło 7 Warszawa Ochota III. Suma miejsc w sektorach: 131,0. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "73",
+                "Marek Srebnik",
+                "Koło 7 Warszawa Ochota III",
+                "11",
+                "479",
+                "49,2",
+                "589",
+                "131,0"
+              ]
+            },
+            {
+              "first_name": "Krzysztof",
+              "last_name": "Sierzputowski",
+              "placing": 74,
+              "source": "SIERZPUTOWSKI Krzysztof",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 393.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-901.pdf#page=3",
+              "note": "Koło 7 Warszawa Ochota III. Suma miejsc w sektorach: 131,0. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "74",
+                "Krzysztof Sierzputowski",
+                "Koło 7 Warszawa Ochota III",
+                "7",
+                "323",
+                "53,0",
+                "393",
+                "131,0"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kabzia",
+              "placing": 75,
+              "source": "KABZIA Paweł",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 755.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-901.pdf#page=3",
+              "note": "Koło 7 Warszawa Ochota III. Suma miejsc w sektorach: 132,0. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "75",
+                "Paweł Kabzia",
+                "Koło 7 Warszawa Ochota III",
+                "14",
+                "615",
+                "53,1",
+                "755",
+                "132,0"
+              ]
+            }
+          ]
+        }
+      ],
+      "open_sections": [
+        {
+          "label": "Klasyfikacja drużynowa – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Łączna długość [cm]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Suma miejsc w sektorach",
+            "Suma miejsc drużynowych"
+          ],
+          "rows": [
+            {
+              "placing": 4,
+              "player_id": null,
+              "cells": [
+                "4",
+                "Koło 7 Warszawa Ochota II",
+                "8 991",
+                "95,2",
+                "11 051",
+                "137,0",
+                "20"
+              ]
+            },
+            {
+              "placing": 6,
+              "player_id": null,
+              "cells": [
+                "6",
+                "Koło 7 Warszawa Ochota I",
+                "8 717",
+                "75,5",
+                "10 737",
+                "164,0",
+                "23"
+              ]
+            },
+            {
+              "placing": 19,
+              "player_id": null,
+              "cells": [
+                "19",
+                "Koło 7 Warszawa Ochota III",
+                "3 616",
+                "53,6",
+                "4 436",
+                "335,0",
+                "58"
+              ]
+            }
+          ],
+          "source_url": "https://ompzw.pl/files/filesfile/1/file-901.pdf#page=4"
+        }
+      ]
+    },
+    {
+      "id": "archive-morskie-okreg-gpx-2015-roczna",
+      "event_date": "2015",
+      "title": "Morskie GPx Okręgu Mazowieckiego 2015 – klasyfikacja roczna",
+      "discipline": "Morskie",
+      "scope": "district",
+      "venue": "Morze Bałtyckie – klasyfikacja kilku zawodów",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-902.pdf",
+      "gp": false,
+      "note": "Mistrzostwa Okręgu i zawody towarzyskie odbyte w 2015 r. W tym protokole brak tabeli drużynowej. Oficjalne historyczne miejsca i wartości, bez przeliczania. Zestawienie obejmuje tylko Koło 7.",
+      "sections": [
+        {
+          "label": "Klasyfikacja indywidualna – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Drużyna",
+            "Ryby [szt.]",
+            "Łączna długość [cm]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Suma miejsc w sektorach"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "placing": 4,
+              "source": "NOWAKOWSKI Piotr",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 1927.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-902.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota II. Suma miejsc w sektorach: 19,0. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "4",
+                "Piotr Nowakowski",
+                "Koło 7 Warszawa Ochota II",
+                "36",
+                "1 567",
+                "58,8",
+                "1 927",
+                "19,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "placing": 6,
+              "source": "KOZAK Piotr",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 2277.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-902.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota I. Suma miejsc w sektorach: 20,0. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "6",
+                "Piotr Kozak",
+                "Koło 7 Warszawa Ochota I",
+                "42",
+                "1 857",
+                "75,5",
+                "2 277",
+                "20,0"
+              ]
+            },
+            {
+              "first_name": "Łukasz",
+              "last_name": "Nowakowski",
+              "placing": 9,
+              "source": "NOWAKOWSKI Łukasz",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 1754.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-902.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota II. Suma miejsc w sektorach: 22,0. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "9",
+                "Łukasz Nowakowski",
+                "Koło 7 Warszawa Ochota II",
+                "33",
+                "1 424",
+                "57,3",
+                "1 754",
+                "22,0"
+              ]
+            },
+            {
+              "first_name": "Witold",
+              "last_name": "Janiak",
+              "placing": 12,
+              "source": "JANIAK Witold",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 1716.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-902.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota I. Suma miejsc w sektorach: 26,0. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "12",
+                "Witold Janiak",
+                "Koło 7 Warszawa Ochota I",
+                "32",
+                "1 396",
+                "61,8",
+                "1 716",
+                "26,0"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "placing": 21,
+              "source": "DORANT Jacek",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 1355.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-902.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota I. Suma miejsc w sektorach: 37,0. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "21",
+                "Jacek Dorant",
+                "Koło 7 Warszawa Ochota I",
+                "26",
+                "1 095",
+                "49,1",
+                "1 355",
+                "37,0"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "placing": 26,
+              "source": "KUJANEK Michejasz",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 1028.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-902.pdf#page=2",
+              "note": "Koło 7 Warszawa Ochota II. Suma miejsc w sektorach: 40,0. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "26",
+                "Michejasz Kujanek",
+                "Koło 7 Warszawa Ochota II",
+                "19",
+                "838",
+                "56,5",
+                "1 028",
+                "40,0"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Seń",
+              "placing": 28,
+              "source": "SEŃ Marcin",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 1497.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-902.pdf#page=2",
+              "note": "Koło 7 Warszawa Ochota III. Suma miejsc w sektorach: 44,0. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "28",
+                "Marcin Seń",
+                "Koło 7 Warszawa Ochota III",
+                "28",
+                "1 217",
+                "48,6",
+                "1 497",
+                "44,0"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Srebnik",
+              "placing": 55,
+              "source": "SREBRNIK Marek",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 589.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-902.pdf#page=3",
+              "note": "Koło 7 Warszawa Ochota III. Suma miejsc w sektorach: 65,0. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "55",
+                "Marek Srebnik",
+                "Koło 7 Warszawa Ochota III",
+                "11",
+                "479",
+                "49,2",
+                "589",
+                "65,0"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kabzia",
+              "placing": 57,
+              "source": "KABZIA Paweł",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 755.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-902.pdf#page=3",
+              "note": "Koło 7 Warszawa Ochota III. Suma miejsc w sektorach: 66,0. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "57",
+                "Paweł Kabzia",
+                "Koło 7 Warszawa Ochota III",
+                "14",
+                "615",
+                "53,1",
+                "755",
+                "66,0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-morskie-okreg-gpx-2015-2016-po-mo",
+      "event_date": "2016",
+      "title": "Morskie GPx Okręgu Mazowieckiego 2015–2016 – zestawienie po MO 2016",
+      "discipline": "Morskie",
+      "scope": "district",
+      "venue": "Morze Bałtyckie – klasyfikacja kilku zawodów",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-903.pdf",
+      "gp": false,
+      "note": "Stan po trzech zawodach, przed zawodami towarzyskimi 2016. Ostatnie kolumny tej rundy w tabeli są niewypełnione. Nie jest to końcowa klasyfikacja dwulecia. Oficjalne historyczne miejsca i wartości, bez przeliczania. Zestawienie obejmuje tylko Koło 7.",
+      "sections": [
+        {
+          "label": "Klasyfikacja indywidualna – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Drużyna",
+            "Ryby [szt.]",
+            "Łączna długość [cm]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Suma miejsc w sektorach"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "placing": 3,
+              "source": "KOZAK Piotr",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 3694.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-903.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota I. Suma miejsc w sektorach: 26. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "3",
+                "Piotr Kozak",
+                "Koło 7 Warszawa Ochota I",
+                "69",
+                "3 004",
+                "75,5",
+                "3 694",
+                "26"
+              ]
+            },
+            {
+              "first_name": "Łukasz",
+              "last_name": "Nowakowski",
+              "placing": 4,
+              "source": "NOWAKOWSKI Łukasz",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 3203.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-903.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota III. Suma miejsc w sektorach: 28. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "4",
+                "Łukasz Nowakowski",
+                "Koło 7 Warszawa Ochota III",
+                "61",
+                "2 593",
+                "57,3",
+                "3 203",
+                "28"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "placing": 11,
+              "source": "NOWAKOWSKI Piotr",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 2568.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-903.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota I. Suma miejsc w sektorach: 34. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "11",
+                "Piotr Nowakowski",
+                "Koło 7 Warszawa Ochota I",
+                "48",
+                "2 088",
+                "58,8",
+                "2 568",
+                "34"
+              ]
+            },
+            {
+              "first_name": "Witold",
+              "last_name": "Janiak",
+              "placing": 13,
+              "source": "JANIAK Witold",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 2657.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-903.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota I. Suma miejsc w sektorach: 36. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "13",
+                "Witold Janiak",
+                "Koło 7 Warszawa Ochota I",
+                "50",
+                "2 157",
+                "61,8",
+                "2 657",
+                "36"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Seń",
+              "placing": 20,
+              "source": "SEŃ Marcin",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 2984.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-903.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota III. Suma miejsc w sektorach: 48. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "20",
+                "Marcin Seń",
+                "Koło 7 Warszawa Ochota III",
+                "56",
+                "2 424",
+                "49,1",
+                "2 984",
+                "48"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "placing": 21,
+              "source": "DORANT Jacek",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 2265.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-903.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota II. Suma miejsc w sektorach: 48. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "21",
+                "Jacek Dorant",
+                "Koło 7 Warszawa Ochota II",
+                "43",
+                "1 835",
+                "51,3",
+                "2 265",
+                "48"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "placing": 32,
+              "source": "KUJANEK Michejasz",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 1028.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-903.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota II. Suma miejsc w sektorach: 68. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "32",
+                "Michejasz Kujanek",
+                "Koło 7 Warszawa Ochota II",
+                "19",
+                "838",
+                "56,5",
+                "1 028",
+                "68"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kabzia",
+              "placing": 35,
+              "source": "KABZIA Paweł",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 1916.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-903.pdf#page=2",
+              "note": "Koło 7 Warszawa Ochota III. Suma miejsc w sektorach: 71. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "35",
+                "Paweł Kabzia",
+                "Koło 7 Warszawa Ochota III",
+                "36",
+                "1 556",
+                "53,1",
+                "1 916",
+                "71"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Srebnik",
+              "placing": 68,
+              "source": "SREBRNIK Marek",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 589.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-903.pdf#page=3",
+              "note": "Koło 7 Warszawa Ochota III. Suma miejsc w sektorach: 93. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "68",
+                "Marek Srebnik",
+                "Koło 7 Warszawa Ochota III",
+                "11",
+                "479",
+                "49,2",
+                "589",
+                "93"
+              ]
+            }
+          ]
+        }
+      ],
+      "open_sections": [
+        {
+          "label": "Klasyfikacja drużynowa – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Łączna długość [cm]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Suma miejsc w sektorach",
+            "Suma miejsc drużynowych"
+          ],
+          "rows": [
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Koło 7 Warszawa Ochota II",
+                "6 945",
+                "57,3",
+                "8 555",
+                "102",
+                "11"
+              ]
+            },
+            {
+              "placing": 5,
+              "player_id": null,
+              "cells": [
+                "5",
+                "Koło 7 Warszawa Ochota I",
+                "6 777",
+                "75,5",
+                "8 347",
+                "114",
+                "13"
+              ]
+            },
+            {
+              "placing": 16,
+              "player_id": null,
+              "cells": [
+                "16",
+                "Koło 7 Warszawa Ochota III",
+                "4 056",
+                "49,2",
+                "4 996",
+                "227",
+                "44"
+              ]
+            }
+          ],
+          "source_url": "https://ompzw.pl/files/filesfile/1/file-903.pdf#page=4"
+        },
+        {
+          "label": "Klasyfikacja indywidualna – wynik bez połączenia z profilem",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Drużyna",
+            "Ryby [szt.]",
+            "Łączna długość [cm]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Suma miejsc w sektorach"
+          ],
+          "rows": [
+            {
+              "placing": 65,
+              "player_id": null,
+              "cells": [
+                "65",
+                "Mirosław Lipka Kozanka",
+                "Koło 7 Warszawa Ochota III",
+                "19",
+                "804",
+                "48,0",
+                "994",
+                "93"
+              ]
+            }
+          ],
+          "source_url": "https://ompzw.pl/files/filesfile/1/file-903.pdf"
+        }
+      ]
+    },
+    {
+      "id": "archive-morskie-okreg-gpx-2015-2016-final",
+      "event_date": "2016",
+      "title": "Morskie GPx Okręgu Mazowieckiego 2015–2016 – klasyfikacja końcowa",
+      "discipline": "Morskie",
+      "scope": "district",
+      "venue": "Morze Bałtyckie – klasyfikacja kilku zawodów",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-904.pdf",
+      "gp": false,
+      "note": "Końcowy protokół po czterech zawodach. W tabeli drużynowej zachowano wartości z protokołu, również gdy suma długości nie odpowiada widocznym wartościom z poszczególnych zawodów. Oficjalne historyczne miejsca i wartości, bez przeliczania. Zestawienie obejmuje tylko Koło 7.",
+      "sections": [
+        {
+          "label": "Klasyfikacja indywidualna – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Drużyna",
+            "Ryby [szt.]",
+            "Łączna długość [cm]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Suma miejsc w sektorach"
+          ],
+          "rows": [
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "placing": 3,
+              "source": "NOWAKOWSKI Piotr",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 4315.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-904.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota I. Suma miejsc w sektorach: 36. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "3",
+                "Piotr Nowakowski",
+                "Koło 7 Warszawa Ochota I",
+                "81",
+                "3 505",
+                "58,8",
+                "4 315",
+                "36"
+              ]
+            },
+            {
+              "first_name": "Łukasz",
+              "last_name": "Nowakowski",
+              "placing": 4,
+              "source": "NOWAKOWSKI Łukasz",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 4496.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-904.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota III. Suma miejsc w sektorach: 41. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "4",
+                "Łukasz Nowakowski",
+                "Koło 7 Warszawa Ochota III",
+                "85",
+                "3 646",
+                "72,8",
+                "4 496",
+                "41"
+              ]
+            },
+            {
+              "first_name": "Witold",
+              "last_name": "Janiak",
+              "placing": 5,
+              "source": "JANIAK Witold",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 4273.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-904.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota I. Suma miejsc w sektorach: 41. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "5",
+                "Witold Janiak",
+                "Koło 7 Warszawa Ochota I",
+                "81",
+                "3 463",
+                "61,8",
+                "4 273",
+                "41"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "placing": 7,
+              "source": "KOZAK Piotr",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 4336.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-904.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota I. Suma miejsc w sektorach: 43. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "7",
+                "Piotr Kozak",
+                "Koło 7 Warszawa Ochota I",
+                "81",
+                "3 526",
+                "75,5",
+                "4 336",
+                "43"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "placing": 15,
+              "source": "DORANT Jacek",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 3828.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-904.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota II. Suma miejsc w sektorach: 52. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "15",
+                "Jacek Dorant",
+                "Koło 7 Warszawa Ochota II",
+                "73",
+                "3 098",
+                "62,8",
+                "3 828",
+                "52"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Seń",
+              "placing": 24,
+              "source": "SEŃ Marcin",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 3738.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-904.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota III. Suma miejsc w sektorach: 73. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "24",
+                "Marcin Seń",
+                "Koło 7 Warszawa Ochota III",
+                "70",
+                "3 038",
+                "66,7",
+                "3 738",
+                "73"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kabzia",
+              "placing": 38,
+              "source": "KABZIA Paweł",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 2529.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-904.pdf#page=2",
+              "note": "Koło 7 Warszawa Ochota III. Suma miejsc w sektorach: 101. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "38",
+                "Paweł Kabzia",
+                "Koło 7 Warszawa Ochota III",
+                "48",
+                "2 049",
+                "53,1",
+                "2 529",
+                "101"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "placing": 39,
+              "source": "KUJANEK Michejasz",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 1028.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-904.pdf#page=2",
+              "note": "Koło 7 Warszawa Ochota II. Suma miejsc w sektorach: 102. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "39",
+                "Michejasz Kujanek",
+                "Koło 7 Warszawa Ochota II",
+                "19",
+                "838",
+                "56,5",
+                "1 028",
+                "102"
+              ]
+            },
+            {
+              "first_name": "Zenon",
+              "last_name": "Walecki",
+              "placing": 60,
+              "source": "WALECKI Zenon",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 624.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-904.pdf#page=2",
+              "note": "Koło 7 Warszawa Ochota III. Suma miejsc w sektorach: 120. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "60",
+                "Zenon Walecki",
+                "Koło 7 Warszawa Ochota III",
+                "12",
+                "504",
+                "46,4",
+                "624",
+                "120"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Srebnik",
+              "placing": 71,
+              "source": "SREBRNIK Marek",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 589.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-904.pdf#page=3",
+              "note": "Koło 7 Warszawa Ochota III. Suma miejsc w sektorach: 127. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "71",
+                "Marek Srebnik",
+                "Koło 7 Warszawa Ochota III",
+                "11",
+                "479",
+                "49,2",
+                "589",
+                "127"
+              ]
+            },
+            {
+              "first_name": "Sylwia",
+              "last_name": "Murasicka",
+              "placing": 95,
+              "source": "MURASICKA Sylwia",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 258.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-904.pdf#page=3",
+              "note": "Koło 7 Warszawa Ochota III. Suma miejsc w sektorach: 133. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "95",
+                "Sylwia Murasicka",
+                "Koło 7 Warszawa Ochota III",
+                "5",
+                "208",
+                "43,3",
+                "258",
+                "133"
+              ]
+            }
+          ]
+        }
+      ],
+      "open_sections": [
+        {
+          "label": "Klasyfikacja drużynowa – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Łączna długość [cm]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Suma miejsc w sektorach",
+            "Suma miejsc drużynowych"
+          ],
+          "rows": [
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Koło 7 Warszawa Ochota I",
+                "6 853",
+                "107,0",
+                "12 352",
+                "138",
+                "14"
+              ]
+            },
+            {
+              "placing": 3,
+              "player_id": null,
+              "cells": [
+                "3",
+                "Koło 7 Warszawa Ochota II",
+                "7 013",
+                "135,6",
+                "12 165",
+                "144",
+                "15"
+              ]
+            },
+            {
+              "placing": 17,
+              "player_id": null,
+              "cells": [
+                "17",
+                "Koło 7 Warszawa Ochota III",
+                "4 085",
+                "91,0",
+                "6 491",
+                "308",
+                "57"
+              ]
+            }
+          ],
+          "source_url": "https://ompzw.pl/files/filesfile/1/file-904.pdf#page=4"
+        },
+        {
+          "label": "Klasyfikacja indywidualna – wynik bez połączenia z profilem",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Drużyna",
+            "Ryby [szt.]",
+            "Łączna długość [cm]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Suma miejsc w sektorach"
+          ],
+          "rows": [
+            {
+              "placing": 78,
+              "player_id": null,
+              "cells": [
+                "78",
+                "Mirosław Lipka Kozanka",
+                "Koło 7 Warszawa Ochota III",
+                "19",
+                "804",
+                "48,0",
+                "994",
+                "129"
+              ]
+            }
+          ],
+          "source_url": "https://ompzw.pl/files/filesfile/1/file-904.pdf"
+        }
+      ]
+    },
+    {
+      "id": "archive-morskie-okreg-gpx-2016-roczna",
+      "event_date": "2016",
+      "title": "Morskie GPx Okręgu Mazowieckiego 2016 – klasyfikacja roczna",
+      "discipline": "Morskie",
+      "scope": "district",
+      "venue": "Morze Bałtyckie – klasyfikacja kilku zawodów",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-906.pdf",
+      "gp": false,
+      "note": "Mistrzostwa Okręgu i zawody towarzyskie odbyte w 2016 r. Oficjalne historyczne miejsca i wartości, bez przeliczania. Zestawienie obejmuje tylko Koło 7.",
+      "sections": [
+        {
+          "label": "Klasyfikacja indywidualna – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Drużyna",
+            "Ryby [szt.]",
+            "Łączna długość [cm]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Suma miejsc w sektorach"
+          ],
+          "rows": [
+            {
+              "first_name": "Witold",
+              "last_name": "Janiak",
+              "placing": 2,
+              "source": "JANIAK Witold",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 2557.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-906.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota I. Suma miejsc w sektorach: 15,0. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "2",
+                "Witold Janiak",
+                "Koło 7 Warszawa Ochota I",
+                "49",
+                "2 067",
+                "51,5",
+                "2 557",
+                "15,0"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "placing": 3,
+              "source": "DORANT Jacek",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 2473.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-906.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota II. Suma miejsc w sektorach: 15,0. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "3",
+                "Jacek Dorant",
+                "Koło 7 Warszawa Ochota II",
+                "47",
+                "2 003",
+                "62,8",
+                "2 473",
+                "15,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Nowakowski",
+              "placing": 8,
+              "source": "NOWAKOWSKI Piotr",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 2388.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-906.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota I. Suma miejsc w sektorach: 17,0. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "8",
+                "Piotr Nowakowski",
+                "Koło 7 Warszawa Ochota I",
+                "45",
+                "1 938",
+                "52,1",
+                "2 388",
+                "17,0"
+              ]
+            },
+            {
+              "first_name": "Łukasz",
+              "last_name": "Nowakowski",
+              "placing": 11,
+              "source": "NOWAKOWSKI Łukasz",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 2742.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-906.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota II. Suma miejsc w sektorach: 19,0. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "11",
+                "Łukasz Nowakowski",
+                "Koło 7 Warszawa Ochota II",
+                "52",
+                "2 222",
+                "72,8",
+                "2 742",
+                "19,0"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "placing": 17,
+              "source": "KOZAK Piotr",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 2059.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-906.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota I. Suma miejsc w sektorach: 23,0. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "17",
+                "Piotr Kozak",
+                "Koło 7 Warszawa Ochota I",
+                "39",
+                "1 669",
+                "55,4",
+                "2 059",
+                "23,0"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Seń",
+              "placing": 22,
+              "source": "SEŃ Marcin",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 2241.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-906.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota II. Suma miejsc w sektorach: 29,0. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "22",
+                "Marcin Seń",
+                "Koło 7 Warszawa Ochota II",
+                "42",
+                "1 821",
+                "66,7",
+                "2 241",
+                "29,0"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kabzia",
+              "placing": 31,
+              "source": "KABZIA Paweł",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 1774.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-906.pdf#page=2",
+              "note": "Koło 7 Warszawa Ochota III. Suma miejsc w sektorach: 35,0. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "31",
+                "Paweł Kabzia",
+                "Koło 7 Warszawa Ochota III",
+                "34",
+                "1 434",
+                "49,1",
+                "1 774",
+                "35,0"
+              ]
+            },
+            {
+              "first_name": "Zenon",
+              "last_name": "Walecki",
+              "placing": 46,
+              "source": "WALECKI Zenon",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 624.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-906.pdf#page=2",
+              "note": "Koło 7 Warszawa Ochota III. Suma miejsc w sektorach: 46,0. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "46",
+                "Zenon Walecki",
+                "Koło 7 Warszawa Ochota III",
+                "12",
+                "504",
+                "46,4",
+                "624",
+                "46,0"
+              ]
+            },
+            {
+              "first_name": "Sylwia",
+              "last_name": "Murasicka",
+              "placing": 76,
+              "source": "MURASICKA Sylwia",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 258.0,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-906.pdf#page=4",
+              "note": "Koło 7 Warszawa Ochota III. Suma miejsc w sektorach: 59,0. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "76",
+                "Sylwia Murasicka",
+                "Koło 7 Warszawa Ochota III",
+                "5",
+                "208",
+                "43,3",
+                "258",
+                "59,0"
+              ]
+            },
+            {
+              "first_name": "Michejasz",
+              "last_name": "Kujanek",
+              "placing": 79,
+              "source": "KUJANEK Michejasz",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": null,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-906.pdf#page=4",
+              "note": "Koło 7 Warszawa Ochota III. Suma miejsc w sektorach: 62,0. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "79",
+                "Michejasz Kujanek",
+                "Koło 7 Warszawa Ochota III",
+                "",
+                "",
+                "",
+                "",
+                "62,0"
+              ]
+            }
+          ]
+        }
+      ],
+      "open_sections": [
+        {
+          "label": "Klasyfikacja drużynowa – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Suma miejsc w sektorach",
+            "Suma miejsc drużynowych"
+          ],
+          "rows": [
+            {
+              "placing": 3,
+              "player_id": null,
+              "cells": [
+                "3",
+                "Koło 7 Warszawa Ochota II",
+                "141",
+                "135,6",
+                "7 456",
+                "63,0",
+                "6"
+              ]
+            },
+            {
+              "placing": 4,
+              "player_id": null,
+              "cells": [
+                "4",
+                "Koło 7 Warszawa Ochota I",
+                "133",
+                "107,0",
+                "7 004",
+                "55,0",
+                "7"
+              ]
+            },
+            {
+              "placing": 13,
+              "player_id": null,
+              "cells": [
+                "13",
+                "Koło 7 Warszawa Ochota III",
+                "70",
+                "91,0",
+                "3 650",
+                "133,0",
+                "28"
+              ]
+            }
+          ],
+          "source_url": "https://ompzw.pl/files/filesfile/1/file-906.pdf#page=5"
+        },
+        {
+          "label": "Klasyfikacja indywidualna – wynik bez połączenia z profilem",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Drużyna",
+            "Ryby [szt.]",
+            "Łączna długość [cm]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Suma miejsc w sektorach"
+          ],
+          "rows": [
+            {
+              "placing": 57,
+              "player_id": null,
+              "cells": [
+                "57",
+                "Mirosław Lipka Kozanka",
+                "Koło 7 Warszawa Ochota III",
+                "19",
+                "804",
+                "48,0",
+                "994",
+                "55,0"
+              ]
+            }
+          ],
+          "source_url": "https://ompzw.pl/files/filesfile/1/file-906.pdf"
+        }
+      ]
+    },
+    {
+      "id": "archive-morskie-okreg-gpx-2017-2018-po-mo",
+      "event_date": "2018",
+      "title": "Morskie GPx Okręgu Mazowieckiego 2017–2018 – klasyfikacja po MO 2018",
+      "discipline": "Morskie",
+      "scope": "district",
+      "venue": "Morze Bałtyckie – klasyfikacja kilku zawodów",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-4163.pdf",
+      "gp": false,
+      "note": "Klasyfikacja przejściowa po trzech imprezach: MO 2017, zawodach towarzyskich 2017 i MO 2018. Kolumna zawodów towarzyskich 2018 w tym protokole pozostaje pusta. Oficjalne miejsca i punkty bez przeliczania. Zestawienie Koła nr 7, nie protokół poszczególnych tur.",
+      "sections": [
+        {
+          "label": "Klasyfikacja indywidualna – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Drużyna",
+            "Ryby [szt.]",
+            "Łączna długość [cm]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Suma miejsc w sektorach"
+          ],
+          "rows": [
+            {
+              "first_name": "Marcin",
+              "last_name": "Seń",
+              "placing": 2,
+              "source": "SEŃ Marcin",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 5227,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-4163.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota. Suma miejsc w sektorach: 12. Stan po MO 2018, nie klasyfikacja końcowa sezonu. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "2",
+                "Marcin Seń",
+                "Koło 7 Warszawa Ochota",
+                "99",
+                "4 237",
+                "61,6",
+                "5 227",
+                "12"
+              ]
+            },
+            {
+              "first_name": "Witold",
+              "last_name": "Janiak",
+              "placing": 4,
+              "source": "JANIAK Witold",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 3944,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-4163.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota. Suma miejsc w sektorach: 20. Stan po MO 2018, nie klasyfikacja końcowa sezonu. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "4",
+                "Witold Janiak",
+                "Koło 7 Warszawa Ochota",
+                "74",
+                "3 204",
+                "53,3",
+                "3 944",
+                "20"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kabzia",
+              "placing": 17,
+              "source": "KABZIA Paweł",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 2427,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-4163.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota. Suma miejsc w sektorach: 37. Stan po MO 2018, nie klasyfikacja końcowa sezonu. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "17",
+                "Paweł Kabzia",
+                "Koło 7 Warszawa Ochota",
+                "46",
+                "1 967",
+                "58,8",
+                "2 427",
+                "37"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "placing": 18,
+              "source": "KOZAK Piotr",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 2042,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-4163.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota. Suma miejsc w sektorach: 39. Stan po MO 2018, nie klasyfikacja końcowa sezonu. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "18",
+                "Piotr Kozak",
+                "Koło 7 Warszawa Ochota",
+                "38",
+                "1 662",
+                "54,2",
+                "2 042",
+                "39"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "placing": 21,
+              "source": "DORANT Jacek",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 2678,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-4163.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota. Suma miejsc w sektorach: 40. Stan po MO 2018, nie klasyfikacja końcowa sezonu. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "21",
+                "Jacek Dorant",
+                "Koło 7 Warszawa Ochota",
+                "51",
+                "2 168",
+                "56,7",
+                "2 678",
+                "40"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Soszka",
+              "placing": 45,
+              "source": "SOSZKA Andrzej",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 2347,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-4163.pdf#page=2",
+              "note": "Koło 7 Warszawa Ochota. Suma miejsc w sektorach: 61. Stan po MO 2018, nie klasyfikacja końcowa sezonu. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "45",
+                "Andrzej Soszka",
+                "Koło 7 Warszawa Ochota",
+                "45",
+                "1 897",
+                "51,8",
+                "2 347",
+                "61"
+              ]
+            },
+            {
+              "first_name": "Sylwia",
+              "last_name": "Murasicka",
+              "placing": 71,
+              "source": "MURASICKA Sylwia",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 373,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-4163.pdf#page=3",
+              "note": "Koło 7 Warszawa Ochota. Suma miejsc w sektorach: 81. Stan po MO 2018, nie klasyfikacja końcowa sezonu. Wynik w punktach i centymetrach, nie w gramach.",
+              "cells": [
+                "71",
+                "Sylwia Murasicka",
+                "Koło 7 Warszawa Ochota",
+                "7",
+                "303",
+                "51,7",
+                "373",
+                "81"
+              ]
+            }
+          ]
+        }
+      ],
+      "open_sections": [
+        {
+          "label": "Klasyfikacja drużynowa – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Łączna długość [cm]",
+            "Punkty za ryby",
+            "Suma miejsc w sektorach",
+            "Suma miejsc w zawodach"
+          ],
+          "rows": [
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Koło 7 Warszawa Ochota I",
+                "8 234",
+                "10 154",
+                "87",
+                "15"
+              ]
+            },
+            {
+              "placing": 6,
+              "player_id": null,
+              "cells": [
+                "6",
+                "Koło 7 Warszawa Ochota II",
+                "7 265",
+                "8 965",
+                "138",
+                "26"
+              ]
+            },
+            {
+              "placing": 16,
+              "player_id": null,
+              "cells": [
+                "16",
+                "Koło 7 Warszawa Ochota III",
+                "4 416",
+                "5 456",
+                "185",
+                "42"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2017-11-25-okreg-morskie-gpx-darlowo",
+      "event_date": "2017-11-25",
+      "title": "Morskie GPx Okręgu Mazowieckiego – Darłowo (24–26.11.2017)",
+      "discipline": "Morskie",
+      "scope": "district",
+      "venue": "Morze Bałtyckie – Darłowo",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-4166.pdf#page=3",
+      "gp": false,
+      "note": "Jedyną turę rozegrano 25 listopada. Drugą odwołano. Relacja Okręgu potwierdza datę, łowisko i format. Wyniki Koła 7 pochodzą z kolumny „Zawody Towarzyskie 2017” klasyfikacji dwusezonowej: https://ompzw.pl/files/filesfile/1/file-4163.pdf. Podano miejsca w sektorach i miejsca drużyn; indywidualnych miejsc ogólnych Koła nie dopisywano. Wyniki w punktach i centymetrach, nie w gramach.",
+      "sections": [
+        {
+          "label": "Wyniki indywidualne Koła nr 7 – jedna tura",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Ryby [szt.]",
+            "Łączna długość [cm]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Miejsce w sektorze"
+          ],
+          "rows": [
+            {
+              "first_name": "Marcin",
+              "last_name": "Seń",
+              "placing": null,
+              "source": "SEŃ Marcin",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 1070,
+              "sector_points": 2,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-4163.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota, miejsce w sektorze: 2. Protokół dwuletni nie podaje indywidualnego miejsca ogólnego w tych zawodach. Druga tura odwołana.",
+              "cells": [
+                "—",
+                "Marcin Seń",
+                "20",
+                "870",
+                "49,5",
+                "1 070",
+                "2"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "placing": null,
+              "source": "KOZAK Piotr",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 1004,
+              "sector_points": 5,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-4163.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota, miejsce w sektorze: 5. Protokół dwuletni nie podaje indywidualnego miejsca ogólnego w tych zawodach. Druga tura odwołana.",
+              "cells": [
+                "—",
+                "Piotr Kozak",
+                "19",
+                "814",
+                "51,5",
+                "1 004",
+                "5"
+              ]
+            },
+            {
+              "first_name": "Witold",
+              "last_name": "Janiak",
+              "placing": null,
+              "source": "JANIAK Witold",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 898,
+              "sector_points": 6,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-4163.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota, miejsce w sektorze: 6. Protokół dwuletni nie podaje indywidualnego miejsca ogólnego w tych zawodach. Druga tura odwołana.",
+              "cells": [
+                "—",
+                "Witold Janiak",
+                "17",
+                "728",
+                "51,5",
+                "898",
+                "6"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kabzia",
+              "placing": null,
+              "source": "KABZIA Paweł",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 949,
+              "sector_points": 7,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-4163.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota, miejsce w sektorze: 7. Protokół dwuletni nie podaje indywidualnego miejsca ogólnego w tych zawodach. Druga tura odwołana.",
+              "cells": [
+                "—",
+                "Paweł Kabzia",
+                "18",
+                "769",
+                "58,8",
+                "949",
+                "7"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "placing": null,
+              "source": "DORANT Jacek",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 749,
+              "sector_points": 13,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-4163.pdf#page=1",
+              "note": "Koło 7 Warszawa Ochota, miejsce w sektorze: 13. Protokół dwuletni nie podaje indywidualnego miejsca ogólnego w tych zawodach. Druga tura odwołana.",
+              "cells": [
+                "—",
+                "Jacek Dorant",
+                "14",
+                "609",
+                "56,7",
+                "749",
+                "13"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Soszka",
+              "placing": null,
+              "source": "SOSZKA Andrzej",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 696,
+              "sector_points": 14,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-4163.pdf#page=2",
+              "note": "Koło 7 Warszawa Ochota, miejsce w sektorze: 14. Protokół dwuletni nie podaje indywidualnego miejsca ogólnego w tych zawodach. Druga tura odwołana.",
+              "cells": [
+                "—",
+                "Andrzej Soszka",
+                "13",
+                "566",
+                "51,8",
+                "696",
+                "14"
+              ]
+            },
+            {
+              "first_name": "Sylwia",
+              "last_name": "Murasicka",
+              "placing": null,
+              "source": "MURASICKA Sylwia",
+              "round_key": "overall",
+              "weight_g": null,
+              "points": 219,
+              "sector_points": 17,
+              "point_label": "Punkty za ryby",
+              "source_ref": "https://ompzw.pl/files/filesfile/1/file-4163.pdf#page=3",
+              "note": "Koło 7 Warszawa Ochota, miejsce w sektorze: 17. Protokół dwuletni nie podaje indywidualnego miejsca ogólnego w tych zawodach. Druga tura odwołana.",
+              "cells": [
+                "—",
+                "Sylwia Murasicka",
+                "4",
+                "179",
+                "51,7",
+                "219",
+                "17"
+              ]
+            }
+          ]
+        }
+      ],
+      "open_sections": [
+        {
+          "label": "Klasyfikacja drużynowa – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Łączna długość [cm]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Suma miejsc w sektorach"
+          ],
+          "rows": [
+            {
+              "placing": 4,
+              "player_id": null,
+              "cells": [
+                "4",
+                "Koło 7 Warszawa Ochota II",
+                "2 197",
+                "56,8",
+                "2 697",
+                "21"
+              ]
+            },
+            {
+              "placing": 7,
+              "player_id": null,
+              "cells": [
+                "7",
+                "Koło 7 Warszawa Ochota III",
+                "2 149",
+                "58,8",
+                "2 649",
+                "26"
+              ]
+            },
+            {
+              "placing": 11,
+              "player_id": null,
+              "cells": [
+                "11",
+                "Koło 7 Warszawa Ochota I",
+                "1 856",
+                "56,7",
+                "2 286",
+                "33"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

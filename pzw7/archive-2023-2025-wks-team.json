@@ -1,0 +1,14 @@
+{
+  "columns": ["placing", "fish_points", "sector_points", "max_cm", "file_id", "page"],
+  "events": {
+    "archive-2023-05-06-okreg-team": {"crew":["Artur Woźniak","Ernest Domagała"],"overall":[6,5890,20,"67",7147,1],"T1":[18,890,18,"49,6",7144,1],"T2":[2,5000,2,"66,6",7146,1]},
+    "archive-2023-09-30-okreg-team": {"crew":["Artur Woźniak","Ernest Domagała"],"overall":[13,4550,34,"57",7467,1],"T1":[25,1450,25,"42,8",7465,1],"T2":[9,3100,9,"56,6",7466,1]},
+    "archive-2023-10-28-okreg-team": {"crew":["Artur Woźniak","Ernest Domagała"],"overall":[13,2920,32,"52",7534,1],"T1":[18,1300,18,"52,3",7533,1],"T2":[14,1620,14,"50,1",7533,1]},
+    "archive-2024-05-04-okreg-team": {"crew":["Artur Woźniak","Ernest Domagała"],"overall":[4,9050,19,"75",7912,1],"T1":[9,4790,9,"75,2",7911,1],"T2":[10,4260,10,"56,2",7911,3]},
+    "archive-2024-09-28-okreg-team": {"crew":["Artur Woźniak","Ernest Domagała"],"overall":[36,2800,68,"62",8150,1],"T1":[30,2150,30,"61,5",8167,1],"T2":[38,650,38,"47,2",8167,3]},
+    "archive-2024-10-26-okreg-team": {"crew":["Artur Woźniak","Ernest Domagała"],"overall":[9,6720,22,"68",8214,1],"T1":[12,3810,12,"67,5",8213,1],"T2":[10,2910,10,"67,8",8213,2]},
+    "archive-2025-05-03-okreg-team": {"crew":["Ernest Domagała","Artur Woźniak"],"overall":[36,2200,70,"70",8677,1],"T1":[18,2020,18,"70","https://xtramarlin.pl/wyniki/pdf/wyniki477.pdf",1],"T2":[52,180,52,"23","https://xtramarlin.pl/wyniki/pdf/wyniki478.pdf",2]},
+    "archive-2025-09-27-okreg-team": {"crew":["Ernest Domagała","Artur Woźniak"],"overall":[5,12930,15,"86",8705,1],"T1":[1,9500,1,"85,7",8703,1],"T2":[14,3430,14,"61,1",8704,1]},
+    "archive-2025-10-25-okreg-team": {"crew":["Piotr Nowakowski","Ernest Domagała"],"overall":[14,2950,30,"58",8790,1],"T1":[18,1200,18,"58,3",8788,1],"T2":[12,1750,12,"52,8",8789,1]}
+  }
+}

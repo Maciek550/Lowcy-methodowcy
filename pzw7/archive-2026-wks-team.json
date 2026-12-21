@@ -1,0 +1,26 @@
+{
+  "columns": ["placing", "fish_points", "sector_points", "max_cm", "source_pdf", "page"],
+  "events": {
+    "archive-2026-05-09-okreg-team": {
+      "crew": ["Artur Woźniak", "Ernest Domagała"],
+      "printed_name": "Wożniak Artur - DOMAGAŁA ERNEST",
+      "overall": [57, 0, 124, "0", "https://om.pzw.pl/brepo/panel_repo/2026/05/12/ridaqf/wyniki-koncowe.pdf", 2],
+      "T1": [51, 0, 62, "", "https://xtramarlin.pl/wyniki/pdf/wyniki638.pdf", 2],
+      "T2": [47, 0, 62, "", "https://xtramarlin.pl/wyniki/pdf/wyniki639.pdf", 1]
+    },
+    "archive-2026-09-19-okreg-team": {
+      "crew": ["Artur Woźniak", "Ernest Domagała"],
+      "printed_name": "Wożniak Artur - DOMAGAŁA ERNEST",
+      "overall": [18, 4050, 45, "61,2", "https://om.pzw.pl/brepo/panel_repo/2026/09/21/tvbd43/i-zawody-spinningowe-teamow-gpx-okregu-razem.pdf", 2],
+      "T1": [34, 800, 34, "50,4", "https://om.pzw.pl/brepo/panel_repo/2026/09/21/eijswy/i-zawody-spinningowe-teamow-gpx-okregu-1-tura.pdf", 2],
+      "T2": [11, 3250, 11, "61,2", "https://om.pzw.pl/brepo/panel_repo/2026/09/21/bqpuuk/i-zawody-spinningowe-teamow-gpx-okregu-2-tura.pdf", 1]
+    },
+    "archive-2026-11-07-okreg-team": {
+      "crew": ["Artur Woźniak", "Ernest Domagała"],
+      "printed_name": "Wożniak Artur - DOMAGAŁA ERNEST",
+      "overall": [23, 2550, 51, "67,7", "https://om.pzw.pl/brepo/panel_repo/2026/11/09/zpekot/wyniki-zawodow-ii-gpx.pdf", 1],
+      "T1": [8, 2550, 8, "67,7", "https://om.pzw.pl/brepo/panel_repo/2026/11/09/zpekot/wyniki-zawodow-ii-gpx.pdf", 1],
+      "T2": [28, 0, 43, "", "https://om.pzw.pl/brepo/panel_repo/2026/11/09/zpekot/wyniki-zawodow-ii-gpx.pdf", 1]
+    }
+  }
+}

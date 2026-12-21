@@ -1,0 +1,1452 @@
+{
+  "events": [
+    {
+      "id": "archive-2017-04-28-national-spinning-gpp-san",
+      "event_date": "2017-04-28",
+      "title": "Spinningowe GPP: Puchar Sanu (28–30.04.2017)",
+      "discipline": "Spinning",
+      "venue": "San, Myczkowce",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/yswjjg/23389-pliki-1-gpp-vii-spinningowy-puchar-sanu-all.pdf",
+      "gp": false,
+      "note": "Wyciąg wyników zawodników WKS Siódemka Warszawa Ochota z oficjalnych protokołów. Punkty za ryby są punktacją spinningową, nie wagą.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – wyniki zawodników Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]",
+            "Sektor"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "overall",
+              "placing": 6,
+              "weight_g": null,
+              "points": 8050,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "6",
+                "Daniel Sobczak",
+                "WKS Siódemka Warszawa Ochota",
+                "8 050",
+                "13",
+                "40,4",
+                "",
+                ""
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "Paweł KUCHARCZUK",
+              "round_key": "overall",
+              "placing": 52,
+              "weight_g": null,
+              "points": 2400,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "52",
+                "Paweł Kucharczuk",
+                "WKS Siódemka Warszawa Ochota",
+                "2 400",
+                "58",
+                "38,1",
+                "",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki zawodników Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]",
+            "Sektor"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "T1",
+              "placing": 19,
+              "weight_g": null,
+              "points": 4700,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "19",
+                "Daniel Sobczak",
+                "WKS Siódemka Warszawa Ochota",
+                "4 700",
+                "10",
+                "35,0",
+                "9",
+                "B"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "Paweł KUCHARCZUK",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "NK według protokołu",
+              "cells": [
+                "NK",
+                "Paweł Kucharczuk",
+                "WKS Siódemka Warszawa Ochota",
+                "0",
+                "48",
+                "",
+                "0",
+                "A"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki zawodników Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]",
+            "Sektor"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "T2",
+              "placing": 6,
+              "weight_g": null,
+              "points": 3350,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "6",
+                "Daniel Sobczak",
+                "WKS Siódemka Warszawa Ochota",
+                "3 350",
+                "3",
+                "40,4",
+                "4",
+                "A"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "Paweł KUCHARCZUK",
+              "round_key": "T2",
+              "placing": 19,
+              "weight_g": null,
+              "points": 2400,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "19",
+                "Paweł Kucharczuk",
+                "WKS Siódemka Warszawa Ochota",
+                "2 400",
+                "10",
+                "38,1",
+                "4",
+                "B"
+              ]
+            }
+          ]
+        }
+      ],
+      "open_sections": [
+        {
+          "label": "Klasyfikacja końcowa drużynowa – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "placing": 12,
+              "player_id": null,
+              "cells": [
+                "12",
+                "WKS Siódemka Warszawa Ochota",
+                "10 450",
+                "71",
+                "40,4"
+              ]
+            }
+          ],
+          "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/yswjjg/23389-pliki-1-gpp-vii-spinningowy-puchar-sanu-all.pdf#page=15"
+        },
+        {
+          "label": "Tura 1 – klasyfikacja drużynowa Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "placing": 25,
+              "player_id": null,
+              "cells": [
+                "25",
+                "WKS Siódemka Warszawa Ochota",
+                "4 700",
+                "58",
+                "35,0"
+              ]
+            }
+          ],
+          "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/yswjjg/23389-pliki-1-gpp-vii-spinningowy-puchar-sanu-all.pdf#page=6"
+        },
+        {
+          "label": "Tura 2 – klasyfikacja drużynowa Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "WKS Siódemka Warszawa Ochota",
+                "5 750",
+                "13",
+                "40,4"
+              ]
+            }
+          ],
+          "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/yswjjg/23389-pliki-1-gpp-vii-spinningowy-puchar-sanu-all.pdf#page=11"
+        }
+      ]
+    },
+    {
+      "id": "archive-2017-05-12-national-spinning-gpp-nogat",
+      "event_date": "2017-05-12",
+      "title": "Spinningowe GPP: Puchar Nogatu (12–14.05.2017)",
+      "discipline": "Spinning",
+      "venue": "Nogat, Malbork i Letniki",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/s7yuu7/23389-pliki-2-gpp-spinningowe-grand-prix-polski-pu.pdf",
+      "gp": false,
+      "note": "Wyciąg wyników zawodników WKS Siódemka Warszawa Ochota z oficjalnych protokołów. Punkty za ryby są punktacją spinningową, nie wagą. Dla pierwszej tury Nogatu końcowy protokół podaje wynik i punkty sektorowe, ale nie miejsce w całej turze.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – wyniki zawodników Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]",
+            "Sektor"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "overall",
+              "placing": 38,
+              "weight_g": null,
+              "points": 1450,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "38",
+                "Daniel Sobczak",
+                "WKS Siódemka Warszawa Ochota",
+                "1 450",
+                "46",
+                "51,2",
+                "",
+                ""
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "Paweł KUCHARCZUK",
+              "round_key": "overall",
+              "placing": 90,
+              "weight_g": null,
+              "points": 510,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "90",
+                "Paweł Kucharczuk",
+                "WKS Siódemka Warszawa Ochota",
+                "510",
+                "79",
+                "21,5",
+                "",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki zawodników Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]",
+            "Sektor"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 280,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "",
+                "Daniel Sobczak",
+                "WKS Siódemka Warszawa Ochota",
+                "280",
+                "37",
+                "24,0",
+                "",
+                "B"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "Paweł KUCHARCZUK",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 310,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "",
+                "Paweł Kucharczuk",
+                "WKS Siódemka Warszawa Ochota",
+                "310",
+                "34",
+                "21,5",
+                "",
+                "A"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki zawodników Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]",
+            "Sektor"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "T2",
+              "placing": 17,
+              "weight_g": null,
+              "points": 1170,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "17",
+                "Daniel Sobczak",
+                "WKS Siódemka Warszawa Ochota",
+                "1 170",
+                "9",
+                "51,2",
+                "3",
+                "A"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "Paweł KUCHARCZUK",
+              "round_key": "T2",
+              "placing": 89,
+              "weight_g": null,
+              "points": 200,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "89",
+                "Paweł Kucharczuk",
+                "WKS Siódemka Warszawa Ochota",
+                "200",
+                "45",
+                "20,2",
+                "2",
+                "B"
+              ]
+            }
+          ]
+        }
+      ],
+      "open_sections": [
+        {
+          "label": "Klasyfikacja końcowa drużynowa – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "placing": 29,
+              "player_id": null,
+              "cells": [
+                "29",
+                "WKS Siódemka Warszawa Ochota",
+                "1 960",
+                "125",
+                "51,2"
+              ]
+            }
+          ],
+          "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/s7yuu7/23389-pliki-2-gpp-spinningowe-grand-prix-polski-pu.pdf#page=14"
+        },
+        {
+          "label": "Tura 2 – klasyfikacja drużynowa Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "placing": 22,
+              "player_id": null,
+              "cells": [
+                "22",
+                "WKS Siódemka Warszawa Ochota",
+                "1 370",
+                "54",
+                "51,2"
+              ]
+            }
+          ],
+          "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/s7yuu7/23389-pliki-2-gpp-spinningowe-grand-prix-polski-pu.pdf#page=9"
+        }
+      ]
+    },
+    {
+      "id": "archive-2017-06-23-national-spinning-gpp-orzysz",
+      "event_date": "2017-06-23",
+      "title": "Spinningowe GPP: Puchar Burmistrza Miasta Orzysz (23–25.06.2017)",
+      "discipline": "Spinning",
+      "venue": "Jezioro Orzysz",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/qvsq6i/23389-pliki-3-gpp-zawody-spinningowe-gpp-2017-puch.pdf",
+      "gp": false,
+      "note": "Wyciąg wyników zawodników WKS Siódemka Warszawa Ochota z oficjalnych protokołów. Punkty za ryby są punktacją spinningową, nie wagą.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – wyniki zawodników Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]",
+            "Sektor"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "overall",
+              "placing": 46,
+              "weight_g": null,
+              "points": 2630,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "46",
+                "Daniel Sobczak",
+                "WKS Siódemka Warszawa Ochota",
+                "2 630",
+                "45",
+                "51,4",
+                "",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki zawodników Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]",
+            "Sektor"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "T1",
+              "placing": 69,
+              "weight_g": null,
+              "points": 840,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "69",
+                "Daniel Sobczak",
+                "WKS Siódemka Warszawa Ochota",
+                "840",
+                "35",
+                "30,6",
+                "6",
+                "A"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki zawodników Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]",
+            "Sektor"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "T2",
+              "placing": 19,
+              "weight_g": null,
+              "points": 1790,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "19",
+                "Daniel Sobczak",
+                "WKS Siódemka Warszawa Ochota",
+                "1 790",
+                "10",
+                "51,4",
+                "9",
+                "B"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2017-07-14-national-spinning-gpp-zabkowice",
+      "event_date": "2017-07-14",
+      "title": "Spinningowe GPP: Puchar Burmistrza Miasta Ząbkowice Śląskie (14–16.07.2017)",
+      "discipline": "Spinning",
+      "venue": "Kozielno i Topola",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/enllfm/23389-pliki-4-gpp-zawody-spinningowe-gpp-2017-puch.pdf",
+      "gp": false,
+      "note": "Wyciąg wyników zawodników WKS Siódemka Warszawa Ochota z oficjalnych protokołów. Punkty za ryby są punktacją spinningową, nie wagą.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – wyniki zawodników Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]",
+            "Sektor"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "overall",
+              "placing": 44,
+              "weight_g": null,
+              "points": 2120,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "44",
+                "Daniel Sobczak",
+                "WKS Siódemka Warszawa Ochota",
+                "2 120",
+                "47",
+                "24,2",
+                "",
+                ""
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "Paweł KUCHARCZUK",
+              "round_key": "overall",
+              "placing": 52,
+              "weight_g": null,
+              "points": 2250,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "52",
+                "Paweł Kucharczuk",
+                "WKS Siódemka Warszawa Ochota",
+                "2 250",
+                "50",
+                "25,6",
+                "",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki zawodników Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]",
+            "Sektor"
+          ],
+          "rows": [
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "Paweł KUCHARCZUK",
+              "round_key": "T1",
+              "placing": 49,
+              "weight_g": null,
+              "points": 1450,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "49",
+                "Paweł Kucharczuk",
+                "WKS Siódemka Warszawa Ochota",
+                "1 450",
+                "25",
+                "25,1",
+                "11",
+                "A"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "T1",
+              "placing": 86,
+              "weight_g": null,
+              "points": 210,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "86",
+                "Daniel Sobczak",
+                "WKS Siódemka Warszawa Ochota",
+                "210",
+                "43",
+                "18,7",
+                "3",
+                "B"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki zawodników Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]",
+            "Sektor"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "T2",
+              "placing": 7,
+              "weight_g": null,
+              "points": 1910,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "7",
+                "Daniel Sobczak",
+                "WKS Siódemka Warszawa Ochota",
+                "1 910",
+                "4",
+                "24,2",
+                "15",
+                "A"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "Paweł KUCHARCZUK",
+              "round_key": "T2",
+              "placing": 49,
+              "weight_g": null,
+              "points": 800,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "49",
+                "Paweł Kucharczuk",
+                "WKS Siódemka Warszawa Ochota",
+                "800",
+                "25",
+                "25,6",
+                "8",
+                "B"
+              ]
+            }
+          ]
+        }
+      ],
+      "open_sections": [
+        {
+          "label": "Klasyfikacja końcowa drużynowa – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "placing": 21,
+              "player_id": null,
+              "cells": [
+                "21",
+                "WKS Siódemka Warszawa Ochota",
+                "4 370",
+                "97",
+                "25,6"
+              ]
+            }
+          ],
+          "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/enllfm/23389-pliki-4-gpp-zawody-spinningowe-gpp-2017-puch.pdf#page=22"
+        },
+        {
+          "label": "Tura 1 – klasyfikacja drużynowa Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "placing": 29,
+              "player_id": null,
+              "cells": [
+                "29",
+                "WKS Siódemka Warszawa Ochota",
+                "1 660",
+                "68",
+                "25,1"
+              ]
+            }
+          ],
+          "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/enllfm/23389-pliki-4-gpp-zawody-spinningowe-gpp-2017-puch.pdf#page=9"
+        },
+        {
+          "label": "Tura 2 – klasyfikacja drużynowa Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "placing": 9,
+              "player_id": null,
+              "cells": [
+                "9",
+                "WKS Siódemka Warszawa Ochota",
+                "2 710",
+                "29",
+                "25,6"
+              ]
+            }
+          ],
+          "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/enllfm/23389-pliki-4-gpp-zawody-spinningowe-gpp-2017-puch.pdf#page=18"
+        }
+      ]
+    },
+    {
+      "id": "archive-2017-09-15-national-spinning-gpp-barlinek",
+      "event_date": "2017-09-15",
+      "title": "Spinningowe GPP: Puchar Barlinka (15–17.09.2017)",
+      "discipline": "Spinning",
+      "venue": "Barlinek",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/5akrbr/23389-pliki-5-gpp-ogolnopolskie-zawody-spinningowe.pdf",
+      "gp": false,
+      "note": "Wyciąg wyników zawodników WKS Siódemka Warszawa Ochota z oficjalnych protokołów. Punkty za ryby są punktacją spinningową, nie wagą.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – wyniki zawodników Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]",
+            "Sektor"
+          ],
+          "rows": [
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "Paweł KUCHARCZUK",
+              "round_key": "overall",
+              "placing": 43,
+              "weight_g": null,
+              "points": 3080,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "43",
+                "Paweł Kucharczuk",
+                "WKS Siódemka Warszawa Ochota",
+                "3 080",
+                "48",
+                "33,2",
+                "",
+                ""
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "overall",
+              "placing": 68,
+              "weight_g": null,
+              "points": 2320,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "68",
+                "Daniel Sobczak",
+                "WKS Siódemka Warszawa Ochota",
+                "2 320",
+                "62",
+                "28,3",
+                "",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki zawodników Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]",
+            "Sektor"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "T1",
+              "placing": 31,
+              "weight_g": null,
+              "points": 2230,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "31",
+                "Daniel Sobczak",
+                "WKS Siódemka Warszawa Ochota",
+                "2 230",
+                "16",
+                "28,3",
+                "15",
+                "A"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "Paweł KUCHARCZUK",
+              "round_key": "T1",
+              "placing": 92,
+              "weight_g": null,
+              "points": 310,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "92",
+                "Paweł Kucharczuk",
+                "WKS Siódemka Warszawa Ochota",
+                "310",
+                "46",
+                "22,3",
+                "3",
+                "B"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki zawodników Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]",
+            "Sektor"
+          ],
+          "rows": [
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "Paweł KUCHARCZUK",
+              "round_key": "T2",
+              "placing": 4,
+              "weight_g": null,
+              "points": 2770,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "4",
+                "Paweł Kucharczuk",
+                "WKS Siódemka Warszawa Ochota",
+                "2 770",
+                "2",
+                "33,2",
+                "15",
+                "A"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "T2",
+              "placing": 92,
+              "weight_g": null,
+              "points": 90,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "92",
+                "Daniel Sobczak",
+                "WKS Siódemka Warszawa Ochota",
+                "90",
+                "46",
+                "19,8",
+                "1",
+                "B"
+              ]
+            }
+          ]
+        }
+      ],
+      "open_sections": [
+        {
+          "label": "Klasyfikacja końcowa drużynowa – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "placing": 24,
+              "player_id": null,
+              "cells": [
+                "24",
+                "WKS Siódemka Warszawa Ochota",
+                "5 400",
+                "110",
+                "33,2"
+              ]
+            }
+          ],
+          "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/5akrbr/23389-pliki-5-gpp-ogolnopolskie-zawody-spinningowe.pdf#page=15"
+        },
+        {
+          "label": "Tura 1 – klasyfikacja drużynowa Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "placing": 29,
+              "player_id": null,
+              "cells": [
+                "29",
+                "WKS Siódemka Warszawa Ochota",
+                "2 540",
+                "62",
+                "28,3"
+              ]
+            }
+          ],
+          "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/5akrbr/23389-pliki-5-gpp-ogolnopolskie-zawody-spinningowe.pdf#page=6"
+        },
+        {
+          "label": "Tura 2 – klasyfikacja drużynowa Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]"
+          ],
+          "rows": [
+            {
+              "placing": 18,
+              "player_id": null,
+              "cells": [
+                "18",
+                "WKS Siódemka Warszawa Ochota",
+                "2 860",
+                "48",
+                "33,2"
+              ]
+            }
+          ],
+          "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/5akrbr/23389-pliki-5-gpp-ogolnopolskie-zawody-spinningowe.pdf#page=11"
+        }
+      ]
+    },
+    {
+      "id": "archive-2017-10-05-national-spinning-mp-sulejowski",
+      "event_date": "2017-10-05",
+      "title": "Indywidualne Spinningowe Mistrzostwa Polski Seniorów (5–8.10.2017)",
+      "discipline": "Spinning",
+      "venue": "Zalew Sulejowski, Tresta",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/fugx6k/23389-pliki-mps-xxx-indywidualne-mistrzostwa-polsk.pdf",
+      "gp": false,
+      "note": "Wyciąg wyników zawodników WKS Siódemka Warszawa Ochota z oficjalnych protokołów. Punkty za ryby są punktacją spinningową, nie wagą. W protokole MP obaj reprezentują Okręg Mazowiecki; przynależność do Koła potwierdza roczna klasyfikacja GPP 2017 z tymi samymi wynikami z MP.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – wyniki zawodników Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]",
+            "Sektor"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "overall",
+              "placing": 41,
+              "weight_g": null,
+              "points": 3340,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "41",
+                "Daniel Sobczak",
+                "Okręg Mazowiecki PZW",
+                "3 340",
+                "52",
+                "54,5",
+                "",
+                ""
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "Paweł KUCHARCZUK",
+              "round_key": "overall",
+              "placing": 86,
+              "weight_g": null,
+              "points": 1360,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "86",
+                "Paweł Kucharczuk",
+                "Okręg Mazowiecki PZW",
+                "1 360",
+                "79",
+                "32,2",
+                "",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – wyniki zawodników Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]",
+            "Sektor"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "T1",
+              "placing": 25,
+              "weight_g": null,
+              "points": 1880,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "25",
+                "Daniel Sobczak",
+                "Okręg Mazowiecki PZW",
+                "1 880",
+                "9",
+                "54,5",
+                "7",
+                "B"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "Paweł KUCHARCZUK",
+              "round_key": "T1",
+              "placing": 56,
+              "weight_g": null,
+              "points": 660,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "56",
+                "Paweł Kucharczuk",
+                "Okręg Mazowiecki PZW",
+                "660",
+                "19",
+                "32,2",
+                "2",
+                "B"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – wyniki zawodników Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]",
+            "Sektor"
+          ],
+          "rows": [
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "Paweł KUCHARCZUK",
+              "round_key": "T2",
+              "placing": 60,
+              "weight_g": null,
+              "points": 540,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "60",
+                "Paweł Kucharczuk",
+                "Okręg Mazowiecki PZW",
+                "540",
+                "20",
+                "24,2",
+                "4",
+                "A"
+              ]
+            },
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "T2",
+              "placing": 78,
+              "weight_g": null,
+              "points": 350,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "78",
+                "Daniel Sobczak",
+                "Okręg Mazowiecki PZW",
+                "350",
+                "26",
+                "24,3",
+                "3",
+                "A"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 3 – wyniki zawodników Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty za ryby",
+            "Punkty sektorowe",
+            "Najdłuższa ryba [cm]",
+            "Ryby [szt.]",
+            "Sektor"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "T3",
+              "placing": 49,
+              "weight_g": null,
+              "points": 1110,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "49",
+                "Daniel Sobczak",
+                "Okręg Mazowiecki PZW",
+                "1 110",
+                "17",
+                "29,2",
+                "7",
+                "C"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "Paweł KUCHARCZUK",
+              "round_key": "T3",
+              "placing": 115,
+              "weight_g": null,
+              "points": 160,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "115",
+                "Paweł Kucharczuk",
+                "Okręg Mazowiecki PZW",
+                "160",
+                "40",
+                "19,1",
+                "2",
+                "C"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2017-national-spinning-gpp-roczna",
+      "event_date": "2017",
+      "title": "Spinningowe Grand Prix Polski – klasyfikacja 2017",
+      "discipline": "Spinning",
+      "venue": "",
+      "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/9ldgv6/23389-pliki-spinning-koncowa-klasyfikacja-indywidu.pdf",
+      "gp": false,
+      "note": "Wyciąg wyników zawodników WKS Siódemka Warszawa Ochota z oficjalnych protokołów. Punkty za ryby są punktacją spinningową, nie wagą. Klasyfikacje roczne przepisano z protokołów GKS, bez przeliczania.",
+      "sections": [
+        {
+          "label": "Klasyfikacja indywidualna – zawodnicy Koła nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Reprezentacja",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel SOBCZAK",
+              "round_key": "overall",
+              "placing": 24,
+              "weight_g": null,
+              "points": 19610,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "24",
+                "Daniel Sobczak",
+                "WKS Siódemka Warszawa Ochota",
+                "19 610",
+                "176"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Kucharczuk",
+              "source": "Paweł KUCHARCZUK",
+              "round_key": "overall",
+              "placing": 85,
+              "weight_g": null,
+              "points": 9600,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "85",
+                "Paweł Kucharczuk",
+                "WKS Siódemka Warszawa Ochota",
+                "9 600",
+                "313"
+              ]
+            }
+          ]
+        }
+      ],
+      "open_sections": [
+        {
+          "label": "Klasyfikacja drużynowa – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Drużyna",
+            "Punkty GP",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "placing": 30,
+              "player_id": null,
+              "cells": [
+                "30",
+                "WKS Siódemka Warszawa Ochota",
+                "121",
+                "591"
+              ]
+            }
+          ],
+          "source_url": "https://gks.pzw.pl/brepo/panel_repo/2023/10/03/r9ut2f/23389-pliki-koncowa-klasyfikacja-druzynowa-gpp-201.pdf#page=2"
+        }
+      ]
+    }
+  ]
+}

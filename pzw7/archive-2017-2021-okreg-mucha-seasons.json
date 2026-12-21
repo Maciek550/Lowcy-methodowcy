@@ -1,0 +1,823 @@
+{
+  "events": [
+    {
+      "id": "archive-2017-okreg-mucha-gpx-4082",
+      "event_date": "2017",
+      "title": "Muchowe GPx Okręgu Mazowieckiego 2017 – klasyfikacja końcowa",
+      "discipline": "Mucha",
+      "scope": "district",
+      "venue": "",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-4082.pdf",
+      "gp": false,
+      "note": "Wykaz OM podaje stan na 10.11.2017, natomiast w samym protokole widnieje także IV eliminacja 11.11.2017. Pokazano sezon bez rozstrzygania rozbieżności daty. Wynik końcowy jest sumą pięciu tur według protokołu. NK oznacza „nieklasyfikowany”. Wyniki indywidualne zawodników Koła nr 7. Klasyfikacja nie zmienia GPx Koła.",
+      "sections": [
+        {
+          "label": "Klasyfikacja indywidualna – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty GPx Okręgu"
+          ],
+          "rows": [
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "LUDWINIAK Jakub",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": 98,
+              "point_label": "Punkty GPx Okręgu",
+              "note": "",
+              "cells": [
+                "2",
+                "Jakub Ludwiniak",
+                "98"
+              ]
+            },
+            {
+              "first_name": "Robert",
+              "last_name": "Mularczyk",
+              "source": "MULARCZYK Robert",
+              "round_key": "overall",
+              "placing": 6,
+              "weight_g": null,
+              "points": 55,
+              "point_label": "Punkty GPx Okręgu",
+              "note": "",
+              "cells": [
+                "6",
+                "Robert Mularczyk",
+                "55"
+              ]
+            },
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "KRAWIECKI Marek",
+              "round_key": "overall",
+              "placing": 11,
+              "weight_g": null,
+              "points": 31,
+              "point_label": "Punkty GPx Okręgu",
+              "note": "",
+              "cells": [
+                "11",
+                "Marek Krawiecki",
+                "31"
+              ]
+            },
+            {
+              "first_name": "Leszek",
+              "last_name": "Mularczyk",
+              "source": "MULARCZYK Leszek",
+              "round_key": "overall",
+              "placing": 13,
+              "weight_g": null,
+              "points": 18,
+              "point_label": "Punkty GPx Okręgu",
+              "note": "",
+              "cells": [
+                "13",
+                "Leszek Mularczyk",
+                "18"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Ołubiec",
+              "source": "OŁUBIEC Piotr",
+              "round_key": "overall",
+              "placing": 16,
+              "weight_g": null,
+              "points": 5,
+              "point_label": "Punkty GPx Okręgu",
+              "note": "",
+              "cells": [
+                "16",
+                "Piotr Ołubiec",
+                "5"
+              ]
+            },
+            {
+              "first_name": "Sławomir",
+              "last_name": "Tomiak",
+              "source": "TOMIAK Sławomir",
+              "round_key": "overall",
+              "placing": 16,
+              "weight_g": null,
+              "points": 5,
+              "point_label": "Punkty GPx Okręgu",
+              "note": "",
+              "cells": [
+                "16",
+                "Sławomir Tomiak",
+                "5"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Ołubiec",
+              "source": "OŁUBIEC Andrzej",
+              "round_key": "overall",
+              "placing": 21,
+              "weight_g": null,
+              "points": 2,
+              "point_label": "Punkty GPx Okręgu",
+              "note": "",
+              "cells": [
+                "21",
+                "Andrzej Ołubiec",
+                "2"
+              ]
+            },
+            {
+              "first_name": "Wojciech",
+              "last_name": "Motel",
+              "source": "MOTEL Wojciech",
+              "round_key": "overall",
+              "placing": 26,
+              "weight_g": null,
+              "points": 1,
+              "point_label": "Punkty GPx Okręgu",
+              "note": "",
+              "cells": [
+                "26",
+                "Wojciech Motel",
+                "1"
+              ]
+            }
+          ]
+        }
+      ],
+      "supplemental_sections": [
+        {
+          "label": "Mistrzostwa Okręgu 16–17.06 – I tura",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty GPx Okręgu"
+          ],
+          "rows": [
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "NK",
+                "Jakub Ludwiniak",
+                "1"
+              ]
+            },
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Marek Krawiecki",
+                "20"
+              ]
+            },
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "NK",
+                "Piotr Ołubiec",
+                "1"
+              ]
+            },
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "NK",
+                "Sławomir Tomiak",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Mistrzostwa Okręgu 16–17.06 – II tura",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty GPx Okręgu"
+          ],
+          "rows": [
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Jakub Ludwiniak",
+                "19"
+              ]
+            },
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "NK",
+                "Marek Krawiecki",
+                "1"
+              ]
+            },
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "NK",
+                "Piotr Ołubiec",
+                "1"
+              ]
+            },
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "NK",
+                "Sławomir Tomiak",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Mistrzostwa Okręgu 16–17.06 – III tura",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty GPx Okręgu"
+          ],
+          "rows": [
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Jakub Ludwiniak",
+                "19"
+              ]
+            },
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "NK",
+                "Marek Krawiecki",
+                "1"
+              ]
+            },
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "NK",
+                "Piotr Ołubiec",
+                "1"
+              ]
+            },
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "NK",
+                "Sławomir Tomiak",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "I eliminacje 20.05 – I tura",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty GPx Okręgu"
+          ],
+          "rows": [
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "NK",
+                "Jakub Ludwiniak",
+                "1"
+              ]
+            },
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "NK",
+                "Marek Krawiecki",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "I eliminacje 20.05 – II tura",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty GPx Okręgu"
+          ],
+          "rows": [
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Jakub Ludwiniak",
+                "20"
+              ]
+            },
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "NK",
+                "Marek Krawiecki",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "II eliminacje 09.09 – I tura",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty GPx Okręgu"
+          ],
+          "rows": [
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Jakub Ludwiniak",
+                "19"
+              ]
+            },
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Robert Mularczyk",
+                "20"
+              ]
+            },
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "NK",
+                "Marek Krawiecki",
+                "1"
+              ]
+            },
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "NK",
+                "Piotr Ołubiec",
+                "1"
+              ]
+            },
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "NK",
+                "Sławomir Tomiak",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "II eliminacje 09.09 – II tura",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty GPx Okręgu"
+          ],
+          "rows": [
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Jakub Ludwiniak",
+                "20"
+              ]
+            },
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Robert Mularczyk",
+                "19"
+              ]
+            },
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "NK",
+                "Marek Krawiecki",
+                "1"
+              ]
+            },
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "NK",
+                "Piotr Ołubiec",
+                "1"
+              ]
+            },
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "NK",
+                "Sławomir Tomiak",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "III eliminacje 07–08.10 – I tura",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty GPx Okręgu"
+          ],
+          "rows": [
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Jakub Ludwiniak",
+                "20"
+              ]
+            },
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "NK",
+                "Marek Krawiecki",
+                "1"
+              ]
+            },
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "NK",
+                "Piotr Ołubiec",
+                "1"
+              ]
+            },
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "NK",
+                "Andrzej Ołubiec",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "III eliminacje 07–08.10 – II tura",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty GPx Okręgu"
+          ],
+          "rows": [
+            {
+              "placing": 3,
+              "player_id": null,
+              "cells": [
+                "3",
+                "Jakub Ludwiniak",
+                "18"
+              ]
+            },
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "NK",
+                "Marek Krawiecki",
+                "1"
+              ]
+            },
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "NK",
+                "Piotr Ołubiec",
+                "1"
+              ]
+            },
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "NK",
+                "Andrzej Ołubiec",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "IV eliminacje 11.11 – I tura",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty GPx Okręgu"
+          ],
+          "rows": [
+            {
+              "placing": 4,
+              "player_id": null,
+              "cells": [
+                "4",
+                "Jakub Ludwiniak",
+                "17"
+              ]
+            },
+            {
+              "placing": 5,
+              "player_id": null,
+              "cells": [
+                "5",
+                "Robert Mularczyk",
+                "16"
+              ]
+            },
+            {
+              "placing": 13,
+              "player_id": null,
+              "cells": [
+                "13",
+                "Marek Krawiecki",
+                "8"
+              ]
+            },
+            {
+              "placing": 3,
+              "player_id": null,
+              "cells": [
+                "3",
+                "Leszek Mularczyk",
+                "18"
+              ]
+            },
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "NK",
+                "Sławomir Tomiak",
+                "1"
+              ]
+            },
+            {
+              "placing": null,
+              "player_id": null,
+              "cells": [
+                "NK",
+                "Wojciech Motel",
+                "1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2019-okreg-mucha-gpx-5287",
+      "event_date": "2019",
+      "title": "Muchowe GPx Okręgu Mazowieckiego 2019 – klasyfikacja końcowa z 18.11.2019",
+      "discipline": "Mucha",
+      "scope": "district",
+      "venue": "Raba, San, Łupawa i Wda",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-5287.pdf",
+      "gp": false,
+      "note": "Źródłowa punktacja jest sumą siedmiu najlepszych tur, nie wagą. Wyniki indywidualne zawodników Koła nr 7. Klasyfikacja nie zmienia GPx Koła.",
+      "sections": [
+        {
+          "label": "Klasyfikacja indywidualna – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty GPx Okręgu"
+          ],
+          "rows": [
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Krawiecki Marek",
+              "round_key": "overall",
+              "placing": 4,
+              "weight_g": null,
+              "points": 120,
+              "point_label": "Punkty GPx Okręgu",
+              "note": "",
+              "cells": [
+                "4",
+                "Marek Krawiecki",
+                "120"
+              ]
+            },
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Ludwiniak Jakub",
+              "round_key": "overall",
+              "placing": 5,
+              "weight_g": null,
+              "points": 107,
+              "point_label": "Punkty GPx Okręgu",
+              "note": "",
+              "cells": [
+                "5",
+                "Jakub Ludwiniak",
+                "107"
+              ]
+            },
+            {
+              "first_name": "Łukasz",
+              "last_name": "Lawrence",
+              "source": "Lowrence Łukasz",
+              "round_key": "overall",
+              "placing": 13,
+              "weight_g": null,
+              "points": 38,
+              "point_label": "Punkty GPx Okręgu",
+              "note": "",
+              "cells": [
+                "13",
+                "Łukasz Lawrence",
+                "38"
+              ]
+            },
+            {
+              "first_name": "Leszek",
+              "last_name": "Mularczyk",
+              "source": "Mularczyk Leszek",
+              "round_key": "overall",
+              "placing": 18,
+              "weight_g": null,
+              "points": 24,
+              "point_label": "Punkty GPx Okręgu",
+              "note": "",
+              "cells": [
+                "18",
+                "Leszek Mularczyk",
+                "24"
+              ]
+            },
+            {
+              "first_name": "Robert",
+              "last_name": "Mularczyk",
+              "source": "Mularczyk Robert",
+              "round_key": "overall",
+              "placing": 20,
+              "weight_g": null,
+              "points": 23,
+              "point_label": "Punkty GPx Okręgu",
+              "note": "",
+              "cells": [
+                "20",
+                "Robert Mularczyk",
+                "23"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2021-okreg-mucha-gpx-5984",
+      "event_date": "2021",
+      "title": "Muchowe GPx Okręgu Mazowieckiego 2021 – stan na 19.06.2021",
+      "discipline": "Mucha",
+      "scope": "district",
+      "venue": "Raba i San",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-5984.pdf",
+      "gp": false,
+      "note": "Wykaz drukuje kolejność pozycji (LP), a nie osobną kolumnę miejsc. Przy zerowym wyniku nie przypisano miejsca. Wykaz z 14.11.2021 odsyła do pliku innego rocznika. Wyniki indywidualne zawodników Koła nr 7. Klasyfikacja nie zmienia GPx Koła.",
+      "sections": [
+        {
+          "label": "Klasyfikacja indywidualna – Koło nr 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty GPx Okręgu"
+          ],
+          "rows": [
+            {
+              "first_name": "Marek",
+              "last_name": "Krawiecki",
+              "source": "Krawiecki Marek",
+              "round_key": "overall",
+              "placing": 2,
+              "weight_g": null,
+              "points": 76,
+              "point_label": "Punkty GPx Okręgu",
+              "note": "",
+              "cells": [
+                "2",
+                "Marek Krawiecki",
+                "76"
+              ]
+            },
+            {
+              "first_name": "Jakub",
+              "last_name": "Ludwiniak",
+              "source": "Ludwiniak Jakub",
+              "round_key": "overall",
+              "placing": 3,
+              "weight_g": null,
+              "points": 75,
+              "point_label": "Punkty GPx Okręgu",
+              "note": "",
+              "cells": [
+                "3",
+                "Jakub Ludwiniak",
+                "75"
+              ]
+            },
+            {
+              "first_name": "Łukasz",
+              "last_name": "Lawrence",
+              "source": "Lawrence Łukasz - junior",
+              "round_key": "overall",
+              "placing": 7,
+              "weight_g": null,
+              "points": 38,
+              "point_label": "Punkty GPx Okręgu",
+              "note": "",
+              "cells": [
+                "7",
+                "Łukasz Lawrence",
+                "38"
+              ]
+            },
+            {
+              "first_name": "Jarosław",
+              "last_name": "Wierzbowski",
+              "source": "Wierzbowski Jarosław",
+              "round_key": "overall",
+              "placing": 18,
+              "weight_g": null,
+              "points": 18,
+              "point_label": "Punkty GPx Okręgu",
+              "note": "",
+              "cells": [
+                "18",
+                "Jarosław Wierzbowski",
+                "18"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Ołubiec",
+              "source": "Ołubiec Piotr",
+              "round_key": "overall",
+              "placing": null,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty GPx Okręgu",
+              "note": "",
+              "cells": [
+                "—",
+                "Piotr Ołubiec",
+                "0"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+name: Koło 7 – SMALL2
+on:
+  push:
+    branches: [kolo7-ochota-small2]
+permissions:
+  contents: read
+concurrency: kolo7-ochota-small2
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sprawdzenie hosta i osobnego projektu koła
+        env:
+          SSHPASS: ${{ secrets.SMALL2_SSH_PASSWORD }}
+        run: |
+          set -eu
+          test -n "$SSHPASS"
+          command -v sshpass || sudo apt-get -qq install -y sshpass
+          mkdir -p ~/.ssh
+          ssh-keyscan -T 15 -t ed25519 s3.small.pl > ~/.ssh/known_hosts 2>/dev/null
+          test "$(ssh-keygen -lf ~/.ssh/known_hosts -E sha256 | awk '{print $2}')" = 'SHA256:mr4Xcr1WrWoINIWGI2KwI3c/KI94+L2hL4FVeCsphh8'
+          sshpass -e ssh -o StrictHostKeyChecking=yes lowcymethodowcy@s3.small.pl 'command -v node24; node24 -e "require(\"node:sqlite\")"; devil www list | grep kolo7-ochota || true'

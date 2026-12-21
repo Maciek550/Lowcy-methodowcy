@@ -1,0 +1,421 @@
+{
+  "label": "Podpisany protokół – liczba ryb i najdłuższa ryba",
+  "headers": [
+    "Miejsce w protokole",
+    "Zawodnik",
+    "I tura: szt. / cm",
+    "II tura: szt. / cm",
+    "Razem: szt. / cm",
+    "Suma pkt sektorowych"
+  ],
+  "rows": [
+    {
+      "placing": 1,
+      "player_id": null,
+      "cells": [
+        "1",
+        "Kozak Piotr",
+        "6 / 23,6",
+        "8 / 20,3",
+        "14 / 23,6",
+        "8"
+      ]
+    },
+    {
+      "placing": 2,
+      "player_id": null,
+      "cells": [
+        "2",
+        "Sobczak Daniel",
+        "4 / 22,3",
+        "5 / 28,7",
+        "9 / 28,7",
+        "10"
+      ]
+    },
+    {
+      "placing": 3,
+      "player_id": null,
+      "cells": [
+        "3",
+        "Lisowski Marcin",
+        "6 / 27,5",
+        "3 / 23,1",
+        "9 / 27,5",
+        "11"
+      ]
+    },
+    {
+      "placing": 4,
+      "player_id": null,
+      "cells": [
+        "4",
+        "Skwarski Sebastian",
+        "7 / 34,6",
+        "3 / 23,0",
+        "10 / 34,6",
+        "12"
+      ]
+    },
+    {
+      "placing": 5,
+      "player_id": null,
+      "cells": [
+        "5",
+        "Fijałkowski Michał",
+        "3 / 24,1",
+        "3 / 24,5",
+        "6 / 24,5",
+        "14"
+      ]
+    },
+    {
+      "placing": 6,
+      "player_id": null,
+      "cells": [
+        "6",
+        "Wilk Paweł",
+        "4 / 21,6",
+        "4 / 22,1",
+        "8 / 22,6",
+        "16"
+      ]
+    },
+    {
+      "placing": 7,
+      "player_id": null,
+      "cells": [
+        "7",
+        "Jankowski Adam",
+        "3 / 40,4",
+        "3 / 20,2",
+        "6 / 40,4",
+        "17"
+      ]
+    },
+    {
+      "placing": 8,
+      "player_id": null,
+      "cells": [
+        "8",
+        "Sadowski Tomasz",
+        "5 / 22,3",
+        "2 / 25,2",
+        "7 / 25,2",
+        "19"
+      ]
+    },
+    {
+      "placing": 9,
+      "player_id": null,
+      "cells": [
+        "9",
+        "Kaliszewski Artur",
+        "7 / 35,0",
+        "1 / 24,0",
+        "8 / 35,0",
+        "21"
+      ]
+    },
+    {
+      "placing": 10,
+      "player_id": null,
+      "cells": [
+        "10",
+        "Fabisiak Maciej",
+        "3 / 21,3",
+        "3 / 25,2",
+        "6 / 25,2",
+        "22"
+      ]
+    },
+    {
+      "placing": 11,
+      "player_id": null,
+      "cells": [
+        "11",
+        "Adamkiewicz Jerzy",
+        "4 / 22,2",
+        "2 / 24,0",
+        "6 / 24,0",
+        "23"
+      ]
+    },
+    {
+      "placing": 12,
+      "player_id": null,
+      "cells": [
+        "12",
+        "Kukuła Waldemar",
+        "6 / 22,2",
+        "2 / 20,5",
+        "8 / 22,2",
+        "24"
+      ]
+    },
+    {
+      "placing": 13,
+      "player_id": null,
+      "cells": [
+        "13",
+        "Frąckiewicz Jan",
+        "2 / 22,1",
+        "3 / 21,8",
+        "5 / 22,1",
+        "29"
+      ]
+    },
+    {
+      "placing": 14,
+      "player_id": null,
+      "cells": [
+        "14",
+        "Królikowski Sławomir",
+        "1 / 21,0",
+        "4 / 64,3",
+        "5 / 64,3",
+        "30"
+      ]
+    },
+    {
+      "placing": 15,
+      "player_id": null,
+      "cells": [
+        "15",
+        "Dąbrowski Adam",
+        "2 / 19,4",
+        "3 / 23,5",
+        "5 / 23,5",
+        "32"
+      ]
+    },
+    {
+      "placing": 16,
+      "player_id": null,
+      "cells": [
+        "16",
+        "Lipski Henryk",
+        "4 / 22,2",
+        "2 / 18,5",
+        "6 / 22,2",
+        "34"
+      ]
+    },
+    {
+      "placing": 17,
+      "player_id": null,
+      "cells": [
+        "17",
+        "Tokarski Jerzy",
+        "3 / 23,0",
+        "1 / 22,0",
+        "4 / 23,0",
+        "36"
+      ]
+    },
+    {
+      "placing": 18,
+      "player_id": null,
+      "cells": [
+        "18",
+        "Nowakowski Piotr",
+        "2 / 19,8",
+        "2 / 22,6",
+        "4 / 22,6",
+        "38"
+      ]
+    },
+    {
+      "placing": 19,
+      "player_id": null,
+      "cells": [
+        "19",
+        "Janiak Witold",
+        "4 / 21,1",
+        "1 / 18,5",
+        "5 / 21,1",
+        "40"
+      ]
+    },
+    {
+      "placing": 20,
+      "player_id": null,
+      "cells": [
+        "20",
+        "Komar Marek",
+        "2 / 19,8",
+        "2 / 21,1",
+        "4 / 21,1",
+        "40"
+      ]
+    },
+    {
+      "placing": 21,
+      "player_id": null,
+      "cells": [
+        "21",
+        "Domagała Ernest",
+        "3 / 21,2",
+        "1 / 18,7",
+        "4 / 21,2",
+        "41"
+      ]
+    },
+    {
+      "placing": 22,
+      "player_id": null,
+      "cells": [
+        "22",
+        "Kołaczek Janusz",
+        "1 / 26,1",
+        "1 / 22,5",
+        "2 / 26,1",
+        "42"
+      ]
+    },
+    {
+      "placing": 23,
+      "player_id": null,
+      "cells": [
+        "23",
+        "Korniluk Wiktor",
+        "3 / 21,2",
+        "1 / 18,6",
+        "4 / 21,2",
+        "42"
+      ]
+    },
+    {
+      "placing": 24,
+      "player_id": null,
+      "cells": [
+        "24",
+        "Dorant Andrzej",
+        "0 / —",
+        "3 / 22,1",
+        "3 / 22,1",
+        "45"
+      ]
+    },
+    {
+      "placing": 25,
+      "player_id": null,
+      "cells": [
+        "25",
+        "Salonek Ireneusz",
+        "3 / 23,7",
+        "0 / —",
+        "3 / 23,7",
+        "49"
+      ]
+    },
+    {
+      "placing": 26,
+      "player_id": null,
+      "cells": [
+        "26",
+        "Dorant Jacek",
+        "0 / —",
+        "2 / 22,7",
+        "2 / 22,7",
+        "50"
+      ]
+    },
+    {
+      "placing": 27,
+      "player_id": null,
+      "cells": [
+        "27",
+        "Anasik Piotr",
+        "3 / 21,0",
+        "0 / —",
+        "3 / 21,0",
+        "53"
+      ]
+    },
+    {
+      "placing": 28,
+      "player_id": null,
+      "cells": [
+        "28",
+        "Zimniewicz Piotr",
+        "0 / —",
+        "2 / 20,3",
+        "2 / 20,3",
+        "53"
+      ]
+    },
+    {
+      "placing": 29,
+      "player_id": null,
+      "cells": [
+        "29",
+        "Murasicka Sylwia",
+        "2 / 19,7",
+        "0 / —",
+        "2 / 19,7",
+        "56"
+      ]
+    },
+    {
+      "placing": 30,
+      "player_id": null,
+      "cells": [
+        "30",
+        "Kucharczuk Paweł",
+        "2 / 19,2",
+        "0 / —",
+        "2 / 19,2",
+        "60"
+      ]
+    },
+    {
+      "placing": 31,
+      "player_id": null,
+      "cells": [
+        "31",
+        "Matuszewski Jarosław",
+        "1 / 21,6",
+        "0 / —",
+        "1 / 21,6",
+        "61"
+      ]
+    },
+    {
+      "placing": 32,
+      "player_id": null,
+      "cells": [
+        "32",
+        "Błażejewski Marcin",
+        "1 / 21,1",
+        "0 / —",
+        "1 / 21,1",
+        "62"
+      ]
+    },
+    {
+      "placing": 33,
+      "player_id": null,
+      "cells": [
+        "33",
+        "Michalska Halina",
+        "1 / 20,1",
+        "0 / —",
+        "1 / 20,1",
+        "64"
+      ]
+    },
+    {
+      "placing": 34,
+      "player_id": null,
+      "cells": [
+        "34",
+        "Srebrnik Marek",
+        "1 / 18,0",
+        "0 / —",
+        "1 / 18,0",
+        "65"
+      ]
+    }
+  ]
+}

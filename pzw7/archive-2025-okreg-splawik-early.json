@@ -1,0 +1,264 @@
+{
+  "events": [
+    {
+      "id": "archive-2025-03-29-okreg-splawik",
+      "event_date": "2025-03-29",
+      "title": "I Spławikowe GPx Okręgu Mazowieckiego (29–30.03.2025)",
+      "discipline": "Spławik",
+      "venue": "Kanał Żerański – Aleksandrów",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-8368.pdf",
+      "gp": false,
+      "note": "Wyciąg Koła nr 7 Warszawa Ochota. Miejsca podano w kategoriach. Jednostki wyników jak w protokole: punkty za ryby i punkty sektorowe.",
+      "sections": [
+        {
+          "label": "Seniorzy – klasyfikacja I GPx",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Stanowisko",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK MACIEJ",
+              "round_key": "T1",
+              "placing": 30,
+              "weight_g": null,
+              "points": 3035,
+              "point_label": "Punkty za ryby",
+              "note": "Protokół: https://ompzw.pl/files/filesfile/1/file-8368.pdf#page=9",
+              "cells": [
+                "30",
+                "Maciej Fabisiak",
+                "I1-10",
+                "3035",
+                "5"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Młodzież U-25 – klasyfikacja I GPx",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Stanowisko",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Łukasz",
+              "last_name": "Pacholski",
+              "source": "PACHOLSKI ŁUKASZ",
+              "round_key": "T1",
+              "placing": 8,
+              "weight_g": null,
+              "points": 2625,
+              "point_label": "Punkty za ryby",
+              "note": "Protokół: https://ompzw.pl/files/filesfile/1/file-8368.pdf#page=8",
+              "cells": [
+                "8",
+                "Łukasz Pacholski",
+                "E-5",
+                "2625",
+                "8"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2025-05-10-okreg-splawik",
+      "event_date": "2025-05-10",
+      "title": "Spławikowe Mistrzostwa Okręgu Mazowieckiego (10–11.05.2025)",
+      "discipline": "Spławik",
+      "venue": "Kanał Żerański – Kobiałka",
+      "source_url": "https://ompzw.pl/files/filesfile/1/file-8463.pdf",
+      "gp": false,
+      "note": "Wyciąg Koła nr 7 Warszawa Ochota. Protokół podaje miejsca końcowe wg kategorii; w turach podaje stanowiska i punkty, nie odrębne miejsca.",
+      "sections": [
+        {
+          "label": "Seniorzy – I tura",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Stanowisko",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK MACIEJ",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 1930,
+              "point_label": "Punkty za ryby",
+              "note": "Protokół: https://ompzw.pl/files/filesfile/1/file-8463.pdf#page=3 • Druk podaje punkty sektorowe, nie podaje miejsca w turze.",
+              "cells": [
+                "—",
+                "Maciej Fabisiak",
+                "E2-19",
+                "1930",
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – II tura",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Stanowisko",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK MACIEJ",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 3190,
+              "point_label": "Punkty za ryby",
+              "note": "Protokół: https://ompzw.pl/files/filesfile/1/file-8463.pdf#page=3 • Druk podaje punkty sektorowe, nie podaje miejsca w turze.",
+              "cells": [
+                "—",
+                "Maciej Fabisiak",
+                "F1-8",
+                "3190",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Seniorzy – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Suma punktów sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "source": "FABISIAK MACIEJ",
+              "round_key": "overall",
+              "placing": 6,
+              "weight_g": null,
+              "points": 5120,
+              "point_label": "Punkty za ryby",
+              "note": "Protokół: https://ompzw.pl/files/filesfile/1/file-8463.pdf#page=3",
+              "cells": [
+                "6",
+                "Maciej Fabisiak",
+                "5120",
+                "3"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Młodzież U-25 – I tura",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Stanowisko",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Łukasz",
+              "last_name": "Pacholski",
+              "source": "PACHOLSKI ŁUKASZ",
+              "round_key": "T1",
+              "placing": null,
+              "weight_g": null,
+              "points": 385,
+              "point_label": "Punkty za ryby",
+              "note": "Protokół: https://ompzw.pl/files/filesfile/1/file-8463.pdf#page=9 • Druk podaje punkty sektorowe, nie podaje miejsca w turze.",
+              "cells": [
+                "—",
+                "Łukasz Pacholski",
+                "H-1",
+                "385",
+                "6"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Młodzież U-25 – II tura",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Stanowisko",
+            "Punkty za ryby",
+            "Punkty sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Łukasz",
+              "last_name": "Pacholski",
+              "source": "PACHOLSKI ŁUKASZ",
+              "round_key": "T2",
+              "placing": null,
+              "weight_g": null,
+              "points": 300,
+              "point_label": "Punkty za ryby",
+              "note": "Protokół: https://ompzw.pl/files/filesfile/1/file-8463.pdf#page=9 • Druk podaje punkty sektorowe, nie podaje miejsca w turze.",
+              "cells": [
+                "—",
+                "Łukasz Pacholski",
+                "H-3",
+                "300",
+                "6"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Młodzież U-25 – klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Suma punktów sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Łukasz",
+              "last_name": "Pacholski",
+              "source": "PACHOLSKI ŁUKASZ",
+              "round_key": "overall",
+              "placing": 6,
+              "weight_g": null,
+              "points": 685,
+              "point_label": "Punkty za ryby",
+              "note": "Protokół: https://ompzw.pl/files/filesfile/1/file-8463.pdf#page=9",
+              "cells": [
+                "6",
+                "Łukasz Pacholski",
+                "685",
+                "12"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2017 @@
+{
+  "events": [
+    {
+      "id": "archive-2025-05-24-miodunski-mk",
+      "event_date": "2025-05-24",
+      "title": "Spławikowe Mistrzostwa Koła – Kanał Mioduński (24–25.05.2025)",
+      "discipline": "Spławik",
+      "venue": "Kanał Mioduński",
+      "source_url": "https://pzw7.ompzw.pl/news/mistrzostwa-kola-w-splawiku",
+      "gp": false,
+      "note": "Wyniki seniorów z protokołu: trzy tury i pełna klasyfikacja końcowa, bez przeliczania historycznego GPx. Odrębny Memoriał Michejasza Kujanka obejmował dwie sobotnie tury; relacja ogłasza podium, ale nie jest to finał mistrzostw.",
+      "sections": [
+        {
+          "label": "I tura",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "placing": 1,
+              "weight_g": 8580,
+              "round_key": "T1",
+              "points": 1,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Maciej Fabisiak",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/133/photo-314328.jpg",
+              "cells": [
+                "1",
+                "Maciej Fabisiak",
+                "8580"
+              ]
+            },
+            {
+              "first_name": "Henryk",
+              "last_name": "Lipski",
+              "placing": 2,
+              "weight_g": 6840,
+              "round_key": "T1",
+              "points": 2,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Henryk Lipski",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/133/photo-314328.jpg",
+              "cells": [
+                "2",
+                "Henryk Lipski",
+                "6840"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "placing": 3,
+              "weight_g": 6580,
+              "round_key": "T1",
+              "points": 3,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Jacek Dorant",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/133/photo-314328.jpg",
+              "cells": [
+                "3",
+                "Jacek Dorant",
+                "6580"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Grzegorczyk",
+              "placing": 4,
+              "weight_g": 5420,
+              "round_key": "T1",
+              "points": 4,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Paweł Grzegorczyk",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/133/photo-314328.jpg",
+              "cells": [
+                "4",
+                "Paweł Grzegorczyk",
+                "5420"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Czarnocki",
+              "placing": 5,
+              "weight_g": 5310,
+              "round_key": "T1",
+              "points": 5,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Marcin Czarnocki",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/133/photo-314328.jpg",
+              "cells": [
+                "5",
+                "Marcin Czarnocki",
+                "5310"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Dorant",
+              "placing": 6,
+              "weight_g": 5000,
+              "round_key": "T1",
+              "points": 6,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Andrzej Dorant",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/133/photo-314328.jpg",
+              "cells": [
+                "6",
+                "Andrzej Dorant",
+                "5000"
+              ]
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Bieńczak",
+              "placing": 7,
+              "weight_g": 4000,
+              "round_key": "T1",
+              "points": 7,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Kamil Bieńczak",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/133/photo-314328.jpg",
+              "cells": [
+                "7",
+                "Kamil Bieńczak",
+                "4000"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "placing": 8,
+              "weight_g": 3770,
+              "round_key": "T1",
+              "points": 8,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Piotr Kozak",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/133/photo-314328.jpg",
+              "cells": [
+                "8",
+                "Piotr Kozak",
+                "3770"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Kowalik",
+              "placing": 9,
+              "weight_g": 3520,
+              "round_key": "T1",
+              "points": 9,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Jacek Kowalik",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/133/photo-314328.jpg",
+              "cells": [
+                "9",
+                "Jacek Kowalik",
+                "3520"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Zielski",
+              "placing": 10,
+              "weight_g": 3250,
+              "round_key": "T1",
+              "points": 10,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Adam Zielski",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/133/photo-314328.jpg",
+              "cells": [
+                "10",
+                "Adam Zielski",
+                "3250"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "II tura",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "placing": 1,
+              "weight_g": 8330,
+              "round_key": "T2",
+              "points": 1,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Jacek Dorant",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/133/photo-314328.jpg",
+              "cells": [
+                "1",
+                "Jacek Dorant",
+                "8330"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "placing": 2,
+              "weight_g": 6920,
+              "round_key": "T2",
+              "points": 2,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Maciej Fabisiak",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/133/photo-314328.jpg",
+              "cells": [
+                "2",
+                "Maciej Fabisiak",
+                "6920"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Czarnocki",
+              "placing": 3,
+              "weight_g": 5740,
+              "round_key": "T2",
+              "points": 3,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Marcin Czarnocki",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/133/photo-314328.jpg",
+              "cells": [
+                "3",
+                "Marcin Czarnocki",
+                "5740"
+              ]
+            },
+            {
+              "first_name": "Henryk",
+              "last_name": "Lipski",
+              "placing": 4,
+              "weight_g": 5030,
+              "round_key": "T2",
+              "points": 4,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Henryk Lipski",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/133/photo-314328.jpg",
+              "cells": [
+                "4",
+                "Henryk Lipski",
+                "5030"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Dorant",
+              "placing": 5,
+              "weight_g": 3900,
+              "round_key": "T2",
+              "points": 5,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Andrzej Dorant",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/133/photo-314328.jpg",
+              "cells": [
+                "5",
+                "Andrzej Dorant",
+                "3900"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Grzegorczyk",
+              "placing": 6,
+              "weight_g": 3180,
+              "round_key": "T2",
+              "points": 6,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Paweł Grzegorczyk",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/133/photo-314328.jpg",
+              "cells": [
+                "6",
+                "Paweł Grzegorczyk",
+                "3180"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "placing": 7,
+              "weight_g": 3140,
+              "round_key": "T2",
+              "points": 7,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Piotr Kozak",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/133/photo-314328.jpg",
+              "cells": [
+                "7",
+                "Piotr Kozak",
+                "3140"
+              ]
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Bieńczak",
+              "placing": 8,
+              "weight_g": 2570,
+              "round_key": "T2",
+              "points": 8,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Kamil Bieńczak",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/133/photo-314328.jpg",
+              "cells": [
+                "8",
+                "Kamil Bieńczak",
+                "2570"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Kowalik",
+              "placing": 9,
+              "weight_g": 2370,
+              "round_key": "T2",
+              "points": 9,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Jacek Kowalik",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/133/photo-314328.jpg",
+              "cells": [
+                "9",
+                "Jacek Kowalik",
+                "2370"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Zielski",
+              "placing": 10,
+              "weight_g": 2050,
+              "round_key": "T2",
+              "points": 10,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Adam Zielski",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/133/photo-314328.jpg",
+              "cells": [
+                "10",
+                "Adam Zielski",
+                "2050"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "III tura",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Marcin",
+              "last_name": "Czarnocki",
+              "placing": 1,
+              "weight_g": 6710,
+              "round_key": "T3",
+              "points": 1,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Marcin Czarnocki",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/133/photo-314328.jpg",
+              "cells": [
+                "1",
+                "Marcin Czarnocki",
+                "6710"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "placing": 2,
+              "weight_g": 6680,
+              "round_key": "T3",
+              "points": 2,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Maciej Fabisiak",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/133/photo-314328.jpg",
+              "cells": [
+                "2",
+                "Maciej Fabisiak",
+                "6680"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "placing": 3,
+              "weight_g": 6560,
+              "round_key": "T3",
+              "points": 3,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Piotr Kozak",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/133/photo-314328.jpg",
+              "cells": [
+                "3",
+                "Piotr Kozak",
+                "6560"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Dorant",
+              "placing": 4,
+              "weight_g": 5660,
+              "round_key": "T3",
+              "points": 4,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Andrzej Dorant",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/133/photo-314328.jpg",
+              "cells": [
+                "4",
+                "Andrzej Dorant",
+                "5660"
+              ]
+            },
+            {
+              "first_name": "Henryk",
+              "last_name": "Lipski",
+              "placing": 5,
+              "weight_g": 4470,
+              "round_key": "T3",
+              "points": 5,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Henryk Lipski",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/133/photo-314328.jpg",
+              "cells": [
+                "5",
+                "Henryk Lipski",
+                "4470"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "placing": 6,
+              "weight_g": 4230,
+              "round_key": "T3",
+              "points": 6,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Jacek Dorant",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/133/photo-314328.jpg",
+              "cells": [
+                "6",
+                "Jacek Dorant",
+                "4230"
+              ]
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Bieńczak",
+              "placing": 7,
+              "weight_g": 3180,
+              "round_key": "T3",
+              "points": 7,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Kamil Bieńczak",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/133/photo-314328.jpg",
+              "cells": [
+                "7",
+                "Kamil Bieńczak",
+                "3180"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Grzegorczyk",
+              "placing": 8,
+              "weight_g": 2720,
+              "round_key": "T3",
+              "points": 8,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Paweł Grzegorczyk",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/133/photo-314328.jpg",
+              "cells": [
+                "8",
+                "Paweł Grzegorczyk",
+                "2720"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Zielski",
+              "placing": 9,
+              "weight_g": 2690,
+              "round_key": "T3",
+              "points": 9,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Adam Zielski",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/133/photo-314328.jpg",
+              "cells": [
+                "9",
+                "Adam Zielski",
+                "2690"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Kowalik",
+              "placing": 10,
+              "weight_g": 2470,
+              "round_key": "T3",
+              "points": 10,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Jacek Kowalik",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/133/photo-314328.jpg",
+              "cells": [
+                "10",
+                "Jacek Kowalik",
+                "2470"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Miejsce w I turze",
+            "Miejsce w II turze",
+            "Miejsce w III turze",
+            "Suma punktów za miejsca",
+            "Waga z trzech tur [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "placing": 1,
+              "weight_g": 22180,
+              "round_key": "overall",
+              "points": 5,
+              "point_label": "Suma punktów za miejsca",
+              "note": "",
+              "source": "Maciej Fabisiak",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/133/photo-314328.jpg",
+              "cells": [
+                "1",
+                "Maciej Fabisiak",
+                "1",
+                "2",
+                "2",
+                "5",
+                "22180"
+              ]
+            },
+            {
+              "first_name": "Marcin",
+              "last_name": "Czarnocki",
+              "placing": 2,
+              "weight_g": 17760,
+              "round_key": "overall",
+              "points": 9,
+              "point_label": "Suma punktów za miejsca",
+              "note": "",
+              "source": "Marcin Czarnocki",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/133/photo-314328.jpg",
+              "cells": [
+                "2",
+                "Marcin Czarnocki",
+                "5",
+                "3",
+                "1",
+                "9",
+                "17760"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "placing": 3,
+              "weight_g": 19140,
+              "round_key": "overall",
+              "points": 10,
+              "point_label": "Suma punktów za miejsca",
+              "note": "",
+              "source": "Jacek Dorant",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/133/photo-314328.jpg",
+              "cells": [
+                "3",
+                "Jacek Dorant",
+                "3",
+                "1",
+                "6",
+                "10",
+                "19140"
+              ]
+            },
+            {
+              "first_name": "Henryk",
+              "last_name": "Lipski",
+              "placing": 4,
+              "weight_g": 16340,
+              "round_key": "overall",
+              "points": 11,
+              "point_label": "Suma punktów za miejsca",
+              "note": "",
+              "source": "Henryk Lipski",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/133/photo-314328.jpg",
+              "cells": [
+                "4",
+                "Henryk Lipski",
+                "2",
+                "4",
+                "5",
+                "11",
+                "16340"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Dorant",
+              "placing": 5,
+              "weight_g": 14560,
+              "round_key": "overall",
+              "points": 15,
+              "point_label": "Suma punktów za miejsca",
+              "note": "",
+              "source": "Andrzej Dorant",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/133/photo-314328.jpg",
+              "cells": [
+                "5",
+                "Andrzej Dorant",
+                "6",
+                "5",
+                "4",
+                "15",
+                "14560"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "placing": 6,
+              "weight_g": 13470,
+              "round_key": "overall",
+              "points": 18,
+              "point_label": "Suma punktów za miejsca",
+              "note": "",
+              "source": "Piotr Kozak",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/133/photo-314328.jpg",
+              "cells": [
+                "6",
+                "Piotr Kozak",
+                "8",
+                "7",
+                "3",
+                "18",
+                "13470"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Grzegorczyk",
+              "placing": 7,
+              "weight_g": 11320,
+              "round_key": "overall",
+              "points": 18,
+              "point_label": "Suma punktów za miejsca",
+              "note": "",
+              "source": "Paweł Grzegorczyk",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/133/photo-314328.jpg",
+              "cells": [
+                "7",
+                "Paweł Grzegorczyk",
+                "4",
+                "6",
+                "8",
+                "18",
+                "11320"
+              ]
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Bieńczak",
+              "placing": 8,
+              "weight_g": 9750,
+              "round_key": "overall",
+              "points": 22,
+              "point_label": "Suma punktów za miejsca",
+              "note": "",
+              "source": "Kamil Bieńczak",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/133/photo-314328.jpg",
+              "cells": [
+                "8",
+                "Kamil Bieńczak",
+                "7",
+                "8",
+                "7",
+                "22",
+                "9750"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Kowalik",
+              "placing": 9,
+              "weight_g": 8360,
+              "round_key": "overall",
+              "points": 28,
+              "point_label": "Suma punktów za miejsca",
+              "note": "",
+              "source": "Jacek Kowalik",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/133/photo-314328.jpg",
+              "cells": [
+                "9",
+                "Jacek Kowalik",
+                "9",
+                "9",
+                "10",
+                "28",
+                "8360"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Zielski",
+              "placing": 10,
+              "weight_g": 7990,
+              "round_key": "overall",
+              "points": 29,
+              "point_label": "Suma punktów za miejsca",
+              "note": "",
+              "source": "Adam Zielski",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/133/photo-314328.jpg",
+              "cells": [
+                "10",
+                "Adam Zielski",
+                "10",
+                "10",
+                "9",
+                "29",
+                "7990"
+              ]
+            }
+          ]
+        }
+      ],
+      "open_sections": [
+        {
+          "label": "Memoriał Michejasza Kujanka – podium po dwóch sobotnich turach",
+          "headers": [
+            "Miejsce w Memoriale",
+            "Zawodnik",
+            "Punkty za miejsca",
+            "Waga z dwóch tur [g]"
+          ],
+          "rows": [
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Maciej Fabisiak",
+                "3",
+                "15500"
+              ]
+            },
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Jacek Dorant",
+                "4",
+                "14910"
+              ]
+            },
+            {
+              "placing": 3,
+              "player_id": null,
+              "cells": [
+                "3",
+                "Henryk Lipski",
+                "6",
+                "11870"
+              ]
+            }
+          ],
+          "source_url": "https://pzw7.ompzw.pl/news/mistrzostwa-kola-w-splawiku"
+        }
+      ]
+    },
+    {
+      "id": "archive-2024-04-07-kanal-zeranski-gpx-open",
+      "event_date": "2024-04-07",
+      "title": "Spławikowe GPx Koła nr 7 – Kanał Żerański, zawody z Kołem nr 61 (07.04.2024)",
+      "discipline": "Spławik",
+      "venue": "Kanał Żerański",
+      "source_url": "https://pzw7.ompzw.pl/news/zawody-splawikowe-7-kwietnia-2024",
+      "gp": true,
+      "note": "Wyciąg Koła nr 7 zachowuje miejsca w zawodach międzykołowych. Przy wadze 510 g protokół drukuje osobne miejsca 7 i 8; zachowano oryginalną klasyfikację. W pełnej tabeli zachowano oryginalny zapis Jacek Kiraszczul (Koło 7, 9. miejsce, 130 g). Tego wiersza nie powiązano z profilem, ponieważ inny protokół Koła podaje pisownię Jacek Kiraszczuk.",
+      "sections": [
+        {
+          "label": "Wyciąg Koła nr 7 – potwierdzone profile, miejsca z zawodów",
+          "headers": [
+            "Miejsce w zawodach",
+            "Zawodnik",
+            "Koło",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Artur",
+              "last_name": "Kaliszewski",
+              "placing": 1,
+              "weight_g": 2240,
+              "round_key": "overall",
+              "points": null,
+              "point_label": "",
+              "note": "Wyciąg Koła nr 7 zachowuje miejsca w zawodach międzykołowych. Przy wadze 510 g protokół drukuje osobne miejsca 7 i 8; zachowano oryginalną klasyfikację.",
+              "source": "Artur Kaliszewski",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/116/photo-286276.jpg",
+              "cells": [
+                "1",
+                "Artur Kaliszewski",
+                "7",
+                "2240"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "placing": 2,
+              "weight_g": 1920,
+              "round_key": "overall",
+              "points": null,
+              "point_label": "",
+              "note": "Wyciąg Koła nr 7 zachowuje miejsca w zawodach międzykołowych. Przy wadze 510 g protokół drukuje osobne miejsca 7 i 8; zachowano oryginalną klasyfikację.",
+              "source": "Piotr Kozak",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/116/photo-286276.jpg",
+              "cells": [
+                "2",
+                "Piotr Kozak",
+                "7",
+                "1920"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Dorant",
+              "placing": 3,
+              "weight_g": 1290,
+              "round_key": "overall",
+              "points": null,
+              "point_label": "",
+              "note": "Wyciąg Koła nr 7 zachowuje miejsca w zawodach międzykołowych. Przy wadze 510 g protokół drukuje osobne miejsca 7 i 8; zachowano oryginalną klasyfikację.",
+              "source": "Andrzej Dorant",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/116/photo-286276.jpg",
+              "cells": [
+                "3",
+                "Andrzej Dorant",
+                "7",
+                "1290"
+              ]
+            },
+            {
+              "first_name": "Maciej",
+              "last_name": "Rup",
+              "placing": 4,
+              "weight_g": 960,
+              "round_key": "overall",
+              "points": null,
+              "point_label": "",
+              "note": "Wyciąg Koła nr 7 zachowuje miejsca w zawodach międzykołowych. Przy wadze 510 g protokół drukuje osobne miejsca 7 i 8; zachowano oryginalną klasyfikację.",
+              "source": "Maciej Rup",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/116/photo-286276.jpg",
+              "cells": [
+                "4",
+                "Maciej Rup",
+                "7",
+                "960"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "placing": 5,
+              "weight_g": 950,
+              "round_key": "overall",
+              "points": null,
+              "point_label": "",
+              "note": "Wyciąg Koła nr 7 zachowuje miejsca w zawodach międzykołowych. Przy wadze 510 g protokół drukuje osobne miejsca 7 i 8; zachowano oryginalną klasyfikację.",
+              "source": "Jacek Dorant",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/116/photo-286276.jpg",
+              "cells": [
+                "5",
+                "Jacek Dorant",
+                "7",
+                "950"
+              ]
+            },
+            {
+              "first_name": "Henryk",
+              "last_name": "Lipski",
+              "placing": 10,
+              "weight_g": 120,
+              "round_key": "overall",
+              "points": null,
+              "point_label": "",
+              "note": "Wyciąg Koła nr 7 zachowuje miejsca w zawodach międzykołowych. Przy wadze 510 g protokół drukuje osobne miejsca 7 i 8; zachowano oryginalną klasyfikację.",
+              "source": "Henryk Lipski",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/116/photo-286276.jpg",
+              "cells": [
+                "10",
+                "Henryk Lipski",
+                "7",
+                "120"
+              ]
+            }
+          ]
+        }
+      ],
+      "open_sections": [
+        {
+          "label": "Pełna klasyfikacja międzykołowa – Koło nr 7 i Koło nr 61",
+          "headers": [
+            "Miejsce w zawodach",
+            "Zawodnik",
+            "Koło",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Artur Kaliszewski",
+                "7",
+                "2240"
+              ]
+            },
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Piotr Kozak",
+                "7",
+                "1920"
+              ]
+            },
+            {
+              "placing": 3,
+              "player_id": null,
+              "cells": [
+                "3",
+                "Andrzej Dorant",
+                "7",
+                "1290"
+              ]
+            },
+            {
+              "placing": 4,
+              "player_id": null,
+              "cells": [
+                "4",
+                "Maciej Rup",
+                "7",
+                "960"
+              ]
+            },
+            {
+              "placing": 5,
+              "player_id": null,
+              "cells": [
+                "5",
+                "Jacek Dorant",
+                "7",
+                "950"
+              ]
+            },
+            {
+              "placing": 6,
+              "player_id": null,
+              "cells": [
+                "6",
+                "Alina Szpilewska",
+                "61",
+                "580"
+              ]
+            },
+            {
+              "placing": 7,
+              "player_id": null,
+              "cells": [
+                "7",
+                "Roman Rak",
+                "61",
+                "510"
+              ]
+            },
+            {
+              "placing": 8,
+              "player_id": null,
+              "cells": [
+                "8",
+                "Andrzej Mielniczuk",
+                "61",
+                "510"
+              ]
+            },
+            {
+              "placing": 9,
+              "player_id": null,
+              "cells": [
+                "9",
+                "Jacek Kiraszczul",
+                "7",
+                "130"
+              ]
+            },
+            {
+              "placing": 10,
+              "player_id": null,
+              "cells": [
+                "10",
+                "Henryk Lipski",
+                "7",
+                "120"
+              ]
+            }
+          ],
+          "source_url": "https://pzw7.ompzw.pl/photos/w800/newsphoto/116/photo-286276.jpg"
+        }
+      ]
+    },
+    {
+      "id": "archive-2025-03-23-kanal-zeranski-gpx-open",
+      "event_date": "2025-03-23",
+      "title": "Spławikowe GPx Koła nr 7 – Kanał Żerański, Pętla (23.03.2025)",
+      "discipline": "Spławik",
+      "venue": "Kanał Żerański – Pętla",
+      "source_url": "https://pzw7.ompzw.pl/news/gpx-splawikowe-23-03-2025",
+      "gp": true,
+      "note": "Protokół rozdziela koła 7, 61 i 70. Wyciąg Koła nr 7 zachowuje miejsca w zawodach, a historyczna klasyfikacja GPx pozostaje oddzielna.",
+      "sections": [
+        {
+          "label": "Klasyfikacja – Koło nr 7, miejsca z zawodów otwartych",
+          "headers": [
+            "Miejsce w zawodach",
+            "Zawodnik",
+            "Koło",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "placing": 2,
+              "weight_g": 3320,
+              "round_key": "overall",
+              "points": null,
+              "point_label": "",
+              "note": "Protokół rozdziela koła 7, 61 i 70. Wyciąg Koła nr 7 zachowuje miejsca w zawodach, a historyczna klasyfikacja GPx pozostaje oddzielna.",
+              "source": "Maciej Fabisiak",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/129/photo-307807.png",
+              "cells": [
+                "2",
+                "Maciej Fabisiak",
+                "7",
+                "3320"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Machalski",
+              "placing": 3,
+              "weight_g": 3050,
+              "round_key": "overall",
+              "points": null,
+              "point_label": "",
+              "note": "Protokół rozdziela koła 7, 61 i 70. Wyciąg Koła nr 7 zachowuje miejsca w zawodach, a historyczna klasyfikacja GPx pozostaje oddzielna.",
+              "source": "Piotr Machalski",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/129/photo-307807.png",
+              "cells": [
+                "3",
+                "Piotr Machalski",
+                "7",
+                "3050"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "placing": 4,
+              "weight_g": 2840,
+              "round_key": "overall",
+              "points": null,
+              "point_label": "",
+              "note": "Protokół rozdziela koła 7, 61 i 70. Wyciąg Koła nr 7 zachowuje miejsca w zawodach, a historyczna klasyfikacja GPx pozostaje oddzielna.",
+              "source": "Jacek Dorant",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/129/photo-307807.png",
+              "cells": [
+                "4",
+                "Jacek Dorant",
+                "7",
+                "2840"
+              ]
+            },
+            {
+              "first_name": "Łukasz",
+              "last_name": "Pacholski",
+              "placing": 5,
+              "weight_g": 2590,
+              "round_key": "overall",
+              "points": null,
+              "point_label": "",
+              "note": "Protokół rozdziela koła 7, 61 i 70. Wyciąg Koła nr 7 zachowuje miejsca w zawodach, a historyczna klasyfikacja GPx pozostaje oddzielna.",
+              "source": "Łukasz Pacholski",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/129/photo-307807.png",
+              "cells": [
+                "5",
+                "Łukasz Pacholski",
+                "7",
+                "2590"
+              ]
+            },
+            {
+              "first_name": "Henryk",
+              "last_name": "Lipski",
+              "placing": 6,
+              "weight_g": 2440,
+              "round_key": "overall",
+              "points": null,
+              "point_label": "",
+              "note": "Protokół rozdziela koła 7, 61 i 70. Wyciąg Koła nr 7 zachowuje miejsca w zawodach, a historyczna klasyfikacja GPx pozostaje oddzielna.",
+              "source": "Henryk Lipski",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/129/photo-307807.png",
+              "cells": [
+                "6",
+                "Henryk Lipski",
+                "7",
+                "2440"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Dorant",
+              "placing": 7,
+              "weight_g": 2030,
+              "round_key": "overall",
+              "points": null,
+              "point_label": "",
+              "note": "Protokół rozdziela koła 7, 61 i 70. Wyciąg Koła nr 7 zachowuje miejsca w zawodach, a historyczna klasyfikacja GPx pozostaje oddzielna.",
+              "source": "Andrzej Dorant",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/129/photo-307807.png",
+              "cells": [
+                "7",
+                "Andrzej Dorant",
+                "7",
+                "2030"
+              ]
+            },
+            {
+              "first_name": "Tomasz",
+              "last_name": "Mackiewicz",
+              "placing": 9,
+              "weight_g": 1900,
+              "round_key": "overall",
+              "points": null,
+              "point_label": "",
+              "note": "Protokół rozdziela koła 7, 61 i 70. Wyciąg Koła nr 7 zachowuje miejsca w zawodach, a historyczna klasyfikacja GPx pozostaje oddzielna.",
+              "source": "Tomasz Mackiewicz",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/129/photo-307807.png",
+              "cells": [
+                "9",
+                "Tomasz Mackiewicz",
+                "7",
+                "1900"
+              ]
+            },
+            {
+              "first_name": "Sławomir",
+              "last_name": "Królikowski",
+              "placing": 10,
+              "weight_g": 600,
+              "round_key": "overall",
+              "points": null,
+              "point_label": "",
+              "note": "Protokół rozdziela koła 7, 61 i 70. Wyciąg Koła nr 7 zachowuje miejsca w zawodach, a historyczna klasyfikacja GPx pozostaje oddzielna.",
+              "source": "Sławomir Królikowski",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/129/photo-307807.png",
+              "cells": [
+                "10",
+                "Sławomir Królikowski",
+                "7",
+                "600"
+              ]
+            },
+            {
+              "first_name": "Przemysław",
+              "last_name": "Zgrzywa",
+              "placing": 11,
+              "weight_g": 470,
+              "round_key": "overall",
+              "points": null,
+              "point_label": "",
+              "note": "Protokół rozdziela koła 7, 61 i 70. Wyciąg Koła nr 7 zachowuje miejsca w zawodach, a historyczna klasyfikacja GPx pozostaje oddzielna.",
+              "source": "Przemysław Zgrzywa",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/129/photo-307807.png",
+              "cells": [
+                "11",
+                "Przemysław Zgrzywa",
+                "7",
+                "470"
+              ]
+            }
+          ]
+        }
+      ],
+      "open_sections": [
+        {
+          "label": "Pełna klasyfikacja międzykołowa – Koło nr 7 i goście",
+          "headers": [
+            "Miejsce w zawodach",
+            "Zawodnik",
+            "Koło",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "placing": 1,
+              "player_id": null,
+              "cells": [
+                "1",
+                "Adam Kryszczak",
+                "70",
+                "3740"
+              ]
+            },
+            {
+              "placing": 2,
+              "player_id": null,
+              "cells": [
+                "2",
+                "Maciej Fabisiak",
+                "7",
+                "3320"
+              ]
+            },
+            {
+              "placing": 3,
+              "player_id": null,
+              "cells": [
+                "3",
+                "Piotr Machalski",
+                "7",
+                "3050"
+              ]
+            },
+            {
+              "placing": 4,
+              "player_id": null,
+              "cells": [
+                "4",
+                "Jacek Dorant",
+                "7",
+                "2840"
+              ]
+            },
+            {
+              "placing": 5,
+              "player_id": null,
+              "cells": [
+                "5",
+                "Łukasz Pacholski",
+                "7",
+                "2590"
+              ]
+            },
+            {
+              "placing": 6,
+              "player_id": null,
+              "cells": [
+                "6",
+                "Henryk Lipski",
+                "7",
+                "2440"
+              ]
+            },
+            {
+              "placing": 7,
+              "player_id": null,
+              "cells": [
+                "7",
+                "Andrzej Dorant",
+                "7",
+                "2030"
+              ]
+            },
+            {
+              "placing": 8,
+              "player_id": null,
+              "cells": [
+                "8",
+                "Robert Fabisiak",
+                "61",
+                "1970"
+              ]
+            },
+            {
+              "placing": 9,
+              "player_id": null,
+              "cells": [
+                "9",
+                "Tomasz Mackiewicz",
+                "7",
+                "1900"
+              ]
+            },
+            {
+              "placing": 10,
+              "player_id": null,
+              "cells": [
+                "10",
+                "Sławomir Królikowski",
+                "7",
+                "600"
+              ]
+            },
+            {
+              "placing": 11,
+              "player_id": null,
+              "cells": [
+                "11",
+                "Przemysław Zgrzywa",
+                "7",
+                "470"
+              ]
+            }
+          ],
+          "source_url": "https://pzw7.ompzw.pl/photos/w800/newsphoto/129/photo-307807.png"
+        }
+      ]
+    },
+    {
+      "id": "archive-2025-04-12-wieliszew-feeder-mk",
+      "event_date": "2025-04-12",
+      "title": "Feederowe Mistrzostwa Koła nr 7 – Wieliszew (12.04.2025)",
+      "discipline": "Feeder",
+      "venue": "Zalew Zegrzyński – Wieliszew",
+      "source_url": "https://pzw7.ompzw.pl/news/mistrzostwa-kola-nr-7-w-feederze-12-kwietnia-2025-1",
+      "gp": false,
+      "note": "Pełny protokół obu tur i finału. Lokaty w turach odpowiadają punktom w tabeli dla tej jedenastki. Piotr Kozak i Paweł Grzegorczyk ex aequo na 2. miejscu, w obu turach i w finale zachowano oryginalne remisy.",
+      "sections": [
+        {
+          "label": "I tura",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "placing": 1,
+              "weight_g": 3090,
+              "round_key": "T1",
+              "points": 1,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Maciej Fabisiak",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/130/photo-308753.png",
+              "cells": [
+                "1",
+                "Maciej Fabisiak",
+                "3090"
+              ]
+            },
+            {
+              "first_name": "Michał",
+              "last_name": "Sulej",
+              "placing": 2,
+              "weight_g": 1820,
+              "round_key": "T1",
+              "points": 2,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Michał Sulej",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/130/photo-308753.png",
+              "cells": [
+                "2",
+                "Michał Sulej",
+                "1820"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "placing": 3.5,
+              "weight_g": 1440,
+              "round_key": "T1",
+              "points": 3.5,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Piotr Kozak",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/130/photo-308753.png",
+              "cells": [
+                "3,5",
+                "Piotr Kozak",
+                "1440"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Grzegorczyk",
+              "placing": 3.5,
+              "weight_g": 1440,
+              "round_key": "T1",
+              "points": 3.5,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Paweł Grzegorczyk",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/130/photo-308753.png",
+              "cells": [
+                "3,5",
+                "Paweł Grzegorczyk",
+                "1440"
+              ]
+            },
+            {
+              "first_name": "Henryk",
+              "last_name": "Lipski",
+              "placing": 5,
+              "weight_g": 1280,
+              "round_key": "T1",
+              "points": 5,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Henryk Lipski",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/130/photo-308753.png",
+              "cells": [
+                "5",
+                "Henryk Lipski",
+                "1280"
+              ]
+            },
+            {
+              "first_name": "Tomasz",
+              "last_name": "Mackiewicz",
+              "placing": 6,
+              "weight_g": 830,
+              "round_key": "T1",
+              "points": 6,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Tomasz Mackiewicz",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/130/photo-308753.png",
+              "cells": [
+                "6",
+                "Tomasz Mackiewicz",
+                "830"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "placing": 7,
+              "weight_g": 650,
+              "round_key": "T1",
+              "points": 7,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Jacek Dorant",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/130/photo-308753.png",
+              "cells": [
+                "7",
+                "Jacek Dorant",
+                "650"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Dorant",
+              "placing": 8,
+              "weight_g": 520,
+              "round_key": "T1",
+              "points": 8,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Andrzej Dorant",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/130/photo-308753.png",
+              "cells": [
+                "8",
+                "Andrzej Dorant",
+                "520"
+              ]
+            },
+            {
+              "first_name": "Radosław",
+              "last_name": "Jastrzębski",
+              "placing": 9,
+              "weight_g": 330,
+              "round_key": "T1",
+              "points": 9,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Radosław Jastrzębski",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/130/photo-308753.png",
+              "cells": [
+                "9",
+                "Radosław Jastrzębski",
+                "330"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "placing": 10,
+              "weight_g": 270,
+              "round_key": "T1",
+              "points": 10,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Sebastian Skwarski",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/130/photo-308753.png",
+              "cells": [
+                "10",
+                "Sebastian Skwarski",
+                "270"
+              ]
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Bieńczak",
+              "placing": 11,
+              "weight_g": 180,
+              "round_key": "T1",
+              "points": 11,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Kamil Bieńczak",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/130/photo-308753.png",
+              "cells": [
+                "11",
+                "Kamil Bieńczak",
+                "180"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "II tura",
+          "headers": [
+            "Miejsce w turze",
+            "Zawodnik",
+            "Waga [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "placing": 1,
+              "weight_g": 1810,
+              "round_key": "T2",
+              "points": 1,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Maciej Fabisiak",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/130/photo-308753.png",
+              "cells": [
+                "1",
+                "Maciej Fabisiak",
+                "1810"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "placing": 2.5,
+              "weight_g": 1220,
+              "round_key": "T2",
+              "points": 2.5,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Piotr Kozak",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/130/photo-308753.png",
+              "cells": [
+                "2,5",
+                "Piotr Kozak",
+                "1220"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Grzegorczyk",
+              "placing": 2.5,
+              "weight_g": 1220,
+              "round_key": "T2",
+              "points": 2.5,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Paweł Grzegorczyk",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/130/photo-308753.png",
+              "cells": [
+                "2,5",
+                "Paweł Grzegorczyk",
+                "1220"
+              ]
+            },
+            {
+              "first_name": "Radosław",
+              "last_name": "Jastrzębski",
+              "placing": 4,
+              "weight_g": 840,
+              "round_key": "T2",
+              "points": 4,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Radosław Jastrzębski",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/130/photo-308753.png",
+              "cells": [
+                "4",
+                "Radosław Jastrzębski",
+                "840"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Dorant",
+              "placing": 5.5,
+              "weight_g": 630,
+              "round_key": "T2",
+              "points": 5.5,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Andrzej Dorant",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/130/photo-308753.png",
+              "cells": [
+                "5,5",
+                "Andrzej Dorant",
+                "630"
+              ]
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Bieńczak",
+              "placing": 5.5,
+              "weight_g": 630,
+              "round_key": "T2",
+              "points": 5.5,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Kamil Bieńczak",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/130/photo-308753.png",
+              "cells": [
+                "5,5",
+                "Kamil Bieńczak",
+                "630"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "placing": 7,
+              "weight_g": 370,
+              "round_key": "T2",
+              "points": 7,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Jacek Dorant",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/130/photo-308753.png",
+              "cells": [
+                "7",
+                "Jacek Dorant",
+                "370"
+              ]
+            },
+            {
+              "first_name": "Henryk",
+              "last_name": "Lipski",
+              "placing": 8,
+              "weight_g": 350,
+              "round_key": "T2",
+              "points": 8,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Henryk Lipski",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/130/photo-308753.png",
+              "cells": [
+                "8",
+                "Henryk Lipski",
+                "350"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "placing": 9,
+              "weight_g": 250,
+              "round_key": "T2",
+              "points": 9,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Sebastian Skwarski",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/130/photo-308753.png",
+              "cells": [
+                "9",
+                "Sebastian Skwarski",
+                "250"
+              ]
+            },
+            {
+              "first_name": "Tomasz",
+              "last_name": "Mackiewicz",
+              "placing": 10,
+              "weight_g": 190,
+              "round_key": "T2",
+              "points": 10,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Tomasz Mackiewicz",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/130/photo-308753.png",
+              "cells": [
+                "10",
+                "Tomasz Mackiewicz",
+                "190"
+              ]
+            },
+            {
+              "first_name": "Michał",
+              "last_name": "Sulej",
+              "placing": 11,
+              "weight_g": 170,
+              "round_key": "T2",
+              "points": 11,
+              "point_label": "Punkty za miejsce",
+              "note": "",
+              "source": "Michał Sulej",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/130/photo-308753.png",
+              "cells": [
+                "11",
+                "Michał Sulej",
+                "170"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Klasyfikacja końcowa",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Miejsce w I turze",
+            "Miejsce w II turze",
+            "Suma punktów za miejsca",
+            "Waga z dwóch tur [g]"
+          ],
+          "rows": [
+            {
+              "first_name": "Maciej",
+              "last_name": "Fabisiak",
+              "placing": 1,
+              "weight_g": 4900,
+              "round_key": "overall",
+              "points": 2,
+              "point_label": "Suma punktów za miejsca",
+              "note": "",
+              "source": "Maciej Fabisiak",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/130/photo-308753.png",
+              "cells": [
+                "1",
+                "Maciej Fabisiak",
+                "1",
+                "1",
+                "2",
+                "4900"
+              ]
+            },
+            {
+              "first_name": "Piotr",
+              "last_name": "Kozak",
+              "placing": 2,
+              "weight_g": 2660,
+              "round_key": "overall",
+              "points": 6,
+              "point_label": "Suma punktów za miejsca",
+              "note": "",
+              "source": "Piotr Kozak",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/130/photo-308753.png",
+              "cells": [
+                "2",
+                "Piotr Kozak",
+                "3,5",
+                "2,5",
+                "6",
+                "2660"
+              ]
+            },
+            {
+              "first_name": "Paweł",
+              "last_name": "Grzegorczyk",
+              "placing": 2,
+              "weight_g": 2660,
+              "round_key": "overall",
+              "points": 6,
+              "point_label": "Suma punktów za miejsca",
+              "note": "",
+              "source": "Paweł Grzegorczyk",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/130/photo-308753.png",
+              "cells": [
+                "2",
+                "Paweł Grzegorczyk",
+                "3,5",
+                "2,5",
+                "6",
+                "2660"
+              ]
+            },
+            {
+              "first_name": "Michał",
+              "last_name": "Sulej",
+              "placing": 4,
+              "weight_g": 1990,
+              "round_key": "overall",
+              "points": 13,
+              "point_label": "Suma punktów za miejsca",
+              "note": "",
+              "source": "Michał Sulej",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/130/photo-308753.png",
+              "cells": [
+                "4",
+                "Michał Sulej",
+                "2",
+                "11",
+                "13",
+                "1990"
+              ]
+            },
+            {
+              "first_name": "Henryk",
+              "last_name": "Lipski",
+              "placing": 5,
+              "weight_g": 1630,
+              "round_key": "overall",
+              "points": 13,
+              "point_label": "Suma punktów za miejsca",
+              "note": "",
+              "source": "Henryk Lipski",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/130/photo-308753.png",
+              "cells": [
+                "5",
+                "Henryk Lipski",
+                "5",
+                "8",
+                "13",
+                "1630"
+              ]
+            },
+            {
+              "first_name": "Radosław",
+              "last_name": "Jastrzębski",
+              "placing": 6,
+              "weight_g": 1170,
+              "round_key": "overall",
+              "points": 13,
+              "point_label": "Suma punktów za miejsca",
+              "note": "",
+              "source": "Radosław Jastrzębski",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/130/photo-308753.png",
+              "cells": [
+                "6",
+                "Radosław Jastrzębski",
+                "9",
+                "4",
+                "13",
+                "1170"
+              ]
+            },
+            {
+              "first_name": "Andrzej",
+              "last_name": "Dorant",
+              "placing": 7,
+              "weight_g": 1150,
+              "round_key": "overall",
+              "points": 13.5,
+              "point_label": "Suma punktów za miejsca",
+              "note": "",
+              "source": "Andrzej Dorant",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/130/photo-308753.png",
+              "cells": [
+                "7",
+                "Andrzej Dorant",
+                "8",
+                "5,5",
+                "13,5",
+                "1150"
+              ]
+            },
+            {
+              "first_name": "Jacek",
+              "last_name": "Dorant",
+              "placing": 8,
+              "weight_g": 1020,
+              "round_key": "overall",
+              "points": 14,
+              "point_label": "Suma punktów za miejsca",
+              "note": "",
+              "source": "Jacek Dorant",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/130/photo-308753.png",
+              "cells": [
+                "8",
+                "Jacek Dorant",
+                "7",
+                "7",
+                "14",
+                "1020"
+              ]
+            },
+            {
+              "first_name": "Tomasz",
+              "last_name": "Mackiewicz",
+              "placing": 9,
+              "weight_g": 1020,
+              "round_key": "overall",
+              "points": 16,
+              "point_label": "Suma punktów za miejsca",
+              "note": "",
+              "source": "Tomasz Mackiewicz",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/130/photo-308753.png",
+              "cells": [
+                "9",
+                "Tomasz Mackiewicz",
+                "6",
+                "10",
+                "16",
+                "1020"
+              ]
+            },
+            {
+              "first_name": "Kamil",
+              "last_name": "Bieńczak",
+              "placing": 10,
+              "weight_g": 810,
+              "round_key": "overall",
+              "points": 16.5,
+              "point_label": "Suma punktów za miejsca",
+              "note": "",
+              "source": "Kamil Bieńczak",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/130/photo-308753.png",
+              "cells": [
+                "10",
+                "Kamil Bieńczak",
+                "11",
+                "5,5",
+                "16,5",
+                "810"
+              ]
+            },
+            {
+              "first_name": "Sebastian",
+              "last_name": "Skwarski",
+              "placing": 11,
+              "weight_g": 520,
+              "round_key": "overall",
+              "points": 19,
+              "point_label": "Suma punktów za miejsca",
+              "note": "",
+              "source": "Sebastian Skwarski",
+              "source_ref": "https://pzw7.ompzw.pl/photos/w800/newsphoto/130/photo-308753.png",
+              "cells": [
+                "11",
+                "Sebastian Skwarski",
+                "10",
+                "9",
+                "19",
+                "520"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
