@@ -343,8 +343,8 @@ main table:not(.compact-table) th{max-width:125px}
  .result-detail .result-memorial-summary .ranking-table{width:100%;table-layout:fixed;font-size:13px}
  .result-detail .result-memorial-summary .ranking-table :is(th,td){padding-inline:2px}
  .result-detail .result-memorial-summary th{font-size:10px;letter-spacing:0}
- .result-detail .result-memorial-summary th .column-label{width:auto;min-width:0;max-width:none;white-space:nowrap}
- .result-detail .result-memorial-summary th:nth-child(1){width:14%}
+ .result-detail .result-memorial-summary th .column-label{width:auto;min-width:0;max-width:none;white-space:normal}
+ .result-detail .result-memorial-summary th:nth-child(1){width:15%}
  .result-detail .result-memorial-summary th:nth-child(3){width:12%;text-align:center}
  .result-detail .result-memorial-summary th:nth-child(4){width:13%;text-align:center}
  .result-detail .result-memorial-summary th:nth-child(5){width:14%;text-align:right}
