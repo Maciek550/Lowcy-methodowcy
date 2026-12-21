@@ -1,5 +1,6 @@
 'use strict';
 const http=require('node:http');
+const {gzip}=require('node:zlib');
 const {DatabaseSync}=require('node:sqlite');
 const {randomBytes,randomInt,randomUUID,scryptSync,timingSafeEqual,createHash}=require('node:crypto');
 const fs=require('node:fs'),path=require('node:path');
@@ -761,13 +762,37 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
     return {year,discipline,rule,rounds,rows,archive};
   }
   const staticFiles={'/':['index.html','text/html; charset=utf-8'],'/app.js':['app.js','text/javascript; charset=utf-8'],'/style.css':['style.css','text/css; charset=utf-8'],'/pzw7-title-serif.woff2':['pzw7-title-serif.woff2','font/woff2'],'/pzw7-title-font-OFL.txt':['pzw7-title-font-OFL.txt','text/plain; charset=utf-8'],'/admin-players.js':['admin-players.js','text/javascript; charset=utf-8'],'/icon.svg':['icon.svg','image/svg+xml'],'/logo.avif':['logo.avif','image/avif'],'/favicon.ico':['logo.avif','image/avif'],'/manifest.webmanifest':['manifest.webmanifest','application/manifest+json; charset=utf-8'],'/pwa-192.png':['pwa-192.png','image/png'],'/pwa-512.png':['pwa-512.png','image/png'],'/pwa-maskable-512.png':['pwa-maskable-512.png','image/png'],'/sw.js':['sw.js','text/javascript; charset=utf-8'],'/pwa-install.js':['pwa-install.js','text/javascript; charset=utf-8']};
+  // These responses are public and identical with or without a session.
+  // Never compress account, admin, login or other private responses here.
+  const compressedPublicJSON=new Set(['/api/events','/api/results','/api/gp','/api/gp-seasons']);
+  const acceptsGzip=header=>String(header||'').split(',').some(entry=>{
+    const [encoding,...params]=entry.trim().toLowerCase().split(';');
+    if(encoding.trim()!=='gzip')return false;
+    const quality=params.find(x=>/^q\s*=/.test(x.trim()));
+    if(quality===undefined)return true;
+    const q=Number(quality.split('=')[1]);return q>0&&q<=1;
+  });
+  const reply=(req,res,status,headers,payload,publicText)=>{
+    const finish=(head,data)=>{if(res.destroyed)return;res.writeHead(status,head);res.end(data);};
+    if(!publicText)return finish(headers,payload);
+    headers.Vary='Accept-Encoding';
+    if(Buffer.byteLength(payload)<1024||!acceptsGzip(req.headers['accept-encoding']))return finish(headers,payload);
+    gzip(payload,(err,encoded)=>err||encoded.length>=Buffer.byteLength(payload)
+      ?finish(headers,payload):finish({...headers,'Content-Encoding':'gzip'},encoded));
+  };
   const handler=async(req,res)=>{
     res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','no-referrer');
     res.setHeader('X-Frame-Options','DENY');res.setHeader('Content-Security-Policy',"default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
-    const send=(status,value)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(value));};
+    let p;
+    const send=(status,value)=>reply(req,res,status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'},
+      JSON.stringify(value),status===200&&req.method==='GET'&&compressedPublicJSON.has(p));
     try{
-      const url=new URL(req.url,'http://localhost'),p=url.pathname,m=req.method;
-      if(m==='GET'&&staticFiles[p]){const [file,type]=staticFiles[p];res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-cache'});res.end(fs.readFileSync(path.join(__dirname,file)));return;}
+      const url=new URL(req.url,'http://localhost'),m=req.method;p=url.pathname;
+      if(m==='GET'&&Object.hasOwn(staticFiles,p)){
+        const [file,type]=staticFiles[p];
+        return reply(req,res,200,{'Content-Type':type,'Cache-Control':'no-cache'},fs.readFileSync(path.join(__dirname,file)),
+          /^(?:text\/|application\/manifest\+json|image\/svg\+xml)/.test(type));
+      }
       if(p==='/favicon.ico'){res.writeHead(204);res.end();return;}
       if(m==='GET'&&p==='/health')return send(200,{ok:true,version:VERSION,adminConfigured:!!adminHash,namedAdminsConfigured:!!namedAdminHash,archiveStatus,historicalStatus,historicalEventsStatus,merklerStatus,archiveNextStatus,marineStatus,gruntGPStatus,partialGPStatus,wieliszewStatus,modernArchiveStatus,zimniewiczStatus,approvedNamesStatus});
       const s=session(req);

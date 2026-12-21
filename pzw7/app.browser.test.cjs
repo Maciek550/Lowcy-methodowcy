@@ -12,6 +12,18 @@ const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
     const base='http://127.0.0.1:'+app.server.address().port;
     const get=async(url,cookie)=>{const r=await fetch(base+url,{headers:cookie?{cookie}:{}});return {status:r.status,body:await r.json(),cookie:r.headers.get('set-cookie')}};
     const post=async(url,b,cookie)=>{const r=await fetch(base+url,{method:'POST',headers:{'content-type':'application/json',...(cookie?{cookie}:{})},body:JSON.stringify(b)});return {status:r.status,body:await r.json(),cookie:r.headers.get('set-cookie')}};
+    for(const ep of ['/app.js','/api/events']){
+      const [plain,gzip]=await Promise.all([
+        fetch(base+ep,{headers:{'accept-encoding':'gzip;q=0'}}),
+        fetch(base+ep,{headers:{'accept-encoding':'gzip'}})
+      ]);
+      assert.equal(plain.headers.get('content-encoding'),null);
+      assert.equal(gzip.headers.get('content-encoding'),'gzip');
+      assert.equal(gzip.headers.get('vary'),'Accept-Encoding');
+      assert.equal(await gzip.text(),await plain.text());
+    }
+    const sessionPlain=await fetch(base+'/api/session',{headers:{'accept-encoding':'gzip'}});
+    assert.equal(sessionPlain.headers.get('content-encoding'),null);
     assert.equal((await get('/health')).body.version,VERSION);
     assert.equal((await get('/api/admin/players')).status,403);
     assert.equal((await post('/api/admin/players',{first_name:'X',last_name:'Y'})).status,403);
