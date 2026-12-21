@@ -195,7 +195,26 @@ assert.deepEqual(float2010.sections[0].headers.slice(2,10).filter((_,i)=>i%2===0
 assert.deepEqual(float2010.rows.map(r=>[r.placing,r.weight_g,r.historical_points]),[[18,4380,49]]);
 
 
-for(const e of source.events){const v=await get('/api/results?event='+e.id);if(e.id.includes('-national-'))assert.equal(v.event.scope,'national',e.id);if(e.open_sections){assert.deepEqual(v.sections.slice(0,e.open_sections.length),e.open_sections);v.sections=v.sections.slice(e.open_sections.length);if(!e.sections.length)assert.deepEqual(v.rows,[]);}if(e.supplemental_sections){assert.deepEqual(v.sections.slice(-e.supplemental_sections.length),e.supplemental_sections);v.sections=v.sections.slice(0,-e.supplemental_sections.length);}assert.equal(v.sections.length,e.sections.length);for(let i=0;i<e.sections.length;i++){assert.deepEqual(v.sections[i].headers,e.sections[i].headers);assert.deepEqual(v.sections[i].rows.map(x=>x.cells),sectionsWithConfirmedNames(e)[i].rows.map(x=>x.cells));assert(v.sections[i].rows.every(x=>x.player_id&&Object.hasOwn(x,'placing')));}}
+for(const e of source.events){
+ const v=await get('/api/results?event='+e.id);
+ if(e.id.includes('-national-'))assert.equal(v.event.scope,'national',e.id);
+ // The new presentation-only Memorial sections are checked independently below.
+ if(e.id==='archive-2023-05-27-miodunski-memorial-kujanka'){
+  assert.deepEqual(v.rows.map(r=>[r.round_key,r.placing,r.source_name]),[['overall',1,'Jacek Dorant']]);
+  continue;
+ }
+ v.sections=v.sections.filter(x=>x.label!=='Memoriał Michejasza Kujanka – klasyfikacja po dwóch turach');
+ const openSections=e.id==='archive-2025-05-24-miodunski-mk'?e.open_sections.filter(x=>!x.label.startsWith('Memoriał Michejasza Kujanka – podium')):e.open_sections;
+ if(openSections){assert.deepEqual(v.sections.slice(0,openSections.length),openSections);v.sections=v.sections.slice(openSections.length);if(!e.sections.length)assert.deepEqual(v.rows,[]);}
+ if(e.supplemental_sections){assert.deepEqual(v.sections.slice(-e.supplemental_sections.length),e.supplemental_sections);v.sections=v.sections.slice(0,-e.supplemental_sections.length);}
+ assert.equal(v.sections.length,e.sections.length,e.id);
+ for(let i=0;i<e.sections.length;i++){
+  assert.deepEqual(v.sections[i].headers,e.sections[i].headers);
+  assert.deepEqual(v.sections[i].rows.map(x=>x.cells),sectionsWithConfirmedNames(e)[i].rows.map(x=>x.cells));
+  assert(v.sections[i].rows.every(x=>x.player_id&&Object.hasOwn(x,'placing')));
+ }
+}
+
 for(const [id,player,expected] of [
  ['archive-2015-10-09-national-mucha-mp-seniorzy','Jakub Ludwiniak',[['overall',136,3120],['T1',111,1800],['T2',118,600],['T3',131,720]]],
  ['archive-2017-08-25-national-mucha-mp-seniorzy','Jakub Ludwiniak',[['overall',134,3500],['T1',127,1380],['T2',132,620],['T3',98,1500]]],
@@ -426,7 +445,7 @@ const wda24Club=await get('/api/results?event=archive-2024-11-08-okreg-mucha');
 assert.equal(wda24Club.rows.length,21);
 assert.deepEqual(wda24Club.sections[1].rows.map(r=>r.cells.slice(0,3)),[['1','Robert Mularczyk','1'],['2','Jakub Ludwiniak','3'],['3','Uladzimir Leuchyk','6']]);
 const miodClub25=await get('/api/results?event=archive-2025-05-24-miodunski-mk');
-assert.deepEqual(miodClub25.sections.map(x=>x.rows.length),[3,10,10,10,10]);
+assert.deepEqual(miodClub25.sections.map(x=>x.rows.length),[10,10,10,10,10]);
 assert.deepEqual(miodClub25.rows.filter(r=>r.first_name==='Maciej'&&r.last_name==='Fabisiak').map(r=>[r.round_key,r.placing,r.weight_g]),[['overall',1,22180],['T1',1,8580],['T2',2,6920],['T3',2,6680]]);
 const aprilOpen24=await get('/api/results?event=archive-2024-04-07-kanal-zeranski-gpx-open');
 assert.deepEqual(aprilOpen24.sections.map(x=>x.rows.length),[10,6]);
@@ -439,8 +458,29 @@ assert.deepEqual(aprilFeeder25.sections.map(x=>x.rows.length),[11,11,11]);
 assert.deepEqual(aprilFeeder25.sections[2].rows.slice(0,4).map(r=>r.placing),[1,2,2,4]);
 assert.deepEqual(aprilFeeder25.rows.filter(x=>x.round_key==='T1'&&x.placing===3.5).map(x=>x.last_name),['Grzegorczyk','Kozak']);
 const fullMiod24=await get('/api/results?event=archive-2024-05-25-miodunski-mk');
-assert.deepEqual(fullMiod24.sections.map(x=>x.rows.length),[10,10,10,10]);
+assert.deepEqual(fullMiod24.sections.map(x=>x.rows.length),[10,10,10,10,10]);
 assert.deepEqual(fullMiod24.rows.filter(r=>r.first_name==='Maciej'&&r.last_name==='Fabisiak').map(r=>[r.round_key,r.placing,r.weight_g]),[['overall',1,17970],['T1',5,3850],['T2',1,6980],['T3',1,7140]]);
+const memorialLabel='Memoriał Michejasza Kujanka – klasyfikacja po dwóch turach';
+const memorialCases=[
+ ['archive-2022-06-18-grunwaldzki',15,[['1','Maciej Fabisiak','2','1','3','11645'],['2','Jacek Dorant','3','5','8','9610'],['3','Henryk Lipski','4','4','8','9580']]],
+ ['archive-2023-05-27-miodunski-memorial-kujanka',11,[['1','Jacek Dorant','1','5','6','16290'],['2','Andrzej Dorant','4','2','6','16140'],['3','Maciej Fabisiak','3','3','6','15760']]],
+ ['archive-2024-05-25-miodunski-mk',10,[['1','Artur Kaliszewski','1','2','3','10970'],['2','Maciej Fabisiak','5','1','6','10830'],['3','Andrzej Dorant','2','5','7','8100']]],
+ ['archive-2025-05-24-miodunski-mk',10,[['1','Maciej Fabisiak','1','2','3','15500'],['2','Jacek Dorant','3','1','4','14910'],['3','Henryk Lipski','2','4','6','11870']]],
+];
+for(const [id,count,podium] of memorialCases){
+ const card=await get('/api/results?event='+id),t=card.sections.at(-1);
+ assert.equal(t.label,memorialLabel,id);
+ assert.equal(t.rows.length,count,id);
+ assert.deepEqual(t.rows.slice(0,3).map(x=>x.cells),podium,id);
+ const rounds=card.sections.filter(x=>/^(?:I{1,2} tura|Tura [12])$/.test(x.label));
+ assert.equal(rounds.length,2,id);
+ const lookup=rounds.map(s=>new Map(s.rows.map(r=>[r.player_id,{weight:Number(r.cells[s.headers.indexOf('Waga [g]')]),place:r.placing}])));
+ for(const {cells,player_id} of t.rows){
+  const [a,b]=lookup.map(m=>m.get(player_id));
+  assert.deepEqual(cells.slice(2).map(Number),[a.place,b.place,a.place+b.place,a.weight+b.weight],id);
+ }
+ if(id.includes('memorial-kujanka'))assert(!card.sections.some(s=>s.label==='III tura'),id);
+}
 const aprilLasomin25=await get('/api/results?event=archive-2025-04-26-lasomin-method-gpx');
 assert.deepEqual(aprilLasomin25.sections.map(x=>x.rows.length),[26,26,20,20,20]);
 assert(!aprilLasomin25.rows.some(r=>r.first_name==='Robert'&&r.last_name==='Fabisiak'));
@@ -942,6 +982,13 @@ const iceDsq=iceBrajnikiMO.rows.find(r=>r.last_name==='Łuzdowski'&&r.round_key=
 assert.equal(iceDsq.placing,null);assert.equal(iceDsq.weight_g,null);assert.equal(iceDsq.historical_points,40);
 for(const c of source.classifications){const v=await get('/api/gp?year='+c.year+'&discipline='+encodeURIComponent(c.discipline)),t=v.archive.find(x=>x.id===c.id);assert(t,c.id);assert.deepEqual(t.rows.map(x=>x.cells),c.rows.map(x=>x.cells));assert(t.rows.every(x=>Object.hasOwn(x,'placing')));}
 browser=await chromium.launch();const page=await browser.newPage({viewport:{width:390,height:844}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
+for(const [id,count,podium] of memorialCases){
+ await page.goto(base+'/?wyniki='+id);
+ const section=page.locator('.result-section').filter({has:page.getByRole('heading',{name:memorialLabel,exact:true})});
+ await section.waitFor();
+ assert.equal(await section.locator('tbody tr').count(),count,id);
+ assert((await section.locator('tbody tr').first().textContent()).includes(podium[0][1]),id);
+}
 const rangeYear=new Intl.DateTimeFormat('pl-PL',{timeZone:'Europe/Warsaw',year:'numeric'}).format(new Date());
 for(const [id,links] of [
  ['archive-2026-04-25-kobialka-okreg-splawik',[['Wyniki I tury (PDF)','komunikat-nr-4.pdf'],['Komunikat o przełożeniu II tury (PDF)','komunikat-nr-5.pdf']]],

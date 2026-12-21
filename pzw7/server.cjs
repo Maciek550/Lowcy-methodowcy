@@ -11,6 +11,44 @@ const archiveNext=require('./archive-next.cjs');
 const VERSION='PZW7 0.1.38';
 const eventScopes=new Set(['club','district','national','international']);
 const tamarack=require('./archive-international.json').events.find(e=>e.id==='archive-2025-02-15-international-podlodowe-tamarack');
+// These side classifications use the same competitors as the first two
+// championship rounds. They do not add starts, change the finals or award GPx.
+const memorialCards=new Map([
+  ['archive-2022-06-18-grunwaldzki',{size:15,winner:'Maciej Fabisiak',url:'https://pzw7.ompzw.pl/artykul/18-19-06-2022-kanal-grunwaldzki-splawikowe-mistrzostwa-kola-7',photos:['articlephoto/49/photo-253307.jpg','articlephoto/49/photo-253305.jpg']}],
+  ['archive-2023-05-27-miodunski-memorial-kujanka',{size:11,winner:'Jacek Dorant',url:'https://pzw7.ompzw.pl/news/mistrzostwa-kola-nr-7-w-splawiku-27-28-maja-kanal-miodunski',roundsId:'archive-2023-05-27-miodunski-splawik-mk',photos:['newsphoto/103/photo-268424.jpg']}],
+  ['archive-2024-05-25-miodunski-mk',{size:10,winner:'Artur Kaliszewski',url:'https://pzw7.ompzw.pl/news/splawikowe-mistrzostwa-kola-nr-7-kanal-miodunski',photos:['newsphoto/119/photo-291569.jpg','newsphoto/119/photo-291570.jpg']}],
+  ['archive-2025-05-24-miodunski-mk',{size:10,winner:'Maciej Fabisiak',url:'https://pzw7.ompzw.pl/news/mistrzostwa-kola-w-splawiku',photos:['newsphoto/133/photo-314328.jpg']}],
+]);
+function memorialTable(first,second,{size,winner}){
+  if(first?.rows.length!==size||second?.rows.length!==size)return null;
+  const weightIndex=t=>t.headers.indexOf('Waga [g]');
+  function read(t){
+    const weight=weightIndex(t);
+    if(weight<0)return null;
+    const rows=new Map();
+    for(const r of t.rows){
+      const name=(r.display_cells||r.cells)[1],grams=String(r.cells[weight]??'');
+      if(!r.player_id||!name||rows.has(r.player_id)||!Number.isFinite(r.placing)||r.placing<1||!/^\d+$/.test(grams))return null;
+      rows.set(r.player_id,{name,place:r.placing,grams:Number(grams)});
+    }
+    return rows;
+  }
+  const a=read(first),b=read(second);if(!a||!b)return null;
+  const standings=[];
+  for(const [id,x] of a){
+    const y=b.get(id);if(!y||x.name!==y.name)return null;
+    standings.push({id,name:x.name,first:x.place,second:y.place,points:x.place+y.place,grams:x.grams+y.grams});
+  }
+  standings.sort((a,b)=>a.points-b.points||b.grams-a.grams||a.name.localeCompare(b.name,'pl'));
+  if(standings[0].name!==winner)return null;
+  let placing=0;
+  const rows=standings.map((s,i)=>{
+    const prev=standings[i-1];
+    if(!prev||prev.points!==s.points||prev.grams!==s.grams)placing=i+1;
+    return {player_id:s.id,placing,cells:[String(placing),s.name,String(s.first),String(s.second),String(s.points),String(s.grams)]};
+  });
+  return {label:'Memoriał Michejasza Kujanka – klasyfikacja po dwóch turach',headers:['Miejsce','Zawodnik','I tura','II tura','Suma pkt','Waga [g]'],rows};
+}
 function inferScope(e){
   const id=String(e.id||''),title=String(e.title||'');
   if(/(?:^|[-_])international(?:[-_]|$)/i.test(id))return 'international';
@@ -520,6 +558,27 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
     if(id==='archive-2023-04-02-zeranski-splawik-gpx-k7-k6'&&e.source_url==='https://pzw7.ompzw.pl/news/2023-04-02-splawikowe-grand-prix-kanal-zeranski'){result.fit_result_tables=true;result.club7_rows=sections.map(section=>section.rows.flatMap((row,i)=>row.cells[2]==='7'?[i]:[]));result.evidence=[{label:'Relacja Koła nr 7',url:e.source_url},{label:'Protokół obu kół',url:'https://pzw7.ompzw.pl/photos/w800/newsphoto/98/photo-261408.jpg'},{label:'Protokół Koła nr 7',url:'https://pzw7.ompzw.pl/photos/w800/newsphoto/98/photo-261407.jpg'}];}
     if(id==='archive-2023-05-27-miodunski-splawik-mk'&&e.source_url==='https://pzw7.ompzw.pl/news/mistrzostwa-kola-nr-7-w-splawiku-27-28-maja-kanal-miodunski'){result.fit_result_tables=true;result.evidence=[{label:'Relacja Koła nr 7',url:e.source_url},{label:'Protokół trzech tur i finału',url:'https://pzw7.ompzw.pl/photos/w800/newsphoto/103/photo-268424.jpg'}];}
     if(["archive-2018-06-01-san-mucha-mk-k7","archive-2023-10-15-lupawa-mucha-gpx-k7","archive-2023-05-27-miodunski-memorial-kujanka"].includes(id)){result.fit_result_tables=true;result.evidence=[{label:'Relacja Koła nr 7',url:e.source_url}];}
+    const memorial=memorialCards.get(id);
+    if(memorial&&e.source_url===memorial.url){
+      const roundSections=memorial.roundsId?historicalEvents.sections(db,memorial.roundsId):linkedSections;
+      const first=roundSections.find(t=>t.label==='I tura'||t.label==='Tura 1');
+      const second=roundSections.find(t=>t.label==='II tura'||t.label==='Tura 2');
+      const table=memorialTable(first,second,memorial);
+      if(table){
+        result.evidence=[{label:'Relacja Koła nr 7',url:memorial.url},...memorial.photos.map((p,i)=>({
+          label:memorial.photos.length===1?'Protokół z wynikami tur':i===0?'Protokół I tury':'Protokół II tury',
+          url:'https://pzw7.ompzw.pl/photos/w800/'+p,
+        }))];
+        const description='Klasyfikacja memoriału odtworzona z I i II tury: najpierw suma miejsc, przy remisie decyduje większa łączna waga.';
+        if(memorial.roundsId){
+          result.event.notes=description;
+          result.sections=[first,second,table];
+        }else{
+          result.event.notes=[result.event.notes,description].filter(Boolean).join(' ');
+          result.sections=[...sections.filter(t=>!t.label.startsWith('Memoriał Michejasza Kujanka – podium')),table];
+        }
+      }
+    }
     if(id==='archive-2016-09-03-plock-puchar'){
       const source=[["1","115","BŁAŻEJEWSKI Paweł","4","3670"],["2","7","FABISIAK Maciej","5","3050"],["3","14","SUŁEK Mariusz","9","1380"],["4","7","ZIMIEWICZ Piotr","8","1250"],["5","115","KĄKOL Maciej","16","770"],["6","7","WILK Paweł","6","530"],["7","115","MACKIEWICZ Tomasz","13","510"],["8","7","CZARNOCKI Marcin","14","360"],["9","115","JASTRZĘBSKI Henryk","7","340"],["10","114","PIASECKI Mirosław","12","290"],["11","7","KOMAR Marek","15","200"],["12","114","SKIERA Dawid","10","120"],["13","114","OLECKI Dorian","11","110"]];
       const full=source.map(([place,club,name,station,weight])=>{
