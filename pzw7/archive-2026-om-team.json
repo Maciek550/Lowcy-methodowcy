@@ -1,6 +1,252 @@
 {
   "events": [
     {
+      "id": "archive-2025-06-14-okreg-spinning-wyszogrod",
+      "event_date": "2025-06-14",
+      "title": "Indywidualne Mistrzostwa Okręgu Mazowieckiego w spinningu z brzegu",
+      "discipline": "Spinning",
+      "venue": "Wisła – Wyszogród (Przystań Januszew)",
+      "gp": false,
+      "source_url": "https://xtramarlin.pl/wyniki/pdf/wyniki_cycle251.pdf",
+      "note": "Trzech reprezentantów Koła nr 7. Data i łowisko: komunikat Okręgu https://ompzw.pl/files/filesfile/1/file-8475.pdf. Tura 1, sektor A: https://xtramarlin.pl/wyniki/pdf/wyniki525.pdf. Tura 2, sektor B: https://xtramarlin.pl/wyniki/pdf/wyniki528.pdf. Miejsca i remisy zachowano zgodnie z protokołami; L.p. nie jest zajętym miejscem. NK Jana Frąckiewicza w obu turach zapisano zgodnie z protokołami.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – reprezentanci Koła 7",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Punkty za ryby",
+            "Tura 1: pkt sektorowe",
+            "Tura 2: pkt sektorowe",
+            "Suma punktów sektorowych"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel Sobczak",
+              "round_key": "overall",
+              "placing": 17,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "17",
+                "Daniel Sobczak",
+                "0",
+                "24",
+                "23",
+                "47"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam Dąbrowski",
+              "round_key": "overall",
+              "placing": 17,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "17",
+                "Adam Dąbrowski",
+                "0",
+                "24",
+                "23",
+                "47"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Jan Frąckiewicz",
+              "round_key": "overall",
+              "placing": 44,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "44",
+                "Jan Frąckiewicz",
+                "0",
+                "25",
+                "24",
+                "49"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 – sektor A",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Sektor",
+            "Numer startowy",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Punkty karne",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel Sobczak",
+              "round_key": "T1",
+              "placing": 5,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "Protokół: https://xtramarlin.pl/wyniki/pdf/wyniki525.pdf",
+              "cells": [
+                "5",
+                "Daniel Sobczak",
+                "A",
+                "20",
+                "0",
+                "—",
+                "0",
+                "0",
+                "24"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam Dąbrowski",
+              "round_key": "T1",
+              "placing": 5,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "Protokół: https://xtramarlin.pl/wyniki/pdf/wyniki525.pdf",
+              "cells": [
+                "5",
+                "Adam Dąbrowski",
+                "A",
+                "11",
+                "0",
+                "—",
+                "0",
+                "0",
+                "24"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Jan Frąckiewicz",
+              "round_key": "T1",
+              "placing": 24,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "Protokół: https://xtramarlin.pl/wyniki/pdf/wyniki525.pdf (status NK w kolumnie punktów; miejsce i punkty sektorowe przepisano z protokołu).",
+              "cells": [
+                "24",
+                "Jan Frąckiewicz",
+                "A",
+                "5",
+                "NK",
+                "—",
+                "NK",
+                "0",
+                "25"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 – sektor B",
+          "headers": [
+            "Miejsce w sektorze",
+            "Zawodnik",
+            "Sektor",
+            "Numer startowy",
+            "Ryby [szt.]",
+            "Najdłuższa ryba [cm]",
+            "Punkty za ryby",
+            "Punkty karne",
+            "Pkt sektorowe"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "Daniel Sobczak",
+              "round_key": "T2",
+              "placing": 5,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "Protokół: https://xtramarlin.pl/wyniki/pdf/wyniki528.pdf",
+              "cells": [
+                "5",
+                "Daniel Sobczak",
+                "B",
+                "20",
+                "0",
+                "—",
+                "0",
+                "0",
+                "23"
+              ]
+            },
+            {
+              "first_name": "Adam",
+              "last_name": "Dąbrowski",
+              "source": "Adam Dąbrowski",
+              "round_key": "T2",
+              "placing": 5,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "Protokół: https://xtramarlin.pl/wyniki/pdf/wyniki528.pdf",
+              "cells": [
+                "5",
+                "Adam Dąbrowski",
+                "B",
+                "11",
+                "0",
+                "—",
+                "0",
+                "0",
+                "23"
+              ]
+            },
+            {
+              "first_name": "Jan",
+              "last_name": "Frąckiewicz",
+              "source": "Jan Frąckiewicz",
+              "round_key": "T2",
+              "placing": 21,
+              "weight_g": null,
+              "points": 0,
+              "point_label": "Punkty za ryby",
+              "note": "Protokół: https://xtramarlin.pl/wyniki/pdf/wyniki528.pdf (status NK w kolumnie punktów; miejsce i punkty sektorowe przepisano z protokołu).",
+              "cells": [
+                "21",
+                "Jan Frąckiewicz",
+                "B",
+                "5",
+                "NK",
+                "—",
+                "NK",
+                "0",
+                "24"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "archive-2018-09-22-warszawa-okreg-spinning-gpx",
       "event_date": "2018-09-22",
       "title": "I Spinningowe GP Okręgu Mazowieckiego – Warszawa (22.09.2018)",
