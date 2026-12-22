@@ -1865,7 +1865,25 @@ function legacyCatchSourceProjection(e){
  return null;
 }
 const spin2019Final=require('./archive-2019-okreg-spinning-season-final.json');
+const serock20Id='archive-2020-10-10-national-serockowe-lowy';
+function withXtraMarlinSerock20(serock20Base){
+ // XtraMarlin's published 2020 final, p. 2: add the two confirmed profiles
+ // in the same team. Jan Frąckiewicz appears for two crews; do not link either.
+ const serock20Report='https://xtramarlin.pl/wyniki/pdf/wyniki67.pdf';
+ const serock20Section=serock20Base.sections[0];
+ const serock20Entries=[['Piotr','Nowakowski','Jacek Dorant'],['Jacek','Dorant','Piotr Nowakowski']].map(([first_name,last_name,partner])=>({
+  first_name,last_name,source:last_name.toLocaleUpperCase('pl')+' '+first_name.toLocaleUpperCase('pl'),round_key:'overall',placing:54,weight_g:null,points:55,
+  point_label:'Punkty za ryby',source_ref:serock20Report,note:'Wspólny wynik teamu Niezniszczalni, nie sumować podwójnie.',
+  cells:['54','NIEZNISZCZALNI',first_name+' '+last_name,partner,'25','55','1','54,3','0']
+ }));
+ const serock20Rows=[...serock20Section.rows,...serock20Entries].sort((a,b)=>a.placing-b.placing);
+ return {...serock20Base,verifiedResultSourceRefs:true,
+  note:serock20Base.note+' Uzupełnienie teamu Niezniszczalni: '+serock20Report+'.',
+  sections:[{...serock20Section,rows:serock20Rows}]};
+}
+
 function expectedArchiveEvent(e){
+ if(e.id===serock20Id)return withXtraMarlinSerock20(e);
  if(e.id==='archive-2016-05-21-serock-mk')return {...e,supplemental_sections:[...(e.supplemental_sections??[]),require('./archive-2016-serock-signed.json')]};
  if(spin2019Final[e.id])return {...e,...spin2019Final[e.id]};
  if(verifiedNationalTeamCatchCounts[e.id])return withVerifiedNationalTeamCatchCount(e);
@@ -2402,6 +2420,8 @@ function apply2022to2025(db,store){
  for(const e of a.events.filter(e=>verifiedNationalTeamCatchCounts[e.id]))applyGuardedFinalCounts(db,e,withVerifiedNationalTeamCatchCount(e));
  const archivedFeederStatus=verifiedArchivedFeederCompletions.map(x=>({id:x.id,status:completeMarineProtocol(db,store,a.events.find(e=>e.id===x.id),x,x.sections.reduce((sum,s)=>sum+s.rows.length,0))}));
  const nationalMethodFeeder26Status=nationalMethodFeeder26Completions.map(x=>({id:x.id,status:completeMarineProtocol(db,store,a.events.find(e=>e.id===x.id),x,x.sections.reduce((sum,s)=>sum+s.rows.length,0))}));
+ const serock20Base=a.events.find(e=>e.id===serock20Id);
+ completeMarineProtocol(db,store,serock20Base,withXtraMarlinSerock20(serock20Base),9,'-verified-niezniszczalni-v1');
  const serock21Base=a.events.find(e=>e.id===serock21Full.id);
  const serock21FullStatus=completeMarineProtocol(db,store,serock21Base,serock21Full,54);
  if(serock21FullStatus==='installed')roundPlaces.push({id:serock21Full.id,status:applyVerifiedRoundPlaces(db,{...serock21Base,...serock21Full})});
