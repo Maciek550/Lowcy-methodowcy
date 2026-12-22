@@ -26,11 +26,24 @@ jobs:
           const dates=fs.readdirSync(base).filter(x=>/^\d{8}-\d{6}$/.test(x)).sort();
           const selected=[...new Set([dates[0],dates[Math.floor(dates.length/2)],dates.at(-1)])];
           const out={total:dates.length,samples:[]};
+          async function main(){
           for(const name of selected){
            const p=path.join(base,name,'backup.tar.gz');
            const check=cp.spawnSync('tar',['-tzf',p],{encoding:'utf8',timeout:45000,maxBuffer:16000000});
            if(check.status!==0){out.samples.push({date:name.slice(0,8),error:true});continue}
            const entries=check.stdout.split('\n').filter(Boolean);
+           const member=entries.find(x=>path.posix.basename(x)==='application.tar.gz');
+           if(!member){out.samples.push({date:name.slice(0,8),error:true});continue}
+           const first=cp.spawn('tar',['-xOzf',p,member],{stdio:['ignore','pipe','ignore']});
+           const second=cp.spawn('tar',['-tzf','-'],{stdio:['pipe','pipe','ignore']});
+           second.stdin.on('error',()=>{});
+           first.stdout.pipe(second.stdin);
+           const close=x=>new Promise((resolve,reject)=>{x.on('error',reject);x.on('close',resolve)});
+           const chunks=[];second.stdout.on('data',x=>chunks.push(x));
+           const st=await Promise.all([close(first),close(second)]);
+           if(st.some(x=>x!==0)){out.samples.push({date:name.slice(0,8),innerError:true});continue}
+           const inside=Buffer.concat(chunks).toString('utf8').split('\n').filter(Boolean);
+           entries.push(...inside);
            const images=entries.filter(x=>/\.(?:png|jpe?g|gif|webp|avif|bmp|heic|tiff?|svg)$/i.test(x));
            const docs=entries.filter(x=>/\.(?:pdf|zip|tgz|tar|7z|rar|tar\.gz)$/i.test(x));
            const names=images.map(x=>path.posix.basename(x));
@@ -41,6 +54,8 @@ jobs:
           const enc=crypto.createCipheriv('aes-256-gcm',key,nonce);
           const packed=Buffer.concat([enc.update(zlib.gzipSync(JSON.stringify(out))),enc.final()]);
           process.stdout.write(Buffer.concat([Buffer.from('SMALL2A1'),wrapped,nonce,packed,enc.getAuthTag()]));
+          }
+          main().catch(()=>{process.exitCode=1;});
           SCAN
           test "$(head -c 8 inventory.bin)" = SMALL2A1
       - name: Preserve encrypted inventory
