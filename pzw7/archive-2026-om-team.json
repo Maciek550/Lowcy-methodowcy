@@ -1,6 +1,294 @@
 {
   "events": [
     {
+      "id": "archive-2024-11-23-okreg-spinning-puchar-prezesa-legionowo",
+      "event_date": "2024-11-23",
+      "title": "Puchar Prezesa Koła nr 13 Legionowo – spinning teamowy",
+      "discipline": "Spinning teamowy",
+      "venue": "",
+      "gp": false,
+      "source_url": "https://xtramarlin.pl/wyniki/pdf/wyniki468.pdf",
+      "note": "Start gościnny u Koła nr 13 Legionowo, bez punktów GPx Koła nr 7. Łowisko nieopisane w dostępnym protokole. Nazwa drużyny i pole składu podają różne imiona partnera, dlatego wynik powiązano tylko z Danielem Sobczakiem.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – wynik Daniela Sobczaka",
+          "headers": [
+            "Miejsce",
+            "Zawodnik",
+            "Nr startowy",
+            "Ryby [szt.]",
+            "Najdłuższa [cm]",
+            "Punkty za ryby",
+            "Pkt sektorowe",
+            "Punkty karne"
+          ],
+          "rows": [
+            {
+              "first_name": "Daniel",
+              "last_name": "Sobczak",
+              "source": "SOBCZAK DANIEL",
+              "round_key": "overall",
+              "placing": 5,
+              "weight_g": null,
+              "points": 4820,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "5",
+                "Daniel Sobczak",
+                "13",
+                "2",
+                "51,2",
+                "4820",
+                "5",
+                "0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2025-08-30-national-mamry-cup",
+      "event_date": "2025-08-30",
+      "title": "Mamry Cup 2025 – Puchar Króla (30–31.08.2025)",
+      "discipline": "Spinning teamowy",
+      "venue": "",
+      "gp": false,
+      "source_url": "https://xtramarlin.pl/wyniki/pdf/wyniki_cycle265.pdf",
+      "note": "Dwa dni: szczupak i okoń. Protokół podaje miejsca, liczbę i długość ryb; pola punktów wynoszą 0 także u drużyn z połowem, dlatego nie użyto ich do przeliczenia klasyfikacji. Wspólny wynik teamu, nie sumować podwójnie. Tury: https://xtramarlin.pl/wyniki/pdf/wyniki553.pdf i https://xtramarlin.pl/wyniki/pdf/wyniki554.pdf. Dokładne łowisko nieopisane w dostępnych protokołach.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – wynik Artura Woźniaka",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Ryby [szt.]",
+            "Najdłuższa [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Artur",
+              "last_name": "Woźniak",
+              "source": "Woźniak Artur",
+              "round_key": "overall",
+              "placing": 12,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "12",
+                "Art&Wilqu Team",
+                "Artur Woźniak",
+                "Wojciech Wilk",
+                "3",
+                "78,2"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 (30.08.2025) – dzień szczupaka",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Ryby [szt.]",
+            "Najdłuższa [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Artur",
+              "last_name": "Woźniak",
+              "source": "Woźniak Artur",
+              "round_key": "T1",
+              "placing": 9,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "9",
+                "Art&Wilqu Team",
+                "Artur Woźniak",
+                "Wojciech Wilk",
+                "1",
+                "78,2"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 (31.08.2025) – dzień okonia",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Ryby [szt.]",
+            "Najdłuższa [cm]"
+          ],
+          "rows": [
+            {
+              "first_name": "Artur",
+              "last_name": "Woźniak",
+              "source": "Woźniak Artur",
+              "round_key": "T2",
+              "placing": 15,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "15",
+                "Art&Wilqu Team",
+                "Artur Woźniak",
+                "Wojciech Wilk",
+                "2",
+                "25,2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2022-06-18-national-spinning-mls-ilawa",
+      "event_date": "2022-06-18",
+      "title": "MLS – Puchar Przewodniczącego Rady Miejskiej w Iławie (18–19.06.2022)",
+      "discipline": "Spinning teamowy",
+      "venue": "Jeziorak – Sarnówek",
+      "gp": false,
+      "source_url": "https://xtramarlin.pl/v2/cycle/46",
+      "note": "Otwarte zawody ligowe MLS. Wynik teamu Różowe Gumofilce przypisano tylko do profilu Tomasza Kosińskiego. Łowisko z komunikatu organizatora: https://www.mlsfishing.pl/files/ilawa.pdf. Tury: https://xtramarlin.pl/v2/competition/148 i https://xtramarlin.pl/v2/competition/149.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – wynik Tomasza Kosińskiego",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Nr startowy",
+            "Ryby [szt.]",
+            "Najdłuższa [cm]",
+            "Punkty za ryby",
+            "Pkt sektorowe",
+            "Punkty karne"
+          ],
+          "rows": [
+            {
+              "first_name": "Tomasz",
+              "last_name": "Kosiński",
+              "source": "KOSIŃSKI TOMASZ",
+              "round_key": "overall",
+              "placing": 10,
+              "weight_g": null,
+              "points": 11746,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "10",
+                "Różowe Gumofilce",
+                "Tomasz Kosiński",
+                "Maciej Supiński",
+                "16",
+                "15",
+                "50,2",
+                "11746",
+                "23",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 (18.06.2022)",
+          "headers": [
+            "Miejsce w turze",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Nr startowy",
+            "Ryby [szt.]",
+            "Najdłuższa [cm]",
+            "Punkty za ryby",
+            "Pkt sektorowe",
+            "Punkty karne"
+          ],
+          "rows": [
+            {
+              "first_name": "Tomasz",
+              "last_name": "Kosiński",
+              "source": "KOSIŃSKI TOMASZ",
+              "round_key": "T1",
+              "placing": 15,
+              "weight_g": null,
+              "points": 3903,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "15",
+                "Różowe Gumofilce",
+                "Tomasz Kosiński",
+                "Maciej Supiński",
+                "16",
+                "5",
+                "30,4",
+                "3903",
+                "15",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 (19.06.2022)",
+          "headers": [
+            "Miejsce w turze",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Nr startowy",
+            "Ryby [szt.]",
+            "Najdłuższa [cm]",
+            "Punkty za ryby",
+            "Pkt sektorowe",
+            "Punkty karne"
+          ],
+          "rows": [
+            {
+              "first_name": "Tomasz",
+              "last_name": "Kosiński",
+              "source": "KOSIŃSKI TOMASZ",
+              "round_key": "T2",
+              "placing": 8,
+              "weight_g": null,
+              "points": 7843,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "8",
+                "Różowe Gumofilce",
+                "Tomasz Kosiński",
+                "Maciej Supiński",
+                "16",
+                "10",
+                "50,2",
+                "7843",
+                "8",
+                "0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "archive-2025-06-14-okreg-spinning-wyszogrod",
       "event_date": "2025-06-14",
       "title": "Indywidualne Mistrzostwa Okręgu Mazowieckiego w spinningu z brzegu",
