@@ -25,7 +25,7 @@ jobs:
           sshpass -e ssh -T -o ConnectTimeout=20 -o StrictHostKeyChecking=yes -o "UserKnownHostsFile=$host_keys" lowcymethodowcy@s3.small.pl 'nice -n 10 node24 -' 2>/dev/null <<'SCAN'
           'use strict';
           const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),crypto=require('node:crypto'),zlib=require('node:zlib'),cp=require('node:child_process');
-          const root=path.join(os.homedir(),'.private-project-backups'), provider=path.join(os.homedir(),'backups','local');
+          const home=fs.realpathSync(os.homedir()),root=path.join(home,'.private-project-backups'), provider=path.join(home,'backups','local');
           const projects=['lowcy','matchthis'];
           const expectedDays=['20261222','20261215','20261208','20261201'];
           const daySet=new Set(expectedDays), maxDay=expectedDays[0];
