@@ -29,7 +29,7 @@ jobs:
           const projects=['lowcy','matchthis'];
           const expectedDays=['20261222','20261215','20261208','20261201'];
           const daySet=new Set(expectedDays), maxDay=expectedDays[0];
-          const dryRun=true;
+          const dryRun=false;
           const check=(ok,message)=>{if(!ok)throw Error(message)};
           const ls=d=>fs.readdirSync(d);
           const safeDir=d=>{const s=fs.lstatSync(d);check(s.isDirectory()&&!s.isSymbolicLink()&&fs.realpathSync(d)===d,'unsafe directory');};
@@ -133,7 +133,7 @@ jobs:
              out.projects[name]={all,keep,remove,total,freed,inventory,recovery,removed:0,actual:0,left:all.length};
             }
             if(!dryRun){
-             const expected={};
+             const expected={"lowcy":"7336aede8d6caad79c0fd23b20cbb0c75d760bbc8c826b19e4ca665d8d06110b","matchthis":"7c8fdeeba87a4511d90ea485c6aad18889fc58b57a3f5ea3778b91926bc8c186"};
              for(const name of projects){
               const data=out.projects[name];
               check(data.inventory===expected[name],'inventory changed after verification');
