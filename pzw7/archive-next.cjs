@@ -2392,6 +2392,12 @@ function apply2022to2025(db,store){
  const serock21FullStatus=completeMarineProtocol(db,store,serock21Base,serock21Full,54);
  if(serock21FullStatus==='installed')roundPlaces.push({id:serock21Full.id,status:applyVerifiedRoundPlaces(db,{...serock21Base,...serock21Full})});
  const grebow19FullStatus=completeMarineProtocol(db,store,a.events.find(e=>e.id===grebow19Full.id),grebow19Full,68);
+ // Koło confirmed the event rank; keep the imported protocol, original source and GPx flag.
+ if(grebow19FullStatus==='installed')db.prepare(`UPDATE pzw7_player_events SET title=?
+   WHERE id=? AND event_date=? AND title=? AND status='finished'
+   AND EXISTS (SELECT 1 FROM pzw7_event_meta m WHERE m.event_id=pzw7_player_events.id AND m.source_url=?)`)
+   .run('Mistrzostwa Koła nr 7 w Method feederze – Przystanek Stawy, Grębów (29–30.06.2019)',
+      grebow19Full.id,grebow19Full.event_date,grebow19Full.title,grebow19Full.source_url);
  const flyDistrict23CompletionStatus=flyDistrict23Completions.map(x=>({id:x.id,status:completeMarineProtocol(db,store,a.events.find(e=>e.id===x.id),x,x.sections.reduce((sum,s)=>sum+s.rows.length,0))}));
  const marineDarlowoStatus=marineArchiveCompletions.map(x=>({id:x.id,status:completeMarineProtocol(db,store,a.events.find(e=>e.id===x.id),x,x.sections.reduce((sum,s)=>sum+s.rows.length,0))}));
  // Add venue/month only after the respective source-backed result migrations have succeeded.

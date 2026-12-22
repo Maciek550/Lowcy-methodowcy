@@ -38,7 +38,16 @@ const resultsFixture=[
   const api=await response.json();
   assert.ok(api.length>30);
   assert.ok(api.every(x=>!(/^(?:karp(?:iowe)?|gruntowe)$/i.test(x.discipline))));
-  assert.equal(api.filter(x=>x.discipline==='Method feeder').length,5);
+  assert.equal(api.filter(x=>x.discipline==='Method feeder').length,6);
+  const grebow=api.find(x=>x.id==='archive-2019-06-29-grebow');
+  assert.match(grebow?.title,/^Mistrzostwa Koła nr 7 w Method feederze/);
+  assert.equal(grebow.date_label,'29–30.06.2019');
+  assert.equal(grebow.podia.length,1);
+  assert.deepEqual(grebow.podia[0].rows.map(x=>[x.place,x.name]),[[1,'Maciej Fabisiak'],[2,'Marcin Czarnocki'],[3,'Ireneusz Grunke']]);
+  assert.ok(!api.some(x=>x.id==='archive-2021-06-25-grebow'));
+  const grebowProtocol=await (await fetch(base+'/api/results?event='+grebow.id)).json();
+  assert.equal(grebowProtocol.event.gp,0);
+  assert.deepEqual(grebowProtocol.sections.slice(0,4).map(s=>s.rows.length),[21,21,21,21]);
   assert.equal(api.filter(x=>x.discipline==='Feeder').length,13);
   const kania=api.find(x=>x.id==='archive-2018-06-30-kania-mk');
   assert.equal(kania?.discipline,'Feeder');assert.match(kania?.title,/^Feederowe Mistrzostwa Koła/);

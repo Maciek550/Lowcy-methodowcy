@@ -82,7 +82,9 @@ function edition(e,result){
   const sections=result.sections.filter(acceptedSection);
   const club=sections.filter(s=>clubChip.test(s.label));
   const categorized=sections.filter(s=>sectionCategory(s.label));
-  const chosen=club.length?club:categorized.length?categorized:sections;
+  // The full Grębów final and its linked-profile copy show the same podium.
+  const grebowFinal=e.id==='archive-2019-06-29-grebow'&&sections.find(s=>s.label==='Klasyfikacja końcowa – wszyscy zawodnicy');
+  const chosen=grebowFinal?[grebowFinal]:club.length?club:categorized.length?categorized:sections;
   // Do not turn a team event into an individual standings list or combine age categories.
   const team=/team|drużyn/i.test(e.discipline);
   let podia=chosen.map(s=>fromSection(s,overall,team)).filter(Boolean);
