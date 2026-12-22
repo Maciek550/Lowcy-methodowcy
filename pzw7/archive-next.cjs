@@ -1882,7 +1882,15 @@ function withXtraMarlinSerock20(serock20Base){
   sections:[{...serock20Section,rows:serock20Rows}]};
 }
 
+const legionowo2024TeamId='archive-2024-11-23-okreg-spinning-puchar-prezesa-legionowo';
+function withConfirmedLegionowo2024Team(e){
+ const [section]=e.sections;
+ return {...e,note:e.note.replace('Nazwa drużyny i pole składu podają różne imiona partnera, dlatego wynik powiązano tylko z Danielem Sobczakiem.','Potwierdzony skład: Daniel Sobczak i Rafał Stankiewicz. Punkty i miejsce są wspólnym wynikiem drużyny.'),
+  sections:[{...section,label:'Klasyfikacja końcowa – wynik drużyny',headers:[...section.headers,'Partner'],
+   rows:section.rows.map(r=>({...r,cells:[...r.cells,'Rafał Stankiewicz']}))}]};
+}
 function expectedArchiveEvent(e){
+ if(e.id===legionowo2024TeamId)return withConfirmedLegionowo2024Team(e);
  if(e.id===serock20Id)return withXtraMarlinSerock20(e);
  if(e.id==='archive-2016-05-21-serock-mk')return {...e,supplemental_sections:[...(e.supplemental_sections??[]),require('./archive-2016-serock-signed.json')]};
  if(spin2019Final[e.id])return {...e,...spin2019Final[e.id]};
@@ -2227,8 +2235,8 @@ function withVerifiedWarsaw2014FinalCounts(e){
    })};
   })};
 }
-function applyGuardedFinalCounts(db,e,patch){
- const {id}=e, migration=id+'-verified-final-counts-v1';
+function applyGuardedFinalCounts(db,e,patch,suffix='verified-final-counts-v1'){
+ const {id}=e, migration=id+'-'+suffix;
  const get=(q,...a)=>db.prepare(q).get(...a),all=(q,...a)=>db.prepare(q).all(...a),run=(q,...a)=>db.prepare(q).run(...a);
  db.exec('BEGIN IMMEDIATE');
  try{
@@ -2245,6 +2253,7 @@ function applyGuardedFinalCounts(db,e,patch){
        r.placing===x.placing&&r.weight_g===x.weight_g&&r.points===x.points&&r.cells_json===JSON.stringify(x.cells);
      })){db.exec('ROLLBACK');return;}
   run('UPDATE pzw7_archive_sections SET headers_json=? WHERE event_id=? AND seq=0',JSON.stringify(after.headers),id);
+  if(id===legionowo2024TeamId&&after.label!==before.label)run('UPDATE pzw7_archive_sections SET label=? WHERE event_id=? AND seq=0',after.label,id);
   for(const [i,r] of after.rows.entries())run('UPDATE pzw7_archive_section_rows SET cells_json=? WHERE event_id=? AND section_seq=0 AND seq=?',
     JSON.stringify(r.cells),id,i);
   run('UPDATE pzw7_event_meta SET notes=? WHERE event_id=?',patch.note,id);
@@ -2311,6 +2320,8 @@ function apply2022to2025(db,store){
   }
   return events.apply(db,store,{events:[e]},e.id+'-source-v1',1,e.sections.reduce((n,t)=>n+t.rows.length,0));
  })}));
+ const legionowo2024Base=a.events.find(e=>e.id===legionowo2024TeamId);
+ if(legionowo2024Base)applyGuardedFinalCounts(db,legionowo2024Base,withConfirmedLegionowo2024Team(legionowo2024Base),'confirmed-partner-v1');
  for(const id of legacyCatchSourceIds){
   const before=a.events.find(e=>e.id===id);
   const proof=legacyCatchSourceProjection(before);

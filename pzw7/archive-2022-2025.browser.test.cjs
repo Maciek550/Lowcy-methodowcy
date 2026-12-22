@@ -112,6 +112,11 @@ for(const [id,scope,name,places,points] of [
  assert(all.every(r=>r.first_name+' '+r.last_name===name&&r.weight_g===null));
  assert.equal(new Set(all.map(r=>r.player_id)).size,1);
 }
+const legionowo2024=await get('/api/results?event=archive-2024-11-23-okreg-spinning-puchar-prezesa-legionowo');
+assert.equal(legionowo2024.rows.length,1);
+assert.equal(legionowo2024.sections[0].label,'Klasyfikacja końcowa – wynik drużyny');
+assert.equal(legionowo2024.sections[0].headers.at(-1),'Partner');
+assert.deepEqual(legionowo2024.sections[0].rows[0].cells,['5','Daniel Sobczak','13','2','51,2','4820','5','0','Rafał Stankiewicz']);
 const oldIceGP=await get('/api/gp?year=2011&discipline=Podlodowe');
 const oldIceSource=require('./archive-2011.json').oldSiteIceInterim;
 const oldIceSnapshot=oldIceGP.archive.find(c=>c.id===oldIceSource.id);
