@@ -731,9 +731,13 @@ async function profileView(seq){
     const showSector=e.results.some(r=>Number.isFinite(r.sector_points));
     const showStation=e.results.some(r=>r.station);
     const showWeight=(!showPoints&&!showSector)||e.results.some(r=>r.weight_g!=null);
-    const headers=['Tura','Miejsce',...(showStation?['Stanowisko']:[]),...(showSector?['Pkt sektorowe']:[]),...(showWeight?['Waga']:[]),...(showPoints?['Wynik wg protokołu']:[])];
-    const ordered=[...e.results].sort((a,b)=>(a.round_key==='overall')-(b.round_key==='overall')||a.round_key.localeCompare(b.round_key,'pl',{numeric:true}));
-    const rounds=ordered.filter(r=>r.round_key!=='overall');
+    const hasStage=e.results.some(r=>r.round_key==='stage');
+    const czorsztyn=e.id==='archive-2011-02-18-czorsztyn-national-podlodowe';
+    const headers=[hasStage?'Klasyfikacja':'Tura','Miejsce',...(showStation?['Stanowisko']:[]),...(showSector?['Pkt sektorowe']:[]),...(showWeight?['Waga']:[]),...(showPoints?['Wynik wg protokołu']:[])];
+    const sortGroup=k=>k==='overall'?2:k==='stage'?1:0;
+    const historyRoundLabel=k=>k==='stage'?(czorsztyn?'Czorsztyn ogółem':'Klasyfikacja etapu'):k==='overall'?(czorsztyn?'Całe MP':'Końcowa'):k.replace(/^T(\d+)$/i,'Tura $1');
+    const ordered=[...e.results].sort((a,b)=>sortGroup(a.round_key)-sortGroup(b.round_key)||a.round_key.localeCompare(b.round_key,'pl',{numeric:true}));
+    const rounds=ordered.filter(r=>r.round_key!=='overall'&&r.round_key!=='stage');
     const fmt=v=>new Intl.NumberFormat('pl-PL').format(v);
     function sectorValue(r){
       if(!Number.isFinite(r.sector_points))return '—';
@@ -744,7 +748,7 @@ async function profileView(seq){
       }
       return fmt(r.sector_points);
     }
-    const rows=ordered.map(r=>[r.round_key==='overall'?'Końcowa':r.round_key.replace(/^T(\d+)$/i,'Tura $1'),r.placing,
+    const rows=ordered.map(r=>[historyRoundLabel(r.round_key),r.placing,
       ...(showStation?[r.station||'—']:[]),...(showSector?[sectorValue(r)]:[]),...(showWeight?[weight(r.weight_g)]:[]),...(showPoints?[r.historical_points!=null&&r.historical_point_label?
         r.historical_point_label+': '+fmt(r.historical_points):'—']:[])]);
     const grid=profileTable(headers,rows);

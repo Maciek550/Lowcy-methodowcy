@@ -92,6 +92,9 @@ const id='archive-2026-05-23-halinow-okreg-method', float='archive-2025-10-04-ko
   const april=page.locator('.card').filter({has:page.getByRole('heading',{name:/27\.04\.2024.*Kobiałka/})});
   await april.getByRole('cell',{name:'Tura 2',exact:true}).waitFor();
   async function cells(card){return card.locator('tbody tr').evaluateAll(rows=>rows.map(tr=>[...tr.cells].map(td=>td.textContent.replace(/\s+/g,' '))));}
+  const czorsztyn=page.locator('[data-profile-event="archive-2011-02-18-czorsztyn-national-podlodowe"]');
+  await czorsztyn.getByRole('columnheader',{name:'Klasyfikacja',exact:true}).waitFor();
+  assert.deepEqual(await cells(czorsztyn),[['Tura 1','5 (sektor)','1350 g'],['Tura 2','7 (sektor)','—'],['Czorsztyn ogółem','8','—'],['Całe MP','1','—']]);
   const wlfCard=page.locator('[data-profile-event="'+wlf+'"]');
   assert.deepEqual(await cells(wlfCard),[['Tura 1','1 (sektor)','A-6','1','47 700 g'],['Tura 2','8 (sektor)','B-13','8','36 120 g'],['Końcowa','14','—','1 + 8 = 9','83 820 g']]);
   assert.deepEqual(await cells(april),[['Tura 1','20 (w turze)','A1 10','4','1400 g'],['Tura 2','29 (w turze)','C2 17','5','1020 g'],['Końcowa','25','—','4 + 5 = 9','2420 g']]);
