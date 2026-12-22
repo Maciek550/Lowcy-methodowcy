@@ -1,3 +1,4 @@
+import {disciplineLabel,displayedCompetition} from './discipline-labels.mjs';
 // Mount this view only inside the existing authenticated admin panel.
 // The API independently enforces admin authorization. No client-side trust.
 export function mountAdminPlayers(root, {fetcher=window.fetch.bind(window)}={}) {
@@ -39,6 +40,8 @@ export function mountAdminPlayers(root, {fetcher=window.fetch.bind(window)}={}) 
     try{
       const data=await get('/api/admin/players/'+encodeURIComponent(id));
       if(disposed||seq!==cardVersion)return;
+      data.current_registrations=data.current_registrations.map(displayedCompetition);
+      data.history=data.history.map(displayedCompetition);
       const p=data.profile;
       const title=el('h3',p.first_name+' '+p.last_name);
       const info=el('p',(p.historical?'Historyczny':p.active?'Aktywny':'Nieaktywny')+' · '+(p.account_id?'Konto powiązane':'Bez powiązanego konta')+' · Starty: '+data.starts);
@@ -46,7 +49,7 @@ export function mountAdminPlayers(root, {fetcher=window.fetch.bind(window)}={}) 
       detail.append(data.current_registrations.length?table(['Data','Zawody','Dyscyplina','Status'],data.current_registrations.map(r=>[date(r.event_date),r.title,r.discipline,label(r.registration_status)])):el('p','Brak aktualnych zapisów.'));
       detail.append(el('h4','Pełna historia ('+data.history.length+' zawodów)'));
       if(!data.history.length)detail.append(el('p','Brak historii.'));
-      if(data.historical_gp?.length)detail.append(el('h4','Klasyfikacje roczne GPx'),table(['Sezon','Dyscyplina','Kategoria','Miejsce / Lp.','Punkty'],data.historical_gp.map(x=>[x.year,x.discipline,x.category,x.placing,x.points])));
+      if(data.historical_gp?.length)detail.append(el('h4','Klasyfikacje roczne GPx'),table(['Sezon','Dyscyplina','Kategoria','Miejsce / Lp.','Punkty'],data.historical_gp.map(x=>[x.year,disciplineLabel(x.discipline),x.category,x.placing,x.points])));
       for(const event of data.history){
         const section=el('section');section.append(el('h5',date(event.event_date)+' · '+event.title),el('p',event.discipline+' · '+label(event.status)+' · Zapis: '+label(event.registration_status)));
         if(event.results.length)section.append(table(['Klasyfikacja / tura','Miejsce','Waga'],event.results.map(r=>[r.round_key==='overall'?'Końcowa':r.round_key,r.placing,weight(r.weight_g)])));

@@ -1,4 +1,5 @@
 'use strict';
+const {displayedCompetition}=require('./discipline-labels.mjs');
 
 const unverifiedClub = new Set([
   // Biogram records a placing but does not identify Koło nr 7 as organizer.
@@ -8,7 +9,7 @@ const unverifiedClub = new Set([
 const categories=/^(seniorzy zawodowcy|seniorzy amatorzy|seniorzy|juniorzy|kadeci|zawodowcy|amatorzy|kobiety|u-?\d{2})$/iu;
 const releases={'archive-2022-06-18-grunwaldzki':'18–19.06.2022','archive-2023-05-27-miodunski-splawik-mk':'27–28.05.2023','archive-2018-06-01-san-mucha-mk-k7':'01–02.06.2018'};
 const clubChip=/^(?:klasyfikacja (?:koła\b|kołowa|mistrzostw koła)|klasyfikacja opublikowana przez koło)|^klasyfikacja końcowa\s*–\s*koło\b/i;
-const typeAliases=new Map([['karp','Karpiowe'],['karpiowe','Karpiowe'],['mucha','Muchowe'],['muchowe','Muchowe'],['method feeder','Method feeder']]);
+const typeAliases=new Map([['mucha','Muchowe'],['muchowe','Muchowe']]);
 const isClubChampionship=e=>e.scope==='club'&&e.status==='finished'&&/\bmistrzostwa\s+koła\b/i.test(e.title)&&!/\bmistrzostwa\s+koła\s+nr\.?\s+(?!7\b)\d+/i.test(e.title)&&!unverifiedClub.has(e.id);
 const asText=v=>typeof v==='string'?v.replace(/\s+/gu,' ').trim():'';
 function labelForDate(e){
@@ -24,7 +25,6 @@ function labelForDate(e){
   }
   return d+'.'+m+'.'+y;
 }
-const isPodium=place=>place===1||place===2||place===3;
 function sectionCategory(label){
   const category=label.split(/\s*[–—]\s*/).find(x=>categories.test(x.trim()));
   return category?category.charAt(0).toUpperCase()+category.slice(1).toLowerCase():'';
@@ -39,16 +39,26 @@ const cleanName=s=>s&&/\p{L}/u.test(s)&&!/^(?:brak danych|nieczytelne|nieczyteln
 function makePodium(rows,label='',team=false){
   const unique=new Map();
   for(const {place,name} of rows){
-    if(isPodium(place)&&cleanName(name))unique.set(place+'\t'+key(name),{place,name});
+    if(Number.isInteger(place)&&place>=1&&cleanName(name))unique.set(place+'\t'+key(name),{place,name});
   }
   const verified=[...unique.values()].sort((a,b)=>a.place-b.place||a.name.localeCompare(b.name,'pl'));
-  if(!verified.length)return null;
-  let rank=1,n=0;
-  let complete=true;
-  const counts=new Map();
-  for(const row of verified)counts.set(row.place,(counts.get(row.place)||0)+1);
-  while(rank<=3){const k=counts.get(rank)||0;if(!k){complete=false;break;}n+=k;rank=n+1;}
-  return {label,team,complete,rows:verified};
+  const groups=new Map();
+  for(const item of verified){
+    if(!groups.has(item.place))groups.set(item.place,[]);
+    groups.get(item.place).push(item);
+  }
+  const podium=[];
+  let dense=1,previous=0,entrants=0,contiguous=true;
+  for(const [official,finishers] of groups){
+    // Accept either consecutive places or skips explained by earlier ties.
+    // Unknown places are not filled and the result protocol is never rewritten.
+    contiguous=contiguous&&(official===previous+1||official===entrants+1);
+    const place=contiguous?dense:official;
+    if(place>3)break;
+    podium.push(...finishers.map(r=>({...r,place,...(official!==place?{source_place:official}:{})})));
+    previous=official;entrants+=finishers.length;dense++;
+  }
+  return podium.length?{label,team,complete:[1,2,3].every(place=>podium.some(r=>r.place===place)),rows:podium}:null;
 }
 function fromSection(section,overall,teamDiscipline){
   const category=sectionCategory(section.label);
@@ -81,9 +91,9 @@ function edition(e,result){
     if(fallback)podia=[fallback];
   }
   if(!podia.length)return null;
-  const venue=asText(e.venue);
-  return {id:e.id,title:e.title,year:e.event_date.slice(0,4),date_label:labelForDate(e),
-    discipline:typeAliases.get(key(e.discipline))||e.discipline,
+  const venue=asText(e.venue),shown=displayedCompetition(e);
+  return {id:e.id,title:shown.title,year:e.event_date.slice(0,4),date_label:labelForDate(e),
+    discipline:typeAliases.get(key(e.discipline))||shown.discipline,
     venue:/^(?:nie podano|łowisko niepotwierdzone|nieznane)/i.test(venue)?null:venue||null,podia};
 }
 function list(events,getResult){

@@ -1,4 +1,5 @@
-import {mountAdminPlayers} from './admin-players.js';
+import {mountAdminPlayers} from './admin-players.js?v=082-method-feeder';
+import {disciplineLabel,isMethodDiscipline,displayedCompetition} from './discipline-labels.mjs';
 const $=id=>document.getElementById(id);
 const main=$('main'),nav=$('navigation');
 const masthead=document.querySelector('.masthead');
@@ -304,7 +305,7 @@ async function render(view,opts={},mode='push',state=null){
     // A detail URL already identifies the event; its response supplies all metadata.
     if(view==='results'&&opts.event){await resultDetail(opts.event,seq);return;}
     if(view==='champions'){await championsView(seq);return;}
-    const loadedEvents=await api('/api/events');if(seq!==sequence)return;events=loadedEvents;main.replaceChildren();
+    const loadedEvents=await api('/api/events');if(seq!==sequence)return;events=loadedEvents.map(displayedCompetition);main.replaceChildren();
     if(view==='home')home();
     else if(view==='events')eventView();
     else if(view==='results')resultsList();
@@ -326,11 +327,9 @@ const calendarKind=discipline=>calendarKinds.find(kind=>disciplineKey(kind)===di
 const upcomingCalendar=()=>events.filter(e=>['planned','open','closed'].includes(e.status));
 // Equivalent historical labels share a filter; discipline, scoring and GP data remain untouched.
 const archiveDisciplineAliases=new Map([
-  ['karp','Karpiowe'],['karpiowe','Karpiowe'],
-  ['mucha','Mucha'],['muchowe','Mucha'],
-  ['method feeder','Method feeder']
+  ['mucha','Mucha'],['muchowe','Mucha']
 ]);
-const archiveFilterDiscipline=value=>archiveDisciplineAliases.get(disciplineKey(value))??String(value??'').trim();
+const archiveFilterDiscipline=value=>archiveDisciplineAliases.get(disciplineKey(value))??disciplineLabel(value);
 const archiveFilterDisciplines=rows=>[...new Set(rows.map(e=>archiveFilterDiscipline(e.discipline)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pl'));
 
 let championsFilters={discipline:'',year:''};
@@ -343,7 +342,7 @@ async function championsView(seq){
   discipline.setAttribute('aria-label','Dyscyplina');year.setAttribute('aria-label','Rok');
   const content=box('champions-content'),count=countStatus();
   const tab=box('champions-view',heading('Historia Mistrzów Koła','h1'),
-    info('Podia Mistrzostw Koła nr 7 z opublikowanych klasyfikacji końcowych. Remisy zachowują wspólne miejsce; brakujących miejsc nie uzupełniamy z tur.'),
+    info('Podia Mistrzostw Koła nr 7 z klasyfikacji końcowych. Remisy liczymy bez przerw w podium, np. 1, 2, 2, 3. Pełne wyniki zachowują miejsca z protokołu.'),
     box('toolbar champions-filters',field('Dyscyplina',discipline),field('Rok',year)),count,content);
   const draw=()=>{
     championsFilters={discipline:discipline.value,year:year.value};
@@ -356,10 +355,12 @@ async function championsView(seq){
         link.addEventListener('click',ev=>{if(ev.button!==0||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;ev.preventDefault();showResults(e.id)});
         const node=box('card champion-card',heading(e.title,'h3'),box('champion-meta',n('strong',e.date_label),n('span',e.venue||'Łowisko niepotwierdzone')));
         for(const podium of e.podia){
-          const rows=podium.rows.map(x=>[x.place,x.name]);
+          const rows=podium.rows.map(x=>[x.place,x.source_place?box('champion-person',n('span',x.name),n('small',x.source_place+'. miejsce w protokole')):x.name]);
           const grid=table(['Miejsce',podium.team?'Drużyna':'Zawodnik'],rows,2,rows.map(r=>r[0]));
           for(const [i,row] of [...grid.querySelectorAll('tbody tr')].entries())row.classList.add('champion-place-'+rows[i][0]);
           node.append(box('champion-podium',...(podium.label?[heading(podium.label,'h4')]:[]),grid));
+          const ties=[1,2,3].filter(m=>podium.rows.filter(x=>x.place===m).length>1);
+          if(ties.length)node.append(info(ties.length===1?ties[0]+'. miejsce ex aequo.':'Miejsca ex aequo: '+ties.map(x=>x+'.').join(', ')+' '));
           if(!podium.complete)node.append(info('Pokazano tylko potwierdzone miejsca podium.'));
         }
         node.append(box('champion-links',link));return node;
@@ -418,7 +419,7 @@ async function pointsView(seq){
   try{
     const rules=await api('/api/gp-rules');if(seq!==sequence)return;
     if(rules.length)status.replaceWith(table(['Sezon','Dyscyplina','Kolejność punktacji'],
-      rules.map(r=>[r.year,r.discipline,r.direction==='asc'?'Mniej punktów = lepsze miejsce':'Więcej punktów = lepsze miejsce'])));
+      rules.map(r=>[r.year,disciplineLabel(r.discipline),r.direction==='asc'?'Mniej punktów = lepsze miejsce':'Więcej punktów = lepsze miejsce'])));
     else status.textContent='Nie zapisano oddzielnych ustawień dla poszczególnych dyscyplin.';
   }catch{if(seq===sequence)status.textContent='Nie udało się odczytać ustawień dyscyplin.';}
 }
@@ -448,6 +449,7 @@ async function resultDetail(id,seq){
   detail.replaceChildren(box('actions',backButton),title,resultBody);
   main.replaceChildren(detail);window.scrollTo({top:0,behavior:'instant'});backButton.focus({preventScroll:true});
   try{const r=await api('/api/results?event='+encodeURIComponent(id));if(seq!==sequence)return;
+    r.event=displayedCompetition(r.event);
     title.textContent=detailTitle(r.event);
     resultFilters={...resultFilters,year:r.event.event_date.slice(0,4),discipline:archiveFilterDiscipline(r.event.discipline)};
     saveRoute({resultFilters:{...resultFilters}});
@@ -600,7 +602,7 @@ function resultsList(){
   search.placeholder='Np. Puchar Wisły';
   f.ui.classList.add('result-filters');
   f.ui.append(field('Łowisko',venue),field('Szukaj po nazwie zawodów',search));
-  const searchable=new Map(rows.map(e=>[e.id,{title:searchCompetition(e.result_alias?[e.title,e.result_alias,e.event_date.slice(0,4)].join(' '):e.title),venue:venueKey(e.venue)}]));
+  const searchable=new Map(rows.map(e=>[e.id,{title:searchCompetition([e.title,e.original_title,e.result_alias,e.result_alias?e.event_date.slice(0,4):null].filter(Boolean).join(' ')),venue:venueKey(e.venue)}]));
   const count=countStatus(),content=box('grid'),list=box('result-list',heading('Wyniki '+archiveYears()),f.ui,count,content);
   main.append(list);
   function open(id){saveRoute({returnFocus:id,scroll:window.scrollY});render('results',{event:id})}
@@ -632,10 +634,10 @@ function resultsList(){
 }
 async function gpView(seq){
   const archive=await api('/api/gp-seasons');if(seq!==sequence)return;
-  const rows=events.filter(e=>e.gp),years=[...new Set([...rows.map(e=>e.event_date.slice(0,4)),...archive.map(e=>String(e.year))])].sort().reverse(),ds=[...new Set([...rows.map(e=>e.discipline),...archive.map(e=>e.discipline)])].sort();
+  const rows=events.filter(e=>e.gp),years=[...new Set([...rows.map(e=>e.event_date.slice(0,4)),...archive.map(e=>String(e.year))])].sort().reverse(),ds=[...new Set([...rows.map(e=>disciplineLabel(e.discipline)),...archive.map(e=>disciplineLabel(e.discipline))])].sort();
   main.append(heading('Grand Prix Koła'));
   if(!years.length){main.append(empty('Nie dodano jeszcze zawodów zaliczanych do Grand Prix.'));return}
-  const year=select('year',years.map(x=>[x,x]),years.includes(gpFilters.year)?gpFilters.year:years[0]),discipline=select('discipline',ds.map(x=>[x,x]),ds.includes(gpFilters.discipline)?gpFilters.discipline:ds[0]),detail=box('card');main.append(box('toolbar',field('Sezon',year),field('Dyscyplina',discipline)),detail);let ticket=0;
+  const year=select('year',years.map(x=>[x,x]),years.includes(gpFilters.year)?gpFilters.year:years[0]),discipline=select('discipline',ds.map(x=>[x,x]),ds.includes(disciplineLabel(gpFilters.discipline))?disciplineLabel(gpFilters.discipline):ds[0]),detail=box('card');main.append(box('toolbar',field('Sezon',year),field('Dyscyplina',discipline)),detail);let ticket=0;
   async function update(){const t=++ticket;gpFilters={year:year.value,discipline:discipline.value};saveRoute({gpFilters:{...gpFilters}});detail.replaceChildren(info('Odczyt klasyfikacji…'));try{const r=await api('/api/gp?year='+year.value+'&discipline='+encodeURIComponent(discipline.value));if(t!==ticket||seq!==sequence||current!=='gp')return;
     detail.replaceChildren(heading('Sezon '+r.year+' · '+r.discipline,'h3'),info(r.rounds.length+' zakończonych zawodów zaliczanych do GP'));
     if(r.archive?.length){
@@ -675,7 +677,7 @@ function profileTable(headers,rows){
   return wrapper;
 }
 async function profileView(seq){
-  const c=await api('/api/me');if(seq!==sequence)return;main.append(heading(c.profile.first_name+' '+c.profile.last_name),box('card metric',n('strong',c.starts),info('Starty w zawodach')),heading('Aktualne zapisy','h3'),profileTable(['Data','Zawody','Status'],c.current_registrations.map(r=>[date(r.event_date),r.title,label(r.registration_status)])),heading('Historia','h3'));
+  const c=await api('/api/me');if(seq!==sequence)return;c.history=c.history.map(displayedCompetition);c.current_registrations=c.current_registrations.map(displayedCompetition);main.append(heading(c.profile.first_name+' '+c.profile.last_name),box('card metric',n('strong',c.starts),info('Starty w zawodach')),heading('Aktualne zapisy','h3'),profileTable(['Data','Zawody','Status'],c.current_registrations.map(r=>[date(r.event_date),r.title,label(r.registration_status)])),heading('Historia','h3'));
   const historyList=box('profile-history-list');
   const published=new Set(events.filter(e=>e.status==='finished').map(e=>e.id));
   const disciplines=archiveFilterDisciplines(c.history);
@@ -767,7 +769,7 @@ async function profileView(seq){
     card.dataset.profileEvent=e.id;
     return card;
   }
-  if(c.historical_gp?.length)main.append(heading('Klasyfikacje roczne GPx','h3'),profileTable(['Sezon','Dyscyplina','Kategoria','Miejsce / Lp.','Punkty'],c.historical_gp.map(x=>[x.year,x.discipline,x.category,x.placing,x.points])));
+  if(c.historical_gp?.length)main.append(heading('Klasyfikacje roczne GPx','h3'),profileTable(['Sezon','Dyscyplina','Kategoria','Miejsce / Lp.','Punkty'],c.historical_gp.map(x=>[x.year,disciplineLabel(x.discipline),x.category,x.placing,x.points])));
   main.append(passwordPanel());
   fitProfileTables();
 }
@@ -825,7 +827,7 @@ function organizerDrawPanel(ed,reload){
     const draws=table(['Stanowisko','Zawodnik'],d.assignments.map(x=>[x.sector+'-'+x.stand,x.first_name+' '+x.last_name]));
     details.append(n('summary','Tura '+d.round+' · '+d.assignments.length+' stanowisk (szkic)'),draws);
     const photo=fotoFb(e,'Lista startowa · Tura '+d.round,draws,{draft:true});if(photo)details.append(photo);
-    if(e.status==='closed'&&e.discipline.trim().toLowerCase()==='method feeder')details.append(weighingDraftPanel(e.id,d,ed.weighing_drafts||[]));
+    if(e.status==='closed'&&isMethodDiscipline(e.discipline))details.append(weighingDraftPanel(e.id,d,ed.weighing_drafts||[]));
     panel.append(details);
   }
   if(e.status!=='closed'){panel.append(info('Aby przygotować szkic, zamknij zapisy w ustawieniach zawodów.'));return panel;}
@@ -994,7 +996,7 @@ function adminCompetitionList(rows){
   const items=rows.map(e=>{
     const {title,when}=adminCompetitionLabel(e);
     const scope=eventScopes.find(([key])=>key===e.scope)?.[1]||'PZW7';
-    return {e,title,when,tags:scope,searchText:searchCompetition([e.title,e.venue,when,e.event_date].join(' '))};
+    return {e,title,when,tags:scope,searchText:searchCompetition([e.title,e.original_title,e.venue,when,e.event_date].join(' '))};
   });
   const byId=new Map(items.map(item=>[item.e.id,item]));
   function syncStatus(){
@@ -1044,7 +1046,7 @@ async function adminView(tab,seq,eventId,newEvent=false){
   const listEvents=tab==='events'&&!eventId&&!newEvent;
   if(listEvents){
     const rows=await api('/api/admin/events');if(seq!==sequence)return;
-    root.append(adminCompetitionList(rows));return;
+    root.append(adminCompetitionList(rows.map(displayedCompetition)));return;
   }
   const roster=(tab==='players'||tab==='accounts'||!!eventId)?await api('/api/admin/players'):[];if(seq!==sequence)return;
   if(tab==='players'){
@@ -1077,7 +1079,7 @@ async function adminView(tab,seq,eventId,newEvent=false){
       const token=++load;content.replaceChildren(info('Odczyt zawodów…'));
       const ed=id?await api('/api/admin/event?event='+encodeURIComponent(id)):{event:{}};
       if(seq!==sequence||token!==load)return;
-      const e=ed.event;
+      const original=ed.event,e=displayedCompetition(original);
       const scope=select('scope',eventScopes,e.scope||'club');
       const status=select('status',competitionStatuses.map(k=>[k,label(k)]),e.status||'planned');
       const gp=checkbox('gp','Zaliczane do Grand Prix Koła',!!e.gp),gpBox=gp.querySelector('input');
@@ -1095,7 +1097,7 @@ async function adminView(tab,seq,eventId,newEvent=false){
       const statusField=box('admin-competition-form-status',field('Status',status),statusHelp);
       const disciplineInput=input('discipline',e.discipline,'text',true);
       disciplineInput.setAttribute('list','admin-competition-disciplines');
-      const disciplineSuggestions=[...new Set([...standardDisciplines,'Feeder','Karpiowe','Mucha','Podlodowe','Morskie',
+      const disciplineSuggestions=[...new Set([...standardDisciplines,'Feeder','Mucha','Podlodowe','Morskie',
         ...archiveFilterDisciplines(events).filter(d=>!calendarKind(d))])].sort((a,b)=>a.localeCompare(b,'pl'));
       const disciplineList=n('datalist',null,{id:'admin-competition-disciplines'});
       disciplineList.append(...disciplineSuggestions.map(d=>n('option',null,{value:d})));
@@ -1114,6 +1116,8 @@ async function adminView(tab,seq,eventId,newEvent=false){
       const settings=form(fields,'Zapisz zawody',async(b)=>{
         const nonCompetition=kind.value;
         const {calendar_kind,calendar_status,...payload}=b;
+        if(id&&payload.discipline===e.discipline)payload.discipline=original.discipline;
+        if(id&&payload.title===e.title)payload.title=original.title;
         const r=await api('/api/admin/event',nonCompetition
           ?{...payload,id:id||undefined,discipline:nonCompetition,scope:'club',status:calendar_status,gp:false}
           :{...payload,id:id||undefined,gp:scope.value==='club'&&gpBox.checked});

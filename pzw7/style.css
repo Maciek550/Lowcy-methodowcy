@@ -400,3 +400,5 @@ main table:not(.compact-table) th{max-width:125px}
  #navigation:is(:has(button[data-view=profile]:not([hidden])),:has(button[data-view=admin]:not([hidden]))):has(button[data-view=champions])>button[data-view=champions]{grid-column:span 6}
  .champion-card{padding:9px}
 }
+
+.champion-person small{display:block;color:#62452c;font-size:.75rem;font-weight:550;margin-top:1px}

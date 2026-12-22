@@ -1,4 +1,5 @@
 'use strict';
+const {isMethodDiscipline,disciplineLabel,displayedCompetition}=require('./discipline-labels.mjs');
 const http=require('node:http');
 const {gzip}=require('node:zlib');
 const {DatabaseSync}=require('node:sqlite');
@@ -238,7 +239,7 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
   const organizerAvailable=e=>!calendarKind(e.discipline)&&e.scope==='club'&&!/^(?:pzw7-)?archive-/.test(e.id)&&!['finished','cancelled'].includes(e.status);
   const drawDrafts=id=>all('SELECT * FROM pzw7_draw_drafts WHERE event_id=? ORDER BY round',id)
     .map(x=>({round:x.round,round_count:x.round_count,layout:x.layout,lineup:JSON.parse(x.lineup_json),assignments:JSON.parse(x.assignments_json),created_at:x.created_at}));
-  const weighingAllowed=e=>e.discipline.trim().toLowerCase()==='method feeder';
+  const weighingAllowed=e=>isMethodDiscipline(e.discipline);
   const weighingDrafts=id=>all('SELECT round,player_id,weight_g FROM pzw7_weighing_drafts WHERE event_id=? ORDER BY round,player_id',id);
   function saveWeighingDraft(b){
     const id=str(b.event_id,100),e=event(id);
@@ -745,23 +746,28 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
     }
     return result;
   }
-  function gp(year,discipline){
+  function gp(year,inputDiscipline){
+    const method=isMethodDiscipline(inputDiscipline);
+    const discipline=disciplineLabel(inputDiscipline);
+    const filter=method?'lower(trim(e.discipline)) IN (?,?,?)':'e.discipline=?';
+    const keys=method?['karp','karpiowe','method feeder']:[inputDiscipline];
     const rounds=all(`SELECT e.id,e.title,e.event_date FROM pzw7_player_events e JOIN pzw7_event_meta m ON m.event_id=e.id
-      WHERE m.gp=1 AND e.status='finished' AND substr(e.event_date,1,4)=? AND e.discipline=? ORDER BY e.event_date`,String(year),discipline);
-    const archive=historical.classifications(db,year,discipline);
+      WHERE m.gp=1 AND e.status='finished' AND substr(e.event_date,1,4)=? AND ${filter} ORDER BY e.event_date`,String(year),...keys).map(e=>({...e,title:displayedCompetition({...e,scope:'club',discipline}).title}));
+    const archive=method?historical.seasons(db).filter(s=>s.year===year&&isMethodDiscipline(s.discipline)).flatMap(s=>historical.classifications(db,year,s.discipline)):historical.classifications(db,year,inputDiscipline);
     const interim=archive.find(c=>c.id==='archive-gp-2011-lod-stan-posredni');
     if(interim)interim.source_url=require('./archive-2011.json').oldSiteIceInterim.source_url;
     if(year<2027)return {year,discipline,rule:null,rounds,rows:[],archive};
-    const rule=get('SELECT direction FROM pzw7_gp_rules WHERE year=? AND discipline=?',year,discipline)||null;
+    const directions=method?all('SELECT DISTINCT direction FROM pzw7_gp_rules WHERE year=? AND lower(trim(discipline)) IN (?,?,?)',year,...keys):all('SELECT direction FROM pzw7_gp_rules WHERE year=? AND discipline=?',year,inputDiscipline);
+    const rule=directions.length===1?directions[0]:null;
     const rows=all(`SELECT p.id AS player_id,p.first_name,p.last_name,SUM(g.points) points,COUNT(*) starts
        FROM pzw7_gp_points g JOIN pzw7_players p ON p.id=g.player_id JOIN pzw7_player_events e ON e.id=g.event_id
-       JOIN pzw7_event_meta m ON m.event_id=e.id WHERE m.gp=1 AND e.status='finished' AND substr(e.event_date,1,4)=? AND e.discipline=?
-       GROUP BY p.id,p.first_name,p.last_name ORDER BY p.last_name,p.first_name`,String(year),discipline);
+       JOIN pzw7_event_meta m ON m.event_id=e.id WHERE m.gp=1 AND e.status='finished' AND substr(e.event_date,1,4)=? AND ${filter}
+       GROUP BY p.id,p.first_name,p.last_name ORDER BY p.last_name,p.first_name`,String(year),...keys);
 
     if(rule){rows.sort((a,b)=>(rule.direction==='asc'?1:-1)*(a.points-b.points)||a.last_name.localeCompare(b.last_name,'pl'));let last=null,place=0;rows.forEach((r,i)=>{if(last!==r.points){place=i+1;last=r.points}r.placing=place})}
     return {year,discipline,rule,rounds,rows,archive};
   }
-  const staticFiles={'/':['index.html','text/html; charset=utf-8'],'/app.js':['app.js','text/javascript; charset=utf-8'],'/style.css':['style.css','text/css; charset=utf-8'],'/pzw7-title-serif.woff2':['pzw7-title-serif.woff2','font/woff2'],'/pzw7-title-font-OFL.txt':['pzw7-title-font-OFL.txt','text/plain; charset=utf-8'],'/admin-players.js':['admin-players.js','text/javascript; charset=utf-8'],'/icon.svg':['icon.svg','image/svg+xml'],'/logo.avif':['logo.avif','image/avif'],'/favicon.ico':['logo.avif','image/avif'],'/manifest.webmanifest':['manifest.webmanifest','application/manifest+json; charset=utf-8'],'/pwa-192.png':['pwa-192.png','image/png'],'/pwa-512.png':['pwa-512.png','image/png'],'/pwa-maskable-512.png':['pwa-maskable-512.png','image/png'],'/sw.js':['sw.js','text/javascript; charset=utf-8'],'/pwa-install.js':['pwa-install.js','text/javascript; charset=utf-8']};
+  const staticFiles={'/':['index.html','text/html; charset=utf-8'],'/app.js':['app.js','text/javascript; charset=utf-8'],'/discipline-labels.mjs':['discipline-labels.mjs','text/javascript; charset=utf-8'],'/style.css':['style.css','text/css; charset=utf-8'],'/pzw7-title-serif.woff2':['pzw7-title-serif.woff2','font/woff2'],'/pzw7-title-font-OFL.txt':['pzw7-title-font-OFL.txt','text/plain; charset=utf-8'],'/admin-players.js':['admin-players.js','text/javascript; charset=utf-8'],'/icon.svg':['icon.svg','image/svg+xml'],'/logo.avif':['logo.avif','image/avif'],'/favicon.ico':['logo.avif','image/avif'],'/manifest.webmanifest':['manifest.webmanifest','application/manifest+json; charset=utf-8'],'/pwa-192.png':['pwa-192.png','image/png'],'/pwa-512.png':['pwa-512.png','image/png'],'/pwa-maskable-512.png':['pwa-maskable-512.png','image/png'],'/sw.js':['sw.js','text/javascript; charset=utf-8'],'/pwa-install.js':['pwa-install.js','text/javascript; charset=utf-8']};
   // These responses are public and identical with or without a session.
   // Never compress account, admin, login or other private responses here.
   const compressedPublicJSON=new Set(['/api/events','/api/results','/api/gp','/api/gp-seasons','/api/champions']);
@@ -845,8 +851,8 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
       if(m==='GET'&&p==='/api/champions')return send(200,require('./champions.cjs').list(events(),publicResult));
       if(m==='GET'&&p==='/api/results')return send(200,publicResult(str(url.searchParams.get('event'),100)));
       if(m==='GET'&&p==='/api/gp-seasons')return send(200,historical.seasons(db));
-      if(m==='GET'&&p==='/api/gp-rules')return send(200,all(
-        'SELECT year, discipline, direction FROM pzw7_gp_rules WHERE year>=2027 ORDER BY year DESC, discipline COLLATE NOCASE'));
+      if(m==='GET'&&p==='/api/gp-rules')return send(200,[...new Map(all(
+        'SELECT year, discipline, direction FROM pzw7_gp_rules WHERE year>=2027 ORDER BY year DESC, discipline COLLATE NOCASE').map(r=>{const d=disciplineLabel(r.discipline);return [[r.year,d,r.direction].join('|'),{...r,discipline:d}]})).values()]);
       if(m==='GET'&&p==='/api/gp')return send(200,gp(num(Number(url.searchParams.get('year')),1900),str(url.searchParams.get('discipline'),100)));
       if(m==='GET'&&p==='/api/me'){
         if(s?.role!=='player')fail('Zaloguj się.',403);
@@ -993,7 +999,8 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
             if(!eventScopes.has(scope))fail('Nieprawidłowy poziom zawodów.');
             if(scope!=='club'&&b.gp)fail('Do GPx Koła można zaliczać tylko zawody PZW7.');
             if(kind&&(scope!=='club'||b.gp||!['planned','cancelled'].includes(status)))fail('To wydarzenie jest kołowe i nie ma zapisów ani punktacji GPx.');
-            transaction(()=>{store.upsertEvent({id,title,event_date:date,discipline:kind||discipline,status,allowYearOnly:!!get('SELECT id FROM pzw7_player_events WHERE id=? AND event_date=? AND length(event_date)=4',id,date)});run(`INSERT INTO pzw7_event_meta VALUES(?,?,?,?,?)
+            const fresh=displayedCompetition({title,discipline,scope});
+            transaction(()=>{store.upsertEvent({id,title:b.id?title:fresh.title,event_date:date,discipline:kind||(b.id?discipline:fresh.discipline),status,allowYearOnly:!!get('SELECT id FROM pzw7_player_events WHERE id=? AND event_date=? AND length(event_date)=4',id,date)});run(`INSERT INTO pzw7_event_meta VALUES(?,?,?,?,?)
               ON CONFLICT(event_id) DO UPDATE SET venue=excluded.venue,gp=excluded.gp,source_url=excluded.source_url,notes=excluded.notes`,id,venue,Number(b.gp),source,notes);run('INSERT INTO pzw7_event_scope(event_id,scope) VALUES(?,?) ON CONFLICT(event_id) DO UPDATE SET scope=excluded.scope',id,scope);});
             return send(200,event(id));
           }
@@ -1014,7 +1021,7 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
             return send(200,{ok:true});
           }
           if(p==='/api/admin/gp-rule'){
-            const year=num(b.year,2027),discipline=str(b.discipline,100),direction=str(b.direction,4);
+            const year=num(b.year,2027),discipline=disciplineLabel(str(b.discipline,100)),direction=str(b.direction,4);
             if(!['asc','desc'].includes(direction))fail('Wybierz kierunek punktacji.');
             run('INSERT INTO pzw7_gp_rules VALUES(?,?,?) ON CONFLICT(year,discipline) DO UPDATE SET direction=excluded.direction',year,discipline,direction);return send(200,{ok:true});
           }

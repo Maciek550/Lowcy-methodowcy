@@ -20,8 +20,8 @@ const assert=require('node:assert/strict');
   const server=createServer(async(req,res)=>{
     if(await api(req,res))return;
     if(req.url==='/favicon.ico'){res.writeHead(204);res.end();return;}
-    if(req.url==='/admin-players.js'){
-      res.writeHead(200,{'Content-Type':'text/javascript'});res.end(readFileSync(join(__dirname,'admin-players.js')));return;
+    if(['/admin-players.js','/discipline-labels.mjs'].includes(req.url)){
+      res.writeHead(200,{'Content-Type':'text/javascript'});res.end(readFileSync(join(__dirname,req.url.slice(1))));return;
     }
     if(req.url==='/'){
       res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Set-Cookie':'pzw7_test=admin; HttpOnly; SameSite=Strict; Path=/'});

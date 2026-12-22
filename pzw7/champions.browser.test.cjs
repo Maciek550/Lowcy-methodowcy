@@ -14,7 +14,9 @@ const sample={rows:[],sections:[
 ]};
 const filtered=edition(entry,sample);
 assert.equal(filtered.date_label,'12–13.06.2029');
-assert.deepEqual(filtered.podia.map(x=>[x.label,x.complete,x.rows.map(y=>y.place)]),[['Seniorzy',true,[1,2,2]],['Juniorzy',false,[1]]]);
+assert.deepEqual(filtered.podia.map(x=>[x.label,x.complete,x.rows.map(y=>y.place)]),[['Seniorzy',true,[1,2,2,3]],['Juniorzy',false,[1]]]);
+assert.equal(filtered.podia[0].rows[3].source_place,4);
+assert.deepEqual(edition(entry,{rows:[],sections:[section('Klasyfikacja końcowa',[r(1,'Ola Pierwsza'),r(3,'Piotr Trzeci'),r(4,'Jan Czwarty')])]}).podia[0].rows.map(x=>x.place),[1,3]);
 assert.equal(edition({...entry,status:'planned'},sample),null);
 assert.equal(edition({...entry,scope:'district'},sample),null);
 assert.equal(edition({...entry,title:'Mistrzostwa Koła nr 22'},sample),null);
@@ -35,6 +37,27 @@ const resultsFixture=[
   assert.equal(response.status,200);
   const api=await response.json();
   assert.ok(api.length>30);
+  assert.ok(api.every(x=>!(/^(?:karp(?:iowe)?|gruntowe)$/i.test(x.discipline))));
+  assert.equal(api.filter(x=>x.discipline==='Method feeder').length,5);
+  assert.equal(api.filter(x=>x.discipline==='Feeder').length,13);
+  const kania=api.find(x=>x.id==='archive-2018-06-30-kania-mk');
+  assert.equal(kania?.discipline,'Feeder');assert.match(kania?.title,/^Feederowe Mistrzostwa Koła/);
+  for(const id of ['archive-2024-karpiowe-mistrzostwa-kola','archive-2023-06-24-sokolow','archive-2021-07-03-halinow-mk-karp','archive-2026-06-20-halinow-mk-method']){
+   const e=api.find(x=>x.id===id);
+   assert.equal(e?.discipline,'Method feeder');assert.doesNotMatch(e.title,/karpiowe/i);
+  }
+  const wieliszew2025=api.find(x=>x.id==='archive-2025-04-12-wieliszew-feeder-mk');
+  assert.deepEqual(wieliszew2025?.podia[0].rows.map(x=>[x.place,x.name,x.source_place]),[[1,'Maciej Fabisiak',undefined],[2,'Paweł Grzegorczyk',undefined],[2,'Piotr Kozak',undefined],[3,'Michał Sulej',4]]);
+  const raw=await (await fetch(base+'/api/results?event=archive-2023-06-24-sokolow')).json();
+  assert.equal(raw.event.discipline,'Karp');
+  assert.deepEqual(raw.rows.filter(x=>x.round_key==='overall'&&x.placing<=3).map(x=>[x.placing,x.last_name]),[[1,'Radoń'],[2,'Wilk'],[3,'Czarnocki']]);
+  for(const season of [2023,2025]){
+   const read=async d=>(await fetch(base+'/api/gp?year='+season+'&discipline='+encodeURIComponent(d))).json();
+   const merged=await read('Method feeder');
+   assert.equal(merged.rule,null);assert.deepEqual(merged.rows,[]);
+   assert.deepEqual(await read('Karpiowe'),merged);
+  }
+
   const wieliszew=api.find(x=>x.id==='pzw7-archive-20260418-wieliszew');
   assert.ok(wieliszew);assert.equal(wieliszew.podia[0].rows[0].name,'Maciej Fabisiak');
   assert.equal(wieliszew.venue,'Zalew Zegrzyński – Wieliszew');
@@ -52,6 +75,8 @@ const resultsFixture=[
    assert.equal(await page.locator('.champion-card').first().getByText('18.04.2026').count(),1);
    assert.equal(await page.locator('.medal-1').count(),3);
    assert.equal(await page.locator('.champion-place-2').count(),3);
+   await page.getByText('2. miejsce ex aequo.',{exact:true}).waitFor();
+   await page.getByText('4. miejsce w protokole',{exact:true}).waitFor();
    assert.notEqual(await page.locator('.champion-place-1 td').first().evaluate(x=>getComputedStyle(x).backgroundColor),await page.locator('.champion-place-3 td').first().evaluate(x=>getComputedStyle(x).backgroundColor));
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    assert.ok(await page.locator('.champion-podium').evaluateAll(nodes=>nodes.every(x=>x.scrollWidth<=x.clientWidth+1)));

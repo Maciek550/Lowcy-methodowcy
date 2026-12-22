@@ -81,7 +81,7 @@ const id='archive-2026-05-23-halinow-okreg-method', float='archive-2025-10-04-ko
   const r=data.history.find(e=>e.id===float).results[0];assert.equal(r.weight_g,null);assert.equal(r.historical_points,4990);
   await page.goto(base);await page.locator('[data-view=profile]').click();
   const szymanowice=page.locator('.card').filter({has:page.getByRole('heading',{name:/Kwalifikacje do Grand Prix Polski 2027/})});
-  await szymanowice.getByText('Method Feeder · Zalew Szymanowice – Klimontów',{exact:true}).waitFor();
+  await szymanowice.getByText('Method feeder · Zalew Szymanowice – Klimontów',{exact:true}).waitFor();
   await szymanowice.getByRole('columnheader',{name:'Stanowisko',exact:true}).waitFor();
   await szymanowice.getByRole('cell',{name:'8 + 5 + 3 = 16',exact:true}).waitFor();
   await szymanowice.getByRole('cell',{name:'B-4',exact:true}).waitFor();
@@ -211,7 +211,7 @@ const id='archive-2026-05-23-halinow-okreg-method', float='archive-2025-10-04-ko
   await rank.selectOption('club');await expectShown('2017','Spławik','club');
   assert(!(await shown()).includes('archive-2017-09-24-okreg-splawik-seniorzy'));
   await page.getByRole('button',{name:'Wyczyść filtry'}).click();await expectShown('','','');
-  const grouped=[['Karpiowe',['Karp','Karpiowe']],['Method feeder',['Method Feeder','Method feeder']]];
+  const grouped=[['Method feeder',['Karp','Karpiowe','Method Feeder','Method feeder']]];
   for(const [label,variants] of grouped){
     const choices=await discipline.locator('option').allTextContents();
     assert.equal(choices.filter(x=>variants.includes(x)).length,1);
@@ -230,15 +230,15 @@ const id='archive-2026-05-23-halinow-okreg-method', float='archive-2025-10-04-ko
   assert(choices.includes('Spinning')&&choices.includes('Spinning teamowy')&&choices.includes('Pstrągi'));
   assert(choices.includes('Feeder')&&choices.includes('Gruntowe'));
   await page.locator('select[name=year]').selectOption('2021');
-  await resultDisc.selectOption('Karpiowe');
+  await resultDisc.selectOption('Method feeder');
   const publicEvents=await (await page.request.get(base+'/api/events')).json();
-  const wanted2021=publicEvents.filter(e=>e.status==='finished'&&e.event_date.startsWith('2021')&&['Karp','Karpiowe'].includes(e.discipline));
+  const wanted2021=publicEvents.filter(e=>e.status==='finished'&&e.event_date.startsWith('2021')&&['Karp','Karpiowe','Method Feeder','Method feeder'].includes(e.discipline));
   assert.deepEqual(new Set(wanted2021.map(e=>e.discipline)),new Set(['Karp','Karpiowe']));
   assert.deepEqual(await page.locator('.event button[data-result-id]').evaluateAll(xs=>xs.map(e=>e.dataset.resultId)),wanted2021.map(e=>e.id));
   await page.locator('.event button[data-result-id]').first().click();
   await page.locator('.result-detail').waitFor();
   await page.goBack();
-  assert.equal(await page.locator('select[name=discipline]').inputValue(),'Karpiowe');
+  assert.equal(await page.locator('select[name=discipline]').inputValue(),'Method feeder');
   assert.equal(await page.locator('select[name=year]').inputValue(),'2021');
 
   assert.deepEqual(errors,[]);await page.close();

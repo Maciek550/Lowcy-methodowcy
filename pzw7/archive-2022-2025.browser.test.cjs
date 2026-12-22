@@ -1082,7 +1082,7 @@ await page.setViewportSize({width:390,height:844});
 
 await page.goto(base);assert.equal(await page.title(),VERSION);await page.getByRole('button',{name:/^Wyniki 2009-\d{4}$/}).click();
 await page.locator('select[name=year]').selectOption('2026');
-await page.getByRole('button',{name:'Lasomin – Method Feeder, klasyfikacja otwarta',exact:true}).click();
+await page.getByRole('button',{name:'Lasomin – Method feeder, klasyfikacja otwarta',exact:true}).click();
 await page.getByRole('heading',{name:'Klasyfikacja końcowa – otwarta',exact:true}).waitFor();
 assert.equal(await page.locator('main tbody tr').count(),84);
 assert.equal((await page.locator('main table').first().locator('tbody tr').nth(7).locator('td').nth(1).textContent()).trim(),'Marcin wims');
@@ -1102,7 +1102,7 @@ assert.equal(season22.event.scope,'district');assert.equal(season22.event.gp,0);
 await page.getByRole('button',{name:'Spławikowe Mistrzostwa Koła nr 7 – Kanał Grunwaldzki',exact:true}).click();
 await page.getByRole('heading',{name:'Tura 3',exact:true}).waitFor();assert.equal(await page.locator('main .result-section:not(:has(.result-memorial-summary)) tbody tr').count(),60);assert.equal(await page.locator('main .result-memorial-summary tbody tr').count(),15);
 assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-for(const [year,disc,title,count] of [['2023','Karpiowe','Karpiowe GPx Koła nr 7 – Wapnica',63],['2023','Karpiowe','Karpiowe Mistrzostwa Koła – łowisko u Sokołów',63],['2024','Podlodowe','Podlodowe Mistrzostwa Koła – jezioro Brajnickie',30]]){
+for(const [year,disc,title,count] of [['2023','Method feeder','GPx Koła nr 7 w Method feederze – Wapnica',63],['2023','Method feeder','Mistrzostwa Koła w Method feederze – łowisko u Sokołów',63],['2024','Podlodowe','Podlodowe Mistrzostwa Koła – jezioro Brajnickie',30]]){
  await page.goto(base);await page.getByRole('button',{name:/^Wyniki 2009-\d{4}$/}).click();
  await page.locator('select[name=year]').selectOption(year);await page.locator('select[name=discipline]').selectOption(disc);
  await page.getByRole('button',{name:title,exact:true}).click();await page.getByRole('heading',{name:'Klasyfikacja końcowa',exact:true}).waitFor();assert.equal(await page.locator('main tbody tr').count(),count);
@@ -1581,7 +1581,7 @@ const gp13=(await get('/api/gp?year=2013&discipline=Sp%C5%82awik')).archive;
 assert(gp13.find(t=>t.id==='archive-gp-2013-splawik-zawodowcy').rows.some(r=>r.cells[1]==='Fabisiak Maciej'&&r.cells[2]==='133,5'&&r.cells[4]==='147,5'));
 assert(gp13.find(t=>t.id==='archive-gp-2013-splawik-amatorzy').rows.some(r=>r.cells[1]==='Murasicka Sylwia'&&r.cells[2]==='129'));
 assert.equal(app.db.prepare("SELECT points FROM pzw7_historical_gp_rows WHERE gp_id=? AND source_name=?").get('archive-gp-2013-splawik-zawodowcy','Fabisiak Maciej').points,133.5);
-for(const [disc,title,id,count,heading] of [['Podlodowe','Podlodowe Mistrzostwa Koła – Dziekanów','archive-2013-01-01-dziekanow-mk',60,'Klasyfikacja końcowa'],['Podlodowe','Podlodowe Grand Prix Koła – Puchały','archive-2013-01-20-puchaly',21,'Klasyfikacja końcowa'],['Podlodowe','Podlodowe Grand Prix Koła – Szczęśliwice','archive-2013-01-27-szczesliwice',16,'Klasyfikacja końcowa'],['Podlodowe','Podlodowe Grand Prix Koła – Dziekanów','archive-2013-02-10-dziekanow-gp',14,'Klasyfikacja końcowa'],['Podlodowe','Zawody międzykołowe – reprezentanci Koła 7','archive-2013-02-16-miedzykolowe',5,'Pełne wyniki sektorowe – wszystkie koła'],['Gruntowe','Gruntowe Mistrzostwa Koła – Kania Nowa (06–07.07.2013)','archive-2013-07-06-kania-nowa',36,'Klasyfikacja końcowa'],['Gruntowe','Gruntowe Grand Prix Koła – Wieliszew (20–21.07.2013)','archive-2013-07-20-wieliszew',31,'Klasyfikacja końcowa']]){
+for(const [disc,title,id,count,heading] of [['Podlodowe','Podlodowe Mistrzostwa Koła – Dziekanów','archive-2013-01-01-dziekanow-mk',60,'Klasyfikacja końcowa'],['Podlodowe','Podlodowe Grand Prix Koła – Puchały','archive-2013-01-20-puchaly',21,'Klasyfikacja końcowa'],['Podlodowe','Podlodowe Grand Prix Koła – Szczęśliwice','archive-2013-01-27-szczesliwice',16,'Klasyfikacja końcowa'],['Podlodowe','Podlodowe Grand Prix Koła – Dziekanów','archive-2013-02-10-dziekanow-gp',14,'Klasyfikacja końcowa'],['Podlodowe','Zawody międzykołowe – reprezentanci Koła 7','archive-2013-02-16-miedzykolowe',5,'Pełne wyniki sektorowe – wszystkie koła'],['Feeder','Feederowe Mistrzostwa Koła – Kania Nowa (06–07.07.2013)','archive-2013-07-06-kania-nowa',36,'Klasyfikacja końcowa'],['Gruntowe','Gruntowe Grand Prix Koła – Wieliszew (20–21.07.2013)','archive-2013-07-20-wieliszew',31,'Klasyfikacja końcowa']]){
  await page.goto(base);await page.getByRole('button',{name:/^Wyniki 2009-\d{4}$/}).click();
  await page.locator('select[name=year]').selectOption('2013');await page.locator('select[name=discipline]').selectOption(disc);
  await page.getByRole('button',{name:title,exact:true}).click();await page.getByRole('heading',{name:heading,exact:true}).waitFor();assert.equal(await page.locator('main tbody tr').count(),id==='archive-2013-02-16-miedzykolowe'?36:count);
