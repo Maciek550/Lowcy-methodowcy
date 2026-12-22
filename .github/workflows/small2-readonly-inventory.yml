@@ -1,15 +1,15 @@
-name: SMALL2 read-only MatchThis backup sample
+name: SMALL2 read-only backup verification
 on:
   push:
     branches: [diagnostics/small2-audit-20261222]
     paths: ['.github/workflows/small2-readonly-inventory.yml']
 permissions: {}
 jobs:
-  inventory:
+  verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 9
+    timeout-minutes: 8
     steps:
-      - name: Read and encrypt metadata on hosting account
+      - name: Verify backups in place without accessing a running database
         env:
           SSHPASS: ${{ secrets.SMALL2_SSH_PASSWORD }}
         run: |
@@ -17,52 +17,81 @@ jobs:
           test -n "$SSHPASS"
           command -v sshpass >/dev/null || sudo apt-get -qq install -y sshpass
           host_keys="$(mktemp)"
-          ssh-keyscan -T 15 -t ed25519 s3.small.pl > "$host_keys" 2>/dev/null
+          for attempt in 1 2 3; do
+            if ssh-keyscan -T 10 -t ed25519 s3.small.pl > "$host_keys" 2>/dev/null; then break; fi
+            sleep 2
+          done
           test "$(ssh-keygen -lf "$host_keys" -E sha256 | awk '{print $2}')" = 'SHA256:mr4Xcr1WrWoINIWGI2KwI3c/KI94+L2hL4FVeCsphh8'
-          sshpass -e ssh -T -o ConnectTimeout=20 -o StrictHostKeyChecking=yes -o "UserKnownHostsFile=$host_keys" lowcymethodowcy@s3.small.pl 'nice -n 10 node24 -' > inventory.bin 2>/dev/null <<'SCAN'
+          sshpass -e ssh -T -o ConnectTimeout=20 -o StrictHostKeyChecking=yes -o "UserKnownHostsFile=$host_keys" lowcymethodowcy@s3.small.pl 'nice -n 10 node24 -' 2>/dev/null <<'SCAN'
           const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),crypto=require('node:crypto'),zlib=require('node:zlib'),cp=require('node:child_process');
-          const cert="-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAjG25EHK/bNAVFQ1JhQb+\nakJGE/HyVij3MaY1yVpQNPXs/F0OHUB1BnqbXMLSmeToA3YrfgCQqtwlRCUg5pMJ\n531xdmb+TSLEuZjONM3xL4GS37YhLN8pHIs0SGTu8c/NFF8Emp+q2Oep0srFh5xN\nVIEQiAJTs88Ei4z3bSQaFAIh1Gm3Wnd1c2vNI16RqBL+zlVb0diEznCw5qMsKZbZ\nUGBGF0/aPps7KuWPI5Ajseb9YnMenhiIXUm54C2em+rqzTADvgDhqF/md7heeI4k\nUppT8ZVpCL5nRwDE6RGmPMHga+jWZA2WHJtFUUnWZR1MC1MkEVpcFAwkWp0VKD73\nBNy9q+9ufmxY85PZdQUlE02KWmF06oP9Qhp2wyS/ttNvdN4MSYmZL+gl0415u/PC\nX82DZo1r+PW8HPVbMJ+zYrI9ANvkIOgFSfr01rd4/sd4b/DVc7tNo0W8bH9Rq6iJ\nySpUmszrPnMl6Kmpt5jSoS5AF8E32wx82ko80upNPfiPAgMBAAE=\n-----END PUBLIC KEY-----\n";
-          const base=path.join(os.homedir(),'.private-project-backups','matchthis');
-          const dates=fs.readdirSync(base).filter(x=>/^\d{8}-\d{6}$/.test(x)).sort();
-          const selected=[...new Set([dates[0],dates[Math.floor(dates.length/2)],dates.at(-1)])];
-          const out={total:dates.length,samples:[]};
-          async function main(){
-          for(const name of selected){
-           const p=path.join(base,name,'backup.tar.gz');
-           const check=cp.spawnSync('tar',['-tzf',p],{encoding:'utf8',timeout:45000,maxBuffer:16000000});
-           if(check.status!==0){out.samples.push({date:name.slice(0,8),error:true});continue}
-           const entries=check.stdout.split('\n').filter(Boolean);
-           const member=entries.find(x=>path.posix.basename(x)==='application.tar.gz');
-           if(!member){out.samples.push({date:name.slice(0,8),error:true});continue}
-           const first=cp.spawn('tar',['-xOzf',p,member],{stdio:['ignore','pipe','ignore']});
-           const second=cp.spawn('tar',['-tzf','-'],{stdio:['pipe','pipe','ignore']});
-           second.stdin.on('error',()=>{});
-           first.stdout.pipe(second.stdin);
-           const close=x=>new Promise((resolve,reject)=>{x.on('error',reject);x.on('close',resolve)});
-           const chunks=[];second.stdout.on('data',x=>chunks.push(x));
-           const st=await Promise.all([close(first),close(second)]);
-           if(st.some(x=>x!==0)){out.samples.push({date:name.slice(0,8),innerError:true});continue}
-           const inside=Buffer.concat(chunks).toString('utf8').split('\n').filter(Boolean);
-           entries.push(...inside);
-           const images=entries.filter(x=>/\.(?:png|jpe?g|gif|webp|avif|bmp|heic|tiff?|svg)$/i.test(x));
-           const docs=entries.filter(x=>/\.(?:pdf|zip|tgz|tar|7z|rar|tar\.gz)$/i.test(x));
-           const names=images.map(x=>path.posix.basename(x));
-           out.samples.push({date:name.slice(0,8),entries:entries.length,images:names,otherPackages:docs.map(x=>path.posix.basename(x))});
+          const home=os.homedir(), base=path.join(home,'.private-project-backups'), root=path.join(home,'backups','local');
+          const ls=p=>{try{return fs.readdirSync(p)}catch{return []}};
+          const read=p=>{try{return fs.readFileSync(p,'utf8')}catch{return ''}};
+          const stat=p=>{try{return fs.statSync(p)}catch{return null}};
+          const file=(...p)=>stat(path.join(...p))?.isFile()??false;
+          const dir=(...p)=>stat(path.join(...p))?.isDirectory()??false;
+          const cron=cp.spawnSync('crontab',['-l'],{encoding:'utf8',timeout:5000,maxBuffer:64000});
+          const active=String(cron.stdout??'').split('\n').filter(l=>/^\s*(?:\d|\*|@)/.test(l));
+          const hostDays=ls(root).filter(x=>/^\d{8}$/.test(x)).sort().reverse();
+          const projectDir={lowcy:'lowcy-small2-20261023',matchthis:'matchthis-independent'};
+          const cap=(cmd,args)=>cp.spawnSync(cmd,args,{encoding:'utf8',timeout:45000,maxBuffer:12000000});
+          async function digest(p){
+           const h=crypto.createHash('sha256');for await(const chunk of fs.createReadStream(p))h.update(chunk);return h.digest('hex');
           }
-          const key=crypto.randomBytes(32),nonce=crypto.randomBytes(12);
-          const wrapped=crypto.publicEncrypt({key:cert,oaepHash:'sha256',padding:crypto.constants.RSA_PKCS1_OAEP_PADDING},key);
-          const enc=crypto.createCipheriv('aes-256-gcm',key,nonce);
-          const packed=Buffer.concat([enc.update(zlib.gzipSync(JSON.stringify(out))),enc.final()]);
-          process.stdout.write(Buffer.concat([Buffer.from('SMALL2A1'),wrapped,nonce,packed,enc.getAuthTag()]));
+          async function inspect(p,entry,cmd,args){
+           const stream=cp.spawn('tar',['-xOzf',p,entry],{stdio:['ignore','pipe','ignore']});
+           const child=cp.spawn(cmd,args,{stdio:['pipe','pipe','ignore']});
+           const done=c=>new Promise(r=>{c.once('error',()=>r(-1));c.once('close',code=>r(code))});
+           const results=Promise.all([done(stream),done(child)]);
+           child.stdin.on('error',()=>{});stream.stdout.on('error',()=>{});
+           stream.stdout.pipe(child.stdin);const chunks=[];let size=0;
+           child.stdout.on('data',buf=>{size+=buf.length;if(size<16000000)chunks.push(buf)});
+           const timeout=setTimeout(()=>{stream.kill();child.kill()},45000);
+           const codes=await results;clearTimeout(timeout);
+           return {ok:codes.every(x=>x===0)&&size<16000000,text:Buffer.concat(chunks).toString('utf8')};
           }
-          main().catch(()=>{process.exitCode=1;});
+          async function archive(p){
+           const folder=path.dirname(p);
+           const expected=read(path.join(folder,'SHA256SUMS')).split('\n').find(x=>/^[a-f0-9]{64}\s+\*?.*backup\.tar\.gz\s*$/i.test(x))?.slice(0,64).toLowerCase();
+           const listing=cap('tar',['-tzf',p]);
+           const entries=String(listing.stdout??'').split('\n').filter(Boolean);
+           const isData=x=>/(?:^|\/)[^/]*(?:\.sql(?:\.gz)?|\.dump|\.pgdump|\.sqlite(?:\.gz)?|db[^/]*\.json)$/i.test(x);
+           const data=entries.filter(isData);
+           const app=entries.find(x=>path.posix.basename(x)==='application.tar.gz');
+           const inner=app?await inspect(p,app,'tar',['-tzf','-']):null;
+           const innerEntries=inner?.ok?inner.text.split('\n').filter(Boolean):[];
+           let dump=null;
+           for(const entry of data.slice(0,3)){
+            if(/\.(?:dump|pgdump)$/i.test(entry)){
+             const r=await inspect(p,entry,'pg_restore',['-l']);
+             dump={kind:'pg-custom',catalog:r.ok&&/TABLE DATA/i.test(r.text),cores:/TABLE DATA\s+\S+\s+(?:results|competitions|users)\s/i.test(r.text)};
+            }else if(/\.sql(?:\.gz)?$/i.test(entry)){
+             const source=/\.gz$/i.test(entry);
+             // Inspect only the dump structure, never output statements or records.
+             const expr='(^-- PostgreSQL database dump|^COPY .* (FROM stdin|FROM STDIN)|^CREATE TABLE |^INSERT INTO )';
+             const r=source?await inspect(p,entry,'sh',['-c','gzip -dc | grep -Ec "$1"','probe',expr]):await inspect(p,entry,'grep',['-Ec',expr]);
+             dump={kind:'pg-sql',catalog:r.ok&&Number(r.text)>0};
+            }else if(/\.json$/i.test(entry)){
+             const r=await inspect(p,entry,'node24',['-e',`let a='';process.stdin.on('data',c=>{if(a.length<20000000)a+=c});process.stdin.on('end',()=>{try{const d=JSON.parse(a);process.stdout.write(String(d?.database?.tables>0&&typeof d?.format==='string'));}catch{process.exitCode=1}})`]);
+             dump={kind:'logical-json',catalog:r.ok&&r.text==='true'};
+            }
+            if(dump?.catalog)break;
+           }
+           return {date:path.basename(folder).slice(0,8),bytes:stat(p)?.size??null,manifestChecksum:expected?await digest(p)===expected:null,tarReadable:listing.status===0,applicationReadable:inner?.ok??false,applicationFiles:innerEntries.length,hasCode:innerEntries.some(x=>/\/(?:server\.(?:c?js)|index\.html|package\.json)$/i.test(x)),databaseMembers:data.length,nestedDataFiles:innerEntries.filter(isData).length,databaseCheck:dump};
+          }
+          (async()=>{
+           const result={provider:{visibleDays:hostDays.length,newest:hostDays[0]??null,appFiles:{}},scheduler:{readable:cron.status===0,matchedDaily:active.filter(l=>/full-backup-20261110|independent-project-backups/.test(l)).length},projects:{}};
+           for(const [name,app] of Object.entries(projectDir)){
+            result.provider.appFiles[name]=hostDays.slice(0,7).filter(d=>dir(root,d,app)).length;
+            const by=ls(path.join(base,name)).filter(d=>/^\d{8}-\d{6}$/.test(d)).sort().filter(d=>file(base,name,d,'backup.tar.gz'));
+            result.projects[name]={count:by.length,oldest:by[0]?.slice(0,8),newest:by.at(-1)?.slice(0,8),samples:[]};
+            for(const d of [by.at(-1)])if(d)result.projects[name].samples.push(await archive(path.join(base,name,d,'backup.tar.gz')));
+           }
+           const cert="-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEA2pvjhxO7b2TShlCPD8/l\ndavoyMHy0+WaLhBVpljjbyIjbnHRKnRG7MNq3QCGU1drtGQxq60pIIGKcLtbrTwq\n5o+GUBMJp3qsAqLdCZVGIduSOD6dr+BW9vLuaxeksip0Oj9DiN8kF89+Pxctg8NS\nxlH1GeDBwrBe+4Q1KNZzdFNBgg3o7zsfH1b3I3lAMeVkXENsGQQWBmm9zcXKDBix\nrMUKU8qcAwdpnPyAZc1ks8rE8nX7Jl2UbT0ryPVfZ5IuZh6FSScso/nuNpm7gV/f\nyYYQALetCZniSLA/zhLVgmbdJMHXPq1EfMy4PoeHjOVn2T3BBldzGdegrn4LLswG\nwr4YLwZnqVqDNawQBaeS8A2TDd6qardkSPYqInSaMDZ6tHit1T+UA9Ok1t2tlRZc\n7dqq3ILtr+aOmIfI88tzWRibNdilOlv5eYz5oaoUWV5mgf+ifABmGWu4+Eb/g94c\nOOXNKeDBWYzBrU4ePnpaMa+Uq6MrEiTtFZT0aYUYxwrlAgMBAAE=\n-----END PUBLIC KEY-----\n";
+           const key=crypto.randomBytes(32),nonce=crypto.randomBytes(12);
+           const enc=crypto.createCipheriv('aes-256-gcm',key,nonce);
+           const wrapped=crypto.publicEncrypt({key:cert,oaepHash:'sha256',padding:crypto.constants.RSA_PKCS1_OAEP_PADDING},key);
+           const payload=Buffer.concat([enc.update(zlib.gzipSync(JSON.stringify(result))),enc.final()]);
+           process.stdout.write('SMALL2_PROBE '+Buffer.concat([wrapped,nonce,payload,enc.getAuthTag()]).toString('base64')+'\n');
+          })().catch(()=>{process.exitCode=1});
           SCAN
-          test "$(head -c 8 inventory.bin)" = SMALL2A1
-      - name: Preserve encrypted inventory
-        uses: actions/upload-artifact@v4
-        with:
-          name: small2-encrypted-photo-sample
-          path: inventory.bin
-          retention-days: 1
-          compression-level: 0
-          if-no-files-found: error
