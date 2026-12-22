@@ -2307,12 +2307,19 @@ function apply2022to2025(db,store){
    .run('Łeba, Morze Bałtyckie','archive-2011-03-26-baltyk-okreg-morskie-mo',
      'https://pzw7.ompzw.pl/files/filesfile/1/file-2441.xls','Morze Bałtyckie');
 
- // The club confirmed the venue separately from the end-of-year podium source.
+ // The club confirmed the date and venue separately from the end-of-year podium source.
+ const lasomin2024Id='archive-2024-karpiowe-mistrzostwa-kola';
+ const lasomin2024Source='https://pzw7.ompzw.pl/artykul/karpiowe-i-feederowe-wyniki-gpx-i-mistrzostw-kola-2024';
  db.prepare(`UPDATE pzw7_event_meta SET venue=?,notes=?
-   WHERE event_id=? AND source_url=? AND COALESCE(venue,'')='' AND gp=0
+   WHERE event_id=? AND source_url=? AND gp=0
+   AND (COALESCE(venue,'')='' OR (venue='Lasomin' AND notes=?))
    AND EXISTS (SELECT 1 FROM pzw7_player_events e WHERE e.id=pzw7_event_meta.event_id AND e.event_date=? AND e.status='finished')`)
-   .run('Lasomin','Oficjalne podsumowanie Koła nr 7 publikuje podium, ale nie podaje daty dziennej, wag ani punktów. Łowisko Lasomin potwierdzone przez Koło. To klasyfikacja mistrzostw, odrębna od rocznego GPx i od zawodów GPx w Lasominie.',
-     'archive-2024-karpiowe-mistrzostwa-kola','https://pzw7.ompzw.pl/artykul/karpiowe-i-feederowe-wyniki-gpx-i-mistrzostw-kola-2024','2024');
+   .run('Lasomin','Oficjalne podsumowanie Koła nr 7 publikuje podium, ale nie podaje wag ani punktów. Data i łowisko potwierdzone przez Koło. To klasyfikacja mistrzostw, odrębna od rocznego GPx i od zawodów GPx w Lasominie.',
+     lasomin2024Id,lasomin2024Source,'Oficjalne podsumowanie Koła nr 7 publikuje podium, ale nie podaje daty dziennej, wag ani punktów. Łowisko Lasomin potwierdzone przez Koło. To klasyfikacja mistrzostw, odrębna od rocznego GPx i od zawodów GPx w Lasominie.','2024');
+ db.prepare(`UPDATE pzw7_player_events SET event_date=?
+   WHERE id=? AND event_date=? AND status='finished'
+   AND EXISTS (SELECT 1 FROM pzw7_event_meta m WHERE m.event_id=pzw7_player_events.id AND m.source_url=? AND m.venue=? AND m.gp=0)`)
+   .run('2024-06-08',lasomin2024Id,'2024',lasomin2024Source,'Lasomin');
 
  // Source describes Brzóze as a friendly event after GP had ended.
  db.prepare('UPDATE pzw7_event_meta SET gp=0 WHERE event_id=? AND source_url=? AND gp=1').run('archive-2015-11-14-brzoze','https://pzw7.ompzw.pl/artykul/2015-spinning-brzoze-14-11-2015');

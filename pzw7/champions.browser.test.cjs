@@ -57,7 +57,10 @@ const resultsFixture=[
   }
   const lasomin=api.find(x=>x.id==='archive-2024-karpiowe-mistrzostwa-kola');
   assert.equal(lasomin?.venue,'Lasomin');
-  assert.equal(lasomin.date_label,'2024 (brak daty dziennej)');
+  assert.equal(lasomin.date_label,'08.06.2024');
+  const lasominResults=await (await fetch(base+'/api/results?event='+lasomin.id)).json();
+  assert.equal(lasominResults.event.event_date,'2024-06-08');
+  assert.equal(lasominResults.event.gp,0);
   assert.deepEqual(lasomin.podia[0].rows.map(x=>[x.place,x.name]),[[1,'Przemysław Kuligowski'],[2,'Maciej Fabisiak'],[3,'Marcin Czarnocki']]);
   const wieliszew2025=api.find(x=>x.id==='archive-2025-04-12-wieliszew-feeder-mk');
   assert.deepEqual(wieliszew2025?.podia[0].rows.map(x=>[x.place,x.name,x.source_place]),[[1,'Maciej Fabisiak',undefined],[2,'Paweł Grzegorczyk',undefined],[2,'Piotr Kozak',undefined],[3,'Michał Sulej',4]]);
