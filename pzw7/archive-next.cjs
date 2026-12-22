@@ -2307,6 +2307,13 @@ function apply2022to2025(db,store){
    .run('Łeba, Morze Bałtyckie','archive-2011-03-26-baltyk-okreg-morskie-mo',
      'https://pzw7.ompzw.pl/files/filesfile/1/file-2441.xls','Morze Bałtyckie');
 
+ // The club confirmed the venue separately from the end-of-year podium source.
+ db.prepare(`UPDATE pzw7_event_meta SET venue=?,notes=?
+   WHERE event_id=? AND source_url=? AND COALESCE(venue,'')='' AND gp=0
+   AND EXISTS (SELECT 1 FROM pzw7_player_events e WHERE e.id=pzw7_event_meta.event_id AND e.event_date=? AND e.status='finished')`)
+   .run('Lasomin','Oficjalne podsumowanie Koła nr 7 publikuje podium, ale nie podaje daty dziennej, wag ani punktów. Łowisko Lasomin potwierdzone przez Koło. To klasyfikacja mistrzostw, odrębna od rocznego GPx i od zawodów GPx w Lasominie.',
+     'archive-2024-karpiowe-mistrzostwa-kola','https://pzw7.ompzw.pl/artykul/karpiowe-i-feederowe-wyniki-gpx-i-mistrzostw-kola-2024','2024');
+
  // Source describes Brzóze as a friendly event after GP had ended.
  db.prepare('UPDATE pzw7_event_meta SET gp=0 WHERE event_id=? AND source_url=? AND gp=1').run('archive-2015-11-14-brzoze','https://pzw7.ompzw.pl/artykul/2015-spinning-brzoze-14-11-2015');
  const gp=a.classifications.map(c=>({id:c.id,status:attempt(()=>historical.apply(db,store,{events:[],classifications:[c]},c.id+'-source-v1',0,0,c.rows.length))}));
