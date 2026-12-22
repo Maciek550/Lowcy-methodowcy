@@ -1,0 +1,98 @@
+name: SMALL2 read-only metadata inventory
+on:
+  push:
+    branches: [diagnostics/small2-audit-20261222]
+    paths: ['.github/workflows/small2-readonly-inventory.yml']
+permissions: {}
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - name: Read and encrypt metadata on hosting account
+        env:
+          SSHPASS: ${{ secrets.SMALL2_SSH_PASSWORD }}
+        run: |
+          set -euo pipefail
+          test -n "$SSHPASS"
+          command -v sshpass >/dev/null || sudo apt-get -qq install -y sshpass
+          host_keys="$(mktemp)"
+          ssh-keyscan -T 15 -t ed25519 s3.small.pl > "$host_keys" 2>/dev/null
+          test "$(ssh-keygen -lf "$host_keys" -E sha256 | awk '{print $2}')" = 'SHA256:mr4Xcr1WrWoINIWGI2KwI3c/KI94+L2hL4FVeCsphh8'
+          sshpass -e ssh -T -o ConnectTimeout=20 -o StrictHostKeyChecking=yes -o "UserKnownHostsFile=$host_keys" lowcymethodowcy@s3.small.pl 'nice -n 10 node24 -' > inventory.bin 2>/dev/null <<'SCAN'
+          'use strict';
+          const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),zlib=require('node:zlib');
+          const {pipeline}=require('node:stream/promises'),{Readable}=require('node:stream');
+          const home=require('node:os').homedir();
+          const cert="-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAwE1M8aYQe/kVul/ZmVOB\nYn/bFBWPQWDk4Z2m5SMGIC6/7XT7GpT/6MuxlJvXSYvm1wUgG6T+x383ah32QUrY\nu38rxWybBywc+Q/JSgIfQSs4N4ulyRPrm2hMeRYHQgDYL+9kjFnpBAtVdhnHVrR8\nbp8QS0lEfaAPmUaxkwr/igSqj8u3je7njHSNn/1VSlTG2PGaogBUrudbZ6VzGoIs\najWTG9fa3yGoPuTk72lHq39lUKTSpuF22yP9/nm2EDBx7E6nEWjKU8uUUgdmONV3\ns/UWSRPjOgTFwyKNhYXn4hnbVPSKFwcKBAf6po568fA1bufCfrmiu4Mx8T8oSwHE\nmVTfT/2ENyCYygnvPzz/rdy0GWZAemaEywmmCWnDtQty58TKxOd5C+v3O/soRq8T\nhYTnHLbf27YO0w/7aW7QxFA8mo5g6ktzJ9hTdZUvZ41sBMhI8vqpN9j/+Dt/czG3\n9vrdlFn0mkUgDmIAUxS1wVkVPL4mEyQQT4aOmN8eMzNlAgMBAAE=\n-----END PUBLIC KEY-----\n";
+          const key=crypto.randomBytes(32),nonce=crypto.randomBytes(12);
+          const wrapped=crypto.publicEncrypt({key:cert,oaepHash:'sha256',padding:crypto.constants.RSA_PKCS1_OAEP_PADDING},key);
+          const enc=crypto.createCipheriv('aes-256-gcm',key,nonce);
+          const mimeText=/\.(?:html?|css|js|mjs|cjs|json|xml|svg|txt|csv|log|ndjson|ya?ml|sql)$/i;
+          const staticFile=/\.(?:html?|css|js|mjs|cjs|json|xml|svg|txt|csv|log|ndjson|ya?ml|sql|png|jpe?g|avif|webp|gif|zip|gz|bz2|xz|7z|tar|pdf|sqlite3?|db|bak|mp4|webm|woff2?|ttf|webmanifest)$/i;
+          const neverRead=/(^|\/)(?:\.[^/]+|config(?:uration)?|credentials?|secrets?|private|mail|logs?|backups)(?:\/|\.|$)/i;
+          const rootDev=fs.lstatSync(home).dev;
+          const rows=[],dirs=[],errors=[],omitted=[];
+          const deadline=Date.now()+215000;
+          function walk(abs,rel){
+            let s;try{s=fs.lstatSync(abs)}catch(e){errors.push([rel,e.code]);return}
+            if(s.dev!==rootDev){omitted.push([rel,'inny system plików']);return}
+            if(s.isDirectory()){
+              dirs.push([rel,s.blocks*512]);
+              if (rel==='backups/local'){omitted.push([rel,'kopie dostawcy poza limitem']);return}
+              let children;try{children=fs.readdirSync(abs)}catch(e){errors.push([rel,e.code]);return}
+              for(const n of children)walk(path.join(abs,n),rel?rel+'/'+n:n);
+            }else if(s.isFile()){rows.push([rel,s.size,s.blocks*512,s.nlink>1?String(s.ino):null,Math.trunc(s.mtimeMs/1000)])}
+            else {omitted.push([rel,s.isSymbolicLink()?'dowiązanie (bez śledzenia)':'plik specjalny'])}
+          }
+          function safeStat(rel,n){const p=path.join(home,rel),s=fs.lstatSync(p);if(!s.isFile()||s.size!==n)throw Error('zmiana');return p}
+          function digest(rel,n){
+            const fd=fs.openSync(safeStat(rel,n),fs.constants.O_RDONLY|fs.constants.O_NOFOLLOW);
+            try{const hash=crypto.createHash('sha256');let k; while((k=fs.readSync(fd,buf,0,buf.length,null))>0){hash.update(buf.subarray(0,k));if(Date.now()>deadline)throw Error('czas');}return hash.digest('hex')}finally{fs.closeSync(fd)}
+          }
+          const buf=Buffer.alloc(1<<20);
+          async function main(){
+            walk(home,'');
+            const safe=rows.filter(r=>!neverRead.test(r[0]));
+            const bySize=new Map();
+            for(const a of safe)if(a[1]>=131072&&staticFile.test(a[0])){if(!bySize.has(a[1]))bySize.set(a[1],[]);bySize.get(a[1]).push(a)}
+            let hashBytes=0,zipBytes=0,hashCount=0,zipCount=0,hashErrors=0,zipErrors=0;
+            const duplicateGroups=[];
+            for(const [size,group] of [...bySize].sort((a,b)=>b[0]-a[0])){
+              if(group.length<2||size>536870912||hashBytes+size*group.length>2048*1024*1024||Date.now()>deadline)continue;
+              const hashes=new Map(),inodeHashes=new Map();
+              for(const [p,n,,inode] of group){
+                let h=inode&&inodeHashes.get(inode);
+                if(!h)try{hashBytes+=n;h=digest(p,n);hashCount++;if(inode)inodeHashes.set(inode,h)}catch(e){hashErrors++;continue}
+                if(!hashes.has(h))hashes.set(h,[]);hashes.get(h).push(p);
+              }
+              for(const g of hashes.values())if(g.length>1)duplicateGroups.push(g);
+            }
+            const compression=[];
+            for(const [p,n] of safe.filter(r=>r[1]>=4096&&r[1]<=16777216&&mimeText.test(r[0])).sort((a,b)=>b[1]-a[1])){
+              if(zipBytes+n>256*1024*1024||Date.now()>deadline)continue;
+              try{const fd=fs.openSync(safeStat(p,n),fs.constants.O_RDONLY|fs.constants.O_NOFOLLOW);
+                let src;try{src=fs.readFileSync(fd)}finally{fs.closeSync(fd)}
+                if(src.length!==n)continue;
+                zipBytes+=n;zipCount++;
+                compression.push([p,zlib.gzipSync(src,{level:6}).length]);
+              }catch(e){zipErrors++}
+            }
+            const meta={files:rows.length,directories:dirs.length,hashBytes,zipBytes,hashCount,zipCount,hashErrors,zipErrors,ended:new Date().toISOString()};
+            const records=[['meta',[meta]],['f',rows],['d',dirs],['error',errors],['omit',omitted],['dup',duplicateGroups],['gzip',compression]];
+            const prefix=Buffer.concat([Buffer.from('SMALL2A1'),wrapped,nonce]);
+            process.stdout.write(prefix);
+            await pipeline(Readable.from((function*(){for(const [kind,ls] of records)for(const row of ls)yield JSON.stringify([kind,row])+'\n'})()),zlib.createGzip(),enc,process.stdout,{end:false});
+            process.stdout.write(enc.getAuthTag());
+          }
+          main().catch(()=>{process.exitCode=1});
+          SCAN
+          test "$(head -c 8 inventory.bin)" = SMALL2A1
+      - name: Preserve encrypted inventory
+        uses: actions/upload-artifact@v4
+        with:
+          name: small2-encrypted-inventory
+          path: inventory.bin
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
