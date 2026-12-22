@@ -1,0 +1,67 @@
+name: SMALL2 read-only disk growth monitor
+on:
+  push:
+    branches: [diagnostics/small2-audit-20261222]
+    paths: ['.github/workflows/small2-disk-watch.yml']
+permissions: {}
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Measure file sizes and seal the report on the host
+        env:
+          SSHPASS: ${{ secrets.SMALL2_SSH_PASSWORD }}
+        run: |
+          set -euo pipefail
+          test -n "$SSHPASS"
+          command -v sshpass >/dev/null || sudo apt-get -qq install -y sshpass
+          host_keys="$(mktemp)"
+          for attempt in 1 2 3; do
+            if ssh-keyscan -T 10 -t ed25519 s3.small.pl > "$host_keys" 2>/dev/null; then break; fi
+            sleep 2
+          done
+          test "$(ssh-keygen -lf "$host_keys" -E sha256 | awk '{print $2}')" = 'SHA256:mr4Xcr1WrWoINIWGI2KwI3c/KI94+L2hL4FVeCsphh8'
+          sshpass -e ssh -T -o ConnectTimeout=20 -o StrictHostKeyChecking=yes -o "UserKnownHostsFile=$host_keys" lowcymethodowcy@s3.small.pl 'nice -n 10 node24 -' 2>/dev/null <<'SCAN'
+          'use strict';
+          const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),crypto=require('node:crypto'),zlib=require('node:zlib');
+          const cert="-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAtA3v6LYToMCohkyva4Ld\nDxMkLUWNWDlttNqr7AUYcyG8ms73YE8dkAofHq7Hkzc6RcoXMGEgMLfeaEHlAiOU\ny1V5Or0aUJA3mFW7fLnMam7Xc9XXscUIKwYU+ShWfNXCnkYQYjIV0tMyX/ou2ppF\ncNuSLYeCFOhjQ9OjXuzrEx+ZrWbZueKSyPr0Hc0UAND/izmhxwAYMvB25J73mr2x\nwMd1H+7fSUuAJP/ctkgg3sNoQpFD891D8RCMSrN/F0TEOz1NwxzxyGo+jajj+GXx\nVKv43SPuSTPPAByfTox+auTD3B60kZQW+0svRphvR8IgOOwD6BHE9lanrFXsswHS\nCbEz4n31VrRZtqtf1ZH3N3SjUO101LnIKI8d8yw6zMj9gncuS2zuC8nAPZOIcVOH\nOUVY3JUIaYWEwhZoNyc/uSMYOgpQkxu1SQMtPte955CQ8qy6cSnnfE7cf4cGjJ3m\noTJfL+MN0eVNtM7JRgwF9gYs2HVjkUkjXfuAs/EPXagdAgMBAAE=\n-----END PUBLIC KEY-----\n",includeNames=true;
+          const home=fs.realpathSync(os.homedir());
+          const seen=new Set(), files=[], directories=new Set(), links=new Set(), buckets=new Map(), errors=[];
+          const deltaWindow=72*3600*1000;
+          let total=0,logical=0;
+          const bump=(key,amount)=>buckets.set(key,(buckets.get(key)||0)+amount);
+          const which=rel=>{
+            const p=rel.split('/');
+            if(['domains','repositories','.private-project-backups'].includes(p[0])&&p.length>1)return p.slice(0,2).join('/');
+            if(p[0]==='pzw7-independent'&&p[1]==='backups')return 'pzw7-independent/backups';
+            return p.length===1?'(pliki główne)':p[0];
+          };
+          function walk(rel){
+            const abs=path.join(home,rel);
+            let ds;try{ds=fs.readdirSync(abs,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name));}catch(e){errors.push([rel,e.code]);return;}
+            for(const e of ds){
+              const p=rel?rel+'/'+e.name:e.name;
+              if(p==='backups/local')continue;
+              if(e.isSymbolicLink()){links.add(p);continue;}
+              if(e.isDirectory()){directories.add(p);walk(p);continue;}
+              if(!e.isFile())continue;
+              let s;try{s=fs.lstatSync(path.join(home,p));}catch(x){errors.push([p,x.code]);continue;}
+              if(!s.isFile()||s.isSymbolicLink())continue;
+              const k=s.dev+':'+s.ino;
+              const allocated=seen.has(k)?0:s.blocks*512;
+              seen.add(k);total+=allocated;logical+=s.size;bump(which(p),allocated);
+              files.push({p,a:allocated,s:s.size,m:Math.trunc(s.mtimeMs)});
+            }
+          }
+          walk('');
+          const large=files.filter(f=>f.a>=64*1024*1024).sort((a,b)=>b.a-a.a);
+          const recent=files.filter(f=>f.m>Date.now()-deltaWindow&&f.a>=1024*1024).sort((a,b)=>b.a-a.a).slice(0,40);
+          const result={at:new Date().toISOString(),total,logical,count:files.length,dirs:directories.size,symlinks:links.size,errors:errors.slice(0,25),errorCount:errors.length,buckets:[...buckets].sort((a,b)=>b[1]-a[1]),large:large.slice(0,150),recent,...(includeNames?{names:files.map(x=>x.p)}:{})};
+          const key=crypto.randomBytes(32),nonce=crypto.randomBytes(12);
+          const enc=crypto.createCipheriv('aes-256-gcm',key,nonce);
+          const wrapped=crypto.publicEncrypt({key:cert,oaepHash:'sha256',padding:crypto.constants.RSA_PKCS1_OAEP_PADDING},key);
+          const payload=Buffer.concat([enc.update(zlib.gzipSync(JSON.stringify(result))),enc.final()]);
+          const chunks=Buffer.concat([wrapped,nonce,payload,enc.getAuthTag()]).toString('base64').match(/.{1,850}/g);
+          for(let i=0;i<chunks.length;i++)process.stdout.write('SMALL2_WATCH '+i+'/'+chunks.length+' '+chunks[i]+'\n');
+          SCAN
