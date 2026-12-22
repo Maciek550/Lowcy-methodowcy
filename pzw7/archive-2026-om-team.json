@@ -1,6 +1,162 @@
 {
   "events": [
     {
+      "id": "archive-2026-08-29-national-mamry-cup",
+      "event_date": "2026-08-29",
+      "title": "Mamry Cup 2026 (29–30.08.2026)",
+      "discipline": "Spinning teamowy",
+      "venue": "Jezioro Mamry",
+      "gp": false,
+      "source_url": "https://xtramarlin.pl/wyniki/pdf/wyniki696.pdf",
+      "note": "Jeden wspólny ranking z dwóch dni (bez odrębnych klasyfikacji turowych). Art Fishing Team figuruje w protokole z jednym zawodnikiem. 16 szczupaków, najdłuższy 78 cm, bez punktów karnych. Łowisko: https://lowieryby.pl/kalendarz-zawodow/mamry-cup-2026-jezioro-mamry.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – wynik Artura Woźniaka",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Nr startowy",
+            "Ryby [szt.]",
+            "Najdłuższa [cm]",
+            "Punkty za ryby",
+            "Punkty karne"
+          ],
+          "rows": [
+            {
+              "first_name": "Artur",
+              "last_name": "Woźniak",
+              "source": "Woźniak Artur",
+              "round_key": "overall",
+              "placing": 13,
+              "weight_g": null,
+              "points": 57410,
+              "point_label": "Punkty za ryby",
+              "note": "",
+              "cells": [
+                "13",
+                "Art Fishing Team",
+                "Artur Woźniak",
+                "10",
+                "16",
+                "78",
+                "57410",
+                "0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-2024-08-24-national-mamry-cup",
+      "event_date": "2024-08-24",
+      "title": "Mamry Cup vol. 2 (24–25.08.2024)",
+      "discipline": "Spinning teamowy",
+      "venue": "",
+      "gp": false,
+      "source_url": "https://xtramarlin.pl/v2/cycle/165",
+      "note": "Wspólny start Artura Woźniaka i Marcina Wzorka jako ART Team. Zachowano wydrukowane miejsca w turach i miejsce z klasyfikacji końcowej. Punktów sektorowych nie sumowano: w tabelach źródłowych pola punktowe są zerowe także u załóg z rybami. Dokładne łowisko nieopisane w dostępnym protokole. Tura I: https://xtramarlin.pl/wyniki/pdf/wyniki386.pdf. Tura II: https://xtramarlin.pl/wyniki/pdf/wyniki387.pdf.",
+      "sections": [
+        {
+          "label": "Klasyfikacja końcowa – wynik Artura Woźniaka",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Nr startowy",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "first_name": "Artur",
+              "last_name": "Woźniak",
+              "source": "Woźniak Artur",
+              "round_key": "overall",
+              "placing": 30,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "30",
+                "ART Team",
+                "Artur Woźniak",
+                "Marcin Wzorek",
+                "2",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 1 (24.08.2024)",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Nr startowy",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "first_name": "Artur",
+              "last_name": "Woźniak",
+              "source": "Woźniak Artur",
+              "round_key": "T1",
+              "placing": 25,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "25",
+                "ART Team",
+                "Artur Woźniak",
+                "Marcin Wzorek",
+                "2",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tura 2 (25.08.2024)",
+          "headers": [
+            "Miejsce",
+            "Team",
+            "Zawodnik",
+            "Partner",
+            "Nr startowy",
+            "Ryby [szt.]"
+          ],
+          "rows": [
+            {
+              "first_name": "Artur",
+              "last_name": "Woźniak",
+              "source": "Woźniak Artur",
+              "round_key": "T2",
+              "placing": 20,
+              "weight_g": null,
+              "points": null,
+              "point_label": null,
+              "note": "",
+              "cells": [
+                "20",
+                "ART Team",
+                "Artur Woźniak",
+                "Marcin Wzorek",
+                "2",
+                "0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "archive-2024-11-23-okreg-spinning-puchar-prezesa-legionowo",
       "event_date": "2024-11-23",
       "title": "Puchar Prezesa Koła nr 13 Legionowo – spinning teamowy",
