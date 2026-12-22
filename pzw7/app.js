@@ -353,7 +353,9 @@ async function championsView(seq){
       const cards=shown.filter(e=>e.discipline===d).map(e=>{
         const link=n('a','Pełne wyniki',{href:'?wyniki='+encodeURIComponent(e.id)});
         link.addEventListener('click',ev=>{if(ev.button!==0||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;ev.preventDefault();showResults(e.id)});
-        const node=box('card champion-card',heading(e.title,'h3'),box('champion-meta',n('strong',e.date_label),n('span',e.venue||'Łowisko niepotwierdzone')));
+        const venue=e.venue?.trim().replace(/^łowisko(?:\s*:\s*|\s+)/iu,'').trim();
+        const venueLabel=venue?venue[0].toLocaleUpperCase('pl')+venue.slice(1):'Łowisko niepotwierdzone';
+        const node=box('card champion-card',heading(e.title,'h3'),box('champion-meta',n('strong',e.date_label),n('span',venueLabel)));
         for(const podium of e.podia){
           const rows=podium.rows.map(x=>[x.place,x.source_place?box('champion-person',n('span',x.name),n('small',x.source_place+'. miejsce w protokole')):x.name]);
           const grid=table(['Miejsce',podium.team?'Drużyna':'Zawodnik'],rows,2,rows.map(r=>r[0]));

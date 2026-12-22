@@ -24,7 +24,7 @@ assert.equal(edition({...entry,title:'GPx Koła nr 7'},sample),null);
 assert.equal(edition(entry,{rows:[{round_key:'T1',placing:1,first_name:'Iga',last_name:'Tura'}],sections:[]}),null);
 const resultsFixture=[
   {id:'pzw7-archive-20260418-wieliszew',title:'Feederowe Mistrzostwa Koła',year:'2026',discipline:'Feeder',date_label:'18.04.2026',venue:'Zalew Zegrzyński – Wieliszew',podia:[{label:'',team:false,complete:true,rows:[{place:1,name:'Maciej Fabisiak'},{place:2,name:'Piotr Machalski'},{place:3,name:'Tomasz Mackiewicz'}]}]},
-  {...filtered,id:'fixture-2',discipline:'Spławik'}
+  {...filtered,id:'fixture-2',discipline:'Spławik',venue:'Łowisko Lasomin'}
 ];
 (async()=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'pzw7-champions-'));
@@ -89,6 +89,7 @@ const resultsFixture=[
    assert.match(page.url(),/mistrzowie=1/);
    assert.equal(await page.locator('.champion-card').count(),2);
    assert.equal(await page.locator('.champion-card').first().getByText('18.04.2026').count(),1);
+   assert.deepEqual((await page.locator('.champion-meta span').allTextContents()).sort(),['Lasomin','Zalew Zegrzyński – Wieliszew']);
    assert.equal(await page.locator('.medal-1').count(),3);
    assert.equal(await page.locator('.champion-place-2').count(),3);
    await page.getByText('2. miejsce ex aequo.',{exact:true}).waitFor();
