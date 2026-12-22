@@ -362,3 +362,41 @@ main table:not(.compact-table) th{max-width:125px}
 .calendar-heading h2,main[data-view=home] .calendar-heading h2{margin:0}
 .calendar-heading button{flex:none}
 .admin-panel .field[hidden],.admin-panel .admin-competition-form-status[hidden],.admin-panel .admin-competition-gp[hidden]{display:none}
+
+/* Mistrzostwa Koła: compact, high-contrast podiums with domestic ranking ties preserved. */
+.champions-view h1{margin:0 0 6px;font-size:clamp(1.48rem,4vw,2.1rem);color:var(--green)}
+.champions-view>.muted{margin:0 0 14px}
+.champions-filters{margin-bottom:6px}
+.champion-discipline{margin:18px 0 24px}
+.champion-discipline>h2{font-size:1.16rem;margin:0 0 10px;padding:7px 10px;border-left:4px solid #347758;background:#e1eee5;border-radius:4px;color:#143f2d}
+.champion-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px;align-items:start}
+.champion-card{min-width:0;padding:12px}
+.champion-card h3{margin:0 0 5px;font-size:1rem;line-height:1.26}
+.champion-meta{display:flex;flex-wrap:wrap;gap:3px 12px;color:#34564b;margin-bottom:8px;font-size:.86rem}
+.champion-meta strong{white-space:nowrap;color:#193e31}
+.champion-podium h4{margin:7px 1px 4px;font-size:.9rem}
+.champion-podium .scroll{overflow:visible}
+.champion-podium table{width:100%;min-width:0;table-layout:fixed;margin:0}
+.champion-podium :is(td,th){padding:5px 8px;white-space:normal;overflow-wrap:anywhere}
+.champion-podium :is(td,th):first-child{width:74px;text-align:center}
+.champion-podium .place-medal{margin-inline:0}
+.champion-podium .champion-place-1 td{background:#ffefb5;color:#4f3400}
+.champion-podium .champion-place-2 td{background:#e5edf5;color:#24374a}
+.champion-podium .champion-place-3 td{background:#f8dfcf;color:#542a12}
+.champion-podium tbody tr td:last-child{font-weight:680}
+.champion-card>.muted{font-size:.84rem;margin:6px 0}
+.champion-links{margin-top:8px;font-size:.86rem}
+.champion-links a{font-weight:675}
+@media(min-width:901px){
+ #navigation button[data-view=champions]{white-space:normal;max-width:145px;line-height:1.12}
+}
+@media(max-width:600px){
+ #navigation:has(button[data-view=champions]){grid-template-columns:repeat(12,minmax(0,1fr));gap:2px 4px}
+ #navigation:has(button[data-view=champions])>button{grid-column:span 4}
+ #navigation:has(button[data-view=champions])>button[data-view=champions]{grid-column:span 8}
+ #navigation:is(:has(button[data-view=profile]:not([hidden])),:has(button[data-view=admin]:not([hidden]))):has(button[data-view=champions]){grid-template-columns:repeat(12,minmax(0,1fr))}
+ #navigation:is(:has(button[data-view=profile]:not([hidden])),:has(button[data-view=admin]:not([hidden]))):has(button[data-view=champions])>button{grid-column:span 4}
+ #navigation:is(:has(button[data-view=profile]:not([hidden])),:has(button[data-view=admin]:not([hidden]))):has(button[data-view=champions])>button:is([data-view=points],[data-view=profile],[data-view=admin]){grid-column:span 3}
+ #navigation:is(:has(button[data-view=profile]:not([hidden])),:has(button[data-view=admin]:not([hidden]))):has(button[data-view=champions])>button[data-view=champions]{grid-column:span 6}
+ .champion-card{padding:9px}
+}

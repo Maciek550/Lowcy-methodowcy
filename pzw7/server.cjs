@@ -764,7 +764,7 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
   const staticFiles={'/':['index.html','text/html; charset=utf-8'],'/app.js':['app.js','text/javascript; charset=utf-8'],'/style.css':['style.css','text/css; charset=utf-8'],'/pzw7-title-serif.woff2':['pzw7-title-serif.woff2','font/woff2'],'/pzw7-title-font-OFL.txt':['pzw7-title-font-OFL.txt','text/plain; charset=utf-8'],'/admin-players.js':['admin-players.js','text/javascript; charset=utf-8'],'/icon.svg':['icon.svg','image/svg+xml'],'/logo.avif':['logo.avif','image/avif'],'/favicon.ico':['logo.avif','image/avif'],'/manifest.webmanifest':['manifest.webmanifest','application/manifest+json; charset=utf-8'],'/pwa-192.png':['pwa-192.png','image/png'],'/pwa-512.png':['pwa-512.png','image/png'],'/pwa-maskable-512.png':['pwa-maskable-512.png','image/png'],'/sw.js':['sw.js','text/javascript; charset=utf-8'],'/pwa-install.js':['pwa-install.js','text/javascript; charset=utf-8']};
   // These responses are public and identical with or without a session.
   // Never compress account, admin, login or other private responses here.
-  const compressedPublicJSON=new Set(['/api/events','/api/results','/api/gp','/api/gp-seasons']);
+  const compressedPublicJSON=new Set(['/api/events','/api/results','/api/gp','/api/gp-seasons','/api/champions']);
   const acceptsGzip=header=>String(header||'').split(',').some(entry=>{
     const [encoding,...params]=entry.trim().toLowerCase().split(';');
     if(encoding.trim()!=='gzip')return false;
@@ -842,6 +842,7 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
       if(m==='GET'&&p==='/api/events')return send(200,events().map(e=>
         e.status==='finished'&&memorialCards.get(e.id)?.url===e.source_url
           ?{...e,result_alias:'Memoriał Michejasza Kujanka'}:e));
+      if(m==='GET'&&p==='/api/champions')return send(200,require('./champions.cjs').list(events(),publicResult));
       if(m==='GET'&&p==='/api/results')return send(200,publicResult(str(url.searchParams.get('event'),100)));
       if(m==='GET'&&p==='/api/gp-seasons')return send(200,historical.seasons(db));
       if(m==='GET'&&p==='/api/gp-rules')return send(200,all(

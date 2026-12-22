@@ -1,0 +1,73 @@
+'use strict';
+const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
+const assert=require('node:assert/strict');
+const {chromium}=require('playwright');
+const {createApp}=require('./server.cjs');
+const {edition}=require('./champions.cjs');
+const entry={id:'fixture',scope:'club',status:'finished',title:'Mistrzostwa Koła nr 7 (12–13.06.2029)',event_date:'2029-06-12',venue:'Łowisko testowe',discipline:'Spławik'};
+const r=(placing,name)=>({placing,cells:[String(placing),name]});
+const section=(label,rows)=>({label,rows,headers:['Miejsce','Zawodnik']});
+const sample={rows:[],sections:[
+  section('Seniorzy – klasyfikacja końcowa',[r(1,'Ola Pierwsza'),r(2,'Jan Drugi'),r(2,'Ada Druga'),r(4,'Jan Czwarty')]),
+  section('Juniorzy – klasyfikacja końcowa',[r(1,'Ala Juniorka')]),
+  section('I tura',[r(1,'Nie z tury')]),section('Memoriał – klasyfikacja końcowa',[r(1,'Nie z memoriału')])
+]};
+const filtered=edition(entry,sample);
+assert.equal(filtered.date_label,'12–13.06.2029');
+assert.deepEqual(filtered.podia.map(x=>[x.label,x.complete,x.rows.map(y=>y.place)]),[['Seniorzy',true,[1,2,2]],['Juniorzy',false,[1]]]);
+assert.equal(edition({...entry,status:'planned'},sample),null);
+assert.equal(edition({...entry,scope:'district'},sample),null);
+assert.equal(edition({...entry,title:'Mistrzostwa Koła nr 22'},sample),null);
+assert.equal(edition({...entry,title:'GPx Koła nr 7'},sample),null);
+assert.equal(edition(entry,{rows:[{round_key:'T1',placing:1,first_name:'Iga',last_name:'Tura'}],sections:[]}),null);
+const resultsFixture=[
+  {id:'pzw7-archive-20260418-wieliszew',title:'Feederowe Mistrzostwa Koła',year:'2026',discipline:'Feeder',date_label:'18.04.2026',venue:'Zalew Zegrzyński – Wieliszew',podia:[{label:'',team:false,complete:true,rows:[{place:1,name:'Maciej Fabisiak'},{place:2,name:'Piotr Machalski'},{place:3,name:'Tomasz Mackiewicz'}]}]},
+  {...filtered,id:'fixture-2',discipline:'Spławik'}
+];
+(async()=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'pzw7-champions-'));
+ const app=createApp({dbFile:path.join(dir,'archive.sqlite'),secure:false,importArchive:true,importNext:true,importMarine:true,importGruntGP:true,importPartialGP:true,importWieliszew:true,import2022to2025:true});
+ let browser;
+ try{
+  await new Promise(resolve=>app.server.listen(0,'127.0.0.1',resolve));
+  const base='http://127.0.0.1:'+app.server.address().port;
+  const response=await fetch(base+'/api/champions');
+  assert.equal(response.status,200);
+  const api=await response.json();
+  assert.ok(api.length>30);
+  const wieliszew=api.find(x=>x.id==='pzw7-archive-20260418-wieliszew');
+  assert.ok(wieliszew);assert.equal(wieliszew.podia[0].rows[0].name,'Maciej Fabisiak');
+  assert.equal(wieliszew.venue,'Zalew Zegrzyński – Wieliszew');
+  assert.ok(!api.some(x=>x.id==='archive-2022-05-07-serock-spinning-mk'));
+  browser=await chromium.launch({headless:true,...(process.env.PZW_CHROMIUM?{executablePath:process.env.PZW_CHROMIUM}:{})});
+  for(const [width,role] of [[320,'guest'],[390,'player'],[1280,'guest']]){
+   const page=await browser.newPage({viewport:{width,height:820}});
+   await page.route('**/api/champions',route=>route.fulfill({json:resultsFixture}));
+   if(role==='player')await page.route('**/api/session',route=>route.fulfill({json:{role:'player',player:{id:1,first_name:'Jan',last_name:'Testowy'}}}));
+   await page.goto(base);
+   await page.locator('#navigation button[data-view=champions]').click();
+   await page.getByRole('heading',{name:'Historia Mistrzów Koła',exact:true}).waitFor();
+   assert.match(page.url(),/mistrzowie=1/);
+   assert.equal(await page.locator('.champion-card').count(),2);
+   assert.equal(await page.locator('.champion-card').first().getByText('18.04.2026').count(),1);
+   assert.equal(await page.locator('.medal-1').count(),3);
+   assert.equal(await page.locator('.champion-place-2').count(),3);
+   assert.notEqual(await page.locator('.champion-place-1 td').first().evaluate(x=>getComputedStyle(x).backgroundColor),await page.locator('.champion-place-3 td').first().evaluate(x=>getComputedStyle(x).backgroundColor));
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   assert.ok(await page.locator('.champion-podium').evaluateAll(nodes=>nodes.every(x=>x.scrollWidth<=x.clientWidth+1)));
+   await page.getByLabel('Dyscyplina',{exact:true}).selectOption('Feeder');
+   await page.getByLabel('Rok',{exact:true}).selectOption('2026');
+   assert.equal(await page.locator('.champion-card').count(),1);
+   await page.getByRole('link',{name:'Pełne wyniki'}).click();
+   await page.waitForURL(/wyniki=pzw7-archive-20260418-wieliszew/);
+   await page.goto(base+'/?mistrzowie=1');
+   await page.getByRole('heading',{name:'Historia Mistrzów Koła',exact:true}).waitFor();
+   await page.close();
+  }
+  console.log('PZW7_CHAMPIONS_OK',api.length);
+ }finally{
+  await browser?.close();
+  await new Promise(resolve=>app.server.close(resolve));
+  app.db.close();fs.rmSync(dir,{recursive:true,force:true});
+ }
+})().catch(err=>{console.error(err);process.exitCode=1;});

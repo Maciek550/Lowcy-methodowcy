@@ -20,11 +20,12 @@ let adminEventFilters=emptyAdminEventFilters();
 let resultFilters={year:'',discipline:'',scope:'',venue:'',search:''},gpFilters={year:'',discipline:''},calendarFilter='';
 const backControl=$('app-back'),routeMarker='pzw7-nav-1';
 let route=null,restoring=false;
-const validViews=new Set(['home','events','results','gp','points','profile','admin','login','register','signup']);
+const validViews=new Set(['home','events','results','gp','points','champions','profile','admin','login','register','signup']);
 function readRoute(state){return state?.app===routeMarker&&validViews.has(state.view)&&Number.isInteger(state.depth)&&state.depth>=0?state:null}
 function routeUrl(view,opts={}){
   const u=new URL(location.href);
   if(view==='results'&&opts.event)u.searchParams.set('wyniki',opts.event);else u.searchParams.delete('wyniki');
+  if(view==='champions')u.searchParams.set('mistrzowie','1');else u.searchParams.delete('mistrzowie');
   return u.pathname+u.search+u.hash;
 }
 function directResultId(){
@@ -302,6 +303,7 @@ async function render(view,opts={},mode='push',state=null){
   try{
     // A detail URL already identifies the event; its response supplies all metadata.
     if(view==='results'&&opts.event){await resultDetail(opts.event,seq);return;}
+    if(view==='champions'){await championsView(seq);return;}
     const loadedEvents=await api('/api/events');if(seq!==sequence)return;events=loadedEvents;main.replaceChildren();
     if(view==='home')home();
     else if(view==='events')eventView();
@@ -330,6 +332,45 @@ const archiveDisciplineAliases=new Map([
 ]);
 const archiveFilterDiscipline=value=>archiveDisciplineAliases.get(disciplineKey(value))??String(value??'').trim();
 const archiveFilterDisciplines=rows=>[...new Set(rows.map(e=>archiveFilterDiscipline(e.discipline)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pl'));
+
+let championsFilters={discipline:'',year:''};
+async function championsView(seq){
+  const editions=await api('/api/champions');if(seq!==sequence)return;
+  const disciplines=[...new Set(editions.map(e=>e.discipline))].sort((a,b)=>a.localeCompare(b,'pl'));
+  const years=[...new Set(editions.map(e=>e.year))].sort().reverse();
+  const discipline=select('discipline',[['','Wszystkie dyscypliny'],...disciplines.map(x=>[x,x])],championsFilters.discipline);
+  const year=select('year',[['','Wszystkie lata'],...years.map(x=>[x,x])],championsFilters.year);
+  discipline.setAttribute('aria-label','Dyscyplina');year.setAttribute('aria-label','Rok');
+  const content=box('champions-content'),count=countStatus();
+  const tab=box('champions-view',heading('Historia Mistrzów Koła','h1'),
+    info('Podia Mistrzostw Koła nr 7 z opublikowanych klasyfikacji końcowych. Remisy zachowują wspólne miejsce; brakujących miejsc nie uzupełniamy z tur.'),
+    box('toolbar champions-filters',field('Dyscyplina',discipline),field('Rok',year)),count,content);
+  const draw=()=>{
+    championsFilters={discipline:discipline.value,year:year.value};
+    const shown=editions.filter(e=>(!discipline.value||e.discipline===discipline.value)&&(!year.value||e.year===year.value));
+    showEventCount(count,editions.length,shown.length,[filterChoice(discipline),filterChoice(year)].filter(Boolean));
+    const groups=[];
+    for(const d of disciplines){
+      const cards=shown.filter(e=>e.discipline===d).map(e=>{
+        const link=n('a','Pełne wyniki',{href:'?wyniki='+encodeURIComponent(e.id)});
+        link.addEventListener('click',ev=>{if(ev.button!==0||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;ev.preventDefault();showResults(e.id)});
+        const node=box('card champion-card',heading(e.title,'h3'),box('champion-meta',n('strong',e.date_label),n('span',e.venue||'Łowisko niepotwierdzone')));
+        for(const podium of e.podia){
+          const rows=podium.rows.map(x=>[x.place,x.name]);
+          const grid=table(['Miejsce',podium.team?'Drużyna':'Zawodnik'],rows,2,rows.map(r=>r[0]));
+          for(const [i,row] of [...grid.querySelectorAll('tbody tr')].entries())row.classList.add('champion-place-'+rows[i][0]);
+          node.append(box('champion-podium',...(podium.label?[heading(podium.label,'h4')]:[]),grid));
+          if(!podium.complete)node.append(info('Pokazano tylko potwierdzone miejsca podium.'));
+        }
+        node.append(box('champion-links',link));return node;
+      });
+      if(cards.length){const section=n('section',null,{class:'champion-discipline'});section.append(heading(d,'h2'),box('champion-grid',...cards));groups.push(section);}
+    }
+    content.replaceChildren(...(groups.length?groups:[empty('Brak potwierdzonego podium dla wybranych filtrów.')]));
+  };
+  discipline.addEventListener('change',draw);year.addEventListener('change',draw);
+  main.replaceChildren(tab);draw();
+}
 
 function calendarView(rows){
   const standard=[...standardDisciplines,...calendarKinds];
@@ -1141,5 +1182,6 @@ loadSession().then(()=>{
   const state=readRoute(history.state);
   if(state)return render(state.view,state.opts,'restore',state);
   const event=directResultId();
+  if(!event&&new URL(location.href).searchParams.get('mistrzowie')==='1')return render('champions',{},'replace');
   return event?render('results',{event},'replace'):render('home',{},'replace');
 }).catch(e=>main.replaceChildren(n('p',e.message,{class:'error'})));
