@@ -57,9 +57,16 @@ jobs:
            const entries=String(listing.stdout??'').split('\n').filter(Boolean);
            const isData=x=>/(?:^|\/)[^/]*(?:\.sql(?:\.gz)?|\.dump|\.pgdump|\.sqlite(?:\.gz)?|db[^/]*\.json)$/i.test(x);
            const data=entries.filter(isData);
+           const topMembers=entries.slice(0,35).map(x=>path.posix.basename(x));
            const app=entries.find(x=>path.posix.basename(x)==='application.tar.gz');
            const inner=app?await inspect(p,app,'tar',['-tzf','-']):null;
            const innerEntries=inner?.ok?inner.text.split('\n').filter(Boolean):[];
+           let resultNested=[];
+           const candidateNames=innerEntries.filter(x=>isData(x)||/\/(?:database|db|databases)\//i.test(x)).slice(0,25).map(x=>x.replace(/^\.\//,''));
+           if(app&&inner?.ok&&candidateNames.length){
+            const details=await inspect(p,app,'tar',['-tvzf','-']);
+            if(details.ok)resultNested=details.text.split('\n').filter(l=>candidateNames.some(n=>l.endsWith('/'+n)||l.endsWith(' '+n))).map(l=>l.trim().split(/\s+/)).map(l=>[l.at(-1),l.find((v,i)=>i>0&&/^\d+$/.test(v))??null]).slice(0,25);
+           }
            let dump=null;
            for(const entry of data.slice(0,3)){
             if(/\.(?:dump|pgdump)$/i.test(entry)){
@@ -77,7 +84,7 @@ jobs:
             }
             if(dump?.catalog)break;
            }
-           return {date:path.basename(folder).slice(0,8),bytes:stat(p)?.size??null,manifestChecksum:expected?await digest(p)===expected:null,tarReadable:listing.status===0,applicationReadable:inner?.ok??false,applicationFiles:innerEntries.length,hasCode:innerEntries.some(x=>/\/(?:server\.(?:c?js)|index\.html|package\.json)$/i.test(x)),databaseMembers:data.length,nestedDataFiles:innerEntries.filter(isData).length,databaseCheck:dump};
+           return {date:path.basename(folder).slice(0,8),bytes:stat(p)?.size??null,manifestChecksum:expected?await digest(p)===expected:null,tarReadable:listing.status===0,applicationReadable:inner?.ok??false,applicationFiles:innerEntries.length,hasCode:innerEntries.some(x=>/\/(?:server\.(?:c?js)|index\.html|package\.json)$/i.test(x)),databaseMembers:data.length,nestedDataFiles:innerEntries.filter(isData).length,databaseCheck:dump,topMembers,candidateNames,resultNested};
           }
           (async()=>{
            const result={provider:{visibleDays:hostDays.length,newest:hostDays[0]??null,appFiles:{}},scheduler:{readable:cron.status===0,matchedDaily:active.filter(l=>/full-backup-20261110|independent-project-backups/.test(l)).length},projects:{}};
