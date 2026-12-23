@@ -1882,6 +1882,51 @@ function withXtraMarlinSerock20(serock20Base){
   sections:[{...serock20Section,rows:serock20Rows}]};
 }
 
+const serock20Jan={
+ first_name:'Jan',last_name:'Frąckiewicz',source:'FRĄCKIEWICZ JAN',round_key:'overall',placing:62,weight_g:null,points:21,
+ point_label:'Punkty za ryby',source_ref:'https://xtramarlin.pl/wyniki/pdf/wyniki67.pdf#page=2',
+ note:'Potwierdzony skład OLD BOY’S TEAM: Jan Frąckiewicz i Wojciech Szubierajski. Drugi zapis z protokołu nie został przypisany Janowi.',
+ cells:['62',"OLD BOY'S TEAM",'Jan Frąckiewicz','Wojciech Szubierajski','29','21','1','20,1','0']
+};
+function withConfirmedSerock20Jan(e){
+ const [s]=e.sections;
+ return {...e,note:e.note+' Potwierdzono wynik Jana Frąckiewicza w OLD BOY’S TEAM (62. miejsce).',
+  sections:[{...s,rows:[...s.rows,serock20Jan].sort((a,b)=>a.placing-b.placing)}]};
+}
+function applyConfirmedSerock20Jan(db,store,e){
+ const id=e.id,mig=id+'-confirmed-old-boys-crew-v1',r=serock20Jan,patch=withConfirmedSerock20Jan(e);
+ const get=(q,...a)=>db.prepare(q).get(...a),all=(q,...a)=>db.prepare(q).all(...a),run=(q,...a)=>db.prepare(q).run(...a);
+ db.exec('BEGIN IMMEDIATE');
+ try{
+  if(get('SELECT 1 FROM pzw7_archive_migrations WHERE id=?',mig)){db.exec('COMMIT');return;}
+  const meta=get('SELECT source_url,notes,gp FROM pzw7_event_meta WHERE event_id=?',id);
+  const section=get('SELECT label,headers_json FROM pzw7_archive_sections WHERE event_id=? AND seq=0',id);
+  const prior=all('SELECT seq,cells_json,round_key,player_id FROM pzw7_archive_section_rows WHERE event_id=? AND section_seq=0 ORDER BY seq',id);
+  const names=all('SELECT id FROM pzw7_players WHERE first_name=? AND last_name=?',r.first_name,r.last_name);
+  const [s]=e.sections;
+  const idx=patch.sections[0].rows.indexOf(r);
+  if(!get('SELECT 1 FROM pzw7_archive_migrations WHERE id=?',id+'-verified-niezniszczalni-v1')||
+     meta?.source_url!==e.source_url||meta.notes!==e.note||meta.gp!==0||
+     section?.label!==s.label||section.headers_json!==JSON.stringify(s.headers)||
+     prior.length!==9||s.rows.length!==9||idx!==8||
+     get('SELECT count(*) n FROM pzw7_player_results WHERE event_id=?',id).n!==prior.length||
+     prior.some((p,i)=>p.seq!==i||p.round_key!=='overall'||p.cells_json!==JSON.stringify(s.rows[i].cells))||
+     names.length!==1||get('SELECT 1 FROM pzw7_player_results WHERE event_id=? AND player_id=?',id,names[0].id)){
+   db.exec('ROLLBACK');return;
+  }
+  const pid=names[0].id,karol=s.rows[8];
+  store.setResult({player_id:pid,event_id:id,round_key:r.round_key,placing:r.placing,weight_g:null,source_ref:r.source_ref});
+  run('INSERT INTO pzw7_historical_result VALUES(?,?,?,?,?,?,?)',pid,id,r.round_key,r.source,r.points,r.point_label,r.note);
+  run('UPDATE pzw7_archive_section_rows SET seq=9 WHERE event_id=? AND section_seq=0 AND seq=8',id);
+  run('INSERT INTO pzw7_archive_section_rows VALUES(?,?,?,?,?,?)',id,0,idx,pid,r.round_key,JSON.stringify(r.cells));
+  run('UPDATE pzw7_historical_result SET note=? WHERE event_id=? AND player_id=? AND round_key=? AND note=?',
+   'Wynik Karola Mazurka zachowano według protokołu. Figuruje w nim również nazwisko Jana Frąckiewicza, ale tego wiersza nie przypisano Janowi.',id,prior[8].player_id,karol.round_key,karol.note);
+  run('UPDATE pzw7_event_meta SET notes=? WHERE event_id=?',patch.note,id);
+  run('INSERT INTO pzw7_archive_migrations(id) VALUES(?)',mig);
+  db.exec('COMMIT');
+ }catch(err){db.exec('ROLLBACK');throw err;}
+}
+
 const legionowo2024TeamId='archive-2024-11-23-okreg-spinning-puchar-prezesa-legionowo';
 function withConfirmedLegionowo2024Team(e){
  const [section]=e.sections;
@@ -1891,7 +1936,7 @@ function withConfirmedLegionowo2024Team(e){
 }
 function expectedArchiveEvent(e){
  if(e.id===legionowo2024TeamId)return withConfirmedLegionowo2024Team(e);
- if(e.id===serock20Id)return withXtraMarlinSerock20(e);
+ if(e.id===serock20Id)return withConfirmedSerock20Jan(withXtraMarlinSerock20(e));
  if(e.id==='archive-2016-05-21-serock-mk')return {...e,supplemental_sections:[...(e.supplemental_sections??[]),require('./archive-2016-serock-signed.json')]};
  if(spin2019Final[e.id])return {...e,...spin2019Final[e.id]};
  if(verifiedNationalTeamCatchCounts[e.id])return withVerifiedNationalTeamCatchCount(e);
@@ -2432,7 +2477,9 @@ function apply2022to2025(db,store){
  const archivedFeederStatus=verifiedArchivedFeederCompletions.map(x=>({id:x.id,status:completeMarineProtocol(db,store,a.events.find(e=>e.id===x.id),x,x.sections.reduce((sum,s)=>sum+s.rows.length,0))}));
  const nationalMethodFeeder26Status=nationalMethodFeeder26Completions.map(x=>({id:x.id,status:completeMarineProtocol(db,store,a.events.find(e=>e.id===x.id),x,x.sections.reduce((sum,s)=>sum+s.rows.length,0))}));
  const serock20Base=a.events.find(e=>e.id===serock20Id);
- completeMarineProtocol(db,store,serock20Base,withXtraMarlinSerock20(serock20Base),9,'-verified-niezniszczalni-v1');
+ const serock20Now=withXtraMarlinSerock20(serock20Base);
+ completeMarineProtocol(db,store,serock20Base,serock20Now,9,'-verified-niezniszczalni-v1');
+ applyConfirmedSerock20Jan(db,store,serock20Now);
  const serock21Base=a.events.find(e=>e.id===serock21Full.id);
  const serock21FullStatus=completeMarineProtocol(db,store,serock21Base,serock21Full,54);
  if(serock21FullStatus==='installed')roundPlaces.push({id:serock21Full.id,status:applyVerifiedRoundPlaces(db,{...serock21Base,...serock21Full})});
