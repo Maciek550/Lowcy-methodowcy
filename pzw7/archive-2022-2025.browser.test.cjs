@@ -1022,6 +1022,20 @@ const iceDsq=iceBrajnikiMO.rows.find(r=>r.last_name==='Łuzdowski'&&r.round_key=
 assert.equal(iceDsq.placing,null);assert.equal(iceDsq.weight_g,null);assert.equal(iceDsq.historical_points,40);
 for(const c of source.classifications){const v=await get('/api/gp?year='+c.year+'&discipline='+encodeURIComponent(c.discipline)),t=v.archive.find(x=>x.id===c.id);assert(t,c.id);assert.deepEqual(t.rows.map(x=>x.cells),c.rows.map(x=>x.cells));assert(t.rows.every(x=>Object.hasOwn(x,'placing')));}
 browser=await chromium.launch();const page=await browser.newPage({viewport:{width:390,height:844}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
+const cleanNotesId='archive-2025-national-spinning-gpp-roczna';
+const cleanNotesResult=await get('/api/results?event='+cleanNotesId);
+assert.match(cleanNotesResult.event.notes,/Przynależność Daniela Sobczaka/,'preserves archival evidence');
+const cleanNotesPage=await browser.newPage({viewport:{width:390,height:844}});
+await cleanNotesPage.goto(base+'/?wyniki='+cleanNotesId);
+await cleanNotesPage.locator('.result-detail table tbody tr').first().waitFor();
+const cleanNotesText=await cleanNotesPage.locator('.result-detail').innerText();
+assert.doesNotMatch(cleanNotesText,/Przynależność|file-8150|Wynik teamu pokazano/iu);
+assert.match(cleanNotesText,/Punkty za ryby to punktacja spinningowa/);
+assert.match(cleanNotesText,/Daniel Sobczak/);
+assert.match(cleanNotesText,/Adam Dąbrowski/);
+assert.match(cleanNotesText,/Robinson Team/);
+await cleanNotesPage.close();
+
 for(const width of [320,390,1440]){
  await page.setViewportSize({width,height:844});
  for(const [id,count,podium] of memorialCases){

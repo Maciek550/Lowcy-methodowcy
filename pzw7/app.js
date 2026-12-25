@@ -440,6 +440,15 @@ function officialNotice(){
   if(today>clubNotice.event_date||events.some(e=>e.source_url===clubNotice.url||e.event_date===clubNotice.event_date&&/spinning/i.test(e.discipline)))return null;
   return box('source-catalogue',heading('Ogłoszenie koła','h2'),box('card event',n('span','Ogłoszenie z oficjalnej strony',{class:'tag'}),heading(clubNotice.title,'h3'),info(date(clubNotice.event_date)+' · '+clubNotice.discipline),n('p','Termin według tytułu komunikatu. Szczegóły i zapisy u organizatora.'),sourceLink('Otwórz ogłoszenie',clubNotice.url)));
 }
+// Keep archival evidence and profile links unchanged; only trim the public note.
+function publicResultNotes(note){
+  return (note||'')
+    .replace(/\s*\(przynależność\s+potwierdza[^()]*\)/giu,'')
+    .replace(/;\s*przynależność\s+do\s+[^;.!?]+\s+potwierdza[^;.!?]*(?=\.|$)/giu,'')
+    .split(/(?<=[.!?])\s+(?=[A-ZĄĆĘŁŃÓŚŹŻ„])/u)
+    .filter(part=>!/^\s*(?:przynależność(?=\s|[:.,]|$)|potwierdzenie przynależności\b|wynik teamu pokazano przy obu zawodnikach\b|na zawodach ogólnopolskich startowali jako Robinson Team\.)/iu.test(part))
+    .join(' ').trim();
+}
 async function resultDetail(id,seq){
   const detail=box('result-detail');
   const fromList=route?.parent?.view==='results'&&!route.parent.opts?.event;
@@ -467,6 +476,7 @@ async function resultDetail(id,seq){
       evidence.push(['Wyniki I tury (PDF)','https://om.pzw.pl/brepo/panel_repo/2026/04/25/umouxt/komunikat-nr-4.pdf'],
         ['Komunikat o przełożeniu II tury (PDF)','https://om.pzw.pl/brepo/panel_repo/2026/04/26/z3kfh2/komunikat-nr-5.pdf']);
     }
+    notes=publicResultNotes(notes);
     if(notes)resultBody.append(info(notes));
     if(evidence.length)resultBody.append(box('actions',...evidence.map(([label,href])=>n('a',label,{href,target:'_blank',rel:'noopener noreferrer'}))));
     if(r.club7_rows?.some(rows=>rows.length))resultBody.append(info('„Koło 7” oznacza zawodników lub drużyny, których start dla Ochoty potwierdza źródło.'));
