@@ -703,6 +703,10 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
       result.fit_result_tables=true;result.fit_compact_tables=true;
       result.evidence=[{label:'Klasyfikacja dwuletnia (PDF)',url:e.source_url}];
     }
+    if(id==='archive-2013-05-04-zegrze-mk'){
+      result.fit_result_tables=true;
+      result.evidence=[{label:'Protokół obu tur i finału (PDF)',url:'https://ompzw.pl/files/filesfile/1/file-2460.pdf'}];
+    }
     if(id==='archive-2013-okreg-podlodowe-klasyfikacja-sezonu'){result.fit_result_tables=true;result.evidence=[{label:'Klasyfikacja sezonu (XLS)',url:e.source_url},{label:'Mistrzostwa Okręgu – 09.02 (XLS)',url:'https://pzw7.ompzw.pl/files/filesfile/1/file-2455.xls'},{label:'Zawody GPx – 10.02 (XLS)',url:'https://pzw7.ompzw.pl/files/filesfile/1/file-2453.xls'}];}
     if(id==='archive-2016-05-21-serock-mk'){
       result.sections=[...sections,require('./archive-2016-serock-signed.json')];

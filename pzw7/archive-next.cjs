@@ -164,6 +164,139 @@ function addSzolucha2013(db,store){
  }catch(err){db.exec('ROLLBACK');throw err;}
 }
 
+// Signed club protocol, file-2460.pdf, pp. 1–2. Rows follow official final order:
+// seniors 1–47, then juniors 1–2. Triples of rounds are I, II, final, each
+// with fish points, sector points, number of fish, longest fish (cm).
+const zegrze2013Proof=[
+  [[3000,1,8,60.0],[560,12,4,26.2],[3560,13,12,60.0]],
+  [[650,19,3,31.4],[2440,2,4,77.2],[2440,21,7,77.2]],
+  [[850,14,1,52.0],[830,8,5,32.9],[1680,22,6,52.0]],
+  [[880,13,8,24.6],[780,9,4,28.1],[1660,22,12,28.1]],
+  [[1590,4,6,54.1],[350,20,3,22.5],[1940,24,9,54.1]],
+  [[1150,8,5,28.7],[480,16,4,25.2],[1630,24,9,28.7]],
+  [[700,17,4,25.7],[880,7,6,26.2],[1580,24,10,26.2]],
+  [[1340,7,8,32.8],[330,22,3,21.2],[1670,29,11,32.8]],
+  [[670,18,5,23.4],[560,11,4,27.0],[1230,29,9,27.0]],
+  [[490,25,3,26.2],[990,6,7,24.6],[1480,31,10,26.2]],
+  [[260,32,2,24.5],[2460,1,16,33.7],[2720,33,18,33.7]],
+  [[300,31,2,23.6],[1320,3,5,52.5],[1620,34,7,52.5]],
+  [[1520,5,8,31.8],[200,30,2,21.8],[1720,35,10,31.8]],
+  [[1130,9,7,27.2],[280,27,2,25.8],[1410,36,9,27.2]],
+  [[550,21,3,25.1],[480,15,4,25.5],[1030,36,7,25.5]],
+  [[200,34,2,21.7],[1000,5,8,26.6],[1200,39,10,26.6]],
+  [[400,29,2,27.7],[570,10,5,23.1],[970,39,7,27.7]],
+  [[930,12,5,27.4],[250,28,1,27.8],[1180,40,6,27.8]],
+  [[2360,2,9,56.6],[90,40,1,19.6],[2450,42,10,56.6]],
+  [[2310,3,6,62.5],[110,39,1,20.2],[2420,42,7,62.5]],
+  [[1350,6,4,53.0],[150,36,1,22.3],[1500,42,5,53.0]],
+  [[480,26,4,23.4],[470,17,3,25.4],[950,43,7,25.4]],
+  [[530,22,3,29.6],[330,21,3,22.4],[860,43,6,29.6]],
+  [[770,15,5,28.8],[240,29,2,23.9],[1010,44,7,28.8]],
+  [[1010,11,5,32.1],[150,34,1,22.8],[1160,45,6,32.1]],
+  [[110,42,1,20.1],[1230,4,4,50.6],[1340,46,5,50.6]],
+  [[520,23,4,26.6],[300,24,2,23.8],[820,47,6,26.6]],
+  [[520,24,4,25.2],[300,23,2,26.3],[820,47,6,26.3]],
+  [[250,33,3,19.7],[520,14,2,35.1],[770,47,5,35.1]],
+  [[440,27,2,33.2],[300,25,2,22.8],[740,52,4,33.2]],
+  [[110,40,1,20.7],[540,13,4,23.8],[650,53,5,23.8]],
+  [[170,36,1,23.5],[410,18,3,23.2],[580,54,4,23.5]],
+  [[190,35,1,24.2],[370,19,3,26.2],[580,54,4,26.2]],
+  [[1100,10,4,32.1],[0,48,0,0],[1100,58,4,32.1]],
+  [[720,16,4,26.8],[0,48,0,0],[720,64,4,26.8]],
+  [[400,28,2,29.2],[110,37,1,20.8],[510,65,3,29.2]],
+  [[110,41,1,20.4],[290,26,3,21.1],[400,67,4,21.1]],
+  [[590,20,3,27.2],[0,48,0,0],[590,68,3,27.2]],
+  [[150,37,1,22.6],[190,32,1,24.8],[340,69,2,24.8]],
+  [[380,30,2,28.1],[90,41,1,19.3],[470,71,3,28.1]],
+  [[110,39,1,20.8],[170,33,1,23.3],[280,72,2,23.3]],
+  [[150,38,1,22.4],[150,35,1,22.4],[300,73,2,22.4]],
+  [[0,48,0,0],[200,31,2,21.2],[200,79,2,21.2]],
+  [[0,48,0,0],[110,38,1,20.3],[110,86,1,20.3]],
+  [[90,43,1,19.5],[0,48,0,0],[90,91,1,19.5]],
+  [[70,44,1,18.1],[0,48,0,0],[70,92,1,18.1]],
+  [[0,48,0,0],[0,48,0,0],[0,96,0,0]],
+  [[440,1,2,26.8],[130,1,1,21.8],[570,2,3,26.8]],
+  [[70,2,1,18.6],[0,2,0,0],[7,4,1,18.6]]
+ ];
+
+const zegrze2013Fields=['Zawodnik','Pkt za ryby','Pkt sektorowe','Ryby [szt.]','Najdłuższa ryba [cm]'];
+const zegrze2013Cells=(name,[p,s,n,l],place)=>[String(place),name,String(p),String(s),String(n),l.toFixed(1).replace('.',',')];
+function withZegrze2013Points(e){
+ const final=[],rounds=[];
+ for(const [g,[from,group]] of [[0,'Seniorzy'],[47,'Juniorzy']].entries()){
+  const entries=e.sections[g].rows.map((r,j)=>({r,v:zegrze2013Proof[from+j]}));
+  final.push({label:group+' – klasyfikacja końcowa',headers:['Miejsce',...zegrze2013Fields],
+   rows:entries.map(({r,v})=>({...r,cells:zegrze2013Cells(r.source,v[2],r.placing)}))});
+  for(const [t,roman] of ['I','II'].entries()){
+   const sorted=[...entries].sort((a,b)=>a.v[t][1]-b.v[t][1]);
+   rounds.push({label:group+' – Tura '+roman,headers:['Miejsce w turze',...zegrze2013Fields],
+    rows:sorted.map(({r,v})=>({...r,placing:null,round_key:'T'+(t+1),cells:zegrze2013Cells(r.source,v[t],'—')}))});
+  }
+ }
+ return {...e,sections:[...final,...rounds]};
+}
+
+function addZegrze2013Points(db,store,e){
+ const id=e.id,migration=id+'-verified-fish-and-sector-points-v1';
+ const pdf='https://ompzw.pl/files/filesfile/1/file-2460.pdf';
+ const proof=zegrze2013Proof,projected=withZegrze2013Points(e).sections;
+ const get=(q,...a)=>db.prepare(q).get(...a),all=(q,...a)=>db.prepare(q).all(...a),run=(q,...a)=>db.prepare(q).run(...a);
+ const assert=require('node:assert/strict');
+ db.exec('BEGIN IMMEDIATE');
+ try{
+  if(get('SELECT 1 FROM pzw7_archive_migrations WHERE id=?',migration)){db.exec('COMMIT');return;}
+  const meta=get('SELECT source_url,gp FROM pzw7_event_meta WHERE event_id=?',id);
+  if(!meta){db.exec('COMMIT');return;}
+  assert.equal(meta.source_url,e.source_url);assert.equal(meta.gp,0);
+  assert.equal(get('SELECT event_date FROM pzw7_player_events WHERE id=?',id).event_date,'2013-05-04');
+  const sections=all('SELECT seq,label,headers_json FROM pzw7_archive_sections WHERE event_id=? ORDER BY seq',id);
+  assert.deepEqual(sections.map(s=>[s.seq,s.label,s.headers_json]),e.sections.map((s,i)=>[i,s.label,JSON.stringify(s.headers)]));
+  const rows=all(`SELECT a.player_id,a.section_seq,a.seq,a.cells_json,a.round_key,r.placing,r.weight_g,h.points,h.source_name
+    FROM pzw7_archive_section_rows a JOIN pzw7_player_results r USING(event_id,player_id,round_key)
+    JOIN pzw7_historical_result h USING(event_id,player_id,round_key)
+    WHERE a.event_id=? ORDER BY a.section_seq,a.seq`,id);
+  assert.equal(rows.length,49);assert.equal(proof.length,49);
+  assert.equal(get('SELECT count(*) n FROM pzw7_player_results WHERE event_id=?',id).n,49);
+  assert.equal(get('SELECT count(*) n FROM pzw7_result_detail WHERE event_id=?',id).n,0);
+  const noteByIndex={1:'W finale wpisano 2440 pkt za ryby; suma dwóch tur to 3090 pkt.',32:'W finale wpisano 580 pkt za ryby; suma dwóch tur to 560 pkt.',48:'W finale wpisano 7 pkt za ryby; suma dwóch tur to 70 pkt.'};
+  const source=i=>pdf+'#page='+(i<25?1:2);
+  const fishLabel='Punkty za ryby';
+  for(const [i,r] of rows.entries()){
+   const j=i<47?0:1,k=i<47?i:i-47,f=e.sections[j].rows[k];
+   assert.deepEqual([r.section_seq,r.seq,r.round_key,r.placing,r.source_name,r.cells_json,r.weight_g,r.points],
+    [j,k,'overall',k+1,f.source,JSON.stringify(f.cells),null,f.points]);
+   const [t1,t2,v]=proof[i];
+   assert.equal(t1[1]+t2[1],v[1]);assert.equal(t1[2]+t2[2],v[2]);assert.equal(Math.max(t1[3],t2[3]),v[3]);
+   assert.equal(t1[0]+t2[0]!==v[0],Object.hasOwn(noteByIndex,i));
+   run("UPDATE pzw7_player_results SET source_ref=? WHERE event_id=? AND player_id=? AND round_key='overall'",source(i),id,r.player_id);
+   run("UPDATE pzw7_historical_result SET points=?,point_label=?,note=? WHERE event_id=? AND player_id=? AND round_key='overall'",v[0],fishLabel,noteByIndex[i]||'',id,r.player_id);
+   run("INSERT INTO pzw7_result_detail(player_id,event_id,round_key,station,sector_points) VALUES(?,?,'overall','',?)",r.player_id,id,v[1]);
+   run('UPDATE pzw7_archive_section_rows SET cells_json=? WHERE event_id=? AND section_seq=? AND seq=?',JSON.stringify(projected[j].rows[k].cells),id,j,k);
+  }
+  for(const [g,[from,to,group]] of [[0,47,'Seniorzy'],[47,49,'Juniorzy']].entries()){
+   run('UPDATE pzw7_archive_sections SET label=?,headers_json=? WHERE event_id=? AND seq=?',projected[g].label,JSON.stringify(projected[g].headers),id,g);
+   const participants=rows.slice(from,to).map((r,k)=>({r,i:from+k}));
+   for(const [t,roman] of ['I','II'].entries()){
+    const s=2+g*2+t,key='T'+(t+1);
+    run('INSERT INTO pzw7_archive_sections VALUES(?,?,?,?)',id,s,projected[s].label,JSON.stringify(projected[s].headers));
+    const sorted=[...participants].sort((a,b)=>proof[a.i][t][1]-proof[b.i][t][1]);
+    for(const [j,{r,i}] of sorted.entries()){
+     const v=proof[i][t];
+     store.setResult({player_id:r.player_id,event_id:id,round_key:key,placing:null,weight_g:null,source_ref:source(i)});
+     run('INSERT INTO pzw7_historical_result VALUES(?,?,?,?,?,?,?)',r.player_id,id,key,r.source_name,v[0],fishLabel,'Protokół podaje punkty sektorowe, ale nie odrębne miejsce w turze.');
+     run("INSERT INTO pzw7_result_detail(player_id,event_id,round_key,station,sector_points) VALUES(?,?,?,'',?)",r.player_id,id,key,v[1]);
+     run('INSERT INTO pzw7_archive_section_rows VALUES(?,?,?,?,?,?)',id,s,j,r.player_id,key,JSON.stringify(projected[s].rows[j].cells));
+    }
+   }
+  }
+  assert.equal(get('SELECT count(*) n FROM pzw7_player_results WHERE event_id=?',id).n,147);
+  run('UPDATE pzw7_event_meta SET notes=? WHERE event_id=?',
+    '47 seniorów i 2 juniorów. Protokół podaje punkty za ryby, punkty sektorowe, liczbę i długość ryb, bez wag i bez odrębnych miejsc w turach. W finale zachowano zapis z protokołu, także w trzech przypadkach, gdzie punkty za ryby nie sumują się z tur: Sebastian Skwarski (2440 zamiast sumy 3090), Wiktor Korniluk (580 zamiast 560) i Eryk Szczęsny (7 zamiast 70).',id);
+  run('INSERT INTO pzw7_archive_migrations(id) VALUES(?)',migration);
+  db.exec('COMMIT');
+ }catch(err){db.exec('ROLLBACK');throw err;}
+}
+
 // Extend the organizer's 2019 protocol in-place on databases that already have
 // the earlier one-row extract. Keep the existing event and participant IDs.
 function completeDarlowo2019(db,store,e){
@@ -1935,6 +2068,7 @@ function withConfirmedLegionowo2024Team(e){
    rows:section.rows.map(r=>({...r,cells:[...r.cells,'Rafał Stankiewicz']}))}]};
 }
 function expectedArchiveEvent(e){
+ if(e.id==='archive-2013-05-04-zegrze-mk')return withZegrze2013Points(e);
  if(e.id===legionowo2024TeamId)return withConfirmedLegionowo2024Team(e);
  if(e.id===serock20Id)return withConfirmedSerock20Jan(withXtraMarlinSerock20(e));
  if(e.id==='archive-2016-05-21-serock-mk')return {...e,supplemental_sections:[...(e.supplemental_sections??[]),require('./archive-2016-serock-signed.json')]};
@@ -2402,6 +2536,7 @@ function apply2022to2025(db,store){
  correctZegrze2015(db);
  addMatuszewski2013(db,store);
  addSzolucha2013(db,store);
+ addZegrze2013Points(db,store,a.events.find(e=>e.id==='archive-2013-05-04-zegrze-mk'));
  const darlowo2019=a.events.find(e=>e.id==='archive-2019-05-09-national-morskie-mp');
  const marine2019=completeDarlowo2019(db,store,darlowo2019);
  const marine2019RoundsStatus=applyVerifiedDarlowo2019Rounds(db,darlowo2019);
