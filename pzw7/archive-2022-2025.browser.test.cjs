@@ -1263,6 +1263,16 @@ for(const [v,rounds,name,points,pdf] of [
 
 const spin=await get('/api/results?event=archive-2019-06-01-okreg-spinning');assert(spin.rows.every(r=>r.weight_g===null));assert(spin.rows.some(r=>r.round_key==='overall'&&r.last_name==='Brych'&&r.placing===2&&r.historical_points===1960));assert(spin.rows.some(r=>r.round_key==='T2'&&r.last_name==='Kozak'&&r.historical_points===null));
 assert.deepEqual(spin.sections.slice(0,4).map(t=>t.rows.map(r=>r.cells.slice(2,4))),[[['9 400','145,0'],['6 520','169,0']],[['4 840','25,0'],['2 220','55,0']],[['1 980','62,0'],['2 220','76,0']],[['2 340','44,0'],['2 320','52,0']]]);
+const zegrze17=await get('/api/results?event=archive-2017-06-03-zegrze-okreg-spinning-mo');
+const z17=zegrze17.linked_score_sections;
+assert.deepEqual(z17.map(t=>t.rows.length),[1,8,1,9,9,9]);
+assert.deepEqual(z17[0].rows[0].cells,['2','Koło nr 7 Warszawa Ochota','6030','140,0']);
+assert.deepEqual(z17[1].rows.find(r=>r.cells[1]==='Jan Frąckiewicz').cells,['3','Jan Frąckiewicz','28,4','1650','18']);
+assert.deepEqual(z17[2].rows[0].cells,['3','Eryk Szmel','22,5','680','8']);
+assert.deepEqual(z17[5].rows.find(r=>r.cells[1]==='Sylwia Murasicka').cells,['—','Sylwia Murasicka','Seniorzy','—','—','46,0']);
+assert(z17.slice(3).every(t=>t.rows.every(r=>r.placing===null)));
+assert(zegrze17.rows.length===2&&zegrze17.rows.every(r=>r.round_key==='overall'));
+assert(zegrze17.evidence.some(x=>x.url==='https://ompzw.pl/files/filesfile/1/file-3818.pdf'));
 const spin2019gp=await get('/api/results?event=archive-2019-okreg-spinning-gpx');
 assert.equal(spin2019gp.event.source_url,'https://ompzw.pl/files/filesfile/1/file-5235.pdf');
 assert.equal(spin2019gp.sections[0].rows.length,14);

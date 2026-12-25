@@ -557,6 +557,44 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
     });
     return {url,sections:[finalTable,...roundTables.filter(t=>t.rows.length)]};
   }
+  // The annual PDF includes individual columns explicitly labelled MO, not
+  // annual placements. Match the podium by existing profile IDs and keep the
+  // other championship places unknown.
+  function zegrze2017Details(e,team,podium){
+    const annualId='archive-2017-okreg-spinning-roczna-3818';
+    const url='https://ompzw.pl/files/filesfile/1/file-3818.pdf';
+    const meta=get('SELECT source_url FROM pzw7_event_meta WHERE event_id=?',annualId);
+    if(e.source_url!=='https://ompzw.pl/files/filesfile/1/file-3718.pdf#page=7'||e.event_date!=='2017-06-03'||meta?.source_url!==url)return null;
+    const source=historicalEvents.sections(db,annualId);
+    const teamStandings=trailingArchiveSections[annualId]?.find(t=>t.label==='Klasyfikacja drużynowa – Koło nr 7');
+    const scoring=teamStandings?.rows.find(r=>r.cells[1]==='Koło 7 Warszawa Ochota')?.cells[2]?.split(' / ');
+    if(!team?.rows.length||scoring?.length!==3||Number(scoring[2].replace(',','.'))!==team.rows[0].placing)return null;
+    const sections=[{...team,headers:[...team.headers,'Punkty za ryby','Punkty sektorowe'],
+      rows:team.rows.map(r=>({...r,cells:[...r.cells,...scoring.slice(0,2)]}))}];
+    const rounds=[[],[],[]],part=['I','II','III'];
+    const numeric=s=>/^\d+(?:,\d+)?$/.test(s)?Number(s.replace(',','.')):null;
+    for(const category of ['Seniorzy','Juniorzy']){
+      const original=source.find(t=>t.label===category+' – Koło nr 7');
+      const medal=podium.find(t=>t.label.startsWith(category))?.rows??[];
+      const indices=part.map(roman=>original?.headers.indexOf('MO · '+roman+' tura')??-1);
+      if(!original||indices.includes(-1)||!medal.every(r=>original.rows.some(x=>x.player_id===r.player_id)))return null;
+      const rows=original.rows.map(r=>{
+        const partial=indices.map(i=>r.cells[i].split(' / '));
+        if(partial.some(x=>x.length!==3||x.every(v=>numeric(v)===null)))return null;
+        const name=(r.display_cells||r.cells)[1],place=medal.find(x=>x.player_id===r.player_id)?.placing??null;
+        partial.forEach(([length,fish,sector],j)=>rounds[j].push({placing:null,player_id:r.player_id,cells:['—',name,category,length,fish,sector]}));
+        const values=j=>partial.map(v=>numeric(v[j]));
+        const sum=j=>values(j).every(x=>x!==null)?String(values(j).reduce((a,b)=>a+b,0)).replace('.',','):'—';
+        const length=values(0).every(x=>x!==null)?Math.max(...values(0)).toFixed(1).replace('.',','):'—';
+        return {placing:place,player_id:r.player_id,cells:[place===null?'—':String(place),name,length,sum(1),sum(2)]};
+      });
+      if(rows.includes(null))return null;
+      rows.sort((a,b)=>(a.placing??Infinity)-(b.placing??Infinity));
+      sections.push({label:category+' – klasyfikacja mistrzostw',headers:['Miejsce','Zawodnik','Najdłuższa ryba [cm]','Punkty za ryby','Punkty sektorowe'],rows});
+    }
+    rounds.forEach((rows,i)=>sections.push({label:'Tura '+(i+1)+' – wyniki Koła 7',headers:['Miejsce w turze','Zawodnik','Kategoria','Najdłuższa ryba [cm]','Punkty za ryby','Punkty sektorowe'],rows}));
+    return {url,sections};
+  }
   function publicResult(id){
     if(id==='archive-2015-national-morskie-gpp-roczna'&&modernArchiveStatus?.marineGpp2015Status==='installed')id='archive-2015-national-morskie-gpp';
     if(legionowoUnified&&id===legionowo.oldId)id=legionowo.id;
@@ -592,6 +630,16 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
     const result={event:e,sections,...(club7Rows?{club7_rows:club7Rows}:{}),...(kobialka15?{interclub_excerpt:true,interclub_organizer_source:kobialkaArchive.organizer_source_url}:{}),...((compactHistoricalTeamCards.has(id)||id==='archive-2012-06-09-national-spinning-gpp-dolna-wisla')?{fit_compact_tables:true}:{}),...(districtTeamRounds?{district_team_rounds:true}:{}),...(verifiedSpinDetails.has(id)||compactHistoricalTeamCards.has(id)||districtTeamRounds||['archive-2023-11-11-miedzykolowe-spinning-puchar-zegrze','archive-2011-06-11-national-spinning-gpp-dolna-wisla','archive-2010-national-spinning-gpp-roczna','archive-2012-06-09-national-spinning-gpp-dolna-wisla'].includes(id)?{fit_result_tables:true}:{}),interclub_sections:interclub,rows:all(`SELECT p.id AS player_id,p.first_name,p.last_name,r.round_key,r.placing,r.weight_g,d.station,d.sector_points,h.points AS historical_points,h.point_label,h.note AS historical_note,h.source_name
       FROM pzw7_player_results r JOIN pzw7_players p ON p.id=r.player_id LEFT JOIN pzw7_result_detail d ON d.player_id=r.player_id AND d.event_id=r.event_id AND d.round_key=r.round_key LEFT JOIN pzw7_historical_result h ON h.player_id=r.player_id AND h.event_id=r.event_id AND h.round_key=r.round_key WHERE r.event_id=?
       ORDER BY CASE WHEN r.round_key='overall' THEN 0 ELSE 1 END,r.round_key,r.placing IS NULL,r.placing,p.last_name,p.first_name`,id).map(r=>({...r,display_name:r.source_name?historicalEvents.approvedDisplay([r.source_name],r.first_name,r.last_name)?.[0]:null}))};
+    if(id==='archive-2017-06-03-zegrze-okreg-spinning-mo'){
+      const expanded=zegrze2017Details(e,sections.find(t=>t.label==='Klasyfikacja drużynowa – Koło nr 7'),linkedSections);
+      if(expanded){
+        result.linked_score_sections=expanded.sections;
+        result.fit_result_tables=true;
+        result.fit_compact_tables=true;
+        result.event.notes='Miejsca mistrzostw pochodzą z relacji Okręgu. Dane o połowie i punkty sektorowe przepisano z kolumn trzech tur Mistrzostw Okręgu w klasyfikacji rocznej. Nie użyto miejsc rocznych jako miejsc w zawodach ani punktów sektorowych jako miejsc w turze. Sumy indywidualne podano tylko przy komplecie danych.';
+        result.evidence=[{label:'Relacja Okręgu i podium (PDF)',url:e.source_url},{label:'Protokół z wynikami trzech tur (PDF)',url:expanded.url}];
+      }
+    }
     const pairedFly=pairedFlyDetails(e,linkedSections[0]);
     if(pairedFly){
       result.linked_score_sections=pairedFly.sections;
