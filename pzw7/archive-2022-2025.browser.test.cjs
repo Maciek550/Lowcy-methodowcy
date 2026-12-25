@@ -1246,6 +1246,21 @@ assert.equal(wda25club.event.venue,'Rzeka Wda');
 assert.notEqual(wda25club.event.scope,wda25district.event.scope);
 assert.deepEqual(wda25club.sections[0].rows.map(r=>r.cells),[['1','Robert Mularczyk','—'],['2','Uladzimir Leuchyk','—'],['3','Andrei Anpilau','43'],['4','Marek Krawiecki','—'],['5','Mieszko Łabędziewski','—']]);
 assert(wda25club.rows.length===5&&wda25club.rows.every(r=>r.player_id&&r.round_key==='overall'&&r.weight_g===null));
+for(const [v,rounds,name,points,pdf] of [
+ [san24Completed,4,'Jakub Ludwiniak','23 170',7974],
+ [wda24club,2,'Robert Mularczyk','27060',8246],
+ [wda25club,2,'Robert Mularczyk','14160',8832],
+ [await get('/api/results?event=archive-2023-10-15-lupawa-mucha-gpx-k7'),2,'Jakub Ludwiniak','12 780',7520]
+]){
+ const [final,...tours]=v.linked_score_sections;
+ assert.equal(tours.length,rounds);
+ assert.deepEqual(final.rows.map(r=>r.cells.slice(0,2)),v.sections[0].rows.map(r=>r.cells.slice(0,2)));
+ assert.equal(final.rows.find(r=>r.cells[1]===name).cells[2],points);
+ assert(v.evidence.some(x=>x.url==='https://ompzw.pl/files/filesfile/1/file-'+pdf+'.pdf'));
+ assert(tours.every(t=>t.headers.includes('Miejsce w sektorze')&&t.rows.some(r=>r.cells[0]===name)));
+ assert(v.rows.every(r=>r.round_key==='overall'&&r.weight_g===null));
+}
+
 const spin=await get('/api/results?event=archive-2019-06-01-okreg-spinning');assert(spin.rows.every(r=>r.weight_g===null));assert(spin.rows.some(r=>r.round_key==='overall'&&r.last_name==='Brych'&&r.placing===2&&r.historical_points===1960));assert(spin.rows.some(r=>r.round_key==='T2'&&r.last_name==='Kozak'&&r.historical_points===null));
 assert.deepEqual(spin.sections.slice(0,4).map(t=>t.rows.map(r=>r.cells.slice(2,4))),[[['9 400','145,0'],['6 520','169,0']],[['4 840','25,0'],['2 220','55,0']],[['1 980','62,0'],['2 220','76,0']],[['2 340','44,0'],['2 320','52,0']]]);
 const spin2019gp=await get('/api/results?event=archive-2019-okreg-spinning-gpx');

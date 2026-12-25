@@ -518,6 +518,45 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
   recentProofCards.set('archive-morskie-okreg-gpx-2017-2018-po-mo', 'https://ompzw.pl/files/filesfile/1/file-4163.pdf');
   recentProofCards.set('archive-2011-09-24-national-spinning-gpp-puchar-katowic', 'https://katowice.pzw.pl/brepo/panel_repo/2023/05/26/mo2rjg/46395-pliki-zawody-gpx-spinning-puchar-katowic-201.pdf');
   compactHistoricalTeamCards.add('archive-2011-09-24-national-spinning-gpp-puchar-katowic');
+  // The club and district scored the same catches, but their placings are distinct.
+  const pairedFlyCards=new Map([
+    ['archive-2023-10-15-lupawa-mucha-gpx-k7',['archive-2023-10-15-okreg-mucha',7520,2]],
+    ['archive-2024-05-30-san-mk',['archive-2024-05-30-okreg-mucha',7974,4]],
+    ['archive-2024-11-08-wda-mucha-klub',['archive-2024-11-08-okreg-mucha',8246,2]],
+    ['archive-2025-11-08-wda-mucha-klub',['archive-2025-11-08-okreg-mucha',8832,2]]
+  ]);
+  function pairedFlyDetails(e,club){
+    const pair=pairedFlyCards.get(e.id);
+    if(!pair||!club?.rows.length||e.scope!=='club')return null;
+    const [districtId,pdf,expectedRounds]=pair;
+    const url='https://ompzw.pl/files/filesfile/1/file-'+pdf+'.pdf';
+    const meta=get('SELECT m.source_url,t.event_date FROM pzw7_event_meta m JOIN pzw7_player_events t ON t.id=m.event_id WHERE m.event_id=?',districtId);
+    if(meta?.source_url!==url||meta.event_date!==e.event_date)return null;
+    const official=historicalEvents.sections(db,districtId);
+    const final=official.find(t=>t.label==='Klasyfikacja końcowa – reprezentanci Koła 7');
+    const rounds=official.filter(t=>/^Tura [1-4] – wyniki sektorowe$/.test(t.label));
+    if(!final||rounds.length!==expectedRounds)return null;
+    const from=(t,key,r)=>r?.cells[t.headers.indexOf(key)]??'—';
+    const fields=['Punkty za ryby','Ryby [szt.]','Najdłuższa ryba [cm]'];
+    const label='Klasyfikacja Koła nr 7 – wyniki połowu z protokołu Okręgu';
+    const byId=t=>new Map(t.rows.filter(r=>r.player_id).map(r=>[r.player_id,r]));
+    const standings=byId(final);
+    if(!club.rows.some(r=>standings.has(r.player_id)))return null;
+    const finalTable={label,headers:['Miejsce w Kole','Zawodnik',...fields,'Pkt sektorowe Okręgu'],
+      rows:club.rows.map(r=>{
+        const match=standings.get(r.player_id);
+        return {placing:r.placing,player_id:r.player_id,cells:[...r.cells.slice(0,2),...fields.map(k=>from(final,k,match)),from(final,'Pkt sektorowe',match)]};
+      })};
+    const roundTables=rounds.map((t,i)=>{
+      const matches=byId(t),metrics=['Miejsce w sektorze','Sektor',...fields];
+      return {label:'Tura '+(i+1)+' – wyniki z protokołu Okręgu',headers:['Zawodnik',...metrics],
+        rows:club.rows.flatMap(r=>{
+          const match=matches.get(r.player_id);
+          return match?[{placing:match.placing,player_id:r.player_id,cells:[r.cells[1],...metrics.map(k=>from(t,k,match))]}]:[];
+        }).sort((a,b)=>(a.placing??Infinity)-(b.placing??Infinity))};
+    });
+    return {url,sections:[finalTable,...roundTables.filter(t=>t.rows.length)]};
+  }
   function publicResult(id){
     if(id==='archive-2015-national-morskie-gpp-roczna'&&modernArchiveStatus?.marineGpp2015Status==='installed')id='archive-2015-national-morskie-gpp';
     if(legionowoUnified&&id===legionowo.oldId)id=legionowo.id;
@@ -553,6 +592,14 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
     const result={event:e,sections,...(club7Rows?{club7_rows:club7Rows}:{}),...(kobialka15?{interclub_excerpt:true,interclub_organizer_source:kobialkaArchive.organizer_source_url}:{}),...((compactHistoricalTeamCards.has(id)||id==='archive-2012-06-09-national-spinning-gpp-dolna-wisla')?{fit_compact_tables:true}:{}),...(districtTeamRounds?{district_team_rounds:true}:{}),...(verifiedSpinDetails.has(id)||compactHistoricalTeamCards.has(id)||districtTeamRounds||['archive-2023-11-11-miedzykolowe-spinning-puchar-zegrze','archive-2011-06-11-national-spinning-gpp-dolna-wisla','archive-2010-national-spinning-gpp-roczna','archive-2012-06-09-national-spinning-gpp-dolna-wisla'].includes(id)?{fit_result_tables:true}:{}),interclub_sections:interclub,rows:all(`SELECT p.id AS player_id,p.first_name,p.last_name,r.round_key,r.placing,r.weight_g,d.station,d.sector_points,h.points AS historical_points,h.point_label,h.note AS historical_note,h.source_name
       FROM pzw7_player_results r JOIN pzw7_players p ON p.id=r.player_id LEFT JOIN pzw7_result_detail d ON d.player_id=r.player_id AND d.event_id=r.event_id AND d.round_key=r.round_key LEFT JOIN pzw7_historical_result h ON h.player_id=r.player_id AND h.event_id=r.event_id AND h.round_key=r.round_key WHERE r.event_id=?
       ORDER BY CASE WHEN r.round_key='overall' THEN 0 ELSE 1 END,r.round_key,r.placing IS NULL,r.placing,p.last_name,p.first_name`,id).map(r=>({...r,display_name:r.source_name?historicalEvents.approvedDisplay([r.source_name],r.first_name,r.last_name)?.[0]:null}))};
+    const pairedFly=pairedFlyDetails(e,linkedSections[0]);
+    if(pairedFly){
+      result.linked_score_sections=pairedFly.sections;
+      result.fit_result_tables=true;
+      result.fit_compact_tables=true;
+      result.event.notes='Miejsca końcowe według klasyfikacji Koła nr 7. Dane o połowie oraz miejsca i punktacja sektorowa tur pochodzą z protokołu zawodów Okręgu rozegranych wspólnie z Kołem. Nie są odrębnymi miejscami Koła w turach.';
+      result.evidence=[{label:'Klasyfikacja Koła nr 7',url:e.source_url},{label:'Protokół Okręgu (PDF)',url:pairedFly.url}];
+    }
     if(recentProofCards.has(id)){
       const url=recentProofCards.get(id);
       if(/^https:\/\/(?:ompzw\.pl|xtramarlin\.pl|katowice\.pzw\.pl)\//.test(url))result.evidence=[{label:'Źródło wyników (PDF)',url}];
@@ -563,6 +610,7 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
     if(id==='archive-2023-04-02-zeranski-splawik-gpx-k7-k6'&&e.source_url==='https://pzw7.ompzw.pl/news/2023-04-02-splawikowe-grand-prix-kanal-zeranski'){result.fit_result_tables=true;result.club7_rows=sections.map(section=>section.rows.flatMap((row,i)=>row.cells[2]==='7'?[i]:[]));result.evidence=[{label:'Relacja Koła nr 7',url:e.source_url},{label:'Protokół obu kół',url:'https://pzw7.ompzw.pl/photos/w800/newsphoto/98/photo-261408.jpg'},{label:'Protokół Koła nr 7',url:'https://pzw7.ompzw.pl/photos/w800/newsphoto/98/photo-261407.jpg'}];}
     if(id==='archive-2023-05-27-miodunski-splawik-mk'&&e.source_url==='https://pzw7.ompzw.pl/news/mistrzostwa-kola-nr-7-w-splawiku-27-28-maja-kanal-miodunski'){result.fit_result_tables=true;result.evidence=[{label:'Relacja Koła nr 7',url:e.source_url},{label:'Protokół trzech tur i finału',url:'https://pzw7.ompzw.pl/photos/w800/newsphoto/103/photo-268424.jpg'}];}
     if(["archive-2018-06-01-san-mucha-mk-k7","archive-2023-10-15-lupawa-mucha-gpx-k7","archive-2023-05-27-miodunski-memorial-kujanka"].includes(id)){result.fit_result_tables=true;result.evidence=[{label:'Relacja Koła nr 7',url:e.source_url}];}
+    if(pairedFly&&!result.evidence.some(x=>x.url===pairedFly.url))result.evidence.push({label:'Protokół Okręgu (PDF)',url:pairedFly.url});
     const memorial=memorialCards.get(id);
     if(memorial&&e.source_url===memorial.url){
       const roundSections=memorial.roundsId?historicalEvents.sections(db,memorial.roundsId):linkedSections;

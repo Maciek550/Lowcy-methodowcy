@@ -504,7 +504,7 @@ async function resultDetail(id,seq){
         roundGroup.append(section);
       }else{roundGroup=null;resultBody.append(section);}
     }
-    const publishedSections=r.interclub_sections||r.sections;
+    const publishedSections=r.interclub_sections||r.linked_score_sections||r.sections;
     if(publishedSections?.length){
       for(const [sectionIndex,t] of publishedSections.entries()){
         const grid=table(t.headers,t.rows.map(x=>[...(x.display_cells||x.cells),x.player_id]),t.headers.length,t.rows.map(x=>x.placing));
