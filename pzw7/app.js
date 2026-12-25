@@ -1057,8 +1057,29 @@ function adminCompetitionList(rows){
 
 async function adminView(tab,seq,eventId,newEvent=false){
   const tabs=[['events','Zawody i wyniki'],['players','Baza zawodników'],['accounts','Konta zawodników'],['gp','Grand Prix']];
+  if(session.canChangeAdmin1Password)tabs.push(['admin1','Hasło Admin1']);
+
   main.append(heading('Administracja'),box('admin-tabs',...tabs.map(([k,v])=>button(v,()=>render('admin',{tab:k}),tab===k))));
   const root=box('admin-panel');main.append(root);
+  if(tab==='admin1'){
+    if(!session.canChangeAdmin1Password){root.append(info('Zaloguj się jako Admin1, aby zmienić jego hasło.'));return;}
+    const current=input('old_password','','password',true);
+    current.autocomplete='current-password';
+    const newSecret=name=>{
+      const el=input(name,'','password',true);
+      el.minLength=12;el.maxLength=128;el.autocomplete='new-password';return el;
+    };
+    root.append(box('card',heading('Zmień hasło Admin1','h3'),
+      info('Hasło zostanie zmienione tylko dla Admin1. Po zapisaniu zaloguj się ponownie.'),
+      form([field('Obecne hasło',current),field('Nowe hasło (minimum 12 znaków)',newSecret('password')),
+        field('Powtórz nowe hasło',newSecret('repeat'))],'Zapisz nowe hasło',async(b,f)=>{
+          if(b.password!==b.repeat)throw Error('Nowe hasła muszą być identyczne.');
+          await api('/api/admin/password',{old_password:b.old_password,password:b.password});
+          f.reset();await loadSession();await render('login');
+          main.prepend(n('p','Hasło Admin1 zmienione. Zaloguj się ponownie.',{class:'ok'}));
+        })));
+    return;
+  }
   const listEvents=tab==='events'&&!eventId&&!newEvent;
   if(listEvents){
     const rows=await api('/api/admin/events');if(seq!==sequence)return;

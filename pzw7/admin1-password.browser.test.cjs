@@ -1,0 +1,64 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os');
+const {chromium}=require('playwright'),{createApp}=require('./server.cjs');
+(async()=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'pzw7-admin1-fixture-'));
+ const opts={dbFile:path.join(dir,'archive.sqlite'),adminPassword:'fixture-primary-only',namedAdminPassword:'Q6z9',secure:false};
+ const own='fixture-only-S3cure';
+ let app,browser,base;
+ const boot=async()=>{app=createApp(opts);await new Promise(r=>app.server.listen(0,'127.0.0.1',r));base='http://127.0.0.1:'+app.server.address().port};
+ const shut=async()=>{await new Promise(r=>app.server.close(r));app.db.close();app=null};
+ const api=async(endpoint,body,cookie)=>{
+  const headers=cookie?{cookie}:{};
+  const r=await fetch(base+endpoint,body===undefined?{headers}:{method:'POST',headers:{...headers,'content-type':'application/json'},body:JSON.stringify(body)});
+  return {status:r.status,payload:await r.json(),cookie:r.headers.get('set-cookie')?.split(';')[0]};
+ };
+ const login=(name,password)=>api('/api/login',{login:name,password});
+ const change=(cookie,old_password,password)=>api('/api/admin/password',{old_password,password},cookie);
+ try{
+  await boot();
+  const a=await login('Admin1',opts.namedAdminPassword),b=await login('Admin2',opts.namedAdminPassword),root=await login('Admin',opts.adminPassword);
+  assert.equal(a.status,200);assert.equal(b.status,200);assert.equal(root.status,200);
+  assert.equal((await api('/api/session',undefined,a.cookie)).payload.canChangeAdmin1Password,true);
+  assert.equal((await api('/api/session',undefined,b.cookie)).payload.canChangeAdmin1Password,undefined);
+  assert.equal((await change(undefined,opts.namedAdminPassword,own)).status,403);
+  assert.equal((await change(b.cookie,opts.namedAdminPassword,own)).status,403);
+  assert.equal((await change(root.cookie,opts.adminPassword,own)).status,403);
+  assert.equal((await change(a.cookie,'wrong',own)).status,401);
+  assert.equal((await change(a.cookie,opts.namedAdminPassword,'short')).status,400);
+  browser=await chromium.launch({executablePath:process.env.TEST_CHROMIUM||undefined});
+  const page=await browser.newPage({viewport:{width:390,height:844}});
+  await page.context().addCookies([{name:'pzw7_session',value:a.cookie.split('=')[1],url:base}]);
+  await page.goto(base);
+  await page.locator('[data-view=admin]').click();
+  await page.getByRole('button',{name:'Hasło Admin1',exact:true}).click();
+  await page.locator('input[name=old_password]').fill(opts.namedAdminPassword);
+  await page.locator('input[name=password]').fill(own);
+  await page.locator('input[name=repeat]').fill(own);
+  await page.getByRole('button',{name:'Zapisz nowe hasło',exact:true}).click();
+  await page.getByText('Hasło Admin1 zmienione. Zaloguj się ponownie.',{exact:true}).waitFor();
+  assert.equal((await api('/api/session',undefined,a.cookie)).payload.role,'guest');
+  assert.equal((await api('/api/session',undefined,b.cookie)).payload.role,'admin');
+  assert.equal((await api('/api/session',undefined,root.cookie)).payload.role,'admin');
+  assert.equal((await login('Admin1',opts.namedAdminPassword)).status,401);
+  assert.equal((await login('admin1',own)).status,200);
+  assert.equal((await login('Admin3',opts.namedAdminPassword)).status,200);
+  assert.equal((await login('Admin4',opts.namedAdminPassword)).status,200);
+  const stored=app.db.prepare("SELECT password_hash FROM pzw7_named_admin_credentials WHERE login='admin1'").get().password_hash;
+  assert.notEqual(stored,own);assert.match(stored,/^[0-9a-f]{32}:[0-9a-f]{128}$/);
+  await browser.close();browser=null;await shut();await boot();
+  assert.equal((await login('Admin1',opts.namedAdminPassword)).status,401);
+  const restarted=await login('ADMIN1',own);assert.equal(restarted.status,200);
+  assert.equal((await change(restarted.cookie,own,own)).status,400);
+  assert.equal((await change(restarted.cookie,own,'fixture-replacement-only')).status,200);
+  assert.equal((await login('Admin1',own)).status,401);
+  assert.equal((await login('Admin2',opts.namedAdminPassword)).status,200);
+  assert.equal((await login('Admin1','fixture-replacement-only')).status,200);
+  console.log('Admin1 GUI rotation, independent accounts, expiry and restart verified');
+ }finally{
+  if(browser)await browser.close();
+  if(app)await shut();
+  fs.rmSync(dir,{recursive:true,force:true});
+ }
+})().catch(err=>{console.error(err);process.exitCode=1});

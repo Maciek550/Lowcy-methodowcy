@@ -124,6 +124,9 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
   CREATE TABLE IF NOT EXISTS pzw7_sessions(
     token_hash TEXT PRIMARY KEY, role TEXT NOT NULL, account_id TEXT, expires INTEGER NOT NULL
   );
+  CREATE TABLE IF NOT EXISTS pzw7_named_admin_credentials(
+    login TEXT PRIMARY KEY CHECK(login='admin1'), password_hash TEXT NOT NULL
+  );
   CREATE TABLE IF NOT EXISTS pzw7_signup_requests(
     id TEXT PRIMARY KEY,event_id TEXT NOT NULL REFERENCES pzw7_player_events(id),
     name TEXT NOT NULL,contact TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'pending',
@@ -431,6 +434,9 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
   // Do not shadow any pre-existing player account or pending registration.
   const namedAdminConflict=namedAdminLogins.some(login=>get('SELECT id FROM pzw7_accounts WHERE login=?',login)||get("SELECT id FROM pzw7_account_requests WHERE login=? AND status='pending'",login));
   const namedAdminHash=!namedAdminConflict&&typeof namedAdminPassword==='string'&&validPlayerPassword(namedAdminPassword)?passwordHash(namedAdminPassword):null;
+  const admin1SessionId='admin:admin1';
+  const admin1PasswordHash=()=>namedAdminConflict?null:
+    (get("SELECT password_hash FROM pzw7_named_admin_credentials WHERE login='admin1'")?.password_hash??namedAdminHash);
   const loginAttempts=new Map();
   function limit(req,key,limit=8,period=600000){
     const ip=req.socket.remoteAddress||'unknown';const k=key+':'+ip,now=Date.now();
@@ -905,7 +911,7 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
       const admin=()=>{if(s?.role!=='admin')fail('Brak uprawnień administratora.',403)};
       if(m==='GET'&&p==='/api/session'){
         if(!s)return send(200,{role:'guest'});
-        if(s.role==='admin')return send(200,{role:'admin'});
+        if(s.role==='admin')return send(200,s.account_id===admin1SessionId?{role:'admin',canChangeAdmin1Password:true}:{role:'admin'});
         const pl=get('SELECT id,first_name,last_name,active FROM pzw7_players WHERE account_id=?',s.account_id);
         return send(200,pl?.active?{role:'player',player:pl}:{role:'guest'});
       }
@@ -929,16 +935,35 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
         transaction(()=>{run('UPDATE pzw7_accounts SET password_hash=? WHERE id=?',passwordHash(pw),acc.id);run('DELETE FROM pzw7_sessions WHERE account_id=?',acc.id);});
         res.setHeader('Set-Cookie',cookie('',0));return send(200,{ok:true});
       }
+      if(m==='POST'&&p==='/api/admin/password'){
+        if(s?.role!=='admin'||s.account_id!==admin1SessionId)fail('Zaloguj się jako Admin1.',403);
+        limit(req,'admin1-password-change',8);
+        const b=await body(req),old=str(b.old_password,200),pw=str(b.password,128);
+        if(pw.length<12)fail('Nowe hasło musi mieć co najmniej 12 znaków.');
+        transaction(()=>{
+          const active=session(req);
+          if(active?.role!=='admin'||active.account_id!==admin1SessionId)fail('Zaloguj się jako Admin1.',403);
+          if(!passwordOK(old,admin1PasswordHash()))fail('Nieprawidłowe aktualne hasło.',401);
+          if(pw===old)fail('Nowe hasło musi być inne niż dotychczasowe.');
+          run("INSERT INTO pzw7_named_admin_credentials(login,password_hash) VALUES('admin1',?) ON CONFLICT(login) DO UPDATE SET password_hash=excluded.password_hash",passwordHash(pw));
+          // Pre-upgrade admin sessions had no identity and cannot be distinguished
+          // from a session authenticated with the old Admin1 password.
+          run("DELETE FROM pzw7_sessions WHERE role='admin' AND (account_id=? OR account_id IS NULL)",admin1SessionId);
+        });
+        res.setHeader('Set-Cookie',cookie('',0));return send(200,{ok:true});
+      }
       if(m==='POST'&&p==='/api/login'){
         limit(req,'login',30);const b=await body(req);const login=str(b.login,100),pw=str(b.password,200);
         if(login.toLowerCase()==='admin'){
           if(!passwordOK(pw,adminHash))fail('Nieprawidłowy login lub hasło.',401);
-          createSession(res,'admin');return send(200,{role:'admin'});
+          createSession(res,'admin','admin:primary');return send(200,{role:'admin'});
         }
-        if(namedAdminHash&&namedAdminLogins.includes(login.toLowerCase())){
+        const normalizedLogin=login.toLowerCase();
+        if(!namedAdminConflict&&namedAdminLogins.includes(normalizedLogin)){
           limit(req,'named-admin-login',8);
-          if(!passwordOK(pw,namedAdminHash))fail('Nieprawidłowy login lub hasło.',401);
-          createSession(res,'admin');return send(200,{role:'admin'});
+          const expectedHash=normalizedLogin==='admin1'?admin1PasswordHash():namedAdminHash;
+          if(!passwordOK(pw,expectedHash))fail('Nieprawidłowy login lub hasło.',401);
+          createSession(res,'admin','admin:'+normalizedLogin);return send(200,{role:'admin'});
         }
         const acc=get('SELECT a.*,p.id player_id FROM pzw7_accounts a JOIN pzw7_players p ON p.account_id=a.id WHERE a.login=? AND p.active=1',login);
         if(!acc||!passwordOK(pw,acc.password_hash))fail('Nieprawidłowy login lub hasło.',401);
