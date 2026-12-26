@@ -1,0 +1,83 @@
+name: Carp O'CLOCK V81.2 timer frames
+on:
+  push:
+    branches: [carp-oclock-small2]
+    paths: ['.github/workflows/carp-timer-frames.yml', 'carp-release/timer-frames.py', 'carp-release/timer-frames-test.py']
+permissions:
+  contents: read
+concurrency: carp-oclock-production
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build a minimal patch from pinned V81.1
+        run: |
+          set -euo pipefail
+          mkdir -p build/public/assets
+          unzip -q carp-release/v81-pinned-public.zip -d build/public
+          cp build/public/icon-v30-192.png build/public/assets/
+          python carp-release/minute-buttons.py build/public
+          (cd build/public && sha256sum app.js index.html sw.js style.css) > old.sha
+          python carp-release/timer-frames.py build/public
+          node --check build/public/app.js
+          node --check build/public/sw.js
+      - name: Test layout and real timer controls with isolated state
+        run: |
+          set -euo pipefail
+          python -m pip install -q playwright
+          python -m http.server 8788 -d build/public >/tmp/carp-minutes.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 10); do curl -fsS http://localhost:8788/ >/dev/null 2>&1 && break; sleep 1; done
+          python carp-release/timer-frames-test.py
+      - name: Publish only verified V81.2 files to SMALL2
+        env:
+          SSHPASS: ${{ secrets.SMALL2_SSH_PASSWORD }}
+        run: |
+          set -euo pipefail
+          command -v sshpass || sudo apt-get -qq install -y sshpass
+          mkdir -p ~/.ssh
+          ssh-keyscan -T 15 -t ed25519 s3.small.pl > ~/.ssh/known_hosts 2>/dev/null
+          test "$(ssh-keygen -lf ~/.ssh/known_hosts -E sha256 | awk '{print $2}')" = 'SHA256:mr4Xcr1WrWoINIWGI2KwI3c/KI94+L2hL4FVeCsphh8'
+          peer=lowcymethodowcy@s3.small.pl
+          temp=$(sshpass -e ssh -o ConnectTimeout=20 "$peer" 'mktemp -d "$HOME/.carp-v81-2.XXXXXXXX"')
+          [[ "$temp" =~ ^/(usr/)?home/lowcymethodowcy/\.carp-v81-2\.[[:alnum:]]+$ ]]
+          cd build/public
+          sha256sum app.js index.html sw.js style.css > ../../new.sha
+          sshpass -e scp app.js index.html sw.js style.css ../../old.sha ../../new.sha "$peer:$temp/"
+          sshpass -e ssh "$peer" "sh -s -- '$temp'" <<'REMOTE'
+          set -eu
+          tmp=$1
+          cd "$HOME/domains/carp-oclock.lowcymethodowcy.smallhost.pl/public_html"
+          verify() {
+            while read -r hash file; do
+              [ "$(sha256 -q "$file")" = "$hash" ] || return 1
+            done < "$1"
+          }
+          if verify "$tmp/new.sha"; then echo "V81.2 already installed"; exit 0; fi
+          if ! verify "$tmp/old.sha"; then
+            echo "Live frontend baseline differs; refusing overwrite"
+            while read -r hash file; do
+              actual=$(sha256 -q "$file" 2>/dev/null || echo MISSING)
+              if [ "$actual" != "$hash" ]; then printf 'MISMATCH %s expected=%s actual=%s\n' "$file" "$hash" "$actual"; fi
+            done < "$tmp/old.sha"
+            exit 1
+          fi
+          mkdir "$tmp/backup"
+          cp -p app.js index.html sw.js style.css "$tmp/backup/"
+          for file in app.js style.css index.html sw.js; do
+            chmod 644 "$tmp/$file"
+            mv "$tmp/$file" "$file" || { cp -p "$tmp/backup/"* .; exit 1; }
+          done
+          verify "$tmp/new.sha" || { cp -p "$tmp/backup/"* .; exit 1; }
+          echo "V81.2 deployed; user data and assets untouched"
+          REMOTE
+          base=https://carp-oclock.lowcymethodowcy.smallhost.pl
+          while read -r sum file; do
+            actual=$(curl --connect-timeout 10 --max-time 25 --retry 2 -fsS "$base/$file?v=81.2" | sha256sum | awk '{print $1}')
+            test "$actual" = "$sum"
+            echo "HTTPS verified: $file"
+          done < ../../new.sha
+          curl --connect-timeout 10 --max-time 25 -fsS "$base/api.php?a=state" | python -c 'import json,sys; d=json.load(sys.stdin); assert d["user"] is None and d["csrf"]'
