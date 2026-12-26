@@ -486,6 +486,25 @@ async function resultDetail(id,seq){
     function appendSection(label,grid,isRound){
       const section=box('result-section',heading(label,'h3'),grid);
       const photo=fotoFb(r.event,label,grid);if(photo)section.append(photo);
+      const tableHeaders=[...grid.querySelectorAll('thead th')];
+      const headerNames=tableHeaders.map(th=>th.textContent);
+      const feederMobileLabels={
+        'Miejsce w turze|Zawodnik|Nr startowy|Waga [g]|Pkt sektorowe':['Miejsce',null,'Nr start.','Waga [g]','Pkt sekt.'],
+        'Miejsce w sektorze|Zawodnik|Nr startowy|Waga [g]|Pkt sektorowe':['Miejsce sekt.',null,'Nr start.','Waga [g]','Pkt sekt.'],
+        'Miejsce w sektorze|Zawodnik|Waga [g]|Pkt sektorowe':['Miejsce sekt.',null,'Waga [g]','Pkt sekt.'],
+        'Miejsce w turze|Zawodnik|Waga [g]|Pkt sektorowe':['Miejsce',null,'Waga [g]','Pkt sekt.'],
+        'Miejsce końcowe|Zawodnik|Waga z dwóch tur [g]|Suma punktów sektorowych':['Miejsce',null,'Waga [g]','Pkt sekt.']
+      }[headerNames.join('|')];
+      if(feederMobileLabels&&!grid.classList.contains('result-table-fit')){
+        grid.classList.add('result-feeder-compact');
+        tableHeaders.forEach((th,index)=>{
+          const label=feederMobileLabels[index];
+          if(!label)return;
+          th.dataset.feederMetric=label.startsWith('Waga')?'weight':label.startsWith('Pkt')?'points':label.startsWith('Nr')?'bib':'place';
+          th.setAttribute('aria-label',headerNames[index]);th.title=headerNames[index];
+          th.append(n('span',label,{class:'feeder-short-label','aria-hidden':'true'}));
+        });
+      }
       if(isRound&&!grid.classList.contains('result-table-fit')){
         const cells=[...grid.querySelectorAll('thead th')];
         const labels=cells.map(cell=>cell.textContent);
@@ -1067,11 +1086,11 @@ async function adminView(tab,seq,eventId,newEvent=false){
     current.autocomplete='current-password';
     const newSecret=name=>{
       const el=input(name,'','password',true);
-      el.minLength=12;el.maxLength=128;el.autocomplete='new-password';return el;
+      el.minLength=6;el.maxLength=128;el.autocomplete='new-password';return el;
     };
     root.append(box('card',heading('Zmień hasło Admin1','h3'),
       info('Hasło zostanie zmienione tylko dla Admin1. Po zapisaniu zaloguj się ponownie.'),
-      form([field('Obecne hasło',current),field('Nowe hasło (minimum 12 znaków)',newSecret('password')),
+      form([field('Obecne hasło',current),field('Nowe hasło (minimum 6 znaków)',newSecret('password')),
         field('Powtórz nowe hasło',newSecret('repeat'))],'Zapisz nowe hasło',async(b,f)=>{
           if(b.password!==b.repeat)throw Error('Nowe hasła muszą być identyczne.');
           await api('/api/admin/password',{old_password:b.old_password,password:b.password});

@@ -939,7 +939,7 @@ function createApp({dbFile,adminPassword,namedAdminPassword='',secure=true,impor
         if(s?.role!=='admin'||s.account_id!==admin1SessionId)fail('Zaloguj się jako Admin1.',403);
         limit(req,'admin1-password-change',8);
         const b=await body(req),old=str(b.old_password,200),pw=str(b.password,128);
-        if(pw.length<12)fail('Nowe hasło musi mieć co najmniej 12 znaków.');
+        if(pw.length<6)fail('Nowe hasło musi mieć co najmniej 6 znaków.');
         transaction(()=>{
           const active=session(req);
           if(active?.role!=='admin'||active.account_id!==admin1SessionId)fail('Zaloguj się jako Admin1.',403);

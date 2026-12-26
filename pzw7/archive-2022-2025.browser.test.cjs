@@ -314,7 +314,7 @@ assert.deepEqual(serock21Full.rows.filter(r=>r.last_name==='Frąckiewicz').map(r
 const feeder19=await get('/api/results?event=archive-2019-04-28-zeranski-feeder-mk');
 assert.equal(feeder19.event.gp,0);
 assert.deepEqual(feeder19.sections.map(s=>s.rows.length),[16,16,16]);
-assert(feeder19.rows.every(r=>r.point_label&&(r.round_key==='overall'?r.placing===null:r.placing===r.historical_points)));
+
 const serock19=await get('/api/results?event=archive-2019-05-04-serock-mk');
 assert.equal(serock19.rows.filter(r=>r.round_key!=='overall'&&r.placing!=null).length,36);
 assert.equal(serock19.rows.filter(r=>r.round_key==='T1'&&r.placing===14).length,2);
@@ -1022,6 +1022,26 @@ const iceDsq=iceBrajnikiMO.rows.find(r=>r.last_name==='Łuzdowski'&&r.round_key=
 assert.equal(iceDsq.placing,null);assert.equal(iceDsq.weight_g,null);assert.equal(iceDsq.historical_points,40);
 for(const c of source.classifications){const v=await get('/api/gp?year='+c.year+'&discipline='+encodeURIComponent(c.discipline)),t=v.archive.find(x=>x.id===c.id);assert(t,c.id);assert.deepEqual(t.rows.map(x=>x.cells),c.rows.map(x=>x.cells));assert(t.rows.every(x=>Object.hasOwn(x,'placing')));}
 browser=await chromium.launch();const page=await browser.newPage({viewport:{width:390,height:844}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
+{
+ const phone=await browser.newPage({viewport:{width:320,height:780}});
+ try{
+  await phone.goto(base+'/?wyniki=archive-2019-04-28-zeranski-feeder-mk');
+  const tables=phone.locator('.result-feeder-compact');
+  await tables.last().waitFor();
+  assert.equal(await tables.count(),3);
+  assert.deepEqual(await tables.locator('tbody').evaluateAll(xs=>xs.map(el=>el.rows.length)),[16,16,16]);
+  for(const width of [320,360,390,430]){
+   await phone.setViewportSize({width,height:780});
+   const fits=await tables.evaluateAll(xs=>xs.every(el=>el.scrollWidth<=el.clientWidth+1&&el.getBoundingClientRect().right<=innerWidth&&
+    [...el.querySelector('tbody tr').cells].every(c=>c.getBoundingClientRect().right<=el.getBoundingClientRect().right)));
+   assert(fits,'Feeder 2019 protocol must fit at '+width+'px');
+  }
+  assert.deepEqual(await tables.first().locator('tbody tr').first().locator('td').allTextContents(),['1','Maciej Fabisiak','16','2565','1']);
+ }finally{await phone.close()}
+}
+
+assert(feeder19.rows.every(r=>r.point_label&&(r.round_key==='overall'?r.placing===null:r.placing===r.historical_points)));
+
 const cleanNotesId='archive-2025-national-spinning-gpp-roczna';
 const cleanNotesResult=await get('/api/results?event='+cleanNotesId);
 assert.match(cleanNotesResult.event.notes,/Przynależność Daniela Sobczaka/,'preserves archival evidence');

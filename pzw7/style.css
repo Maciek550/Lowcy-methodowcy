@@ -402,3 +402,25 @@ main table:not(.compact-table) th{max-width:125px}
 }
 
 .champion-person small{display:block;color:#62452c;font-size:.75rem;font-weight:550;margin-top:1px}
+
+
+/* Preserve the feeder protocol columns together on narrow screens. */
+.feeder-short-label{display:none}
+@media(max-width:600px){
+ .result-detail:has(.result-feeder-compact)>.card{padding-inline:6px}
+ .result-detail .result-section:has(>.result-feeder-compact){width:100%}
+ .result-detail .result-feeder-compact.scroll{width:100%}
+ .result-detail .result-feeder-compact .ranking-table{width:100%;table-layout:fixed;font-size:13px}
+ .result-detail .result-feeder-compact .ranking-table :is(th,td){padding-inline:3px}
+ .result-detail .result-feeder-compact .ranking-table th{font-size:10px;text-align:center}
+ .result-detail .result-feeder-compact .ranking-table th.rank-name{text-align:left}
+ .result-detail .result-feeder-compact th .column-label{width:auto;min-width:0;max-width:none}
+ .result-detail .result-feeder-compact th[data-feeder-metric] .column-label{display:none}
+ .result-detail .result-feeder-compact .feeder-short-label{display:block;white-space:normal}
+ .result-detail .result-feeder-compact th[data-feeder-metric=place]{width:43px}
+ .result-detail .result-feeder-compact th[data-feeder-metric=bib]{width:44px}
+ .result-detail .result-feeder-compact th[data-feeder-metric=weight]{width:53px}
+ .result-detail .result-feeder-compact th[data-feeder-metric=points]{width:43px}
+ main .result-feeder-compact .compact-table td.rank-name{min-width:0;max-width:none;overflow-wrap:anywhere}
+ .result-feeder-compact .place-medal{min-width:24px;padding-inline:3px}
+}

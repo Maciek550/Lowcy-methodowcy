@@ -5,7 +5,7 @@ const {chromium}=require('playwright'),{createApp}=require('./server.cjs');
 (async()=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'pzw7-admin1-fixture-'));
  const opts={dbFile:path.join(dir,'archive.sqlite'),adminPassword:'fixture-primary-only',namedAdminPassword:'Q6z9',secure:false};
- const own='fixture-only-S3cure';
+ const own='F6x8-Q';
  let app,browser,base;
  const boot=async()=>{app=createApp(opts);await new Promise(r=>app.server.listen(0,'127.0.0.1',r));base='http://127.0.0.1:'+app.server.address().port};
  const shut=async()=>{await new Promise(r=>app.server.close(r));app.db.close();app=null};
@@ -34,6 +34,7 @@ const {chromium}=require('playwright'),{createApp}=require('./server.cjs');
   await page.locator('[data-view=admin]').click();
   await page.getByRole('button',{name:'Hasło Admin1',exact:true}).click();
   await page.locator('input[name=old_password]').fill(opts.namedAdminPassword);
+  assert.equal(await page.locator('input[name=password]').getAttribute('minlength'),'6');
   await page.locator('input[name=password]').fill(own);
   await page.locator('input[name=repeat]').fill(own);
   await page.getByRole('button',{name:'Zapisz nowe hasło',exact:true}).click();
