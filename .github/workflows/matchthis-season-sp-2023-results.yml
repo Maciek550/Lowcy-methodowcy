@@ -1,0 +1,82 @@
+name: MatchThis season and sector results 2023
+on:
+  push:
+    branches: [matchthis-mt23-independent-small2-20261106]
+    paths: ['.github/workflows/matchthis-season-sp-2023-results.yml', 'matchthis/archive-season-2023-results/**']
+permissions:
+  contents: read
+concurrency:
+  group: matchthis-small2-archive-2022-2023
+  cancel-in-progress: true
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SITE: https://matchthis.lowcymethodowcy.smallhost.pl
+      M: matchthis/archive-season-2023-results
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate compact artifact and layout before production
+        run: |
+          set -Eeuo pipefail
+          mkdir -p /tmp/season23/ready
+          b=/tmp/season23
+          curl -fsS --connect-timeout 8 --max-time 25 --retry 2 "$SITE/" -o "$b/index.before"
+          curl -fsS --connect-timeout 8 --max-time 25 --retry 2 "$SITE/mt73-state.php?public=1" -o "$b/state.before"
+          curl -fsS --connect-timeout 8 --max-time 25 --retry 2 "$SITE/mt60-draws.php" -o "$b/draw.before"
+          chosen=$(sha256sum "$b/index.before"|awk '{print $1}')
+          case "$chosen" in
+            6c026e7fa8bd5156c6ce8c2e82a5e0c3f29048909f889101568316d785095f56)
+              echo remote-combined.sh > "$b/remote"
+              python matchthis/archive-2022-2023-results/build.py "$b/index.before" "$b/interim"
+              python "$M/build.py" "$b/interim/index.html" "$b/interim/wyniki-archiwalne-2022-2023.html" "$b/ready"
+              ;;
+            $(cut -d' ' -f1 "$M/baseline.txt"))
+              echo remote.sh > "$b/remote"
+              curl -fsS --connect-timeout 8 --max-time 25 --retry 2 "$SITE/wyniki-archiwalne-2022-2023.html" -o "$b/archive.before"
+              python "$M/build.py" "$b/index.before" "$b/archive.before" "$b/ready"
+              ;;
+            *) echo 'Unexpected public baseline; no files changed'; exit 1;;
+          esac
+          (cd "$b/ready"; sha256sum -- *.html > SHA256SUMS)
+          python -m pip install -q --timeout 15 --retries 2 playwright
+          python -m http.server 8795 -d "$b/ready" >"$b/http.log" 2>&1 &
+          p=$!; trap 'kill "$p" 2>/dev/null || true' EXIT
+          for i in $(seq 1 10);do curl -fsS http://localhost:8795/ >/dev/null 2>&1 && break; sleep 1;done
+          CHROME="$(command -v google-chrome)" python "$M/check.py" http://localhost:8795
+      - name: Publish only new result page and archive link; compare and clean staging
+        env:
+          SSHPASS: ${{ secrets.SMALL2_SSH_PASSWORD }}
+        run: |
+          set -Eeuo pipefail
+          command -v sshpass || sudo apt-get -qq install -y sshpass
+          b=/tmp/season23
+          for i in 1 2 3; do
+            if ssh-keyscan -T 8 -t ed25519 s3.small.pl > "$b/known_hosts" 2>/dev/null; then break; fi
+            sleep 2
+          done
+          test "$(ssh-keygen -lf "$b/known_hosts" -E sha256|awk '{print $2}')" = SHA256:mr4Xcr1WrWoINIWGI2KwI3c/KI94+L2hL4FVeCsphh8
+          opts=(-o UserKnownHostsFile="$b/known_hosts" -o StrictHostKeyChecking=yes -o PubkeyAuthentication=no -o PreferredAuthentications=keyboard-interactive,password -o NumberOfPasswordPrompts=1 -o ConnectTimeout=15)
+          remote=lowcymethodowcy@s3.small.pl
+          r="$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          remote_script=$(cat "$b/remote")
+          stage=season23; test "$remote_script" != remote-combined.sh || stage=season23combo
+          job(){ sshpass -e ssh "${opts[@]}" "$remote" "bash -s -- $1 $r" < "$M/$remote_script"; }
+          job prepare
+          sshpass -e scp "${opts[@]}" "$b"/ready/* "$remote:matchthis-independent/$stage-$r/"
+          job deploy
+          rollback(){ local code=$?;trap - EXIT;if (( code ));then job rollback;fi;exit "$code"; }
+          trap rollback EXIT
+          for path in index.html wyniki-archiwalne-2022-2023.html; do
+            curl -fsS --connect-timeout 8 --max-time 25 --retry 3 "$SITE/$path" -o "$b/check"
+            cmp "$b/check" "$b/ready/$path"
+          done
+          curl -fsS --connect-timeout 8 --max-time 25 --retry 2 "$SITE/mt73-state.php?public=1" -o "$b/state.after"
+          curl -fsS --connect-timeout 8 --max-time 25 --retry 2 "$SITE/mt60-draws.php" -o "$b/draw.after"
+          cmp "$b/state.before" "$b/state.after"
+          cmp "$b/draw.before" "$b/draw.after"
+          test "$(curl -sS -o /dev/null -w '%{http_code}' "$SITE/mt73-state.php")" = 401
+          trap - EXIT
+          job finish
+          echo 'LIVE VERIFIED: 84 season rows and 27 sector rows; archive state and draws unchanged.'
