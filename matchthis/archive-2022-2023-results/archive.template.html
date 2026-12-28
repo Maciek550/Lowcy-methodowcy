@@ -1,0 +1,40 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#122939"><title>Wyniki MatchThis | Archiwum 2022–2023</title><style>
+*{box-sizing:border-box}body{margin:0;color:#142c3d;background:#eef3f6;font:15px/1.4 system-ui,sans-serif}main{max-width:980px;margin:auto;padding:12px}header{background:#122939;color:white;border-radius:12px;padding:14px 16px;margin-bottom:9px}h1{font-size:clamp(20px,4vw,27px);line-height:1.13;margin:6px 0}.back{color:#c7e9f6;display:inline-block}p{margin:7px 0}section{border:1px solid #c8d8e1;background:white;border-radius:10px;padding:9px}nav{display:flex;gap:4px}button,input{font:inherit}button{background:#e7f0f5;border:1px solid #bfd4e1;color:#15394f;padding:8px 7px;border-radius:6px;min-height:44px;cursor:pointer;font-weight:650}nav button{flex:1}button[aria-pressed=true]{color:white;background:#18577a;border-color:#18577a}label{display:block;margin:8px 0}input{width:100%;margin-top:3px;padding:8px;border:1px solid #8daaba;border-radius:6px}.data{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}th,td{padding:5px 3px;text-align:right;border-bottom:1px solid #d6e2e8;overflow-wrap:normal}th{font-size:12px;background:#d9e8ef}th:nth-child(2),td:nth-child(2){text-align:left}th:first-child{width:40px}th:nth-child(2){width:auto}th:nth-child(n+3){width:85px}td:nth-child(2){overflow-wrap:anywhere}tbody tr:nth-child(even){background:#f1f7fa}tbody tr[data-rank="1"]{background:#ffedb1}tbody tr[data-rank="2"]{background:#dde7f0}tbody tr[data-rank="3"]{background:#f6d8bc}#result-count{color:#34556a}.note{font-size:13px;color:#34556a}.num{white-space:nowrap}button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #0079a7;outline-offset:2px}
+@media(max-width:560px){body{font-size:14px}main{padding:6px}section{padding:5px}header{padding:10px}th:first-child{width:25px}th:nth-child(n+3){width:49px}.round th:nth-child(3){width:34px}.round th:nth-child(4){width:37px}.round th:nth-child(5){width:58px}.data:not(.round) th:nth-child(3),.data:not(.round) th:nth-child(4){width:34px}.data:not(.round) th:last-child{width:58px}th,td{padding-left:2px;padding-right:2px}td:nth-child(2){line-height:1.13}}
+ 
+.warning{color:#703800;text-decoration:underline dotted}details{margin-top:7px}.fn{white-space:nowrap}table.three:not(.round) th:nth-child(n+3):not(:last-child){width:50px}@media(max-width:560px){table.three:not(.round) th:nth-child(n+3):not(:last-child){width:28px}.fn{display:none}}
+</style></head><body><main><header><a class="back" href="/">← MatchThis</a><h1 id="title"></h1><p id="subtitle"></p></header><section><nav aria-label="Wybór wyników"></nav><label for="filter">Szukaj po nazwisku lub imieniu<input id="filter" type="search" autocomplete="off"></label><p id="result-count" aria-live="polite"></p><table class="data" aria-label="Wyniki"><thead></thead><tbody></tbody></table><p id="note" class="note"></p><details id="diff" hidden><summary>Rozbieżności wag w protokole</summary><ul></ul></details></section></main>
+<script type="application/json" id="source">@@ROWS@@</script><script>
+'use strict';
+const data=JSON.parse(document.querySelector('#source').textContent), key=new URLSearchParams(location.search).get('zawody');
+const e=Object.hasOwn(data,key)?data[key]:data['x-puchar-2022'];
+const $=s=>document.querySelector(s),table=$('table'),filter=$('#filter'),nav=$('nav');
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'').replace(/ł/g,'l');
+const fmt=x=>x==null?'—':Number(x).toLocaleString('pl-PL');
+function node(tag,text){const n=document.createElement(tag);if(text!=null)n.textContent=text;return n;}
+$('#title').textContent=e.title;$('#subtitle').append(node('strong',e.date));if(e.venue)$('#subtitle').append(' · '+e.venue);
+const length=e.rows[0][2].length, roman=['I','II','III'];
+const modes=['Finał',...roman.slice(0,length).map(x=>x+' tura')], tabs=[];let mode=0;
+function render(){
+ for(let i=0;i<tabs.length;i++)tabs[i].setAttribute('aria-pressed',String(i===mode));
+ const final=mode===0;
+ const cols=final?['Msc.','Nazwisko i imię',...roman.slice(0,length).map(x=>x+' t.'),'Pkt','Waga [g]']:['Msc.','Nazwisko i imię','Sekt.','Stan.','Waga [g]'];
+ const rows=e.rows.filter(r=>norm(r[1]).includes(norm(filter.value.trim())));
+ if(!final)rows.sort((a,b)=>a[2][mode-1][0].localeCompare(b[2][mode-1][0])||a[2][mode-1][3]-b[2][mode-1][3]||a[2][mode-1][1]-b[2][mode-1][1]);
+ table.classList.toggle('round',!final);table.classList.toggle('three',length===3);
+ const h=node('tr');cols.forEach(c=>{const t=node('th',c);t.scope='col';h.append(t)});table.tHead.replaceChildren(h);
+ const out=document.createDocumentFragment();
+ for(const r of rows){
+  const tr=node('tr');if(final&&r[0])tr.dataset.rank=r[0];
+  const rd=r[2][mode-1];
+  const vals=final?[r[0]??'—',r[1],...r[2].map(d=>fmt(d[3])),fmt(r[4]),fmt(r[3])+(r[5]!=null?' *':'')]:[fmt(rd[3]),r[1]+(rd[4]?' †':''),rd[0],rd[1],fmt(rd[2])];
+  vals.forEach((v,i)=>{const t=node('td',v);if(i!==1)t.className='num';if(final&&i===vals.length-1&&r[5]!=null){t.classList.add('warning');t.title='Suma wag tur: '+fmt(r[5])+' g';}if(!final&&i===1&&rd[4])t.title=rd[4];tr.append(t);});out.append(tr);
+ }
+ table.tBodies[0].replaceChildren(out);
+ $('#result-count').textContent='Wpisy: '+rows.length+' z '+e.rows.length;
+ $('#note').textContent=e.note;
+}
+modes.forEach((name,i)=>{const b=node('button',name);b.type='button';b.addEventListener('click',()=>{mode=i;render();});tabs.push(b);nav.append(b);});
+for(const r of e.rows)if(r[5]!=null){$('#diff').hidden=false;$('#diff ul').append(node('li',r[1]+': '+fmt(r[3])+' g w finale; '+fmt(r[5])+' g po zsumowaniu tur.'));}
+filter.addEventListener('input',render);render();
+</script></body></html>
