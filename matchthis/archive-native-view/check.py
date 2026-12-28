@@ -32,6 +32,12 @@ with sync_playwright() as pw:
    expect(results).to_have_count(n,timeout=14000)
    expect(results.first).to_contain_text(who)
    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),(key,width)
+   if key=='x-puchar-2022' and width==1280:
+    t=p.locator('.mt-src-result table.summary-event')
+    widths=t.locator('thead th').evaluate_all('(hs)=>hs.map(h=>Math.round(h.getBoundingClientRect().width))')
+    assert all(40<=w<=110 for w in widths[2:]),widths
+    assert t.bounding_box()['width']<580,t.bounding_box()
+    print('X Puchar: column widths',widths)
    if key=='xi-puchar-2023':
     p.locator('[data-source-round="1"]').click()
     expect(results).to_have_count(60)
@@ -42,12 +48,21 @@ with sync_playwright() as pw:
     expect(results).to_have_count(60)
     p.go_back()
     expect(results).to_have_count(63)
+   if key not in ('xi-puchar-2023','splawik-2023','sezon-2023'):
+    p.locator('[data-source-round="0"]').click()
+    expect(p.locator('.mt-src-result table.match-results').first).to_be_visible()
+    p.locator('[data-source-mode="round"]').click()
+    expect(p.locator('.mt-src-result table.round-result')).to_be_visible()
+    assert p.locator('.mt-src-result .tablewrap:visible').evaluate_all('(xs)=>xs.every(x=>x.scrollWidth<=x.clientWidth+1)'),(key,width)
+    p.go_back()
+    p.go_back()
    if key=='mega-2023':
     assert results.locator('td.pos').all_text_contents().count('—')==27
     expect(p.locator('.mt-src-notes li')).to_have_count(3)
    if key=='sezon-2023':
     p.locator('[data-source-round="5"]').click()
     expect(results).to_have_count(84)
+    assert p.locator('.mt-src-result .tablewrap:visible').evaluate_all('(xs)=>xs.every(x=>x.scrollWidth<=x.clientWidth+1)'),(key,width)
     p.go_back()
    p.locator('[data-source-back]').click()
    expect(p.locator('.year-results')).to_be_visible()
