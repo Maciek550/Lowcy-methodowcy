@@ -1,0 +1,31 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#122939"><title>XI Puchar Sklepu MatchThis.pl | Archiwum 2023</title><style>
+*{box-sizing:border-box}body{margin:0;color:#142c3d;background:#eef3f6;font:15px/1.4 system-ui,sans-serif}main{max-width:980px;margin:auto;padding:12px}header{background:#122939;color:white;border-radius:12px;padding:14px 16px;margin-bottom:9px}h1{font-size:clamp(20px,4vw,27px);line-height:1.13;margin:6px 0}.back{color:#c7e9f6;display:inline-block}p{margin:7px 0}section{border:1px solid #c8d8e1;background:white;border-radius:10px;padding:9px}nav{display:flex;gap:4px}button,input{font:inherit}button{background:#e7f0f5;border:1px solid #bfd4e1;color:#15394f;padding:8px 7px;border-radius:6px;min-height:44px;cursor:pointer;font-weight:650}nav button{flex:1}button[aria-pressed=true]{color:white;background:#18577a;border-color:#18577a}label{display:block;margin:8px 0}input{width:100%;margin-top:3px;padding:8px;border:1px solid #8daaba;border-radius:6px}.data{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}th,td{padding:5px 3px;text-align:right;border-bottom:1px solid #d6e2e8;overflow-wrap:normal}th{font-size:12px;background:#d9e8ef}th:nth-child(2),td:nth-child(2){text-align:left}th:first-child{width:40px}th:nth-child(2){width:auto}th:nth-child(n+3){width:85px}td:nth-child(2){overflow-wrap:anywhere}tbody tr:nth-child(even){background:#f1f7fa}tbody tr[data-rank="1"]{background:#ffedb1}tbody tr[data-rank="2"]{background:#dde7f0}tbody tr[data-rank="3"]{background:#f6d8bc}#result-count{color:#34556a}.note{font-size:13px;color:#34556a}.num{white-space:nowrap}button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #0079a7;outline-offset:2px}
+@media(max-width:560px){body{font-size:14px}main{padding:6px}section{padding:5px}header{padding:10px}th:first-child{width:25px}th:nth-child(n+3){width:49px}.round th:nth-child(3){width:34px}.round th:nth-child(4){width:37px}.round th:nth-child(5){width:58px}.data:not(.round) th:nth-child(3),.data:not(.round) th:nth-child(4){width:34px}.data:not(.round) th:last-child{width:58px}th,td{padding-left:2px;padding-right:2px}td:nth-child(2){line-height:1.13}}
+</style></head><body><main><header><a class="back" href="/">← MatchThis</a><h1>XI Puchar Sklepu MatchThis.pl</h1><p><strong>25–26.11.2023</strong> · Kanał Żerański, Aleksandrów</p></header><section><nav aria-label="Wybór wyników"><button data-mode="final" aria-pressed="true">Finał</button><button data-mode="first" aria-pressed="false">I tura</button><button data-mode="second" aria-pressed="false">II tura</button></nav><label for="filter">Szukaj po nazwisku lub imieniu<input id="filter" type="search" autocomplete="off"></label><p id="result-count" aria-live="polite"></p><table class="data" aria-label="Wyniki"><thead></thead><tbody></tbody></table><p id="note" class="note"></p></section></main>
+<script type="application/json" id="source">@@ROWS@@</script><script>
+'use strict';
+const data=JSON.parse(document.querySelector('#source').textContent);
+const table=document.querySelector('table'),filter=document.querySelector('#filter'),note=document.querySelector('#note'),count=document.querySelector('#result-count');
+const tabs=[...document.querySelectorAll('button[data-mode]')];let mode='final';
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'').replace(/ł/g,'l');
+const fmt=x=>x==null?'—':Number(x).toLocaleString('pl-PL');
+function element(tag,text){const n=document.createElement(tag);if(text!=null)n.textContent=text;return n;}
+function render(){
+ const first=mode==='first',final=mode==='final',x=first?2:6;
+ const cols=final?['Msc.','Nazwisko i imię','I t.','II t.','Pkt','Waga [g]']:['Msc.','Nazwisko i imię','Sekt.','Stan.','Waga [g]'];
+ const rows=data.filter(r=>(final||r[x+1]!=null)&&norm(r[1]).includes(norm(filter.value.trim())));
+ if(!final)rows.sort((a,b)=>a[x].localeCompare(b[x])||a[x+3]-b[x+3]||a[x+1]-b[x+1]);
+ table.classList.toggle('round',!final);
+ const h=element('tr');cols.forEach(c=>{const t=element('th',c);t.scope='col';h.append(t)});table.tHead.replaceChildren(h);
+ const out=document.createDocumentFragment();
+ for(const r of rows){
+  const tr=element('tr');if(final)tr.dataset.rank=r[0];
+  const vals=final?[r[0],r[1],fmt(r[5]),r[9]==null?'20*':fmt(r[9]),fmt(r[11]),fmt(r[12])]:[r[x+3],r[1],r[x],r[x+1],fmt(r[x+2])];
+  vals.forEach((v,i)=>{const t=element('td',v);if(i!==1)t.className='num';tr.append(t)});out.append(tr);
+ }
+ table.tBodies[0].replaceChildren(out);
+ count.textContent='Wyniki: '+rows.length+' z '+(final||first?63:60);
+ note.textContent=final?'Kolejność z wydruku końcowego. * W II turze na wydruku jest wpis 20, bez stanowiska i wagi.':first?'Waga I tury: 338 165 g.':'Waga II tury: 451 435 g. Trzy osoby figurują tylko w finale z wpisem 20, bez stanowiska i wagi w II turze.';
+}
+for(const t of tabs)t.addEventListener('click',()=>{mode=t.dataset.mode;for(const b of tabs)b.setAttribute('aria-pressed',String(b===t));render();});filter.addEventListener('input',render);render();
+</script></body></html>

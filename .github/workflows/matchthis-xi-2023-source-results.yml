@@ -1,0 +1,66 @@
+name: MatchThis XI Puchar 2023 results-only
+on:
+  push:
+    branches: [matchthis-mt23-independent-small2-20261106]
+    paths: ['.github/workflows/matchthis-xi-2023-source-results.yml', 'matchthis/archive-2023-results/**']
+permissions:
+  contents: read
+concurrency: matchthis-small2-xi-2023
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SITE: https://matchthis.lowcymethodowcy.smallhost.pl
+      M: matchthis/archive-2023-results
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate compact artifact and layout before production
+        run: |
+          set -Eeuo pipefail
+          mkdir -p /tmp/xi23/ready
+          b=/tmp/xi23
+          curl -fsS --retry 2 "$SITE/" -o "$b/index.before"
+          curl -fsS --retry 2 "$SITE/mt73-state.php?public=1" -o "$b/state.before"
+          curl -fsS --retry 2 "$SITE/mt60-draws.php" -o "$b/draw.before"
+          jq -e '[.data.events[]|select(.year==2023 and (.name|contains("XI Puchar")))]|length==0' "$b/state.before"
+          python "$M/build.py" "$b/index.before" "$b/ready"
+          (cd "$b/ready"; sha256sum -- *.html > SHA256SUMS)
+          python -m pip install -q playwright
+          python -m http.server 8795 -d "$b/ready" >"$b/http.log" 2>&1 &
+          p=$!; trap 'kill "$p" 2>/dev/null || true' EXIT
+          for i in $(seq 1 10);do curl -fsS http://localhost:8795/ >/dev/null 2>&1 && break; sleep 1;done
+          CHROME="$(command -v google-chrome)" python "$M/check.py" http://localhost:8795
+      - name: Publish only new result page and archive link; compare and clean staging
+        env:
+          SSHPASS: ${{ secrets.SMALL2_SSH_PASSWORD }}
+        run: |
+          set -Eeuo pipefail
+          command -v sshpass || sudo apt-get -qq install -y sshpass
+          b=/tmp/xi23
+          for i in 1 2 3; do
+            if ssh-keyscan -T 8 -t ed25519 s3.small.pl > "$b/known_hosts" 2>/dev/null; then break; fi
+            sleep 2
+          done
+          test "$(ssh-keygen -lf "$b/known_hosts" -E sha256|awk '{print $2}')" = SHA256:mr4Xcr1WrWoINIWGI2KwI3c/KI94+L2hL4FVeCsphh8
+          opts=(-o UserKnownHostsFile="$b/known_hosts" -o StrictHostKeyChecking=yes -o PubkeyAuthentication=no -o PreferredAuthentications=keyboard-interactive,password -o NumberOfPasswordPrompts=1 -o ConnectTimeout=15)
+          remote=lowcymethodowcy@s3.small.pl
+          r="$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          job(){ sshpass -e ssh "${opts[@]}" "$remote" "bash -s -- $1 $r" < "$M/remote.sh"; }
+          job prepare
+          sshpass -e scp "${opts[@]}" "$b"/ready/* "$remote:matchthis-independent/xi23-$r/"
+          job deploy
+          rollback(){ local code=$?;trap - EXIT;if (( code ));then job rollback;fi;exit "$code"; }
+          trap rollback EXIT
+          for path in index.html xi-puchar-matchthis-2023.html; do
+            curl -fsS --retry 3 "$SITE/$path" -o "$b/check"
+            cmp "$b/check" "$b/ready/$path"
+          done
+          curl -fsS --retry 2 "$SITE/mt73-state.php?public=1" -o "$b/state.after"
+          curl -fsS --retry 2 "$SITE/mt60-draws.php" -o "$b/draw.after"
+          cmp "$b/state.before" "$b/state.after"
+          cmp "$b/draw.before" "$b/draw.after"
+          test "$(curl -sS -o /dev/null -w '%{http_code}' "$SITE/mt73-state.php")" = 401
+          trap - EXIT
+          job finish
+          echo 'LIVE VERIFIED: two tours and final; archive state and draws unchanged.'
