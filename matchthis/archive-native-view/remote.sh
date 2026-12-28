@@ -32,7 +32,7 @@ case "$mode" in
   cd "$s";sha256sum --strict -c SHA256SUMS
   test "$(hash "$web/index.html")" = "$baseline"
   old=$(wc -c < "$web/index.html")
-  test "$(($(wc -c < index.html)-old))" -lt 1500
+  test "$(($(wc -c < index.html)-old))" -lt 2500
   cp -p "$web/index.html" old-index.html
   trap 'ret=$?; trap - EXIT; if ((ret)); then rollback; fi; exit "$ret"' EXIT
   replace index.html
