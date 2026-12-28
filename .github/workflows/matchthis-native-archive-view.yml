@@ -1,0 +1,64 @@
+name: MatchThis existing archive view for 2022 and 2023
+on:
+  push:
+    branches: [matchthis-mt23-independent-small2-20261106]
+    paths: ['.github/workflows/matchthis-native-archive-view.yml', 'matchthis/archive-native-view/**']
+permissions:
+  contents: read
+concurrency: matchthis-small2-archive-2022-2023
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SITE: https://matchthis.lowcymethodowcy.smallhost.pl
+      M: matchthis/archive-native-view
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate archive navigation and all six source views before deployment
+        run: |
+          set -Eeuo pipefail
+          b=/tmp/native-archive
+          mkdir -p "$b/ready"
+          get(){ curl -fsS --connect-timeout 8 --max-time 25 --retry 2 "$SITE$1" -o "$b/$2"; }
+          get / index.before
+          get /xi-puchar-matchthis-2023.html xi.html
+          get /wyniki-archiwalne-2022-2023.html source.html
+          get '/mt73-state.php?public=1' mt73-state.php.json
+          get /mt60-draws.php mt60-draws.php.json
+          python "$M/build.py" "$b/index.before" "$b/new-index.html"
+          cp "$b/new-index.html" "$b/ready/index.html"
+          (cd "$b/ready"; sha256sum -- index.html > SHA256SUMS)
+          python -m pip install -q --timeout 15 --retries 2 playwright
+          LOCAL_TEST=1 CHROME="$(command -v google-chrome)" python "$M/check.py" "$b"
+      - name: Publish viewer only; verify live results, state and no photo upload
+        env:
+          SSHPASS: ${{ secrets.SMALL2_SSH_PASSWORD }}
+        run: |
+          set -Eeuo pipefail
+          command -v sshpass || sudo apt-get -qq install -y sshpass
+          b=/tmp/native-archive
+          for i in 1 2 3; do
+            if ssh-keyscan -T 8 -t ed25519 s3.small.pl > "$b/known_hosts" 2>/dev/null; then break; fi
+            sleep 2
+          done
+          test "$(ssh-keygen -lf "$b/known_hosts" -E sha256|awk '{print $2}')" = SHA256:mr4Xcr1WrWoINIWGI2KwI3c/KI94+L2hL4FVeCsphh8
+          opts=(-o UserKnownHostsFile="$b/known_hosts" -o StrictHostKeyChecking=yes -o PubkeyAuthentication=no -o PreferredAuthentications=keyboard-interactive,password -o NumberOfPasswordPrompts=1 -o ConnectTimeout=15)
+          remote=lowcymethodowcy@s3.small.pl
+          r="$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          job(){ sshpass -e ssh "${opts[@]}" "$remote" "bash -s -- $1 $r" < "$M/remote.sh"; }
+          job prepare
+          sshpass -e scp "${opts[@]}" "$b"/ready/* "$remote:matchthis-independent/native-archive-$r/"
+          job deploy
+          rollback(){ local code=$?;trap - EXIT;if (( code ));then job rollback;fi;exit "$code"; }
+          trap rollback EXIT
+          get(){ curl -fsS --connect-timeout 8 --max-time 25 --retry 2 "$SITE$1" -o "$b/check";cmp "$b/check" "$b/$2"; }
+          get / new-index.html
+          get /xi-puchar-matchthis-2023.html xi.html
+          get /wyniki-archiwalne-2022-2023.html source.html
+          get '/mt73-state.php?public=1' mt73-state.php.json
+          get /mt60-draws.php mt60-draws.php.json
+          test "$(curl -sS --max-time 15 -o /dev/null -w '%{http_code}' "$SITE/mt73-state.php")" = 401
+          trap - EXIT
+          job finish
+          echo 'LIVE VERIFIED: native year navigation; source pages, state and draws unchanged.'
