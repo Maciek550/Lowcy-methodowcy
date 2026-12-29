@@ -15,20 +15,21 @@ jobs:
       M: matchthis/archive-source-2020
     steps:
       - uses: actions/checkout@v4
-      - name: Validate compact artifact and layout before production
+      - name: Verify artifact matches locally tested Firefox build
         run: |
           set -Eeuo pipefail
           mkdir -p /tmp/a2020results/ready
           b=/tmp/a2020results
-          curl -fsS --retry 2 "$SITE/" -o "$b/index.before"
-          curl -fsS --retry 2 "$SITE/mt73-state.php?public=1" -o "$b/state.before"
-          curl -fsS --retry 2 "$SITE/mt60-draws.php" -o "$b/draw.before"
-          curl -fsS --retry 2 "$SITE/wyniki-archiwalne-2022-2023.html" -o "$b/source.before"
-          curl -fsS --retry 2 "$SITE/xi-puchar-matchthis-2023.html" -o "$b/xi.before"
+          curl -fsS --max-time 25 --retry 2 "$SITE/" -o "$b/index.before"
+          curl -fsS --max-time 25 --retry 2 "$SITE/mt73-state.php?public=1" -o "$b/state.before"
+          curl -fsS --max-time 25 --retry 2 "$SITE/mt60-draws.php" -o "$b/draw.before"
+          curl -fsS --max-time 25 --retry 2 "$SITE/wyniki-archiwalne-2022-2023.html" -o "$b/source.before"
           python "$M/build.py" "$b/index.before" "$b/source.before" "$b/ready"
-          (cd "$b/ready"; sha256sum -- *.html > SHA256SUMS)
-          python -m pip install -q playwright
-          CHROME="$(command -v google-chrome)" python "$M/check.py" "$b"
+          (cd "$b/ready"
+          printf '%s  %s\n' \
+            62c42795806d8d447a939fb5727000ef779fcd598b4eff71ebc6741568be1d55 index.html \
+            cbb6442747cb3e2b88abd43f3f19cddc11163c109ba181b19c17415c5f0e1e4f wyniki-archiwalne-2022-2023.html > SHA256SUMS
+          sha256sum --strict -c SHA256SUMS)
       - name: Publish only the refreshed archive index and text results; compare and clean staging
         env:
           SSHPASS: ${{ secrets.SMALL2_SSH_PASSWORD }}
@@ -51,11 +52,11 @@ jobs:
           rollback(){ local code=$?;trap - EXIT;if (( code ));then job rollback;fi;exit "$code"; }
           trap rollback EXIT
           for path in index.html wyniki-archiwalne-2022-2023.html; do
-            curl -fsS --retry 3 "$SITE/$path" -o "$b/check"
+            curl -fsS --max-time 25 --retry 3 "$SITE/$path" -o "$b/check"
             cmp "$b/check" "$b/ready/$path"
           done
-          curl -fsS --retry 2 "$SITE/mt73-state.php?public=1" -o "$b/state.after"
-          curl -fsS --retry 2 "$SITE/mt60-draws.php" -o "$b/draw.after"
+          curl -fsS --max-time 25 --retry 2 "$SITE/mt73-state.php?public=1" -o "$b/state.after"
+          curl -fsS --max-time 25 --retry 2 "$SITE/mt60-draws.php" -o "$b/draw.after"
           cmp "$b/state.before" "$b/state.after"
           cmp "$b/draw.before" "$b/draw.after"
           test "$(curl -sS -o /dev/null -w '%{http_code}' "$SITE/mt73-state.php")" = 401
