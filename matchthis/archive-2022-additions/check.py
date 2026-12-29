@@ -37,7 +37,7 @@ with sync_playwright() as pw:
      p.locator('[data-source-sector="D"]').click()
      expect(tbl).to_have_count(11)
      assert sum(('6,5' in v or '6.5' in v) for v in p.locator('.mt-src-result .points-cell').all_text_contents())==2
-   p.locator('[data-source-back]').click()
+   p.locator('[data-view="archive"]').first.click()
    expect(p.locator('.year-results')).to_be_visible(timeout=10000)
   assert not errors,errors
   c.close()
