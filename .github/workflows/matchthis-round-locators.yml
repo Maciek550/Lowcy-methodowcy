@@ -1,0 +1,61 @@
+name: MatchThis archive round locator display
+on:
+  push:
+    branches: [matchthis-mt23-independent-small2-20261106]
+    paths: ['.github/workflows/matchthis-round-locators.yml', 'matchthis/round-locators/**']
+permissions:
+  contents: read
+concurrency: matchthis-small2-archive-2022-2023
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SITE: https://matchthis.lowcymethodowcy.smallhost.pl
+      M: matchthis/round-locators
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify artifact matches local Firefox QA
+        run: |
+          set -Eeuo pipefail
+          mkdir -p /tmp/round-locator/ready
+          b=/tmp/round-locator
+          curl -fsS --max-time 25 --retry 2 "$SITE/" -o "$b/index.before"
+          curl -fsS --max-time 25 --retry 2 "$SITE/mt73-state.php?public=1" -o "$b/state.before"
+          curl -fsS --max-time 25 --retry 2 "$SITE/mt60-draws.php" -o "$b/draw.before"
+          curl -fsS --max-time 25 --retry 2 "$SITE/wyniki-archiwalne-2022-2023.html" -o "$b/source.before"
+          python "$M/build.py" "$b/index.before" "$b/ready/index.html"
+          echo "d5a3615352c9d8e1041a1ca05b1dd15fd642ed5d7e760f81038cd5a1f9c2ba01  $b/ready/index.html" | sha256sum --strict -c -
+      - name: Publish only the corrected index
+        env:
+          SSHPASS: ${{ secrets.SMALL2_SSH_PASSWORD }}
+        run: |
+          set -Eeuo pipefail
+          command -v sshpass || sudo apt-get -qq install -y sshpass
+          b=/tmp/round-locator
+          for i in 1 2 3; do
+            if ssh-keyscan -T 8 -t ed25519 s3.small.pl > "$b/known_hosts" 2>/dev/null; then break; fi
+            sleep 2
+          done
+          test "$(ssh-keygen -lf "$b/known_hosts" -E sha256|awk '{print $2}')" = SHA256:mr4Xcr1WrWoINIWGI2KwI3c/KI94+L2hL4FVeCsphh8
+          opts=(-o UserKnownHostsFile="$b/known_hosts" -o StrictHostKeyChecking=yes -o PubkeyAuthentication=no -o PreferredAuthentications=keyboard-interactive,password -o NumberOfPasswordPrompts=1 -o ConnectTimeout=15)
+          remote=lowcymethodowcy@s3.small.pl
+          r="$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          job(){ sshpass -e ssh "${opts[@]}" "$remote" "bash -s -- $1 $r" < "$M/remote.sh"; }
+          job prepare
+          sshpass -e scp "${opts[@]}" "$b/ready/index.html" "$remote:matchthis-independent/round-locator-$r/"
+          job deploy
+          rollback(){ local code=$?;trap - EXIT;if (( code ));then job rollback;fi;exit "$code"; }
+          trap rollback EXIT
+          curl -fsS --max-time 25 --retry 3 "$SITE/" -o "$b/check"
+          cmp "$b/check" "$b/ready/index.html"
+          curl -fsS --max-time 25 --retry 2 "$SITE/wyniki-archiwalne-2022-2023.html" -o "$b/source.after"
+          cmp "$b/source.before" "$b/source.after"
+          curl -fsS --max-time 25 --retry 2 "$SITE/mt73-state.php?public=1" -o "$b/state.after"
+          curl -fsS --max-time 25 --retry 2 "$SITE/mt60-draws.php" -o "$b/draw.after"
+          cmp "$b/state.before" "$b/state.after"
+          cmp "$b/draw.before" "$b/draw.after"
+          test "$(curl -sS -o /dev/null -w '%{http_code}' "$SITE/mt73-state.php")" = 401
+          trap - EXIT
+          job finish
+          echo 'LIVE VERIFIED: empty round locators omitted; archive data and live state unchanged.'
