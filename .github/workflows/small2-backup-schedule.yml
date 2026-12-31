@@ -17,7 +17,10 @@ jobs:
           test -n "$SSHPASS"
           command -v sshpass >/dev/null || sudo apt-get -qq install -y sshpass
           host_keys="$(mktemp)"
-          ssh-keyscan -T 10 -t ed25519 s3.small.pl > "$host_keys" 2>/dev/null
+          for attempt in 1 2 3; do
+            if ssh-keyscan -T 10 -t ed25519 s3.small.pl > "$host_keys" 2>/dev/null; then break; fi
+            sleep 2
+          done
           test "$(ssh-keygen -lf "$host_keys" -E sha256 | awk '{print $2}')" = 'SHA256:mr4Xcr1WrWoINIWGI2KwI3c/KI94+L2hL4FVeCsphh8'
           sshpass -e ssh -T -o ConnectTimeout=20 -o StrictHostKeyChecking=yes -o "UserKnownHostsFile=$host_keys" lowcymethodowcy@s3.small.pl 'node24 -' <<'SCAN'
           const fs=require('fs'),cp=require('child_process'),path=require('path'),os=require('os');
