@@ -1,0 +1,57 @@
+name: MatchThis Canal 2015 archive results
+on:
+  push:
+    branches: [matchthis-mt23-independent-small2-20261106]
+    paths: ['.github/workflows/matchthis-2015-archive.yml', 'matchthis/archive-source-2015/**']
+permissions:
+  contents: read
+concurrency: matchthis-small2-archive-2022-2023
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SITE: https://matchthis.lowcymethodowcy.smallhost.pl
+      M: matchthis/archive-source-2015
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish only the refreshed archive index and text results; compare and clean staging
+        env:
+          SSHPASS: ${{ secrets.SMALL2_SSH_PASSWORD }}
+        run: |
+          set -Eeuo pipefail
+          command -v sshpass || sudo apt-get -qq install -y sshpass
+          b=/tmp/a2015results
+          mkdir -p "$b/ready"
+          for i in 1 2 3; do
+            if ssh-keyscan -T 8 -t ed25519 s3.small.pl > "$b/known_hosts" 2>/dev/null; then break; fi
+            sleep 2
+          done
+          test "$(ssh-keygen -lf "$b/known_hosts" -E sha256|awk '{print $2}')" = SHA256:mr4Xcr1WrWoINIWGI2KwI3c/KI94+L2hL4FVeCsphh8
+          opts=(-o UserKnownHostsFile="$b/known_hosts" -o StrictHostKeyChecking=yes -o PubkeyAuthentication=no -o PreferredAuthentications=keyboard-interactive,password -o NumberOfPasswordPrompts=1 -o ConnectTimeout=15)
+          remote=lowcymethodowcy@s3.small.pl
+          r="$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          job(){ sshpass -e ssh "${opts[@]}" "$remote" "bash -s -- $1 $r" < "$M/remote.sh"; }
+          # Read only the two public HTML files using the authorized deployment account.
+          web=domains/matchthis.lowcymethodowcy.smallhost.pl/public_html
+          sshpass -e scp "${opts[@]}" "$remote:$web/index.html" "$b/index.before"
+          sshpass -e scp "${opts[@]}" "$remote:$web/wyniki-archiwalne-2022-2023.html" "$b/source.before"
+          python "$M/build.py" "$b/index.before" "$b/source.before" "$b/ready"
+          (cd "$b/ready"
+          printf '%s  %s\n' \
+            48bdcc0f83571e9a7d61d941037e03c5281c6369e97cf2b0099116ca1379ccdc index.html \
+            535ed67625a6e15295c3d6a47fc9b3b991ec38780c6f0709be49bdbbf4c68cd2 wyniki-archiwalne-2022-2023.html > SHA256SUMS
+          sha256sum --strict -c SHA256SUMS)
+          job prepare
+          sshpass -e scp "${opts[@]}" "$b"/ready/* "$remote:matchthis-independent/a2015results-$r/"
+          job deploy
+          rollback(){ local code=$?;trap - EXIT;if (( code ));then job rollback;fi;exit "$code"; }
+          trap rollback EXIT
+          for path in index.html wyniki-archiwalne-2022-2023.html; do
+            sshpass -e scp "${opts[@]}" "$remote:$web/$path" "$b/check"
+            cmp "$b/check" "$b/ready/$path"
+          done
+          trap - EXIT
+          job finish
+          echo 'SERVER VERIFIED: one 2015 competition record added; only two HTML files changed.'
+
